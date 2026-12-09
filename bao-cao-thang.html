@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="vi">
+<head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ieltsonline.uk/bao-cao-thang"><!-- ==VA-CANON-09-11== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo học tập · gửi phụ huynh</title>
+<!-- ==VA-BCTHANG-21-09== · BÁO CÁO TIẾN ĐỘ THÁNG, GỬI ZALO DẠNG ẢNH
+     Thầy 21/09: "nghiên cứu làm giúp tôi bản báo cáo tiến độ học tập gửi
+     phụ huynh mỗi tháng cho lớp trả phí sắp khai giảng nhé."
+     Thầy chốt: ảnh dọc gửi thẳng Zalo · máy soạn nhận xét, thầy sửa
+     trước khi gửi · khoá A2.
+
+     ⚠ VẼ BẰNG <canvas>, KHÔNG DÙNG THƯ VIỆN NGOÀI. Trang của nhà phải
+       chạy được cả khi không có mạng tới CDN; và ảnh phải ra đúng khổ
+       1080×1920 dù thầy mở trên máy nào. html2canvas thì ảnh đổi theo
+       bề ngang cửa sổ — đúng thứ đã hành ba lượt hôm nay.
+     ⚠ KHÔNG HỨA ĐIỀU CHƯA ĐÚNG (luật của trang tiến bộ). Số nào chưa có
+       thì ghi "chưa có dữ liệu", đừng ghi 0 — 0 nghĩa là "con không làm
+       gì", khác hẳn "lớp chưa học buổi nào".
+     ⚠ KHÔNG hiện tên hay điểm của em khác. Báo cáo của em nào chỉ nói
+       về em ấy; xếp hạng để dành cho bảng thi đua trên lớp. -->
+<style>
+  :root{ --nen:#0f1b2d; --mu:#16263f; --vien:#2b3f5e; --chu:#eaf1fb;
+         --mo:#9fb3cd; --amber:#f8c95c; --xanh:#5ad1a0; --do:#ff8f8f; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--nen); color:var(--chu);
+        font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .khung{ max-width:1160px; margin:0 auto; padding:18px 16px 60px; }
+  h1{ font-size:20px; margin:0 0 4px; }
+  .mo{ color:var(--mo); }
+  .hang{ display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; }
+  .cot{ flex:1 1 340px; min-width:300px; }
+  .o{ background:var(--mu); border:1px solid var(--vien); border-radius:12px;
+      padding:14px; margin:12px 0; }
+  label{ display:block; font-size:13px; color:var(--mo); margin:10px 0 4px; }
+  input,select,textarea{ width:100%; background:#0b1524; color:var(--chu);
+      border:1px solid var(--vien); border-radius:8px; padding:9px 10px;
+      font:inherit; }
+  textarea{ min-height:96px; resize:vertical; line-height:1.55; }
+  button{ background:var(--amber); color:#12241c; border:0; border-radius:9px;
+      padding:11px 16px; font:600 15px/1 inherit; cursor:pointer; }
+  button.phu{ background:#24395c; color:var(--chu); }
+  button:disabled{ opacity:.5; cursor:default; }
+  canvas{ width:100%; height:auto; border-radius:12px; border:1px solid var(--vien);
+      background:#fff; }
+  .bao{ margin-top:10px; font-size:14px; min-height:20px; }
+  .bao.xau{ color:var(--do); }
+  .bao.ok{ color:var(--xanh); }
+  .nut{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .ghi{ font-size:12.5px; color:var(--mo); margin-top:8px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="khung">
+  <h1>📄 Báo cáo học tập gửi phụ huynh</h1>
+  <div class="mo" id="dau">đang mở…</div>
+
+  <div class="hang">
+    <div class="cot">
+      <div class="o">
+        <label>Mã xem của em (22 ký tự) — lấy ở nút 🔗 Link trong Quản Lý Lớp</label>
+        <input id="ma" placeholder="dán mã vào đây">
+        <!-- ==VA-BCDOT-22-10== báo cáo theo đợt 8 buổi (mặc định) hoặc theo tháng -->
+        <label>Báo cáo theo</label>
+        <select id="kieu"><option value="dot">Mỗi 8 buổi (Báo cáo số)</option><option value="thang">Tháng</option></select>
+        <div id="oDot"><label>Báo cáo số</label><select id="dot"><option value="">Báo cáo mới nhất</option></select></div>
+        <div id="oThang" style="display:none"><label>Tháng</label>
+        <input id="thang" type="month"></div>
+        <div class="nut">
+          <button id="lay">Lấy số liệu</button>
+          <button id="thu" class="phu">Xem thử bằng số mẫu</button>
+        </div>
+        <div class="bao" id="bao"></div>
+        <div class="ghi">
+          ⓘ Lớp chưa khai giảng thì chưa có số thật — bấm <b>Xem thử</b> để
+          duyệt hình dạng trước. Số mẫu có ghi rõ chữ “SỐ MẪU” trên ảnh nên
+          không gửi nhầm được.
+        </div>
+      </div>
+
+      <div class="o">
+        <label>Thầy nhận xét (máy soạn sẵn — thầy sửa trước khi gửi)</label>
+        <textarea id="nx" placeholder="máy sẽ soạn sau khi có số liệu"></textarea>
+        <!-- ==VA-BCBUOC1-21-11== hai ô thầy gõ — trống thì không vẽ lên ảnh -->
+        <label style="margin-top:10px">🎯 Mục tiêu kỳ sau (1–2 dòng · để trống nếu không cần)</label>
+        <textarea id="mt" rows="2" placeholder="vd: Kỳ tới: đưa Nghe – Nói lên 75%, nộp đủ bài nói L2"></textarea>
+        <label style="margin-top:10px">🤝 Phụ huynh có thể giúp (1 câu · để trống nếu không cần)</label>
+        <textarea id="ph" rows="2" placeholder="vd: nhắc con làm lại câu sai trong 24 giờ sau buổi học"></textarea>
+        <div class="nut">
+          <button id="ve" class="phu">Vẽ lại ảnh</button>
+          <!-- ==VA-XEMGUI-22-09== · thầy 22/09: "Thêm nút xem trước ảnh
+               và 1 nút để gửi zalo cho phụ huynh nhé." -->
+          <button id="xem" class="phu">🔍 Xem trước</button>
+          <!-- ==VA-ZALONHA-22-09== · thầy gửi ảnh bảng chia sẻ Windows
+               22/09: KHÔNG CÓ ZALO trong đó. Nên bỏ lối đoán, hai nút rõ
+               việc: máy tính thì chép, điện thoại thì chia sẻ. -->
+          <button id="chep">📋 Chép ảnh</button>
+          <!-- ==VA-ZALOTRANGBC-22-09== · thầy 22/09: dời nút Zalo từ sổ
+               Lớp Trả Phí sang đây, thay chỗ nút Chia sẻ. Số điện thoại
+               đi kèm qua TÊN CỬA SỔ, không qua URL. -->
+          <!-- ⚠ `title` là THUỘC TÍNH HTML: một chuỗi, không nối bằng `+`.
+               Bản nháp tôi viết theo cú pháp JS và nó sẽ in ra nguyên cả
+               dấu cộng — lỗi nhìn thấy ngay nhưng chỉ khi MỞ TRANG. -->
+          <button id="zalo" class="phu" disabled
+                  title="Mở trang này từ nút 📄 trong sổ Lớp Trả Phí thì nút mới có số">💬 Zalo</button>
+          <!-- ==VA-CHEPTINBC-22-09== · thầy 22/09: "thêm 1 nút cạnh nút
+               zalo để chép tin nhắn của thầy gửi cho phụ huynh kèm với
+               báo cáo nữa nhé." Đặt NGAY SAU 💬 vì hai nút đi cùng một
+               việc: mở Zalo rồi dán. -->
+          <button id="cheptin" class="phu"
+                  title="Chép đoạn chữ gửi kèm ảnh — dán vào Zalo trước, rồi mới bấm 📋 Chép ảnh">📝 Chép tin</button>
+          <button id="tai" class="phu">📥 Tải ảnh</button>
+        </div>
+        <div class="ghi">
+          Ảnh 1080×1920 — khổ dọc, gửi thẳng Zalo không phải cắt.<br>
+          <b>🔍 Xem trước</b> mở ảnh đúng cỡ thật ở tab mới — khung bên
+          phải bị thu nhỏ nên chữ nhỏ có thể trông ổn mà thật ra bị cắt.<br>
+          <b>📋 Chép ảnh</b> — cách dùng trên MÁY TÍNH: bấm xong mở Zalo,
+          vào cuộc trò chuyện với phụ huynh, bấm Ctrl+V rồi Enter.<br>
+          <b>💬 Zalo</b> mở đúng cuộc trò chuyện với phụ huynh em này —
+          bấm 📋 trước, rồi 💬, rồi Ctrl+V.<br>
+          ⚠ Nút 💬 chỉ sáng khi trang được mở từ nút 📄 trong sổ
+          <b>Lớp Trả Phí</b> (bên ấy có số điện thoại). Mở thẳng bằng mã
+          xem thì không có số, nút để mờ.
+        </div>
+      </div>
+    </div>
+
+    <div class="cot">
+      <canvas id="tranh" width="1080" height="1920"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==VA-BCTHANG-21-09== */
+(function () {
+  'use strict';
+  var D = document, W = window, N = window.navigator;
+  var SB_URL = 'https://cshembjlifvknhsmucdz.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';           /* điền lúc đóng gói — xem ghi chú cuối file */
+  var q = new URLSearchParams(location.search);
+
+  /* ══ VA-ZALOTRANGBC-22-09 · NHẬN SỐ ĐIỆN THOẠI QUA TÊN CỬA SỔ ═══════
+     Sổ Lớp Trả Phí mở tab này với tên `bcz|<số>`. Tên cửa sổ KHÔNG đi
+     tới máy chủ, không nằm trong URL, không vào lịch sử duyệt — khác
+     hẳn `?sdt=`, thứ sẽ để số phụ huynh lại trong nhật ký Cloudflare.
+
+     ⚠ ĐỌC XONG XOÁ NGAY, và CẮT `window.opener`. Cửa chỉ cần mở đúng
+       một nhịp để nhận số; để mở suốt là để hở mà chẳng được gì thêm.
+     ⚠ CHẠY TRƯỚC MỌI THỨ KHÁC, vì `window.name` có thể bị ghi đè bởi
+       bất kỳ thư viện nào tải sau. */
+  var SDT_NHA = '';
+  (function () {
+    try {
+      var n = String(W.name || '');
+      if (n.indexOf('bcz|') === 0) SDT_NHA = n.slice(4).replace(/[^0-9]/g, '');
+      W.name = '';
+      if (W.opener) { try { W.opener = null; } catch (_) {} }
+    } catch (_) {}
+  })();
+
+  var E = function (id) { return D.getElementById(id); };
+  function bao(t, loai) {
+    var b = E('bao'); b.textContent = t || '';
+    b.className = 'bao' + (loai ? ' ' + loai : '');
+  }
+
+  /* ── tháng mặc định: THÁNG TRƯỚC ────────────────────────────────────
+     Báo cáo tháng 10 gửi đầu tháng 11. Mặc định tháng này là bắt thầy
+     đổi mỗi lần — và lần quên là gửi một tháng còn dở. */
+  (function () {
+    var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);
+    var m = q.get('thang') || (d.getFullYear() + '-' +
+            String(d.getMonth() + 1).padStart(2, '0'));
+    E('thang').value = m;
+    if (q.get('ma')) E('ma').value = q.get('ma');
+    E('dau').textContent = 'Mở bằng mã xem của từng em; mỗi em một ảnh.';
+  })();
+
+  /* ══ SỐ LIỆU ═══════════════════════════════════════════════════════ */
+  var SO = null;
+
+  function soMau() {   /* ==VA-BCSOI3-21-11== mẫu khớp kiểu đang chọn (Đợt: có đợt + bài tập · Tháng: không bài tập — bản thật tháng không gọi bài tập) */
+    var m = soMau0();
+    if (kieuDot()) Object.assign(m, { dot: 2, dot_du: true, dot_tong: 2, tu: '2026-10-24', den: '2026-11-17' }); else { delete m.bt; delete m.hb; delete m.nha2; delete m.cau_sai; }   /* VA-BCBUOC4-21-11 */
+    return m;
+  }
+  function soMau0() {
+    return {
+      mau: true,
+      ten: 'Nguyễn Minh An', lop: 'A2-26101', thang: E('thang').value,
+      buoi: 7, buoi_lop: 8, buoi_bam: 8, buoi_cach: 'buoi_da_hoc',
+      bai: 12, cau: 96, dung: 79,   /* VA-BCSOI2-21-11 = tổng hai nhóm mẫu (38/44 + 41/52) */
+      nha: 9,
+      /* ⚠ TÊN NHÓM LẤY ĐÚNG THEO HÀM SQL, đừng tự chế. Hàm tách theo
+         chính nhãn bài, ĐÚNG THỨ TỰ NÀY (sửa 21/09 khi mở cho Phát Âm):
+           `PA-…`  → Phát âm
+           `…THU…` → Buổi học thử      (A2THU01)
+           `…LS…`  → Nghe – Nói
+           `…RW…`  → Đọc – Viết
+           còn lại → Bài trên lớp
+         Bản mẫu mà dùng tên khác là thầy duyệt một hình dạng không bao
+         giờ xuất hiện trên bản thật. */
+      ky_nang: [
+        { ten: 'Nghe – Nói', dung: 38, tong: 44 },
+        { ten: 'Đọc – Viết', dung: 41, tong: 52 }
+      ],
+      truoc: { bai: 9, ti_le: 0.74 },
+      manh: 'Nghe – Nói', yeu: 'Đọc – Viết',
+      hb: { diem: 450, thang: 120, ten_thang: '11' },   /* VA-BCBUOC4-21-11 mẫu */
+      nha2: { game_luot: 5, game_tu: 48, vo_bai: 3, pod_phut: 42, pod_giay: 2520 }, cau_sai: { ten: 'Ngữ pháp', sai: 9, tong: 20, con_sai: 3 },   /* VA-BCBUOC5-21-11 mẫu */
+      /* ==VA-BCBTVN-21-11== bài tập về nhà mẫu (khuôn trả về của SQL 370) */
+      dot: null, bt: { dot: 2, tong: 8, dh: 7, dh_dung: 5, dh_tre: 1, dh_chua_xong: 1, chua_den_han: 1, xong_som: 0, khong_ro_han: 0, gia_han: 1,
+                       ex_tong: 16, ex_xong: 13, noi_tong: 2, noi_xong: 2, viet_tong: 2, viet_xong: 1,
+                       truoc: { tong: 8, dh: 8, dh_dung: 4, dh_tre: 2, dh_chua_xong: 2 }, nguon_khop: true, tinh_luc: '2026-11-21T10:00:00+07:00' }   /* VA-BCSOI1-21-11 khuôn SQL 372 */
+    };
+  }
+
+  /* ⚠ KHÔNG BỊA SỐ KHI THIẾU. Hàm trả gì thì vẽ nấy; trường nào null thì
+     ô ấy ghi "chưa có dữ liệu". Một con số bịa trong thư gửi phụ huynh
+     đắt hơn nhiều so với một ô trống trung thực. */
+  /* ==VA-BCDOT-22-10== đợt 8 buổi: rpc bao_cao_dot (SQL 214) */
+  function kieuDot() { return E('kieu').value === 'dot'; }
+  E('kieu').onchange = function () { E('oDot').style.display = kieuDot() ? '' : 'none'; E('oThang').style.display = kieuDot() ? 'none' : ''; };
+  function ngayVN(t) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || '')); return m ? m[3] + '/' + m[2] : '?'; }
+  function nhanDot(s) { return 'Báo cáo số ' + s.dot + ' · ' + (s.dot_du ? '8 buổi' : (s.buoi_lop || 0) + '/8 buổi') + ' · ' + ngayVN(s.tu) + '–' + ngayVN(s.den); }
+  function lapDot(n, chon) {
+    var o = E('dot'), h = '<option value="">Báo cáo mới nhất</option>';
+    for (var i = n; i >= 1; i--) h += '<option value="' + i + '">Báo cáo số ' + i + '</option>';
+    o.innerHTML = h; o.value = chon ? String(chon) : '';
+  }
+  /* ==VA-BCDOTCHON-22-11== lấp ô «Báo cáo số» ngay khi có mã (không đợi lấy số xong) — hàm nhẹ bao_cao_dot_nha trả dot_tong */
+  var maDotNap = '';
+  function napDot(ma) {
+    if (!SB_KEY || !ma || ma.length < 16 || ma === maDotNap) return;
+    maDotNap = ma;
+    W.fetch(SB_URL + '/rest/v1/rpc/bao_cao_dot_nha', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify({ p_ma: ma }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (Array.isArray(j)) j = j[0]; if (j && j.dot_tong && E('ma').value.trim() === ma) lapDot(j.dot_tong, E('dot').value); })
+      .catch(function () {});
+  }
+  function layDot(ma, dot) {
+    if (!SB_KEY) return Promise.reject(new Error('Trang chưa gắn khoá Supabase — xem ghi chú cuối file.'));
+    return W.fetch(SB_URL + '/rest/v1/rpc/bao_cao_dot', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+      body: JSON.stringify(dot ? { p_ma: ma, p_dot: +dot } : { p_ma: ma })
+    }).then(function (r) {
+      if (r.status === 404) throw new Error('máy chủ chưa có hàm bao_cao_dot — thầy chạy SQL 214');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  /* ==VA-BCBTVN-21-11== bài tập về nhà của đợt: rpc bao_cao_dot_bt (SQL 370). KHÔNG BAO GIỜ làm hỏng việc lấy số chính —
+     lỗi gì cũng trả {loi}, ảnh bỏ phần bài tập và dòng báo nói rõ vì sao. */
+  /* ==VA-BCHANCHO-22-11== mọi hạn chờ 15 s → 40 s (máy chủ đo 3,5–16 s mỗi hàm; anon bị cắt ở 20 s) */
+  function layBt(ma, dot) {
+    if (!SB_KEY) return Promise.resolve({ loi: 'khong_khoa' });
+    var cho = new Promise(function (r) { setTimeout(function () { r({ loi: 'quá 40 giây chưa trả lời' }); }, 40000); });   /* VA-BCSOI1-21-11 */
+    return Promise.race([cho, W.fetch(SB_URL + '/rest/v1/rpc/bao_cao_dot_bt', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+      body: JSON.stringify(dot ? { p_ma: ma, p_dot: +dot } : { p_ma: ma })
+    }).then(function (r) {
+      if (r.status === 404) return { loi: 'chua_sql' };
+      if (!r.ok) return { loi: 'HTTP ' + r.status };
+      return r.json().then(function (j) { return { bt: Array.isArray(j) ? j[0] : j }; });
+    }).catch(function (e) { return { loi: String(e && e.message || e) }; })]);
+  }
+  /* gắn số bài tập vào SO — ==VA-BCSOI1-21-11== chỉ nhận khi ĐÚNG đợt, đủ khuôn SQL 372 (có «dh») và bản sao còn khớp (nguon_khop) */
+  function ganBt(s, k) {
+    s.bt = null; s.bt_loi = '';
+    var b = k && k.bt;
+    if (b && !b.loi && typeof b.tong === 'number' && b.dot === s.dot && typeof b.dh === 'number' && b.nguon_khop === true) { s.bt = b; return; }
+    s.bt_loi = k && k.loi === 'chua_sql' ? 'máy chủ chưa có hàm bao_cao_dot_bt — thầy chạy SQL 372'
+             : b && b.loi ? 'hàm bài tập báo «' + b.loi + '»'
+             : b && typeof b.tong === 'number' && b.dot !== s.dot ? 'số bài tập về đợt ' + b.dot + ', khác đợt ' + s.dot + ' đang vẽ'
+             : b && typeof b.tong === 'number' && typeof b.dh !== 'number' ? 'hàm bài tập trên máy chủ còn bản cũ (SQL 370) — thầy chạy SQL 372'
+             : b && typeof b.tong === 'number' ? 'luật bài tập trên máy chủ đã đổi sau lần chạy SQL 372 — thầy chạy lại SQL 372 rồi lấy lại số'
+             : 'không lấy được số bài tập về nhà (' + ((k && k.loi) || 'không rõ') + ')';
+  }
+  function ghiChuBt(s) {
+    if (!s || !s.dot || s.mau) return '';
+    if (s.bt_loi) return ' · ℹ Ảnh CHƯA có phần bài tập về nhà: ' + s.bt_loi + '.';
+    if (s.cau_loi) return ' · ℹ ' + s.cau_loi + '.';   /* VA-BCSOI5-22-11 */
+    if (s.kd_loi) return ' · ℹ ' + s.kd_loi + '.';   /* VA-BCKD-22-11 */
+    if (s.bt && s.bt.khong_ro_han > 0) return ' · ℹ ' + s.bt.khong_ro_han + ' bài tập chưa rõ hạn — thầy xem lại lịch lớp (Quản Lý Lớp) rồi lấy lại số.';   /* VA-BCSOI3-21-11 */
+    if (s.bt && s.bt.tong === 0 && s.bt.ly_do === 'ho_so_khong_con_hieu_luc')
+      return ' · ℹ Ảnh không có phần bài tập: hồ sơ em không còn trong danh sách lớp của hệ bài tập (em nghỉ / chuyển lớp?).';
+    return '';
+  }
+  /* ==VA-BCBUOC4-21-11== điểm học bổng: hai hàm sẵn có của trang tiến bộ. Không bao giờ làm hỏng việc lấy số chính. */
+  function goiRpc(ten, ma) {
+    var cho = new Promise(function (r) { setTimeout(function () { r({ loi: 'quá 40 giây' }); }, 40000); });
+    return Promise.race([cho, W.fetch(SB_URL + '/rest/v1/rpc/' + ten, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+      body: JSON.stringify({ p_ma: ma })
+    }).then(function (r) { return r.ok ? r.json() : { loi: 'HTTP ' + r.status }; })
+      .catch(function (e) { return { loi: String(e && e.message || e) }; })]);
+  }
+  function layHb(ma) {
+    if (!SB_KEY) return Promise.resolve(null);
+    return Promise.all([goiRpc('hb_diem_cua_con', ma), goiRpc('hb_thang_cua_con', ma)]);
+  }
+  function ganHb(s, k) {
+    s.hb = null;
+    var d = k && k[0], t = k && k[1];
+    if (d && Array.isArray(d)) d = d[0];
+    if (!d || d.co !== true) return;
+    var v = d.co_chot === true ? d.tong : d.so_du;           /* cùng luật dòng «dm» của tien-bo.html */
+    if (v === null || v === '' || !isFinite(+v)) return;     /* thiếu số → bỏ, đừng hoá 0 */
+    var thang = null, ten = '';
+    if (t && t.co === true && Array.isArray(t.ds)) {
+      var x = t.ds.filter(function (r) { return r.thang === t.thang_nay; })[0];
+      if (x && isFinite(+x.diem)) { thang = +x.diem; ten = String(t.thang_nay).slice(5) + '/' + String(t.thang_nay).slice(0, 4); }   /* VA-BCSOI5-22-11 «11/2026» */
+    }
+    s.hb = { diem: +v, thang: thang, ten_thang: ten };
+  }
+  /* ==VA-BCBUOC5-21-11== việc ở nhà khác (SQL 378) + dạng câu hay sai (kn_cau_cua_con + ky-cau-a2.json). Lỗi gì cũng chỉ bỏ dòng. */
+  function layNha(ma, dot) {
+    if (!SB_KEY) return Promise.resolve(null);
+    var cho = new Promise(function (r) { setTimeout(function () { r({ loi: 'quá 40 giây' }); }, 40000); });
+    return Promise.race([cho, W.fetch(SB_URL + '/rest/v1/rpc/bao_cao_dot_nha', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+      body: JSON.stringify(dot ? { p_ma: ma, p_dot: +dot } : { p_ma: ma })
+    }).then(function (r) { return r.ok ? r.json() : { loi: 'HTTP ' + r.status }; })
+      .catch(function (e) { return { loi: String(e && e.message || e) }; })]);
+  }
+  /* ==VA-BCSOI5-22-11== dạng câu: bao_cao_dot_cau (SQL 379 — lần đầu theo toàn bộ lịch sử, đúng kỳ, kèm lần cuối) + bảng phân loại, CẢ HAI có hạn chờ */
+  function layCau(ma, dot) {
+    if (!SB_KEY) return Promise.resolve(null);
+    function hanCho(p) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r({ loi: 'quá 40 giây' }); }, 40000); })]); }
+    var rpc = hanCho(W.fetch(SB_URL + '/rest/v1/rpc/bao_cao_dot_cau', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+      body: JSON.stringify(dot ? { p_ma: ma, p_dot: +dot } : { p_ma: ma })
+    }).then(function (r) { return r.status === 404 ? { loi: 'chua_sql' } : r.ok ? r.json() : { loi: 'HTTP ' + r.status }; })
+      .catch(function (e) { return { loi: String(e && e.message || e) }; }));
+    var ky = hanCho(W.fetch('ky-cau-a2.json').then(function (r) { return r.ok ? r.json() : { loi: 'HTTP ' + r.status }; })
+      .catch(function (e) { return { loi: String(e && e.message || e) }; }));
+    var kd = hanCho(W.fetch(SB_URL + '/rest/v1/rpc/bao_cao_dot_kd', {   /* ==VA-BCKD-22-11== 5 câu khởi động + bài riêng ở nhà (SQL 384) */
+      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+      body: JSON.stringify(dot ? { p_ma: ma, p_dot: +dot } : { p_ma: ma })
+    }).then(function (r) { return r.status === 404 ? { loi: 'chua_sql' } : r.ok ? r.json() : { loi: 'HTTP ' + r.status }; })
+      .catch(function (e) { return { loi: String(e && e.message || e) }; }));
+    return Promise.all([rpc, ky, kd]);
+  }
+  function ganNha(s, k) {
+    s.nha2 = null;
+    if (Array.isArray(k)) k = k[0];
+    if (!k || k.loi || k.dot !== s.dot || typeof k.game_luot !== 'number') return;
+    s.nha2 = k;
+  }
+  var TEN_DANG = { nghe: 'Nghe', doc: 'Đọc hiểu', tv: 'Từ vựng', np: 'Ngữ pháp', viet: 'Viết', skill: 'Kỹ năng' };
+  function ganCau(s, k) {   /* ==VA-BCSOI5-22-11== r = [bài, câu, đúng lần đầu, đúng lần cuối] — máy chủ đã lọc câu có LẦN ĐẦU trong kỳ */
+    s.cau_sai = null; s.cau_loi = '';
+    var g = k && k[0], kj = k && k[1];
+    if (Array.isArray(g)) g = g[0];
+    if (!g || g.loi) { s.cau_loi = g && g.loi === 'chua_sql' ? 'máy chủ chưa có bao_cao_dot_cau — thầy chạy SQL 379' : g && g.loi ? 'phần dạng câu báo «' + g.loi + '»' : ''; return; }
+    if (g.dot !== s.dot || !Array.isArray(g.cau)) return;
+    if (!kj || kj.loi || !kj.ky) { s.cau_loi = 'chưa tải được bảng phân loại câu — phần dạng câu bị bỏ, các phần khác đã sẵn sàng'; return; }
+    var ky = kj.ky, dem = {};
+    g.cau.forEach(function (r) {
+      var d = ky[r[0]] && ky[r[0]][String(r[1])]; if (!TEN_DANG[d]) return;
+      dem[d] = dem[d] || { tong: 0, sai: 0, con: 0 }; dem[d].tong++;
+      if (r[2] === false) { dem[d].sai++; if (r[3] === false) dem[d].con++; }
+    });
+    var tot = null;
+    Object.keys(dem).forEach(function (d) { var x = dem[d]; if (x.tong < 5 || x.sai < 2) return;
+      if (!tot || x.sai / x.tong > tot.sai / tot.tong) tot = { ten: TEN_DANG[d], sai: x.sai, tong: x.tong, con_sai: x.con }; });
+    s.cau_sai = tot;
+    /* ==VA-BCKYNANG-22-11== bốn kỹ năng, tỉ lệ theo lần làm gần nhất; skill → Nghe (LS) / Đọc (RW) */
+    var K4 = [['nghe', 'Nghe'], ['doc', 'Đọc'], ['tv', 'Từ vựng'], ['np', 'Ngữ pháp']], d4 = {};
+    g.cau.forEach(function (r) {
+      var d = ky[r[0]] && ky[r[0]][String(r[1])];
+      if (d === 'skill') d = /^A[12]LS/.test(r[0]) ? 'nghe' : /^A[12]RW/.test(r[0]) ? 'doc' : '';
+      if (!d || !/^(nghe|doc|tv|np)$/.test(d) || typeof r[2] !== 'boolean') return;   /* VA-BCKYNANG2-22-11 lần ĐẦU, không phải lần cuối */
+      d4[d] = d4[d] || { dung: 0, tong: 0 }; d4[d].tong++; if (r[2]) d4[d].dung++;
+    });
+    /* ==VA-BCKD-22-11== cộng câu khởi động (lớp) + bài riêng (nhà) — chỉ khi đúng kỳ */
+    var kd = k && k[2]; if (Array.isArray(kd)) kd = kd[0];
+    s.kd_loi = kd && kd.loi === 'chua_sql' ? 'máy chủ chưa có bao_cao_dot_kd — thầy chạy SQL 384 (5 câu khởi động chưa được tính)' : '';
+    if (kd && !kd.loi && kd.dot === s.dot && Array.isArray(kd.kd)) kd.kd.forEach(function (r) {
+      if (!/^(nghe|doc|tv|np)$/.test(r[1]) || !(r[3] > 0)) return;
+      d4[r[1]] = d4[r[1]] || { dung: 0, tong: 0 }; d4[r[1]].dung += +r[2] || 0; d4[r[1]].tong += +r[3];
+    });
+    var kn4 = K4.map(function (k) { var x = d4[k[0]] || { dung: 0, tong: 0 }; return { ten: k[1], dung: x.dung, tong: x.tong, du: x.tong >= KN_NGUONG }; });
+    s.kn4 = kn4.filter(function (k) { return k.du; }).length >= 2 ? kn4 : null;
+  }
+  var KN_NGUONG = 10;   /* VA-BCKYNANG-22-11 dưới 10 câu thì không ra % */
+  function layThat(ma, thang) {
+    if (!SB_KEY) return Promise.reject(new Error(
+      'Trang chưa gắn khoá Supabase — xem ghi chú cuối file.'));
+    return W.fetch(SB_URL + '/rest/v1/rpc/bao_cao_thang', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json',
+                 apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+      body: JSON.stringify({ p_ma: ma, p_thang: thang })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  /* ══ NHẬN XÉT — máy soạn, thầy sửa ═════════════════════════════════
+     ⚠ Câu nào cũng phải ĐỨNG ĐƯỢC TRÊN SỐ ĐANG CÓ. Không khen chung
+       chung, không hứa kết quả, không so với em khác. Thầy đọc lướt
+       thấy câu nào sai thì sửa — nên câu phải cụ thể đủ để nhận ra là
+       sai hay đúng. */
+  function soanNhanXet(s) {
+    if (!s) return '';
+    var c = [];
+    var tile = s.cau ? Math.round(s.dung / s.cau * 100) : null;
+
+    /* ⚠⚠ HAI CÂU TỰ PHỦ NHẬN NHAU — bắt được trên số thật 22/09.
+       Em Trọng Bằng: buoi 0 · buoi_lop 3 · bai 7. Bản trước soạn ra:
+         "Tháng này con học 0/3 buổi. Con làm 7 bài trên lớp, đúng 58%."
+       Không có số nào sai, nhưng đọc lên thì vô lý, và chữ "TRÊN LỚP"
+       là sai hẳn: em làm bài mà máy không ghi nhận em có mặt buổi nào.
+       ⚠ Máy KHÔNG ĐOÁN hộ chuyện gì đã xảy ra (em học ở nhà? em vào lớp
+         muộn nên không đủ nửa buổi? thầy quên bấm?). Việc của máy là IM
+         phần ấy và KÊU cho thầy biết — thầy ở trong lớp, thầy nhớ. */
+    var KY = s.dot ? 'kỳ' : 'tháng', KY1 = s.dot ? 'Kỳ' : 'Tháng';   /* VA-BCSOI4-22-11 */   /* ==VA-BCDOT-22-10== */
+    var lech = (s.buoi === 0 && s.bai);
+    /* ==VA-BCNX-22-10== khuôn thầy duyệt 22/10: buổi + bài một câu · mạnh/yếu một câu, KHÔNG hứa
+       («thầy sẽ làm kỹ hơn» là lời hứa trên ảnh gửi phụ huynh) · lượt nhà = lượt qua nút «Ôn lại bài»
+       (nhãn -NHA — mở thẳng link bài ở nhà thì không đếm được) + lời ghi nhận, đứng cuối · nha = 0 thì im. */
+    var hoc = null;
+    if (s.buoi != null && s.buoi_lop && diemDanhDu(s) && !lech) {
+      hoc = s.buoi >= s.buoi_lop ? KY1 + ' này con đi học đủ ' + s.buoi + ' buổi'
+                                 : KY1 + ' này con học ' + s.buoi + '/' + s.buoi_lop + ' buổi';
+    }
+    /* ==VA-BCSOI2-21-11== khuôn ~3 câu (ChatGPT soi ảnh mẫu, thầy chuyển 21/11): NHẬN ĐỊNH + VIỆC TIẾP THEO, không nhắc lại số đã in trên ảnh.
+       Số buổi / số bài / tỉ lệ / từng nhóm bài tập đã có ở các ô phía trên. Chỗ dư dành cho «Mục tiêu» / «Phụ huynh giúp». */
+    var bt = s.bt, thieuBt = !!(bt && bt.dh_chua_xong > 0);
+    var knM = (s.ky_nang || []).filter(function (k) { return k.ten === s.manh; })[0], tiM = knM && knM.tong ? knM.dung / knM.tong : 0;   /* VA-BCSOI3-21-11 ngưỡng 75% */
+    /* ==VA-BCSOI4-22-11== câu mạnh nói rõ là bài MÁY CHẤM · thêm một câu VIỆC TIẾP THEO cụ thể (chỉ khi có bài đã đến hạn còn thiếu / dạng câu cần luyện) */
+    /* ==VA-BCKYNANG-22-11== có đủ dữ liệu kỹ năng → mạnh/yếu theo kỹ năng (chênh ≥ 5 điểm %); không thì giữ theo nhóm bài */
+    var k4 = (s.kn4 || []).filter(function (k) { return k.du; }).map(function (k) { return { ten: k.ten, ti: k.dung / k.tong }; });
+    k4.sort(function (a, b) { return b.ti - a.ti; });
+    if (k4.length >= 2 && k4[0].ti - k4[k4.length - 1].ti >= 0.05) {
+      c.push('Trong các bài máy chấm, con ' + (k4[0].ti >= 0.75 ? 'có kết quả tốt' : 'làm tốt hơn') + ' ở phần ' + k4[0].ten + '.');
+      c.push('Con cần luyện thêm phần ' + k4[k4.length - 1].ten + '.');
+    } else if (k4.length >= 2) {
+      c.push(KY1 + ' này kết quả các kỹ năng của con khá đều nhau.');
+    } else {
+    if (s.manh) c.push('Trong các bài máy chấm, con ' + (tiM >= 0.75 ? 'có kết quả tốt' : 'làm tốt hơn') + ' ở nhóm bài ' + s.manh + '.');
+    if (s.yeu) c.push('Con cần luyện thêm nhóm bài ' + s.yeu + '.');
+    }
+    if (s.nha) c.push('Thầy ghi nhận ' + s.nha + ' lượt con luyện qua nút «Ôn lại bài».');
+    /* ==VA-BCSOI5-22-11== xét ĐÚNG TỪNG BÀI đã đến hạn (bt.bai[].nhom === 'dh'), không ghép hai tập số khác nhau */
+    var viec = [], baiDH = (bt && Array.isArray(bt.bai) ? bt.bai : []).filter(function (b) { return b.nhom === 'dh'; });
+    /* VA-BCNHO-22-11 ③ nêu tên bài (tối đa 2) để phụ huynh biết bài nào */
+    function tenBai(k) { var t = baiDH.filter(function (b) { return b[k] === true; }).map(function (b) {
+        return String(b.bai || '').replace(/^A[12](LS|RW)C(\d+)L(\d+).*$/, '$1 Ch$2 L$3'); }).filter(Boolean);
+      return t.length ? ' (' + t.slice(0, 2).join(', ') + (t.length > 2 ? '…' : '') + ')' : ''; }
+    if (baiDH.some(function (b) { return b.thieu_viet === true; })) viec.push('hoàn thành bài viết đã đến hạn' + tenBai('thieu_viet'));
+    if (baiDH.some(function (b) { return b.thieu_noi === true; })) viec.push('hoàn thành bài nói đã đến hạn' + tenBai('thieu_noi'));
+    if (thieuBt && !viec.length) viec.push('hoàn thành phần bài tập đã đến hạn còn thiếu');
+    if (s.cau_sai) viec.push(s.cau_sai.con_sai > 0 ? 'làm lại các câu ' + String(s.cau_sai.ten).toLowerCase() + ' còn sai'
+                                                  : 'ôn lại nhóm câu ' + String(s.cau_sai.ten).toLowerCase() + ' từng làm sai ở lần làm đầu');
+    if (viec.length) c.push(KY1 + ' tới, con ưu tiên ' + viec.join(' và ') + '.');
+    if (!c.length && (s.ky_nang || []).length >= 2) c.push(KY1 + ' này kết quả các nhóm bài của con khá đều nhau.');   /* VA-BCSOI3-21-11 */
+    if (!c.length && hoc) c.push(hoc + '.');
+    return c.join(' ');
+  }
+
+  /* ══ SOI SỐ MÂU THUẪN — CHO THẦY ĐỌC, KHÔNG VẼ LÊN ẢNH ═════════════
+     ==VA-SOINGHI-21-09==
+
+     ⚠ SINH RA TỪ MỘT SỐ THẬT, 21/09. Lần gọi hàm đầu tiên trên dữ liệu
+       thật trả về:
+           "buoi": null        ← con đi học mấy buổi: chưa có dữ liệu
+           "buoi_lop": 2       ← lớp đã dạy 2 buổi trong tháng
+       Lớp học hai buổi mà không buổi nào có mặt em, trong khi cùng
+       tháng ấy em nộp 18 bài. Một trong hai số phải sai.
+
+     ⚠ LUẬT "THIẾU SỐ THÌ GHI CHƯA CÓ DỮ LIỆU" LÀ ĐÚNG, NHƯNG CHƯA ĐỦ.
+       Nó giữ cho trang không BỊA, nhưng không giữ cho trang khỏi IM
+       LẶNG đúng lúc cần nói. Với phụ huynh, "chưa có dữ liệu" về việc
+       con đi học đọc y hệt "con không đi học" — tức là trang sai về
+       phía ĐỔ LỖI CHO ĐỨA TRẺ, và không ai nghi vì nó trông giống hệt
+       một tháng lớp chưa khai giảng.
+
+     → Nên chỗ chặn đặt ở ĐÂY, trước lúc thầy bấm tải ảnh, và nói với
+       THẦY chứ không vẽ lên ảnh. Phụ huynh không cần biết bảng nào
+       trong máy chủ đang lệch; thầy thì cần biết trước khi gửi.
+
+     ⚠ CHỈ CẢNH BÁO, KHÔNG TỰ SỬA SỐ. Đoán một con số rồi vẽ lên ảnh
+       gửi phụ huynh là thứ tệ hơn cả việc để trống. */
+  /* ⚠ ĐIỂM DANH CÓ ĐỦ ĐỂ ĐƯA VÀO BÁO CÁO KHÔNG — khai MỘT chỗ.
+     ==VA-DIEMDANHDU-21-09==
+     Số đo PA-26071 (21/09): lớp DẠY 4 buổi · cả bảng buoi_hoc có 13
+     dòng cho 8 em → điểm danh mới bấm chừng MỘT buổi.
+     Lấy `buoi / buoi_lop` trong tình cảnh ấy thì em đi đủ cả 4 buổi vẫn
+     hiện "con học 1/4 buổi": tử số đếm buổi thầy KỊP BẤM, mẫu số đếm
+     buổi lớp ĐÃ DẠY. Hai thước khác nhau đặt cạnh nhau thành một lời
+     buộc tội, gửi thẳng vào Zalo phụ huynh.
+     → Thiếu một ô còn hơn một ô vu oan.
+     ⚠ Ba nơi phải hỏi hàm này: ô số lớn · dòng nhận xét · lời cảnh báo.
+       Hai nơi hỏi mà một nơi quên là ảnh vẫn mang con số ấy đi. */
+  function diemDanhDu(s) {
+    if (!s || s.mau) return true;              /* bản mẫu: số do mình đặt */
+    if (!s.buoi_lop) return false;             /* lớp chưa bấm ▶ buổi nào */
+    /* ⚠ THẦY CHỐT 21/09: "Buổi đã học" suy từ BÀI NỘP, không từ điểm
+       danh tay. Cách ấy lấy tử số và mẫu số từ CÙNG MỘT nguồn (ngày
+       lớp có buổi dạy), nên hai vế không bao giờ lệch thước — và hàm
+       gác này không còn phải so hai con số nữa.
+       Thầy quên bấm ▶ một buổi thì buổi ấy rơi khỏi CẢ HAI vế: báo cáo
+       ghi "3/3" thay vì "3/4" — thiếu, nhưng không bao giờ vu oan.
+
+       ⚠ TRANG MỚI + HÀM SQL CŨ là chuyện sẽ xảy ra, không phải giả
+         định: thầy bấm ĐƯA WEB LÊN trước khi chạy lại SQL 98. Hàm cũ
+         không có `buoi_cach`, và con số `buoi` nó trả về được tính
+         bằng THƯỚC CŨ (điểm danh tay) — vẽ nó lên ảnh là vẽ đúng cái
+         số đã quyết định bỏ. Nên giấu, và nói rõ vì sao. */
+    /* ⚠ 22/09: đổi sang 'buoi_da_hoc'. Hàm nay GỌI VÀO `buoi_da_hoc`
+       của nhà thay vì tự suy — hàm ấy có ngưỡng 30 phút (sáu lần bấm ▶
+       thử sáng thứ Hai rơi hết), trụ chống "em ôn ở nhà", và hai nút vá
+       tay của thầy làm tiếng nói cuối cùng.
+       ⚠ Vẫn nhận 'bai_nop' là KHÔNG được: bản ấy cho ra "1/4" cho một em
+         đi đủ buổi, và nhận nó là vẽ đúng con số đã quyết định bỏ. */
+    return s.buoi_cach === 'buoi_da_hoc';
+  }
+
+  function soiNghi(s) {
+    if (!s || s.mau) return '';
+    var n = [];
+    /* ⚠ SỬA 21/09, NGAY SAU KHI DỰNG XONG. Bản đầu kêu khi `buoi` trống
+       mà `buoi_lop` > 0. Thầy nói một câu làm lộ lỗi: "lớp của tôi chưa
+       khai giảng nhé." — Lớp chưa khai giảng thì `buoi` trống là câu
+       trả lời ĐÚNG, không phải mâu thuẫn; bản ấy sẽ kêu cho MỌI em,
+       MỌI tháng cho tới ngày khai giảng.
+       ⚠ Đó đúng cái bẫy tôi vừa viết phép bẻ ⑭ để chống: kêu quanh năm
+         thì thầy đọc lướt, và lần kêu THẬT cũng trôi luôn. Viết xong
+         phép bẻ rồi vẫn tự rơi vào — biết luật không đủ, phép bẻ phải
+         CHẠY.
+
+       ⚠ 22/09: `buoi` nay đến từ `buoi_da_hoc`, hàm của nhà — nó tự lo
+         chuyện "buổi nào có thật" (ngưỡng 30 phút, trụ chống ôn ở nhà,
+         hai nút vá tay của thầy). Nên soiNghi chỉ còn canh HAI việc:
+           ① hàm trên máy chủ còn bản cũ  → giấu ô, nói rõ vì sao
+           ② thầy bấm ▶ nhiều ngày hơn số ngày tính được → nhắc xem lại
+         Hai trường `buoi_lop_co` · `buoi_lop_diem` vẫn được hàm trả về
+         nhưng nay chỉ để THAM KHẢO (chúng đọc `buoi_hoc`, tức điểm danh
+         tay) — đừng quyết định gì theo chúng. */
+    /* ⚠ ĐẶT TRƯỚC MỌI CẢNH BÁO KHÁC. Các cảnh báo kia nói về sổ sách;
+       cảnh báo này nói về MỘT ĐỨA TRẺ đã làm bài mà bị ghi là không có
+       mặt buổi nào. Thứ tự ở đây là thứ tự đáng lo, không phải thứ tự
+       viết ra. */
+    if (s.buoi === 0 && s.bai)
+      n.push('em làm ' + s.bai + ' bài trong tháng nhưng KHÔNG buổi nào ' +
+             'ghi nhận em có mặt (lớp có ' + s.buoi_lop + ' buổi) — câu về ' +
+             'số buổi đã được BỎ khỏi nhận xét. Nếu em có đi học thì thầy ' +
+             'bấm "✓ Tính buổi này" trong Quản Lý Lớp rồi lấy lại số');
+    else if (s.buoi_cach !== 'buoi_da_hoc')
+      n.push('hàm trên máy chủ còn là bản CŨ (' +
+             (s.buoi_cach || 'không rõ') + ') — ô "Buổi đã học" đã được ' +
+             'GIẤU đi cho chắc; chạy lại SQL 98 rồi lấy lại số');
+    /* ⚠ NGÀY BẤM ▶ NHIỀU HƠN NGÀY CÓ NGƯỜI LÀM BÀI. Hàm đã loại những
+       ngày ấy khỏi CẢ hai vế nên con số gửi đi vẫn đúng — nhưng thầy
+       cần biết, vì nó thường có nghĩa là ▶ bị bấm thử, hoặc một buổi
+       dạy thật mà cả lớp không nộp gì. Cả hai đều đáng xem lại.
+       ⚠ Nói với THẦY, không vẽ lên ảnh: phụ huynh không cần biết bảng
+         nào trong máy chủ đang lệch. */
+    else if (s.buoi_bam != null && s.buoi_lop != null
+             && s.buoi_bam > s.buoi_lop)
+      n.push('thầy bấm ▶ ' + s.buoi_bam + ' ngày nhưng chỉ ' + s.buoi_lop +
+             ' ngày có em nào làm bài — ' + (s.buoi_bam - s.buoi_lop) +
+             ' ngày kia đã được BỎ khỏi cả tử số lẫn mẫu số (số gửi đi ' +
+             'vẫn đúng), nhưng thầy xem lại xem có bấm ▶ nhầm không');
+    else if (!s.buoi_lop && s.bai)
+      n.push('em có ' + s.bai + ' bài trong tháng nhưng lớp chưa bấm ▶ ' +
+             'buổi nào — ô "Buổi đã học" để trống vì chưa biết lớp dạy mấy buổi');
+    if (s.buoi != null && s.buoi_lop && s.buoi > s.buoi_lop)
+      n.push('em đi học ' + s.buoi + ' buổi, nhiều hơn số buổi lớp dạy (' + s.buoi_lop + ')');
+    if (s.cau && s.dung != null && s.dung > s.cau)
+      n.push('số câu đúng (' + s.dung + ') lớn hơn tổng số câu (' + s.cau + ')');
+    if (!n.length) return '';
+    return '⚠ SỐ LIỆU CÓ CHỖ LỆCH — xem lại trước khi gửi: ' + n.join(' · ')
+         + '. (Ảnh vẫn vẽ được, nhưng đừng gửi khi chưa rõ vì sao.)';
+  }
+
+  /* ══ VẼ ẢNH ════════════════════════════════════════════════════════ */
+  var W_ = 1080, H_ = 1920;
+
+  function chuVua(x, t, max, co, dam) {
+    /* thu cỡ chữ cho vừa bề ngang — tên em có thể dài, và cắt cụt một
+       cái tên là thứ phụ huynh nhận ra ngay */
+    var c = co;
+    do { x.font = (dam ? '700 ' : '') + c + 'px system-ui, "Segoe UI", sans-serif'; c -= 2; }
+    while (x.measureText(t).width > max && c > 16);
+  }
+
+  /* ==VA-BCVUA-21-11== chiaDong: tách theo Enter của ô gõ TRƯỚC, rồi mới ngắt chữ theo bề ngang (trước: Enter bị nuốt) */
+  function chiaDong(x, t, max) {
+    var ra = [];
+    String(t == null ? '' : t).replace(/\r/g, '').split('\n').forEach(function (doan) {
+      var tu = doan.split(' '), d = '';
+      for (var i = 0; i < tu.length; i++) {
+        var thu = d ? d + ' ' + tu[i] : tu[i];
+        if (x.measureText(thu).width > max && d) { ra.push(d); d = tu[i]; } else d = thu;
+        while (x.measureText(d).width > max && d.length > 1) {   /* VA-BCSOI1-21-11 chữ dài không dấu cách: ngắt theo ký tự */
+          var k2 = d.length - 1; while (k2 > 1 && x.measureText(d.slice(0, k2)).width > max) k2--;
+          ra.push(d.slice(0, k2)); d = d.slice(k2);
+        }
+      }
+      ra.push(d);
+    });
+    return ra;
+  }
+  function xuong(x, t, X, Y, max, cao) {
+    var y = Y;
+    chiaDong(x, t, max).forEach(function (d) { if (d) x.fillText(d, X, y); y += cao; });
+    return y;
+  }
+
+  function ve(s) {
+    var cv = E('tranh'), x = cv.getContext('2d');
+    W.__bcTran = false;   /* VA-BCSOI1-21-11 */
+    W.__bcTrang = 1; if (E('tranh2')) E('tranh2').style.display = 'none';   /* VA-BCHAIANH-21-11 ảnh 2/2 của lượt trước không được nằm lại */
+    x.fillStyle = '#0f1b2d'; x.fillRect(0, 0, W_, H_);
+
+    /* dải trên */
+    x.fillStyle = '#16263f'; x.fillRect(0, 0, W_, 250);
+    x.fillStyle = '#f8c95c';
+    x.font = '700 34px system-ui, "Segoe UI", sans-serif';
+    x.fillText('BÁO CÁO HỌC TẬP', 64, 96);
+    x.fillStyle = '#eaf1fb';
+    var th = (s && s.thang) || E('thang').value || '';
+    var tt = (s && s.dot) ? nhanDot(s) : th ? ('Tháng ' + th.slice(5) + '/' + th.slice(0, 4)) : 'Tháng —';   /* VA-BCDOT */
+    x.font = '600 30px system-ui, "Segoe UI", sans-serif';
+    x.fillText(tt, 64, 146);
+    x.fillStyle = '#9fb3cd'; x.font = '24px system-ui, "Segoe UI", sans-serif';
+    x.fillText('thaycong.com', 64, 196);
+
+    if (!s) {
+      x.fillStyle = '#9fb3cd'; x.font = '30px system-ui';
+      x.fillText('Chưa có số liệu — bấm “Lấy số liệu” hoặc “Xem thử”.', 64, 420);
+      return;
+    }
+
+    /* ⚠ DẤU "SỐ MẪU" phải to và không tắt được. Một bản mẫu gửi nhầm cho
+       phụ huynh là mất niềm tin bằng nhiều tháng làm đúng. */
+    if (s.mau) {
+      x.save(); x.translate(W_ / 2, H_ / 2); x.rotate(-Math.PI / 9);
+      x.fillStyle = 'rgba(255,143,143,.18)';
+      x.font = '700 150px system-ui'; x.textAlign = 'center';
+      x.fillText('SỐ MẪU', 0, 0); x.restore(); x.textAlign = 'left';
+    }
+
+    /* tên em */
+    chuVua(x, s.ten || '—', 900, 56, true);
+    x.fillStyle = '#eaf1fb'; x.fillText(s.ten || '—', 64, 330);
+    x.fillStyle = '#9fb3cd'; x.font = '26px system-ui';
+    x.fillText('Lớp ' + (s.lop || '—'), 64, 374);
+
+    /* bốn số lớn */
+    var KYT = s.dot ? 'kỳ trước' : 'tháng trước';   /* VA-BCSOI4-22-11 */   /* VA-BCBUOC1-21-11 */
+    function soTiLe(s) { if (!s.cau || !s.truoc || s.truoc.ti_le == null) return '';
+      var a = Math.round(s.dung / s.cau * 100), b = Math.round(s.truoc.ti_le * 100), d = a - b;
+      return d === 0 ? KYT + ' ' + b + '% · giữ nguyên' : KYT + ' ' + b + '% → ' + a + '%'; }   /* VA-BCNHO-22-11 ① */   /* VA-BCVUA-21-11 (thầy: «74% → 82%»; trước VA-BCBUOC1B «tăng 8%» dễ hiểu nhầm) */
+    var o = [
+      ['Buổi đã học', !diemDanhDu(s) ? null
+                      : s.buoi == null ? null
+                      : (s.buoi + (s.buoi_lop ? '/' + s.buoi_lop : ''))],
+      ['Bài có kết quả được ghi nhận', s.bai == null ? null : s.bai + (s.buoi_lop && s.bai <= s.buoi_lop ? '/' + s.buoi_lop : '') + ' bài',   /* VA-BCNHO-22-11 ② */ s.truoc && s.truoc.bai != null ? KYT + ': ' + s.truoc.bai + ' bài' : ''],   /* VA-BCBUOC1-21-11 */
+      /* ==VA-BCBOTRONG-22-11== có tra_loi (SQL 390) → ô nói rõ đếm PHẦN CHÍNH trong giờ, câu bỏ trống tính sai */
+      (function () {
+        var co = s.dot && typeof s.tra_loi === 'number' && s.cau, bo = co ? Math.max(0, s.cau - s.tra_loi) : 0;
+        var phu = !co || bo === 0 ? soTiLe(s)
+          : 'bỏ trống ' + bo + '/' + s.cau + ' câu' + (s.truoc && s.truoc.ti_le != null ? ' · ' + KYT + ' ' + Math.round(s.truoc.ti_le * 100) + '%' : '');
+        return [co ? 'Phần chính làm đúng trong giờ' : 'Tỉ lệ đúng (lần làm gần nhất)', s.cau ? Math.round(s.dung / s.cau * 100) + '%' : null, phu];
+      })(),
+      ['Ôn qua nút «Ôn lại bài»', s.nha == null ? null : s.nha + ' lượt']   /* VA-BCHAIANH-21-11 (thầy đổi nhãn 21/11) */
+    ];
+    var X0 = 64, Y0 = 430, w = 226, h = 150, g = 18;   /* VA-BCGON-21-11 168 → 150 */
+    o.forEach(function (it, i) {
+      var X = X0 + i % 2 * (w * 2 + g) / 1, Y = Y0;
+      X = X0 + (i % 2) * (476 + g); Y = Y0 + Math.floor(i / 2) * (h + g);
+      x.fillStyle = '#16263f'; x.beginPath();
+      x.roundRect(X, Y, 476, h, 16); x.fill();
+      x.strokeStyle = '#2b3f5e'; x.lineWidth = 2; x.stroke();
+      x.fillStyle = '#9fb3cd'; x.font = '24px system-ui';
+      x.fillText(it[0], X + 26, Y + 44);
+      if (it[1] == null) {
+        x.fillStyle = '#9fb3cd'; x.font = '26px system-ui';
+        x.fillText('chưa có dữ liệu', X + 26, Y + 100);
+      } else {
+        x.fillStyle = '#f8c95c'; x.font = '700 62px system-ui';
+        x.fillText(String(it[1]), X + 26, Y + 108);
+        if (it[2]) { x.fillStyle = '#9fb3cd'; x.font = '22px system-ui'; x.fillText(it[2], X + 26, Y + 136); }   /* VA-BCBUOC1-21-11 so với kỳ trước */
+      }
+    });
+
+    /* thanh theo kỹ năng */
+    var Y = Y0 + 2 * (h + g) + 54;
+    x.fillStyle = '#eaf1fb'; x.font = '700 32px system-ui';
+    x.fillText(s.kn4 ? 'Kết quả theo kỹ năng · đúng ngay lần đầu' : 'Kết quả theo nhóm bài', 64, Y);   /* VA-BCKYNANG2-22-11 */ Y += 28;   /* VA-BCSOI2-21-11 · VA-BCKYNANG-22-11 */
+    var kn = s.kn4 || s.ky_nang || [];
+    if (!kn.length) {
+      x.fillStyle = '#9fb3cd'; x.font = '26px system-ui';
+      x.fillText('chưa có dữ liệu', 64, Y + 40); Y += 80;
+    } else kn.forEach(function (k) {
+      Y += 56;
+      var ti = k.tong ? k.dung / k.tong : 0;
+      x.fillStyle = '#eaf1fb'; x.font = '26px system-ui';
+      x.fillText(k.ten, 64, Y);
+      x.fillStyle = '#9fb3cd'; x.font = '24px system-ui';
+      if (k.du === false) {   /* VA-BCKYNANG-22-11 chưa đủ câu: chữ, không thanh màu */
+        var nh0 = k.tong ? 'chưa đủ dữ liệu (' + k.tong + ' câu)' : 'chưa có câu trong kỳ';
+        x.fillText(nh0, 952 - x.measureText(nh0).width, Y);
+        x.fillStyle = '#20324f'; x.beginPath(); x.roundRect(64, Y + 14, 952, 18, 9); x.fill(); Y += 26; return;
+      }
+      var nhan = k.dung + '/' + k.tong + (k.tong ? ' · ' + Math.round(ti * 100) + '%' : '');   /* VA-BCBUOC1-21-11 */
+      x.fillText(nhan, 952 - x.measureText(nhan).width + 0, Y);
+      x.fillStyle = '#20324f'; x.beginPath(); x.roundRect(64, Y + 14, 952, 18, 9); x.fill();
+      x.fillStyle = ti >= .8 ? '#5ad1a0' : (ti >= .6 ? '#f8c95c' : '#ff8f8f');
+      x.beginPath(); x.roundRect(64, Y + 14, Math.max(12, 952 * ti), 18, 9); x.fill();
+      Y += 26;
+    });
+
+    /* ==VA-BCBTVN-21-11== BÀI TẬP VỀ NHÀ của đợt (SQL 370 bao_cao_dot_bt). Chỉ vẽ khi có ≥ 1 bài được giao — lớp không có hệ bài tập
+       (Phát Âm) hoặc hàm chưa chạy thì BỎ hẳn mục, không ghi «0 bài» (đọc lên thành «con không làm bài nào»). */
+    var canhBt = '', bt = s.bt;   /* ==VA-BCSOI1-21-11== chia theo HẠN THẬT (SQL 372) — các nhóm cộng lại = tong */
+    if (bt && bt.tong > 0) {
+      Y += 64;
+      x.fillStyle = '#eaf1fb'; x.font = '700 30px system-ui';
+      x.fillText('Bài tập về nhà · ' + bt.tong + ' bài giao trong ' + (s.dot ? 'kỳ báo cáo' : th ? 'tháng ' + (+th.slice(5)) : 'kỳ này'), 64, Y);   /* VA-BCSOI2-21-11 */
+      var PH = [['Đúng hạn', bt.dh_dung, '#5ad1a0'], ['Hoàn thành muộn', bt.dh_tre, '#f8c95c'], ['Còn cần hoàn thành', bt.dh_chua_xong, '#ff8f8f'],
+                ['Chưa đến hạn', bt.chua_den_han, '#7d8fab'], ['Chưa rõ hạn', bt.khong_ro_han, '#4a5b76']]
+               .filter(function (p) { return p[1] > 0; });
+      Y += 22;
+      x.save(); x.beginPath(); x.roundRect(64, Y, 952, 18, 9); x.clip();
+      x.fillStyle = '#20324f'; x.fillRect(64, Y, 952, 18);
+      var bx = 64; PH.forEach(function (p) { var bw = 952 * p[1] / bt.tong; x.fillStyle = p[2]; x.fillRect(bx, Y, bw, 18); bx += bw; });
+      x.restore();
+      Y += 18 + 38;
+      var lx = 64; x.font = '23px system-ui';
+      PH.forEach(function (p) {
+        var t = p[0] + ' ' + p[1], bw = 26 + x.measureText(t).width + 34;
+        if (lx + bw > 1016 && lx > 64) { lx = 64; Y += 36; }
+        x.fillStyle = p[2]; x.beginPath(); x.arc(lx + 9, Y - 9, 9, 0, 2 * Math.PI); x.fill();
+        x.fillStyle = '#eaf1fb'; x.fillText(t, lx + 26, Y); lx += bw;
+      });
+      /* ==VA-BCSOI2-21-11== dòng phụ: HAI dòng cỡ 24 (trước: một dòng 22 dài) — «Extra» viết rõ cho phụ huynh */
+      var phu1 = [], phu2 = [];
+      var phu0 = [];   /* ==VA-BCBUOC3-21-11== bài nói / bài viết về nhà: chỉ số bài đã nộp (thầy: chưa cần điểm) */
+      if (bt.noi_tong) phu0.push('Bài nói đạt yêu cầu nộp: ' + bt.noi_xong + '/' + bt.noi_tong);   /* VA-BCSOI5-22-11 xong = đủ yêu cầu của luật bài tập, không chỉ «có gửi» */
+      if (bt.viet_tong) phu0.push('Bài viết đạt yêu cầu nộp: ' + bt.viet_xong + '/' + bt.viet_tong);
+      if (bt.ex_tong) phu1.push('Bài bổ sung (Extra): đã làm ' + bt.ex_xong + '/' + bt.ex_tong + ' câu');
+      if (bt.gia_han) phu1.push(bt.gia_han + ' bài được gia hạn');
+      if (bt.xong_som) phu1.push(bt.xong_som + ' bài chưa đến hạn con đã xong');
+      if (bt.truoc && bt.truoc.dh) phu2.push(KYT.charAt(0).toUpperCase() + KYT.slice(1) + ': đúng hạn ' + bt.truoc.dh_dung + '/' + bt.truoc.dh + ' bài');
+      if (bt.dh < bt.tong) phu2.unshift('Đã đến hạn ' + bt.dh + '/' + bt.tong + ' bài');   /* VA-BCSOI3-21-11 «Đúng hạn N» là trên số bài ĐÃ đến hạn */
+      var tl = bt.tinh_luc ? new Date(new Date(bt.tinh_luc).getTime() + 7 * 3600e3) : null;   /* giờ VN, không theo máy */
+      var tn = bt.tinh_ngay || (tl && !isNaN(tl) ? tl.getUTCDate() + '/' + (tl.getUTCMonth() + 1) : '');
+      if (tn) phu2.push('Tình trạng đến ' + String(tn).replace(/^0/, '').replace('/0', '/'));
+      x.fillStyle = '#b6c6dc'; x.font = '24px system-ui';
+      [].forEach(function (ph_) {   /* VA-BCBUOC3-21-11 · VA-BCGONANH-22-11 dòng phụ chuyển sang tin nhắn (chiTietTin) — ảnh chỉ giữ thanh + chú thích */
+        var dong = '';
+        ph_.forEach(function (p) { var thu = dong ? dong + ' · ' + p : p;
+          if (dong && x.measureText(thu).width > 952) { Y += 38; x.fillText(dong, 64, Y); dong = p; } else dong = thu; });
+        if (dong) { Y += 38; x.fillText(dong, 64, Y); }
+      });
+    }
+    if (bt && bt.tong > 0) Y += 28;   /* VA-BCDOTCHON-22-11 chú thích không dính khung nhận xét */
+    W.__bcBt = bt && bt.tong > 0 ? Y : null;   /* đáy mục bài tập — bài kiểm đọc */
+    /* ==VA-BCDONGPHU-21-11== DÒNG CHI TIẾT (VA-BCBUOC4 học bổng · VA-BCBUOC5 việc ở nhà + dạng câu): vừa ảnh 1 (còn chỗ cho ≥ 1 khung chữ 1 dòng)
+       thì vẽ ở ảnh 1; không thì cả nhóm sang ĐẦU ảnh 2/2. Học bổng KHÔNG ghi tiền (thầy: chưa trừ cho tới khoá sau). */
+    var DONG = [], DONG2 = [], hb = s.hb, nh = s.nha2, pn = [];   /* ==VA-BCSOI5-22-11== chữ rõ nghĩa + xuống dòng theo bề ngang TRƯỚC khi chia ảnh */
+    if (hb && hb.diem > 0)
+      DONG.push(['hb', 'Học bổng hiện tại: ' + hb.diem + ' điểm tích luỹ' + (hb.thang ? ' · riêng tháng ' + hb.ten_thang + ': +' + hb.thang : '') + ' · trừ học phí khóa sau', '#f8c95c']);
+    if (nh) {
+      if (nh.game_luot > 0) pn.push('game từ vựng ' + nh.game_luot + ' lượt' + (nh.game_tu ? ' (' + nh.game_tu + ' từ khác nhau)' : ''));
+      if (nh.vo_bai > 0) pn.push('gửi ảnh vở ' + nh.vo_bai + ' bài');
+      if (nh.pod_phut > 0) pn.push('podcast ' + nh.pod_phut + ' phút'); else if (nh.pod_giay > 0) pn.push('podcast dưới 1 phút');
+    }
+    if (pn.length) DONG.push(['nha', 'Luyện tập ghi nhận trong kỳ: ' + pn.join(' · '), '#b6c6dc']);
+    if (s.cau_sai) DONG.push(['cau', 'Cần luyện thêm: câu ' + String(s.cau_sai.ten).toLowerCase() + ' — làm lần đầu sai ' + s.cau_sai.sai + '/' + s.cau_sai.tong + ' câu', '#ffcf7a']);
+    x.font = '24px system-ui';
+    DONG.forEach(function (d) { d[3] = chiaDong(x, d[1], 952); });
+    var soDong = DONG.reduce(function (a, d) { return a + d[3].length; }, 0);
+    if (soDong && Y + soDong * 40 + 56 - 44 + 34 + 76 > H_ - 170) { DONG2 = DONG; DONG = []; }
+    DONG = []; DONG2 = [];   /* VA-BCGONANH-22-11 học bổng · luyện tập · dạng câu → tin nhắn (chiTietTin) */
+    W.__bcHb = null; W.__bcNha = null;
+    DONG.forEach(function (d) { x.fillStyle = d[2]; d[3].forEach(function (l) { Y += 40; x.fillText(l, 64, Y); }); if (d[0] === 'hb') W.__bcHb = Y; else W.__bcNha = Y; });
+
+
+    /* nhận xét của thầy */
+    Y += 56;   /* VA-BCGON-21-11 72 → 56 */
+    /* ==VA-BCVUA-21-11== các khung chữ (nhận xét · mục tiêu · phụ huynh giúp): TÍNH CHỖ TRƯỚC KHI VẼ — đáy khung cuối không được quá
+       H_-170 (chân trang bắt đầu ~H_-160). Thử cỡ 27/42 → 25/38 → 23/34 → 21/31; vẫn thiếu thì cắt dòng (khung dài nhất trước) +
+       cảnh báo cạnh nút Tải ảnh. Phép tính đọc Y hiện tại → bước sau thêm dòng phía trên thì chỗ tự co, không đè chân trang. */
+    /* ==VA-BCHAIANH-21-11== các khung chữ (nhận xét · mục tiêu · phụ huynh giúp) — GỌN MỘT ẢNH, cần mới thêm ảnh 2/2:
+       ① thử cỡ 27/42 → 25/38 → 23/34 trên ảnh 1 (không xuống 21: điện thoại còn ~7 px)
+       ② không vừa → khung CUỐI sang ảnh 2/2 (phụ huynh giúp → mục tiêu → nhận xét), lặp tới khi phần còn lại vừa ảnh 1
+       ③ ảnh 2 vẫn không vừa → cắt dòng (khung dài nhất trước) + cảnh báo. Chữ của mọi khung luôn có trong tin nhắn 📝. */
+    var mt = (E('mt') && E('mt').value || '').trim(), ph = (E('ph') && E('ph').value || '').trim();
+    var cac = [['Thầy nhận xét', String(E('nx').value || '').trim() || '—', '#f8c95c']];
+    if (mt) cac.push(['🎯 Mục tiêu ' + (s.dot ? 'kỳ' : 'tháng') + ' sau', mt, '#5ad1a0']);
+    if (ph) cac.push(['🤝 Phụ huynh có thể giúp', ph, '#9fd0ff']);
+    var DAY = H_ - 170, CO = [[27, 42], [25, 38], [23, 34]], nhap = D.createElement('canvas').getContext('2d');
+    function dongCua(t, co) { nhap.font = co + 'px system-ui'; return chiaDong(nhap, t, 888); }
+    function cao(ds, c) { return ds.reduce(function (a, d) { return a + d.length * c + 76; }, 0) + 16 * (ds.length - 1); }   /* VA-BCGON-21-11 đệm 92 → 76 · cách 24 → 16 */
+    function chonCo(hs, Y0) {
+      for (var ci = 0; ci < CO.length; ci++) {
+        var ds = hs.map(function (h) { return dongCua(h[1], CO[ci][0]); });
+        if (Y0 - 44 + cao(ds, CO[ci][1]) <= DAY) return { co: CO[ci], ds: ds };
+      }
+      return null;
+    }
+    function catChoVua(hs, Y0) {   /* cỡ nhỏ nhất vẫn thiếu → cắt dòng khung dài nhất tới khi vừa */
+      var co = CO[CO.length - 1], ds = hs.map(function (h) { return dongCua(h[1], co[0]); }), bot = 0;
+      while (Y0 - 44 + cao(ds, co[1]) > DAY) {
+        var k = 0; ds.forEach(function (d, i) { if (d.length > ds[k].length) k = i; });
+        if (ds[k].length <= 1) break;
+        ds[k].pop(); ds[k][ds[k].length - 1] = ds[k][ds[k].length - 1].replace(/\s*…?$/, '') + ' …'; bot++;
+        while (nhap.measureText(ds[k][ds[k].length - 1]).width > 888 && ds[k][ds[k].length - 1].length > 2)
+          ds[k][ds[k].length - 1] = ds[k][ds[k].length - 1].slice(0, -3) + ' …';
+      }
+      return { co: co, ds: ds, bot: bot };
+    }
+    function veHop(xx, hs, k, Y0) {
+      hs.forEach(function (h, i) {
+        var hc = k.ds[i].length * k.co[1] + 76;
+        xx.fillStyle = '#16263f'; xx.beginPath(); xx.roundRect(64, Y0 - 44, 952, hc, 18); xx.fill();
+        xx.strokeStyle = '#2b3f5e'; xx.lineWidth = 2; xx.stroke();
+        xx.fillStyle = h[2]; xx.font = '700 30px system-ui'; xx.fillText(h[0], 96, Y0 + 4);
+        xx.fillStyle = '#eaf1fb'; xx.font = k.co[0] + 'px system-ui';
+        k.ds[i].forEach(function (d, j) { xx.fillText(d, 96, Y0 + 50 + j * k.co[1]); });
+        Y0 += hc + 16;
+      });
+      return Y0;
+    }
+    var tr1 = cac.slice(), tr2 = [], k1 = chonCo(tr1, Y), chiDuong = false;
+    while (!k1 && tr1.length) { tr2.unshift(tr1.pop()); k1 = tr1.length ? chonCo(tr1, Y) : null; }
+    var canh = '';
+    if (tr1.length) { Y = veHop(x, tr1, k1, Y); if (k1.co[0] < 27) canh = 'ℹ Chữ dài — ảnh đã tự thu nhỏ chữ (cỡ ' + k1.co[0] + ').'; }
+    else if (Y - 44 + 70 <= DAY) {   /* cả khung nhận xét cũng sang ảnh 2 → ảnh 1 ghi một dòng chỉ đường */
+      x.fillStyle = '#f8c95c'; x.font = '700 28px system-ui'; x.fillText('Nhận xét của thầy: xem ảnh 2/2', 64, Y); Y += 50; chiDuong = true;   /* VA-BCSOI3B-21-11 */
+    }
+    W.__bcDay = Y - 16 - 44;   /* đáy phần thân ảnh 1 — bài kiểm đọc */
+    W.__bcTrang = tr2.length || DONG2.length ? 2 : 1;
+    W.__bcTran = W.__bcDay > DAY || (!tr1.length && !chiDuong);   /* VA-BCSOI3-21-11 không còn chỗ cho dòng chỉ đường */
+    var cv2 = E('tranh2');
+    if (tr2.length || DONG2.length) {   /* VA-BCDONGPHU-21-11 */
+      if (!cv2) { cv2 = D.createElement('canvas'); cv2.id = 'tranh2'; cv2.width = W_; cv2.height = H_; cv2.style.marginTop = '12px';
+        cv.parentNode.insertBefore(cv2, cv.nextSibling); }
+      cv2.style.display = '';
+      var x2 = cv2.getContext('2d');
+      x2.fillStyle = '#0f1b2d'; x2.fillRect(0, 0, W_, H_);
+      x2.fillStyle = '#16263f'; x2.fillRect(0, 0, W_, 250);
+      x2.fillStyle = '#f8c95c'; x2.font = '700 34px system-ui, "Segoe UI", sans-serif'; x2.fillText('BÁO CÁO HỌC TẬP', 64, 96);
+      x2.fillStyle = '#eaf1fb'; x2.font = '600 30px system-ui, "Segoe UI", sans-serif'; x2.fillText(tt, 64, 146);
+      x2.fillStyle = '#9fb3cd'; x2.font = '24px system-ui, "Segoe UI", sans-serif'; x2.fillText('thaycong.com', 64, 196);
+      x2.fillStyle = '#f8c95c'; x2.font = '700 34px system-ui'; x2.fillText('2/2', W_ - 130, 96);
+      chuVua(x2, s.ten || '—', 900, 56, true); x2.fillStyle = '#eaf1fb'; x2.fillText(s.ten || '—', 64, 330);
+      x2.fillStyle = '#9fb3cd'; x2.font = '26px system-ui'; x2.fillText('Lớp ' + (s.lop || '—'), 64, 374);
+      if (s.mau) { x2.save(); x2.translate(W_ / 2, H_ / 2); x2.rotate(-Math.PI / 9); x2.fillStyle = 'rgba(255,143,143,.18)';
+        x2.font = '700 150px system-ui'; x2.textAlign = 'center'; x2.fillText('SỐ MẪU', 0, 0); x2.restore(); x2.textAlign = 'left'; }
+      var Y2 = 440; x2.font = '24px system-ui';   /* VA-BCDONGPHU-21-11 dòng chi tiết dời sang đứng đầu ảnh 2 */
+      DONG2.forEach(function (d) { x2.fillStyle = d[2]; (d[3] || [d[1]]).forEach(function (l) { x2.fillText(l, 64, Y2); Y2 += 40; }); Y2 += 4; });   /* VA-BCSOI5-22-11 */
+      Y2 += DONG2.length ? 50 : 30;
+      var k2 = chonCo(tr2, Y2);
+      if (!k2) { k2 = catChoVua(tr2, Y2); canh = '⚠ Chữ dài quá khung ảnh 2/2 — đã CẮT ' + k2.bot + ' dòng. Rút gọn nhận xét / mục tiêu rồi bấm Vẽ lại ảnh trước khi gửi.'; }
+      Y2 = veHop(x2, tr2, k2, Y2);
+      W.__bcDay2 = Y2 - 16 - 44;
+      x2.fillStyle = '#9fb3cd'; x2.font = '23px system-ui';
+      var ng2 = new Date();
+      x2.fillText('Báo cáo lập ngày ' + ng2.getDate() + '/' + (ng2.getMonth() + 1) + '/' + ng2.getFullYear(), 64, H_ - 96);
+      x2.fillText('Xem chi tiết từng bài ở link tiến bộ riêng thầy đã gửi', 64, H_ - 56);
+      x.fillStyle = '#f8c95c'; x.font = '700 34px system-ui'; x.fillText('1/2', W_ - 130, 96);
+      canh = ['📄 Báo cáo dài nên thành 2 ảnh (1/2 · 2/2) — nhớ gửi CẢ HAI. Ảnh 2: ' + (DONG2.length ? ['các dòng học bổng / ở nhà / dạng câu'] : []).concat(tr2.map(function (h) { return '«' + h[0] + '»'; })).join(', ') + '.', canh].filter(Boolean).join(' ');
+    } else { W.__bcDay2 = null; if (cv2) cv2.style.display = 'none'; }
+    if (W.__bcDay2 != null && W.__bcDay2 > DAY) W.__bcTran = true;   /* VA-BCSOI3-21-11 ảnh 2/2 cũng phải vừa */
+    if (W.__bcTran) canh = '⛔ Phần số liệu phía trên đã tràn chân trang — nút Xem · Chép · Tải ảnh bị KHOÁ. Báo lại để sửa bố cục.';
+    var cb = E('canhBaoAnh');
+    if (!cb && E('tai')) { cb = D.createElement('div'); cb.id = 'canhBaoAnh'; cb.style.cssText = 'margin-top:8px;font-size:13px;line-height:1.4;color:#ffcf7a';
+      E('tai').parentNode.parentNode.insertBefore(cb, E('tai').parentNode.nextSibling); }
+    if (cb) cb.textContent = [canh, canhBt].filter(Boolean).join(' ');
+
+    /* chân trang */
+    x.fillStyle = '#9fb3cd'; x.font = '23px system-ui';
+    /* ⚠ NÓI THẲNG VỚI PHỤ HUYNH CÁCH ĐẾM BUỔI.
+       Từ 22/09 con số lấy từ `buoi_da_hoc` — hàm của nhà, cùng nguồn
+       với Quản Lý Lớp. Nó xét dấu vết em để lại trong buổi, buổi phải
+       dài tối thiểu 30 phút, và thầy vá tay được cả hai chiều.
+       Chỗ hụt vẫn còn: con đến lớp mà không để lại dấu vết nào (không
+       nộp, không bấm) thì có thể bị đếm vắng.
+       Một con số không giải thích thì phụ huynh không cãi được. In
+       cách tính ra ngay dưới nó là để nhà nào thấy lệch còn biết đường
+       hỏi lại — chứ không phải để tự bào chữa. */
+    if (diemDanhDu(s) && s.buoi != null)
+      x.fillText('Buổi đã học: buổi con có làm bài trong giờ học (thầy chỉnh tay khi cần).',   /* VA-BCSOI4-22-11 */
+                 64, H_ - 136);
+    var ng = new Date();
+    x.fillText('Báo cáo lập ngày ' + ng.getDate() + '/' + (ng.getMonth() + 1)
+      + '/' + ng.getFullYear(), 64, H_ - 96);
+    x.fillText('Xem chi tiết từng bài ở link tiến bộ riêng thầy đã gửi', 64, H_ - 56);   /* VA-BCSOI3-21-11 link trần mở ra báo lỗi */
+  }
+
+  /* ══ NÚT ═══════════════════════════════════════════════════════════ */
+  var luotLay = 0, chepTiep = 0;   /* VA-BCHAIANH-21-11 chepTiep: lần bấm 📋 tiếp theo chép ảnh 2/2 */   /* VA-BCSOI1-21-11 số lượt lấy — phản hồi của lượt cũ về muộn thì bỏ */
+  E('thu').onclick = function () {
+    luotLay++; chepTiep = 0; xoaMtPh(); SO = soMau();   /* VA-BCSOI3-21-11 ô mục tiêu/phụ huynh của em trước không lên ảnh mẫu */
+    E('nx').value = soanNhanXet(SO);
+    ve(SO);
+    bao('Đang xem SỐ MẪU — ảnh có đóng dấu, không gửi nhầm được.', 'ok');
+  };
+
+  /* ==VA-BCVUA-21-11== hai ô mục tiêu / phụ huynh giúp là chữ RIÊNG của một em → đổi mã xem thì xoá (tránh gửi nhầm nhà) */
+  var maVuaLay = '';
+  function xoaMtPh() { if (E('mt')) E('mt').value = ''; if (E('ph')) E('ph').value = ''; }
+  /* ==VA-BCSOI3-21-11== đổi mã (chưa bấm Lấy số) hoặc đổi kỳ → báo cáo đang hiện HẾT HIỆU LỰC: không xuất được ảnh/tin của em trước */
+  function huyBaoCao() { luotLay++; chepTiep = 0; SO = null; E('nx').value = ''; ve(null); nhanChep(); }
+  E('ma').addEventListener('input', function () { if (E('ma').value.trim() !== maVuaLay.split('|')[0]) { xoaMtPh(); if (SO && !SO.mau) huyBaoCao(); } });
+  ['dot', 'kieu', 'thang'].forEach(function (id) { if (E(id)) E(id).addEventListener('change', function () { if (SO) { xoaMtPh(); huyBaoCao(); } }); });
+  function nhanChep() { if (E('chep')) E('chep').textContent = (W.__bcTrang === 2 && chepTiep === 1) ? '📋 Chép ảnh 2/2' : '📋 Chép ảnh'; }
+  ['nx', 'mt', 'ph'].forEach(function (id) { if (E(id)) E(id).addEventListener('input', function () { chepTiep = 0; nhanChep(); }); });
+  E('lay').onclick = function () {
+    var ma = E('ma').value.trim(), th = E('thang').value;
+    /* ==VA-BCSOI1-21-11== khoá = EM + KỲ; mỗi lượt một số; bắt đầu lấy là báo cáo cũ hết hiệu lực (lỗi mạng không xuất được bản cũ) */
+    var khoa = ma + '|' + (kieuDot() ? 'dot:' + E('dot').value : 'thang:' + th);
+    if (khoa !== maVuaLay) { xoaMtPh(); maVuaLay = khoa; }
+    boSoNeuDoiMa();
+    var toi = ++luotLay; chepTiep = 0; SO = null; E('nx').value = ''; ve(null);
+    if (ma.length < 10) { bao('Dán mã xem của em vào đã.', 'xau'); return; }
+    if (kieuDot()) {   /* ==VA-BCDOT-22-10== */
+      bao('Đang lấy…');
+      var dotChon = E('dot').value;   /* ==VA-BCBTVN-21-11== số chính + bài tập về nhà gọi song song; bài tập lỗi không chặn số chính */
+      Promise.all([layDot(ma, dotChon), layBt(ma, dotChon), layHb(ma), layNha(ma, dotChon), layCau(ma, dotChon)]).then(function (kq) {   /* VA-BCBUOC5-21-11 */   /* VA-BCBUOC4-21-11 */
+        if (toi !== luotLay) return;   /* VA-BCSOI1-21-11 phản hồi của lượt cũ */
+        var d = kq[0];
+        SO = Array.isArray(d) ? d[0] : d;
+        if (!SO) { bao('Không có dữ liệu cho mã này.', 'xau'); return; }
+        if (SO.dot_tong) lapDot(SO.dot_tong, E('dot').value);
+        if (SO.loi) {
+          bao(SO.loi === 'ma_khong_dung' ? 'Mã xem không đúng — kiểm lại nút 🔗 Link.'
+            : SO.loi === 'chua_co_buoi' ? 'Lớp của em chưa có buổi học nào được tính.'
+            : SO.loi === 'dot_khong_co' ? 'Đợt ấy chưa có — lớp mới có ' + SO.dot_tong + ' đợt.'
+            : ('Hàm báo: ' + SO.loi), 'xau');
+          SO = null; return;
+        }
+        SO.mau = false; SO.thang = null;
+        ganBt(SO, kq[1]);   /* VA-BCBTVN-21-11 */
+        ganHb(SO, kq[2]);   /* VA-BCBUOC4-21-11 */
+        ganNha(SO, kq[3]); ganCau(SO, kq[4]);   /* VA-BCBUOC5-21-11 */
+        E('nx').value = soanNhanXet(SO);
+        ve(SO);
+        var ng = soiNghi(SO);
+        bao((ng || ('Xong · ' + nhanDot(SO) + (SO.dot_du ? '' : ' (đợt đang học dở)') + '. Đọc lại nhận xét rồi hãy tải ảnh.')) + ghiChuBt(SO), ng ? 'xau' : 'ok');   /* VA-BCBTVN-21-11 */
+      }).catch(function (e) { if (toi !== luotLay) return; bao('Không lấy được: ' + e.message, 'xau'); });
+      return;
+    }
+    if (!th) { bao('Chọn tháng đã.', 'xau'); return; }
+    bao('Đang lấy…');
+    layThat(ma, th).then(function (d) {
+      if (toi !== luotLay) return;   /* VA-BCSOI1-21-11 */
+      /* rpc trả mảng một phần tử hoặc object — nhận cả hai */
+      SO = Array.isArray(d) ? d[0] : d;
+      if (!SO) { bao('Không có dữ liệu cho mã này.', 'xau'); return; }
+      /* ⚠ HÀM BÁO LỖI BẰNG TRƯỜNG `loi`, KHÔNG BẰNG MÃ HTTP — mã sai
+         vẫn trả 200. Bỏ chốt này là thầy thấy một trang trống và tưởng
+         tháng ấy em không học gì. */
+      if (SO.loi) {
+        bao(SO.loi === 'ma_khong_dung' ? 'Mã xem không đúng — kiểm lại nút 🔗 Link.'
+          : SO.loi === 'thang_khong_dung' ? 'Tháng không hợp lệ.'
+          : ('Hàm báo: ' + SO.loi), 'xau');
+        SO = null; return;   /* VA-BCSOI3-21-11 */
+      }
+      SO.mau = false; SO.thang = th;
+      E('nx').value = soanNhanXet(SO);
+      ve(SO);
+      var ng = soiNghi(SO);
+      bao(ng || 'Xong. Đọc lại phần nhận xét rồi hãy tải ảnh.', ng ? 'xau' : 'ok');
+    }).catch(function (e) {
+      if (toi !== luotLay) return;
+      bao('Không lấy được: ' + e.message, 'xau');
+    });
+  };
+
+  E('ve').onclick = function () { chepTiep = 0; ve(SO); nhanChep(); };   /* VA-BCSOI3-21-11 */
+
+  /* ⚠ DÙNG LẠI `tenAnh()` + `taiVe()` — bản trước dựng tên file ở đây
+     một lần nữa, tức hai chỗ phải nhớ sửa cùng lúc (VA-XEMGUI-22-09). */
+  /* ==VA-BCSOI1-21-11== xuất ảnh luôn VẼ LẠI từ số + chữ đang sửa; ảnh tràn thì khoá */
+  function veTruocXuat() {
+    if (!SO) return false;
+    ve(SO);
+    if (W.__bcTran) { bao('⛔ Ảnh tràn chân trang — rút gọn nhận xét / mục tiêu rồi bấm lại.', 'xau'); return false; }
+    return true;
+  }
+  E('tai').onclick = function () {
+    if (!SO) { bao('Lấy số liệu (hoặc xem thử) trước đã nhé.', 'xau'); return; }
+    if (chanSoMau()) return;   /* VA-BCSOI3-21-11 */
+    if (!veTruocXuat()) return;
+    var ch = chupAnh();   /* ==VA-BCSOI5-22-11== chụp cả hai ảnh + tên ngay lúc bấm */
+    ch.a.toBlob(function (b) { taiVe(b, ch.ten, true);
+      if (ch.b) ch.b.toBlob(function (b2) { taiVe(b2, ch.ten.replace(/\.png$/, '-2.png'), true);
+        bao('Đã TẢI 2 ảnh: ' + ch.ten + ' và ' + ch.ten.replace(/\.png$/, '-2.png') + ' — gửi CẢ HAI cho phụ huynh. (Trình duyệt hỏi «cho phép tải nhiều tệp» thì bấm Cho phép.)', 'ok'); }, 'image/png'); }, 'image/png');
+  };
+
+  /* ══ VA-XEMGUI-22-09 · XEM TRƯỚC + GỬI ZALO ═════════════════════════
+     Thầy 22/09: "Thêm nút xem trước ảnh và 1 nút để gửi zalo cho phụ
+     huynh nhé."
+
+     ⚠ KHÔNG CÓ API NÀO GỬI THẲNG VÀO MỘT CUỘC TRÒ CHUYỆN ZALO. Zalo chỉ
+       mở được `zalo.me/<số>` (một trang chat trống, không kèm ảnh). Nên
+       "gửi Zalo" ở đây nghĩa là ĐƯA ẢNH SANG TAY ZALO theo cách tốt nhất
+       máy đang có, rồi thầy chọn nhà:
+         ① điện thoại → `navigator.share({files})`: bảng chia sẻ của hệ
+            máy, có Zalo trong đó
+         ② máy tính  → chép ảnh vào clipboard, thầy Ctrl+V vào Zalo
+         ③ không được cả hai → tải về, và NÓI RÕ là đã tải
+       Viết ra ba bậc vì bậc nào cũng có máy không làm được, và im lặng
+       ở đây là thầy bấm rồi ngồi chờ một việc không xảy ra.
+
+     ⚠ KHÔNG ĐỂ SỐ ĐIỆN THOẠI PHỤ HUYNH CHẠY QUA TRANG NÀY. Có số thì mở
+       được đúng cuộc trò chuyện — nhưng trang này mở bằng mã xem (khoá
+       anon), nên trả số về đây là ai có mã cũng đọc được số của nhà đó.
+       Đổi một cú bấm lấy một chỗ hở như thế thì không đáng. */
+
+  /* Dựng ảnh MỘT lần rồi dùng lại cho cả ba nút — `toBlob` là việc nặng
+     nhất của trang, gọi ba lần cho ba nút là thừa hai lần. */
+  /* ==VA-BCSOI5-22-11== CHỤP ảnh lúc bấm: sao canvas (đồng bộ) rồi mới tạo tệp (bất đồng bộ) — đổi em / vẽ lại giữa chừng không lẫn vào tệp */
+  function saoChep(cv, id) { var c = D.createElement('canvas'); c.id = id; c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); return c; }
+  function chupAnh() {
+    return { a: saoChep(E('tranh'), 'chupTranh'), b: W.__bcTrang === 2 && E('tranh2') ? saoChep(E('tranh2'), 'chupTranh2') : null, ten: tenAnh(), phien: luotLay };
+  }
+  function anhBlob(xong) {
+    saoChep(E('tranh'), 'chupTranh').toBlob(function (b) { xong(b); }, 'image/png');
+  }
+
+  function tenAnh() {
+    return 'bao-cao-' + ((SO && SO.dot) ? 'dot' + SO.dot : (E('thang').value || '')) + '-'
+      + String((SO && SO.ten) || 'em').replace(/[^\p{L}\d]+/gu, '-') + '.png';
+  }
+
+  /* ⚠ CẢNH BÁO KHI ĐANG LÀ SỐ MẪU. Dấu "SỐ MẪU" trên ảnh là lớp chặn
+     cuối, nhưng một câu hỏi trước khi gửi rẻ hơn nhiều so với việc rút
+     lại một tấm ảnh đã vào Zalo phụ huynh. */
+  /* ⚠ NHẬN SỐ LIỆU QUA THAM SỐ, đừng đọc biến ẩn `SO`. Bản đầu đọc `SO`
+     nên bài kiểm không đặt được trạng thái để đo, và chốt ㉛ đỏ với lý
+     do trông như "hàm sai" trong khi hàm đúng — chỉ là không đo được.
+     Hàm nhận tham số thì đo được; hàm đọc trạng thái ẩn thì không. */
+  function chanSoMau(s) {
+    s = (s === undefined) ? SO : s;
+    if (s && s.mau) {
+      return !W.confirm('Ảnh này đang là SỐ MẪU (có đóng dấu).\n\n'
+        + 'Thầy vẫn muốn gửi/xem chứ?');
+    }
+    return false;
+  }
+
+  E('xem').onclick = function () {
+    if (!SO) { bao('Lấy số liệu (hoặc xem thử) trước đã nhé.', 'xau'); return; }
+    if (!veTruocXuat()) return;   /* VA-BCSOI1-21-11 */
+    var ch = chupAnh();   /* VA-BCSOI5-22-11 */
+    ch.a.toBlob(function (b) {
+      /* ⚠ MỞ TAB MỚI, không mở đè. Thầy đang có ô nhận xét sửa dở. */
+      var u = URL.createObjectURL(b);
+      var t = W.open(u, '_blank', 'noopener');
+      if (!t) { bao('Trình duyệt chặn mở tab — cho phép pop-up rồi bấm lại.', 'xau'); }
+      else bao('Đã mở ảnh cỡ thật ở tab mới.', 'ok');
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      if (ch.b) ch.b.toBlob(function (b2) { var u2 = URL.createObjectURL(b2); var t2_ = W.open(u2, '_blank', 'noopener');   /* VA-BCHAIANH-21-11 · VA-BCSOI5-22-11 */
+        if (!t2_) bao('Đã mở ảnh 1/2 — trình duyệt CHẶN tab ảnh 2/2: cho phép pop-up rồi bấm 🔍 lại.', 'xau');   /* VA-BCSOI3-21-11 */
+        setTimeout(function () { URL.revokeObjectURL(u2); }, 60000); }, 'image/png');
+    }, 'image/png');
+  };
+
+  /* ⚠ HAI NÚT, KHÔNG ĐOÁN. Bản 22/09 đầu tiên thử `navigator.share`
+     TRƯỚC rồi mới tới clipboard — mà trên Windows bảng chia sẻ KHÔNG có
+     Zalo (thầy gửi ảnh chứng minh), nên bậc đúng không bao giờ tới.
+     Bậc tự động chỉ được đứng trước khi đo được là nó ĐẾN ĐÍCH, không
+     phải khi đo được là nó CHẠY. */
+  E('chep').onclick = function () {
+    if (!SO) { bao('Lấy số liệu (hoặc xem thử) trước đã nhé.', 'xau'); return; }
+    if (chanSoMau()) return;
+    if (!veTruocXuat()) return;   /* VA-BCSOI1-21-11 */
+    if (W.__bcTrang === 2) {   /* VA-BCHAIANH-21-11 bảng nhớ giữ MỘT ảnh → chép lần lượt 1/2 rồi 2/2 */
+      var t2 = chepTiep === 1;   /* VA-BCSOI3-21-11 chỉ sang ảnh 2/2 khi chép ảnh 1/2 THÀNH CÔNG */
+      var tenC = t2 ? tenAnh().replace(/\.png$/, '-2.png') : tenAnh(), phienC = luotLay;   /* VA-BCSOI5-22-11 chụp lúc bấm */
+      saoChep(t2 ? E('tranh2') : E('tranh'), t2 ? 'chupTranh2' : 'chupTranh').toBlob(function (b) { chepHoacTai(b, tenC,
+        t2 ? ' (ảnh 2/2 — đã đủ hai ảnh)' : ' — đây là ảnh 1/2: dán xong bấm 📋 Chép ảnh 2/2 để chép ảnh còn lại.',
+        function () { if (phienC !== luotLay) return; chepTiep = t2 ? 0 : 1; nhanChep(); }); }, 'image/png');
+      return;
+    }
+    anhBlob(function (b) { chepHoacTai(b, tenAnh()); });
+  };
+
+  /* ══ ==VA-CHEPTINBC-22-09== · TIN NHẮN GỬI KÈM ẢNH ══════════════════
+     Thầy chốt 22/09: CHÀO + NHẬN XÉT + LỜI DẶN. Không lặp lại con số —
+     ảnh đã có đủ, và một con số viết ở hai nơi là một ngày nào đó lệch.
+
+     ⚠ NHẬN XÉT LẤY TỪ Ô ĐANG HIỆN, không soạn lại từ `SO`. Thầy sửa chữ
+       trong ô rồi bấm chép thì tin phải mang đúng chữ vừa sửa. Soạn lại
+       là đẻ ra nguồn thứ hai, và nguồn thứ hai bao giờ cũng là nguồn sẽ
+       lệch.
+
+     ⚠ KHÔNG XƯNG TÊN PHỤ HUYNH. Trang này không có tên ấy, và cố ý không
+       có — số điện thoại đã phải đi vòng qua tên cửa sổ để khỏi lọt vào
+       nhật ký máy chủ. Nếp nhà (`_Chung/LOI NHAN - link tien bo`): xưng
+       sai tên phụ huynh còn tệ hơn không xưng. */
+  function thangChu(t) {
+    var m = /^(\d{4})-(\d{2})$/.exec(String(t || ''));
+    return m ? ('tháng ' + m[2] + '/' + m[1]) : '';
+  }
+
+  /* ==VA-BCGONANH-22-11== phần CHI TIẾT gửi trong tin nhắn (ảnh chỉ giữ phần chính). Chỉ kiểu Đợt; không lặp số đã in trên ảnh. */
+  function chiTietTin(s) {
+    if (!s || !s.dot) return '';
+    var d = [], bt = s.bt, hb = s.hb, nh = s.nha2;
+    if (bt && bt.tong > 0) {
+      var p = [];
+      if (bt.dh < bt.tong) p.push('đã đến hạn ' + bt.dh + '/' + bt.tong + ' bài');
+      if (bt.noi_tong) p.push('bài nói đạt yêu cầu nộp ' + bt.noi_xong + '/' + bt.noi_tong);
+      if (bt.viet_tong) p.push('bài viết đạt yêu cầu nộp ' + bt.viet_xong + '/' + bt.viet_tong);
+      if (bt.ex_tong) p.push('bài bổ sung (Extra) đã làm ' + bt.ex_xong + '/' + bt.ex_tong + ' câu');
+      if (bt.gia_han) p.push(bt.gia_han + ' bài được gia hạn');
+      if (bt.xong_som) p.push(bt.xong_som + ' bài chưa đến hạn con đã xong');
+      if (bt.truoc && bt.truoc.dh) p.push('kỳ trước đúng hạn ' + bt.truoc.dh_dung + '/' + bt.truoc.dh + ' bài');
+      var tl = bt.tinh_luc ? new Date(new Date(bt.tinh_luc).getTime() + 7 * 3600e3) : null;
+      var tn = bt.tinh_ngay || (tl && !isNaN(tl) ? tl.getUTCDate() + '/' + (tl.getUTCMonth() + 1) : '');
+      if (tn) p.push('tình trạng tính đến ' + String(tn).replace(/^0/, '').replace('/0', '/'));
+      if (p.length) d.push('• Bài tập về nhà: ' + p.join(' · ') + '.');
+    }
+    if (hb && hb.diem > 0)
+      d.push('• Học bổng hiện tại: ' + hb.diem + ' điểm tích luỹ' + (hb.thang ? ' (riêng tháng ' + hb.ten_thang + ': +' + hb.thang + ')' : '') + ' — sẽ trừ vào học phí khóa sau.');
+    var pn = [];
+    if (nh) {
+      if (nh.game_luot > 0) pn.push('game từ vựng ' + nh.game_luot + ' lượt' + (nh.game_tu ? ' (' + nh.game_tu + ' từ khác nhau)' : ''));
+      if (nh.vo_bai > 0) pn.push('gửi ảnh vở ' + nh.vo_bai + ' bài');
+      if (nh.pod_phut > 0) pn.push('podcast ' + nh.pod_phut + ' phút'); else if (nh.pod_giay > 0) pn.push('podcast dưới 1 phút');
+    }
+    if (pn.length) d.push('• Luyện tập ghi nhận trong kỳ: ' + pn.join(' · ') + '.');
+    if (s.cau_sai) d.push('• Cần luyện thêm: câu ' + String(s.cau_sai.ten).toLowerCase() + ' — làm lần đầu sai ' + s.cau_sai.sai + '/' + s.cau_sai.tong + ' câu.');
+    return d.length ? 'Chi tiết thêm:\n' + d.join('\n') : '';
+  }
+  function soanTin(s, nx) {
+    if (!s) return '';
+    var d = [];
+    var ten = (s.ten || '').trim();
+    var th = s.dot ? ('kỳ báo cáo số ' + s.dot + ' (' + ngayVN(s.tu) + '–' + ngayVN(s.den) + ')') : thangChu(s.thang);   /* VA-BCDOT */
+
+    d.push('Kính gửi anh/chị,');
+    d.push('Thầy gửi anh/chị bảng kết quả học'
+      + (th ? ' ' + th : '')
+      + (ten ? ' của con ' + ten : ' của con')
+      + ' ạ.');
+
+    /* ⚠ Ô TRỐNG THÌ BỎ HẲN ĐOẠN, đừng để một dòng trắng giữa tin. */
+    var x = String(nx == null ? '' : nx).trim();
+    if (x) d.push(x);
+    /* ==VA-BCVUA-21-11== (bước 6) mục tiêu + phụ huynh giúp vào tin — ô trống thì bỏ hẳn */
+    var mt = String(E('mt') && E('mt').value || '').trim(), ph = String(E('ph') && E('ph').value || '').trim();
+    if (mt) d.push('🎯 Mục tiêu ' + (s.dot ? 'kỳ' : 'tháng') + ' sau: ' + mt);
+    if (ph) d.push('🤝 Anh/chị có thể giúp con: ' + ph);
+    var ct = chiTietTin(s); if (ct) d.push(ct);   /* VA-BCGONANH-22-11 */
+
+    d.push((W.__bcTrang === 2 ? 'Anh/chị xem 2 ảnh thầy gửi kèm nhé (1/2 và 2/2). Có gì cần trao đổi thêm ' : 'Anh/chị xem ảnh thầy gửi kèm nhé. Có gì cần trao đổi thêm ')   /* VA-BCSOI3-21-11 */
+      + 'anh/chị nhắn lại cho thầy ạ.');
+    return d.join('\n\n');
+  }
+
+  function chepTin() {
+    if (!SO) { bao('Lấy số liệu (hoặc xem thử) trước đã nhé.', 'xau'); return; }
+    if (chanSoMau()) return;
+    ve(SO);   /* VA-BCSOI3-21-11 biết đúng số ảnh trước khi soạn tin */
+    var t = soanTin(SO, E('nx').value);
+    /* ⚠ NÓI THẲNG THỨ TỰ. Bảng nhớ chỉ giữ được MỘT thứ: bấm 📝 rồi bấm
+       📋 là mất đoạn chữ, và trên màn chẳng có gì báo. Mỗi lần chép thì
+       dán một lần. */
+    var nhac = '✓ Đã chép TIN NHẮN — dán vào Zalo trước. '
+             + 'Rồi bấm 📋 Chép ảnh và dán tiếp (bảng nhớ chỉ giữ được một thứ).';
+    if (N.clipboard && N.clipboard.writeText) {
+      N.clipboard.writeText(t)
+        .then(function () { bao(nhac, 'ok'); })
+        .catch(function () { chepTay(t); });
+      return;
+    }
+    chepTay(t);
+  }
+
+  /* Đường lui khi máy không cho ghi bảng nhớ: bày chữ ra, bôi sẵn, để
+     thầy Ctrl+C. Im lặng thất bại là thầy dán vào Zalo một thứ của lần
+     trước mà không biết. */
+  function chepTay(t) {
+    var o = D.createElement('textarea');
+    o.value = t;
+    o.setAttribute('style', 'position:fixed;left:8px;right:8px;bottom:8px;'
+      + 'width:calc(100% - 16px);height:38vh;z-index:99;font:14px/1.5 system-ui');
+    D.body.appendChild(o);
+    o.focus(); o.select();
+    var xong = false;
+    try { xong = D.execCommand('copy'); } catch (_) {}
+    if (xong) {
+      o.remove();
+      bao('✓ Đã chép TIN NHẮN — dán vào Zalo trước, rồi mới bấm 📋 Chép ảnh.', 'ok');
+      return;
+    }
+    bao('Máy này không cho chép tự động. Chữ đã bôi sẵn ở ô dưới — '
+      + 'thầy bấm Ctrl+C rồi bấm ra ngoài ô để đóng.', 'xau');
+    o.addEventListener('blur', function () { o.remove(); });
+  }
+
+  E('cheptin').onclick = chepTin;
+
+  /* ⚠ `zalo.me/<số>` MỞ ĐƯỢC CUỘC TRÒ CHUYỆN, KHÔNG KÈM ĐƯỢC ẢNH —
+     không API nào làm được. Nên nút này đi CẶP với 📋 Chép ảnh, và lời
+     nhắc nói đúng thứ tự: chép trước, mở sau, Ctrl+V. */
+  function moZalo() {
+    if (SO && SO.mau) { bao('Đang là SỐ MẪU — không mở Zalo phụ huynh. Lấy số liệu thật của em trước đã.', 'xau'); return; }   /* VA-BCSOI3-21-11 */
+    if (!SDT_NHA) {
+      bao('Trang này mở thẳng bằng mã xem nên chưa có số điện thoại. '
+        + 'Mở từ nút 📄 trong sổ Lớp Trả Phí thì nút 💬 sẽ sáng.', 'xau');
+      return;
+    }
+    W.open('https://zalo.me/' + encodeURIComponent(SDT_NHA), '_blank', 'noopener');
+    bao('Đã mở Zalo của số ' + SDT_NHA
+      + ' — nếu đã bấm 📋 Chép ảnh thì giờ Ctrl+V rồi Enter.', 'ok');
+  }
+  E('zalo').onclick = moZalo;
+  /* ==VA-BCSOI1-21-11== số Zalo là của EM ở mã lúc mở trang (?ma=). Đổi sang mã khác → xoá số, khoá nút — mở lại từ sổ Lớp Trả Phí */
+  var SDT_MA = String(q.get('ma') || '').trim();
+  function boSoNeuDoiMa() {
+    if (!SDT_NHA || E('ma').value.trim() === SDT_MA) return;
+    SDT_NHA = ''; E('zalo').disabled = true;
+    E('zalo').title = 'Đã đổi sang em khác — số Zalo của em trước đã xoá. Mở lại từ nút 📄 trong sổ Lớp Trả Phí.';
+  }
+  E('ma').addEventListener('input', boSoNeuDoiMa);
+  var hDot = 0;   /* VA-BCDOTCHON-22-11 */
+  E('ma').addEventListener('input', function () { clearTimeout(hDot); hDot = setTimeout(function () { napDot(E('ma').value.trim()); }, 400); });
+  if (E('ma').value.trim().length >= 16) napDot(E('ma').value.trim());
+
+  /* Có số thì mở khoá nút; không có thì để MỜ kèm lý do (đừng ẩn — ẩn
+     là thầy tưởng nút chưa làm xong và đi tìm). */
+  if (SDT_NHA) {
+    E('zalo').disabled = false;
+    E('zalo').title = 'Mở Zalo của số ' + SDT_NHA
+      + ' — bấm 📋 Chép ảnh trước, rồi Ctrl+V vào Zalo';
+  }
+
+  /* ==VA-BCCHEPNUT-22-11== báo NGAY TRÊN NÚT — ô trạng thái ở đầu trang thường đã ra khỏi màn khi thầy bấm Chép */
+  var hNut = 0;
+  function nhayNut(t) {
+    var n = E('chep'); if (!n) return;
+    clearTimeout(hNut); n.textContent = t; n.style.outline = '3px solid #5ad1a0'; n.setAttribute('data-da-chep', '1');
+    hNut = setTimeout(function () { n.style.outline = ''; n.removeAttribute('data-da-chep'); nhanChep(); }, 3000);
+  }
+  function chepHoacTai(b, ten, them, xong) {
+    if (N.clipboard && W.ClipboardItem && N.clipboard.write) {
+      N.clipboard.write([new W.ClipboardItem({ 'image/png': b })])
+        .then(function () {
+          bao('✓ Đã CHÉP ảnh. Mở Zalo, vào cuộc trò chuyện với phụ huynh, '
+            + 'bấm Ctrl+V rồi Enter.' + (them || ''), 'ok');
+          if (xong) xong();
+          if (!(W.__bcTrang === 2 && chepTiep === 1)) nhayNut('✓ Đã chép — Ctrl+V vào Zalo');   /* VA-BCCHEPNUT-22-11 · đang chờ ảnh 2/2 thì chữ «Chép ảnh 2/2» đã là tín hiệu */
+        })
+        .catch(function () { taiVe(b, ten); nhayNut('📥 Không chép được — đã tải ảnh'); });   /* VA-BCCHEPNUT-22-11 */
+      return;
+    }
+    taiVe(b, ten);
+  }
+
+  function taiVe(b, ten, chuDong) {
+    var a = D.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = ten;
+    D.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    /* ⚠ NÓI RÕ LÀ ĐÃ TẢI. Máy không chép được clipboard mà trang im thì
+       thầy bấm xong ngồi chờ Zalo mở — một việc không bao giờ xảy ra. */
+    if (chuDong) { bao('✓ Đã tải ảnh: ' + ten + '. Thầy kéo file ấy vào Zalo nhé.', 'ok'); return; }   /* VA-BCSOI3-21-11 */
+    bao('Máy này không chia sẻ/chép được ảnh — đã TẢI VỀ: ' + ten
+      + '. Thầy kéo file ấy vào Zalo nhé.', 'ok');
+  }
+
+  /* roundRect: trình duyệt cũ chưa có — khai bù, đừng để trang chết câm */
+  if (!CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (X, Y, w, h, r) {
+      this.beginPath();
+      this.moveTo(X + r, Y); this.lineTo(X + w - r, Y);
+      this.quadraticCurveTo(X + w, Y, X + w, Y + r);
+      this.lineTo(X + w, Y + h - r);
+      this.quadraticCurveTo(X + w, Y + h, X + w - r, Y + h);
+      this.lineTo(X + r, Y + h);
+      this.quadraticCurveTo(X, Y + h, X, Y + h - r);
+      this.lineTo(X, Y + r);
+      this.quadraticCurveTo(X, Y, X + r, Y);
+      this.closePath(); return this;
+    };
+  }
+
+  ve(null);
+  /* ⚠ MỞ CỬA CHO BÀI KIỂM ĐO HÀNH VI, KHÔNG ĐO CHỮ. 22/09 hai phép bẻ
+     (㉗ ㉘) không cắn vì chốt chỉ dò chuỗi `bao(` và `SO.mau` — bọc
+     `if (false)` là chữ vẫn còn nguyên mà việc thì chết. Đúng lỗi đã ghi
+     vào sổ hôm qua: hỏi "CÓ DÙNG", đừng hỏi "CÓ CHỮ". */
+  W.__bcThang = { ve: ve, soanNhanXet: soanNhanXet, soMau: soMau, soiNghi: soiNghi,
+                  chanSoMau: chanSoMau, taiVe: taiVe,
+                  moZalo: moZalo, soNha: function () { return SDT_NHA; },
+                  /* ==VA-CHEPTINBC-22-09== */
+                  soanTin: soanTin, chepTin: chepTin, thangChu: thangChu };
+})();
+</script>
+<!--
+  ĐỂ TRANG LẤY ĐƯỢC SỐ THẬT, còn hai việc:
+    ① chạy `_Chung/ghi danh (web)/97 - SQL - DO truoc khi lam bao cao
+       thang (chi doc).sql` rồi gửi kết quả về — tôi viết hàm
+       `bao_cao_thang` theo đúng tên cột thật;
+    ② điền `SB_KEY` (khoá anon) vào đầu khối script, giống các trang
+       khác trong `site/`.
+  Chưa có hai thứ ấy thì nút “Xem thử bằng số mẫu” vẫn chạy đủ, và đó
+  là thứ cần lúc này: duyệt hình dạng trước khi lớp khai giảng.
+-->
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<!-- ==VA-APP-28-09== · ==VA-APPVAO-28-09== · app.html — trang mở đầu của app «Thầy Công».
+     SINH RA bởi _Chung/ma nguon (deck Tong Quat)/sinh_app.py từ app_nguon/app.src.html.
+     ĐỪNG sửa tay: sửa bản nguồn rồi chạy lại sinh_app.py --ghi.
+     Thầy 28/09: khoá Tổng quát → em gõ MÃ LỚP + PIN rồi mới vào (chỉ lớp trả phí, SQL 136),
+     mở đúng trang em vẫn dùng: syllabus-a2.html?ma=… (A2) · tien-bo.html?ma=… (A1 · B1 · khoá khác). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thầy Công · Học tiếng Anh</title>
+<meta name="description" content="Ôn bài ở trường và khoá Tổng quát của thầy Công.">
+<link rel="manifest" href="/thaycong.webmanifest">
+<meta name="theme-color" content="#172a4f">
+<link rel="icon" href="/pwa/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thầy Công">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#172a4f;color:#eef4ff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* VA-APPMAU-28-09 · thầy: «đổi màu nền thành màu nền của khoá tổng quát» — chép bảng màu syllabus-a2 */
+body{background:linear-gradient(160deg,#172a4f,#223f78 60%,#1a3160);min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+/* ==VA-APPDAY-28-09== ảnh thầy 11:27: trang ngắn thì hai nút lơ lửng giữa màn. Thân trang thành cột, <main> nở ra lấp chỗ trống
+   → thanh Chia sẻ · Ghi danh luôn ở ĐÁY (vẫn không bám khi cuộn), chân trang © thaycong.com ngay dưới. */
+body{display:flex;flex-direction:column}
+main{flex:1 0 auto;width:100%;box-sizing:border-box}
+.duoi{width:100%;box-sizing:border-box;flex:0 0 auto}
+h1{font-size:24px;margin:8px 0 2px;color:#f4c04f}
+.phu{margin:0 0 18px;color:#9fb3cf;font-size:14px}
+.the{display:block;text-decoration:none;color:inherit;background:rgba(20,36,70,.72);border:1px solid #2f4c80;
+  border-radius:14px;padding:16px;margin:0 0 12px}
+.the b{display:block;font-size:19px;color:#f4c04f}
+.the span{font-size:14px;opacity:.85}
+/* ==VA-APPLICH-25-11== chữ đậm trong lời thẻ KHÔNG thành tiêu đề (thầy 25/11: «chữ đang bị xuống dòng») · thẻ lịch đã bỏ (VA-MPDONGBO-25-11: lịch vào trang tiến bộ) */
+.the span b{display:inline;font-size:inherit;color:#f4c04f}
+label{display:block;font-size:14px;margin:10px 0 4px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #2f4c80;background:#101f3d;
+  color:#eef4ff;font-size:18px;letter-spacing:.5px}
+button.chinh{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:#f4c04f;color:#172a4f;
+  font-size:17px;font-weight:700;cursor:pointer}
+button.chinh[disabled]{opacity:.6}
+.bao{min-height:1.4em;margin:10px 0 0;font-size:14px;color:#ffb3a7}
+.nho{font-size:13px;opacity:.7;margin:8px 0 0}
+.matLink{margin-top:10px;font-size:13px;text-align:center}.matLink summary{cursor:pointer;opacity:.8;list-style:none}.matLink summary::-webkit-details-marker{display:none}.matLink[open] summary{opacity:1;font-weight:700}.matLink ol{text-align:left;margin:6px 0 0;padding-left:20px;opacity:.9}.matLink li{margin:4px 0}   /* VA-APPMATLINK */
+.nutDk{display:block;margin-top:12px;padding:11px;border-radius:10px;border:1.5px solid #f4c04f;color:#f4c04f;text-align:center;font-weight:700;text-decoration:none}   /* VA-APPITCHU */
+.nut2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* ==VA-APPHIEN2-28-09== ảnh thầy 11:23: «Mở bằng Chrome» hiện dù caiNut2 có hidden — .nut2{display:flex} đè thuộc tính hidden */
+[hidden]{display:none !important}
+.nut2 a{flex:1 1 150px;text-align:center;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;
+  background:#f4c04f;color:#172a4f}
+.nut2 a.phu2{background:#223f78;color:#eef4ff;border:1px solid #2f4c80}
+a.doi{color:#9fb3cf;opacity:.7;font-size:13px}
+/* ==VA-APPNHIEUEM-28-09== chip từng em trên máy · em đang chọn tô vàng */
+.dsEm{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+/* ==VA-APPNHIEUEM2-28-09== thầy: «để tên đầy đủ … tên ngắn quá dễ bấm trúng nút x vô tình xoá mất tài khoản».
+   Mỗi em MỘT HÀNG: nút tên đầy đủ (rộng) · nút ✕ tách riêng, cách xa · bấm ✕ phải xác nhận lần hai. */
+.emHang{display:flex;align-items:center;gap:14px}
+.emChip{flex:1 1 auto;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:12px;border:1px solid #2f4c80;
+  background:#223f78;color:#eef4ff;font:700 15px/1.25 inherit;cursor:pointer;text-align:left}
+.emChip.dang{background:#f4c04f;color:#172a4f;border-color:#f4c04f}
+.emChip.them{flex:none;align-self:flex-start;background:transparent;border-style:dashed;color:#cfe0ff}
+.emBo{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #2f4c80;background:transparent;color:#9fb3cf;
+  font:800 14px/1 inherit;cursor:pointer}
+.emHoi{flex:1 1 auto;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.emHoi button{padding:8px 12px;border-radius:10px;border:0;font:700 14px inherit;cursor:pointer}
+.emHoi .co{background:#d9534f;color:#fff} .emHoi .khong{background:#223f78;color:#eef4ff;border:1px solid #2f4c80}
+footer{margin-top:28px;font-size:12px;opacity:.5}
+footer{margin-top:18px;font-size:10px;opacity:.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* ==VA-APPCHANGON-25-11== một dòng mờ */
+/* ==VA-APPDUOI-28-09== thanh dưới: 📤 Chia sẻ app · 📝 Đăng ký khoá Tổng quát (thầy 28/09) */
+/* ==VA-APPDUOI2-28-09== thầy: «dưới cùng vẫn là logo thaycong.com». Thanh KHÔNG fixed nữa: sticky, nằm ngoài <main>,
+   ngay trước chân trang «© … thaycong.com» (gan-chan-trang.js gắn lúc deploy) → lúc cuộn giữa trang thanh bám đáy màn,
+   cuộn tới cuối thì thanh dừng ở chỗ của nó và chân trang hiện DƯỚI thanh. */
+/* ==VA-APPDUOI3-28-09== thầy: «hai nút này đang to quá» → một dòng, chữ 13px, nút Chia sẻ co theo chữ */
+/* ==VA-APPCUON-28-09== thầy: «cứ để nó cuộn không cần cố định… nhìn hơi khó chịu» → thanh nằm yên cuối trang */
+.duoi{position:static;max-width:560px;margin:0 auto;display:flex;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+  background:rgba(16,31,61,.96);border-top:1px solid #2f4c80;z-index:5}
+.duoi a,.duoi button{flex:1 1 auto;text-align:center;text-decoration:none;padding:7px 10px;border-radius:8px;font:600 13px/1.2 inherit;white-space:nowrap;
+  border:0;cursor:pointer}
+.duoi .chiase{flex:0 0 auto;background:#223f78;color:#eef4ff;border:1px solid #2f4c80}
+.duoi .dangky{background:#f4c04f;color:#172a4f}
+.duoi .bao2{position:absolute;left:12px;right:12px;bottom:100%;margin-bottom:6px;text-align:center;font-size:13px;
+  background:#101f3d;border:1px solid #2f4c80;border-radius:8px;padding:6px;display:none}
+/* ==VA-APPMAUCU-25-11== tương phản về mức cũ (thầy 25/11) — chỉ giữ nền phẳng màu web + chỗ gọn */
+html,body{background:#172a4f}
+body{background:#172a4f}
+#baoLk:empty{min-height:0;margin:0}
+.nutDk{margin-top:20px}
+footer{color:transparent;opacity:1;user-select:none}
+#khoa:has(#daVao:not([hidden])) > b,#khoa:has(#daVao:not([hidden])) > p.nho{display:none}
+#caiThe > b{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Thầy Công</h1>
+
+
+  <div class="the" id="khoa">
+    <b>Vào trang của em</b><!-- ==VA-APPITCHU-25-11== thầy: «ít chữ nhất có thể mà vẫn rõ ràng» -->
+    <p class="nho" style="margin:2px 0 8px">Link riêng của con để vào học và xem kết quả.</p><!-- ==VA-THUVAI-25-11== -->
+    <form id="vao"><!-- VA-APPLUUMK-28-09: bỏ autocomplete="off" — để Google lưu mật khẩu từng em -->
+      <div hidden><!-- ==VA-APPLINK2-25-11== mã lớp + PIN giấu (thầy bỏ) — VA-APPVAO/moForm còn đọc hai ô này -->
+      <label for="lop">Mã lớp</label>
+      <input id="lop" name="lop" placeholder="VD: A2-12345" autocapitalize="characters" spellcheck="false" maxlength="60" autocomplete="username">
+      <label for="pin">Mã PIN</label>
+      <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN thầy đưa" maxlength="8">
+      <button class="chinh" type="submit" id="nutVao">Vào khoá của em</button>
+      <p class="bao" id="bao" role="status"></p>
+      </div>
+      <input id="lk" name="lk" aria-label="Link tiến bộ" placeholder="Dán link tiến bộ vào đây" autocomplete="off" spellcheck="false" maxlength="300" inputmode="url">
+      <button class="chinh" type="button" id="nutLk">📋 Dán link &amp; vào</button>
+      <p class="bao" id="baoLk" role="status"></p>
+      <a class="nutDk" href="/diem-danh.html#dangky">Chưa có link? Tạo miễn phí</a><!-- bố mẹ: email + tên con → mã gửi về email → có link (VA-CHILINKGEM) -->
+      <details class="matLink"><summary>Mất link? Cần giúp?</summary><!-- ==VA-APPMATLINK-25-11== -->
+        <ol><li>Máy đã nhớ con? Quay lại → chọn tên → Vào trang của em → Chép link.</li>
+        <li>Đã có tài khoản? Đăng nhập email ở <a class="doi" href="/diem-danh.html">Điểm danh</a> để lấy lại link.</li>
+        <li>Chưa lấy được? Nhắn Zalo thầy <a class="doi" href="https://zalo.me/0982830711" target="_blank" rel="noopener">0982 830 711</a> kèm họ tên con.</li></ol></details>
+      <p class="nho"><a class="doi" href="#" id="veLai" hidden>‹ Quay lại</a></p>
+    </form>
+    <div id="daVao" hidden>
+      <div class="dsEm" id="dsEm"></div><!-- ==VA-APPNHIEUEM-28-09== -->
+      <p class="nho" id="dsNhac" hidden>Nộp bài xong rồi hãy đổi em.</p>
+      <p style="margin:10px 0 0">Chào <b id="tenEm" style="display:inline;font-size:inherit"></b> 👋</p>
+      <div class="nut2">
+        <!-- ==VA-APPMOTNUT-28-09== thầy: «bỏ nút nội dung khoá · 1 nút tiến bộ của em là đủ · cân nhắc đặt lại tên» -->
+        <!-- VA-APPTEN-28-09 thầy: «Vào trang của em nhé. Không phải góc học tập» -->
+        <a id="nutTB" href="#">📈 Vào trang của em</a>
+      </div>
+      <p class="nho"><a class="doi" href="#" id="doi">＋ Thêm em khác</a></p>
+    </div>
+  </div>
+
+  <!-- ==VA-APPTHE-28-09== thẻ «Cài app» LUÔN hiện khi chưa mở từ app (dải tự bật có thể im nếu dò sai trình duyệt) -->
+  <div class="the" id="caiThe" hidden>
+    <b>📲 Cài app</b>
+    <button class="chinh" type="button" id="nutCai">Cài app</button>
+    <p class="nho" id="caiHuong" hidden></p>
+    <div class="nut2" id="caiNut2" hidden><a id="nutChrome" href="#">Mở bằng Chrome</a></div>
+  </div>
+  <pre id="kiemApp" hidden style="white-space:pre-wrap;font-size:12px;background:#101f3d;border-radius:10px;padding:10px"></pre>
+
+  <footer>bản VA-APPVAO-28-09 · VA-APPLUUMK-28-09 · VA-APPLINK2-25-11 · VA-APPLICH-25-11 · VA-MPDONGBO-25-11 · VA-APPITCHU-25-11 · VA-APPLINKGPT-25-11 · VA-NHANTAOLINK-25-11 · VA-CHILINKGEM3-25-11 · VA-APPMATLINK-25-11 · VA-THUVAI-25-11 · VA-APPDIUMAT-25-11 · VA-APPMAUWEB-25-11 · VA-APPMAUCU-25-11</footer>
+</main>
+<nav class="duoi" id="duoi">
+  <span class="bao2" id="chiaseBao" role="status"></span>
+  <button type="button" class="chiase" id="nutChiase">Chia sẻ app</button>
+  <a class="dangky" id="nutDangky" href="/ghi-danh">Ghi danh lớp A1/A2</a><!-- VA-APPGHIDANH-28-09 thầy: «thay đăng ký khoá tổng quát bằng ghi danh» -->
+</nav>
+<script>
+/* ==VA-APPVAO-28-09== · mã lớp + PIN → mã xem (rpc app_vao_khoa, SQL 136, chỉ lớp trả phí) → mở
+   syllabus-a2.html?ma= (A2) hoặc tien-bo.html?ma= (khoá khác). Máy nhớ mã xem để lần sau vào thẳng.
+   ⚠ KHÔNG lưu PIN. ⚠ Sai thì một câu chung, không nói cái nào sai. */
+(function(){
+  var SB_URL = 'https://cshembjlifvknhsmucdz.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+  var D = document;
+  function doc(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ghi(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function duong(x){
+    var q = '?ma=' + encodeURIComponent(x.ma);
+    return { khoa: (x.khoa === 'A2' ? '/syllabus-a2' : '/tien-bo') + q, tb: '/tien-bo' + q };
+  }
+  /* VA-SWSOI-28-09 · D2: bấm nút vào khoá của hồ sơ đã nhớ cũng tính một lượt vào khoá (VA-APPMOTNUT: nay là nút duy nhất) */
+  D.getElementById('nutTB').addEventListener('click', function(){
+    try { if (window.__ghiMoApp) window.__ghiMoApp('bai'); } catch (e) {}
+  });
+  /* ==VA-APPNHIEUEM-28-09== thầy: «thêm tài khoản thứ 2 để switch giữa em này và em khác mà không cần đăng xuất».
+     app.ds = tối đa 15 hồ sơ (VA-DS15-29-09) {ma, khoa, ten} (KHÔNG PIN — như app.em); app.em = em đang chọn (giữ khoá cũ cho mọi chỗ đang đọc).
+     Bấm chip → đổi em đang chọn · ✕ → bỏ em ấy khỏi máy · «＋ Thêm em khác» → mở ô mã lớp + PIN, KHÔNG xoá em đang có. */
+  var MAX = 15;   /* ==VA-DS15-29-09== thầy 29/09: nhớ tối đa 15 em (thầy đăng nhập cả lớp để soi lỗi) */
+  function hopLe(x){ return !!(x && x.ma && String(x.ma).length >= 16); }
+  function hienTai(){ var c = null; try { c = JSON.parse(doc('app.em') || 'null'); } catch (e) {} return hopLe(c) ? c : null; }
+  function dsDoc(){
+    var a = []; try { a = JSON.parse(doc('app.ds') || '[]'); } catch (e) {}
+    if (!Array.isArray(a)) a = [];
+    a = a.filter(hopLe);
+    var c = hienTai();
+    if (c && !a.some(function(y){ return y.ma === c.ma; })) a.unshift(c);     /* máy đời trước chỉ có app.em */
+    return a.slice(0, MAX);
+  }
+  function dsGhi(a){ ghi('app.ds', a.length ? JSON.stringify(a.slice(0, MAX)) : null); }
+  function tenNgan(x, a){
+    var t = String(x.ten || 'em').trim().split(/\s+/), n = t[t.length - 1] || 'em';
+    var trung = a.filter(function(y){ return y !== x && String(y.ten || '').trim().split(/\s+/).pop() === n; }).length;
+    return (trung && t.length > 1) ? t.slice(-2).join(' ') : n;
+  }
+  function veDs(){
+    var hop = D.getElementById('dsEm'); if (!hop) return;
+    var a = dsDoc(), c = hienTai();
+    hop.textContent = '';
+    a.forEach(function(x){
+      var hang = D.createElement('div'); hang.className = 'emHang';
+      var b = D.createElement('button'); b.type = 'button'; b.className = 'emChip' + (c && c.ma === x.ma ? ' dang' : '');
+      b.setAttribute('data-ma', x.ma);
+      var t = D.createElement('span'); t.textContent = (c && c.ma === x.ma ? '✓ ' : '') + (String(x.ten || '').trim() || 'em'); b.appendChild(t);
+      b.addEventListener('click', function(){ chonEm(x); });
+      var k = D.createElement('button'); k.type = 'button'; k.className = 'emBo'; k.textContent = '✕';
+      k.setAttribute('aria-label', 'Bỏ ' + (x.ten || 'em này') + ' khỏi máy');
+      k.addEventListener('click', function(){             /* VA-APPNHIEUEM2: hỏi lại, không xoá ngay */
+        hang.textContent = '';
+        var h = D.createElement('div'); h.className = 'emHoi';
+        var cau = D.createElement('span'); cau.textContent = 'Bỏ ' + (x.ten || 'em này') + ' khỏi máy này?';
+        var co = D.createElement('button'); co.type = 'button'; co.className = 'co'; co.textContent = 'Bỏ';
+        var khong = D.createElement('button'); khong.type = 'button'; khong.className = 'khong'; khong.textContent = 'Không';
+        co.addEventListener('click', function(){ boEm(x); });
+        khong.addEventListener('click', function(){ veDs(); });
+        h.appendChild(cau); h.appendChild(co); h.appendChild(khong); hang.appendChild(h);
+      });
+      hang.appendChild(b); hang.appendChild(k);
+      hop.appendChild(hang);
+    });
+    if (a.length < MAX) {
+      var th = D.createElement('button'); th.type = 'button'; th.className = 'emChip them'; th.id = 'themEm'; th.textContent = '＋ Thêm em';
+      th.addEventListener('click', function(){ moForm(); });
+      hop.appendChild(th);
+    }
+    var nh = D.getElementById('dsNhac'); if (nh) nh.hidden = a.length < 2;
+  }
+  function hien(x){
+    D.getElementById('vao').hidden = true;
+    D.getElementById('daVao').hidden = false;
+    D.getElementById('tenEm').textContent = x.ten || 'em';
+    var d = duong(x);
+    D.getElementById('nutTB').href = d.tb;
+    veDs();
+  }
+  function chonEm(x){ ghi('app.em', JSON.stringify(x)); hien(x); }
+  function boEm(x){
+    var a = dsDoc().filter(function(y){ return y.ma !== x.ma; }); dsGhi(a);
+    var c = hienTai();
+    if (c && c.ma === x.ma) { if (a.length) chonEm(a[0]); else { ghi('app.em', null); moForm(); } }
+    else veDs();
+  }
+  function moForm(){
+    D.getElementById('pin').value = '';
+    D.getElementById('daVao').hidden = true; D.getElementById('vao').hidden = false;
+    var vl = D.getElementById('veLai'); if (vl) vl.hidden = !hienTai();
+  }
+  var cu = hienTai();
+  if (cu) { dsGhi(dsDoc()); hien(cu); }
+  if (cu && String(location.hash || '') === '#them') moForm();   /* VA-TBDOIEM-28-09: «＋ Thêm em khác» từ trang tiến bộ */
+
+  D.getElementById('doi').addEventListener('click', function(ev){ ev.preventDefault(); moForm(); });
+  (function(){ var vl = D.getElementById('veLai'); if (vl) vl.addEventListener('click', function(ev){
+    ev.preventDefault(); var c = hienTai(); if (c) hien(c); }); })();
+
+  var dang = false;
+  D.getElementById('vao').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (dang) return;
+    /* ==VA-APPLUUMK-28-09== Google điền lại tên đăng nhập đã lưu «A2-12345 · Bùi Thanh Trúc» → chỉ lấy phần mã lớp */
+    var lop = String(D.getElementById('lop').value || '').split('·')[0].trim().toUpperCase().replace(/\s+/g, '');
+    var pin = String(D.getElementById('pin').value || '').replace(/\D/g, '');
+    var bao = D.getElementById('bao');
+    if (!/^[A-Z0-9]{1,4}-\d{3,8}$/.test(lop) || pin.length < 4) {
+      bao.textContent = 'Em gõ đủ mã lớp (VD: A2-12345) và PIN nhé.'; return;
+    }
+    dang = true; D.getElementById('nutVao').disabled = true; bao.textContent = 'Đang mở…';
+    /* VA-SWSOI-28-09 · D4: mọi lỗi (mạng · JSON hỏng · quá 15 giây) đều về MỘT chỗ, và nút luôn được mở lại. */
+    var hoan = null, tre = null;
+    try { hoan = new AbortController(); tre = setTimeout(function(){ try { hoan.abort(); } catch (e) {} }, 15000); } catch (e) {}
+    function xong(){ dang = false; D.getElementById('nutVao').disabled = false; if (tre) clearTimeout(tre); }
+    function loi(t){ var e = new Error(t); e.loai = t; return e; }
+    fetch(SB_URL + '/rest/v1/rpc/app_vao_khoa', {
+      method: 'POST', signal: hoan ? hoan.signal : undefined,
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_lop: lop, p_pin: pin })
+    }).then(function(r){
+      if (r.status === 429) throw loi('nhieu');
+      if (!r.ok) throw loi(r.status >= 500 ? 'may' : 'sai');
+      return r.json();
+    }, function(){ throw loi('mang'); })
+    .then(function(d){
+      xong();
+      var x = Array.isArray(d) ? d[0] : null;
+      if (!x || typeof x !== 'object') { bao.textContent = 'Mã lớp hoặc PIN chưa đúng. Em kiểm lại, hoặc nhắn thầy nhé.'; return; }
+      if (x.cho) { bao.textContent = 'Em đã thử sai nhiều lần. Đợi 15 phút rồi thử lại, hoặc nhắn thầy nhé.'; return; }
+      if (!x.ma || typeof x.ma !== 'string' || x.ma.length < 16) { bao.textContent = 'Tài khoản của em chưa mở trên app. Em nhắn thầy mở giúp nhé.'; return; }
+      var em = { ma: x.ma, khoa: String(x.khoa || ''), ten: String(x.ten || '') };
+      /* VA-APPNHIEUEM-28-09: thêm vào danh sách (đầu hàng), cùng mã thì cập nhật; quá 4 thì bỏ em cũ nhất */
+      dsGhi([em].concat(dsDoc().filter(function(y){ return y.ma !== em.ma; })));
+      ghi('app.em', JSON.stringify(em));
+      D.getElementById('pin').value = '';
+      try { if (window.__ghiMoApp) window.__ghiMoApp('bai'); } catch (e) {}
+      /* ==VA-APPLUUMK-28-09== thầy: «sửa để có thể lưu mật khẩu cho cả 2 bạn». Google lấy ô mã lớp làm tên đăng nhập → hai em
+         cùng lớp bị lưu đè. Tự đưa cho trình quản lý mật khẩu một tên RIÊNG từng em: «<mã lớp> · <tên em>» (máy hỏi em có lưu
+         không; app vẫn KHÔNG tự cất PIN). Chờ tối đa 2,5 giây cho hộp «Lưu mật khẩu?» rồi mới chuyển trang. */
+      var di = function(){ location.href = duong(em).tb; };
+      var nv = window.navigator;
+      try {
+        if (window.PasswordCredential && nv && nv.credentials && nv.credentials.store) {
+          var xongLuu = false, dd = function(){ if (!xongLuu) { xongLuu = true; di(); } };
+          nv.credentials.store(new window.PasswordCredential({ id: lop + ' · ' + (em.ten || 'em'), password: pin, name: em.ten || lop }))
+            .then(dd, dd);
+          setTimeout(dd, 2500);
+          return;
+        }
+      } catch (e) {}
+      di();   /* ==VA-APPTB-28-09== thầy: «đăng nhập thì đưa em vào trang tiến bộ của em» (trước: syllabus) */
+    })['catch'](function(e){
+      xong();
+      var t = e && e.loai;
+      bao.textContent = t === 'nhieu' ? 'Em đã thử sai nhiều lần. Đợi 15 phút rồi thử lại, hoặc nhắn thầy nhé.'
+        : t === 'sai' ? 'Mã lớp hoặc PIN chưa đúng. Em kiểm lại, hoặc nhắn thầy nhé.'
+        : t === 'mang' ? 'Chưa nối được mạng. Em thử lại nhé.'
+        : 'Máy chủ đang bận. Em thử lại sau ít phút nhé.';
+    });
+  });
+})();
+</script>
+<script>
+/* ==VA-APPLINK-24-11== · vào khoá bằng link tiến bộ — vl_vao kiểu 'xem' (mọi em có mã xem đang dùng, trả phí lẫn miễn phí). */
+(function(){
+  var SB = 'https://cshembjlifvknhsmucdz.supabase.co', K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+  var D = document, o = D.getElementById('lk'), nut = D.getElementById('nutLk'), bao = D.getElementById('baoLk');
+  if (!o || !nut) return;
+  function noi(t){ if (bao) bao.textContent = t; }
+  function maTu(s){ s = String(s || '').trim(); var m = /[?&](?:ma|xem)=([A-Za-z0-9_-]{16,40})/.exec(s); if (m) s = m[1]; return /^[A-Za-z0-9_-]{16,40}$/.test(s) ? s : ''; }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  var dang = false, luot = 0, maDang = '', tre = null;   /* ==VA-APPLINKGPT-25-11== chỉ lượt mới nhất được ghi app.em + chuyển trang */
+  function vao(ma){
+    if (dang && ma === maDang) return;   /* ==VA-CHILINKGEM3-25-11== link KHÁC khi đang chạy = lượt mới (lượt cũ hết hiệu lực), không nuốt im 15 giây */
+    if (tre) clearTimeout(tre);
+    dang = true; maDang = ma; nut.disabled = true; noi('Đang kiểm link tiến bộ…');
+    var my = ++luot;
+    tre = setTimeout(function(){ if (dang && my === luot) { luot++; dang = false; nut.disabled = false; noi('Mạng chập chờn — bấm lại nhé.'); } }, 15000);
+    fetch(SB + '/rest/v1/rpc/vl_vao', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_kieu: 'xem', p_gt: ma }) })
+    .then(function(r){ return r.ok ? r.json() : { __ban: r.status }; })
+    .then(function(r){
+      if (my !== luot) return;   /* VA-APPLINKGPT: phản hồi của lượt đã hết hiệu lực */
+      clearTimeout(tre); dang = false; nut.disabled = false;
+      if (Array.isArray(r)) r = r[0];
+      if (r && r.__ban) { noi(r.__ban >= 500 || r.__ban === 429 ? 'Máy chủ đang bận — đợi một chút rồi bấm lại nhé.' : 'Hệ thống đang cập nhật (mã ' + r.__ban + ') — nhắn thầy giúp nhé.'); return; }
+      if (r && r.loi === 'thu_nhieu') { noi('Nhập sai nhiều lần — đợi 10 phút rồi thử lại, hoặc nhắn thầy nhé.'); return; }
+      if (!r || !r.ok) { noi('Link tiến bộ chưa đúng hoặc hồ sơ đã nghỉ — nhắn thầy giúp nhé.'); return; }
+      var maDung = maTu(r.xem) || ma, em = { ma: maDung, khoa: '', ten: String(r.ten || '') };
+      var ds = []; try { ds = JSON.parse(ls('app.ds') || '[]'); } catch (e) {} if (!Array.isArray(ds)) ds = [];
+      ds = [em].concat(ds.filter(function(y){ return y && y.ma && y.ma !== em.ma; })).slice(0, 15);   /* cùng trần VA-DS15-29-09 */
+      ls('app.ds', JSON.stringify(ds)); ls('app.em', JSON.stringify(em));
+      try { if (window.__ghiMoApp) window.__ghiMoApp('bai'); } catch (e) {}
+      noi('✓ Chào ' + (em.ten || 'em') + ' — đang mở trang của em…');
+      location.href = '/tien-bo?ma=' + encodeURIComponent(em.ma);
+    })['catch'](function(){ if (my !== luot) return; clearTimeout(tre); dang = false; nut.disabled = false; noi('Mạng chập chờn — bấm lại nhé.'); });
+  }
+  function thu(chu){ var m = maTu(chu); if (m) { o.value = chu; vao(m); return true; } return false; }
+  nut.addEventListener('click', function(){
+    if (thu(o.value)) return;
+    var cb = navigator.clipboard;
+    if (cb && cb.readText) {
+      cb.readText().then(function(t){ if (!thu(t)) { o.focus(); noi(String(t || '').trim() ? 'Link chưa đúng. Dán lại link thầy hoặc bố mẹ gửi.' : '👆 Bấm giữ vào ô trên → chọn «Dán», máy tự vào.'); } },
+                       function(){ o.focus(); noi('👆 Bấm giữ vào ô trên → chọn «Dán», máy tự vào.'); });
+    } else { o.focus(); noi('👆 Bấm giữ vào ô trên → chọn «Dán», máy tự vào.'); }
+  });
+  o.addEventListener('input', function(){ if (maTu(o.value)) vao(maTu(o.value)); });
+  o.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); if (!thu(o.value)) noi('Chưa nhận ra link — dán cả link tiến bộ thầy gửi nhé.'); } });
+  /* dán link vào ô «Mã lớp» → đi lối link (khối VA-APPVAO sẽ báo sai mã lớp nếu để nó chạy) */
+  var lop = D.getElementById('lop'), f = D.getElementById('vao');
+  if (lop && f) D.addEventListener('submit', function(e){ if (e.target !== f) return; var m = maTu(lop.value); if (m) { e.preventDefault(); e.stopImmediatePropagation(); lop.value = ''; o.value = 'https://ieltsonline.uk/tien-bo.html?ma=' + m; vao(m); } }, true);
+  window.__appLinkVao = vao;
+})();
+</script>
+<script>
+/* ==VA-APPDUOI-28-09== · 📤 chia sẻ app: navigator.share (Android/iPhone mở bảng chia sẻ: Zalo, Messenger…) — không có
+   thì CHÉP link. Link chia sẻ là https://ieltsonline.uk/app (không kèm ?ma= của em: mã xem là của riêng em, không đi theo link). */
+(function(){
+  var D = document, LINK = 'https://ieltsonline.uk/app';
+  var bao = D.getElementById('chiaseBao');
+  function noi(t){ bao.textContent = t; bao.style.display = 'block'; setTimeout(function(){ bao.style.display = 'none'; }, 3500); }
+  function chep(){
+    try { if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(LINK).then(function(){ noi('Đã chép link app — dán vào Zalo gửi bạn nhé.'); },
+        function(){ noi('Link app: ' + LINK); }); return; } } catch (e) {}
+    noi('Link app: ' + LINK);
+  }
+  D.getElementById('nutChiase').addEventListener('click', function(){
+    if (navigator.share) {
+      navigator.share({ title: 'App Thầy Công', text: 'App học tiếng Anh của thầy Công — ôn bài ở trường lớp 1–12, miễn phí.', url: LINK })
+        ['catch'](function(e){ if (!e || e.name !== 'AbortError') chep(); });
+    } else chep();
+  });
+})();
+</script>
+<script src="/pwa/cai-app.js?v=3890a4a2" defer data-trang="app"></script>
+<script>
+/* ==VA-APPTHE-28-09== · thẻ «Cài app»: hỏi cửa W.__caiAppCua LÚC BẤM (không đoán trước). Không có nút cài thật thì
+   chỉ đường theo máy: Android → «⋮ → Mở bằng Chrome» rồi «⋮ → Cài đặt ứng dụng» · iPhone → Safari «Chia sẻ → Thêm vào MH chính».
+   /app?kiem=1 in số đo (bản mã · trình duyệt · referrer · đã ẩn dải chưa) để thầy chụp gửi. */
+(function(){
+  var W = window, D = document;
+  /* ==VA-APPTUDO-28-09== ảnh thầy 11:03: mở từ biểu tượng app (không thanh địa chỉ) mà thẻ vẫn hiện — trang KHÔNG được
+     trông vào cai-app.js (đệm có thể trả bản cũ). Trang tự đo đủ dấu: mọi display-mode không phải browser · ?nguon=app
+     (start_url) · referrer của trình chạy app · nhớ trong phiên. Thấy là app thì ghi nhớ «máy đã cài». */
+  function dm(m){ try { return !!(W.matchMedia && W.matchMedia('(display-mode: ' + m + ')').matches); } catch (e) { return false; } }
+  function laApp(){
+    var co = false;
+    try {
+      co = dm('standalone') || dm('fullscreen') || dm('minimal-ui') || dm('window-controls-overlay') || W.navigator.standalone === true
+        /* ==VA-APPSOI3-28-09== ① dấu phụ (?nguon=app · referrer) không tính khi trình duyệt tự nhận display-mode: browser */
+        || (!dm('browser') && (/[?&]nguon=app(?:&|$)/.test(location.search || '')
+            || /^android-app:\/\/(com\.android\.chrome|org\.chromium\.webapk)/i.test(D.referrer || '')));
+      if (co) { sessionStorage.setItem('app.la', '1'); localStorage.setItem('app.dacai', String(Date.now())); }
+      else co = sessionStorage.getItem('app.la') === '1';
+    } catch (e) {}
+    return co;
+  }
+  var the = D.getElementById('caiThe'), huong = D.getElementById('caiHuong'), n2 = D.getElementById('caiNut2');
+  /* ==VA-APPLA-28-09== · cai-app.js (defer) chạy SAU khối này nhưng TRƯỚC DOMContentLoaded → đợi rồi hỏi W.__laApp
+     (một nguồn: cùng luật nhận app với dải cài và số đo tu_app). */
+  /* ==VA-APPTHEAN-28-09== · thầy: «app đã cài rồi và đang mở app thì không cần hiện nút cài app nữa».
+     Ẩn thẻ khi: đang mở từ app (W.__laApp) · HOẶC máy này đã từng mở app (VA-APPDACAI ghi 'app.dacai'; Android dùng
+     chung bộ nhớ giữa app và Chrome) · và ẩn ngay khi cai-app báo «caiapp:doi» (vừa cài / Chrome xác nhận đã cài). */
+  function daCai(){ try { return !!localStorage.getItem('app.dacai'); } catch (e) { return false; } }
+  /* ==VA-APPCHIKHICAN-28-09== thầy: «đang mở bằng app mà vẫn hiện nút cài app hoài sao? … trên app facebook không có chỗ nào
+     bảo tôi cài facebook cả». Đổi luật: thẻ MẶC ĐỊNH ẨN, chỉ hiện khi CHẮC là cài được / cần chỉ đường:
+       ① Chrome vừa đưa nút cài thật (beforeinstallprompt — Chrome KHÔNG đưa khi máy đã cài hoặc đang ở trong app)
+       ② đang trong khung Zalo/Facebook trên Android (phải sang Chrome mới cài được)
+       ③ iPhone Safari chưa ở màn hình chính
+     và không bao giờ khi đã nhận là app / máy đã từng mở app. Không đoán được → im (như app Facebook). */
+  var ua0 = navigator.userAgent || '';
+  var laKhung0 = /[?&](zarsrc=|utm_source=zalo)/i.test(location.search || '') || /zing\.zalo|com\.facebook/i.test(D.referrer || '')
+    || /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(ua0);
+  var laSafari0 = /iPhone|iPad|iPod/.test(ua0) && !/CriOS|FxiOS|EdgiOS|OPiOS|Zalo|FBAN|FBAV|Instagram/i.test(ua0);
+  function khongCan(){ return W.__laApp === true || laApp() || daCai(); }
+  function xet(){ if (!khongCan() && ((/Android/i.test(ua0) && laKhung0) || laSafari0)) the.hidden = false; }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', xet); else xet();
+  /* ==VA-APPSOI3-28-09== ② Chrome đưa nút cài = máy CHƯA cài (đã gỡ app) → bỏ dấu «đã cài» cũ, hiện thẻ. Đang trong app thì im. */
+  W.addEventListener('beforeinstallprompt', function(){
+    if (W.__laApp === true || laApp()) return;
+    try { localStorage.removeItem('app.dacai'); } catch (e) {}
+    the.hidden = false;
+  });
+  W.addEventListener('caiapp:doi', function(){ the.hidden = true; });
+  /* ==VA-APPNGHE-28-09== số đo thầy 11:09: app ghi «đã cài» lúc 11:04:09 trong khi trang Zalo đã mở từ trước → thẻ không biết.
+     Tab khác (chính app) ghi app.dacai thì trình duyệt báo sự kiện storage → ẩn ngay, khỏi phải mở lại link. */
+  W.addEventListener('storage', function(e){ if (e && e.key === 'app.dacai' && e.newValue) the.hidden = true; });
+  var ua = navigator.userAgent || '', laAndroid = /Android/i.test(ua), laIOS = /iPhone|iPad|iPod/.test(ua);
+  D.getElementById('nutCai').addEventListener('click', function(){
+    var C = W.__caiAppCua;
+    if (C && C.coTheCai() && C.cai()) { huong.hidden = true; n2.hidden = true; return; }
+    huong.hidden = false;
+    /* ==VA-APP1NUT-28-09== thầy (ảnh trong Chrome thật): «ẩn nút thứ 2» — «Mở bằng Chrome» chỉ hiện khi CHẮC đang trong
+       khung Zalo/Facebook (link Zalo mang zarsrc/utm_source=zalo · referrer zalo · UA app nhúng). Đang ở Chrome thì chỉ chỉ đường ⋮. */
+    var laKhung = /[?&](zarsrc=|utm_source=zalo)/i.test(location.search || '') || /zing\.zalo|com\.facebook/i.test(D.referrer || '')
+      || /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(ua) || !!(C && C.kiem && C.kiem().laNhung);
+    if (laAndroid && laKhung) {
+      huong.innerHTML = 'Đang mở trong Zalo/Facebook thì app chưa cài được. Bấm <b>⋮</b> góc trên bên phải → <b>«Mở bằng Chrome»</b> '
+        + '(hoặc bấm nút dưới). Sang Chrome rồi bấm <b>⋮</b> → <b>«Cài đặt ứng dụng»</b> (hoặc «Thêm vào màn hình chính»).';
+      n2.hidden = false;
+    } else if (laAndroid) {
+      huong.innerHTML = 'Bấm <b>⋮</b> góc trên bên phải → <b>«Cài đặt ứng dụng»</b> (hoặc «Thêm vào màn hình chính»). '
+        + 'Máy đã cài rồi thì mở biểu tượng <b>Thầy Công</b> trên màn hình chính.';
+      n2.hidden = true;
+    } else if (laIOS) {
+      huong.innerHTML = 'Đang mở trong Zalo thì bấm <b>⋯</b> → <b>«Mở bằng Safari»</b>. Trong Safari bấm nút <b>Chia sẻ ⬆️</b> '
+        + '→ <b>«Thêm vào MH chính»</b>.';
+    } else {
+      huong.innerHTML = 'Mở trang này bằng Chrome trên điện thoại rồi bấm <b>⋮</b> → <b>«Cài đặt ứng dụng»</b>.';
+    }
+  });
+  D.getElementById('nutChrome').addEventListener('click', function(ev){
+    ev.preventDefault();
+    var C = W.__caiAppCua;
+    if (C) C.moChrome(); else location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+  });
+  /* ==VA-APPTUDO-28-09== số đo: ?kiem=1, HOẶC bấm 3 lần dòng «bản …» cuối trang (trong app không gõ được link) */
+  function inDo(){
+    var k = D.getElementById('kiemApp'), C = W.__caiAppCua, o = {};
+    try { o = { trang: /* VA-SODOBAN-28-09 đọc dấu THẬT ở chân trang (trước: chữ cố định VA-APPTUDO → bản mới vẫn tự khai là bản cũ) */ ((D.querySelector('footer') || {}).textContent || '').replace(/^bản\s*/, ''), dm: ['browser','standalone','minimal-ui','fullscreen'].filter(dm).join(',') || '(không)',
+      search: location.search || '', referrer: D.referrer || '', ss_app_la: sessionStorage.getItem('app.la'),
+      dacai: localStorage.getItem('app.dacai'), la_app_trang: laApp(),
+      khong_can: khongCan(), khung: laKhung0, the_hien: !D.getElementById('caiThe').hidden,
+      sw: !!(navigator.serviceWorker && navigator.serviceWorker.controller) }; } catch (e) { o.loi = String(e); }
+    k.hidden = false;
+    k.textContent = JSON.stringify(o, null, 1) + '\n' + (C ? JSON.stringify(C.kiem(), null, 1)
+      : 'cai-app.js CHƯA CHẠY (không có __caiAppCua) — trình duyệt đang giữ bản CŨ hoặc tải hỏng');
+  }
+  W.__inDoApp = inDo;
+  if (/[?&]kiem=1(?:&|$)/.test(location.search || '')) {
+    W.addEventListener('load', function(){ setTimeout(inDo, 4500); });
+  }
+  (function(){ var f = D.querySelector('footer'), n = 0, t = 0; if (!f) return;
+    f.addEventListener('click', function(){ var g = Date.now(); n = (g - t < 1500) ? n + 1 : 1; t = g; if (n >= 3) { n = 0; inDo(); } }); })();
+})();
+</script>
+</body></html>

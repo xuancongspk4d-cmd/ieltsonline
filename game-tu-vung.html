@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game từ vựng · thaycong.com</title>
+<!-- ==VA-SEOMOTA-23-10== -->
+<meta name="description" content="Game từ vựng tiếng Anh miễn phí theo từng lớp và từng bài: chọn nghĩa, điền chữ, nối từ, nghe rồi gõ lại; sai thì hỏi lại tới khi thuộc.">
+<link rel="canonical" href="https://ieltsonline.uk/game-tu-vung">
+<!-- VA-GAMETU-18-09 -->
+<style>
+:root{
+  /* ══ VA-GAMEMAU-18-09 · BẢNG MÀU CHÉP TỪ on-truong.html ═════════════════
+     Thầy 18/09: *"sửa lại màu nền phần game trang game từ vựng ôn trường
+     cho giống với màu nền ôn trường nhé."*
+     Đo `:root` của `on-truong.html` VÀ `on-tu-vung.html` — cả hai dùng CÙNG
+     một bộ xanh rừng, nên game dùng một bộ cho cả hai chế độ, không phải
+     hai bảng màu. Tám biến dưới đây chép nguyên văn, không nêm nếm:
+         --nen #1e392c · --the #2b5340 · --vien #427a5f · --chu #e8f5ee
+         --mo  #9fc4b1 · --vang #f5d67b · --xanh #4ade80 · --do #f87171
+     ⚠ Game trước đó là xanh biển #0d1b2a — tôi tự chọn, không đo. Em bấm
+       nút 🎮 từ trang xanh rừng sang một trang xanh biển thì tưởng nhảy
+       sang chỗ khác. */
+  --nen:#1e392c; --the:#2b5340; --vien:#427a5f; --chu:#e8f5ee;
+  --mo:#9fc4b1; --vang:#f5d67b; --xanh:#4ade80; --do:#f87171; --cam:#f0a868;
+  /* tên cũ của trang game trỏ vào bộ trên — giữ để không phải sửa 40 chỗ
+     dùng, và để lần sau ai đổi màu chỉ đổi ĐÚNG MỘT nơi */
+  --nen2:var(--the); --ink:var(--chu); --soft:var(--mo); --line:var(--vien);
+  --teal:var(--xanh); --amber:var(--vang); --green:var(--xanh);
+  --coral:var(--do);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--nen);color:var(--ink);
+  font:500 17px/1.55 Calibri,Segoe UI,Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+body{padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
+.khung{max-width:720px;margin:0 auto}
+h1{font-size:1.45rem;margin:.2rem 0 .1rem;letter-spacing:.01em}
+.phu{color:var(--soft);font-size:.98rem;margin:0 0 1rem}
+.hang{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+label.o{display:flex;flex-direction:column;gap:4px;font-size:.86rem;
+  color:var(--soft);flex:1 1 150px}
+select,input[type=text]{font:inherit;padding:11px 12px;border-radius:11px;
+  background:var(--nen2);color:var(--ink);border:2px solid var(--line);
+  min-height:48px;width:100%}
+button{font:inherit;font-weight:700;padding:13px 18px;border-radius:12px;
+  border:2px solid var(--line);background:rgba(255,255,255,.07);
+  color:var(--ink);cursor:pointer;min-height:48px}
+button.chinh{background:var(--xanh);color:#10281c;border-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+.the{background:var(--nen2);border:1px solid var(--line);border-radius:16px;
+  padding:18px 16px;margin:14px 0}
+.dem{display:flex;justify-content:space-between;align-items:center;
+  color:var(--soft);font-size:.92rem;margin-bottom:6px}
+.vach{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.vach i{display:block;height:100%;background:var(--teal);width:0;transition:width .25s}
+.hoi{font-size:1.5rem;font-weight:800;margin:.5rem 0 .2rem;line-height:1.3}
+.hoi.nho{font-size:1.15rem;font-weight:700}
+.ipa{color:var(--amber);font-size:1.02rem;margin-bottom:.3rem}
+.loai{color:var(--soft);font-size:.9rem}
+.ds{display:grid;gap:10px;margin-top:14px}
+.pa{text-align:left;width:100%;white-space:normal;line-height:1.45}
+.pa.dung{background:rgba(74,222,128,.22);border-color:var(--xanh)}
+.pa.sai{background:rgba(248,113,113,.2);border-color:var(--do)}
+.loa{font-size:1.7rem;padding:16px 26px}
+.bao{margin-top:12px;font-weight:700;min-height:1.6em}
+.bao.d{color:var(--green)} .bao.s{color:var(--coral)}
+.chuoi{color:var(--amber);font-weight:700}
+.nho2{color:var(--soft);font-size:.88rem}
+/* ══ VA-GAMEDAY-18-09 · THANH NÚT DÁN ĐÁY MÀN ════════════════════════════
+   Thầy 18/09 (ảnh chụp điện thoại): trả lời xong thì thấy «✓ Đúng rồi!»
+   nhưng *"chưa thấy nút để học sinh làm câu tiếp"* — nút nằm DƯỚI thẻ, ngoài
+   tầm nhìn, em phải cuộn mới thấy. Trên màn 6 inch với bốn phương án thì thẻ
+   đã dài hơn màn.
+   → Nút «Câu tiếp» dán đáy màn, luôn thấy, không phải cuộn. Và chừa
+     `padding-bottom` cho thân trang để thanh ấy không che dòng cuối. */
+#thanhDay{
+  position:fixed; left:0; right:0; bottom:0; z-index:60;
+  display:flex; gap:10px; align-items:center;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:var(--nen); border-top:1px solid var(--vien);
+  box-shadow:0 -6px 18px rgba(0,0,0,.28);
+}
+#thanhDay #nutTiep{ flex:1 1 auto; font-size:1.05rem; }
+#thanhDay #nutThoi{ flex:0 0 auto; }
+body.dangChoi{ padding-bottom:104px; }
+/* ══ VA-GAMENOI-18-09 · LƯỚI NỐI TỪ ↔ NGHĨA (kiểu Quizlet Match) ═════════
+   Thầy 18/09: *"tạo 1 game thứ 4 bấm để nối từ và nghĩa… Có tính giây và
+   xếp thứ hạng ai nhanh nhất từ trên xuống dưới, rồi cho phép chia sẻ kỷ
+   lục với bạn"* · *"làm tương tự trong quizlet"*.
+   Quizlet Match: MỘT lưới thẻ trộn lẫn từ với nghĩa (không phải hai cột),
+   bấm thẻ này rồi bấm thẻ khớp; đúng thì hai thẻ rời khỏi lưới, sai thì
+   nháy đỏ. Đồng hồ chạy từ lúc mở lưới.
+   ⚠ Trộn CHUNG một lưới, đừng chia hai cột: hai cột thì em chỉ cần dò theo
+     hàng, và game hoá ra đo khả năng canh dòng chứ không đo nhớ từ. */
+.oNoi{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.thNoi{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:76px;padding:10px 8px;border-radius:13px;
+  background:var(--the);border:2px solid var(--vien);color:var(--chu);
+  font:600 15px/1.3 inherit;cursor:pointer;
+  transition:transform .12s,background .15s,border-color .15s,opacity .25s;
+}
+.thNoi.tu{font-weight:800;font-size:16px}
+.thNoi.chon{border-color:var(--vang);background:rgba(245,214,123,.16);
+  transform:scale(.97)}
+.thNoi.sai{border-color:var(--do);background:rgba(248,113,113,.22)}
+.thNoi.xong{opacity:0;pointer-events:none;transform:scale(.9)}
+#oGio{font-variant-numeric:tabular-nums;font-weight:800;color:var(--vang)}
+.bang{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}
+.bang th,.bang td{padding:7px 8px;border-bottom:1px solid var(--vien);
+  text-align:left}
+.bang td.n{text-align:right;font-variant-numeric:tabular-nums}
+.bang tr.mo td{color:var(--vang);font-weight:800}
+@media (min-width:520px){ .oNoi{grid-template-columns:repeat(3,1fr)} }
+/* ══ VA-NOITRON-18-09 · MÀN NỐI DÀNH GẦN CẢ MÀN HÌNH CHO LƯỚI ════════════
+   Thầy 18/09 (hai ảnh ghép): *"bấm vào game nối từ hiện tại nó ra giống vậy
+   bên phải. Sửa lại để bắt đầu game nó ra giống bên trái… Đưa phần hướng dẫn
+   ra khỏi hộp để hầu hết mọi ô chữ và nghĩa đều hiển thị trên màn hình."*
+
+   ĐO trên màn điện thoại 412 × ~800 CSS px, phần ĐÈ TRÊN lưới trước khi vá:
+     body padding-top            14px
+     h1 (2 dòng trên máy hẹp)  ~ 81px      ← không nói gì trong lúc chơi
+     .phu (2 dòng) + margin    ~ 69px      ← cũng vậy
+     .the margin + padding-top   32px
+     .dem + margin               30px
+     hướng dẫn 2 dòng + margin ~ 76px
+     .oNoi margin-top            12px
+                               ─────
+                               ~314px  ⇒ lưới chỉ còn ~486px
+   Lưới 6 cặp = 12 thẻ, 2 cột, thẻ dài nhất 5 dòng ⇒ cao ~750px. Nên trước
+   khi vá em thấy chưa tới bốn hàng — đúng ảnh bên phải.
+
+   ⚠ CÒN MỘT CHỖ NÉM KHÔNG, 104px: `body.dangChoi{padding-bottom:104px}` chừa
+     cho thanh dán đáy của màn 10 CÂU, mà `mo()` bật class ấy cho CẢ màn nối
+     — trong khi `#thanhDay2` của màn nối KHÔNG có một dòng CSS nào, tức
+     không hề dán đáy. Chừa chỗ cho một thanh không tồn tại.
+     Đây đúng kiểu "đếm xem có mấy chỗ cùng chừa cho một thứ" — chỗ thứ hai
+     chừa cho một thứ không có ở màn này.
+
+   → Vá bốn chỗ, tổng ~340px trả về cho lưới (486 → ~728px):
+     ① ẩn h1 + .phu khi đang nối          ~150px
+     ② hộp .the thu đệm, bỏ nền/viền       ~30px  (hộp trong hộp là nhiễu)
+     ③ hướng dẫn RA KHỎI HỘP, một dòng     ~55px
+     ④ thôi chừa 104px cho thanh không có  ~104px
+   ⚠ Hàng đếm `.dem` thì DÍNH ĐỈNH (`sticky`) — nó tốn 0px thêm, mà đồng hồ
+     là toàn bộ ý nghĩa của kiểu chơi này. Đẩy lưới lên mà để đồng hồ cuộn
+     mất là chữa một bệnh, đẻ một bệnh.                                    */
+/* ══ VA-CHOTRON-18-09 · MÀN 10 CÂU CŨNG PHẢI ĐỦ CHỖ ═════════════════════
+   Thầy 18/09 (ảnh điện thoại, Chrome có thanh địa chỉ): *"hiện tại vào phần
+   game này nó hiện vậy, chưa thấy hết các lựa chọn"* — phương án thứ tư nằm
+   dưới thanh «Câu tiếp →».
+   Đúng CÙNG MỘT BỆNH đã chữa cho màn nối sáng nay (VA-NOITRON), chỉ khác
+   màn. Lẽ ra lượt ấy phải chữa cả hai — tôi đã sửa đúng cái thầy chỉ vào và
+   không hỏi "màn kia có cùng bệnh không". Ghi lại để lần sau hỏi.
+
+   ĐO trên khung thật của ảnh (412 × ~690 CSS px — Chrome CÓ thanh địa chỉ
+   nên thấp hơn 800 của lượt trước):
+     body 14 · h1 2 dòng ~81 · .phu 2 dòng + margin ~69 · .the 32 ·
+     .dem 30 · .vach 8 · dòng "Nghe rồi chọn từ…" ~37 · nút 🔊 ~77 ·
+     .ds margin 14                                        = ~362px
+     4 phương án 1 dòng (51px) + 3 khe 10px                = ~234px
+     ô báo 27 + margin 12                                  =  ~39px
+     thanh «Câu tiếp» dán đáy                              =  104px
+                                                           ────────
+                                                            ~739px > 690
+   ⇒ thiếu ~49px. Phương án thứ tư bị cắt đúng như ảnh. Và kiểu «Chọn nghĩa»
+     còn nặng hơn: phương án là NGHĨA, hai dòng là thường.
+
+   → ẩn tiêu đề + dòng phụ (~150px) · thu hộp (~16px) · thu nút 🔊 (~29px).
+   ⚠ Nút 🔊 thu CỠ CHỮ chứ không thu VÙNG CHẠM: `min-height:52px` giữ nguyên
+     để ngón tay em vẫn bấm trúng. Thu vùng chạm là đổi một bệnh lấy bệnh
+     khác. (Thầy không xin thu nút này — nói ra để thầy gạt được.)         */
+body.dangChoi #oTieuDe, body.dangChoi .phu{ display:none; }
+body.dangChoi #san > .the{ padding:10px 12px; margin:6px 0 0; }
+body.dangChoi .hoi{ margin:.25rem 0 .2rem; }
+body.dangChoi .loa{ font-size:1.25rem; padding:10px 20px; min-height:52px; }
+/* ô báo nay chở cả từ + ipa + nghĩa (VA-BAONGHIA) nên giữ sẵn chỗ cho hai
+   dòng — để nó không đẩy hàng phương án nhảy xuống lúc hiện ra */
+.bao{ min-height:2.9em; }
+.bao .ipa{ margin:0; font-size:.95em; }
+.bao b{ color:var(--chu); }
+body.dangNoi #oTieuDe, body.dangNoi .phu{ display:none; }
+body.dangNoi #sanNoi > .the{
+  background:transparent; border-color:transparent;
+  padding:0; margin:6px 0 0;
+}
+body.dangNoi #sanNoi .dem{
+  position:sticky; top:0; z-index:5; margin:0;
+  padding:6px 2px; background:var(--nen);
+}
+/* hướng dẫn: MỘT dòng, ngoài hộp, không bao giờ chiếm hai dòng */
+#oNoiNhac{
+  margin:0 2px 2px; font-size:.8rem; line-height:1.4;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+body.dangNoi .oNoi{ margin-top:8px; }
+/* nút Thôi nằm TRONG dòng chảy, dưới lưới — màn nối không có việc gì phải
+   bấm giữa lượt, nên nó không cần dán đáy (và dán đáy là ăn mất 104px) */
+#thanhDay2{ display:flex; gap:8px; margin:14px 0 0; }
+#thanhDay2 #nutNoiThoi{ flex:1 1 auto; }
+/* ==VA-NOIDUNG-19-09== · nút tạm dừng chia hàng với nút Thôi. */
+#thanhDay2 #nutNoiDung{ flex:1 1 auto; }
+/* ⚠ CHE LƯỚI KHI DỪNG — không phải để đẹp. Không che thì "tạm dừng" thành
+   mẹo ăn gian: bấm dừng, ngồi học thuộc chỗ từng thẻ, rồi chơi tiếp với
+   đồng hồ sạch. `pointer-events:none` chặn luôn cả chạm. */
+body.dangDung #oLuoi{ filter:blur(7px); pointer-events:none; opacity:.55; }
+body.dangDung #oNoiNhac::after{ content:' · ⏸ đang tạm dừng'; color:#f8c95c; }
+/* ══ VA-GAMECOPY-18-09 · KHỐI CHIA SẺ · LUÔN CÓ ĐƯỜNG COPY ═══════════════
+   Thầy 18/09 (ảnh máy tính): *"trên máy tính không thấy chỗ copy link nhỉ"*.
+   ĐO: Windows 11 CÓ `navigator.share`, nên nhánh ấy chạy và mở hộp Share
+   của hệ thống — hộp đó chỉ có Nearby Sharing, Zoom, Outlook, Teams,
+   Copilot. **Không có "copy link".**
+   Bản trước coi clipboard là ĐƯỜNG LÙI khi thiếu `navigator.share`. Sai
+   giả định: trên máy tính cả hai đều có, và cái chạy trước lại là cái
+   không giúp được gì. Bài kiểm cũ canh "có đủ ba đường" nên vẫn xanh —
+   nó đo sự TỒN TẠI của ba đường, không đo đường nào em THẬT SỰ tới được.
+   → Chia sẻ luôn MỞ MỘT KHỐI có sẵn chữ + nút Copy. Nút "chia sẻ qua ứng
+     dụng" chỉ là thêm, và chỉ hiện khi máy có. Copy là đường CHÍNH. */
+#oChiaSe{margin-top:12px;padding:12px;border-radius:12px;
+  background:rgba(0,0,0,.18);border:1px solid var(--vien)}
+#oChu{width:100%;min-height:92px;font:inherit;font-size:.92rem;
+  padding:10px;border-radius:10px;background:var(--the);color:var(--chu);
+  border:2px solid var(--vien);resize:vertical}
+#oChiaSe .hang{margin:10px 0 0}
+.phieu li{margin:.35rem 0}
+.phieu b{color:var(--amber)}
+.an{display:none !important}
+@media (max-width:420px){ .hoi{font-size:1.3rem} }
+</style>
+</head>
+<body>
+
+
+<div class="khung">
+  <h1 id="oTieuDe">🎮 Game từ vựng</h1>
+
+  <div id="batdau">
+    <div class="hang">
+      <label class="o" id="oLopBox">Lớp
+        <select id="oLop"></select>
+      </label>
+      <label class="o"><span class="gChuAn">Bài</span>
+        <select id="oBai"></select>
+      </label>
+      <!-- ==VA-GAMEHANG-26-09== ô Kiểu chơi cùng hàng với ô Bài -->
+      <label class="o">Kiểu chơi
+        <select id="oKieu">
+          <!-- ══ VA-GAMEUNIT-18-09 · NHÃN PHẢI TỰ NÓI ĐỦ ══════════════════
+               Thầy 18/09: *"Phần trộn cả 3 kiểu mà trong đó có 4 kiểu hơi
+               chưa rõ ràng."* — Ô này có BỐN kiểu, mà `dungBo()` trộn đúng
+               BA: `kieus = ['nghe','nghia','dien']`. Nối từ không nằm trong
+               đó (nó là màn khác hẳn: một lưới thẻ, tính giây, không có 10
+               câu). Nhãn "Trộn cả ba kiểu" đứng cạnh bốn dòng thì em phải
+               tự đoán ba dòng nào — nên nhãn PHẢI KỂ TÊN.
+               ⚠ Đổi nhãn thì đổi cả `kieus` trong `dungBo()` hay ngược lại
+                 — hai chỗ này là MỘT lời hứa. Bài kiểm có chốt canh cặp đó. -->
+          <!-- ⚠ VA-KIEUKHAC-18-09 · `data-ngan` = TÊN NGẮN cho hàng "chơi
+               kiểu khác" ở cuối lượt. Khai NGAY TẠI ĐÂY, cạnh tên dài, để
+               một kiểu có đúng MỘT chỗ khai tên. Chép danh sách kiểu xuống
+               dưới là hai nơi giữ một sự thật — thêm kiểu thứ sáu thì một
+               nơi sẽ quên.
+               Vì sao phải có tên ngắn: "Trộn 3 kiểu TRÊN" chỉ đúng khi đứng
+               trong ô chọn; sang cuối lượt thì chữ "trên" trỏ vào không
+               khí. -->
+          <!-- ==VA-HOCMACDINH-29-09== bỏ trò «Nghe và chọn từ» (thầy 29/09) -->
+          <option value="nghia" data-ngan="🧠 Chọn nghĩa đúng">🧠 Chọn nghĩa đúng</option>
+          <option value="dien"  data-ngan="⌨️ Điền chữ còn thiếu">⌨️ Điền chữ còn thiếu</option>
+          <option value="noi"   data-ngan="⚡ Nối từ với nghĩa">⚡ Nối từ với nghĩa · thử tài tốc độ</option>
+          <option value="go"    data-ngan="🎧⌨️ Nghe rồi gõ">🎧⌨️ Nghe rồi gõ lại cả từ (chính tả)</option>
+          <!-- ==VA-HOCMACDINH-29-09== «Học tới khi thuộc» nay là chế độ MẶC ĐỊNH của mọi trò 10 câu, không còn là một trò riêng -->
+          <option value="tron"  data-ngan="🎲 Chơi kết hợp">🎲 Chơi kết hợp 3 kiểu: chọn nghĩa · điền chữ · nghe rồi gõ (không có nối từ)</option>
+        </select>
+      </label>
+    </div>
+    <div id="theKhoi"><!-- ==VA-GAMEGON-26-09== dời lên trên nút chơi · ==VA-GAMETHE2-26-09== thẻ từ của bài đang chọn — hiện sẵn -->
+      <div class="theDau"><b id="theTen">🃏 Thẻ từ</b>
+        <span class="theNut"><button type="button" id="theTron">🔀 Trộn</button><button type="button" id="theLat">👁 Lật hết</button><button type="button" id="nutHd" aria-expanded="false" aria-controls="hdGame" aria-label="Hướng dẫn" title="Hướng dẫn">?</button></span></div>
+      <!-- ==VA-GAMEGON2-26-09== lời dặn gấp vào đây — mặc định ẩn, nút ❔ Hướng dẫn bật/tắt -->
+      <div id="hdGame" hidden>
+        <p class="phu">Luyện ở nhà — <b>không tính vào điểm thi đua</b>. Mỗi lượt tối đa 10 từ: sai thì được hỏi lại, đúng 2 lần liền là thuộc (trừ Nối từ).</p><!-- ==VA-HOCMACDINH-29-09== -->
+        <p class="nho2" id="theNhac">Chạm vào thẻ để xem nghĩa · bấm 🔊 để nghe. Xem thẻ không tính điểm — muốn được +10 học bổng thì chơi 1 ván 10 câu.</p>
+      </div>
+      <div id="theLuoi"></div>
+    </div>
+    <!-- ==VA-GAMEBOCHON-26-09== lưới ô màu VA-GAMECHON đã gỡ (thầy 26/09 «bỏ phần này») -->
+    <div class="hang">
+      <button class="chinh" id="nutChoi">Bắt đầu chơi</button>
+      <!-- ══ VA-GAMEUNIT-18-09 · NÚT HOT · một chạm vào game nối từ ════════
+           Thầy 18/09: *"Thêm nút hot vào game nối từ nhé."*
+           Nối từ là kiểu duy nhất có bấm giờ + bảng kỷ lục + link thách đấu,
+           nhưng nó nằm ở dòng thứ TƯ của một ô chọn — em phải bung ô ra mới
+           thấy nó tồn tại. Một nút riêng là đường vào KHÔNG cần bung ô.
+           ⚠ Nút này ĐẶT LUÔN `oKieu` chứ không chỉ gọi `choiNoi()`. Không
+             đặt thì em bấm "Thôi" quay ra, ô chọn vẫn ghi kiểu cũ — màn hình
+             nói một đằng, lượt vừa chơi là một nẻo. -->
+      <button class="chinh" id="nutHot">🔥 Nối từ nhanh</button>
+      <span class="nho2" id="oChuoi"></span>
+    </div>
+    <p class="nho2" id="oDem"></p>
+  </div>
+
+  <div id="san" class="an">
+    <div class="the">
+      <div class="dem"><span id="oTien"></span><span id="oDiem"></span></div>
+      <div class="vach"><i id="oVach"></i></div>
+      <div id="oHoi"></div>
+      <div class="ds" id="oDs"></div>
+      <div class="bao" id="oBao"></div>
+    </div>
+    <div id="thanhDay">
+      <button id="nutTiep" class="chinh">Câu tiếp →</button>
+      <button id="nutThoi">Thôi</button>
+    </div>
+  </div>
+
+  <div id="sanNoi" class="an">
+    <!-- ══ VA-NOITRON-18-09 · HƯỚNG DẪN RA KHỎI HỘP ═══════════════════════
+         Thầy 18/09: *"Đưa phần hướng dẫn ra khỏi hộp để hầu hết mọi ô chữ và
+         nghĩa đều hiển thị trên màn hình."*
+         Hai dòng chữ trong hộp đẩy lưới xuống ~76px. Nay nó là MỘT dòng, nằm
+         ngoài `.the`, cụt bằng `text-overflow` nếu máy hẹp.
+         ⚠ Không bỏ hẳn: lượt đầu em chưa biết luật chơi (nối sai +1 giây là
+           thứ phải nói trước, không phải nói sau khi đã bị trừ). -->
+    <div class="dem">
+      <span id="oNoiTien"></span>
+      <span>⏱ <span id="oGio">0,0</span> giây</span>
+    </div>
+    <p class="nho2" id="oNoiNhac">Bấm 1 thẻ rồi bấm thẻ khớp · nối sai +1 giây</p>
+    <div class="the">
+      <div class="oNoi" id="oLuoi"></div>
+    </div>
+    <div id="thanhDay2">
+      <!-- ==VA-NOIDUNG-19-09== · thầy 19/09: "thêm 1 nút dừng cho game nối
+           từ và nghĩa nhé". Đứng TRƯỚC nút Thôi: nghỉ tay là việc hay làm
+           hơn bỏ ván, và nút hay dùng thì đứng trước. -->
+      <button id="nutNoiDung">⏸ Tạm dừng</button>
+      <button id="nutNoiThoi">Thôi</button>
+    </div>
+  </div>
+
+  <div id="cuoi" class="an">
+    <div class="the" id="oPhieu"></div>
+    <div id="oChiaSe" class="an">
+      <p class="nho2" style="margin:0 0 6px">Chép dòng dưới đây gửi bạn —
+        bạn bấm vào link là chơi đúng bài này.</p>
+      <textarea id="oChu" readonly></textarea>
+      <div class="hang">
+        <button class="chinh" id="nutCopy">🔗 Copy</button>
+        <button id="nutShare" class="an">📱 Chia sẻ qua ứng dụng</button>
+        <button id="nutDongCs">Đóng</button>
+      </div>
+    </div>
+    <div class="hang">
+      <button class="chinh" id="nutLai">Chơi lượt nữa</button>
+      <button id="nutSai" class="an">Luyện lại câu sai</button>
+      <button id="nutChiaSe" class="an">📤 Chia sẻ kỷ lục</button>
+      <button id="nutVe">Đổi bài khác</button>
+    </div>
+    <!-- ══ VA-KIEUKHAC-18-09 · CUỐI MỖI GAME, MỜI SANG GAME KHÁC ══════════
+         Thầy 18/09: *"cuối mỗi game thêm link đến các game khác nữa nhé"*.
+         ĐO: `#cuoi` là màn cuối DUY NHẤT — cả lượt 10 câu (`vePhieu()` rồi
+         `mo('cuoi')`) và lượt nối (`veNoiXong()` rồi `mo('cuoi')`) đều về
+         đây. Nên "cuối mỗi game" là MỘT chỗ, không phải năm chỗ.
+         ⚠ Hàng này do JS dựng, KHÔNG viết sẵn năm cái nút ở đây: danh sách
+           kiểu phải đọc ra từ `#oKieu` (bỏ kiểu vừa chơi), để thêm kiểu thứ
+           sáu là tự có mặt.
+         ⚠ Giữ NGUYÊN BÀI. Đổi bài đã có nút "Đổi bài khác"; em vừa chơi xong
+           bài này thì lời mời đúng là "cũng bài này, kiểu khác". -->
+    <!-- ==VA-GAMECTA-10-11== lời mời học tiếp — chỉ hiện cho người vào từ video (choi=1 · nguon=tt/fb/yt/zalo) -->
+    <style>#oMoiNut a{flex:1 1 150px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1.5px solid rgba(255,255,255,.28);color:inherit;font-weight:700;text-decoration:none;padding:6px 12px}#oMoiNut a.chinh{background:var(--xanh);color:#10281c;border-color:transparent}</style>
+    <div id="oMoiHoc" class="an" style="margin:16px 0 4px;padding:14px 16px;border-radius:14px;background:rgba(244,192,79,.12);border:2px solid #f4c04f;text-align:left">
+      <p style="margin:0 0 6px;font-weight:800;font-size:1.05em" id="oMoiTit">🎓 Muốn học cả bài này cùng thầy?</p>
+      <p style="margin:0 0 10px;line-height:1.5" id="oMoiChu"></p>
+      <div class="hang" id="oMoiNut"></div>
+    </div>
+    <div id="oKieuKhac" class="an">
+      <p class="nho2" style="margin:14px 0 6px">Luyện từ vựng bằng cách khác:</p>
+      <div class="hang" id="oKieuNut"></div>
+    </div>
+  </div>
+
+  <p class="nho2" id="oLoi"></p>
+</div>
+
+<script>
+/* ══ VA-GAMETU-18-09 · GAME TỪ VỰNG · HAI NGUỒN · BA KIỂU ═══════════════════
+   Thầy 18/09: *"nếu tôi muốn tạo game từ vựng cho trang ôn trường và trang từ
+   vựng thì có khả thi không nhỉ?"* → chốt ba kiểu (nghe rồi chọn từ · chọn
+   nghĩa · điền chữ thiếu) và **chỉ luyện ở nhà, KHÔNG vào điểm**.
+
+   ⚠ TRANG NÀY KHÔNG GHI SUPABASE. Không một chỗ gọi `rest/v1` nào, và bài
+     kiểm có chốt canh CHIỀU NGƯỢC đúng điều đó. "Không vào điểm" là một lời
+     hứa với thầy, nên nó phải là thứ đo được, không phải thứ tôi nhớ.
+   ⚠ Mở TỰ DO, không cần `?ma=`. `on-tu-vung.html` đòi mã vì nó đọc tiến bộ
+     của từng em; game này không cần biết em nào, nên đừng bắt em có link
+     riêng mới chơi được.
+   ⚠ Dữ liệu đọc MỘT cửa: `tu-game.json` (345 KB) do `tao_tu_game.py` sinh từ
+     `tu-vung-tq.json` + `on-truong.json`. KHÔNG đọc `on-truong.json` (7,4 MB)
+     — bắt em tải 7,4 MB để chơi game từ vựng là tính sai chỗ.            */
+(function(){
+'use strict';
+var D = document, W = window;
+function id(x){ return D.getElementById(x); }
+function esc(s){ return String(s == null ? '' : s)
+  .split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;'); }
+
+/* ══ TIẾNG · CHÉP ĐÚNG hàm doc() của on-tu-vung.html ════════════════════════
+   Quy tắc tên file KHÔNG được đoán. Phép đo đầu tiên ngày 18/09 ra "92% từ
+   có mp3" vì tôi tự đoán `w.replace(' ','_')`; đo bằng đúng hàm dưới đây thì
+   421/421 và 1957/1957 — tức 100%. Đọc quy tắc ra khỏi mã đang chạy.
+   Vẫn giữ đường lùi giọng máy: file hỏng hay mạng rớt thì em còn nghe được. */
+var __a = null;
+function tenMp3(w){
+  return 'us_' + String(w || '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') + '.mp3';
+}
+function doc(w){
+  function may(){
+    if (!W.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(w);
+    u.lang = 'en-US'; u.rate = .9;
+    try { speechSynthesis.cancel(); } catch (e) {}
+    speechSynthesis.speak(u);
+  }
+  try { if (W.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  try { if (__a) { __a.pause(); __a = null; } } catch (e) {}
+  var a = new Audio('audio/' + tenMp3(w)), roi = false;
+  function hong(){ if (roi) return; roi = true; may(); }
+  __a = a; a.onerror = hong;
+  var pr = a.play();
+  if (pr && pr['catch']) pr['catch'](hong);
+}
+
+/* ══ HÀM THUẦN · bài kiểm cắt ra chạy thẳng, không cần DOM ══════════════════ */
+
+/* xáo Fisher–Yates. `rnd` truyền vào được để bài kiểm chạy tất định. */
+function xao(ds, rnd){
+  rnd = rnd || Math.random;
+  var a = ds.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(rnd() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* ══ NHIỄU BỐN BẬC ════════════════════════════════════════════════════════
+   Đo 18/09 trước khi dựng, vì nhiễu dở thì game vô ích:
+     A2        bậc① 178 · bậc② 289
+     Ôn trường bậc① 2063 · bậc② 233 · bậc③ 53 · bậc④ 4
+   Bốn từ tới bậc ④ là `wash` (lớp 1) và `sliding/riding/driving` (lớp 2) —
+   CẢ LỚP 1 CHỈ CÓ 2 ĐỘNG TỪ, nên cùng-lớp+cùng-loại vẫn không đủ ba bạn.
+   ⚠ Bậc ④ nới TỪ LOẠI, tuyệt đối KHÔNG nới LỚP. Lấy động từ lớp 12 làm nhiễu
+     cho em lớp 1 thì em loại trừ bằng "từ nào lạ thì không phải" — game đo
+     một thứ khác hẳn cái nó tưởng đang đo.
+   ⚠ `cungNghia` = true: bốn phương án phải CÙNG một thứ tiếng. Nguồn A2 có
+     145 từ nghĩa Việt và 322 từ định nghĩa tiếng Anh; trộn hai thứ tiếng
+     trong cùng bộ bốn dòng là tự tay chỉ đáp án cho em.                  */
+function chonNhieu(x, dsBai, dsLop, soCan, cungNghia, rnd){
+  soCan = soCan || 3;
+  function loc(nguon, cungLoai){
+    var ra = [];
+    for (var i = 0; i < nguon.length; i++){
+      var y = nguon[i];
+      if (!y || y.w === x.w) continue;
+      if (cungLoai && y.loai !== x.loai) continue;
+      if (cungNghia && y.nghia_la !== x.nghia_la) continue;
+      if (cungNghia && y.nghia === x.nghia) continue;   /* trùng nghĩa: hai đáp án đúng */
+      ra.push(y);
+    }
+    return ra;
+  }
+  var bac = [loc(dsBai, true), loc(dsBai, false),
+             loc(dsLop, true), loc(dsLop, false)];
+  for (var i = 0; i < bac.length; i++){
+    if (bac[i].length >= soCan) return xao(bac[i], rnd).slice(0, soCan);
+  }
+  return null;                    /* không đủ nhiễu → từ này KHÔNG ra câu */
+}
+
+/* ══ ĐIỀN CHỮ THIẾU · che chữ nào ═════════════════════════════════════════
+   Che ~40% chữ cái, tối thiểu 1, tối đa 4. CHỈ che chữ cái — dấu cách và
+   dấu gạch giữ nguyên, vì che dấu cách thì em không biết là mấy từ, mà đó
+   không phải thứ đang kiểm.                                             */
+function cheChu(w, rnd){
+  rnd = rnd || Math.random;
+  var s = String(w || '');
+  var vt = [];
+  for (var i = 0; i < s.length; i++){
+    if (/[a-zA-Z]/.test(s[i])) vt.push(i);
+  }
+  if (!vt.length) return null;
+  var n = Math.max(1, Math.min(4, Math.round(vt.length * 0.4)));
+  var chon = {}, lay = xao(vt, rnd).slice(0, n);
+  for (var k = 0; k < lay.length; k++) chon[lay[k]] = 1;
+  var ra = '';
+  for (var j = 0; j < s.length; j++){
+    ra += chon[j] ? '_' : s[j];
+  }
+  return { hien: ra, so: n };
+}
+
+/* dựng MỘT câu. Trả null nếu từ này không chơi được kiểu ấy — người gọi bỏ
+   qua, KHÔNG được tự hạ chuẩn để lấp cho đủ số câu. */
+function dungCau(x, dsBai, dsLop, kieu, rnd){
+  if (!x || !x.w) return null;
+  if (kieu === 'dien'){
+    if (!x.nghia) return null;
+    var c = cheChu(x.w, rnd);
+    if (!c) return null;
+    return { kieu:'dien', w:x.w, nghia:x.nghia, nghia_la:x.nghia_la,
+             ipa:x.ipa, loai:x.loai, em:x.em, hien:c.hien, dung:x.w };
+  }
+  if (kieu === 'go'){   /* ==VA-GAMEHOC-29-09== nghe rồi gõ lại cả từ — chấm y như điền chữ (chamDien) */
+    return { kieu:'go', w:x.w, nghia:x.nghia, nghia_la:x.nghia_la, ipa:x.ipa, loai:x.loai, em:x.em, dung:x.w };
+  }
+  if (kieu === 'nghe'){
+    /* phương án là TỪ, nên nhiễu không cần cùng thứ tiếng nghĩa */
+    var nh = chonNhieu(x, dsBai, dsLop, 3, false, rnd);
+    if (!nh) return null;
+    var pa = xao([x].concat(nh), rnd).map(function(y){ return y.w; });
+    return { kieu:'nghe', w:x.w, nghia:x.nghia, ipa:x.ipa, loai:x.loai,
+             pa:pa, dung:x.w };
+  }
+  if (kieu === 'nghia'){
+    if (!x.nghia) return null;
+    var nh2 = chonNhieu(x, dsBai, dsLop, 3, true, rnd);
+    if (!nh2) return null;
+    var pa2 = xao([x].concat(nh2), rnd).map(function(y){ return y.nghia; });
+    return { kieu:'nghia', w:x.w, nghia:x.nghia, nghia_la:x.nghia_la,
+             ipa:x.ipa, loai:x.loai, em:x.em, pa:pa2, dung:x.nghia };
+  }
+  return null;
+}
+
+
+/* ══ VA-GAMENOI-18-09 · HÀM THUẦN CHO GAME NỐI ═══════════════════════════
+   Bài kiểm cắt ba hàm dưới đây ra chạy thẳng, không cần DOM.             */
+
+/* Dựng bộ cặp + lưới thẻ trộn. `so` cặp; bài ít từ hơn thì lấy hết.
+   ⚠ LOẠI TỪ TRÙNG NGHĨA trong cùng một lưới: nếu `mua` và `buy` cùng nghĩa
+     «mua» thì em bấm `buy` với thẻ nghĩa «mua» cũng đúng về mặt hiểu bài,
+     nhưng máy chấm sai — em không hiểu vì sao. Thà bỏ một cặp.
+   ⚠ Cũng loại từ TRÙNG CHỮ: hai unit khác nhau có thể có cùng một từ.    */
+function dungLuoi(dsBai, so, rnd){
+  so = so || 6;
+  var thay = {}, ngThay = {}, ds = [];
+  var nguon = xao(dsBai || [], rnd);
+  for (var i = 0; i < nguon.length && ds.length < so; i++){
+    var x = nguon[i];
+    if (!x || !x.w || !x.nghia) continue;
+    var kw = String(x.w).toLowerCase(), kn = String(x.nghia).toLowerCase();
+    if (thay[kw] || ngThay[kn]) continue;
+    thay[kw] = 1; ngThay[kn] = 1;
+    ds.push({ id: 'c' + ds.length, w: x.w, nghia: x.nghia,
+              ipa: x.ipa, loai: x.loai });
+  }
+  if (ds.length < 2) return null;            /* dưới 2 cặp thì không thành game */
+  var the = [];
+  for (var k = 0; k < ds.length; k++){
+    the.push({ id: ds[k].id, mat: 'tu', chu: ds[k].w });
+    the.push({ id: ds[k].id, mat: 'nghia', chu: ds[k].nghia });
+  }
+  return { cap: ds, the: xao(the, rnd) };
+}
+
+/* Hai thẻ có nối được không? Cùng cặp VÀ khác mặt — bấm hai thẻ "từ" của
+   cùng một cặp thì không tính là nối đúng (không có cặp nào như thế, nhưng
+   luật phải nói rõ để đừng ai nới ra). */
+function capDung(a, b){
+  if (!a || !b) return false;
+  return a.id === b.id && a.mat !== b.mat;
+}
+
+/* Giây → chuỗi kiểu Việt: 18,4 · dùng một chữ số thập phân. */
+function giayChu(ms){
+  var g = Math.max(0, Math.round(ms / 100) / 10);
+  return g.toFixed(1).replace('.', ',');
+}
+
+/* ══ KỶ LỤC · nhớ TRÊN MÁY EM, theo TỪNG BÀI ═══════════════════════════
+   Thầy chốt 18/09: bảng riêng trước, bảng chung (Supabase) làm sau. Nên
+   trang này vẫn KHÔNG gọi máy chủ — lời hứa "không vào điểm" còn nguyên.
+   Xếp tăng dần theo giây, giữ 10 lần nhanh nhất của bài ấy.              */
+function khoaKl(nguon, bai){ return 'gametu.kl:' + nguon + ':' + bai; }
+/* ==VA-GAMESAO-29-09== ⭐ từ gắn sao (như Quizlet) — theo bài + mã xem, chỉ trong máy. Bật «chỉ từ gắn sao» mà chưa sao từ nào
+   (hoặc còn quá ít cho trò nối) thì dùng cả bài — không bao giờ ra một ván rỗng. */
+function khoaSao(ng, bai){ return 'gametu.sao:' + ng + ':' + bai + ((ng === 'a2' || ng === 'a1' || ng === 'b1') && typeof MA_XEM !== 'undefined' && MA_XEM ? ':' + MA_XEM : ''); }   /* ==VA-GAMESUA-29-09== mã chỉ với A2 (trang ôn trường không nối mã) */
+function docSao(ng, bai){ try { var v = JSON.parse(localStorage.getItem(khoaSao(ng, bai)) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function ghiSao(ng, bai, ds){ try { localStorage.setItem(khoaSao(ng, bai), JSON.stringify(ds)); } catch (e) {} }
+function khoaChi(){ return 'gametu.chisao:' + NGUON + ((NGUON === 'a2' || NGUON === 'a1' || NGUON === 'b1') && typeof MA_XEM !== 'undefined' && MA_XEM ? ':' + MA_XEM : ''); }   /* ==VA-GAMESUA-29-09== */
+function chiSao(){ return docL(khoaChi(), '0') === '1'; }
+function locSao(ds, toiThieu){
+  if (!chiSao()) return ds;
+  var s = docSao(NGUON, BAI), r = (ds || []).filter(function (x) { return x && s.indexOf(x.w) >= 0; });
+  return r.length >= (toiThieu || 1) ? r : ds;
+}
+/* cửa cho khối giao diện (biến chính nằm trong IIFE, không ở tầm window) */
+window.__gtSao = { khoaChi: function () { return khoaChi(); }, co: function () { return !!BAI; }, doc: function () { return docSao(NGUON, BAI); },
+  ghi: function (ds) { ghiSao(NGUON, BAI, ds); }, chiSao: chiSao, sai: function () { return saiDs.slice(); },
+  bo: function () { return BO.map(function (x) { return x && x.w; }); } };
+function docKl(nguon, bai){
+  try {
+    var v = JSON.parse(localStorage.getItem(khoaKl(nguon, bai)) || '[]');
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+function themKl(nguon, bai, ms, soCap){
+  var ds = docKl(nguon, bai);
+  ds.push({ ms: Math.round(ms), cap: soCap, ngay: Date.now() });
+  ds.sort(function(a, b){ return a.ms - b.ms; });
+  ds = ds.slice(0, 10);
+  try { localStorage.setItem(khoaKl(nguon, bai), JSON.stringify(ds)); } catch (e) {}
+  return ds;
+}
+
+/* ══ CHUỖI NGÀY LUYỆN · khuôn của on-tu-vung.html ══════════════════════════
+   Chỉ +1 khi sang NGÀY MỚI, và đứt nếu nghỉ quá một ngày. Không cộng theo
+   mỗi lượt chơi — chơi mười lượt một tối vẫn là một ngày.                */
+var K_NGAY = 'gametu.ngay', K_CHUOI = 'gametu.chuoi', K_LUOT = 'gametu.luot';
+function homNay(){
+  var d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+}
+function docL(k, mac){
+  try { var v = localStorage.getItem(k); return v === null ? mac : v; }
+  catch (e) { return mac; }
+}
+function ghiL(k, v){ try { localStorage.setItem(k, String(v)); } catch (e) {} }
+function hieuNgay(a, b){
+  var x = new Date(a), y = new Date(b);
+  return Math.round((y - x) / 86400000);
+}
+function chamChuoi(){
+  var cu = docL(K_NGAY, ''), n = homNay();
+  var c = parseInt(docL(K_CHUOI, '0'), 10) || 0;
+  if (cu === n) return c;                       /* cùng ngày — không cộng */
+  var d = cu ? hieuNgay(cu, n) : 99;
+  c = (d === 1) ? c + 1 : 1;                    /* nghỉ quá 1 ngày là đứt */
+  ghiL(K_NGAY, n); ghiL(K_CHUOI, c);
+  return c;
+}
+function xemChuoi(){ return parseInt(docL(K_CHUOI, '0'), 10) || 0; }
+
+/* ══ HAI CHẾ ĐỘ, MỘT TRANG ══════════════════════════════════════════════
+   Thầy 18/09: *"tách game từ vựng vào phần ôn trường… học sinh chọn lớp và
+   chọn bài là xong. Game từ vựng trong khoá tổng quát để riêng trong link
+   tiến bộ của con mà thôi."*
+     · không tham số        → ÔN TRƯỜNG · mở tự do · chọn LỚP rồi chọn BÀI
+     · ?nguon=a2&ma=<mã>    → KHOÁ A2 · chỉ vào được từ link tiến bộ của em
+   ⚠ MỘT TRANG, KHÔNG HAI FILE. Nhân bản cả trang game sang `game-tu-a2.html`
+     là hai nơi giữ một sự thật — bẫy đứng đầu sổ tay nhà. Chế độ đọc từ
+     đường vào (`?nguon`), đúng luật "đường vào quyết định, không phải tên
+     file" mà trang tiến bộ đã dạy một lần.
+   ⚠ `nguon=a2` KHÔNG CÓ `ma` thì chặn. Nếu không chặn thì chỉ cần gõ thêm
+     `?nguon=a2` là ai cũng vào được — mà thầy chốt phần A2 chỉ dành cho em
+     có link riêng.                                                       */
+var Q = new URLSearchParams(location.search);
+var CHE_DO = (Q.get('nguon') === 'a2' || Q.get('nguon') === 'a1' || Q.get('nguon') === 'b1') ? Q.get('nguon') : 'truong';   /* ==VA-GAMEA1-07-11== */
+/* ==VA-GAMECTA-10-11== khách từ video · ==VA-GAMECTA2-10-11== (ChatGPT soi 10/11): nguon = NỘI DUNG, tu = NỀN TẢNG, choi=1 = luồng khách.
+   Khung hiện với lượt vào qua link dành cho người xem video; học sinh dùng link ấy cũng có thể thấy (tham số URL không phân biệt được người). */
+var TU_VIDEO = Q.get('choi') === '1' || /^(tt|fb|yt|zalo)$/.test(Q.get('tu') || '') || /^(tt|fb|yt|zalo)$/.test(Q.get('nguon') || '');
+function moiHoc(){
+  var o = document.getElementById('oMoiHoc'); if (!o || !TU_VIDEO) return;
+  var ZALO = 'https://zalo.me/g/vfdcbj8eced4iqxyizb2', k = CHE_DO.toUpperCase(), tit, chu, nut;
+  var nutZalo = '<a href="' + ZALO + '" target="_blank" rel="noopener">💬 Vào nhóm nhận lịch lớp miễn phí Chủ nhật</a>';
+  if (CHE_DO === 'a1' || CHE_DO === 'a2' || CHE_DO === 'b1'){
+    tit = '🎓 Muốn học cả bài này cùng thầy?';
+    chu = 'Các từ vừa chơi thuộc <b>một bài trong Khóa ' + k + '</b> của thầy Công.' + (CHE_DO !== 'b1' ? ' Khóa gồm 68 bài; mỗi lớp Zoom tối đa 12 học sinh.' : '');
+    nut = '<a class="chinh" href="khoa-' + CHE_DO + '?nguon=game">📘 Xem nội dung và học phí Khóa ' + k + '</a>' + nutZalo;
+  } else {
+    tit = '🎓 Muốn ôn thêm cùng thầy?';
+    chu = 'Thầy có <b>lớp Zoom miễn phí 20:00 tối Chủ nhật</b> cho học sinh lớp 6–12. Vào nhóm Zalo để nhận lịch và link vào lớp.';
+    nut = '<a class="chinh" href="' + ZALO + '" target="_blank" rel="noopener">💬 Vào nhóm nhận lịch lớp miễn phí Chủ nhật</a>'
+      + '<a href="on-truong?nguon=game">📗 Ôn cả Unit miễn phí</a>';
+  }
+  document.getElementById('oMoiTit').textContent = tit; document.getElementById('oMoiChu').innerHTML = chu; document.getElementById('oMoiNut').innerHTML = nut; o.className = '';
+}
+try { window.__moiHoc = moiHoc; } catch(_){}   /* bài kiểm t_gamecta.js */
+var LA_KHOA = (CHE_DO === 'a2' || CHE_DO === 'a1' || CHE_DO === 'b1');   /* ==VA-GAMEB1-07-11== */   /* ==VA-GAMEA1-07-11== khoá trả phí: cần mã, không ô Lớp */
+var MA_XEM = (Q.get('ma') || '').trim();
+
+/* ══ VA-GAMEUNIT-18-09 · SỔ "CHỖ DỪNG" CỦA TRANG ÔN TRƯỜNG ══════════════
+   `on-truong.html` đã ghi sẵn chỗ em dừng (VA-TIEPTUC-07-09):
+       localStorage['ontruong.chodung'] = '<lớp>|<unit>|<tên unit>'
+   Cùng tên miền nên trang này đọc thẳng được — KHÔNG phải thêm tham số vào
+   mọi link, KHÔNG phải nuôi một sổ thứ hai. Hai sổ nhớ "em đang học đâu" là
+   hai sổ sẽ lệch nhau sau đúng một buổi.
+   ⚠ CHỈ ĐỌC. Tuyệt đối không ghi vào khoá ấy: đó là chỗ dừng của việc HỌC,
+     còn em đổi bài trong game chỉ là đổi bài để CHƠI. Ghi vào là hôm sau dải
+     "Học tiếp" bên Ôn trường mời em học lại cái bài em chỉ ghé chơi.
+   ⚠ Tên unit CÓ THỂ chứa dấu "|" nên nó đứng CUỐI — chỉ lấy p[0], p[1].
+     (Cùng một luật với `docChoDung()` bên on-truong.html; đổi bên ấy thì
+     đổi cả bên này.)
+   ⚠ Trả về rồi vẫn phải qua `datO` như mọi nguồn khác: sổ có thể trỏ vào
+     unit thầy đã bỏ, hoặc unit chưa có từ nào trong tu-game.json. Sổ cũ
+     không có đặc quyền bỏ qua phép kiểm.                                  */
+function docChoDungOT(){
+  var v = '';
+  try { v = localStorage.getItem('ontruong.chodung') || ''; }
+  catch (e) { return null; }
+  if (!v || v.indexOf('|') < 0) return null;
+  var p = v.split('|');
+  if (!p[0] || !p[1]) return null;
+  return { lop: p[0], bai: p[1] };
+}
+
+var DATA = null, NGUON = '', BAI = '', KIEU = 'tron', LOP = '';   /* ==VA-HOCMACDINH-29-09== mặc định Kết hợp */
+var BO = [], i = 0, dung = 0, saiDs = [], daTraLoi = false;
+var SO_CAU = 10;
+
+function dsLopCua(ng, maBai){
+  /* "cùng lớp" của Ôn trường = cùng số lớp; của A2 = cả khoá */
+  var b = DATA.nguon[ng].bai, goc = b[maBai] || {}, ra = [];
+  for (var k in b){
+    if (!Object.prototype.hasOwnProperty.call(b, k)) continue;
+    if (goc.lop ? (b[k].lop === goc.lop) : true) ra = ra.concat(b[k].tu);
+  }
+  return ra;
+}
+
+function dungBo(){
+  var b = DATA.nguon[NGUON].bai[BAI];
+  if (!b) return [];
+  var dsBai = b.tu, dsLop = dsLopCua(NGUON, BAI);
+  if (KIEU !== 'noi') return hocBo(dsBai, dsLop);   /* ==VA-HOCMACDINH-29-09== mọi trò 10 câu = học tới khi thuộc */
+  var kieus = KIEU === 'tron' ? ['nghe', 'nghia', 'dien'] : [KIEU];
+  var ra = [], nguon = xao(locSao(dsBai));   /* ==VA-GAMESAO-29-09== hỏi từ gắn sao; nhiễu vẫn lấy cả bài (dsBai) */
+  for (var k = 0; k < nguon.length && ra.length < SO_CAU; k++){
+    var kieu = kieus[ra.length % kieus.length];
+    var c = dungCau(nguon[k], dsBai, dsLop, kieu);
+    if (c) ra.push(c);
+  }
+  /* bài ít từ hơn 10 câu thì vòng lại — nhưng KHÔNG lặp cùng một từ liền kề */
+  if (ra.length && ra.length < SO_CAU){
+    var j = 0;
+    while (ra.length < SO_CAU && j < nguon.length * 3){
+      var x = nguon[j % nguon.length];
+      var k2 = kieus[ra.length % kieus.length];
+      var c2 = dungCau(x, dsBai, dsLop, k2);
+      if (c2 && ra[ra.length - 1].w !== c2.w) ra.push(c2);
+      j++;
+    }
+  }
+  return ra;
+}
+
+/* ══ ==VA-GAMEHOC-29-09== · 🎯 HỌC TỚI KHI THUỘC (Learn của Quizlet) ══════════════════════════════════
+   Sai thì hỏi lại sau ~2 câu (và tự gắn sao) · đúng 1 lần → hỏi cách khó hơn sau ~4 câu · đúng 2 lần liền → thuộc.
+   BO mọc thêm trong lúc chơi; lượt hết khi không còn từ nào chưa thuộc. Nguồn: va_gamehoc.py */
+var HOC = null, HOC_TOI_DA = 10, HOC_TRAN = 60;   /* ==VA-GAMESUA-29-09== = trần p_tong của hb_ghi_luot (SQL 78) */
+function khoaThuoc(ng, bai){ return 'gametu.thuoc:' + ng + ':' + bai + ((ng === 'a2' || ng === 'a1' || ng === 'b1') && typeof MA_XEM !== 'undefined' && MA_XEM ? ':' + MA_XEM : ''); }   /* ==VA-GAMESUA-29-09== mã chỉ với A2 */
+function docThuocBai(bai){
+  try { var v = JSON.parse(localStorage.getItem(khoaThuoc(NGUON, bai)) || '{}'); if (!v || typeof v !== 'object') return {};
+        for (var w in v) if (typeof v[w] === 'number') v[w] = { t: v[w], lv: 0 };   /* bản đầu chỉ ghi mốc giờ */
+        return v; } catch (e) { return {}; }
+}
+function docThuoc(){ return docThuocBai(BAI); }
+function ghiThuoc(m){ try { localStorage.setItem(khoaThuoc(NGUON, BAI), JSON.stringify(m)); } catch (e) {} }
+/* ══ ==VA-GAMEHOC-29-09== · NHẮC ÔN ĐÚNG LÚC SẮP QUÊN (lặp lại ngắt quãng) ═══════════════════════════════
+   Thuộc lần đầu → ôn lại sau 1 ngày · ôn đúng lúc đến hạn → 3 ngày → 7 ngày → 14 ngày. Sai → quên, học lại từ đầu.
+   ⚠ HAN_NGAY có bản chép ở tien-bo.html (khối VA-GAMEHOC) — t_gamehoc.js so hai bản, lệch là đỏ. */
+var HAN_NGAY = [1, 3, 7, 14], HOC_CHI_HAN = false, HOC_HET_HAN = false;   /* ==VA-PHIENSUA-29-09== HOC_HET_HAN */
+function hanCuaMuc(m){ return (m && m.t ? m.t : 0) + HAN_NGAY[Math.min(HAN_NGAY.length - 1, (m && m.lv) || 0)] * 864e5; }
+function daHan(m, bay){ return !!(m && m.t) && (bay || Date.now()) >= hanCuaMuc(m); }
+function hanTatCa(){
+  var ra = [], b = DATA && DATA.nguon && DATA.nguon[NGUON] && DATA.nguon[NGUON].bai; if (!b) return ra;
+  for (var k in b){ var th = docThuocBai(k), n = 0, co = {};   /* ==VA-GAMESUA-29-09== chỉ đếm từ CÒN trong dữ liệu bài */
+    (b[k].tu || []).forEach(function (x) { if (x && x.w) co[x.w] = 1; });
+    for (var w in th) if (co[w] && daHan(th[w])) n++; if (n) ra.push({ bai: k, ten: b[k].ten, n: n }); }
+  return ra.sort(function (x, y) { return y.n - x.n; });
+}
+function hocChon(dsBai){
+  var th = docThuoc(), sao = (typeof docSao === 'function') ? docSao(NGUON, BAI) : [];
+  var han = xao(dsBai.filter(function (x) { return x && x.w && daHan(th[x.w]); }));
+  if (HOC_CHI_HAN && han.length) return han.slice(0, HOC_TOI_DA);   /* bấm «📅 Hôm nay cần ôn» → chỉ từ đến hạn */
+  if (HOC_CHI_HAN) HOC_HET_HAN = true;   /* ==VA-PHIENSUA-29-09== hết từ đến hạn (tab khác vừa ôn xong) → nói ra ở câu 1, đừng lặng lẽ đổi */
+  var nguon = (typeof locSao === 'function') ? locSao(dsBai) : dsBai;
+  if (nguon !== dsBai) han = han.filter(function (x) { return nguon.indexOf(x) >= 0; });   /* ==VA-GAMESUA-29-09== «chỉ từ ★» áp cả từ đến hạn */
+  var chua = xao(nguon.filter(function (x) { return x && x.w && !th[x.w]; }));
+  chua.sort(function (a, b) { return (sao.indexOf(b.w) >= 0) - (sao.indexOf(a.w) >= 0); });
+  var roi = nguon.filter(function (x) { return x && x.w && th[x.w] && !daHan(th[x.w]); }).sort(function (a, b) { return th[a.w].t - th[b.w].t; });
+  var gap = {}, ra = [];
+  han.concat(chua, roi).forEach(function (x) { if (!gap[x.w]) { gap[x.w] = 1; ra.push(x); } });
+  return ra.slice(0, HOC_TOI_DA);
+}
+function hocCau(x, lan){
+  /* ==VA-HOCMACDINH-29-09== trò một kiểu: hỏi bằng kiểu ấy (không dựng được thì lùi) · Kết hợp: lần đầu chọn nghĩa, lần sau điền/gõ */
+  var d = HOC, thu = (KIEU === 'nghia' || KIEU === 'dien' || KIEU === 'go')
+    ? [KIEU].concat(['nghia', 'dien', 'go'].filter(function (k) { return k !== KIEU; }))
+    : (lan > 0 ? (Math.random() < 0.5 ? ['dien', 'go', 'nghia'] : ['go', 'dien', 'nghia']) : ['nghia', 'dien', 'go']);
+  if (KHONG_TIENG) thu = KIEU === 'go' ? ['dien', 'nghia'] : thu.filter(function (t) { return t !== 'go'; });   /* ==VA-HBPHIEN-29-09== máy không phát được tiếng */
+  for (var k = 0; k < thu.length; k++){ var c = dungCau(x, d.dsBai, d.dsLop, thu[k]); if (c){ c.hocW = x.w; return c; } }
+  return null;
+}
+function hocBo(dsBai, dsLop, chiTu){
+  KHONG_TIENG = false;   /* ==VA-PHIENSUA-29-09== «🔇 Không nghe được» chỉ cho MỘT lượt — bộ câu mới hỏi lại đủ kiểu */
+  HOC = { dsBai: dsBai, dsLop: dsLop, dem: {}, xong: {}, goc: {}, tong: 0, bo: null };
+  var ds = chiTu ? dsBai.filter(function (x) { return x && chiTu.indexOf(x.w) >= 0; }).slice(0, HOC_TOI_DA)   /* ==VA-GAMESUA-29-09== luyện lại đúng các từ sai */
+    : hocChon(dsBai), ra = []; HOC_CHI_HAN = false;
+  ds.forEach(function (x) { var c = hocCau(x, 0); if (c){ ra.push(c); HOC.goc[x.w] = x; HOC.dem[x.w] = 0; HOC.tong++; } });
+  HOC.bo = ra;
+  return ra;
+}
+function hocChen(c, cach){
+  var j = Math.min(BO.length, i + 1 + cach);
+  /* ==VA-GAMESUA-29-09== tìm chỗ mà hai bên KHÔNG phải cùng từ: tiến tới trước, hết chỗ thì lùi về (vẫn sau câu đang hỏi) */
+  function lien(k){ return (BO[k - 1] && (BO[k - 1].hocW || BO[k - 1].w) === c.hocW) || (BO[k] && (BO[k].hocW || BO[k].w) === c.hocW); }
+  var k0 = j; while (j < BO.length && lien(j)) j++;
+  if (lien(j)) { j = k0; while (j > i + 1 && lien(j)) j--; }
+  BO.splice(j, 0, c);
+}
+function hocSau(ok){
+  if (!HOC || HOC.bo !== BO) return;
+  var c = BO[i], w = c && (c.hocW || c.w); if (!w || !HOC.goc[w]) return;
+  if (ok){
+    HOC.dem[w] = (HOC.dem[w] || 0) + 1;
+    if (HOC.dem[w] >= 2){
+      HOC.xong[w] = 1; var th = docThuoc(), cu = th[w];
+      if (cu && !daHan(cu)) return;   /* ==VA-GAMESUA-29-09== ôn SỚM: giữ nguyên lịch (không dời hạn, không lên bậc) */
+      th[w] = { t: Date.now(), lv: cu ? Math.min(HAN_NGAY.length - 1, (cu.lv || 0) + 1) : 0 };   /* ôn ĐÚNG HẠN mới lên bậc */
+      ghiThuoc(th); return;
+    }
+  } else {
+    HOC.dem[w] = 0;
+    try { if (typeof docSao === 'function'){ var s = docSao(NGUON, BAI); if (s.indexOf(w) < 0){ s.push(w); ghiSao(NGUON, BAI, s); } } } catch (e) {}
+    try { var th2 = docThuoc(); if (th2[w]){ delete th2[w]; ghiThuoc(th2); } } catch (e) {}
+  }
+  if (BO.length >= HOC_TRAN) return;
+  var moi = hocCau(HOC.goc[w], HOC.dem[w]);
+  if (moi) hocChen(moi, ok ? 4 : 2);
+}
+window.__gtHoc = { han: hanTatCa, HAN_NGAY: HAN_NGAY, bo: function () { return BO.map(function (x) { return x && x.kieu + ':' + x.w; }); },
+  thuoc: function () { return docThuoc(); },
+  onHan: function (bai) {
+    try { var sb = id('oBai'); if (bai && DATA.nguon[NGUON].bai[bai] && sb && [].some.call(sb.options, function (o) { return o.value === bai; })) { sb.value = bai; BAI = bai; veBai(); } } catch (e) {}   /* chỉ đặt bài CÓ trong ô chọn */
+    if (KIEU === 'noi' || !KIEU) KIEU = 'tron';   /* ==VA-HOCMACDINH-29-09== ôn đến hạn bằng trò đang chọn (Nối → Kết hợp) */
+    try { id('oKieu').value = KIEU; } catch (e) {}
+    HOC_CHI_HAN = true; choi();
+  } };
+function hocTien(){
+  if (!HOC || HOC.bo !== BO) return false;
+  var x = 0; for (var k in HOC.xong) x++;
+  id('oTien').textContent = '🎯 Lượt này: thuộc ' + x + '/' + HOC.tong + ' từ · câu ' + (i + 1);   /* ==VA-GAMESUA-29-09== */
+  id('oVach').style.width = Math.round(x / Math.max(1, HOC.tong) * 100) + '%';
+  return true;
+}
+
+/* ══ Ô CHỌN · hai chế độ, hai hình dạng ═══════════════════════════════════
+   Ôn trường: 170 unit của 12 lớp. Dồn cả 170 vào MỘT danh sách là em phải
+   lăn qua mười một lớp không phải của mình mới tới bài cần — nên tách hai ô
+   Lớp → Bài, đúng như thầy chốt.
+   A2: 56 bài, không có lớp, nên ẩn hẳn ô Lớp thay vì để một ô chỉ có một
+   dòng (ô chọn một dòng là ô làm rối, không phải ô để chọn).             */
+function veLop(){
+  var box = id('oLopBox'), s = id('oLop');
+  var b = DATA.nguon[NGUON].bai;
+  var ds = {};
+  for (var k in b){
+    if (!Object.prototype.hasOwnProperty.call(b, k)) continue;
+    if (b[k].lop) ds[b[k].lop] = (ds[b[k].lop] || 0) + b[k].tu.length;
+  }
+  var ks = Object.keys(ds).sort(function(a, c){ return (+a || 0) - (+c || 0); });
+  if (!ks.length){ box.className = 'o an'; LOP = ''; return; }
+  box.className = 'o';
+  s.innerHTML = '';
+  for (var n = 0; n < ks.length; n++){
+    var o = D.createElement('option');
+    o.value = ks[n];
+    o.textContent = 'Lớp ' + ks[n] + ' (' + ds[ks[n]] + ' từ)';
+    s.appendChild(o);
+  }
+  LOP = s.value;
+}
+function veBai(){
+  var s = id('oBai'), b = DATA.nguon[NGUON].bai;
+  var giu = BAI;   /* ==VA-GAMETHE-26-09== giữ bài đang chọn khi dựng lại danh sách */
+  s.innerHTML = '';
+  var ks = Object.keys(b).filter(function(k){
+    return LOP ? (b[k].lop === LOP) : true;
+  }).sort(function(a, c){
+    return a.localeCompare(c, 'vi', { numeric: true });
+  });
+  for (var n = 0; n < ks.length; n++){
+    var o = D.createElement('option');
+    o.value = ks[n];
+    /* tên unit đã mang "Lớp 6 · Unit 1 — …"; trong chế độ chọn-lớp thì cắt
+       tiền tố ấy đi, vì lớp đã nằm ở ô bên cạnh — nhắc hai lần là nhiễu */
+    var t = b[ks[n]].ten;
+    if (LOP) t = t.replace(/^Lớp\s*\d+\s*·\s*/, '');
+    o.textContent = t + ' (' + b[ks[n]].tu.length + ' từ)';
+    s.appendChild(o);
+  }
+  if (giu && ks.indexOf(giu) >= 0) s.value = giu;   /* ==VA-GAMETHE-26-09== */
+  BAI = s.value;
+  id('oDem').textContent = 'Bài này có ' + (b[BAI] ? b[BAI].tu.length : 0)
+    + ' từ · ' + (LOP ? 'lớp ' + LOP + ' có ' : 'học phần có ') + ks.length + ' bài.';
+}
+
+function veCau(){
+  var c = BO[i];
+  daTraLoi = false;
+  id('oTien').textContent = 'Câu ' + (i + 1) + '/' + BO.length;
+  id('oDiem').textContent = 'Đúng ' + dung;
+  id('oVach').style.width = Math.round(i / BO.length * 100) + '%';
+  if (HOC && HOC.bo === BO) hocTien();   /* ==VA-GAMEHOC-29-09== · ==VA-HOCMACDINH-29-09== mọi trò */
+  id('oBao').textContent = ''; id('oBao').className = 'bao';
+  id('nutTiep').disabled = true;
+  var h = id('oHoi'), ds = id('oDs');
+  h.innerHTML = ''; ds.innerHTML = '';
+
+  if (c.kieu === 'nghe'){
+    h.innerHTML = '<div class="hoi nho">Nghe rồi chọn từ em vừa nghe</div>';
+    var b = D.createElement('button');
+    b.className = 'loa'; b.textContent = '🔊 Nghe lại';
+    b.addEventListener('click', function(){ doc(c.w); });
+    h.appendChild(b);
+    doc(c.w);
+    veChon(c.pa, c.dung);
+  } else if (c.kieu === 'nghia'){
+    h.innerHTML = '<div class="hoi">' + esc(c.em ? c.em + ' ' : '') + esc(c.w)
+      + '</div>' + (c.ipa ? '<div class="ipa">' + esc(c.ipa) + '</div>' : '')
+      + (c.loai ? '<div class="loai">' + esc(c.loai) + '</div>' : '');
+    veChon(c.pa, c.dung);
+  } else if (c.kieu === 'go'){   /* ==VA-GAMEHOC-29-09== 🎧⌨️ nghe rồi gõ: không lộ chữ, chỉ báo số chữ cái từng tiếng */
+    h.innerHTML = '<div class="hoi nho">Nghe rồi gõ lại từ em vừa nghe</div>'
+      + '<div class="ipa">' + esc(String(c.w).split(' ').map(function (t) { return t.replace(/[A-Za-z]/g, '_'); }).join('   ')) + '</div>'
+      + (c.loai ? '<div class="loai">' + esc(c.loai) + '</div>' : '');
+    var lg = D.createElement('button'); lg.className = 'loa'; lg.textContent = '🔊 Nghe lại';
+    lg.addEventListener('click', function(){ doc(c.w); }); h.appendChild(lg); doc(c.w);
+    var ig = D.createElement('input'); ig.type = 'text'; ig.autocapitalize = 'none'; ig.autocomplete = 'off';
+    ig.spellcheck = false; ig.placeholder = 'gõ từ em nghe được rồi Enter';
+    var ng = D.createElement('button'); ng.className = 'chinh'; ng.textContent = 'Kiểm';
+    var thuG = function(){ if (!daTraLoi) chamDien(ig.value, c); };
+    ig.setAttribute('autocorrect', 'off');   /* ==VA-GAMESUA-29-09== */
+    ig.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing) { if (daTraLoi) { if (!e.repeat) id('nutTiep').click(); } else thuG(); } });   /* ==VA-ENTERTIEP-15-10== Enter lần 2 = Câu tiếp */ ng.addEventListener('click', thuG);
+    ds.appendChild(ig); ds.appendChild(ng);
+    /* ==VA-HBPHIEN-29-09== «🔇 Không nghe được»: đổi câu này sang điền chữ (không tính sai) · cả lượt thôi hỏi kiểu gõ */
+    var kn = D.createElement('button'); kn.type = 'button'; kn.className = 'khongNghe'; kn.textContent = '🔇 Không nghe được';
+    kn.addEventListener('click', function(){
+      if (daTraLoi) return; KHONG_TIENG = true;
+      var w0 = c.hocW || c.w, x0 = (HOC && HOC.goc && HOC.goc[w0]) || c;
+      var dsB = (HOC && HOC.dsBai) || (((DATA.nguon[NGUON].bai[BAI]) || {}).tu || []), dsL = dsLopCua(NGUON, BAI);
+      var c2 = dungCau(x0, dsB, dsL, 'dien') || dungCau(x0, dsB, dsL, 'nghia'); if (!c2) return;
+      c2.hocW = w0; BO[i] = c2;
+      for (var j = i + 1; j < BO.length; j++) if (BO[j] && BO[j].kieu === 'go') {   /* các câu gõ đã xếp sẵn phía sau cũng đổi */
+        var wj = BO[j].hocW || BO[j].w, xj = (HOC && HOC.goc && HOC.goc[wj]) || BO[j];
+        var cj = dungCau(xj, dsB, dsL, 'dien') || dungCau(xj, dsB, dsL, 'nghia'); if (cj) { cj.hocW = wj; BO[j] = cj; } }
+      veCau();
+    });
+    ds.appendChild(kn);
+    setTimeout(function(){ try { ig.focus(); } catch (e) {} }, 60);
+  } else {
+    h.innerHTML = '<div class="hoi nho">' + esc(c.nghia) + '</div>'
+      + '<div class="hoi">' + esc(c.hien).split('_').join('<span class="ipa">_</span>')
+      + '</div>' + (c.loai ? '<div class="loai">' + esc(c.loai) + '</div>' : '');
+    var inp = D.createElement('input');
+    inp.type = 'text'; inp.autocapitalize = 'none'; inp.autocomplete = 'off';
+    inp.spellcheck = false; inp.placeholder = 'gõ cả từ rồi Enter';
+    var n = D.createElement('button');
+    n.className = 'chinh'; n.textContent = 'Kiểm';
+    function thu(){ if (!daTraLoi) chamDien(inp.value, c); }
+    inp.setAttribute('autocorrect', 'off');   /* ==VA-GAMESUA-29-09== */
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing) { if (daTraLoi) { if (!e.repeat) id('nutTiep').click(); } else thu(); } });   /* ==VA-ENTERTIEP-15-10== */
+    n.addEventListener('click', thu);
+    ds.appendChild(inp); ds.appendChild(n);
+    setTimeout(function(){ try { inp.focus(); } catch (e) {} }, 60);
+  }
+}
+
+function veChon(pa, dapAn){
+  var ds = id('oDs');
+  for (var k = 0; k < pa.length; k++){
+    (function(v){
+      var b = D.createElement('button');
+      b.className = 'pa'; b.textContent = v;
+      b.addEventListener('click', function(){ cham(b, v, dapAn); });
+      ds.appendChild(b);
+    })(pa[k]);
+  }
+}
+
+/* ══ VA-BAONGHIA-18-09 · SAU MỖI CÂU, NHẮC LẠI TỪ + IPA + NGHĨA ══════════
+   Thầy 18/09: *"ngoài đúng rồi thì hiện luôn cả nghĩa của từ đó cho học sinh
+   ôn lại nhé"*.
+   ĐO trước khi vá: em ĐÚNG thì nhận đúng ba chữ «✓ Đúng rồi!» — không một
+   chữ nào về từ vừa gặp. Em SAI thì được nhiều hơn: đáp án, và ở kiểu `nghe`
+   còn có cả nghĩa. Tức là LÀM ĐÚNG THÌ HỌC ĐƯỢC ÍT HƠN LÀM SAI — mà câu em
+   làm đúng mới là câu đáng đóng đinh lại.
+   ⚠ MỘT chỗ dựng câu báo, hai nơi chấm (`cham`, `chamDien`) cùng gọi. Hai
+     nơi tự viết câu là hai câu sẽ lệch — đúng cái vừa xảy ra: nhánh `nghe`
+     có nghĩa, nhánh kia không.
+   ⚠ Lấy `c.w` / `c.ipa` / `c.nghia`, KHÔNG lấy `dapAn`. Ở kiểu `nghia` thì
+     `dapAn` CHÍNH LÀ nghĩa, nên dùng nó sẽ in ra «Đáp án: xem xét kỹ — xem
+     xét kỹ». Nguồn thật là thẻ câu `c`, không phải chuỗi đáp án.
+   ⚠ Dựng bằng `innerHTML` nên mọi mảnh phải qua `esc()`.                  */
+function chuBao(ok, c){
+  var h = (ok ? '✓ Đúng rồi!' : '✗ Đáp án:');
+  if (!c || !c.w) return h;
+  h += ' <b>' + esc(c.w) + '</b>';
+  if (c.ipa) h += ' <span class="ipa">' + esc(c.ipa) + '</span>';
+  if (c.nghia) h += ' — ' + esc(c.nghia);
+  return h;
+}
+function xongCau(ok, loi){
+  daTraLoi = true;
+  if (ok) dung++;
+  else saiDs.push(BO[i]);
+  if (HOC && HOC.bo === BO) { hocSau(ok); hocTien(); }   /* ==VA-HOCMACDINH-29-09== */   /* ==VA-GAMEHOC-29-09== trước khi đặt chữ nút — BO có thể vừa dài ra · ==VA-GAMESUA-29-09== thanh cập nhật ngay */
+  try { if (BO[i] && BO[i].w) LOG_TU.push({ w: String(BO[i].w), ok: !!ok }); } catch (e) {}   /* ==VA-TUXONG-27-09== */
+  var o = id('oBao');
+  /* innerHTML: câu báo nay có <b> và <span class="ipa"> — xem `chuBao` */
+  o.innerHTML = loi; o.className = 'bao ' + (ok ? 'd' : 's');
+  id('oDiem').textContent = 'Đúng ' + dung;
+  id('nutTiep').disabled = false;
+  id('nutTiep').textContent = (i + 1 >= BO.length) ? 'Xem kết quả →' : 'Câu tiếp →';
+}
+
+function cham(nut, chon, dapAn){
+  if (daTraLoi) return;
+  var ok = (chon === dapAn);
+  var ds = id('oDs').children;
+  for (var k = 0; k < ds.length; k++){
+    if (ds[k].textContent === dapAn) ds[k].className = 'pa dung';
+    else if (ds[k] === nut) ds[k].className = 'pa sai';
+    ds[k].disabled = true;
+  }
+  var c = BO[i];
+  xongCau(ok, chuBao(ok, c));          /* VA-BAONGHIA-18-09 · một chỗ dựng */
+  if (c.kieu === 'nghia') doc(c.w);
+}
+
+/* Chấm điền chữ: bỏ qua chữ hoa/thường và khoảng trắng thừa. KHÔNG bỏ qua
+   dấu gạch hay dấu cách giữa từ — `boarding school` viết liền là sai chính
+   tả thật, và chính tả là thứ kiểu này đang kiểm. */
+function chuanGo(s){
+  return String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ')
+    .replace(/[\u2018\u2019\u02bc\u0060\u00b4]/g, "'").replace(/[\u2010\u2011\u2012\u2013\u2014\u2212]/g, '-');   /* ==VA-GAMESUA-29-09== nháy cong/gạch nối điện thoại */
+}
+function chamDien(go, c){
+  var ok = chuanGo(go) === chuanGo(c.dung);
+  var ds = id('oDs');
+  for (var k = 0; k < ds.children.length; k++) ds.children[k].disabled = true;
+  xongCau(ok, chuBao(ok, c));          /* VA-BAONGHIA-18-09 · một chỗ dựng */
+  doc(c.w);
+}
+
+/* ══ VA-GAMEDIEM-19-09 · VÁN GAME CỘNG VÀO HỌC BỔNG CHUYÊN CẦN ═════
+   Thầy chốt 19/09: "chung trần 5 điểm/ngày".
+   ⚠ KHÔNG có đường cộng riêng cho game. `hb_diem` tính điểm theo NGÀY chứ
+     không theo NGUỒN, nên ghi lượt vào cùng bảng `hb_luot` là trần 5
+     điểm/ngày tự áp. Cộng riêng cho từng hoạt động là mở đường cho em đi
+     tìm hoạt động rẻ nhất mà cày.
+   ⚠ MÃ MÁY DÙNG CHUNG với on-truong.html: cùng khoá `ontruong.hbmm`, cùng
+     khuôn. Hai trang cùng tên miền nên localStorage dùng chung — em học
+     bài rồi sang chơi game vẫn là MỘT ví điểm.
+   ⚠ Chỉ chế độ 10 câu gọi hàm này. Chế độ NỐI có 6 cặp, dưới ngưỡng "bài
+     từ 10 câu" — gửi lên là tạo ra một lượt không bao giờ thành điểm. */
+var HB_URL = 'https://cshembjlifvknhsmucdz.supabase.co';
+var HB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+var HB_MM = 'ontruong.hbmm';
+var HB_CHU = '0123456789abcdefghijklmnopqrstuvwxyz';
+function hbDoc(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function hbMa(){
+  var m = hbDoc(HB_MM), s = '', i, b;
+  if (/^m[0-9a-z]{21}$/.test(m)) return m;
+  try {
+    b = new Uint8Array(21);
+    window.crypto.getRandomValues(b);
+    for (i = 0; i < 21; i++) s += HB_CHU[b[i] % 36];
+  } catch (e) { s = ''; }
+  while (s.length < 21) s += HB_CHU[Math.floor(Math.random() * 36)];
+  m = 'm' + s.slice(0, 21);
+  try { localStorage.setItem(HB_MM, m); } catch (e) {}
+  return m;
+}
+/* ==VA-GAMEBAI-25-09== */
+function hbA2(){ return ((CHE_DO === 'a2' || CHE_DO === 'a1') && new RegExp('^' + CHE_DO.toUpperCase() + '[A-Z0-9]{6}$').test(String(BAI || ''))) || (CHE_DO === 'b1' && /^B1(LS|RW)C[1-8]L[1-4]$/.test(String(BAI || ''))); }   /* ==VA-GAMEHBA1-21-11== A1 như A2 · ==VA-HBB1-28-11== B1 bộ mới (SQL 470; mã B1 cũ không) */
+function hbGanEm(){
+  if ((CHE_DO !== 'a2' && CHE_DO !== 'a1' && CHE_DO !== 'b1') || MA_XEM.length < 16) return;   /* VA-GAMEHBA1 · VA-HBB1-28-11 */
+  var mm = hbDoc(HB_MM), K = 'ontruong.hbgan';
+  if (!/^m[0-9a-z]{21}$/.test(mm) || hbDoc(K) === mm + '|' + MA_XEM) return;
+  fetch(HB_URL + '/rest/v1/rpc/hb_gan_em', {
+    method: 'POST',
+    headers: { 'apikey': HB_KEY, 'Authorization': 'Bearer ' + HB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_mm: mm, p_ma: MA_XEM })
+  }).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(k){ if (k && k.ok === true) { try { localStorage.setItem(K, mm + '|' + MA_XEM); } catch (e) {} } })
+    ['catch'](function(){});
+}
+/* ==VA-TUXONG-27-09== · thầy 27/09: «Ôn từ vựng» xanh khi em làm đủ MỌI từ của bài ≥ 1 lần và lần gần nhất đều đúng.
+   Hết ván (chế độ A2, có mã xem): gửi từng câu (từ · đúng/sai) + số từ của bài → tu_ghi (SQL 132). Không mã thì im. */
+var LOG_TU = [];
+function tuGhi(){
+  /* ==VA-PHIENSUA-29-09== sổ từng từ GIỮ HÀNG CHỜ tới khi máy chủ nhận (trước: xoá LOG_TU rồi mới gửi, rớt mạng là mất).
+     Mẻ còn treo của CÙNG em + bài thì GỘP vào mẻ này (cũ trước, mới đè) rồi gửi MỘT lần — không bao giờ gửi mẻ cũ SAU mẻ mới
+     (máy chủ lấy «lần gần nhất» theo lúc chèn, gửi mẻ cũ sau là kết quả cũ đè kết quả mới). */
+  if (!hbA2() || MA_XEM.length < 16) return;
+  var b = (DATA && DATA.nguon && DATA.nguon[NGUON] && DATA.nguon[NGUON].bai[BAI]) || null, so = {};
+  ((b && b.tu) || []).forEach(function(x){ var w = String((x && x.w) || x || '').trim().toLowerCase(); if (w) so[w] = 1; });
+  var n = Object.keys(so).length; if (!n) return;
+  var cho = tuDocCho(), giu = [], cuoi = {}, thu = [];
+  cho.forEach(function (g) {
+    if (g.ma !== MA_XEM || g.bai !== BAI) { giu.push(g); return; }
+    (g.tu || []).forEach(function (w, j) { if (!(w in cuoi)) thu.push(w); cuoi[w] = !!g.ok[j]; });
+  });
+  if (!LOG_TU.length && !thu.length) return;
+  /* ==VA-GAMESUA-29-09== GỘP theo từ, giữ KẾT QUẢ CUỐI (trước: 40 câu đầu, mất phần sửa đúng phía sau; cả mẻ cùng now() ở máy chủ) */
+  LOG_TU.forEach(function (x) { var k = String(x.w).toLowerCase(); if (!(k in cuoi)) thu.push(k); else { thu.splice(thu.indexOf(k), 1); thu.push(k); } cuoi[k] = x.ok; });
+  LOG_TU = [];
+  var ds = thu.slice(-40), g = { id: Date.now() + '-' + Math.floor(Math.random() * 1e6), ma: MA_XEM, bai: BAI, so: n,
+    tu: ds, ok: ds.map(function (w) { return !!cuoi[w]; }) };
+  tuGhiCho(giu.concat([g]));   /* vào hàng chờ TRƯỚC khi gửi: tắt trang giữa chừng thì lần sau còn */
+  tuGui(g);
+}
+var K_TUCHO = 'gametu.tucho';
+function tuDocCho(){ try { var a = JSON.parse(localStorage.getItem(K_TUCHO) || '[]'); return Array.isArray(a) ? a.slice(-8) : []; } catch (e) { return []; } }
+function tuGhiCho(a){ try { if (a.length) localStorage.setItem(K_TUCHO, JSON.stringify(a.slice(-8))); else localStorage.removeItem(K_TUCHO); } catch (e) {} }
+function tuBoCho(g){ tuGhiCho(tuDocCho().filter(function (x) { return x.id !== g.id; })); }
+function tuGui(g){
+  try {
+    fetch(HB_URL + '/rest/v1/rpc/tu_ghi', { method: 'POST', keepalive: true,
+      headers: { 'apikey': HB_KEY, 'Authorization': 'Bearer ' + HB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_ma: g.ma, p_bai: g.bai, p_tu: g.tu, p_ok: g.ok, p_so: g.so }) })
+      .then(function (r) { if (!r.ok) { var e = new Error('http'); e.http = r.status; throw e; } return r.json(); })
+      .then(function () { tuBoCho(g); })   /* cả ok:false (mã sai…) cũng bỏ: gửi lại vẫn bị từ chối y vậy */
+      ['catch'](function (e) { if (e && e.http && e.http < 500) tuBoCho(g); });   /* 4xx = gói hỏng, bỏ · 5xx / mạng = giữ */
+  } catch (e) {}
+}
+function tuGuiLai(){ tuDocCho().forEach(function (g) { tuGui(g); }); }
+/* ==VA-HBPHIEN-29-09== phiên máy chủ cấp lúc bắt đầu ván (SQL 159) */
+/* ==VA-PHIENSUA-29-09== ChatGPT soi lần 2 tái hiện: phản hồi mở phiên của lượt CŨ về muộn đè phiên lượt MỚI; HTTP 500 / mất mạng im lặng.
+   Nay: mở phiên trả về MỘT LỜI HỨA gắn với ĐÚNG lượt ấy (PHIEN_P). Gửi lượt thì lấy lời hứa của lượt mình rồi bỏ nó đi — phản hồi
+   về muộn cỡ nào cũng chỉ rơi vào lượt của nó. Phiên chưa về thì CHỜ rồi mới gửi. Lỗi nào cũng NÓI RA trên phiếu (#hbBaoLuot).
+   Mạng rớt / HTTP ≥ 500 → giữ ĐÚNG gói (cùng phiên — không mở phiên khác) trong máy, gửi lại khi có mạng / lần mở trang sau. */
+var PHIEN = null, HB_BAO = '', KHONG_TIENG = false, PHIEN_P = null, PHIEN_LOI = false, HB_LUOT = 0, K_HBCHO = 'gametu.hbcho';
+var HB_LY = { 'van qua nhanh': 'ván xong nhanh quá', 'thieu phien': 'chưa mở được phiên chơi (mạng yếu lúc bắt đầu)', 'phien da dung': 'lượt này đã ghi rồi',
+  'qua nhieu luot trong ngay': 'hôm nay đã đủ lượt', 'phien qua han': 'ván kéo dài quá 3 giờ', 'phien khong dung': 'phiên không khớp bài này',
+  'so cau khong hop le': 'số câu không hợp lệ', 'ho so dang khoa': 'hồ sơ học bổng đang khoá', 'unit la': 'bài lạ', 'phien cu': 'em đã mở nhiều lượt khác sau lượt này' };
+function hbBaoVe(s){ HB_BAO = s; try { var e = id('hbBaoLuot'); if (e) e.textContent = s; } catch (e2) {} }
+function hbMoPhien(giu){
+  if (!giu) { PHIEN = null; HB_BAO = ''; }
+  /* VA-GAMEB1-07-11 từng chặn B1 ở đây · ==VA-HBB1-28-11== B1 bộ mới đã nối máy chủ (SQL 470) — như A1 (SQL 368) */
+  PHIEN_LOI = false; PHIEN_P = null;
+  var mm = ''; try { mm = hbMa(); } catch (e) {}
+  if (!/^m[0-9a-z]{21}$/.test(mm)) return;
+  var p;
+  try {
+    p = fetch(HB_URL + '/rest/v1/rpc/hb_mo_phien', { method: 'POST',
+      headers: { 'apikey': HB_KEY, 'Authorization': 'Bearer ' + HB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_mm: mm, p_unit: hbA2() ? BAI : 'game' }) })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(k){ return (k && k.ok === true && k.phien) ? k.phien : null; })['catch'](function(){ return null; });
+  } catch (e) { p = Promise.resolve(null); }
+  var cua = p.then(function (ph) { if (PHIEN_P === cua) { PHIEN = ph; PHIEN_LOI = !ph; } return ph; });
+  PHIEN_P = cua;
+}
+function hbGuiVan(dung, tong){
+  /* ⚠ Dưới 10 câu thì KHÔNG gửi: ngưỡng "bài từ 10 câu" đã ghi trên trang
+     học phí, gửi lên chỉ để bị từ chối. */
+  if (!tong || tong < 10) return false;
+  /* VA-GAMEB1-07-11 từng chặn B1 ở đây · ==VA-HBB1-28-11== B1 ghi như A1/A2 (SQL 470) */
+  hbGuiLai();
+  /* ==VA-GAMEBAI-25-09== · A2: ghi MÃ BÀI (việc «học trước từ», SQL 110) rồi gắn ví cho em có mã xem */
+  var o = { p_mm: hbMa(), p_lop: hbA2() ? CHE_DO.toUpperCase() : String(LOP || ''), p_unit: hbA2() ? BAI : 'game', p_dung: +dung || 0, p_tong: +tong || 0 };
+  var p = PHIEN_P, ph0 = PHIEN, luot = ++HB_LUOT;
+  PHIEN_P = null; PHIEN = null; PHIEN_LOI = false;   /* phiên này đã giao cho lượt này — lượt sau phải mở phiên của nó */
+  hbBaoVe('🎓 Đang ghi học bổng…');
+  if (!p || ph0) { if (ph0) o.p_phien = ph0; hbGui(o, luot, false); }   /* phiên đã về (hoặc không có) → gửi NGAY */
+  else p.then(function (ph) { if (ph) o.p_phien = ph; hbGui(o, luot, false); });   /* ==VA-HBPHIEN-29-09== phiên còn đang về → chờ */
+  return true;
+}
+function hbGui(o, luot, lai){
+  var bao = function (s) { if (luot === HB_LUOT) hbBaoVe(s); };
+  try {
+    fetch(HB_URL + '/rest/v1/rpc/hb_ghi_luot', {
+      method: 'POST', keepalive: true,
+      headers: { 'apikey': HB_KEY, 'Authorization': 'Bearer ' + HB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(o)
+    }).then(function(r){ if (!r.ok) { var e = new Error('http'); e.http = r.status; throw e; } return r.json(); })
+      .then(function(k){
+        hbBoCho(o);
+        if (k && k.ok === true) bao('🎓 Đã ghi lượt này vào học bổng.');
+        else if (k && k.ok === false && lai && k.vi === 'phien da dung') bao('🎓 Đã ghi lượt này vào học bổng.');   /* lần gửi trước đã tới máy chủ */
+        else bao('🎓 Lượt này chưa ghi học bổng: ' + ((k && (HB_LY[k.vi] || k.vi)) || 'máy chủ trả lời lạ') + '.');
+        hbGanEm(); })
+      ['catch'](function(e){
+        if (e && e.http && e.http < 500) { hbBoCho(o); bao('🎓 Lượt này chưa ghi học bổng: máy chủ từ chối (mã ' + e.http + ').'); return; }
+        hbThemCho(o);
+        bao('🎓 Chưa ghi được học bổng (mạng yếu) — máy sẽ tự gửi lại khi có mạng.');
+      });
+  } catch (e) { hbThemCho(o); bao('🎓 Chưa ghi được học bổng (mạng yếu) — máy sẽ tự gửi lại khi có mạng.'); }
+}
+function hbDocCho(){ try { var a = JSON.parse(localStorage.getItem(K_HBCHO) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function hbGhiCho(a){ try { if (a.length) localStorage.setItem(K_HBCHO, JSON.stringify(a.slice(-5))); else localStorage.removeItem(K_HBCHO); } catch (e) {} }
+function hbKhoa(o){ return [o.p_phien || '', o.p_unit, o.p_dung, o.p_tong].join('|'); }
+function hbThemCho(o){ if (!o.p_phien) return; var a = hbDocCho().filter(function (x) { return hbKhoa(x) !== hbKhoa(o); }); a.push(o); hbGhiCho(a); }   /* không phiên = gửi lại cũng bị từ chối */
+function hbBoCho(o){ hbGhiCho(hbDocCho().filter(function (x) { return hbKhoa(x) !== hbKhoa(o); })); }
+function hbGuiLai(){ var a = hbDocCho(); a.forEach(function (o) { hbGui(o, -1, true); }); }
+try { window.addEventListener('online', function(){ hbGuiLai(); tuGuiLai(); if (PHIEN_LOI && PHIEN_P) hbMoPhien(true); }); } catch (e) {}
+try { setTimeout(function(){ try { hbGuiLai(); tuGuiLai(); } catch (e) {} }, 1500); } catch (e) {}   /* lần mở trang sau: gói còn treo từ lần trước */
+try { window.__gtPhien = { cho: hbDocCho, tuCho: tuDocCho, phien: function(){ return PHIEN; } }; } catch (e) {}
+
+function vePhieu(){  return true;
+}
+
+function vePhieu(){
+  var n = BO.length, pc = n ? Math.round(dung / n * 100) : 0;
+  hbGuiVan(dung, n);          /* VA-GAMEDIEM-19-09 */
+  tuGhi();                     /* ==VA-TUXONG-27-09== */
+  var c = chamChuoi();
+  var luot = (parseInt(docL(K_LUOT, '0'), 10) || 0) + 1;
+  ghiL(K_LUOT, luot);
+  /* ==VA-GAMEHOC-29-09== học tới khi thuộc: từ sai nhiều lần chỉ kê một lần; đầu phiếu nói số từ đã thuộc */
+  /* ==VA-GAMESUA-29-09== MỌI kiểu: từ sai nhiều lần chỉ kê một lần · học: nói ĐÚNG số từ đã thuộc (hết trần mà chưa thuộc hết thì không chúc mừng) */
+  var _gd = {}; saiDs = saiDs.filter(function (x) { var k = x && (x.hocW || x.w); if (!k || _gd[k]) return false; _gd[k] = 1; return true; });
+  var _hoc = !!(HOC && HOC.bo === BO), _x = 0;   /* ==VA-HOCMACDINH-29-09== */ if (_hoc) for (var _k in HOC.xong) _x++;
+  var h = (_hoc ? (_x >= HOC.tong ? '<div class="hoi">🎯 Em đã thuộc cả ' + HOC.tong + ' từ!</div>'
+        + '<p class="nho2">Mỗi từ đã trả lời đúng 2 lần liền trong lượt · từ từng sai đã tự gắn ⭐ để ôn riêng.</p>'
+      : '<div class="hoi">🎯 Em đã nhớ ' + _x + '/' + HOC.tong + ' từ</div>'
+        + '<p class="nho2">Còn ' + (HOC.tong - _x) + ' từ chưa đúng 2 lần liền — bấm «Chơi lượt nữa» để học tiếp đúng ' + (HOC.tong - _x) + ' từ ấy. Từ nào em làm sai đã tự gắn ⭐.</p>') : '')   /* ==VA-PHIENSUA-29-09== */
+    + '<div class="hoi">' + (pc >= 80 ? '🎉' : pc >= 50 ? '💪' : '📚')
+    + ' ' + dung + '/' + n + ' câu đúng · ' + pc + '%</div>'
+    + '<p class="nho2">Chuỗi ngày luyện: <span class="chuoi">' + c
+    + ' ngày</span> · tổng ' + luot + ' lượt đã chơi.</p>';
+  if (saiDs.length){
+    h += '<p><b>' + (_hoc ? 'Từ em từng nhầm trong lượt này:' : 'Từ cần xem lại:') + '</b></p><ul class="phieu">';   /* ==VA-GAMESUA-29-09== */
+    for (var k = 0; k < saiDs.length; k++){
+      var x = saiDs[k];
+      h += '<li><b>' + esc(x.w) + '</b>'
+        + (x.ipa ? ' <span class="ipa">' + esc(x.ipa) + '</span>' : '')
+        + (x.nghia ? ' — ' + esc(x.nghia) : '') + '</li>';
+    }
+    h += '</ul>';
+    h += '<button type="button" id="nutSaoSai" class="saoSai">⭐ Gắn sao ' + saiDs.length + ' từ em làm sai</button>';   /* ==VA-GAMESAO-29-09== */
+  } else {
+    h += '<p class="nho2">Không sai câu nào. Đổi bài khác thử xem?</p>';
+  }
+  h += '<p class="nho2">Lượt này không tính vào điểm thi đua.</p><p class="nho2" id="hbBaoLuot">' + esc(HB_BAO) + '</p>';   /* ==VA-HBPHIEN-29-09== */
+  id('oPhieu').innerHTML = h;
+  id('nutSai').className = saiDs.length ? '' : 'an';
+}
+
+function mo(v){
+  /* thanh nút dán đáy chỉ có ở sân chơi — nên chỉ chừa chỗ lúc ấy */
+  /* ⚠ VA-NOITRON-18-09 · `dangChoi` CHỈ cho màn 10 CÂU. Bản trước bật cả cho
+     màn nối, tức chừa 104px đáy cho `#thanhDay` — thanh ấy thuộc màn 10 câu
+     và KHÔNG hiện ở màn nối. Chừa chỗ cho một thanh không có mặt là ném đi
+     104px trên đúng cái màn đang thiếu chỗ nhất.
+     `dangNoi` là lớp riêng: nó ẩn tiêu đề + dòng phụ và thu hộp lại, trả
+     ~340px cho lưới thẻ. */
+  try {
+    D.body.classList.toggle('dangChoi', v === 'choi');
+    D.body.classList.toggle('dangNoi', v === 'noi');
+  } catch (e) {}
+  /* ⚠ RỜI MÀN NỐI THÌ DỪNG ĐỒNG HỒ. Bỏ sót là nhịp 100ms chạy mãi sau lưng
+     — vừa tốn pin vừa là một người thứ hai ghi vào ô #oGio của màn sau. */
+  if (v !== 'noi') { dungNhip(); boDung(); }   /* VA-NOIDUNG-19-09 */
+  id('batdau').className = v === 'dau' ? '' : 'an';
+  /* ==VA-GAMEGON2-26-09== bấm trò → trang chạy tới màn chơi (em bấm ở dưới thẻ, màn chơi mở ở trên) */
+  if (v === 'choi' || v === 'noi') setTimeout(function(){ try { var s = id(v === 'noi' ? 'sanNoi' : 'san'); if (s && s.scrollIntoView) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_s) {} }, 30);
+  id('san').className = v === 'choi' ? '' : 'an';
+  id('sanNoi').className = v === 'noi' ? '' : 'an';
+  id('cuoi').className = v === 'cuoi' ? '' : 'an';
+  if (v === 'cuoi') try { moiHoc(); } catch(_){}   /* ==VA-GAMECTA-10-11== */
+  /* ⚠ VA-KIEUKHAC-18-09 · DỰNG Ở ĐÂY, không dựng trong `vePhieu()`.
+     `vePhieu()` chỉ chạy cho lượt 10 CÂU; lượt nối đi qua `veNoiXong()`.
+     Đặt trong `mo()` thì cả hai đường đều có, và không thể lệch nhau. */
+  if (v === 'cuoi') veKieuKhac();
+  try { veKieuChan(v); } catch (_kc) {}   /* ==VA-GAMEKHAC-26-09== hàng trò khác ở chân trang */
+  if (v === 'dau') id('oChuoi').textContent = xemChuoi()
+    ? '🔥 chuỗi ' + xemChuoi() + ' ngày' : '';
+}
+
+/* ══ VA-KIEUKHAC-18-09 · HÀNG "THỬ KIỂU KHÁC VỚI BÀI NÀY" ════════════════
+   Thầy 18/09: *"cuối mỗi game thêm link đến các game khác nữa nhé"*.
+   Em vừa chơi xong một kiểu, đang ở cái màn duy nhất trong lượt mà em RẢNH.
+   Trước bản vá này lối ra chỉ có "Chơi lượt nữa" (cùng kiểu) và "Đổi bài
+   khác" (về ô chọn) — muốn đổi KIỂU thì phải lùi ra rồi bung một ô chọn.
+   ⚠ DANH SÁCH ĐỌC RA TỪ `#oKieu`, không chép lại. Đây là luật đã trả giá
+     sáng nay ở chốt ⑭: bản chép không bao giờ đỏ khi bản thật đổi. Thêm kiểu
+     thứ sáu vào ô chọn là nó tự có mặt ở đây.
+   ⚠ BỎ KIỂU VỪA CHƠI. Mời em làm lại đúng việc vừa xong là một cái nút nói
+     dối — "Chơi lượt nữa" ngay trên nó đã làm việc ấy rồi.
+   ⚠ XOÁ SẠCH rồi mới dựng. Màn `cuoi` mở lại nhiều lần trong một buổi; cộng
+     thêm là mỗi lượt lại dài ra một hàng nút.                             */
+/* HÀM THUẦN · nhận danh sách `<option>` + kiểu vừa chơi, trả danh sách nút.
+   ⚠ Tách ra để bài kiểm gọi được HÀM THẬT. Để nguyên trong khối vẽ DOM thì
+     bài kiểm node (document giả) không chạm tới được, và nó sẽ phải CHÉP LẠI
+     luật "bỏ kiểu vừa chơi" — đúng cái thước vòng tròn đã cắn ở chốt ⑭. */
+function dsKieuKhac(cac, kieu){
+  var ra = [];
+  for (var k = 0; k < (cac ? cac.length : 0); k++){
+    var op = cac[k];
+    if (!op || !op.value) continue;
+    if (op.value === kieu) continue;              /* kiểu vừa chơi thì thôi */
+    /* tên NGẮN khai cạnh tên dài trong chính `<option>` — một kiểu, một chỗ
+       khai tên. Thiếu `data-ngan` thì lùi về tên dài, đừng để nút trống. */
+    var chu = (op.getAttribute && op.getAttribute('data-ngan'))
+              || op.textContent || '';
+    ra.push({ value: op.value, chu: String(chu).trim() });
+  }
+  return ra;
+}
+function veKieuKhac(){
+  var o = id('oKieuNut'), hop = id('oKieuKhac');
+  if (!o || !hop) return;
+  o.innerHTML = '';
+  var ds = dsKieuKhac(id('oKieu') ? id('oKieu').options : [], KIEU);
+  for (var k = 0; k < ds.length; k++){
+    var b = D.createElement('button');
+    b.type = 'button';
+    b.textContent = ds[k].chu;
+    b.setAttribute('data-kieu', ds[k].value);
+    b.addEventListener('click', doiKieu);
+    o.appendChild(b);
+  }
+  hop.className = ds.length ? '' : 'an';
+}
+/* ==VA-GAMEKHAC-26-09== · hàng «🎮 Trò chơi khác» ở chân trang, dựng lại mỗi lần đổi màn. Màn đầu: đủ mọi kiểu;
+   đang chơi / màn cuối: bỏ kiểu đang chơi. Dùng dsKieuKhac() + doiKieu() — không chép luật. */
+function veKieuChan(v){
+  /* ==VA-GAMEKHAC2-26-09== · lưới «Đổi cách chơi»: đủ mọi kiểu, kiểu đang chơi sáng vàng nhạt + «Đang chơi»; «Trộn» là nút nhỏ
+     cạnh tiêu đề. Biểu tượng đồng nhất, không 🔥. Danh sách vẫn đọc từ #oKieu (dsKieuKhac), bấm vẫn qua doiKieu(). */
+  var o = id('oKieuChan'), tr = id('oKieuTron'); if (!o) return;
+  /* ==VA-GAMECHU-26-09== nhãn tự nói rõ + dòng nhỏ; không 🔥 */
+  var TEN = { nghe: '🎧 Nghe và chọn từ', nghia: '🧠 Chọn nghĩa đúng', dien: '⌨️ Điền chữ còn thiếu', noi: '⚡ Nối từ với nghĩa', tron: '🎲 Chơi kết hợp', hoc: '🎯 Học tới khi thuộc', go: '🎧⌨️ Nghe rồi gõ' };   /* ==VA-GAMEHOC-29-09== */
+  var PHU = { noi: 'Thử tài tốc độ', tron: 'Chọn nghĩa · Điền chữ · Nghe rồi gõ', go: 'Chính tả cả từ' };   /* ==VA-HOCMACDINH-29-09== */
+  var dang = v === 'dau' ? '' : KIEU;
+  /* ==VA-GAMEBOCHON-26-09== màn đầu chưa chơi gì: «Chọn», không phải «Đổi» */
+  if (id('kcTieu')) id('kcTieu').textContent = v === 'dau' ? '🎮 Chọn cách chơi' : '🎮 Luyện từ vựng bằng cách khác';
+  if (id('kcPhu')) id('kcPhu').textContent = v === 'dau' ? 'Chạm là chơi ngay' : 'Cùng bộ từ của bài này';
+  o.innerHTML = ''; if (tr) tr.innerHTML = '';
+  var ds = dsKieuKhac(id('oKieu') ? id('oKieu').options : [], '');
+  for (var k = 0; k < ds.length; k++){
+    var b = D.createElement('button');
+    b.type = 'button'; b.setAttribute('data-kieu', ds[k].value);
+    b.textContent = TEN[ds[k].value] || ds[k].chu;
+    if (laKhach() && KHACH_MO.indexOf(ds[k].value) < 0) b.textContent = '🔒 ' + b.textContent;   /* VA-GAMEKHACH2-11-11 */
+    if (PHU[ds[k].value]){ var ph = D.createElement('span'); ph.className = 'kcNho'; ph.textContent = PHU[ds[k].value]; b.appendChild(ph); }
+    if (ds[k].value === dang){
+      b.className = 'dang'; b.disabled = true;
+      var nh = D.createElement('span'); nh.className = 'kcDang'; nh.textContent = 'Đang chơi'; b.appendChild(nh);
+    } else b.addEventListener('click', doiKieu);
+    if (ds[k].value === 'tron' && tr){ b.className += ' kcTron'; tr.appendChild(b); }
+    else o.appendChild(b);
+  }
+}
+var KHACH_MO = ['noi', 'nghia'];   /* ==VA-GAMEKHACH3-11-11== khách mở 2 trò: Nối từ + Chọn nghĩa */
+function laKhach(){ return LA_KHOA && !MA_XEM; }   /* ==VA-GAMEKHACH2-11-11== */
+function khoaKhach(){
+  var o = id('oKhoaKhach'); if (o) { o.style.display = 'flex'; return; }
+  o = document.createElement('div'); o.id = 'oKhoaKhach';
+  o.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+  var B = 'display:block;margin:8px 0 0;padding:12px;border-radius:12px;font-weight:800;text-decoration:none;text-align:center;';
+  o.innerHTML = '<div style="background:#10283f;color:#fff;border:2px solid #f4c04f;border-radius:16px;max-width:360px;width:100%;padding:20px;text-align:center">'
+    + '<div style="font-size:34px">🔒</div><div style="font-size:19px;font-weight:800;margin:6px 0">Trò này dành cho học viên Khoá ' + CHE_DO.toUpperCase() + '</div>'
+    + '<div style="font-size:14px;color:#cfe3f5">Bạn đang chơi miễn phí <b>⚡ Nối từ</b> và <b>🧠 Chọn nghĩa đúng</b>. Muốn học đủ các trò (nghe, điền chữ, chính tả…) và được thầy theo dõi, nhắn thầy hoặc đăng ký nhé.</div>'
+    + '<a href="https://zalo.me/0982830711" target="_blank" rel="noopener" style="' + B + 'background:#0068ff;color:#fff">💬 Nhắn Zalo thầy Công</a>'
+    + '<a href="/ghi-danh.html" style="' + B + 'background:#f4c04f;color:#10283f">📝 Đăng ký học</a>'
+    + '<button type="button" id="oKhoaDong" style="' + B + 'width:100%;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);font:inherit;font-weight:800;cursor:pointer">↩ Chơi tiếp trò miễn phí</button></div>';
+  document.body.appendChild(o);
+  o.addEventListener('click', function (e) { if (e.target === o || e.target.id === 'oKhoaDong') o.style.display = 'none'; });
+}
+function doiKieu(e){
+  var k = e.currentTarget.getAttribute('data-kieu');
+  if (!k) return;
+  if (laKhach() && KHACH_MO.indexOf(k) < 0) { khoaKhach(); return; }   /* VA-GAMEKHACH2-11-11 */
+  /* ⚠ ĐẶT LUÔN `oKieu` — cùng bẫy với nút 🔥 sáng nay: chỉ gọi `choi()` thì
+     ô chọn còn ghi kiểu cũ, và "Chơi lượt nữa" (đọc `KIEU`) nhảy về kiểu em
+     đã bỏ. Màn hình phải nói đúng thứ em đang chơi. */
+  try { id('oKieu').value = k; } catch (_){}
+  KIEU = k;
+  BAI = id('oBai') ? id('oBai').value : BAI;      /* GIỮ NGUYÊN bài */
+  if (k === 'noi') choiNoi(); else choi();
+}
+
+function choi(ds){
+  if (laKhach() && KHACH_MO.indexOf(KIEU) < 0) { khoaKhach(); return; }   /* VA-GAMEKHACH3-11-11 */
+  try { id('nutChiaSe').className = 'an'; id('oChiaSe').className = 'an'; }
+  catch (e) {}
+  BO = ds || dungBo();
+  hbMoPhien();   /* ==VA-HBPHIEN-29-09== */
+  if (!BO.length){
+    id('oLoi').textContent = 'Bài này chưa đủ từ để dựng câu. Em chọn bài khác nhé.';
+    return;
+  }
+  id('oLoi').textContent = '';
+  i = 0; dung = 0; saiDs = []; LOG_TU = [];   /* ==VA-TUXONG-27-09== */
+  mo('choi'); veCau();
+  if (HOC_HET_HAN) { HOC_HET_HAN = false; id('oBao').textContent = '📅 Hôm nay em đã ôn hết từ đến hạn — lượt này học tiếp từ chưa thuộc.'; }   /* ==VA-PHIENSUA-29-09== */
+}
+
+
+/* ══ VA-GAMENOI-18-09 · MÀN CHƠI NỐI ════════════════════════════════════ */
+var NOI = null, tChon = null, tBatDau = 0, nhip = null, phat = 0, daNoi = 0;
+var SO_CAP = 6;              /* 12 thẻ — vừa một màn điện thoại, như Quizlet */
+
+function veGio(){
+  var el = id('oGio');
+  if (!el) return;
+  el.textContent = giayChu(Date.now() - tBatDau + phat);
+}
+function dungNhip(){ if (nhip){ clearInterval(nhip); nhip = null; } }
+
+/* ══ VA-NOIDUNG-19-09 · TẠM DỪNG VÁN NỐI ═══════════════════════════════
+   ⚠ Thời gian dừng cộng bù vào `tBatDau`, KHÔNG trừ vào `phat`: `phat` là
+     giây phạt do nối sai, trộn hai thứ thì phiếu cuối ván nói dối về số
+     lần em nối sai.
+   ⚠ `boDung()` phải chạy mỗi khi RỜI màn nối hay mở ván mới — bỏ sót thì
+     ván sau hiện ra đã mờ sẵn và nút còn ghi "Chơi tiếp".            */
+var tDung = 0;
+function boDung(){
+  tDung = 0;
+  try { D.body.classList.remove('dangDung'); } catch (e) {}
+  var b = id('nutNoiDung');
+  if (b) b.textContent = '\u23f8 T\u1ea1m d\u1eebng';
+}
+function doiDung(){
+  var b = id('nutNoiDung');
+  if (tDung){
+    tBatDau += Date.now() - tDung;      /* trả lại đúng quãng đã đứng */
+    tDung = 0;
+    try { D.body.classList.remove('dangDung'); } catch (e) {}
+    if (b) b.textContent = '\u23f8 T\u1ea1m d\u1eebng';
+    veGio();
+    dungNhip();
+    nhip = setInterval(veGio, 100);
+  } else {
+    tDung = Date.now();
+    dungNhip();
+    try { D.body.classList.add('dangDung'); } catch (e) {}
+    if (b) b.textContent = '\u25b6 Ch\u01a1i ti\u1ebfp';
+  }
+  return tDung > 0;
+}
+
+function veLuoi(){
+  var o = id('oLuoi');
+  o.innerHTML = '';
+  NOI.the.forEach(function(t){
+    var b = D.createElement('button');
+    b.type = 'button';
+    b.className = 'thNoi ' + (t.mat === 'tu' ? 'tu' : '');
+    b.textContent = t.chu;
+    b.setAttribute('data-id', t.id);
+    b.setAttribute('data-mat', t.mat);
+    b.addEventListener('click', function(){ bamThe(b, t); });
+    o.appendChild(b);
+  });
+  id('oNoiTien').textContent = 'Nối ' + daNoi + '/' + NOI.cap.length + ' cặp';
+}
+
+function bamThe(b, t){
+  if (b.classList.contains('xong')) return;
+  if (!tChon){                                  /* thẻ thứ nhất */
+    tChon = { b: b, t: t };
+    b.classList.add('chon');
+    return;
+  }
+  if (tChon.b === b){                           /* bấm lại chính nó → bỏ chọn */
+    b.classList.remove('chon'); tChon = null; return;
+  }
+  var a = tChon; tChon = null;
+  a.b.classList.remove('chon');
+  if (capDung(a.t, t)){
+    a.b.classList.add('xong'); b.classList.add('xong');
+    daNoi++;
+    id('oNoiTien').textContent = 'Nối ' + daNoi + '/' + NOI.cap.length + ' cặp';
+    if (daNoi >= NOI.cap.length) xongNoi();
+    return;
+  }
+  /* SAI · cộng 1 giây phạt như Quizlet, và nói ra trên màn — một hình phạt
+     lặng lẽ thì em không học được gì từ nó. */
+  phat += 1000;
+  b.classList.add('sai'); a.b.classList.add('sai');
+  setTimeout(function(){
+    b.classList.remove('sai'); a.b.classList.remove('sai');
+  }, 330);
+}
+
+function xongNoi(){
+  dungNhip();
+  var ms = Date.now() - tBatDau + phat;
+  var ds = themKl(NGUON, BAI, ms, NOI.cap.length);
+  var c = chamChuoi();
+  var b = DATA.nguon[NGUON].bai[BAI];
+  var ten = b ? b.ten : BAI;
+  var h = '<div class="hoi">⚡ ' + giayChu(ms) + ' giây</div>'
+    + '<p class="nho2">' + esc(ten) + ' · ' + NOI.cap.length + ' cặp'
+    + (phat ? ' · đã cộng ' + (phat / 1000) + ' giây phạt vì nối sai' : ' · không sai câu nào')
+    + ' · chuỗi ngày luyện <span class="chuoi">' + c + ' ngày</span></p>';
+
+  /* BẢNG XẾP HẠNG · nhanh nhất TỪ TRÊN XUỐNG, đúng như thầy chốt */
+  h += '<table class="bang"><tr><th>#</th><th>Lần chơi</th><th class="n">Giây</th></tr>';
+  for (var k = 0; k < ds.length; k++){
+    var x = ds[k];
+    var moi = (Math.abs(x.ms - Math.round(ms)) < 1 && x.cap === NOI.cap.length);
+    var d = new Date(x.ngay);
+    h += '<tr class="' + (moi ? 'mo' : '') + '"><td>' + (k + 1) + '</td>'
+      + '<td>' + d.getDate() + '/' + (d.getMonth() + 1)
+      + (moi ? ' — lần này' : '') + '</td>'
+      + '<td class="n">' + giayChu(x.ms) + '</td></tr>';
+  }
+  h += '</table>';
+  if (ds.length && Math.round(ms) <= ds[0].ms){
+    h += '<p class="nho2" style="color:var(--xanh);font-weight:800">'
+      + '🏆 Kỷ lục mới của bài này!</p>';
+  }
+  h += '<p class="nho2">Bảng này nằm trên máy em, không tính vào điểm thi đua.</p>';
+  id('oPhieu').innerHTML = h;
+  id('nutSai').className = 'an';
+  id('nutChiaSe').className = '';
+  id('nutChiaSe').setAttribute('data-ms', String(Math.round(ms)));
+  mo('cuoi');
+}
+
+/* ══ CHIA SẺ KỶ LỤC ═════════════════════════════════════════════════════
+   Thầy 18/09: *"cho phép chia sẻ kỷ lục với bạn"*.
+   Link chia sẻ mang theo ĐÚNG bài + đúng kiểu, để bạn bấm vào là chơi ngay
+   cùng bài ấy — chia sẻ một con số mà bạn không thử lại được thì chỉ là
+   khoe, không thành lời thách đấu.
+   ⚠ `navigator.share` chỉ có trên điện thoại và chỉ trong ngữ cảnh https.
+     Đường lùi: copy vào bộ nhớ tạm rồi nói cho em biết đã copy. Không có
+     cả hai thì hiện hẳn dòng chữ ra để em tự chọn — đừng để nút bấm mà
+     không có gì xảy ra. */
+function linkThach(){
+  var u = location.origin + location.pathname
+    + '?kieu=noi&nguon=' + encodeURIComponent(CHE_DO)
+    + (LOP ? '&lop=' + encodeURIComponent(LOP) : '')
+    + '&bai=' + encodeURIComponent(BAI);
+  if (LA_KHOA && MA_XEM) u += '&ma=' + encodeURIComponent(MA_XEM);
+  return u;
+}
+function loiThach(ms){
+  var b = DATA.nguon[NGUON].bai[BAI];
+  return '⚡ Nối từ ↔ nghĩa · ' + (b ? b.ten : BAI)
+    + ' · ' + giayChu(ms) + ' giây. Thử phá kỷ lục của mình xem!\n'
+    + linkThach();
+}
+/* ══ VA-GAMECOPY-18-09 · CHIA SẺ · COPY LÀ ĐƯỜNG CHÍNH ══════════════════
+   Thầy 18/09 (ảnh máy tính): *"trên máy tính không thấy chỗ copy link nhỉ"*.
+   Windows CÓ `navigator.share`, nên bản trước gọi nó và mở hộp Share hệ
+   thống — hộp ấy KHÔNG có "copy link". Clipboard vốn được xếp làm đường
+   LÙI, mà đường lùi thì không bao giờ tới lượt.
+   → Nay bấm "Chia sẻ" là MỞ KHỐI có sẵn chữ + nút 🔗 Copy. Chia sẻ qua ứng
+     dụng chỉ là nút THÊM, và chỉ hiện khi máy thật sự có.
+   ⚠ Ba đường copy, tụt dần: `navigator.clipboard` → `select()+execCommand`
+     (Safari cũ và mọi trang http) → tự chọn sẵn chữ để em bấm Ctrl+C. Ô chữ
+     luôn nhìn thấy, nên kể cả ba đường đều hỏng em vẫn chép tay được. */
+function moChiaSe(){
+  var ms = +(id('nutChiaSe').getAttribute('data-ms') || 0);
+  var o = id('oChu');
+  o.value = loiThach(ms);
+  id('oChiaSe').className = '';
+  /* nút chia sẻ hệ thống CHỈ hiện khi máy có — nút chết là nút nói dối */
+  id('nutShare').className = (navigator && navigator.share) ? '' : 'an';
+  try { o.focus(); o.select(); } catch (e) {}
+}
+function noiRa(t){
+  var o = id('oLoi'); o.textContent = t;
+  setTimeout(function(){ if (o.textContent === t) o.textContent = ''; }, 4000);
+}
+function copyChu(){
+  var o = id('oChu'), chu = o.value;
+  function xong(){ noiRa('✓ Đã copy — dán vào Zalo gửi bạn nhé.'); }
+  try { o.focus(); o.select(); o.setSelectionRange(0, chu.length); } catch (e) {}
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(chu).then(xong)['catch'](function(){
+        try { if (D.execCommand('copy')) { xong(); return; } } catch (e) {}
+        noiRa('Máy không cho copy tự động — em bấm Ctrl+C (hay giữ để Copy).');
+      });
+      return;
+    }
+  } catch (e) {}
+  try { if (D.execCommand('copy')) { xong(); return; } } catch (e) {}
+  noiRa('Em bấm Ctrl+C để chép dòng đã chọn nhé.');
+}
+function shareHt(){
+  var chu = id('oChu').value;
+  try {
+    if (navigator.share) navigator.share({ title: 'Kỷ lục nối từ', text: chu })
+      ['catch'](function(){});
+  } catch (e) {}
+}
+
+function choiNoi(){
+  var b = DATA.nguon[NGUON].bai[BAI];
+  /* ==VA-GAMESUA-29-09== «chỉ từ ★» mà chưa đủ 2 từ ★ → NÓI RA, không lặng lẽ chơi cả bài */
+  if (chiSao()) { var _s = docSao(NGUON, BAI), _n = ((b && b.tu) || []).filter(function (x) { return x && _s.indexOf(x.w) >= 0; }).length;
+    if (_n === 1) { id('oLoi').textContent = '⭐ Nối từ cần ít nhất 2 từ gắn sao — em gắn thêm sao, hoặc tắt «Chỉ từ gắn sao» để chơi cả bài.'; return; } }
+  NOI = dungLuoi(locSao(b ? b.tu : [], 2), SO_CAP);   /* ==VA-GAMESAO-29-09== nối cần ≥ 2 cặp */
+  if (!NOI){
+    id('oLoi').textContent = 'Bài này chưa đủ từ để dựng lưới nối. '
+      + 'Em chọn bài khác nhé.';
+    return;
+  }
+  tChon = null; phat = 0; daNoi = 0;
+  boDung();                                   /* VA-NOIDUNG-19-09 */
+  id('oLoi').textContent = '';
+  try { id('oChiaSe').className = 'an'; } catch (e) {}
+  mo('noi');
+  veLuoi();
+  tBatDau = Date.now();
+  veGio();
+  dungNhip();
+  nhip = setInterval(veGio, 100);
+}
+
+function nap(){
+  /* ⚠ CHẶN TRƯỚC KHI TẢI DỮ LIỆU. Chế độ A2 mà không có mã thì dừng ngay —
+     đừng tải 345 KB rồi mới báo không cho chơi. */
+  if (LA_KHOA && !MA_XEM){   /* ==VA-GAMEKHACH-11-11== khách: cho học, không lưu điểm (thay chặn VA-GAMEA1-07-11) */
+    try { var kh = document.createElement('div'); kh.id = 'oKhach';
+      kh.style.cssText = 'margin:8px 0 12px;padding:10px 12px;border:1px solid rgba(244,192,79,.45);border-radius:12px;font-size:14px;line-height:1.5';
+      kh.innerHTML = '🎁 Miễn phí: <b>⚡ Nối từ</b> và <b>🧠 Chọn nghĩa đúng</b> · từ vựng <b>Khoá ' + CHE_DO.toUpperCase() + '</b> — chơi xong bấm 📤 để rủ bạn thi. '
+        + 'Các trò 🔒 khác dành cho học viên của thầy. <a href="/khoa-' + CHE_DO + '" style="color:#f4c04f">Xem khoá học ›</a>';
+      var bd = id('batdau'); if (bd && bd.parentNode) bd.parentNode.insertBefore(kh, bd); } catch (e) {}
+  }
+  fetch('tu-game.json', { cache: 'no-cache' })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(j){
+      DATA = j;
+      NGUON = LA_KHOA ? CHE_DO : 'truong';   /* ==VA-GAMEA1-07-11== */
+      try { window.__gtThe = { data: j, nguon: NGUON, doc: doc }; } catch (e) {}   /* ==VA-GAMETHE-26-09== cửa cho khối thẻ (biến chính không ở tầm window) */
+      if (!DATA.nguon[NGUON]){
+        id('oLoi').textContent = 'Dữ liệu chưa có học phần này.';
+        return;
+      }
+      id('oTieuDe').textContent = '🎮 Game từ vựng · '
+        + (LA_KHOA ? 'khoá ' + CHE_DO.toUpperCase() : 'ôn bài ở trường');
+      veLop(); veBai();
+      /* ══ VA-GAMEUNIT-18-09 · ĐẶT MỘT Ô CHỌN — MỘT LUẬT, MỘT CHỖ ═════════
+         Nay có HAI nguồn muốn đặt sẵn ô chọn (link thách đấu · sổ chỗ dừng),
+         nên phép KIỂM gom về một hàm. Hai bản chép là hai dịp cho một bản
+         quên kiểm — mà không kiểm thì trình duyệt IM LẶNG bỏ giá trị lạ, và
+         em ngồi trước một bài khác mà không biết mình đang ở đâu. */
+      function datO(ten, gt){
+        if (!gt) return false;
+        var s = id(ten);
+        if (![].some.call(s.options, function(o){ return o.value === gt; }))
+          return false;
+        s.value = gt;
+        return true;
+      }
+      /* ══ LINK THÁCH ĐẤU · mở sẵn đúng lớp, đúng bài, đúng kiểu ═══════════
+         Bạn bấm link em gửi thì phải vào ĐÚNG bài ấy, không phải bài mặc
+         định — chia sẻ một kỷ lục mà bạn không thử lại được cùng bài thì
+         chỉ là khoe, không thành lời thách đấu.
+         ⚠ Nhận tham số nào cũng phải KIỂM có thật trong dữ liệu. Link cũ
+           (bài đã đổi mã) hay link ai gõ tay sẽ trỏ vào chỗ không có. */
+      var qLop = (Q.get('lop') || '').trim();
+      var qBai = (Q.get('bai') || '').trim();
+      var qKieu = (Q.get('kieu') || '').trim();
+      if (datO('oLop', qLop)){ LOP = qLop; veBai(); }
+      if (qBai && DATA.nguon[NGUON].bai[qBai] && datO('oBai', qBai)) { BAI = qBai; veBai(); }   /* ==VA-GAMETHE-26-09== đếm lại đúng bài */
+      if (datO('oKieu', qKieu)) KIEU = qKieu;
+      if (laKhach() && KHACH_MO.indexOf(KIEU) < 0) { KIEU = 'noi'; datO('oKieu', 'noi'); }   /* VA-GAMEKHACH2-11-11 */
+      if (qKieu === 'nghe' || qKieu === 'hoc') { KIEU = 'tron'; datO('oKieu', 'tron'); }   /* ==VA-HOCMACDINH-29-09== link cũ → Kết hợp */
+      if (Q.get('han') === '1') HOC_CHI_HAN = true;   /* ==VA-GAMEHOC-29-09== */
+      /* ══ VA-GAMEUNIT-18-09 · MẶC ĐỊNH = LỚP/UNIT EM MỚI HỌC XONG ════════
+         Thầy 18/09: *"Hiện tại bấm vào game từ vựng đang mặc định unit 1 lớp
+         1. Đổi lại thành lớp mà học sinh mới học xong nhé."*
+         `veLop()` lấy ô đầu danh sách, mà danh sách sắp theo số lớp — nên
+         mặc định LUÔN là Lớp 1 · Unit 1 với mọi em, kể cả em lớp 9. Em phải
+         đổi hai ô mỗi lần vào.
+         ⚠ CHỈ khi link KHÔNG nói gì. Link thách đấu nói rõ lớp/bài thì nó
+           thắng — sổ chỗ dừng không được quyền đổi bài bạn vừa được thách.
+         ⚠ CHỈ chế độ Ôn trường. Chế độ A2 không có ô Lớp, và `chodung` là
+           sổ của việc học ở trường, không phải của khoá A2. */
+      if (!LA_KHOA && !qLop && !qBai){   /* ==VA-GAMEA1-07-11== */
+        var cd = docChoDungOT();
+        if (cd){
+          if (datO('oLop', cd.lop)){ LOP = cd.lop; veBai(); }
+          var mbCd = 'L' + cd.lop + '-U' + cd.bai;
+          if (DATA.nguon[NGUON].bai[mbCd] && datO('oBai', mbCd)) { BAI = mbCd; veBai(); }   /* ==VA-GAMETHE-26-09== */
+        }
+      }
+      mo('dau');
+      id('oLop').addEventListener('change', function(){
+        LOP = id('oLop').value; veBai();
+      });
+      id('oBai').addEventListener('change', function(){
+        BAI = id('oBai').value; veBai();
+      });
+      id('oKieu').addEventListener('change', function(){ KIEU = id('oKieu').value; });
+      id('nutChoi').addEventListener('click', function(){
+        BAI = id('oBai').value; KIEU = id('oKieu').value;
+        if (KIEU === 'noi') choiNoi(); else choi();
+      });
+      /* ==VA-GAMECHOI-15-10== link từ video «Đoán từ» (bình luận đầu): `&choi=1` → vào THẲNG lượt chơi của đúng bài/kiểu,
+         đi qua đúng nút Chơi (một đường duy nhất). Thầy 15/10 chụp màn: link chỉ đặt sẵn ô chọn, em phải cuộn tìm nút Chơi.
+         ⚠ Chỉ khi bài trong link CÓ THẬT và đã được đặt (BAI === qBai) — link sai thì ở lại màn đầu như cũ. */
+      if (Q.get('choi') === '1' && qBai && BAI === qBai) setTimeout(function(){ id('nutChoi').click(); }, 0);
+      /* ══ VA-GAMEUNIT-18-09 · NÚT HOT — một chạm vào game nối từ ══════════
+         ⚠ ĐẶT `oKieu` trước khi chơi, không chỉ gọi `choiNoi()`. Bỏ bước ấy
+           thì em bấm "Thôi" quay ra, ô chọn vẫn ghi kiểu cũ — màn hình nói
+           một đằng, lượt vừa chơi là một nẻo; và bấm "Chơi lại" ở phiếu cuối
+           (nó đọc `KIEU`) sẽ nhảy sang kiểu khác mà không ai hiểu vì sao. */
+      id('nutHot').addEventListener('click', function(){
+        BAI = id('oBai').value;
+        id('oKieu').value = 'noi'; KIEU = 'noi';
+        choiNoi();
+      });
+      id('nutTiep').addEventListener('click', function(){
+        if (!daTraLoi) return;
+        i++;
+        if (i >= BO.length){ id('oVach').style.width = '100%'; vePhieu(); mo('cuoi'); }
+        else veCau();
+      });
+      /* ==VA-ENTERTIEP-15-10== thầy 15/10 (ảnh): trả lời xong bấm Enter không sang câu tiếp. Ô gõ: Enter lần 2 = Câu tiếp (xử lý ngay trên ô).
+         Câu chọn nghĩa / nghe chọn (không có ô gõ): Enter ở bất kỳ đâu khi đã trả lời và nút «Câu tiếp» đang bấm được → bấm nó.
+         Bỏ qua khi Enter nằm trong ô gõ (ô tự lo) và khi giữ phím (e.repeat) — kẻo một lần giữ phím nhảy liền mấy câu. */
+      D.addEventListener('keydown', function(e){
+        if (e.key !== 'Enter' || e.repeat || e.isComposing || !daTraLoi) return;
+        var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+        var nt = id('nutTiep'); if (!nt || nt.disabled || !D.body.classList.contains('dangChoi')) return;   /* chỉ ở màn 10 câu (mo('choi')); #thanhDay position:fixed nên offsetParent luôn null */
+        e.preventDefault(); nt.click();
+      });
+      id('nutThoi').addEventListener('click', function(){ mo('dau'); });
+      id('nutNoiThoi').addEventListener('click', function(){ mo('dau'); });
+      /* ==VA-NOIDUNG-19-09== */
+      id('nutNoiDung').addEventListener('click', doiDung);
+      id('nutChiaSe').addEventListener('click', moChiaSe);
+      id('nutCopy').addEventListener('click', copyChu);
+      id('nutShare').addEventListener('click', shareHt);
+      id('nutDongCs').addEventListener('click', function(){
+        id('oChiaSe').className = 'an';
+      });
+      id('nutLai').addEventListener('click', function(){
+        /* ==VA-PHIENSUA-29-09== hết trần mà còn từ chưa thuộc → lượt nữa học tiếp ĐÚNG các từ ấy (trước: bốc lại cả bài) */
+        if (KIEU !== 'noi' && HOC && HOC.bo === BO) { var _do = Object.keys(HOC.goc).filter(function (w) { return !HOC.xong[w]; });
+          if (_do.length && _do.length < HOC.tong) { var _bb = DATA.nguon[NGUON].bai[BAI]; choi(hocBo(_bb ? _bb.tu : [], dsLopCua(NGUON, BAI), _do)); return; } }
+        if (KIEU === 'noi') choiNoi(); else choi();
+      });
+      id('nutVe').addEventListener('click', function(){ mo('dau'); });
+      id('nutSai').addEventListener('click', function(){
+        var l = saiDs.slice();
+        if (HOC && HOC.bo === BO && l.length) {   /* ==VA-HOCMACDINH-29-09== */   /* ==VA-GAMESUA-29-09== học lại đúng các từ ấy — HOC mới đi cùng BO mới */
+          var _b = DATA.nguon[NGUON].bai[BAI];
+          choi(hocBo(_b ? _b.tu : [], dsLopCua(NGUON, BAI), l.map(function (x) { return x.hocW || x.w; })));
+          return;
+        }
+        choi(l.length ? l : null);
+      });
+    })
+    ['catch'](function(e){
+      id('oLoi').textContent = 'Không tải được dữ liệu từ vựng ('
+        + e.message + '). Kiểm tra mạng rồi mở lại nhé.';
+    });
+}
+nap();
+
+/* MỘT cửa cho bài kiểm — gói đủ hàm thuần, không phải rải tên trên window */
+/* ⚠ XUẤT CẢ `dsLopCua` VÀ `datData`. Bản đầu không xuất, nên bài kiểm phải
+   CHÉP LẠI luật "cùng lớp" — tức nó chấm chính bản chép của mình, và phép bẻ
+   "nới nhiễu sang lớp khác" không cắn. Thước chép luật từ bản vá là thước
+   vòng tròn. */
+W.__gameTu = { xao:xao, chonNhieu:chonNhieu, cheChu:cheChu, dungCau:dungCau,
+               tenMp3:tenMp3, chamChuoi:chamChuoi, chuanGo:chuanGo,
+               hieuNgay:hieuNgay, dsLopCua:dsLopCua,
+               datData: function(j){ DATA = j; },
+               cheDo: function(){ return { che_do:CHE_DO, co_ma:!!MA_XEM }; },
+               dungLuoi:dungLuoi, capDung:capDung, giayChu:giayChu,
+               docKl:docKl, themKl:themKl, khoaKl:khoaKl,
+               linkThach:linkThach,
+               /* ⚠ VA-GAMEUNIT-18-09 · XUẤT HÀM THẬT, đừng để bài kiểm chép
+                  lại luật cắt chuỗi "lớp|unit|tên". Bản chép sẽ không bao
+                  giờ đỏ khi bản thật sai — thước vòng tròn, nhà này đã trả
+                  giá cho nó ở chốt ⑭ hôm nay. */
+               docChoDungOT:docChoDungOT,
+               /* VA-KIEUKHAC-18-09 · hàm thật dựng hàng "thử kiểu khác" */
+               dsKieuKhac:dsKieuKhac,
+               /* VA-BAONGHIA-18-09 · hàm thật dựng câu báo sau mỗi câu */
+               chuBao:chuBao,
+               /* Trộn đúng BA kiểu — xuất ra để chốt nhãn <option> và thân
+                  `dungBo()` không thể nói khác nhau. */
+               kieuTron: function(){ return ['nghia', 'dien', 'go']; } };   /* ==VA-HOCMACDINH-29-09== */
+})();
+</script>
+
+<!-- ══ VA-GAMERA-19-09 · ĐƯỜNG RA + NÓI RÕ GỬI GÌ ═══════════════════
+     Thầy 19/09: "trang này chưa có nút để đi đâu hết."
+     Đứng NGOÀI ba màn (dau · choi · cuoi) nên màn nào cũng thấy — cùng lối
+     với `.chan` của on-truong.html.
+     ⚠ Kiểu viết thẳng trong thẻ: trang game có CSS riêng, mượn tên class
+       của trang khác là mượn một cái có thể không tồn tại, và hỏng im lặng.
+     ⚠ Dòng "gửi gì" là luật VA-TINHIEU-07-09: trang có gửi số về thì trang
+       phải NÓI RA. Từ hôm nay game gửi thật (VA-GAMEDIEM-19-09). -->
+<div style="max-width:760px;margin:26px auto 0;padding:0 16px;text-align:left">
+  <!-- ==VA-GAMEKHAC2-26-09== «Đổi cách chơi» gọn · ==VA-GAMEBOCHON-26-09== lên trước dòng «Mỗi ván 10 câu» -->
+  <div class="kcDau"><div><b id="kcTieu">🎮 Chọn cách chơi</b><div class="kcPhu" id="kcPhu">Chạm là chơi ngay</div></div></div>
+  <div id="oKieuChan"></div>
+  <div id="oKieuTron"></div>  <!-- ==VA-GAMECHU-26-09== Chơi kết hợp ở dưới -->
+  <div style="font-size:14px;line-height:1.6;opacity:.75">
+    Mỗi ván 10 câu. Chơi xong, trang gửi cho thầy <b>lớp, bài và số câu
+    đúng/sai</b> — để cộng vào <b>học bổng chuyên cần</b> của con.
+    <b>Không gửi tên, không gửi số điện thoại</b>, và không có cách nào biết
+    đó là con. Ván nối từ dưới 10 câu thì không tính điểm.
+  </div>
+  <div id="gViec" hidden></div>  <!-- ==VA-GAMEVIEC-26-09== việc còn lại của em (khoá A2) -->
+  <div id="gOnTruong" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px">
+    <a href="on-truong.html" style="flex:1 1 220px;min-height:44px;display:flex;
+       align-items:center;justify-content:center;padding:12px 14px;
+       border-radius:10px;background:transparent;border:2px solid #8fd39a;color:#cfeedd;font-weight:700;
+       text-decoration:none">&#8592; Ôn bài ở trường</a><!-- VA-GAMEMAUVAI-15-10: nút viền — không tranh với «Câu tiếp» -->
+  </div>
+</div>
+
+<!-- ==VA-GAMEBOLINK-26-09== bỏ nút Học bổng (trỏ nhầm khoa-a2) + Nhóm Zalo — thầy 26/09 -->
+
+<!-- ==VA-LINKTAT-15-10== nút về trang tổng hợp link (sinh bởi _Chung/ma nguon (deck Tong Quat)/va_linktat.py) -->
+<div class="linkTat" style="text-align:center;margin:18px 12px 0"><a id="linkTat" href="/link" style="color:inherit;opacity:.82;font-size:14px;text-decoration:underline">🔗 Tất cả link của thầy Công</a></div>
+<script>(function(){var a=document.getElementById('linkTat');if(!a)return;var m=location.search.match(/[?&]nguon=([a-z0-9-]{1,20})/);a.href='/link?nguon='+(m?m[1]:'game');})();</script>
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+
+<style>
+/* ==VA-GAMETHE2-26-09== · thẻ từ hiện sẵn trong màn đầu */
+#theKhoi{ margin-top:14px; }
+#theKhoi .theDau{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:4px; }
+#theKhoi .theDau b{ font-size:18px; flex:1 1 180px; }
+#theKhoi .theNut{ display:flex; gap:8px; flex-wrap:wrap; }
+#theKhoi .theNut button{ border:1.5px solid var(--vien, #427a5f); background:var(--the, #2b5340); color:var(--chu, #e8f5ee);
+  border-radius:12px; padding:8px 12px; font:inherit; font-weight:700; cursor:pointer; }
+#theLuoi{ display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:10px; margin-top:8px; }
+.theTu{ border-radius:16px; border:2px solid var(--vien, #427a5f); background:var(--the, #2b5340); padding:12px 10px;
+  cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:4px;
+  min-height:128px; user-select:none; }
+.theTu .emo{ font-size:30px; line-height:1; }
+.theTu .chu{ font-size:20px; font-weight:800; overflow-wrap:anywhere; }
+.theTu .phu{ font-size:13px; color:var(--mo, #9fc4b1); }
+.theTu .nghia{ display:none; font-size:18px; font-weight:700; color:var(--vang, #f5d67b); overflow-wrap:anywhere; }
+.theTu.lat .nghia{ display:block; }
+.theTu.lat{ border-color:var(--vang, #f5d67b); }
+.theTu .loa{ border:1px solid var(--vien, #427a5f); background:rgba(0,0,0,.18); border-radius:999px; font-size:18px;
+  padding:2px 12px; cursor:pointer; color:inherit; }
+@media (max-width:520px){ #theLuoi{ grid-template-columns:1fr 1fr; } .theTu .chu{ font-size:17px; } }
+</style>
+<script id="VA-GAMETHE2-26-09">
+/* ==VA-GAMETHE2-26-09== · thẻ từ của ĐÚNG bài đang chọn, hiện sẵn (tu-game.json — một nguồn với game). Không gửi gì. */
+(function () {
+  var D = document, daVe = '';
+  function el(t, c, x) { var e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function ds() {
+    var g = window.__gtThe, o = D.getElementById('oBai'); if (!g || !o || !o.value) return null;
+    try { var b = g.data.nguon[g.nguon].bai[o.value]; return b ? { ma: o.value, ten: b.ten, tu: b.tu.slice() } : null; }
+    catch (e) { return null; }
+  }
+  function ve(tu) {
+    var l = D.getElementById('theLuoi'); l.innerHTML = '';
+    tu.forEach(function (x) {
+      var c = el('div', 'theTu');
+      /* ==VA-GAMEKHONGEMO-26-09== thầy: bỏ biểu tượng khỏi thẻ */
+      c.appendChild(el('div', 'chu', x.w));
+      var phu = [x.ipa, x.loai].filter(Boolean).join(' · ');
+      if (phu) c.appendChild(el('div', 'phu', phu));
+      c.appendChild(el('div', 'nghia', (x.nghia_la === 'en' ? '🇬🇧 ' : '🇻🇳 ') + (x.nghia || '')));
+      var loa = el('button', 'loa', '🔊'); loa.type = 'button'; loa.title = 'Nghe';
+      loa.addEventListener('click', function (e) { e.stopPropagation(); try { window.__gtThe.doc(x.w); } catch (_) {} });
+      c.appendChild(loa);
+      c.addEventListener('click', function () { c.classList.toggle('lat'); });
+      l.appendChild(c);
+    });
+    D.getElementById('theLat').textContent = '👁 Lật hết';
+  }
+  function capNhat(ep) {
+    var d = ds(); if (!d) return;
+    if (!ep && daVe === d.ma) return;
+    daVe = d.ma;
+    D.getElementById('theTen').textContent = '🃏 Thẻ từ · ' + d.ten + ' · ' + d.tu.length + ' từ';
+    ve(d.tu);
+  }
+  function gan() {
+    var o = D.getElementById('oBai'); if (!o || o.__the2) return; o.__the2 = 1;
+    o.addEventListener('change', function () { setTimeout(function () { capNhat(); }, 0); });
+    D.getElementById('theTron').addEventListener('click', function () {
+      var d = ds(); if (!d) return;
+      for (var i = d.tu.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = d.tu[i]; d.tu[i] = d.tu[j]; d.tu[j] = t; }
+      ve(d.tu);
+    });
+    D.getElementById('theLat').addEventListener('click', function () {
+      var cs = D.querySelectorAll('#theLuoi .theTu'), het = [].every.call(cs, function (c) { return c.classList.contains('lat'); });
+      [].forEach.call(cs, function (c) { c.classList.toggle('lat', !het); });
+      this.textContent = het ? '👁 Lật hết' : '🙈 Úp hết';
+    });
+  }
+  /* dữ liệu nạp bất đồng bộ, ô Bài có thể đổi bằng mã (link, chỗ dừng) — nhịp nhẹ: chỉ vẽ lại khi MÃ BÀI đổi */
+  var n = 0, t = setInterval(function () { gan(); capNhat(); if (++n > 2400) clearInterval(t); }, 500);
+  window.__gameThe = { capNhat: capNhat };
+})();
+</script>
+
+
+<style>/* ==VA-GAMEKHAC-26-09== */ #oKieuChan button{ flex:1 1 150px; min-height:44px; border-radius:10px; border:1.5px solid rgba(255,255,255,.28); background:transparent; color:inherit; font:inherit; font-weight:700; cursor:pointer; } #oKieuChan button:hover{ background:rgba(255,255,255,.08); }</style>
+
+<style>/* ==VA-GAMEGON-26-09== · thẻ gọn: từ + 🔊 một dòng */
+#theKhoi{ margin:4px 0 14px !important; }
+#theLuoi{ grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)) !important; gap:8px !important; }
+.theTu{ display:grid !important; grid-template-columns:1fr auto; align-items:center; gap:2px 8px !important; min-height:0 !important; padding:8px 10px !important; text-align:left !important; border-radius:12px !important; }
+.theTu .chu{ grid-column:1; grid-row:1; font-size:17px !important; line-height:1.25; }
+.theTu .loa{ grid-column:2; grid-row:1; font-size:15px !important; padding:2px 8px !important; }
+.theTu .phu{ grid-column:1 / -1; grid-row:2; font-size:12px !important; }
+.theTu .nghia{ grid-column:1 / -1; grid-row:3; font-size:16px !important; }
+@media (max-width:520px){ #theLuoi{ grid-template-columns:1fr 1fr !important; } .theTu .chu{ font-size:15px !important; } }
+</style>
+
+<style>
+/* ==VA-GAMECHON-26-09== · ô trò chơi to, màu, bắt mắt */
+label.o.gAn, #nutChoi.gAn, #nutHot.gAn{ display:none !important; }
+#gChon{ margin:6px 0 10px; }
+#gChon .gTieu{ font-size:19px; font-weight:800; margin:0 0 10px; color:var(--ink, #e8f5ee); }
+#gLuoi{ display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:12px; }
+.gTile{ position:relative; border:0; border-radius:18px; padding:16px 14px 14px; text-align:left; cursor:pointer; color:#fff;
+  font:inherit; min-height:118px; display:flex; flex-direction:column; gap:4px; box-shadow:0 6px 0 rgba(0,0,0,.25), 0 10px 22px rgba(0,0,0,.25);
+  transition:transform .12s ease, box-shadow .12s ease; }
+.gTile:hover{ transform:translateY(-3px) scale(1.02); }
+.gTile:active{ transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.25); }
+.gTile .gIcon{ font-size:34px; line-height:1; }
+.gTile .gTen{ font-size:19px; font-weight:900; letter-spacing:.2px; text-shadow:0 1px 0 rgba(0,0,0,.25); }
+.gTile .gMo{ font-size:13.5px; opacity:.95; line-height:1.35; }
+.gTile .gHot{ position:absolute; top:10px; right:10px; background:#ffe14d; color:#7a2400; font-size:12px; font-weight:900;
+  border-radius:999px; padding:3px 9px; animation:gNhay 1.2s ease-in-out infinite; }
+@keyframes gNhay{ 50%{ transform:scale(1.12); } }
+.gTile[data-kieu="nghe"]{ background:linear-gradient(135deg,#1e88e5,#26c6da); }
+.gTile[data-kieu="nghia"]{ background:linear-gradient(135deg,#8e24aa,#ec407a); }
+.gTile[data-kieu="dien"]{ background:linear-gradient(135deg,#00897b,#7cb342); }
+.gTile[data-kieu="noi"]{ background:linear-gradient(135deg,#f4511e,#ffb300); }
+.gTile[data-kieu="tron"]{ background:linear-gradient(135deg,#3949ab,#5e35b1); }
+.gTile.gKhac{ background:linear-gradient(135deg,#546e7a,#78909c); }
+@media (max-width:520px){ #gLuoi{ grid-template-columns:1fr 1fr; } .gTile{ min-height:104px; } .gTile .gTen{ font-size:17px; } }
+</style>
+<script id="VA-GAMECHON-26-09">
+/* ==VA-GAMECHON-26-09== · ==VA-GAMEBOCHON-26-09== thầy bỏ lưới ô màu — khối này chỉ còn ẩn ô «Kiểu chơi» + nút «Bắt đầu
+   chơi»: chọn trò bằng hàng «Chọn / Đổi cách chơi» (veKieuChan → doiKieu). */
+(function () {
+  var D = document;
+  function dung() {
+    var sel = D.getElementById('oKieu'), choi = D.getElementById('nutChoi');
+    if (!sel || !choi) return false;
+    var lb = sel.closest ? sel.closest('label') : null; if (lb) lb.classList.add('gAn');
+    choi.classList.add('gAn');
+    var hot = D.getElementById('nutHot'); if (hot) hot.classList.add('gAn');
+    return true;
+  }
+  var n = 0, t = setInterval(function () { if (dung() || ++n > 200) clearInterval(t); }, 150);
+  window.__gameChon = { dung: dung };
+})();
+</script>
+
+<style>/* ==VA-GAMEKHAC2-26-09== · «Đổi cách chơi» gọn */
+.kcDau{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:16px 0 8px; }
+.kcDau b{ font-size:16px; }
+.kcPhu{ font-size:12.5px; opacity:.7; margin-top:1px; }
+#oKieuChan{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+#oKieuChan button, #oKieuTron button{ min-height:44px; border-radius:14px; border:1px solid rgba(255,255,255,.22);
+  background:rgba(0,0,0,.18); color:inherit; font:inherit; font-weight:700; font-size:15px; cursor:pointer; padding:6px 10px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; }
+#oKieuChan button:hover:not(:disabled), #oKieuTron button:hover:not(:disabled){ background:rgba(255,255,255,.08); }
+#oKieuChan button.dang, #oKieuTron button.dang{ background:rgba(245,214,123,.16); border-color:rgba(245,214,123,.75);
+  color:#f5e3a6; cursor:default; }
+.kcDang{ font-size:11px; font-weight:700; opacity:.9; }
+#oKieuTron button{ min-height:36px; font-size:14px; padding:4px 12px; flex-direction:row; gap:6px; }
+@media (max-width:600px){ #oKieuChan{ grid-template-columns:1fr 1fr; } .kcDau{ flex-direction:column; align-items:stretch; }
+  #oKieuTron button{ width:100%; min-height:44px; } }
+</style>
+
+<style>/* ==VA-GAMEGON2-26-09== · đầu trang gọn */
+.gChuAn{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+#theKhoi #theTen{ display:none; }
+#hdGame{ margin:4px 0 10px; padding:8px 12px; border-radius:12px; border:1px dashed rgba(255,255,255,.28); background:rgba(0,0,0,.12); }
+#hdGame[hidden]{ display:none !important; }
+#hdGame p{ margin:4px 0; }
+/* ==VA-GAMEHOI-26-09== ba nút một hàng, «?» vuông */
+#theKhoi .theNut{ flex-wrap:nowrap !important; }
+#theKhoi #nutHd{ min-width:44px; padding-left:0; padding-right:0; font-weight:900; font-size:18px; }
+#nutHd[aria-expanded="true"]{ background:rgba(245,214,123,.16); border-color:rgba(245,214,123,.75); }
+@media (max-width:600px){ h1#oTieuDe{ font-size:1.2rem; line-height:1.3; } }
+</style>
+<script id="VA-GAMEGON2-26-09">
+/* ==VA-GAMEGON2-26-09== · nút ❔ Hướng dẫn: bật/tắt #hdGame, máy nhớ (mặc định ẩn) */
+(function () {
+  var D = document, n = D.getElementById('nutHd'), h = D.getElementById('hdGame');
+  if (!n || !h) return;
+  function dat(mo) {
+    h.hidden = !mo; n.setAttribute('aria-expanded', mo ? 'true' : 'false');
+    n.textContent = mo ? '✕' : '?';   /* ==VA-GAMEHOI-26-09== thầy: «dùng dấu ? là đủ» */
+    n.setAttribute('aria-label', mo ? 'Ẩn hướng dẫn' : 'Hướng dẫn'); n.title = n.getAttribute('aria-label');
+    try { localStorage.setItem('game:hd', mo ? '1' : '0'); } catch (e) {}
+  }
+  var nho = '0'; try { nho = localStorage.getItem('game:hd') || '0'; } catch (e) {}
+  dat(nho === '1');
+  n.addEventListener('click', function () { dat(h.hidden); });
+})();
+</script>
+
+<style>/* ==VA-GAMECHU-26-09== · «Chơi kết hợp» dưới lưới, thấp + viền nhẹ · dòng nhỏ trong nút */
+.kcNho{ font-size:11.5px; font-weight:600; opacity:.72; line-height:1.2; }
+#oKieuTron{ margin-top:8px; }
+#oKieuTron button{ width:100%; min-height:38px; padding:4px 12px; flex-direction:column; gap:0;
+  border:1px solid rgba(255,255,255,.12); background:transparent; font-size:14px; }
+#oKieuChan button{ text-align:center; line-height:1.25; }
+@media (max-width:600px){ #oKieuTron button{ min-height:44px; } }
+</style>
+<style id="VA-GAMESAO-29-09-css">
+/* ==VA-GAMESAO-29-09== ⭐ gắn sao */
+#theLuoi .theTu .phu{ grid-column:1 !important; }
+#theLuoi .theTu .saoNut{ grid-column:2; grid-row:2; justify-self:center; border:0; background:transparent; color:#f5d67b;
+  font-size:22px; line-height:1; padding:2px 6px; cursor:pointer; }
+#theLuoi .theTu.coSao{ border-color:#f5d67b; box-shadow:inset 0 0 0 1px rgba(245,214,123,.35); }
+#theLuoi .theTu.anSao{ display:none !important; }
+#theKhoi .theNut button#theSao.bat{ background:rgba(245,214,123,.22); border-color:#f5d67b; color:#fff3c4; }
+#saoNhac{ margin:6px 0 0; font-size:14px; color:#f5d67b; }
+button.saoSai{ margin:6px 0 2px; border:1.5px solid #f5d67b; background:rgba(245,214,123,.14); color:#fff3c4; border-radius:12px;
+  padding:9px 14px; font:inherit; font-weight:800; cursor:pointer; }
+</style>
+<script id="VA-GAMESAO-29-09">
+/* ==VA-GAMESAO-29-09== ⭐ gắn sao từ chưa thuộc — nút ☆ trên thẻ · «Chỉ từ gắn sao» · «Gắn sao các từ em làm sai». Nguồn: va_gamesao.py
+   Hàm lưu (khoaSao/docSao/ghiSao/chiSao/locSao) ở khối chính, gọi qua window.__gtSao — trò chơi đọc cùng một chỗ, không có bản chép thứ hai. */
+(function () {
+  var D = document, W = window;
+  function A() { return W.__gtSao; }
+  function san() { return !!(A() && A().co()); }
+  function ds() { return san() ? A().doc() : []; }
+  function datChi(b) { try { localStorage.setItem(A().khoaChi(), b ? '1' : '0'); } catch (e) {} }   /* ==VA-GAMESUA-29-09== */
+  function doiSao(w) {
+    var s = ds(), k = s.indexOf(w);
+    if (k >= 0) s.splice(k, 1); else s.push(w);
+    A().ghi(s); ve();
+  }
+  function nutDau() {
+    var cha = D.querySelector('#theKhoi .theNut'); if (!cha) return null;
+    var b = D.getElementById('theSao');
+    if (!b) {
+      b = D.createElement('button'); b.type = 'button'; b.id = 'theSao';
+      var hd = D.getElementById('nutHd'); cha.insertBefore(b, hd || null);
+      b.addEventListener('click', function () {
+        var bat = !A().chiSao(); datChi(bat);
+        if (bat && !ds().length) nhac('Chạm ☆ trên thẻ từ em CHƯA thuộc để gắn sao — rồi bấm lại nút này để học riêng những từ ấy.');
+        else nhac('');
+        ve();
+      });
+    }
+    return b;
+  }
+  function nhac(t) {
+    var e = D.getElementById('saoNhac');
+    if (!e) { var l = D.getElementById('theLuoi'); if (!l) return; e = D.createElement('p'); e.id = 'saoNhac'; l.parentNode.insertBefore(e, l); }
+    e.textContent = t; e.hidden = !t;
+  }
+  function ve() {
+    if (!san()) return;
+    var s = ds(), bat = A().chiSao(), loc = bat && s.length > 0;
+    var b = nutDau();
+    if (b) {
+      var chu = loc ? '★ Đang học ' + s.length + ' từ gắn sao' : '☆ Chỉ từ gắn sao (' + s.length + ')';
+      if (b.textContent !== chu) b.textContent = chu;
+      b.classList.toggle('bat', bat);
+      b.setAttribute('aria-pressed', bat ? 'true' : 'false');
+    }
+    [].forEach.call(D.querySelectorAll('#theLuoi .theTu'), function (c) {
+      var chuE = c.querySelector('.chu'); if (!chuE) return;
+      var w = chuE.textContent, co = s.indexOf(w) >= 0;
+      var n = c.querySelector('.saoNut');
+      if (!n) {
+        n = D.createElement('button'); n.type = 'button'; n.className = 'saoNut';
+        n.addEventListener('click', function (e) { e.stopPropagation(); doiSao(w); });
+        c.appendChild(n);
+      }
+      var kt = co ? '★' : '☆';
+      if (n.textContent !== kt) n.textContent = kt;
+      n.title = co ? 'Bỏ sao (em đã thuộc)' : 'Gắn sao — từ em chưa thuộc';
+      n.setAttribute('aria-pressed', co ? 'true' : 'false');
+      c.classList.toggle('coSao', co);
+      c.classList.toggle('anSao', loc && !co);
+    });
+  }
+  D.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#nutSaoSai'); if (!b || !san()) return;
+    var s = ds(), them = 0;
+    A().sai().forEach(function (x) { if (x && x.w && s.indexOf(x.w) < 0) { s.push(x.w); them++; } });
+    A().ghi(s);
+    b.disabled = true; b.textContent = '★ Đã gắn sao' + (them ? ' ' + them + ' từ' : '') + ' — bật «Chỉ từ gắn sao» để ôn riêng';
+    ve();
+  });
+  setInterval(ve, 400);
+  W.__gameSao = { ve: ve, doiSao: doiSao };
+})();
+</script>
+<style id="VA-GAMEHOC-29-09-css">
+#hanOn{ margin:0 0 12px; padding:10px 12px; border-radius:14px; border:1.5px solid #f5d67b; background:rgba(245,214,123,.10); }
+#hanOn b{ display:block; font-size:17px; color:#fff3c4; }
+#hanOn .hanPhu{ display:block; font-size:12.5px; opacity:.8; margin:2px 0 6px; }
+#hanOn button{ margin:4px 6px 0 0; border:1px solid rgba(245,214,123,.7); background:rgba(0,0,0,.18); color:inherit; border-radius:10px;
+  padding:7px 10px; font:inherit; font-weight:700; cursor:pointer; }
+</style>
+<script id="VA-GAMEHOC-29-09">
+/* ==VA-GAMEHOC-29-09== · «📅 Hôm nay cần ôn N từ» trên đầu khối thẻ — đọc sổ thuộc (window.__gtHoc.han), bấm là học đúng từ đến hạn. Nguồn: va_gamehoc.py */
+(function () {
+  var D = document, W = window;
+  function ve() {
+    var H = W.__gtHoc, k = D.getElementById('theKhoi'); if (!H || !k) return;
+    var ds = H.han(), o = D.getElementById('hanOn');
+    if (!ds.length) { if (o) o.hidden = true; return; }
+    if (!o) { o = D.createElement('div'); o.id = 'hanOn'; k.insertBefore(o, k.firstChild); }
+    o.hidden = false;
+    var khoa = JSON.stringify(ds); if (o.__k === khoa) return; o.__k = khoa;
+    var tong = 0; ds.forEach(function (x) { tong += x.n; });
+    o.innerHTML = '<b>📅 Hôm nay cần ôn ' + tong + ' từ</b><span class="hanPhu">Ôn đúng lúc sắp quên (sau 1 · 3 · 7 · 14 ngày) — sai thì hỏi lại tới khi thuộc.</span>';
+    ds.slice(0, 4).forEach(function (x) {
+      var b = D.createElement('button'); b.type = 'button';
+      var t = String(x.ten || x.bai); if (t.length > 38) t = t.slice(0, 36) + '…';
+      b.textContent = '🎯 ' + t + ' · ' + x.n + ' từ';
+      b.addEventListener('click', function () { H.onHan(x.bai); });
+      o.appendChild(b);
+    });
+  }
+  setTimeout(ve, 800); setInterval(ve, 2000);
+  W.__gameHan = { ve: ve };
+})();
+</script>
+<style id="VA-SAONHAT-29-09">/* ==VA-SAONHAT-29-09== ☆ chưa gắn: nhạt · ★ đã gắn: vàng */
+#theLuoi .theTu:not(.coSao) .saoNut{ color:rgba(255,255,255,.38) !important; }
+#theLuoi .theTu.coSao .saoNut{ color:#f5d67b !important; text-shadow:0 0 6px rgba(245,214,123,.55); }
+</style>
+<style id="VA-HBPHIEN-29-09">/* ==VA-HBPHIEN-29-09== nút «Không nghe được» */
+button.khongNghe{ margin-top:10px; border:1px dashed rgba(255,255,255,.35); background:transparent; color:inherit; border-radius:10px; padding:8px 12px; font:inherit; font-size:14px; opacity:.85; cursor:pointer; flex:1 1 100%; }
+#hbBaoLuot:empty{ display:none; }
+</style>
+<style>/* ==VA-GAMEMAUVAI-15-10== thầy 15/10 «màu làm theo hướng bạn thấy hợp lý» sau góp ý ChatGPT (4 điểm). GIỮ nền xanh rừng của
+   on-truong (VA-GAMEMAU-18-09 — em từ Ôn trường sang không thấy lạ), chỉ TÁCH VAI màu:
+   ① ô gõ tối hơn thẻ (trước cùng --nen2 với thẻ → lẫn), viền sáng, vàng khi đang gõ;
+   ② nút chính (Kiểm / Câu tiếp) xanh sáng khi bấm được; khi đã khoá thì xám rõ — không còn «xanh xỉn như bị hỏng» lẫn với bấm được;
+   ③ «Đúng rồi!/Chưa đúng» thành hộp riêng (nền nhạt + vạch trái), không cùng một mảng xanh với nút;
+   ④ «Đang chơi» đọc rõ (trước dính button:disabled opacity .45). «Ôn bài ở trường» → nút viền (sửa ngay trên thẻ a). */
+select,input[type=text]{ background:#132a1f; border-color:#7fb596; color:#f1fbf5; }
+input[type=text]:focus{ outline:none; border-color:var(--vang); box-shadow:0 0 0 3px rgba(245,214,123,.22); }
+input[type=text]::placeholder{ color:#8fb3a0; }
+button.chinh:disabled{ opacity:1; background:#2f4a3c; color:#9db5a8; border-color:#456b58; }
+.bao.d, .bao.s{ padding:9px 12px; border-radius:10px; border-left:5px solid; }
+.bao.d{ background:rgba(74,222,128,.13); border-color:#4ade80; color:#d3f9e0; }
+.bao.s{ background:rgba(248,113,113,.13); border-color:#f87171; color:#ffd9d9; }
+#oKieuChan button.dang:disabled, #oKieuTron button.dang:disabled{ opacity:1; }
+#oKieuChan button.dang .kcNho, #oKieuChan button.dang .kcDang{ opacity:1; color:#f5e3a6; }
+</style>
+<!-- ==VA-GAMEVIEC-26-09== BAT -->
+<style>/* ==VA-GAMEVIEC-26-09== */
+#gViec{ margin:16px 0 6px; padding:12px 14px; border-radius:14px; border:1px solid rgba(244,192,79,.45); background:rgba(0,0,0,.14); }
+#gViec[hidden], #gOnTruong[hidden]{ display:none !important; }
+#gViec b.gvT{ display:block; font-size:16px; margin-bottom:2px; }
+#gViec .gvP{ font-size:12.5px; opacity:.72; margin:0 0 10px; }
+#gViec .gvCot{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+#gViec a.gvNut{ display:flex; align-items:center; justify-content:center; text-align:center; min-height:46px; padding:8px 12px;
+  border-radius:999px; border:2px solid rgba(244,192,79,.75); color:inherit; font-weight:700; text-decoration:none; }
+#gViec a.gvNut:hover{ background:rgba(244,192,79,.16); }
+#gViec .gvXong{ font-size:12.5px; opacity:.72; margin:10px 0 0; }
+@media (max-width:600px){ #gViec .gvCot{ grid-template-columns:1fr; } }
+</style>
+<script id="VA-GAMEVIEC-26-09">
+/* ==VA-VIECA2-04-11== MỘT NGUỒN danh sách việc ở nhà khoá A2 — bắt buộc / tùy chọn (thầy chốt 04/11).
+   Nhúng nguyên văn vào: Syllabus (sinh_syllabus_a2.py) · trang game từ vựng (va_gameviec.py) · trang tiến bộ (va_tbbtvn.py).
+   Slide «Bài tập về nhà» là chữ tĩnh trong deck (va_bairieng_btvn.py) — đổi chữ ở đây thì đổi cả ở đó.
+   Bắt buộc: làm lại câu sai · Extra · nói/viết (bài L2) · 🎯 bài riêng.  Tùy chọn: ghi vào vở · xem lại slide · ôn từ vựng · học từ vựng bài mới. */
+window.VIEC_A2 = window.VIEC_A2 || {
+  nhanTuy: 'Tùy chọn · Optional',
+  chuRieng: '🎯 Bài riêng của em: 5 câu →',
+  chuRiengXong: '✅ Đã làm bài riêng',
+  coRieng: function (k) { return /^A2(LS|RW)C\d+L\d$/.test(String(k || '')); },
+  linkRieng: function (k, ma) { return 'khoi-dong-' + (/^A1/.test(String(k || '')) ? 'a1' : 'a2') + '.html?nha=1&bai=' + k + (ma ? '&ma=' + encodeURIComponent(ma) : ''); },   /* ==VA-KDA1TB-24-11== bài A1 → khoi-dong-a1 (coRieng vẫn chỉ A2: syllabus/game A2 không đổi) */
+  kieuTuy: 'border-style:dashed',
+  nhanHtml: function () { return '<div class="vcTuy" style="margin:12px 0 2px;font-size:13px;font-weight:700;opacity:.8">' + this.nhanTuy + '<\/div>'; }
+};
+
+/* ==VA-GAMEVIEC-26-09== · nút các việc CÒN LẠI của em ở chân game A2; làm hết mới hiện «Ôn bài ở trường».
+   Luật chép từ syllabus_a2_tinh.js (nutViec · VA-SYLGAP) — sửa luật thì sửa CẢ HAI và chạy t_gameviec + t_sylltb.
+   Dữ liệu dưới đây do va_gameviec.py sinh từ tien-bo.html + chinh_tq.json — đừng sửa tay, chạy lại script. */
+(function () {
+  var GV = {"BAI":[{"k":"A2LSC1L1","f":"hoc-a2-c1l1.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A2LSC1L2","f":"hoc-a2-c1l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A2LSC1L3","f":"hoc-a2-c1l3.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2LSC1L4","f":"hoc-a2-c1l4.html","bt":21,"noi":0,"viet":0,"g":1},{"k":"A2RWC1L1","f":"hoc-a2-rw-c1l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2RWC1L2","f":"hoc-a2-rw-c1l2.html","bt":18,"noi":0,"viet":1,"g":1},{"k":"A2RWC1L3","f":"hoc-a2-rw-c1l3.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A2RWC1L4","f":"hoc-a2-rw-c1l4.html","bt":16,"noi":0,"viet":0,"g":1},{"k":"A2LSC2L1","f":"hoc-a2-c2l1.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A2LSC2L2","f":"hoc-a2-c2l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A2LSC2L3","f":"hoc-a2-c2l3.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A2LSC2L4","f":"hoc-a2-c2l4.html","bt":16,"noi":0,"viet":0,"g":1},{"k":"A2RWC2L1","f":"hoc-a2-rw-c2l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2RWC2L2","f":"hoc-a2-rw-c2l2.html","bt":19,"noi":0,"viet":1,"g":1},{"k":"A2RWC2L3","f":"hoc-a2-rw-c2l3.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A2RWC2L4","f":"hoc-a2-rw-c2l4.html","bt":16,"noi":0,"viet":0,"g":1},{"k":"A2LSC3L1","f":"hoc-a2-c3l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2LSC3L2","f":"hoc-a2-c3l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A2LSC3L3","f":"hoc-a2-c3l3.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A2LSC3L4","f":"hoc-a2-c3l4.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A2RWC3L1","f":"hoc-a2-rw-c3l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2RWC3L2","f":"hoc-a2-rw-c3l2.html","bt":19,"noi":0,"viet":1,"g":1},{"k":"A2RWC3L3","f":"hoc-a2-rw-c3l3.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A2RWC3L4","f":"hoc-a2-rw-c3l4.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A2LSC4L1","f":"hoc-a2-c4l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2LSC4L2","f":"hoc-a2-c4l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A2LSC4L3","f":"hoc-a2-c4l3.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A2LSC4L4","f":"hoc-a2-c4l4.html","bt":22,"noi":0,"viet":0,"g":1},{"k":"A2RWC4L1","f":"hoc-a2-rw-c4l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2RWC4L2","f":"hoc-a2-rw-c4l2.html","bt":19,"noi":0,"viet":1,"g":1},{"k":"A2RWC4L3","f":"hoc-a2-rw-c4l3.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A2RWC4L4","f":"hoc-a2-rw-c4l4.html","bt":15,"noi":0,"viet":0,"g":1},{"k":"A2LSMID","f":"hoc-a2-midterm.html","bt":16,"noi":0,"viet":0,"g":0},{"k":"A2RWMID","f":"hoc-a2-rw-midterm.html","bt":15,"noi":0,"viet":0,"g":0},{"k":"A2LSC5L1","f":"hoc-a2-c5l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2LSC5L2","f":"hoc-a2-c5l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A2LSC5L3","f":"hoc-a2-c5l3.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A2LSC5L4","f":"hoc-a2-c5l4.html","bt":22,"noi":0,"viet":0,"g":1},{"k":"A2RWC5L1","f":"hoc-a2-rw-c5l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2RWC5L2","f":"hoc-a2-rw-c5l2.html","bt":19,"noi":0,"viet":1,"g":1},{"k":"A2RWC5L3","f":"hoc-a2-rw-c5l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A2RWC5L4","f":"hoc-a2-rw-c5l4.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A2LSC6L1","f":"hoc-a2-c6l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2LSC6L2","f":"hoc-a2-c6l2.html","bt":19,"noi":1,"viet":0,"g":1},{"k":"A2LSC6L3","f":"hoc-a2-c6l3.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A2LSC6L4","f":"hoc-a2-c6l4.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A2RWC6L1","f":"hoc-a2-rw-c6l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2RWC6L2","f":"hoc-a2-rw-c6l2.html","bt":20,"noi":0,"viet":1,"g":1},{"k":"A2RWC6L3","f":"hoc-a2-rw-c6l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A2RWC6L4","f":"hoc-a2-rw-c6l4.html","bt":16,"noi":0,"viet":0,"g":1},{"k":"A2LSC7L1","f":"hoc-a2-c7l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2LSC7L2","f":"hoc-a2-c7l2.html","bt":19,"noi":1,"viet":0,"g":1},{"k":"A2LSC7L3","f":"hoc-a2-c7l3.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A2LSC7L4","f":"hoc-a2-c7l4.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2RWC7L1","f":"hoc-a2-rw-c7l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2RWC7L2","f":"hoc-a2-rw-c7l2.html","bt":20,"noi":0,"viet":1,"g":1},{"k":"A2RWC7L3","f":"hoc-a2-rw-c7l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A2RWC7L4","f":"hoc-a2-rw-c7l4.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A2LSC8L1","f":"hoc-a2-c8l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2LSC8L2","f":"hoc-a2-c8l2.html","bt":19,"noi":1,"viet":0,"g":1},{"k":"A2LSC8L3","f":"hoc-a2-c8l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A2LSC8L4","f":"hoc-a2-c8l4.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A2RWC8L1","f":"hoc-a2-rw-c8l1.html","bt":21,"noi":0,"viet":0,"g":1},{"k":"A2RWC8L2","f":"hoc-a2-rw-c8l2.html","bt":20,"noi":0,"viet":1,"g":1},{"k":"A2RWC8L3","f":"hoc-a2-rw-c8l3.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A2RWC8L4","f":"hoc-a2-rw-c8l4.html","bt":15,"noi":0,"viet":0,"g":1},{"k":"A2LSFIN","f":"hoc-a2-final.html","bt":16,"noi":0,"viet":0,"g":0},{"k":"A2RWFIN","f":"hoc-a2-rw-final.html","bt":15,"noi":0,"viet":0,"g":0},{"k":"A1LSC1L1","f":"hoc-a1-c1l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1LSC1L2","f":"hoc-a1-c1l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A1LSC1L3","f":"hoc-a1-c1l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1LSC1L4","f":"hoc-a1-c1l4.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A1RWC1L1","f":"hoc-a1-rw-c1l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC1L2","f":"hoc-a1-rw-c1l2.html","bt":20,"noi":0,"viet":1,"g":1},{"k":"A1RWC1L3","f":"hoc-a1-rw-c1l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC1L4","f":"hoc-a1-rw-c1l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1LSC2L1","f":"hoc-a1-c2l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1LSC2L2","f":"hoc-a1-c2l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A1LSC2L3","f":"hoc-a1-c2l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1LSC2L4","f":"hoc-a1-c2l4.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A1RWC2L1","f":"hoc-a1-rw-c2l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC2L2","f":"hoc-a1-rw-c2l2.html","bt":20,"noi":0,"viet":1,"g":1},{"k":"A1RWC2L3","f":"hoc-a1-rw-c2l3.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A1RWC2L4","f":"hoc-a1-rw-c2l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1LSC3L1","f":"hoc-a1-c3l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1LSC3L2","f":"hoc-a1-c3l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A1LSC3L3","f":"hoc-a1-c3l3.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A1LSC3L4","f":"hoc-a1-c3l4.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC3L1","f":"hoc-a1-rw-c3l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC3L2","f":"hoc-a1-rw-c3l2.html","bt":19,"noi":0,"viet":1,"g":1},{"k":"A1RWC3L3","f":"hoc-a1-rw-c3l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC3L4","f":"hoc-a1-rw-c3l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1LSC4L1","f":"hoc-a1-c4l1.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A1LSC4L2","f":"hoc-a1-c4l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A1LSC4L3","f":"hoc-a1-c4l3.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A1LSC4L4","f":"hoc-a1-c4l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1RWC4L1","f":"hoc-a1-rw-c4l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC4L2","f":"hoc-a1-rw-c4l2.html","bt":19,"noi":0,"viet":1,"g":1},{"k":"A1RWC4L3","f":"hoc-a1-rw-c4l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC4L4","f":"hoc-a1-rw-c4l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1LSMID","f":"hoc-a1-midterm.html","bt":17,"noi":0,"viet":0,"g":0},{"k":"A1RWMID","f":"hoc-a1-rw-midterm.html","bt":17,"noi":0,"viet":0,"g":0},{"k":"A1LSC5L1","f":"hoc-a1-c5l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1LSC5L2","f":"hoc-a1-c5l2.html","bt":19,"noi":1,"viet":0,"g":1},{"k":"A1LSC5L3","f":"hoc-a1-c5l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1LSC5L4","f":"hoc-a1-c5l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1RWC5L1","f":"hoc-a1-rw-c5l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC5L2","f":"hoc-a1-rw-c5l2.html","bt":21,"noi":0,"viet":1,"g":1},{"k":"A1RWC5L3","f":"hoc-a1-rw-c5l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC5L4","f":"hoc-a1-rw-c5l4.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A1LSC6L1","f":"hoc-a1-c6l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A1LSC6L2","f":"hoc-a1-c6l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A1LSC6L3","f":"hoc-a1-c6l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1LSC6L4","f":"hoc-a1-c6l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1RWC6L1","f":"hoc-a1-rw-c6l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC6L2","f":"hoc-a1-rw-c6l2.html","bt":21,"noi":0,"viet":1,"g":1},{"k":"A1RWC6L3","f":"hoc-a1-rw-c6l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC6L4","f":"hoc-a1-rw-c6l4.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A1LSC7L1","f":"hoc-a1-c7l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A1LSC7L2","f":"hoc-a1-c7l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A1LSC7L3","f":"hoc-a1-c7l3.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A1LSC7L4","f":"hoc-a1-c7l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1RWC7L1","f":"hoc-a1-rw-c7l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC7L2","f":"hoc-a1-rw-c7l2.html","bt":20,"noi":0,"viet":1,"g":1},{"k":"A1RWC7L3","f":"hoc-a1-rw-c7l3.html","bt":17,"noi":0,"viet":0,"g":1},{"k":"A1RWC7L4","f":"hoc-a1-rw-c7l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1LSC8L1","f":"hoc-a1-c8l1.html","bt":20,"noi":0,"viet":0,"g":1},{"k":"A1LSC8L2","f":"hoc-a1-c8l2.html","bt":20,"noi":1,"viet":0,"g":1},{"k":"A1LSC8L3","f":"hoc-a1-c8l3.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1LSC8L4","f":"hoc-a1-c8l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1RWC8L1","f":"hoc-a1-rw-c8l1.html","bt":18,"noi":0,"viet":0,"g":1},{"k":"A1RWC8L2","f":"hoc-a1-rw-c8l2.html","bt":19,"noi":0,"viet":1,"g":1},{"k":"A1RWC8L3","f":"hoc-a1-rw-c8l3.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1RWC8L4","f":"hoc-a1-rw-c8l4.html","bt":19,"noi":0,"viet":0,"g":1},{"k":"A1LSFIN","f":"hoc-a1-final.html","bt":17,"noi":0,"viet":0,"g":0},{"k":"A1RWFIN","f":"hoc-a1-rw-final.html","bt":17,"noi":0,"viet":0,"g":0}],"EXTRA":{"A2LSC1L1":"120,121,122,123,124,86,87,88,89,90,125,126,127,128,129","A2LSC1L2":"17,18,19,20,156,154,141,142,155,105","A2LSC1L3":"120,121,122,123,124,86,87,88,89,90,125,126,127,128,129","A2LSC1L4":"120,121,122,123,124,12,39,27,41,125,126,127,128,129","A2LSC2L1":"120,121,122,123,124,125,126,127,128,129,29,30,31,32,33","A2LSC2L2":"120,121,122,123,124,31,32,33,34,35,125,126,127,128,129","A2LSC2L3":"120,121,122,123,124,125,126,127,128,129,34,35,36,37,38","A2LSC2L4":"13,14,17,18,19,20,16,120,121,122,123,124,5,6,7,8,125,126,127,128,129","A2LSC3L1":"120,121,122,123,124,32,34,35,36,37,125,126,127,128,129","A2LSC3L2":"120,121,122,123,124,17,18,19,20,21,125,126,127,128,129","A2LSC3L3":"120,121,122,123,124,125,126,127,128,129,36,37,38,39,40","A2LSC3L4":"120,121,122,123,124,10,11,1,2,3,125,126,127,128,129","A2LSC4L1":"120,121,122,123,124,34,35,36,38,39,125,126,127,128,129","A2LSC4L2":"120,121,122,123,124,27,28,29,30,31,32,34,35,149,150,151,152,125,126,127,128,129","A2LSC4L3":"120,121,122,123,124,125,126,127,128,129,86,87,88,89,90","A2LSC4L4":"12,13,14,15,16,17,18,19,120,121,122,123,124,3,7,10,11,8,125,126,127,128,129","A2LSC5L1":"120,121,122,123,124,23,28,55,125,126,127,128,129","A2LSC5L2":"120,121,122,123,124,18,19,20,21,22,125,126,127,128,129","A2LSC5L3":"120,121,122,123,124,86,87,88,89,90,125,126,127,128,129","A2LSC5L4":"120,121,122,123,124,101,102,103,104,105,125,126,127,128,129","A2LSC6L1":"120,121,122,123,124,22,23,26,125,126,127,128,129","A2LSC6L2":"120,121,122,123,124,22,23,24,25,26,125,126,127,128,129","A2LSC6L3":"120,121,122,123,124,22,25,26,125,126,127,128","A2LSC6L4":"120,121,122,123,124,27,42,45,125,126,127,128,129","A2LSC7L1":"120,121,122,123,124,28,30,31,125,126,127,128,129","A2LSC7L2":"120,121,122,123,124,18,19,20,21,22,125,126,127,128,129","A2LSC7L3":"120,121,122,123,124,21,23,24,125,126,127","A2LSC7L4":"120,121,122,123,124,25,39,40,125,126,127,128,129","A2LSC8L1":"120,121,122,123,124,26,23,24,25,125,126,127,128","A2LSC8L2":"120,121,122,123,124,17,18,19,20,21,125,126,127","A2LSC8L3":"120,121,122,123,124,86,87,88,89,90,91,92,125,126,127","A2LSC8L4":"120,121,122,123,124,101,102,103,125,126,127","A2RWC1L1":"120,121,122,124,88,90,92,107,108,125,126,127,128,129","A2RWC1L2":"120,121,122,123,124,58,60,62,125,126,127,128,129","A2RWC1L3":"120,121,122,123,124,86,87,88,89,90,91,125,126,127,128,129","A2RWC1L4":"120,121,122,123,124,19,22,23,24,26,199,13,14,15,125,126,127,128,129","A2RWC2L1":"120,121,122,123,124,86,87,88,89,90,91,92,125,126,127,128,129","A2RWC2L2":"120,121,122,123,124,41,47,53,11,14,125,126,127,128,129","A2RWC2L3":"120,121,122,123,124,86,87,88,89,90,91,125,126,127,128,129","A2RWC2L4":"120,121,122,123,124,14,17,18,19,21,22,24,25,27,28,125,126,127,128,129","A2RWC3L1":"120,121,122,123,124,86,87,88,89,90,125,126,127,128,129","A2RWC3L2":"86,88,89,93,94,96","A2RWC3L3":"120,121,122,124,86,87,202,89,203,125,126,127,128,129","A2RWC3L4":"120,121,122,123,124,8,11,14,20,21,23,25,26,27,28,125,126,127,128,129","A2RWC4L1":"120,121,122,123,124,86,87,88,89,90,125,126,127,128,129","A2RWC4L2":"120,121,122,123,124,19,23,89,90,125,126,127,128,129","A2RWC4L3":"120,121,122,123,124,86,87,88,89,90,91,125,126,127,128,129","A2RWC4L4":"120,121,122,123,124,24,28,30,31,34,36,37,38,39,41,125,126,127,128,129","A2RWC5L1":"120,121,122,123,124,86,87,88,89,90,125,126,127,128,129","A2RWC5L2":"120,121,122,123,124,57,58,59,60,63,150,153,156,159,125,126,127,128,129","A2RWC5L3":"120,121,122,123,124,51,52,53,54,55,56,125,126,127,128,129","A2RWC5L4":"120,121,122,123,124,6,7,8,9,10,33,35,37,38,40,125,126,127,128,129","A2RWC6L1":"120,121,122,123,124,86,87,88,89,90,125,126,127,128,129","A2RWC6L2":"31,32,36,17,18,19,20,21,22","A2RWC6L3":"120,121,122,123,124,86,87,88,89,90,91,125,126,127,128,129","A2RWC6L4":"120,121,122,123,124,6,7,8,9,10,33,34,35,38,39,125,126,127,128,129","A2RWC7L1":"120,121,122,123,124,86,87,88,89,90,125,126,127,128,129","A2RWC7L2":"120,121,122,123,124,27,28,30,34,35,36,37,38,125,126,127,128,129","A2RWC7L3":"120,121,122,123,124,86,87,88,89,90,91,125,126,127,128,129","A2RWC7L4":"120,121,122,123,124,6,7,8,9,32,34,35,38,39,125,126,127,128,129","A2RWC8L1":"120,121,122,123,124,86,87,88,89,90,91,125,126,127,128,129","A2RWC8L2":"120,121,122,123,124,32,33,35,37,12,13,14,15,16,17,125,126,127,128,129","A2RWC8L3":"120,121,122,123,124,86,87,88,89,90,125,126,127,128,129","A2RWC8L4":"120,121,122,123,124,24,25,32,33,35,37,39,125,126,127,128,129","A2THU01":"1,2,3,4,5,6,7","A1LSC1L1":"120,121,122,123,29,30,34,35,36,38,125,126,127,128","A1LSC1L2":"120,121,122,123,81,82,83,84,85,86,125,126,127","A1LSC1L3":"120,121,122,19,20,21,22,23,24,25,26,125,126","A1LSC1L4":"120,121,122,123,25,26,27,28,21,23,125,126,127","A1LSC2L1":"38,39,40,41,42,43,44,45,46,47","A1LSC2L2":"71,72,73,74,75,76","A1LSC2L3":"21,22,23,24,25,26,27,28","A1LSC2L4":"18,19,20,21,26,27,28,29","A1LSC3L1":"29,30,31,32,33,34,35,36,37","A1LSC3L2":"48,49,50,51,52,53,54","A1LSC3L3":"43,15,44,17,18,45,20,21","A1LSC3L4":"19,20,21,22,27,28,29,30","A1LSC4L1":"24,25,26,27,28,29,30,31,32,33","A1LSC4L2":"5,6,7,8,9,13","A1LSC4L3":"43,44,20,45,22,23,24,11,12,13,14,15,16,17","A1LSC4L4":"19,20,21,22,27,28,29,30","A1LSC5L1":"25,26,27,28,55,56,31,57,33,34","A1LSC5L2":"36,37,38,39","A1LSC5L3":"15,16,17,46,19,20,21,22,23","A1LSC5L4":"22,23,24,60,30,31,32,33","A1RWC1L1":"20,21,22,23,24,25,26","A1RWC1L2":"12,14,15,16,17,18,28,29,31","A1RWC1L3":"7,8,9,10,11,13","A1RWC1L4":"31,32,33,34,35,36,27,28,29,30","A1RWC2L1":"53,23,24,25,26,27,28,29","A1RWC2L2":"22,23,24,25,26","A1RWC2L3":"13,14,15,16,57,58,59,60,61,62,63","A1RWC2L4":"31,32,33,34,35,36","A1RWC3L1":"20,21,54,23,24,25","A1RWC3L2":"9,10,11,12,13,14,51,52,53,54,55,56","A1RWC3L3":"54,13,14,15,16,17,18,51,52,53","A1RWC3L4":"35,36,37,38,39,40","A1RWC4L1":"52,53,54,22,25,55","A1RWC4L2":"57,10,11,12,13,14,15,16,50,51,52,53,54,55,56","A1RWC4L3":"12,13,14,15,16,54,18,51,52,53","A1RWC4L4":"35,36,37,38,39,40,41,42","A1RWC5L1":"18,52,20,21,22,23,53,25","A1RWC5L2":"51,30,31,32,52","A1RWC5L3":"12,13,14,15,16,17,18,19","A1RWC5L4":"35,36,37,38,39,40,41,42","A1LSC6L1":"26,27,28,29,30,31,32,48,34,49","A1LSC6L2":"35,36,37,38,39,40,41,42","A1LSC6L3":"12,13,14,15,16,17,18,19,20,21","A1LSC6L4":"23,24,25,26,31,32,33,34","A1LSC7L1":"23,24,25,26,27,28,29,30,31,32","A1LSC7L2":"30,31,32,33,34,35,36,37","A1LSC7L3":"10,11,12,13,14,15,16","A1LSC7L4":"30,31,32,33,38,39,40,41","A1RWC6L1":"21,50,51,52,25,26,27","A1RWC6L2":"42,43,44,45,46","A1RWC6L3":"17,56,19,57,21,22,23,58","A1RWC6L4":"25,26,27,28,29,30,31,32","A1RWC7L1":"22,23,24,25,26,27,28","A1RWC7L2":"14,15,16,17,18","A1RWC7L3":"9,51,65,66,21,22,23,24,25,26,27,68,69,30,31","A1RWC7L4":"30,31,32,33,34,35,36,37","A1LSC8L1":"25,50,27,51,29,52,31,32,33,34","A1LSC8L2":"34,35,36,37,38,39,40,41","A1LSC8L3":"15,16,17,18,19,20,21,22","A1LSC8L4":"73,25,74,75,32,33,34,35","A1RWC8L1":"28,29,30,31,32,33,34,35,36","A1RWC8L2":"6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,31,32,33,34,35,36","A1RWC8L3":"12,13,14,15,16,17,18,19,20,21,22,23,24,25,26","A1RWC8L4":"25,26,27,28,29,30,31,32","A1LSFIN":"25,26,27,28,29,30,31,32,33,34,35,36","A1LSMID":"25,26,27,28,29,30,31,32,33,34,35,36","A1RWFIN":"25,26,27,28,29,30,31,32,33,34,35,36","A1RWMID":"25,26,27,28,29,30,31,32,33,34,35,36"},"URL":"https://cshembjlifvknhsmucdz.supabase.co","KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk","CHINH":{"A2LSC1L1":["1","2","3","4","17","20","21","22","23","24","25","29","30","31"],"A2LSC1L2":["8","9","13","14","16","28","29","30","31","32","33","34","35","36"],"A2LSC1L3":["86","87","88","89","90","12","15","18","16","19","20","21","24","27"],"A2LSC1L4":["2","4","5","6","7","8","10","12","13","15","14","16","18","19","20","21","37","38","40","26"],"A2RWC1L1":["88","90","92","107","108","43","25","27","28","29","34","35","36","38","39","40","41","42"],"A2RWC1L2":["1","3","28","30","34","58","60","62","70","71","72","73","69","101","105","109"],"A2RWC1L3":["38","39","40","41","22","23","24","25","27","28","29","30","31","32","33","37"],"A2RWC1L4":["193","196","199","202","205","208","101","107","36","37","38","12","13","14","15","17","18"],"A2LSC2L1":["1","2","3","4","17","18","19","20","21","22","23","24","25","26","27","28"],"A2LSC2L2":["7","8","9","10","11","12","25","27","28","30","32","33","34","35","36","31"],"A2LSC2L3":["1","2","3","4","17","18","19","20","21","22","23","29","28","31","32","33"],"A2LSC2L4":["2","3","4","1","9","10","11","12","13","14","17","18","19","20","16","21","22","23","26"],"A2RWC2L1":["3","4","5","36","21","22","23","26","27","28","32","30","33","31","37","39"],"A2RWC2L2":["1","4","7","41","47","53","11","14","26","28","32","68","71","67","72","66"],"A2RWC2L3":["3","4","70","43","44","45","27","29","30","25","32","37","38","39","40","41"],"A2RWC2L4":["101","102","1","3","4","2","5","6","7","10","11","9","12","13","14","15","17","18","19"],"A2LSC3L1":["3","4","5","6","20","21","22","23","24","26","27","28","29","30","31"],"A2LSC3L2":["1","2","3","4","5","14","15","16","27","28","29","30","23","24","25","26"],"A2LSC3L3":["8","9","10","11","21","22","23","24","25","26","27","28","29","30","31","32"],"A2LSC3L4":["1","2","3","4","5","6","7","8","9","10","11","12","13","22","24","25","27","28"],"A2RWC3L1":["3","4","5","37","21","23","25","26","28","29","31","34","36","35","38"],"A2RWC3L2":["1","3","9","17","21","25","29","31","86","88","89","65","61","62","64","63"],"A2RWC3L3":["2","4","61","40","62","63","42","26","27","23","33","30","35","34","36","37"],"A2RWC3L4":["1","2","3","4","5","6","7","8","9","11","12","13","14","16","20"],"A2LSC4L1":["2","3","5","6","91","92","94","95","41","42","43","44","45","28","29","30"],"A2LSC4L2":["7","8","9","10","27","28","29","30","31","32","34","35"],"A2LSC4L3":["13","17","18","19","20","21","24","33","34","35","36","37","38","39"],"A2LSC4L4":["1","2","3","4","5","6","7","101","102","103","8","10","11","12","13","14","15","16","17","18","19","20","22","23","24","27"],"A2RWC4L1":["3","4","5","37","23","24","19","20","30","25","26","32","31","33","34","38"],"A2RWC4L2":["1","4","7","13","19","23","27","29","31","86","87","89","90","37","40","43"],"A2RWC4L3":["3","5","41","61","62","63","26","28","23","32","33","30","36","37","39","40"],"A2RWC4L4":["14","15","16","17","18","19","20","22","23","24","26","27","28","29","30","31","33"],"A2LSMID":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36"],"A2RWMID":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36"],"A2LSC5L1":["2","3","4","5","51","52","53","54","55","23","27","28","29"],"A2LSC5L2":["12","13","14","15","16","17","41","42","28","30","31","32","24","25","26"],"A2LSC5L3":["1","2","3","4","11","12","13","14","15","16","17","30","31","32","33","34"],"A2LSC5L4":["1","2","3","4","5","6","7","9","11","12","13","14","15","36","16","17","18","19","20","21","22","26","27","101","102","103"],"A2RWC5L1":["2","6","15","21","22","19","27","28","25","26","30","31","32","33","39"],"A2RWC5L2":["130","133","136","139","19","17","21","86","87","88","89","63","57","58","59","60"],"A2RWC5L3":["2","5","103","104","105","106","94","91","92","100","97","98","101","15","16","102"],"A2RWC5L4":["6","7","8","9","10","58","59","60","61","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32"],"A2LSC6L1":["2","4","6","18","20","19","25","22","23","24","26","27","28","29","30","32"],"A2LSC6L2":["16","17","18","19","20","28","29","30","31","32","33","34","35","36"],"A2LSC6L3":["7","8","9","10","11","12","13","14","15","22","23","24","25","26"],"A2LSC6L4":["1","2","3","4","5","6","7","11","8","9","12","10","14","13","15","16","17","18","19","20","25","26","27","41","42","43","44","45"],"A2RWC6L1":["3","38","22","24","20","19","30","31","25","26","27","32","33","34","35","39"],"A2RWC6L2":["8","11","13","15","16","23","24","25","26","86","87","88","34","36","31","32"],"A2RWC6L3":["1","5","103","104","105","106","27","26","23","107","32","28","34","35","36","39"],"A2RWC6L4":["6","7","8","9","10","42","43","44","45","46","47","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32"],"A2LSC7L1":["1","3","6","18","19","20","51","52","53","24","27","28","29","30","31"],"A2LSC7L2":["12","13","14","15","16","17","23","24","26","27","28","29","30","31"],"A2LSC7L3":["13","14","15","16","17","18","19","20","21","22","23","24","25"],"A2LSC7L4":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","101","102","103","15","16","17","18","23","24","25","26","39","40","41","42"],"A2RWC7L1":["3","35","19","21","20","16","26","25","28","24","23","29","30","32","31","36"],"A2RWC7L2":["10","9","11","12","13","15","16","19","20","21","24","25","26","30","27","28"],"A2RWC7L3":["1","5","103","104","105","106","27","107","21","32","42","28","35","36","37","38"],"A2RWC7L4":["6","7","8","9","49","50","51","52","53","54","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31"],"A2LSC8L1":["2","3","5","51","52","53","18","21","22","26","23","24","25","29","30","31"],"A2LSC8L2":["12","13","14","15","16","22","23","24","25","27","28","30","31"],"A2LSC8L3":["86","87","88","89","90","91","92","9","10","11","12","13","14","15","16","17"],"A2LSC8L4":["1","2","3","4","5","6","7","8","9","10","11","12","17","18","19","20","21","22","45","46","41","42","43","44","29","30","31","32","101","102","103"],"A2RWC8L1":["29","30","20","24","33","34","36","31","32","38","39","40","41","43","44","47"],"A2RWC8L2":["7","11","8","19","20","21","23","25","26","28","29","31","35","37","32","33"],"A2RWC8L3":["2","5","103","104","105","106","23","25","33","21","22","28","34","36","38","39"],"A2RWC8L4":["1","2","3","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31"],"A2LSFIN":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37"],"A2RWFIN":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36"],"A1LSC1L1":["7","8","60","10","11","6","61","62","63","64","65","66","67","68","69"],"A1LSC1L2":["1","2","3","4","7","8","10","11","70","13","14","9","71","72","73"],"A1LSC1L3":["1","41","42","43","44","45","46","47","48","49","50","15","16","17","18"],"A1LSC1L4":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","25","26","27","28"],"A1RWC1L1":["7","8","9","10","11","12","13","14","55","16","57","18","19"],"A1RWC1L2":["4","7","6","10","23","21","22","24","65","66","33","34","35","37"],"A1RWC1L3":["35","36","37","31","32","33","34","38","39","40","81","15","16","17"],"A1RWC1L4":["1","41","42","4","43","84","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26"],"A1LSC2L1":["1","2","3","4","7","8","52","53","54","55","51","56","57","58","59","60"],"A1LSC2L2":["31","2","33","4","35","36","8","10","11","62","63","14","61","64","65","66"],"A1LSC2L3":["41","42","43","44","1","45","46","47","48","49","50","18","19","20"],"A1LSC2L4":["41","42","43","44","45","6","7","8","9","10","11","12","13","14","46","16","17"],"A1RWC2L1":["41","42","43","44","45","46","47","48","49","50","51","52","21"],"A1RWC2L2":["1","2","4","5","6","41","42","43","44","45","46","47","48","49","50"],"A1RWC2L3":["41","42","43","49","50","51","52","44","45","46","47","48"],"A1RWC2L4":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30"],"A1LSC3L1":["41","42","44","45","46","43","47","48","49","50","51","52"],"A1LSC3L2":["2","3","6","7","9","10","11","14","18","42","43","22","41","44","45"],"A1LSC3L3":["31","2","5","6","32","1","33","34","35","36","37","38","39","40","41","42"],"A1LSC3L4":["31","32","33","34","35","36","7","8","9","10","11","12","13","14","23","24","25","26"],"A1RWC3L1":["41","42","43","44","45","46","47","48","49","50","51","52","53","19"],"A1RWC3L2":["1","2","3","4","8","41","42","43","44","16","45","46","47","48","49","50"],"A1RWC3L3":["41","3","4","5","6","46","47","48","49","50","19","20","21","22","23","24"],"A1RWC3L4":["7","8","9","10","1","2","3","4","5","6","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34"],"A1LSC4L1":["41","42","43","45","46","47","44","48","49","50","51","52","53"],"A1LSC4L2":["1","2","3","4","10","11","12","14","42","45","47","41","43","44","46"],"A1LSC4L3":["31","32","33","34","35","36","37","38","39","40","41","42"],"A1LSC4L4":["1","33","31","32","34","35","7","8","9","10","11","12","13","14","15","16","17","18","23","24","25","26"],"A1RWC4L1":["41","42","43","44","45","46","13","47","48","49","50","51","19"],"A1RWC4L2":["1","2","3","5","8","41","42","43","17","18","44","45","46","47","48","49"],"A1RWC4L3":["41","3","43","5","6","7","47","48","49","50","19","20","21","22","23","24"],"A1RWC4L4":["51","52","53","54","1","2","3","4","5","6","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26"],"A1LSC5L1":["41","42","43","45","46","5","44","47","48","49","50","51","53","52","54"],"A1LSC5L2":["21","22","23","24","25","26","27","28","30","31","35","29","32","33","34","5"],"A1LSC5L3":["31","32","33","34","35","36","8","38","10","40","41","42","13","44"],"A1LSC5L4":["43","41","42","44","45","6","47","9","49","10","11","12","13","14","15","16","17","18","19","20","21","26","27","28","29"],"A1RWC5L1":["1","41","42","43","44","45","46","47","48","49","50","51","17"],"A1RWC5L2":["1","2","6","7","41","10","42","15","44","45","46","43","47","48","49","50"],"A1RWC5L3":["2","3","4","5","6","40","41","42","43","44","31","32","33","34","35","36"],"A1RWC5L4":["1","2","3","4","5","6","51","52","53","54","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34"],"A1LSC6L1":["36","37","38","39","3","41","40","44","42","43","15","45","14","46","47"],"A1LSC6L2":["21","22","23","24","25","26","28","29","31","34","27","30","32","33"],"A1LSC6L3":["31","32","35","33","34","37","6","38","39","40","41","42"],"A1LSC6L4":["1","3","4","5","41","6","7","8","10","9","11","12","13","14","15","16","17","18","27","28","29","30"],"A1RWC6L1":["1","41","42","43","44","12","45","13","46","47","18","48","49","19","20"],"A1RWC6L2":["5","6","8","11","12","13","16","18","22","24","19","25","41","27","29","31"],"A1RWC6L3":["41","42","43","44","45","46","47","48","49","50","11","51","52","53","54","55"],"A1RWC6L4":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","21","22","23","24"],"A1LSC7L1":["35","36","37","34","33","38","40","39","42","43","41","44","45","46"],"A1LSC7L2":["4","5","6","7","8","9","22","23","25","27","28","24","26","29"],"A1LSC7L3":["31","2","3","34","5","6","37","40","38","9","41","42","43","44"],"A1LSC7L4":["51","2","3","4","5","6","59","57","58","60","61","62","63","64","65","18","19","20","21","22","23","24","25","26","27","28","29","34","35","66","37"],"A1RWC7L1":["41","5","42","6","43","44","12","45","46","47","48","49","50","19","20","21"],"A1RWC7L2":["1","2","3","4","5","6","9","53","11","12","7","8","13","51","52"],"A1RWC7L3":["3","44","41","42","5","6","7","48","50","52","53","54","61","62","63","64"],"A1RWC7L4":["51","2","53","4","55","6","57","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29"],"A1LSC8L1":["36","35","37","39","38","40","41","42","44","45","43","47","48","46","49"],"A1LSC8L2":["1","2","22","4","23","24","26","27","28","25","29","30","31","18","32","33"],"A1LSC8L3":["33","31","32","34","35","38","39","36","37","40","41","42","43"],"A1LSC8L4":["1","2","51","4","52","58","56","57","59","60","12","13","14","15","16","71","18","19","20","72","22","23","28","29","30","31"],"A1RWC8L1":["51","41","42","43","14","15","16","46","44","12","45","47","21","48","49","50"],"A1RWC8L2":["24","25","26","22","54","28","55","29","60","61","62","63","64","65"],"A1RWC8L3":["41","42","43","44","55","56","7","8","9","10","61","71","72","73","74","75"],"A1RWC8L4":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24"],"A1LSMID":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24"],"A1RWMID":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24"],"A1LSFIN":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24"],"A1RWFIN":["1","2","3","4","5","6","7","8","9","41","42","12","13","14","43","16","17","18","19","20"]}};
+  var D = document, W = window, q;
+  try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  var MA = (q.get('ma') || '').trim(), DANG = (q.get('bai') || '').trim();
+  var NG = q.get('nguon'), KHOA = NG === 'a1' ? 'A1' : 'A2';      /* ==VA-GAMEVIECA1-24-11== khối chạy cả khoá A1 */
+  if ((NG !== 'a2' && NG !== 'a1') || !/^[A-Za-z0-9_-]{16,40}$/.test(MA)) return;
+  var hop = D.getElementById('gViec'), on = D.getElementById('gOnTruong');
+  if (!hop || !on) return;
+  on.hidden = true;                       /* chờ đọc xong mới biết em còn việc hay không */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function laEx(b, x) { var s = GV.EXTRA[b]; return !!s && (',' + s + ',').indexOf(',' + String(x) + ',') >= 0; }
+  function soEx(b) { var s = GV.EXTRA[b]; return s ? s.split(',').length : 0; }
+  function nhan(k) { var m = /^A[12](LS|RW)C(\d)L(\d)$/.exec(k || ''); return m ? ('Chapter ' + m[2] + ' · Lesson ' + m[3] + ' · ' + (m[1] === 'LS' ? 'Listening & Speaking' : 'Reading & Writing')) : k; }
+  function rpc(ten) {
+    return fetch(GV.URL + '/rest/v1/rpc/' + ten, { method: 'POST',
+      headers: { apikey: GV.KEY, Authorization: 'Bearer ' + GV.KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_ma: MA }) }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function viec(v, k, loai) { for (var i = 0; i < (v || []).length; i++) if (v[i] && v[i].bai === k && v[i].loai === loai) return v[i]; return null; }
+  function thoi() { hop.hidden = true; hop.innerHTML = ''; on.hidden = false; }
+  function ve(d, hb, rieng) {
+    if (!d || d.__hong || !d.ten || String(d.lop || '').toUpperCase().indexOf(KHOA + '-') !== 0) return thoi();   /* lớp phải đúng khoá của link */
+    var v = (hb && hb.viec) || [], B = [], lopHoc = {}, xa = -1, gi;
+    for (gi = 0; gi < GV.BAI.length; gi++) if (GV.BAI[gi].k.slice(0, 2) === KHOA) B.push(GV.BAI[gi]);   /* ==VA-GAMEVIECA1-24-11== dãy bài của RIÊNG khoá ấy */
+    (d.tq_buoi || []).forEach(function (b) { if (b && b.bai) lopHoc[b.bai] = 1; });
+    (d.tq_bai_lop || []).forEach(function (k) { lopHoc[k] = 1; });
+    for (gi = 0; gi < B.length; gi++) { if (!lopHoc[B[gi].k]) break; xa = gi; }      /* VA-SYLGAP: bài vừa học = cuối dãy liền mạch */
+    if (xa < 0) return thoi();
+    var b = B[xa], k = b.k, lam = 0, sai = [], chua = [], exLam = 0, co = {}, khop = false;
+    (d.tq_cau || []).forEach(function (x) {
+      if (!x || x.bai !== k) return; co[String(x.q)] = 1;
+      if (laEx(k, x.q)) { exLam++; return; }
+      lam++; if (x.ok === false) sai.push(String(x.q));
+    });
+    (d.tq_chua || []).forEach(function (x) { if (x && x.bai === k) { co[String(x.q)] = 1; if (!laEx(k, x.q)) chua.push(String(x.q)); } });
+    var ds0 = GV.CHINH[k] || [];
+    ds0.forEach(function (x) { if (co[x]) khop = true; });
+    if (khop) ds0.forEach(function (x) { if (!co[x] && chua.indexOf(x) < 0) chua.push(x); });
+    var so = (String(d.lop || '').match(/(\d{5})\s*$/) || [])[1] || '';
+    var duoi = '?ma=' + encodeURIComponent(MA) + '&nha=1' + (so ? '&lop=' + so : '');   /* ==VA-BOTEN-26-09== không mang tên em */
+    var h = [], ds = [];
+    sai.forEach(function (x) { if (/^[0-9.]{1,8}$/.test(x) && ds.length < 40) ds.push(x); });
+    chua.forEach(function (x) { if (/^[0-9.]{1,8}$/.test(x) && ds.length < 40 && ds.indexOf(x) < 0) ds.push(x); });
+    function nut(chu, href) { h.push('<a class="gvNut" href="' + esc(href) + '">' + esc(chu) + '</a>'); }
+    if (!viec(v, k, 'dung100')) {
+      if (!lam && !chua.length) nut('📝 Làm bài tập →', b.f + duoi);
+      else if (ds.length) nut('📝 Làm lại ' + ds.length + ' câu' + (chua.length ? '' : ' sai') + ' →', b.f + duoi + '&sai=' + encodeURIComponent(ds.join(',')));
+    }
+    var n = soEx(k);
+    if (n && !viec(v, k, 'extra') && exLam < n) nut('⭐ ' + (exLam ? 'Làm tiếp phần Extra (' + Math.min(exLam, n) + '/' + n + ' câu) →' : 'Làm phần Extra (' + n + ' câu) →'), b.f + duoi + '#extra');
+    if (b.noi && !viec(v, k, 'noi')) nut('🎤 Thu bài nói ở nhà →', b.f + duoi + '#noi');
+    if (b.viet && !viec(v, k, 'viet')) nut('✍️ Viết bài về nhà →', 'bai-ve-nha.html' + duoi + '&bai=' + k);   /* ==VA-GAMEBVN-24-11== trang viết riêng (như tiến bộ VA-BAIVENHA-14-11), không mở cả trang bài */
+    /* ==VA-VIECA2-04-11== chỉ việc BẮT BUỘC (làm lại · Extra · nói/viết · 🎯 bài riêng); học từ vựng là TÙY CHỌN → không chặn «Ôn bài ở trường».
+       rieng = null (chưa chạy SQL 259 / lỗi mạng) → không mời bài riêng, giữ như cũ. */
+    var VC = W.VIEC_A2;
+    /* ==VA-GAMEVIECA1-24-11== bài riêng A1 (SQL 424/425): coRieng dùng chung vẫn chỉ A2 → nhánh A1 rào riêng ở đây (không MID/FIN) */
+    var coR = VC && (VC.coRieng(k) || (KHOA === 'A1' && /^A1(LS|RW)C\d+L\d$/.test(k)));
+    if (coR && Array.isArray(rieng) && rieng.indexOf(k) < 0) nut(VC.chuRieng, VC.linkRieng(k, MA));
+    if (!h.length) return thoi();
+    hop.innerHTML = '<b class="gvT">📋 Việc còn lại của em</b><p class="gvP">' + esc(nhan(k)) + '</p><div class="gvCot">' + h.join('') + '</div>'
+      + '<p class="gvXong">Làm xong hết các việc bắt buộc trên thì mở được «Ôn bài ở trường».</p>';
+    hop.hidden = false; on.hidden = true;
+  }
+  function tai() { Promise.all([rpc('tien_bo_cua_con'), rpc('hb_diem_cua_con'), rpc('rieng_xong_cua_con')]).then(function (r) { ve(r[0], r[1], r[2]); }, thoi); }
+  W.__gameViec = { ve: ve, tai: tai };
+  tai();
+  /* chơi xong một ván (màn #cuoi vừa mở — mo() nằm trong IIFE nên canh bằng class, không bọc hàm): hb_ghi_luot vừa ghi → đọc lại */
+  var cuoi = D.getElementById('cuoi'), moRa = false;
+  if (cuoi && W.MutationObserver) new MutationObserver(function () {
+    var mo = cuoi.className.split(/\s+/).indexOf('an') < 0;
+    if (mo && !moRa) setTimeout(tai, 2500);
+    moRa = mo;
+  }).observe(cuoi, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<!-- ==VA-GAMEVIEC-26-09== HET -->
+</body>
+</html>

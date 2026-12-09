@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<!-- ==VA-VEVAOLOP-02-11== · trang VÀO LỚP — cổng của mọi trang bài A1/A2/B1 (site/_worker.js đưa em về đây khi chưa có vé).
+     Gõ Mã lớp + PIN → rpc cap_ve (SQL 252) trả vé ký sẵn → lưu cookie tc_ve + hồ sơ em (stu:*) → quay lại đúng trang đang mở. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vào lớp · Thầy Công</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px;
+         background: #0a5a51; color: #f3fbf8; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .the { width: 100%; max-width: 420px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.18);
+         border-radius: 18px; padding: 24px 22px; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .phu { margin: 0 0 18px; color: #cfeee6; font-size: 15px; line-height: 1.5; }
+  label { display: block; font-weight: 700; margin: 12px 0 6px; }
+  .hang { display: flex; gap: 8px; align-items: center; }
+  select, input { font: inherit; font-size: 20px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35);
+                  background: rgba(255,255,255,.95); color: #0b2e29; width: 100%; }
+  select { width: auto; }
+  button { margin-top: 18px; width: 100%; font: inherit; font-size: 19px; font-weight: 800; padding: 12px; border: 0;
+           border-radius: 12px; background: #ffd77a; color: #3a2a00; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  #bao { min-height: 24px; margin-top: 12px; font-size: 15px; line-height: 1.5; }
+  #bao.loi { color: #ffd0c8; } #bao.ok { color: #c9ffd9; }
+  .nho { margin-top: 18px; font-size: 13.5px; color: #bfe3da; line-height: 1.55; }
+  .nho a { color: #ffe39b; }
+  .chan-bq { text-align: center; padding: 18px 12px 0; font-size: 12px; opacity: .55; }
+</style>
+</head>
+<body>
+<main class="the">
+  <h1>👩‍🎓 Vào lớp</h1>
+  <p class="phu" id="loiMo">Trang bài học chỉ mở cho học sinh trong lớp. Bấm <b>📋 Dán link tiến bộ</b> là vào thẳng — hoặc gõ <b>Mã lớp</b> và <b>PIN</b> thầy đưa. Máy nhớ cho em, lần sau mở thẳng bài.</p>
+  <form id="f" autocomplete="on">
+    <label for="lop">Mã lớp</label>
+    <div class="hang">
+      <select id="khoa" aria-label="Khoá">
+        <option value="A1-">A1-</option><option value="A2-" selected>A2-</option><option value="B1-">B1-</option>
+      </select>
+      <input id="lop" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="26092" required>
+    </div>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" autocomplete="current-password" required>
+    <button id="nut" type="submit">Vào lớp</button>
+    <div id="bao" role="status"></div>
+  </form>
+  <p class="nho">Chưa có PIN, hoặc quên PIN? Nhắn thầy Công trong nhóm Zalo lớp.<br>
+     Phụ huynh muốn cho con vào học: <a href="/ghi-danh">đăng ký cho con</a>.</p>
+</main>
+<script>
+(function () {
+  var SB_URL = 'https://cshembjlifvknhsmucdz.supabase.co';
+  /* khoá anon CÔNG KHAI (role=anon) — đúng khoá nằm sẵn trong mọi trang của nhà; KHÔNG BAO GIỜ thay bằng service_role */
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+  var D = document, q = new URLSearchParams(location.search);
+
+  /* chỉ quay lại trang CÙNG web (chặn ?sau=//trang-la.com) */
+  var sau = q.get('sau') || '';
+  if (!/^\/(?!\/)[^\s\\]*$/.test(sau)) sau = '';
+  var mk = sau.match(/^\/(?:hoc|lam)-(a1|a2|b1)-/i);
+  if (mk) {
+    D.getElementById('khoa').value = mk[1].toUpperCase() + '-';
+    D.getElementById('khoa').disabled = true;
+  }
+  var mLop = sau.match(/[?&]lop=(\d{5})/) || location.search.match(/[?&]lop=(\d{5})/);
+  if (mLop) D.getElementById('lop').value = mLop[1];
+  try {
+    var cu = localStorage.getItem('stu:class') || '';
+    var mc = cu.match(/^(A1|A2|B1)-(\d{5})$/);
+    if (!mLop && mc && (!mk || mc[1] === mk[1].toUpperCase())) D.getElementById('lop').value = mc[2];
+  } catch (e) {}
+
+  /* ==VA-VEMAXEM-02-11== link từ trang tiến bộ mang ?ma=<mã xem> (128 bit, của đúng em) → vào lớp luôn, khỏi gõ PIN (rpc cap_ve_ma, SQL 253) */
+  function luuVe(j) {
+    var conGiay = Math.max(60, Math.floor(Number(j.het) - Date.now() / 1000));
+    D.cookie = 'tc_ve=' + j.ve + '; Path=/; Max-Age=' + conGiay + '; Secure; SameSite=Lax';
+    try {
+      localStorage.setItem('stu:id', String(j.id)); localStorage.setItem('stu:class', String(j.class_id));
+      if (j.name) localStorage.setItem('stu:name', String(j.name));
+      if (j.team) localStorage.setItem('stu:team', String(j.team)); else localStorage.removeItem('stu:team');
+    } catch (e) {}
+  }
+  var maXem = ((sau.match(/[?&]ma=([^&#]+)/) || location.search.match(/[?&]ma=([^&#]+)/) || [])[1] || '');
+  try { maXem = decodeURIComponent(maXem).trim(); } catch (e) { maXem = ''; }
+  if (maXem.length >= 16) {
+    fetch(SB_URL + '/rest/v1/rpc/cap_ve_ma', { method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_ma: maXem }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.ok || !j.ve) {   /* VA-VAOLOPTRAPHI-26-11: link sai / em đã nghỉ → báo, đừng im */
+          var bx = D.querySelector('[data-ve-loi]'); if (!bx) { bx = D.createElement('div'); bx.setAttribute('data-ve-loi', '1'); bx.setAttribute('role', 'alert');
+            bx.style.cssText = 'margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,120,100,.18);color:#ffd0c8;font-size:15px;line-height:1.5';
+            var lx = D.getElementById('loiMo'); if (lx && lx.parentNode) lx.parentNode.insertBefore(bx, lx.nextSibling); else D.body.appendChild(bx); }
+          bx.textContent = 'Link này chưa vào được lớp — em chép lại đúng link tiến bộ thầy gửi, hoặc nhắn thầy Zalo 0982 830 711.';
+          return;
+        }
+        var can = mk ? mk[1].toUpperCase() + '-' : '';
+        if (can && String(j.class_id).toUpperCase().indexOf(can) !== 0) {   /* mã của lớp khác khoá → báo rõ (VA-VAOLOPTRAPHI-26-11) */
+          /* #bao nằm trong form mã lớp — khối chilink ẩn form ấy → viết lời báo vào một dòng NGAY DƯỚI lời mở (luôn hiện) */
+          var bb = D.querySelector('[data-ve-loi]'); if (!bb) { bb = D.createElement('div'); bb.setAttribute('data-ve-loi', '1'); bb.setAttribute('role', 'alert');
+            bb.style.cssText = 'margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(255,120,100,.18);color:#ffd0c8;font-size:15px;line-height:1.5';
+            var lm = D.getElementById('loiMo'); if (lm && lm.parentNode) lm.parentNode.insertBefore(bb, lm.nextSibling); else D.body.appendChild(bb); }
+          if (bb) { bb.className = 'loi'; bb.textContent = /^PA-/i.test(String(j.class_id)) ? 'Link này tự tạo bằng email (lớp miễn phí) — không vào được bài khoá ' + can.slice(0, -1) + '. Em dùng link tiến bộ thầy gửi, hoặc nhắn thầy Zalo 0982 830 711.' : 'Link tiến bộ này của lớp ' + j.class_id + ' — không phải bài khoá ' + can.slice(0, -1) + '.'; }
+          return;
+        }
+        luuVe(j); location.replace(sau || '/');
+      })['catch'](function () {});
+  }
+
+  /* ==VA-DANMO3-23-11== nút «📋 Dán link tiến bộ & vào học» */
+  (function () {
+    var f = D.getElementById('f'); if (!f || D.querySelector('[data-danmo]')) return;
+    var NHAN = '📋 Dán link tiến bộ & vào học';
+    var b = D.createElement('button'); b.type = 'button'; b.setAttribute('data-danmo', '1'); b.textContent = NHAN;
+    b.style.cssText = 'display:block;width:100%;margin:6px 0 4px;padding:14px;border-radius:14px;border:2px solid #7fe3da;background:rgba(127,227,218,.14);color:#dffaf6;font:800 18px system-ui,sans-serif;cursor:pointer';
+    var g = D.createElement('div'); g.setAttribute('data-danmo', 'g'); g.textContent = '— hoặc gõ Mã lớp + PIN —';
+    g.style.cssText = 'text-align:center;font-size:14px;opacity:.75;margin:6px 0 10px';
+    f.parentNode.insertBefore(b, f); f.parentNode.insertBefore(g, f);
+    function layMa(t) {
+      t = String(t || '').trim(); var m = /[?&](?:ma|xem)=([A-Za-z0-9_-]{16,40})/.exec(t);
+      if (m) return m[1];
+      return /^[A-Za-z0-9_-]{16,40}$/.test(t) ? t : '';
+    }
+    function di(t) {
+      var ma = layMa(t);
+      if (!ma) { b.textContent = NHAN; bao('Chưa thấy link tiến bộ. Mở trang tiến bộ, bấm «📋 Chép link tiến bộ của em» rồi bấm lại nút này.', 'loi'); return; }
+      b.disabled = true; b.textContent = '⏳ Đang vào…'; bao('');
+      fetch(SB_URL + '/rest/v1/rpc/cap_ve_ma', { method: 'POST',
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_ma: ma }) })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          b.disabled = false; b.textContent = NHAN;
+          if (!j || !j.ok || !j.ve) { bao('Link này chưa vào được lớp — em chép lại đúng link tiến bộ của mình, hoặc gõ Mã lớp + PIN.', 'loi'); return; }
+          var can = mk ? mk[1].toUpperCase() + '-' : '';
+          if (can && String(j.class_id).toUpperCase().indexOf(can) !== 0) { bao('Link tiến bộ này của lớp ' + j.class_id + ' — không phải bài khoá ' + can.slice(0, -1) + '. Em mở đúng bài của lớp mình nhé.', 'loi'); return; }
+          luuVe(j); location.replace(sau || '/');
+        })['catch'](function () { b.disabled = false; b.textContent = NHAN; bao('Mạng đang chập — em thử lại sau ít giây nhé.', 'loi'); });
+    }
+    /* ==VA-DANMO4-23-11== máy chặn bộ nhớ tạm → ô dán NGAY TRONG TRANG (không dùng hộp prompt — trên điện thoại nó rỗng, em tưởng đã dán) */
+    var moO = function(){
+      var o = b.parentNode.querySelector('[data-danmo="o"]');
+      if (!o){ o = document.createElement('input'); o.setAttribute('data-danmo', 'o'); o.type = 'text'; o.setAttribute('autocomplete', 'off'); o.setAttribute('inputmode', 'url');
+        o.placeholder = '👇 Bấm giữ vào ô này → chọn «Dán»';
+        o.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin:4px 0 6px;padding:14px 12px;border-radius:12px;border:2px dashed #f8c95c;background:rgba(248,201,92,.1);color:inherit;font:700 16px system-ui,sans-serif';
+        var thu = function(){ setTimeout(function(){ var v = String(o.value || '').trim(); if (!v) return; if (layMa(v) && !b.disabled) di(v); }, 60); };   /* VA-SOIGEM4-23-11 paste + input không gọi cap_ve_ma hai lần */
+        o.addEventListener('input', thu); o.addEventListener('paste', thu);
+        b.insertAdjacentElement('afterend', o); }
+      b.textContent = '👇 Bấm giữ vào ô vàng → chọn «Dán»';
+      try { o.focus(); o.scrollIntoView({ block: 'center' }); } catch (e) {}
+    };
+    b.onclick = function () {
+      var hoi = moO;   /* VA-DANMO4-23-11 */
+      try { navigator.clipboard.readText().then(function (t) { if (layMa(t)) di(t); else hoi(); }, hoi); } catch (e) { hoi(); }
+    };
+  })();
+  function bao(t, kieu) { var b = D.getElementById('bao'); b.textContent = t; b.className = kieu || ''; }
+
+  D.getElementById('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var lop = (D.getElementById('lop').value || '').replace(/\D/g, '');
+    var pin = (D.getElementById('pin').value || '').trim();
+    if (lop.length !== 5) { bao('Mã lớp gồm 5 chữ số (vd 26092).', 'loi'); return; }
+    if (!pin) { bao('Em gõ PIN nhé.', 'loi'); return; }
+    var maLop = D.getElementById('khoa').value + lop;
+    var nut = D.getElementById('nut'); nut.disabled = true; bao('Đang kiểm…');
+    fetch(SB_URL + '/rest/v1/rpc/cap_ve', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_lop: maLop, p_pin: pin })
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.ok || !j.ve) {
+          nut.disabled = false;
+          bao('Mã lớp hoặc PIN chưa đúng. Thử sai nhiều lần thì đợi 15 phút rồi thử lại — hoặc nhắn thầy xin PIN.', 'loi');
+          return;
+        }
+        var conGiay = Math.max(60, Math.floor(Number(j.het) - Date.now() / 1000));
+        D.cookie = 'tc_ve=' + j.ve + '; Path=/; Max-Age=' + conGiay + '; Secure; SameSite=Lax';
+        try {
+          localStorage.setItem('stu:id', String(j.id));
+          localStorage.setItem('stu:class', String(j.class_id));
+          if (j.name) localStorage.setItem('stu:name', String(j.name));
+          if (j.team) localStorage.setItem('stu:team', String(j.team)); else localStorage.removeItem('stu:team');
+        } catch (e) {}
+        bao('✓ Chào ' + (j.name || 'em') + '! Đang mở bài…', 'ok');
+        location.replace(sau || '/');
+      })
+      .catch(function () { nut.disabled = false; bao('Mạng đang chập — em thử lại sau ít giây nhé.', 'loi'); });
+  });
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<script src="/khoi-chilink.js" defer></script><!-- VA-CHILINK-25-11 -->
+</body>
+</html>

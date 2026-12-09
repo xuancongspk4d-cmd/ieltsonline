@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<!-- DANG-DECK: hs-web -->
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<script id="VA-HANGCHONOP-09-12">
+/* ==VA-HANGCHONOP-09-12== · HÀNG CHỜ NỘP BÀI KHI SUPABASE / MẠNG HỎNG (thầy 09/12: «làm thêm lớp đó cho khi supabase hỏng»).
+   Bọc window.fetch, CHỈ nhìn POST tới /rest/v1/submissions (bài làm). Gửi hỏng vì MẠNG (fetch ném lỗi) hoặc MÁY CHỦ 5xx / 408 / 429
+   → cất nguyên yêu cầu vào localStorage['hangChoNop'] + báo em «bài đã giữ trên máy, sẽ tự gửi lại».
+   KHÔNG đổi kết quả trả về: mã nộp vẫn nhận đúng lỗi như cũ (vẫn hiện nút nộp lại, sổ lỗi VA-SOLOI vẫn ghi).
+   Tự gửi lại: 4 giây sau khi mở trang · khi có mạng lại (online) · khi quay lại tab · mỗi 60 giây khi còn bài chờ.
+   2xx → xoá khỏi hàng · 4xx (409 trùng, 400 hồ sơ không còn…) → bỏ (gửi lại cũng vô ích) · mạng/5xx → giữ, thử sau. Quá 7 ngày → bỏ.
+   Chống trùng: cùng nội dung (body) chỉ giữ một bản; em bấm nộp lại mà lần ấy vào được → xoá bản đang chờ trùng nội dung.
+   Không giữ: BOARD-… (tín hiệu trên lớp), GAME-…, phiếu bình chọn (poll) — gửi muộn vô nghĩa.
+   Chèn ở VÙNG NGOÀI gói, ngay sau <head>, TRƯỚC mọi lớp bọc fetch khác → thấy body cuối cùng; gửi lại bằng fetch gốc. Nguồn: va_hangchonop.py */
+(function () {
+  var W = window;
+  if (W.__hangChoNop) return; W.__hangChoNop = 1;
+  var goc = W.fetch;
+  if (typeof goc !== 'function') return;
+  var KHOA = 'hangChoNop', TOI_DA = 40, HAN = 7 * 864e5, CO_BAN = 300000;
+  function doc() {
+    try { var a = JSON.parse(W.localStorage.getItem(KHOA) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+  }
+  function luu(a) {
+    try {
+      if (!a.length) W.localStorage.removeItem(KHOA);
+      else W.localStorage.setItem(KHOA, JSON.stringify(a));
+      return true;
+    } catch (_) { return false; }
+  }
+  function laNop(u, o) {
+    try {
+      if (typeof u !== 'string' || !o || typeof o.body !== 'string') return false;
+      if (String(o.method || '').toUpperCase() !== 'POST') return false;
+      return /\/rest\/v1\/submissions(\?|$)/.test(u);
+    } catch (_) { return false; }
+  }
+  function nenGiu(body) {
+    try {
+      var g = JSON.parse(body); if (!g || typeof g !== 'object' || Array.isArray(g)) return false;
+      var ls = String(g.lesson || '');
+      if (/^(BOARD|GAME)-/.test(ls)) return false;
+      var it = g.items;
+      if (Array.isArray(it) && it[0] && (it[0].q === 'poll' || it[0].q === 'here')) return false;
+      return true;
+    } catch (_) { return false; }
+  }
+  function layDau(o) {
+    var h = {}, src = o.headers;
+    try {
+      if (src && typeof src.forEach === 'function' && !Array.isArray(src)) src.forEach(function (v, k) { h[k] = v; });
+      else if (Array.isArray(src)) src.forEach(function (p) { h[p[0]] = p[1]; });
+      else if (src) for (var k in src) if (Object.prototype.hasOwnProperty.call(src, k)) h[k] = src[k];
+    } catch (_) {}
+    return h;
+  }
+  function loiTam(st) { return st >= 500 || st === 408 || st === 429; }
+  var hop = null, hen = 0;
+  function bao(chu, mau) {
+    try {
+      var D = W.document; if (!D || !D.body) return;
+      if (!hop) {
+        hop = D.createElement('div'); hop.id = 'hangChoNopBao';
+        hop.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;max-width:92vw;'
+          + 'box-sizing:border-box;padding:12px 16px;border-radius:12px;font:600 15px/1.4 system-ui,sans-serif;'
+          + 'box-shadow:0 6px 24px rgba(0,0,0,.35);text-align:center;';
+        D.body.appendChild(hop);
+      }
+      hop.style.background = mau || '#7a4b00'; hop.style.color = '#fff'; hop.textContent = chu; hop.style.display = 'block';
+      clearTimeout(hen); hen = setTimeout(function () { if (hop) hop.style.display = 'none'; }, 9000);
+    } catch (_) {}
+  }
+  function giu(u, o) {
+    var a = doc(), b = o.body;
+    if (b.length > CO_BAN) return false;
+    for (var i = 0; i < a.length; i++) if (a[i].b === b) return true;
+    a.push({ luc: Date.now(), u: u, h: layDau(o), b: b, n: 0 });
+    while (a.length > TOI_DA) a.shift();
+    return luu(a);
+  }
+  function boTrung(b) {
+    var a = doc(), c = a.filter(function (x) { return x.b !== b; });
+    if (c.length !== a.length) luu(c);
+  }
+  var dangGui = false;
+  function guiLai() {
+    if (dangGui) return;
+    var a = doc(); if (!a.length) return;
+    var bay = Date.now();
+    a = a.filter(function (x) { return x && x.u && typeof x.b === 'string' && bay - (x.luc || 0) < HAN; });
+    luu(a);
+    var x = null;
+    for (var i = 0; i < a.length; i++) if (!a[i].dang || bay - a[i].dang > 30000) { x = a[i]; break; }
+    if (!x) return;
+    x.dang = bay; luu(a);
+    dangGui = true;
+    var xong = function (bo) {
+      dangGui = false;
+      var c = doc(), con = [];
+      for (var j = 0; j < c.length; j++) {
+        if (c[j].b === x.b) { if (!bo) { c[j].dang = 0; c[j].n = (c[j].n || 0) + 1; con.push(c[j]); } }
+        else con.push(c[j]);
+      }
+      luu(con);
+      if (bo === 'ok') {
+        if (!con.length) bao('✅ Đã gửi xong bài đang chờ lên máy chủ.', '#1f6b3a');
+        setTimeout(guiLai, 300);
+      }
+    };
+    try {
+      goc.call(W, x.u, { method: 'POST', headers: x.h, body: x.b }).then(function (r) {
+        var st = (r && r.status) || 0;
+        if (r && r.ok) xong('ok');
+        else if (st && !loiTam(st)) xong('bo');
+        else xong(false);
+      }, function () { xong(false); });
+    } catch (_) { xong(false); }
+  }
+  W.fetch = function (u, o) {
+    var nop = laNop(u, o);
+    var p = goc.apply(this, arguments);
+    if (!nop) return p;
+    var b = o.body;
+    return p.then(function (r) {
+      try {
+        if (r && r.ok) boTrung(b);
+        else if (r && loiTam(r.status) && nenGiu(b) && giu(u, o))
+          bao('📶 Máy chủ đang trục trặc — bài của em đã được GIỮ TRÊN MÁY và sẽ tự gửi lại. Đừng xoá dữ liệu trình duyệt nhé.');
+      } catch (_) {}
+      return r;
+    }, function (e) {
+      try {
+        if (nenGiu(b) && giu(u, o))
+          bao('📶 Mạng đang trục trặc — bài của em đã được GIỮ TRÊN MÁY và sẽ tự gửi lại khi có mạng.');
+      } catch (_) {}
+      throw e;
+    });
+  };
+  W.fetch.__daBocHangCho = 1;
+  W.__hangChoNopXem = function () { return doc(); };
+  W.__hangChoNopGui = guiLai;
+  try {
+    setTimeout(guiLai, 4000);
+    setInterval(function () { if (doc().length) guiLai(); }, 60000);
+    W.addEventListener('online', function () { setTimeout(guiLai, 1500); });
+    W.document.addEventListener('visibilitychange', function () { if (!W.document.hidden) setTimeout(guiLai, 1000); });
+  } catch (_) {}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ôn 3 phút hôm nay</title>
+<!--
+  ==ONHOMNAY-29-08== · BỘ ÔN 3 PHÚT MỖI NGÀY, RIÊNG TỪNG EM
+
+  VÌ SAO CÓ TRANG NÀY
+  ───────────────────
+  Trang tiến bộ chỉ ra em còn lẫn âm nào, nhưng để ôn thì em phải mở lại cả bài
+  20 câu. Ôn dồn một lúc thì nhớ kém hơn ôn vài phút mỗi ngày — nên trang này
+  lấy đúng những câu em CÒN SAI, gom lại thành một lượt ngắn.
+
+  KHÔNG CẦN SQL MỚI. `tien_bo_cua_con` đã trả về `cau` = mọi câu kèm ok + ngày
+  (lượt GẦN NHẤT mỗi câu). Từ đó chọn ngay trên máy em.
+
+  LUẬT CHỌN BÀI HÔM NAY
+  ─────────────────────
+  ① Câu gần nhất vẫn SAI, sắp theo NGÀY CŨ NHẤT trước — câu sai lâu mà chưa sửa
+     được thì đáng ôn hơn câu mới sai hôm qua.
+  ② Thiếu thì bù bằng câu ĐÚNG lâu rồi chưa đụng lại — đó mới là ôn theo giãn
+     cách, không chỉ là "làm lại câu sai".
+  ③ Tối đa 8 câu. Đặt tên "3 phút" thì phải làm xong trong 3 phút, không thì
+     lần sau em không mở nữa.
+
+  NỘP LẠI BẰNG NHÃN -NHA
+  ──────────────────────
+  Làm xong thì nộp, gom theo BÀI (mỗi bài một dòng `submissions`), nhãn mang
+  hậu tố `-NHA`.
+  ⚠ Nhờ hậu tố ấy: `ltKhopNhu20` ở 30 file LOẠI lượt này khỏi điểm thi đua trên
+    lớp, nhưng `tien_bo_cua_con` vẫn ĐỌC nó — nên câu em làm đúng hôm nay sẽ tự
+    rời khỏi danh sách ngày mai. Không nộp thì mai vẫn ra câu cũ, em làm hai lần
+    rồi chán.
+  ⚠ ĐỪNG bỏ hậu tố `-NHA` để "cho em thêm điểm": lượt ở nhà mà vào điểm đội là
+    sai ngược chiều và sai âm thầm (bài học VA-NHA-18-08).
+
+  LỜI LẼ
+  ──────
+  Trang này nói với EM: giao việc, ngắn, xong là khen. Trang tien-bo.html nói
+  với PHỤ HUYNH về cùng số liệu ấy nhưng bằng giọng báo tình hình.
+  ⚠ Không có tên hay điểm của bạn nào khác ở đây — cùng lời hứa với trang tiến bộ.
+-->
+<style>
+  :root{ --nen:#0f2417; --the:#16351f; --vien:#2b5a3a; --chu:#eaf5ec;
+         --mo:#9fc3ab; --vang:#ffd45e; --xanh:#5ad18a; --do:#ff8a80; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--nen); color:var(--chu);
+        font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+        padding:18px 14px 40px; }
+  .bao{ max-width:560px; margin:0 auto; }
+  h1{ font-size:24px; margin:0 0 4px; }
+  .sub{ color:var(--mo); font-size:14px; margin:0 0 18px; }
+  .the{ background:var(--the); border:1px solid var(--vien); border-radius:16px;
+        padding:18px; margin:14px 0; }
+  .dem{ color:var(--mo); font-size:13px; letter-spacing:.04em; }
+  .cap{ font-size:15px; color:var(--mo); margin:2px 0 14px; }
+  .hoi{ font-size:19px; font-weight:700; margin:0 0 14px; }
+  .loa{ display:inline-flex; align-items:center; gap:8px; background:#0d1f14;
+        border:1px solid var(--vien); color:var(--chu); border-radius:999px;
+        padding:11px 18px; font-size:17px; cursor:pointer; }
+  .chon{ display:block; width:100%; text-align:center; background:transparent;
+         color:var(--vang); border:1.5px solid rgba(255,212,94,.55);
+         border-radius:12px; padding:14px; font-size:18px; font-weight:700;
+         margin:9px 0 0; cursor:pointer; }
+  .chon.dung{ background:rgba(90,209,138,.15); border-color:var(--xanh); color:var(--xanh); }
+  .chon.sai{ background:rgba(255,138,128,.13); border-color:var(--do); color:var(--do); }
+  .nut{ display:block; text-align:center; background:var(--vang); color:#10240f;
+        font-weight:700; text-decoration:none; border-radius:12px; padding:13px;
+        margin:12px 0 0; }
+  .nut.phu{ background:transparent; color:var(--vang);
+            border:1px solid var(--vien); font-weight:600; }
+  .to{ font-size:44px; font-weight:800; text-align:center; margin:6px 0 2px; }
+</style>
+</head><body>
+
+
+<div class="bao" id="bo"><p class="sub">Đang mở bài ôn hôm nay…</p></div>
+
+<script>
+  var SB_URL = 'https://cshembjlifvknhsmucdz.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+
+  var SO_CAU = 8;                      /* "3 phút" thì phải xong trong 3 phút */
+  var bo = document.getElementById('bo');
+  var ma = (new URLSearchParams(location.search)).get('ma') || '';
+  function esc(t){ return String(t==null?'':t)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function loi(t){ bo.innerHTML = '<div class="the"><h2>Chưa mở được</h2>'
+    + '<p class="sub">' + esc(t) + '</p></div>'; }
+
+  /* Cùng luật đặt tên mp3 với trang tiến bộ và bảng MAN — đừng chế luật thứ hai. */
+  function tenMp3(w, giong){
+    return giong + '_' + String(w).toLowerCase().trim()
+      .replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'') + '.mp3';
+  }
+  /* capTu — y hệt tien-bo.html: "pool / pull → pull" → {ve:[...], dung:'pull'}.
+     Mô tả 4 vế (câu tìm từ khác loại) trả null: không phải cặp tối thiểu. */
+  function capTu(mota){
+    if (!mota) return null;
+    var s = String(mota).split('⚠')[0];
+    var p = s.split('→');
+    if (p.length < 2) return null;
+    var ve = p[0].split('/').map(function(x){ return x.trim(); })
+                 .filter(function(x){ return x; });
+    var dung = p[1].trim();
+    if (ve.length !== 2) return null;
+    if (ve.some(function(w){ return /\s/.test(w); })) return null;
+    if (ve.indexOf(dung) < 0) return null;
+    return { ve: ve, dung: dung };
+  }
+  function goc(bai){
+    return String(bai||'').replace(/^PA-/,'').replace(/-([A-C]|G[0-9]+|R)$/,'');
+  }
+  function phat(w){
+    var a = new Audio('audio/' + tenMp3(w,'us'));
+    a.onerror = function(){
+      var b = new Audio('audio/' + tenMp3(w,'gb'));
+      b.onerror = function(){
+        if (window.speechSynthesis){
+          var u = new SpeechSynthesisUtterance(w); u.lang='en-US';
+          speechSynthesis.cancel(); speechSynthesis.speak(u);
+        }
+      };
+      b.play().catch(function(){});
+    };
+    a.play().catch(function(){});
+  }
+
+  if (!ma) { loi('Thiếu mã trong link. Mở lại bằng đúng link thầy gửi nhé.'); }
+  else Promise.all([
+    fetch(SB_URL + '/rest/v1/rpc/tien_bo_cua_con', {
+      method:'POST',
+      headers:{ apikey:SB_KEY, Authorization:'Bearer '+SB_KEY,
+                'Content-Type':'application/json' },
+      body: JSON.stringify({ p_ma: ma })
+    }).then(function(r){
+      if (!r.ok) return r.json().then(function(e){
+        throw new Error((e && (e.message||e.hint)) || ('HTTP '+r.status)); });
+      return r.json();
+    }),
+    fetch('tu-cau.json').then(function(r){ return r.ok ? r.json() : {tu:{}}; })
+      .catch(function(){ return {tu:{}}; })
+  ]).then(function(kq){ ve(kq[0], (kq[1] && kq[1].tu) || {}); })
+   .catch(function(e){ loi(e.message); });
+
+  /* ── CHỌN BÀI HÔM NAY ────────────────────────────────────────────────────
+     ① câu gần nhất vẫn SAI, ngày cũ nhất trước
+     ② thiếu thì bù câu ĐÚNG lâu rồi chưa đụng lại (giãn cách)
+     ⚠ Câu nào tra tu-cau.json không ra CẶP TỐI THIỂU thì bỏ — không có hai vế
+       thì không hỏi được "nghe ra từ nào". */
+  function chonBai(cau, TU){
+    var co = [];
+    (cau||[]).forEach(function(x){
+      var c = capTu(TU[x.bai + '|' + x.q]);
+      if (c) co.push({ bai:x.bai, q:x.q, ok:x.ok, ngay:String(x.ngay||''), cap:c });
+    });
+    function cu(a,b){ return a.ngay < b.ngay ? -1 : (a.ngay > b.ngay ? 1 : 0); }
+    var sai = co.filter(function(x){ return x.ok === false; }).sort(cu);
+    var dung = co.filter(function(x){ return x.ok !== false; }).sort(cu);
+    return sai.concat(dung).slice(0, SO_CAU);
+  }
+
+  function ve(d, TU){
+    if (!d || !d.ten) { loi('Không thấy hồ sơ của con.'); return; }
+    var ds = chonBai(d.cau, TU);
+    var h = [];
+    h.push('<h1>Ôn 3 phút · ' + esc(d.ten) + '</h1>');
+
+    if (!ds.length){
+      h.push('<div class="the"><h2>Hôm nay chưa có gì để ôn</h2>'
+        + '<p class="sub">Con chưa làm bài nào, hoặc mấy câu con làm đều đúng cả. '
+        + 'Học thêm một buổi rồi quay lại nhé.</p>'
+        + '<a class="nut phu" href="tien-bo.html?ma=' + encodeURIComponent(ma)
+        + '">← Về trang kết quả</a></div>');
+      bo.innerHTML = h.join(''); return;
+    }
+
+    h.push('<p class="sub">Hôm nay ' + ds.length + ' câu — nghe rồi chọn từ con nghe được.</p>');
+    ds.forEach(function(x, i){
+      h.push('<div class="the" data-cau="' + i + '">');
+      h.push('<div class="dem">Câu ' + (i+1) + ' / ' + ds.length + '</div>');
+      h.push('<div class="hoi">Con nghe được từ nào?</div>');
+      h.push('<button class="loa" data-nghe="' + esc(x.cap.dung) + '">🔊 Nghe lại</button>');
+      x.cap.ve.forEach(function(w){
+        h.push('<button class="chon" data-i="' + i + '" data-tu="' + esc(w) + '">'
+          + esc(w) + '</button>');
+      });
+      h.push('</div>');
+    });
+    h.push('<div class="the" id="ket" style="display:none"></div>');
+    bo.innerHTML = h.join('');
+
+    var daChon = {};
+    bo.addEventListener('click', function(ev){
+      var b = ev.target.closest ? ev.target.closest('button') : null;
+      if (!b) return;
+      if (b.dataset.nghe){ phat(b.dataset.nghe); return; }
+      if (!b.dataset.tu) return;
+      var i = +b.dataset.i;
+      if (daChon[i] !== undefined) return;        /* chọn rồi thì thôi */
+      var x = ds[i], la = (b.dataset.tu === x.cap.dung);
+      daChon[i] = la;
+      var the = bo.querySelector('[data-cau="' + i + '"]');
+      the.querySelectorAll('.chon').forEach(function(n){
+        if (n.dataset.tu === x.cap.dung) n.classList.add('dung');
+        else if (n === b) n.classList.add('sai');
+      });
+      phat(x.cap.dung);
+      if (Object.keys(daChon).length === ds.length) xong(ds, daChon, d);
+    });
+  }
+
+  function xong(ds, daChon, d){
+    var dung = 0;
+    ds.forEach(function(_, i){ if (daChon[i]) dung++; });
+    var e = document.getElementById('ket');
+    e.style.display = 'block';
+    e.innerHTML =
+        '<div class="to">' + dung + ' / ' + ds.length + '</div>'
+      + '<p class="sub" style="text-align:center">'
+      + (dung === ds.length
+          ? 'Đúng hết. Mai con quay lại nhé — mỗi ngày vài phút là nhớ lâu nhất.'
+          : 'Mấy câu còn nhầm mai sẽ hiện lại cho con nghe thêm. Không sao cả.')
+      + '</p>'
+      + '<a class="nut phu" href="tien-bo.html?ma=' + encodeURIComponent(ma)
+      + '">← Về trang kết quả</a>';
+    e.scrollIntoView({ behavior:'smooth', block:'center' });
+    nop(ds, daChon, d);
+  }
+
+  /* ── NỘP LẠI, GOM THEO BÀI ───────────────────────────────────────────────
+     Mỗi bài một dòng `submissions`, nhãn mang hậu tố -NHA.
+     ⚠ Nhờ -NHA: điểm thi đua trên lớp KHÔNG tính lượt này (ltKhopNhu20 loại nó
+       ở 30 file), nhưng tien_bo_cua_con VẪN đọc — nên câu con làm đúng hôm nay
+       tự rời danh sách ngày mai.
+     ⚠ Hỏng thì IM LẶNG: con đã ôn xong rồi, báo lỗi mạng lúc này chỉ tổ làm
+       con tưởng mình làm sai. */
+  /* ⚠ rpc `tien_bo_cua_con` KHÔNG trả `student_id` — đã đo: nó chỉ trả ten,
+     lop, tong_cau, buoi, cau, bai_thieu, luot_nha, da_tu_sua. Bản đầu của
+     trang này viết `student_id: d.id` nên MỌI lượt nộp sẽ hỏng câm.
+     Không sửa rpc để thêm id: mã xem nằm trong link gửi Zalo, thêm id vào đó
+     là ai cầm link cũng biết student_id rồi nộp bài thay em được.
+     → Tra id bằng TÊN + LỚP, đúng cách deck học sinh vẫn làm. Tên và lớp thì
+       rpc đã trả rồi, nên không lộ thêm gì. */
+  function timId(d){
+    if (!d.lop || !d.ten) return Promise.resolve(null);
+    return fetch(SB_URL + '/rest/v1/students?class_id=eq.'
+        + encodeURIComponent(d.lop) + '&name=eq.' + encodeURIComponent(d.ten)
+        + '&select=id&limit=1',
+        { headers:{ apikey:SB_KEY, Authorization:'Bearer '+SB_KEY } })
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(rows){ return (rows && rows[0] && rows[0].id) || null; })
+      .catch(function(){ return null; });
+  }
+
+  function nop(ds, daChon, d){
+    var theo = {};
+    ds.forEach(function(x, i){
+      (theo[x.bai] = theo[x.bai] || []).push({ q:x.q, ok:!!daChon[i] });
+    });
+    timId(d).then(function(sid){
+      if (!sid) return;          /* không tra được thì thôi, đừng nộp rác */
+      Object.keys(theo).forEach(function(bai){
+        var it = theo[bai];
+        var dung = it.filter(function(y){ return y.ok; }).length;
+        try{
+          fetch(SB_URL + '/rest/v1/submissions', {
+            method:'POST',
+            headers:{ apikey:SB_KEY, Authorization:'Bearer '+SB_KEY,
+                      'Content-Type':'application/json', Prefer:'return=minimal' },
+            body: JSON.stringify({
+              student_id: sid, class_id: d.lop || null,
+              lesson: bai + '-NHA', right_cnt: dung, total_cnt: it.length,
+              blank_cnt: 0, items: it, source:'on-hom-nay' })
+          }).catch(function(){});
+        }catch(_){}
+      });
+    });
+  }
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+</body></html>

@@ -1,0 +1,1148 @@
+<!DOCTYPE html><html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bảng điểm hai đội, chiếu trong buổi học.">
+<meta property="og:title" content="Bảng điểm trực tiếp · Thầy Công">
+<meta property="og:description" content="Bảng điểm hai đội, chiếu trong buổi học.">
+<meta property="og:image" content="https://ieltsonline.uk/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<title>🏆 Bảng điểm trực tiếp</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--gold:#f4c04f;--teal:#22c1b6;--ink:#f7f2ea;--mut:#b7a3cc;--green:#4fdd80;--red:#ff5964}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);
+background:radial-gradient(130% 100% at 85% 108%,#123f45 0%,#241041 55%,#1c0a30 100%);
+padding:14px 18px 10px;overflow:hidden;display:flex;flex-direction:column;height:100vh}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* ---------- đầu trang ---------- */
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;flex:0 0 auto}
+.hd .t{font-size:clamp(17px,2.1vw,28px);font-weight:800;color:var(--gold)}
+.hd .l{font-size:clamp(12px,1.3vw,18px);color:var(--mut)}
+.hd .up{margin-left:auto;font-size:clamp(11px,1.1vw,15px);color:var(--mut);display:flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,89,100,.55)}70%{box-shadow:0 0 0 9px rgba(255,89,100,0)}100%{box-shadow:0 0 0 0 rgba(255,89,100,0)}}
+#markBtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:var(--mut);
+border-radius:999px;padding:4px 11px;font-size:clamp(10px,1vw,13px);cursor:pointer;font-family:inherit}
+#markBtn:hover{background:rgba(255,255,255,.16);color:var(--ink)}
+#markBtn.on{border-color:var(--gold);color:var(--gold)}
+#cogBtn{background:none;border:0;color:var(--mut);font-size:clamp(13px,1.3vw,17px);cursor:pointer;padding:2px 4px}
+#cogBtn:hover{color:var(--ink)}
+.cfg{display:none;flex:0 0 auto;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px;
+padding:8px 10px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.16);border-radius:12px}
+.cfg.on{display:flex}
+.cfg label{font-size:clamp(10px,1vw,13px);color:var(--mut)}
+.cfg select,.cfg input{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22);border-radius:8px;
+color:var(--ink);padding:5px 8px;font-size:clamp(11px,1.05vw,14px);font-family:inherit}
+.cfg button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:var(--ink);
+border-radius:999px;padding:5px 11px;font-size:clamp(10px,1vw,13px);cursor:pointer;font-family:inherit}
+.cfg button:hover{background:rgba(255,255,255,.18)}
+.cfg .hint{font-size:clamp(10px,1vw,13px);color:var(--mut)}
+/* ---------- băng thông báo ---------- */
+#flash{flex:0 0 auto;height:0;overflow:hidden;transition:height .35s;text-align:center}
+#flash.on{height:clamp(34px,4.4vh,52px)}
+#flash b{display:inline-block;margin-top:2px;font-size:clamp(15px,2vw,26px);font-weight:800;
+background:linear-gradient(90deg,var(--gold),#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:pop .5s}
+@keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+/* ---------- 2 đội ---------- */
+.board{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1 1 auto;min-height:0}
+.tm{position:relative;border-radius:20px;padding:14px 16px;border:3px solid rgba(255,255,255,.16);
+background:rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .4s,border-color .4s}
+.tm.lead{box-shadow:0 0 34px rgba(248,201,92,.28)}
+.tm.L.lead{border-color:var(--gold)} .tm.D.lead{border-color:var(--teal)}
+.tm.bump{animation:bump .6s}
+@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.035)}100%{transform:scale(1)}}
+.tm .crown{position:absolute;top:8px;right:14px;font-size:clamp(20px,2.2vw,32px);display:none}
+.tm.lead .crown{display:block;animation:pop .5s}
+.tm .nm{font-size:clamp(16px,2vw,28px);font-weight:800;display:flex;align-items:center;gap:8px}
+.tm.L .nm,.tm.L .big{color:var(--gold)} .tm.D .nm,.tm.D .big{color:var(--teal)}
+.tm .big{font-size:clamp(40px,6.4vw,88px);font-weight:800;line-height:1;margin:0}
+.tm .cap{font-size:clamp(10px,1.1vw,15px);color:var(--mut)}
+.bar{height:10px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden;margin:7px 0 5px}
+.bar>i{display:block;height:100%;border-radius:99px;transition:width .8s cubic-bezier(.2,.9,.2,1)}
+.tm.L .bar>i{background:linear-gradient(90deg,#c9922a,var(--gold))}
+.tm.D .bar>i{background:linear-gradient(90deg,#12867e,var(--teal))}
+.mini{display:flex;gap:14px;flex-wrap:wrap;font-size:clamp(11px,1.25vw,17px);color:var(--mut)}
+.mini b{color:var(--ink)}
+.names{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px;overflow:hidden}
+.chip{font-size:clamp(10px,1.05vw,14px);background:rgba(255,255,255,.1);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.chip b{color:var(--green)}
+.chip.vinhdanh{border-color:#ffd45e;background:rgba(255,212,94,.15);color:#ffd45e}/*VA-VINHDANH-06-08*/
+.chip.perfect{background:rgba(79,221,128,.2);border:1px solid rgba(79,221,128,.5)}
+.chip.new{animation:pop .5s}
+.need{margin-top:auto;font-size:clamp(11px,1.2vw,16px);color:var(--gold);padding-top:6px}
+/* ---------- vừa nộp ---------- */
+.feed{flex:0 0 auto;margin-top:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:8px;
+display:flex;align-items:center;gap:10px;min-height:clamp(28px,3.6vh,44px)}
+.feed .lb{font-size:clamp(10px,1.05vw,14px);color:var(--mut);white-space:nowrap;letter-spacing:.06em}
+.feed .row{display:flex;gap:8px;overflow:hidden;flex:1}
+.ev{font-size:clamp(11px,1.2vw,16px);background:rgba(255,255,255,.08);border-radius:999px;
+padding:4px 11px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.ev.hot{background:rgba(79,221,128,.18);border:1px solid rgba(79,221,128,.45)}
+.ev.fresh{animation:slidein .5s}
+@keyframes slidein{from{transform:translateX(-14px);opacity:0}to{transform:none;opacity:1}}
+.empty{text-align:center;color:var(--mut);font-size:clamp(13px,1.6vw,22px);padding:22px 10px;line-height:1.6}
+@media(max-width:620px){.board{grid-template-columns:1fr}}
+</style><style>
+/* ==BANGNHUNG-CSS== · VA-BANGNHUNG-15-09 · CHẾ ĐỘ NHÚNG TRONG SLIDE
+   Bật bằng ?nhung=1 và ?mau=tq. KHÔNG có tham số thì không một luật nào
+   dưới đây chạm tới trang — khoá Phát Âm giữ nguyên diện mạo cũ.        */
+html.nhung, html.nhung body{ background:transparent !important; }
+html.nhung body{ padding:0; }
+html.nhung .hd{ padding-right:230px; margin-bottom:6px; }  /* chừa thẻ QR góc phải của deck */
+html.nhung .hd .t{ display:none; }        /* slide đã có tiêu đề rồi — đừng nói hai lần */
+/* ==BANGTEN-CSS== · VA-BANGTEN-15-09 · cột Tên thôi bị bóp.
+   `white-space:nowrap` + 12 cột + tiêu đề dài = bảng đòi rộng hơn khung,
+   rồi trình duyệt ép hai cột chữ NGẮN nhất (Tên · Đội) về gần 0.
+   `table-layout:fixed` lấy lại quyền chia cột cho CSS.                   */
+html.nhung .bcbang table{ table-layout:fixed; width:100%; }
+html.nhung .bcbang th:nth-child(1),
+html.nhung .bcbang td:nth-child(1){ width:20%; }
+html.nhung .bcbang th:nth-child(2),
+html.nhung .bcbang td:nth-child(2){ width:6%; }
+/* Tiêu đề dài thì CẮT, đừng đẩy bảng rộng ra. Ô SỐ vẫn nowrap như cũ —
+   số xuống dòng là bảng nhảy. */
+html.nhung .bcbang th{ overflow:hidden; text-overflow:ellipsis; }
+html.nhung .bcbang td:nth-child(1){ overflow:hidden; text-overflow:ellipsis; }
+/* ==BANGCUON-CSS== · VA-BANGCUON-15-09 · bảng từng em cuộn TRONG khung.
+   `.bcbang th` là position:sticky; sticky dính vào VÙNG CUỘN GẦN NHẤT, nên
+   nếu .bcbang không bị giới hạn chiều cao thì vùng cuộn là cả trang và hàng
+   tiêu đề dính lên đỉnh TRANG — đè đúng thanh công cụ của thầy.          */
+html.nhung #board{ overflow:hidden; }
+html.nhung .bcbang{ max-height:100%; overflow:auto; }
+html.nhung .hd{ position:relative; z-index:5; }   /* lưới thứ hai */
+html.nhung .bcbang th:first-child,
+html.nhung .bcbang td:first-child{ padding-right:22px; }
+/* ==BANGGON-CSS== · VA-BANGGON-15-09 · lấp chỗ trống + cỡ chữ màn chiếu.
+   Chỗ thừa phải có người nhận. Khi chưa ai nộp, #board bị display:none
+   (dòng 776) nên không phần tử nào giãn — lề auto của #empty nhận thay.  */
+html.nhung #empty{ margin-top:auto; margin-bottom:auto; }
+html.nhung .chan-bq{ display:none; }        /* © đang nằm lửng giữa màn chiếu */
+html.nhung .feed{ margin-top:14px; }        /* dải VỪA NỘP thành chân bảng */
+
+/* Cả lớp nhìn từ 4–5 mét, không phải nửa mét. */
+html.nhung .hd .l{ font-size:clamp(15px,1.7vw,24px); }
+html.nhung .hd .up{ font-size:clamp(13px,1.35vw,19px); gap:10px; }
+html.nhung .empty{ font-size:clamp(19px,2.3vw,34px); padding:10px; }
+html.nhung .feed .lb{ font-size:clamp(12px,1.25vw,17px); }
+html.mau-tq{
+  --gold:#f8c95c; --teal:#3ee8d3; --ink:#faf6ee;
+  --mut:rgba(250,246,238,.72); --green:#4fdd80; --red:#ff5f6d;
+}
+</style>
+<style>
+/* ==BANGCOT-CSS== · VA-BANGCOT-15-09 · Tổng Quát: hai thẻ đội thu gọn thành
+   một hàng tiêu đề, bảng từng em nhận hết chỗ còn lại.
+   ⚠ Mọi luật đều đi kèm `.bcot` — lớp ấy chỉ được gắn khi laTongQuat(bài)
+     đúng, nên khoá Phát Âm không dính một luật nào. */
+.board.bcot{ grid-template-rows:auto minmax(0,1fr); }
+.board.bcot .tm{ padding:9px 14px; }
+.board.bcot .tm .big{ font-size:clamp(28px,4.2vw,58px); }
+.board.bcot .tm .bar,
+.board.bcot .tm .names,
+.board.bcot .tm .need{ display:none; }   /* huy hiệu từng bạn nay có cả một
+                                            dòng trong bảng — đừng nói hai lần */
+.bcbang{ grid-column:1/-1; min-height:0; overflow:auto;
+  border-radius:18px; border:2px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.22); }
+.bcbang table{ width:100%; border-collapse:collapse;
+  font-size:clamp(13px,1.45vw,21px); }
+.bcbang th,.bcbang td{ padding:5px 12px; text-align:left; white-space:nowrap; }
+.bcbang th{ position:sticky; top:0; z-index:1; background:#120826;
+  color:var(--mut); font-weight:600; font-size:.86em; }
+.bcbang th.n,.bcbang td.n{ text-align:right; font-variant-numeric:tabular-nums; }
+.bcbang tr+tr td{ border-top:1px solid rgba(255,255,255,.07); }
+.bcbang tr.sang td{ background:rgba(248,201,92,.13); color:var(--gold);
+  font-weight:700; }
+.bcbang td.L{ color:var(--gold); } .bcbang td.D{ color:var(--teal); }
+.bcbang td.trong{ text-align:center; color:var(--mut); padding:20px; }
+/* Màn chiếu xa: trong khung slide thì chữ to thêm một bậc. */
+html.nhung .bcbang table{ font-size:clamp(15px,1.65vw,25px); }
+</style>
+<script>
+/* ==BANGNHUNG-JS== · chạy sớm, trước khi trang vẽ gì. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    /* Nền trong suốt CHỈ đúng khi đang nằm trong khung của slide. Nút thoái
+       lui "mở ở tab mới" dùng chính địa chỉ này; ở tab riêng mà trong suốt
+       thì thầy nhận một trang trắng bệch. Nên hỏi thêm: mình có đang bị
+       nhúng không. */
+    var trongKhung = false;
+    try { trongKhung = (window.top !== window.self); } catch (_) { trongKhung = true; }
+    if (q.get('nhung') === '1' && trongKhung) document.documentElement.classList.add('nhung');
+    if (q.get('mau') === 'tq')  document.documentElement.classList.add('mau-tq');
+  } catch (_) {}
+})();
+</script>
+</head><!-- VA-NODEP-07-09 · 6 thẻ mô tả · noindex. -->
+<body>
+
+
+<canvas id="fx"></canvas>
+<div class="hd">
+  <div class="t">🏆 Bảng điểm trực tiếp</div>
+  <div class="l" id="lesson"></div>
+  <div class="up"><span class="dot"></span><span id="upd">đang tải…</span>
+    <button id="markBtn" onclick="markNow()" title="Chỉ tính bài nộp từ lúc này — dùng khi 2 lớp học liền nhau cùng một bài">⏱ Bắt đầu buổi</button>
+    <button id="dongBoBtn" onclick="dongBoChoHocSinh()" title="Đăng đúng bộ số đang hiện lên Supabase để học sinh thấy giống hệt">📤 Đồng bộ điểm này cho học sinh</button>
+    <button id="cogBtn" onclick="toggleCfg()" title="Tuỳ chọn lọc thời gian" aria-label="Tuỳ chọn">⚙</button>
+  </div>
+</div>
+<div class="cfg" id="cfg">
+  <label>Bài</label>
+  <select id="lesSel" onchange="setLesson(this.value)"><option value="">— đang tải —</option></select>
+  <label>Chỉ tính bài nộp</label>
+  <select id="modeSel" onchange="setMode(this.value)">
+    <option value="today">cả ngày hôm nay</option>
+    <option value="mark">từ lúc bấm ⏱ Bắt đầu buổi</option>
+    <option value="60">1 giờ qua</option>
+    <option value="180">3 giờ qua</option>
+    <option value="360">6 giờ qua</option>
+    <option value="0">tất cả các buổi</option>
+  </select>
+  <label>Mốc</label>
+  <input type="datetime-local" id="markIn" onchange="setMarkAt(this.value)">
+  <button onclick="markNow()">⏱ Bây giờ</button>
+  <button onclick="clearMark()">↺ Bỏ mốc</button>
+  <label>Khi nộp nhiều lần</label>
+  <select id="lanSel" onchange="setLan(this.value)">
+    <option value="dau">lần nộp đầu</option>
+    <option value="cuoi">lần nộp gần nhất</option>
+    <option value="cao">kết quả cao nhất</option>
+  </select>
+  <span class="hint" id="cfgHint"></span>
+</div>
+<div id="flash"><b></b></div>
+<div id="board" class="board"></div>
+<div id="empty" class="empty" style="display:none">Chưa có bạn nào nộp mã.<br>Các em vào <b>thaycong.com/nop-ma</b> để nộp nhé!</div>
+<div class="feed"><span class="lb">⚡ VỪA NỘP</span><div class="row" id="feed"></div></div>
+<script>
+var ENDPOINT='https://script.google.com/macros/s/AKfycbye6enyrDce2YfzCdDwHNhhL7_oW17KzrJQ9ZSYWogfXfbz1mwQdrTt-dGPQF4sNQNW/exec';
+var Q=new URLSearchParams(location.search);
+var LESSON=(Q.get('lesson')||'').toUpperCase();      /* trống = lấy bài mới nhất */
+var SIZE={L:+(Q.get('l')||0), D:+(Q.get('d')||0)};   /* sĩ số mỗi đội (tuỳ chọn) */
+var EVERY=+(Q.get('s')||10)*1000;
+var MINS=Q.get('m')!==null?+Q.get('m'):0;            /* ?m=N: chỉ tính N phút gần đây · mặc định 0 = theo ô chọn */
+var MAC_DINH_CUA='today';                            /* GIỐNG DECK: cả ngày hôm nay */
+var TEAM={L:{ic:'🦁',nm:'Lions'},D:{ic:'🐬',nm:'Dolphins'}};
+
+/* ---------- lọc thời gian: mốc ⏱ hoặc cửa sổ ---------- */
+var CUR=LESSON;                              /* bài đang xem — đổi được ngay trên trang */
+function ckey(){return 'bd-cfg-'+(CUR||'auto');}
+function loadCfg(){
+  var o=null; try{o=JSON.parse(localStorage.getItem(ckey())||'null');}catch(e){}
+  if(!o||typeof o!=='object')o={mode:(MINS>0?String(MINS):MAC_DINH_CUA),mark:0,wc:70,lan:'dau'};
+  if(Q.get('w'))o.wc=+Q.get('w');            /* link từ công cụ của thầy áp tỉ lệ luôn */
+  if(!o.wc)o.wc=70;
+  if(o.mark&&Date.now()-o.mark>12*3600000){o.mark=0;if(o.mode==='mark')o.mode=(MINS>0?String(MINS):'0');}
+  return o;
+}
+var CFG=loadCfg();
+function saveCfg(){try{localStorage.setItem(ckey(),JSON.stringify(CFG));}catch(e){}}
+function setLesson(v){
+  saveCfg();                                  /* giữ cài đặt của bài cũ */
+  CUR=(v||'').toUpperCase(); CFG=loadCfg();
+  seen={}; lastScore={L:null,D:null}; lastLead=''; first=true;   /* sang bài khác thì đừng bắn pháo */
+  paintMark(); pull();
+}
+/* danh sách bài lấy thẳng từ Sheet */
+function baseOf2(L){return String(L||'').toUpperCase().replace(/-[A-D]$/,'');}
+/* luyện tai & bài test là phần tự luyện — không lên bảng thi đua */
+/* VA-NOILOC-15-09 · thêm hai nhãn bài NÓI. `NOI-<bài>` là em đã nộp đang
+   chờ chấm (0 điểm), `NOICHAM-<bài>` là điểm thầy chấm thang 10 —
+   thầy chốt 15/09 điểm bài nói TÍNH RIÊNG, không vào thang 40.
+   ⚠ Phải kể CẢ HAI: `NOICHAM-` không bắt đầu bằng `NOI-` (sau NOI là
+     chữ C chứ không phải gạch), nên chỉ thêm `NOI` là bỏ lọt đúng cái
+     nhãn MANG ĐIỂM. */
+var SKIP_TAG=/^(TAI|TEST|GAME|NOI|NOICHAM)-/i;
+function loadLessons(){
+  fetch(ENDPOINT+'?limit=2000').then(function(r){return r.json();}).then(function(j){
+    if(!j||!j.ok)return;
+    var cnt={},part={};
+    (j.rows||[]).forEach(function(r){
+      var L=String(r.lesson||'').trim().toUpperCase(); if(!L||SKIP_TAG.test(L))return;
+      cnt[L]=(cnt[L]||0)+1;
+      var b=L.replace(/-[A-D]$/,''); if(b!==L)part[b]=(part[b]||0)+1;
+    });
+    /* chỉ liệt kê BÀI; phần A/B/C/D gộp vào bài mẹ cho khỏi rối */
+    var opts=['<option value="">— bài mới nhất —</option>'];
+    Object.keys(part).sort().forEach(function(b){
+      opts.push('<option value="'+b+'">'+b+' ('+part[b]+' lượt)</option>');});
+    Object.keys(cnt).sort().forEach(function(L){
+      if(part[baseOf2(L)])return;                     /* là một phần của bài đã liệt kê */
+      opts.push('<option value="'+L+'">'+L+' ('+cnt[L]+' lượt)</option>');});
+    var sel=document.getElementById('lesSel');
+    sel.innerHTML=opts.join(''); sel.value=CUR||'';
+  }).catch(function(){});
+}
+function getMark(){return CFG.mode==='mark'?(CFG.mark||0):0;}
+function cutoff(){
+  if(CFG.mode==='mark')return CFG.mark||0;
+  if(CFG.mode==='0')return 0;
+  if(CFG.mode==='today'){var d=new Date();d.setHours(0,0,0,0);return d.getTime();}
+  return Date.now()-(+CFG.mode||120)*60000;
+}
+function modeLabel(){
+  if(CFG.mode==='mark')return CFG.mark?('từ '+new Date(CFG.mark).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})):'chưa đặt mốc — đang tính tất cả';
+  if(CFG.mode==='0')return 'mọi buổi';
+  if(CFG.mode==='today')return 'cả ngày hôm nay';
+  return (+CFG.mode>=60 ? (Math.round(+CFG.mode/60)+' giờ qua') : ('chỉ '+CFG.mode+' phút gần đây'));
+}
+function wCorrect(){return (+CFG.wc||70)/100;}   /* còn dùng cho bài cũ trên Sheet */
+/* ĐIỂM CỦA MỘT CÂU đọc từ chính cái nhãn: …-G3 là câu game thứ 3, đáng 3 điểm;
+   câu thường 1 điểm (thầy chốt 31/07). Không ghi cứng — bài khác có G7 là tự
+   đáng 7 điểm. Giống hệt bản trong deck và Bảng Thi Đua: BA NƠI MỘT CÔNG THỨC. */
+function diemCau(nhan){
+  var m=/-G(\d+)$/.exec(String(nhan||'').toUpperCase());
+  return m ? (+m[1]||1) : 1;
+}
+/* VA-TRAN40-06-08 · Bài đầy đủ: A 5 + B 5 + C 5 + game 15 + vòng đọc 10 = 40.
+   Trần cũ 30 có từ 31/07, trước khi có vòng đọc (thầy chốt 40 ngày 06/08). */
+function diemToiDa(){ var g=0; for(var i=1;i<=5;i++) g+=i; return 5+5+5+g+10; }
+
+/* ══ VA-BOTHANG40-05-09 · BỎ THANG 40 KHỎI KHOÁ TỔNG QUÁT ═══════════════════════
+   Thầy 05/09: "thang 40 là mang qua từ phát âm. không còn phù hợp nên cứ bỏ
+   thang đó khỏi khóa tổng quát nhé."
+   Phát Âm giữ thang 40 như cũ. Tổng Quát (mã bài A1…/A2…) lấy mẫu số ĐO ĐƯỢC
+   từ chính các dòng nộp: theo TỪNG nhãn phần, số ô lớn nhất thấy được × điểm
+   mỗi câu của nhãn ấy, rồi cộng lại.
+   ⚠ Lấy MAX theo nhãn, không lấy tổng tt của riêng em: em chỉ nộp phần A rồi
+   đúng hết mà mẫu số cũng chỉ là phần A thì ra 100% và được ⭐ — đúng cái bẫy
+   VA-VINHDANH-06-08 đã dựng thang trọn bài để tránh.
+   ⚠ Phần chưa ai nộp thì KHÔNG vào mẫu số. Bảng chỉ biết những gì lớp đã làm. */
+/* ==VA-BANGB1XH-26-09== · B1 cũng là khoá Tổng Quát (cùng máy tính điểm __a2Tinh, cùng thang đo được).
+   Trước 26/09 regex chỉ nhận A1/A2 → bài B1 bị tính theo thang Phát Âm. */
+function laTongQuat(l){ return /^(A[12]|B1)/.test(String(l||'').toUpperCase()); }
+function toiDaDoDuoc(per){
+  var m = {};
+  Object.keys(per||{}).forEach(function(k){
+    var v = per[k], nhan = k.slice(k.indexOf('|') + 1);
+    var d = (v.tt || 0) * (v.dc || 1);
+    if (!(nhan in m) || d > m[nhan]) m[nhan] = d;
+  });
+  var s = 0; Object.keys(m).forEach(function(n){ s += m[n]; });
+  return s;
+}
+function thangBai(lesson, per){
+  if (!laTongQuat(lesson)) return diemToiDa();
+  var d = toiDaDoDuoc(per);
+  return d > 0 ? d : diemToiDa();      /* chưa ai nộp thì đừng chia cho 0 */
+}
+
+/* ==BANGCOT-JS-START== · VA-BANGCOT-15-09 · BẢNG TỪNG EM (khoá Tổng Quát)
+   Thuần: vào `list` + `per` + thang, ra một chuỗi HTML. Không đọc DOM, không
+   đọc localStorage, không tính lại điểm — nên bài kiểm chạy thẳng được. */
+var BC_NGUONG = 80;        /* VA-VINHDANH-06-08 · % ĐIỂM TRỌN BÀI để được ⭐ */
+function bcChu(t){
+  return String(t===undefined||t===null?'':t)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+/* Tên cột phần, cắt mã bài ra khỏi nhãn: 'A2LSC2L1-B' → 'B' · '…-G3' → 'Game'.
+   Năm câu game về CHUNG một cột, giống deck Phát Âm. */
+function bcTenPhan(nhan, goc){
+  var p = String(nhan||'').toUpperCase(), g = String(goc||'').toUpperCase();
+  if (g && p.indexOf(g+'-') === 0) p = p.slice(g.length+1);
+  else if (g && p === g) return '';
+  if (/^G\d+$/.test(p)) return 'Game';
+  return p;
+}
+function bcBang(list, per, thang, goc){
+  /* gom theo (em × cột phần) */
+  var cot = [], thay = {}, oEm = {};
+  Object.keys(per||{}).forEach(function(k){
+    var v = per[k] || {};
+    var c = bcTenPhan(k.slice(k.indexOf('|')+1), goc);
+    if (!c) return;                       /* bài một nhãn: không sinh cột */
+    if (!(c in thay)) { thay[c] = 1; cot.push(c); }
+    var n = String(v.name||'').toLowerCase();
+    var o = oEm[n] || (oEm[n] = {});
+    var cu = o[c];
+    o[c] = cu ? { rt:cu.rt+(v.rt||0), tt:cu.tt+(v.tt||0) }
+              : { rt:(v.rt||0), tt:(v.tt||0) };
+  });
+  cot.sort();
+  /* MỘT cột phần thì bỏ luôn: nó lặp lại y hệt cột "Đúng". */
+  if (cot.length < 2) cot = [];
+
+  var hang = (list||[]).slice().sort(function(a,b){
+    var da = a.rd||0, db = b.rd||0;
+    if (db !== da) return db - da;
+    return String(a.name||'').localeCompare(String(b.name||''), 'vi');
+  });
+
+  var h = '<div class="bcbang" id="bcBang"><table><tr><th>Tên</th><th>Đội</th>'
+    + cot.map(function(c){ return '<th class="n">'+bcChu(c)+'</th>'; }).join('')
+    + '<th class="n">Đúng</th><th class="n">Điểm</th></tr>';
+  if (!hang.length) {
+    h += '<tr><td class="trong" colspan="'+(4+cot.length)
+       + '">Chưa bạn nào nộp bài.</td></tr>';
+  }
+  hang.forEach(function(x){
+    var pd = thang ? Math.round((x.rd||0)/thang*100) : 0;
+    var sang = pd >= BC_NGUONG;
+    var o = oEm[String(x.name||'').toLowerCase()] || {};
+    h += '<tr class="'+(sang?'sang':'')+'">'
+      + '<td>'+(sang?'⭐ ':'')+bcChu(x.name)+'</td>'
+      + '<td class="'+(x.team==='L'?'L':(x.team==='D'?'D':''))+'">'
+      + (x.team==='L'?'🦁':(x.team==='D'?'🐬':'—'))+'</td>'
+      + cot.map(function(c){
+          var v = o[c];
+          return '<td class="n">'+(v&&v.tt ? (v.rt+'/'+v.tt) : '—')+'</td>';
+        }).join('')
+      + '<td class="n">'+(x.rt||0)+'/'+(x.tt||0)+'</td>'
+      + '<td class="n">'+(x.rd||0)+'/'+(thang||0)+'</td></tr>';
+  });
+  return h + '</table></div>';
+}
+/* ==BANGCOT-JS-END== */
+/* CHỐT KHÔNG LÙI — trong một buổi điểm chỉ được đi lên (thầy chốt 31/07).
+   Quân số tăng dần: bạn thứ tư vừa vào lớp, chưa làm gì, là mẫu số to ra và điểm
+   rơi. Bạn mới vào mà cả đội mất điểm thì vô lý. Nút "⏱ Bắt đầu buổi" xoá đỉnh —
+   một cơ chế giữ số cũ phải có đúng cái nút mà người ta NGHĨ là sẽ xoá nó. */
+function chotKhongLui(doi, diem){
+  var k='web:chot:'+(CUR||'')+':'+doi+':'+(CFG.mode||'');
+  var dinh=0;
+  try{ dinh=parseInt(sessionStorage.getItem(k)||'0',10)||0; }catch(_){}
+  if(diem>dinh){ dinh=diem; try{ sessionStorage.setItem(k,String(dinh)); }catch(_){} }
+  return dinh;
+}
+function xoaChot(){
+  try{ Object.keys(sessionStorage).forEach(function(k){
+    if(k.indexOf('web:chot:')===0) sessionStorage.removeItem(k); }); }catch(_){}
+}
+function wLabel(){var w=Math.round(wCorrect()*100);return w>=100?'100% đúng':(w+'% đúng + '+(100-w)+'% tham gia');}
+function setW(v){CFG.wc=+v;saveCfg();paintMark();pull();}
+function toggleCfg(){
+  var c=document.getElementById('cfg');
+  c.classList.toggle('on');
+  if(c.classList.contains('on'))loadLessons();
+}
+function setMode(v){CFG.mode=v;saveCfg();paintMark();pull();}
+function setLan(v){CFG.lan=v;saveCfg();paintMark();pull();}
+function localStr(ms){return new Date(ms-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);}
+function setMarkAt(v){var t=Date.parse(v);CFG.mark=isFinite(t)?t:0;CFG.mode='mark';saveCfg();paintMark();pull();}
+function markNow(){
+  xoaChot();   /* bắt đầu buổi mới = tính lại từ đầu, xoá cả đỉnh đã cất */CFG.mark=Date.now();CFG.mode='mark';saveCfg();paintMark();pull();}
+function clearMark(){CFG.mark=0;CFG.mode=(MINS>0?String(MINS):MAC_DINH_CUA);saveCfg();paintMark();pull();}
+function paintMark(){
+  var b=document.getElementById('markBtn');
+  if(CFG.mode==='mark'&&CFG.mark){b.className='on';
+    b.textContent='⏱ từ '+new Date(CFG.mark).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});}
+  else {b.className='';b.textContent='⏱ Bắt đầu buổi';}
+  var sel=document.getElementById('modeSel'); if(sel)sel.value=CFG.mode;
+  var ws=document.getElementById('wSel'); if(ws)ws.value=String(CFG.wc||70);
+  var ln=document.getElementById('lanSel'); if(ln)ln.value=CFG.lan||'dau';
+  var inp=document.getElementById('markIn'); if(inp)inp.value=CFG.mark?localStr(CFG.mark):'';
+  var ls=document.getElementById('lesSel'); if(ls&&ls.options.length>1)ls.value=CUR||'';
+  var h=document.getElementById('cfgHint');
+  if(h)h.textContent=(CFG.mode==='mark'&&!CFG.mark)?'⚠ chưa đặt mốc — bấm ⏱ Bây giờ':('Đang tính: '+modeLabel());
+}
+function baseLetter(n){var ps=String(n||'').trim().split(/\s+/);if(!ps.length)return '';
+  var l=ps[ps.length-1],f=l.normalize?l.normalize('NFD').replace(/[̀-ͯ]/g,''):l;
+  f=f.replace(/^[Đđ]/,'D');var c=f.charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'';}
+function autoTeam(n){var c=baseLetter(n);return c?(c<='M'?'L':'D'):'L';}
+function shortName(n){return String(n||'').trim().split(/\s+/).slice(-2).join(' ');}
+function agoText(t){var s=Math.round((Date.now()-t)/1000);
+  if(s<60)return 'vừa xong'; if(s<3600)return Math.round(s/60)+' phút trước';
+  return new Date(t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});}
+
+/* ---------- pháo giấy ---------- */
+var cv=document.getElementById('fx'),cx=cv.getContext('2d'),bits=[];
+function sizeFx(){cv.width=innerWidth;cv.height=innerHeight;}
+addEventListener('resize',sizeFx);sizeFx();
+function burst(n){
+  var cols=['#f4c04f','#22c1b6','#4fdd80','#ff8a5c','#ffffff'];
+  for(var i=0;i<(n||60);i++)bits.push({x:innerWidth/2+(Math.random()-.5)*260,y:innerHeight*.42,
+    vx:(Math.random()-.5)*9,vy:-Math.random()*11-4,g:.32+Math.random()*.16,
+    s:5+Math.random()*6,c:cols[(Math.random()*cols.length)|0],r:Math.random()*6,vr:(Math.random()-.5)*.4,a:1});
+  if(bits.length&&!raf)raf=requestAnimationFrame(tick);
+}
+var raf=0;
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for(var i=bits.length-1;i>=0;i--){var b=bits[i];
+    b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;b.r+=b.vr;b.a-=.008;
+    if(b.a<=0||b.y>cv.height+40){bits.splice(i,1);continue;}
+    cx.save();cx.globalAlpha=Math.max(0,b.a);cx.translate(b.x,b.y);cx.rotate(b.r);
+    cx.fillStyle=b.c;cx.fillRect(-b.s/2,-b.s/2,b.s,b.s*.6);cx.restore();}
+  raf=bits.length?requestAnimationFrame(tick):0;
+  if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+/* ---------- băng thông báo ---------- */
+var flashT=0;
+function flash(msg,ms){
+  var f=document.getElementById('flash');
+  f.querySelector('b').textContent=msg; f.className='on';
+  clearTimeout(flashT); flashT=setTimeout(function(){f.className='';},ms||4200);
+}
+/* ---------- số chạy ---------- */
+function countTo(el,to){
+  var from=+el.getAttribute('data-v')||0;
+  el.textContent=to;                      /* số đúng hiện ngay, hoạt ảnh chỉ là trang trí */
+  if(from===to)return;
+  el.setAttribute('data-v',to);
+  var t0=performance.now(),d=650;
+  (function step(t){
+    var k=Math.min(1,(t-t0)/d), e=1-Math.pow(1-k,3);
+    el.textContent=Math.round(from+(to-from)*e);
+    if(k<1)requestAnimationFrame(step);
+  })(t0);
+}
+
+var seen={}, lastScore={L:null,D:null}, lastLead='', first=true;
+/* mã nén 3 trường lọc theo lesson ở phía Sheet có thể trả thiếu phần con → xin cả bài khi cần */
+/* ---- Đọc thêm Supabase (bài đã nối tài khoản học sinh) -----------------------
+   Từ 28/07 học sinh nộp thẳng vào Supabase: qua trang web, qua file thầy gửi, và
+   điểm game thầy bấm trên deck cũng vào đó. Bảng này gộp cả hai nguồn rồi mới tính,
+   nên trang web, deck và Bảng Thi Đua luôn ra cùng một con số.
+   Khoá dưới đây là ANON PUBLIC (chỉ đọc/ghi qua RLS). */
+var SB_URL='https://cshembjlifvknhsmucdz.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+function sbHead(){ return {'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'}; }
+var SUPA_ONLY=['PA-E-AE'];                 /* bài đã bỏ hẳn Google Sheet */
+function chiSupa(lesson){
+  var g=String(lesson||'').toUpperCase().replace(/-[A-D]$/,'');
+  return SUPA_ONLY.indexOf(g)>-1;
+}
+var LOP_SUPA=(new URLSearchParams(location.search).get('lop')||'').trim()||null;  /* ==VA-BANGNHUNG-15-09== ?lop= thì GHIM lớp, không đoán nữa */
+var LOP_GHIM=!!LOP_SUPA;
+var DIEM_HIEN=null, SIZE_TU=null;   /* lớp · điểm đang hiện · sĩ số đội tự đọc */
+function supaRows(lesson){
+  if(!SB_URL||!lesson) return Promise.resolve([]);
+  var goc=String(lesson).toUpperCase().replace(/-[A-D]$/,'');      /* PA-E-AE-A → PA-E-AE */
+  var u=SB_URL+'/rest/v1/submissions?or=(lesson.like.'+encodeURIComponent(goc+'%')
+       +',lesson.eq.'+encodeURIComponent('GAME-'+goc)+')'
+       +'&select=student_id,class_id,lesson,right_cnt,total_cnt,items,created_at&order=created_at&limit=900';
+  return fetch(u,{headers:sbHead()}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+   .then(function(rows){
+     /* lớp nào có nhiều bài nộp nhất thì coi là lớp đang chiếu */
+     var dem={}; rows.forEach(function(x){ if(x.class_id) dem[x.class_id]=(dem[x.class_id]||0)+1; });
+     var top=Object.keys(dem).sort(function(a,b){ return dem[b]-dem[a]; })[0];
+     if(!LOP_GHIM && top && top!==LOP_SUPA){ LOP_SUPA=top; SIZE_TU=null; docSiSoDoi();
+       /* VA-COMAT-BD-17-08 · bật nhịp đọc "em có mặt". docSiSoDoi chỉ chạy MỘT LẦN mỗi lớp
+          nên không thể gửi lượt đọc theo nó — mẫu số sẽ đứng ở con số lúc mở
+          trang. Truyền HÀM chứ không truyền giá trị: thầy đổi bài trên trang
+          thì lượt đọc sau phải hỏi bài mới. */
+       ltNhipCoMat(function(){ return LOP_SUPA; },
+                   function(){ return CUR; }, SB_URL, SB_KEY); }
+     var ids={}; rows.forEach(function(x){ if(x.student_id) ids[x.student_id]=1; });
+     var ds=Object.keys(ids);
+     if(!ds.length) return [];
+     return fetch(SB_URL+'/rest/v1/students?id=in.('+ds.join(',')+')&select=id,name,team',{headers:sbHead()})
+      .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(st){
+        var by={}; st.forEach(function(x){ by[x.id]=x; });
+        return rows.map(function(x){
+          var s0=by[x.student_id]||{};
+          var it=(x.items||[])[0];
+          var laGame = it && it.q==='game';
+          return { lesson:String(x.lesson||'').toUpperCase(),
+                   name: laGame ? (it.doi==='L'?'Lions':'Dolphins') : (s0.name||''),
+                   team: laGame ? it.doi : (s0.team||''),
+                   score: laGame ? ((+x.right_cnt||0)+'/0') : ((+x.right_cnt||0)+'/'+(+x.total_cnt||0)),
+                   when: x.created_at };
+        }).filter(function(r){ return r.name; });
+      });
+   }).catch(function(){ return []; });
+}
+/* Sĩ số TỪNG ĐỘI — để phần "tham gia" của web ra đúng bằng deck. Chỉ đọc một lần mỗi lớp. */
+/* VA-COMAT-BD-17-08 · MẪU SỐ ĐIỂM ĐỘI = EM CÓ MẶT BUỔI NÀY (thầy chốt 17/08).
+   ⚠ KHỐI DƯỚI ĐÂY LÀ BẢN CHÉP TỰ ĐỘNG CỦA khoi_co_mat.js.
+     ĐỪNG SỬA TAY Ở ĐÂY. Sửa ở file nguồn rồi chạy lại cả bốn bản vá,
+     không thì bốn nơi có bốn bản luật và lệch ấy không ai nhìn thấy. */
+/* ── ①  MÃ BÀI: BỐN NƠI PHẢI HỎI CÙNG MỘT CHUỖI ──────────────────────────────
+   Bốn nơi đang cầm mã bài ở BỐN hình dạng khác nhau:
+       deck · hoc-*   window.__lvsLesson   → 'PA-AA-UH'      (đã sạch)
+       bang-diem      CUR                  → 'PA-AA-UH-A'    (có đuôi phần)
+       Bảng Thi Đua   baiHienTai()         → 'GAME-PA-AA-UH-G3' lúc chọn ô game
+   Truyền thẳng vào SQL thì bốn nơi hỏi bốn câu khác nhau và nhận bốn con số
+   khác nhau — mà cả bốn đều "chạy được", nên không ai thấy.
+   → LUẬT: chuẩn hoá mã bài Ở TRONG khối dùng chung, đừng tin nơi gọi đã sạch.
+
+   ⚠ DANH SÁCH ĐUÔI NÀY LẤY TỪ DỮ LIỆU THẬT, KHÔNG PHẢI TỪ TRÍ NHỚ (17/08).
+     Bản đầu tôi chỉ cắt -A…-D và -G<n> vì đó là hai đuôi tôi nhớ có. Chạy đoạn
+     đo trên Supabase mới thấy trong bảng submissions còn:
+         …-SLIDE   mốc slide thầy đang chiếu
+         …-POLL    dòng bình chọn
+         …-R       vòng đọc (bang-diem có sẵn phép /-R$/)
+     Ô chọn bài của Bảng Thi Đua dựng từ CHÍNH các nhãn ấy, nên thầy bấm trúng
+     'PA-AA-UH-SLIDE' là mã bài gửi đi thành 'PA-AA-UH-SLIDE', SQL trả 0 em, màn
+     hình ấy lặng lẽ quay về sĩ số trong khi ba màn hình kia đang chia theo 8 em
+     có mặt. Bốn màn hình bốn con số — đúng cái lượt vá này sinh ra để chặn.
+   → LUẬT: danh sách "những đuôi có thể gặp" phải ĐO từ dữ liệu thật rồi mới
+     viết. Nhớ ra được bao nhiêu thì chỉ chặn được bấy nhiêu, và phần không nhớ
+     ra không hề im lặng — nó thành một màn hình lệch.
+
+   ⚠ HÀM NÀY RÚT CỤT MỘT SỐ MÃ BÀI, VÀ ĐÓ LÀ CHUYỆN KHÔNG TRÁNH ĐƯỢC.
+     Mã bài phụ âm PA-P-B và PA-T-D kết thúc bằng đúng dạng đuôi phần (-B, -D):
+         PA-P-B  →  PA-P        PA-T-D  →  PA-T
+     Nhìn vào chuỗi thì "PA-P-B" và "PA-P phần B" giống hệt nhau. Không có cách
+     nào phân biệt, nên đừng ai sửa hàm này cho "khéo hơn" — chỗ chịu cái đoán
+     sai nằm ở SQL 20: phép khớp dừng ở ranh giới '-', nên PA-T vẫn bắt PA-T-D
+     mà KHÔNG bắt PA-TH-DH.
+   → LUẬT: chỗ nào không thể đoán chắc thì đừng đoán cho khéo hơn; hãy làm phép
+     khớp ở đầu kia CHỊU ĐƯỢC cái đoán sai. Hai bên phải sửa cùng nhau — gỡ ranh
+     giới '-' trong SQL 20 là bài "t d" lại nuốt học sinh bài "th dh".
+     (mục D của t_bonmauso.js canh đúng cặp này) */
+function ltGocBai(x){
+  return String(x || '').toUpperCase()
+    .replace(/^(BOARD|GAME)-/, '')          /* BOARD-PA-AA-UH → PA-AA-UH */
+    .replace(/-(HERE|GCHOT)$/, '')          /* …-HERE, …-GCHOT */
+    .replace(/-(SLIDE|POLL|R)$/, '')        /* …-SLIDE, …-POLL, …-R (vòng đọc) */
+    .replace(/-([A-D]|G\d+)$/, '');         /* …-A, …-G3 */
+}
+
+/* Bản sao ĐÚNG NGUYÊN VĂN phép khớp của SQL 20, viết bằng JS để bài kiểm chạy
+   được mà không cần Supabase. Không nơi nào trên giao diện gọi hàm này — nó chỉ
+   để CANH cho hai bên đừng lệch nhau.
+   → LUẬT: luật nằm ở hai thứ tiếng (SQL và JS) thì phải có một bài kiểm giữ hai
+     bản khớp nhau, không thì lần sửa sau chỉ chạm một bên. */
+function ltKhopNhu20(lesson, bai){
+  var L = String(lesson || '').toUpperCase(), B = String(bai || '').toUpperCase();
+  if (L === 'BOARD-' + B + '-HERE') return true;
+  if (L.indexOf('BOARD-' + B + '-') === 0 && /-HERE$/.test(L)) return true;
+  if (L.indexOf('BOARD-') === 0 || L.indexOf('GAME-') === 0) return false;
+  /* VA-NHA-18-08 · Lượt em LUYỆN Ở NHÀ không vào điểm thi đua trên lớp. Hậu tố
+     `-NHA` do trang deck gắn khi em vào bằng link ôn ở nhà (?nha=1), KHÔNG
+     gắn theo tên file: hoc-<mã>.html và file gửi Zalo là CÙNG một bộ
+     deck, dán nhãn theo file là mọi lượt làm TRÊN LỚP qua web rơi khỏi
+     điểm đội — sai ngược chiều và sai âm thầm.
+     Đặt chốt Ở ĐÂY vì đây là cửa duy nhất quyết định một dòng bài nộp
+     có thuộc bài này không. Chốt sau phép thử BOARD-/GAME- để không
+     đụng vào mấy dòng máy. */
+  if (/-NHA$/.test(L)) return false;
+  return L === B || L.indexOf(B + '-') === 0;
+}
+
+/* ── ②  KHOÁ ĐỈNH: lớp + bài + NGÀY ──────────────────────────────────────────
+   Có ngày để buổi hôm sau không thừa hưởng đỉnh của buổi hôm trước — sáng ra
+   lớp mới mở deck mà mẫu số đã là 7 thì điểm đội thấp giả ngay từ phút đầu. */
+function ltKhoaDinh(cid, bai){
+  return 'lt:comat:' + cid + ':' + ltGocBai(bai)
+       + ':' + new Date().toISOString().slice(0, 10);
+}
+
+/* ── ③  PHẦN THUẦN — không mạng, không đồng hồ ───────────────────────────────
+   Tách ra để BÀI KIỂM gọi thẳng được. Nếu luật "không lùi" nằm lẫn trong hàm
+   fetch thì kiểm nó phải giả mạng, mà giả mạng thì thứ được kiểm là bản giả. */
+function ltNhanCoMat(rows, cu){
+  var m = {L: 0, D: 0};
+  (rows || []).forEach(function(o){
+    var t = o && o.doi;
+    /* SQL 20 chỉ trả 'L'/'D' — em chưa xếp đội KHÔNG bị đoán vào đội nào.
+       Giữ đúng luật VA-KHONGDOAN-04-08 của deck. */
+    if(t === 'L' || t === 'D') m[t] = (+o.so_em) || 0;
+  });
+  cu = cu || {};
+  /* ② KHÔNG LÙI: một lượt đọc trượt (mạng chập) không được làm mẫu số tụt, vì
+     mẫu số tụt là điểm đội NHẢY VỌT rồi buổi sau nhảy ngược. */
+  ['L', 'D'].forEach(function(t){ m[t] = Math.max(+m[t] || 0, +cu[t] || 0); });
+  return m;
+}
+
+/* Mẫu số THẬT SỰ dùng. Gọi ở MỌI chỗ trước đây đọc thẳng sĩ số.
+   `si` là sĩ số gốc của nơi gọi — mỗi nơi giữ tên biến riêng (SI_DOI, SIZE_TU,
+   g.size) nên phải truyền vào; còn LUẬT thì chỉ có một bản. */
+function ltSiDung(t, si){
+  si = +si || 0;
+  var cm = +((typeof LT_CO_MAT !== 'undefined' && LT_CO_MAT && LT_CO_MAT[t]) || 0);
+  if(!cm) return si;                 /* ① đầu buổi, chưa ai mở deck → sĩ số cũ */
+  return si ? Math.min(cm, si) : cm; /* ③ có mặt không thể hơn sĩ số */
+}
+
+/* ── ④  PHẦN CÓ MẠNG ────────────────────────────────────────────────────────*/
+var LT_CO_MAT = null;                /* null = chưa đọc được lần nào */
+function ltDocCoMat(cid, bai, url, key){
+  var goc = ltGocBai(bai);
+  if(!(url && key && cid && goc)) return;
+  fetch(url + '/rest/v1/rpc/si_doi_co_mat?p_lop=' + encodeURIComponent(cid)
+        + '&p_bai=' + encodeURIComponent(goc),
+        {headers: {apikey: key, Authorization: 'Bearer ' + key,
+                   'Content-Type': 'application/json'}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(rows){
+      /* Chưa chạy SQL 20 → hàm không tồn tại → r.ok sai → giữ nguyên sĩ số cũ.
+         Đây là đường lui, không phải lỗi: bản vá áp trước khi thầy chạy SQL
+         vẫn chạy đúng như cũ, chỉ là chưa đổi gì. */
+      if(!rows) return;
+      var kho = ltKhoaDinh(cid, bai), cu = {};
+      try{ cu = JSON.parse(sessionStorage.getItem(kho) || '{}') || {}; }catch(_){}
+      var m = ltNhanCoMat(rows, cu);
+      try{ sessionStorage.setItem(kho, JSON.stringify(m)); }catch(_){}
+      LT_CO_MAT = m;
+    })
+    .catch(function(){});
+}
+
+/* ── ⑤  NHỊP ĐỌC LẠI — 30 GIÂY, GIỐNG HỆT BỐN NƠI ───────────────────────────
+   Suýt vấp chỗ này. Deck thầy có sẵn `setInterval(docSiSo, 30000)` nên đặt lượt
+   đọc vào trong docSiSo là tự có nhịp. Ba nơi kia THÌ KHÔNG:
+       hoc-*.html    docSiSo chạy MỘT LẦN lúc mở trang
+       bang-diem     docSiSoDoi "chỉ đọc một lần mỗi lớp"
+   Chép y hệt cách của deck sang đó thì mẫu số bị chốt ở con số lúc MỞ TRANG —
+   mà lúc mở trang thì chưa ai kịp phát nhịp HERE, nên CO_MAT = 0 và cả buổi
+   lặng lẽ chia theo sĩ số cũ. Bản vá "chạy được", không báo lỗi, và không làm gì.
+   → LUẬT: khối dùng chung phải mang theo NHỊP của nó. Dựa vào nhịp có sẵn của
+     nơi nhận là bốn nơi bốn nhịp — bốn màn hình bốn con số ở cùng một giây.
+
+   `layCid` / `layBai` là hàm, không phải giá trị: thầy đổi lớp hoặc đổi bài
+   giữa buổi thì lượt đọc sau phải hỏi lớp mới. Truyền giá trị vào là khoá cứng
+   lớp lúc mở trang. */
+var LT_NHIP = null;
+function ltNhipCoMat(layCid, layBai, url, key){
+  if(LT_NHIP) return;                       /* gọi hai lần không đẻ hai nhịp */
+  function lan(){
+    try{ ltDocCoMat(layCid(), layBai(), url, key); }catch(_){}
+  }
+  lan();
+  LT_NHIP = setInterval(lan, 30000);
+}
+
+/* Cho bài kiểm node nạp được. Trình duyệt không có `module` nên câu này im. */
+
+function docSiSoDoi(){
+  if(!LOP_SUPA) return;
+  fetch(SB_URL+'/rest/v1/students?class_id=eq.'+encodeURIComponent(LOP_SUPA)
+        +'&active=not.is.false&select=name,team',{headers:sbHead()})
+   .then(function(r){ return r.ok?r.json():[]; })
+   .then(function(x){
+     if(!x.length) return;
+     var s={L:0,D:0};
+     x.forEach(function(st){ if(/^(GAME|BANG) · /.test(st.name||'')) return;
+       var t=(st.team==='L'||st.team==='D')?st.team:null; if(t) s[t]++; });   /* VA-KHONGDOAN-BD-17-08 · chưa xếp đội thì KHÔNG đoán, KHÔNG đếm vào đội nào */
+     SIZE_TU=s; pull();
+   }).catch(function(){});
+}
+/* Đăng bộ số đang hiện lên Supabase dưới nhãn BOARD-<bài> — đúng chỗ trang học sinh đọc.
+   Dùng chung hồ sơ ẩn "BANG · deck" với deck để hai bên không đá nhau. */
+function dongBoChoHocSinh(){
+  var b=document.getElementById('dongBoBtn');
+  var goc=String(CUR||'').toUpperCase().replace(/-[A-D]$/,'');
+  if(!LOP_SUPA||!goc||!DIEM_HIEN){ alert('Chưa có bài nộp nào của lớp — chưa biết đăng điểm cho lớp nào.'); return; }
+  var cu=b.textContent; b.textContent='đang gửi…'; b.disabled=true;
+  function xong(ok){ b.disabled=false;
+    b.textContent = ok ? ('✅ học sinh đã thấy '+DIEM_HIEN.L+'–'+DIEM_HIEN.D) : '⚠ chưa gửi được — bấm lại';
+    setTimeout(function(){ b.textContent=cu; }, 6000); }
+  function ghi(id){
+    return fetch(SB_URL+'/rest/v1/submissions',{method:'POST',headers:sbHead(),
+      body:JSON.stringify({student_id:id, class_id:LOP_SUPA, lesson:'BOARD-'+goc,
+        right_cnt:DIEM_HIEN.L, total_cnt:DIEM_HIEN.D, blank_cnt:0,
+        items:[{q:'board', L:DIEM_HIEN.L, D:DIEM_HIEN.D}], source:'api'})})
+      .then(function(r){ return !!(r&&r.ok); });
+  }
+  fetch(SB_URL+'/rest/v1/students?class_id=eq.'+encodeURIComponent(LOP_SUPA)
+        +'&name=eq.'+encodeURIComponent('BANG · deck')+'&select=id',{headers:sbHead()})
+   .then(function(r){ return r.ok?r.json():[]; })
+   .then(function(rows){
+     if(rows.length) return rows[0].id;
+     var h=sbHead(); h['Prefer']='return=representation';
+     return fetch(SB_URL+'/rest/v1/students?select=id,class_id,name,team',{method:'POST',headers:h,
+       body:JSON.stringify({class_id:LOP_SUPA,name:'BANG · deck',pin:null,guest:true,active:false})})
+      .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(x){ if(!x[0]) throw 0; return x[0].id; });
+   })
+   .then(ghi).then(xong).catch(function(){ xong(false); });
+}
+/* ---- CÔNG TẮC ĐIỂM GAME (thầy chốt 03/08) ----
+   Điểm câu game chỉ vào bảng khi thầy bấm "cộng điểm" trên deck; lúc đó deck ghi
+   dòng BOARD-<bài>-GCHOT với items=[{q:k}]. BỐN NƠI đọc điểm dùng CHUNG đoạn này —
+   sửa thì sửa cả bốn, sót một chỗ là hai nơi hai con số. */
+var CHOT_MOC=1785690000000;    /* 03/08/2026 00:00 giờ VN — ngày đổi luật. Bài nộp
+                                  TRƯỚC mốc vẫn tính như cũ, không thì điểm của các
+                                  buổi đã dạy tụt hết vì hồi đó chưa có GCHOT. */
+var CHOT_LECH=5*60*1000;       /* trừ hao giờ máy thầy vs giờ máy chủ */
+/* VA-WEBCONG-05-08 · MỐC RIÊNG CHO PHẦN A B C. Không xài chung CHOT_MOC (mốc của game, 03/08):
+   xài chung thì điểm A B C của mọi buổi đã dạy từ 03/08 tới nay tụt hết. */
+var PCHOT_MOC=1785862800000;   /* 05/08/2026 00:00 giờ VN */
+/* CHỈ những bài này có nút công bố trên deck. Bài không có tên ở đây thì điểm phần
+   A B C vào bảng NGAY như cũ — quên thêm bài mới thì KHÔNG AI MẤT ĐIỂM, đó là
+   hướng hỏng an toàn, chọn có chủ ý. */
+var BAI_CO_CONG=['PA-E-AE','PA-II-I','PA-UU-U','PA-AA-UH','PA-ER-UH'];
+function coCongPhan(nhan){ var b=String(nhan||'').toUpperCase().replace(/-[ABCR]$/,''); return BAI_CO_CONG.indexOf(b)>=0; }
+var chotDong=[];               /* các dòng GCHOT đọc gần nhất — đọc hỏng thì giữ nguyên */
+/* VA-THUONGDOC2-06-08 · ±5 tham gia vòng đọc — CHỈ ĐỌC từ dòng công tắc, không tính lại.
+   Lọc lớp y hệt locChot ngay dưới: trang này xem được nhiều lớp, đọc nhầm dòng của
+   lớp khác là cộng ±5 của buổi khác vào bảng. */
+function locThuongDoc(cut){
+  var ra={L:0,D:0}, mw=-1;
+  chotDong.forEach(function(x){
+    if(LOP_SUPA && x.class_id && x.class_id!==LOP_SUPA) return;
+    var w=Date.parse(x.created_at)||0;
+    if(cut && w && w<cut-CHOT_LECH) return;
+    (x.items||[]).forEach(function(it){
+      var t=it&&it.docThuong;
+      if(!t || w<mw) return;
+      mw=w; ra.L=+t.L||0; ra.D=+t.D||0;
+    });
+  });
+  return ra;
+}
+function locChot(cut){
+  var s={};
+  chotDong.forEach(function(x){
+    if(LOP_SUPA && x.class_id && x.class_id!==LOP_SUPA) return;
+    var w=Date.parse(x.created_at)||0;
+    if(cut && w && w<cut-CHOT_LECH) return;
+    /* VA-WEBCONG-05-08 · công tắc phần A B C đi CHUNG dòng BOARD-<bài>-GCHOT, chỉ khác items:
+       game ghi {q:3}, phần ghi {p:'A'}. Khoá câu là SỐ, khoá phần là CHỮ nên không
+       đụng nhau — nhét chung một object, không chỗ gọi locChot nào phải sửa. */
+    (x.items||[]).forEach(function(it){ var q=+(it&&it.q); if(q>0) s[q]=1;
+      var p=String((it&&it.p)||'').toUpperCase(); if(p==='A'||p==='B'||p==='C'||p==='R') s[p]=1; });
+  });
+  return s;
+}
+function chotRows(lesson){
+  if(!SB_URL||!lesson) return Promise.resolve(null);
+  var goc=String(lesson).toUpperCase().replace(/-[A-D]$/,'').replace(/-G\d+$/,'');
+  var u=SB_URL+'/rest/v1/submissions?lesson=eq.'+encodeURIComponent('BOARD-'+goc+'-GCHOT')
+       +'&select=class_id,items,created_at&order=created_at.desc&limit=60';
+  return fetch(u,{headers:sbHead()}).then(function(r){ return r.ok?r.json():null; })
+   .then(function(rows){ if(rows) chotDong=rows; return null; })
+   .catch(function(){ return null; });
+}
+function boCauChuaChot(nhan, chot, luc){
+  /* VA-WEBCONG-05-08 · NHÁNH PHẦN A B C, đặt TRƯỚC nhánh câu game. Nhãn phần kết thúc bằng
+     -A/-B/-C, nhãn câu game bằng -G<số> — hai nhánh không giẫm nhau, để phần
+     trước cho khỏi phải đọc hết mới hiểu. */
+  var mp=/-([ABCR])$/.exec(String(nhan||'').toUpperCase());
+  if(mp){
+    if(luc && luc<PCHOT_MOC) return false;   /* buổi đã dạy: tính như cũ */
+    if(!coCongPhan(nhan)) return false;      /* bài chưa có nút: tính như cũ */
+    return !(chot && chot[mp[1]]);
+  }
+  var m=/-G(\d+)$/.exec(String(nhan||'').toUpperCase());
+  if(!m) return false;
+  if(luc && luc<CHOT_MOC) return false;
+  return !(chot && chot[+m[1]]);
+}
+function pull(){
+  /* Sheet chỉ lọc KHỚP CHÍNH XÁC tên bài. Chọn "cả bài" (BAI-II-I gồm -A…-D) thì phải
+     xin hết rồi tự lọc, nếu không sẽ trống trơn. */
+  var exact=/-[A-D]$/i.test(CUR); Promise.all([
+   chiSupa(CUR) ? Promise.resolve({ok:true, rows:[]})     /* bài Supabase: bỏ qua Sheet */
+     : fetch(ENDPOINT+(CUR&&exact?('?lesson='+encodeURIComponent(CUR)+'&limit=800'):'?limit=2000'))
+         .then(function(r){return r.json();}).catch(function(){ return {ok:false, rows:[]}; }),
+   supaRows(CUR),
+   chotRows(CUR)          /* chỉ nạp danh sách công tắc; lọc theo mốc làm ở dưới */
+ ]).then(function(kq){
+   var j=kq[0]||{rows:[]}, rSupa=kq[1]||[];
+   if((!j||!j.ok) && !rSupa.length) return;              /* cả hai nguồn đều im thì thôi */
+   /* Gộp hai nguồn. Bạn nộp qua web thì có ở CẢ HAI — phần tính điểm bên dưới vốn đã
+      chỉ lấy lần nộp ĐẦU TIÊN của mỗi (bạn × phần) nên không bị đếm hai lần. */
+   var rows=(j.rows||[]).concat(rSupa);
+   rows.sort(function(a,b){ return (Date.parse(a.when)||0)-(Date.parse(b.when)||0); });
+    var lesson=CUR;
+    if(!lesson&&rows.length){for(var i=rows.length-1;i>=0;i--){var L0=String(rows[i].lesson||'').trim();/* VA-NOILOC-15-09 · chỗ này KHÔNG đi qua SKIP_TAG, nên em vừa nộp bài nói xong là bảng mở ra ở một bài không tồn tại. */if(L0&&!SKIP_TAG.test(L0)){lesson=L0.toUpperCase();break;}}}
+    document.getElementById('lesson').textContent=lesson||'';
+    var mk=getMark();
+    var cut=cutoff();
+    /* Chưa đọc được công tắc lần nào thì coi như CHƯA chốt câu nào — thà giấu điểm
+       một nhịp rồi hiện ra, còn hơn hiện điểm thầy chưa duyệt. */
+    var CHOT=locChot(cut);
+    var THUONG_DOC=locThuongDoc(cut);   /* VA-THUONGDOC2-06-08 */
+    /* Vào trang không kèm ?lesson= thì bài mới đoán ra ở trên; xin công tắc cho
+       đúng bài đó để nhịp sau đã có sẵn. */
+    if(lesson && lesson!==CUR) chotRows(lesson);
+    /* lấy lần ĐẦU TIÊN của mỗi (bạn × phần), rồi cộng dồn các phần lại */
+    var per={}, skipped=0, ev=[], game={L:0,D:0}, gw={};
+    /* điểm game thầy bấm trên deck — dòng GAME-<bài>, lấy bản mới nhất mỗi đội */
+    var gtag='GAME-'+String(lesson||'').toUpperCase();
+    rows.forEach(function(r){
+      if(String(r.lesson||'').trim().toUpperCase()!==gtag)return;
+      var t=(String(r.team||'').toUpperCase()==='L'||/lion/i.test(r.name||''))?'L':'D';
+      var v=parseInt(String(r.score||'').split('/')[0],10); if(!isFinite(v))return;
+      var w=Date.parse(r.when)||0;
+      if(gw[t]===undefined||w>=gw[t]){gw[t]=w;game[t]=v;}
+    });
+    rows.forEach(function(r){
+      var L=String(r.lesson||'').toUpperCase();
+      if(SKIP_TAG.test(L))return;
+      if(lesson && L!==lesson && L.indexOf(lesson+'-')!==0)return;
+      /* BỎ CÂU GAME THẦY CHƯA BẤM CỘNG ĐIỂM (thầy chốt 03/08) */
+      if(boCauChuaChot(L, CHOT, Date.parse(r.when)||0))return;
+      var tt0=Date.parse(r.when);
+      if(cut){ if(isFinite(tt0)&&tt0<cut){skipped++;return;} }
+      var nm=String(r.name||'').trim(); if(!nm)return;
+      var p=String(r.score||'').split('/'),rt=+p[0]||0,tt=+p[1]||0; if(!tt)return;
+      var k=nm.toLowerCase()+'|'+L;
+      if(!per[k]){per[k]={name:nm,team:String(r.team||'').toUpperCase(),rt:rt,tt:tt,tries:0,when:tt0,
+                          dc:diemCau(L)};   /* dc = điểm mỗi câu của NHÃN này */
+        ev.push({k:k,name:nm,rt:rt,tt:tt,when:isFinite(tt0)?tt0:Date.now()});}
+      else {
+        /* nộp lại: giữ bài nào là do ô "Khi nộp nhiều lần" quyết định */
+        var L0=CFG.lan||'dau', c0=per[k];
+        if(L0==='cuoi'){ if(tt0>c0.when){ c0.rt=rt; c0.tt=tt; c0.when=tt0; } }
+        else if(L0==='cao'){ var a1=tt?rt/tt:0, b1=c0.tt?c0.rt/c0.tt:0;
+          if(a1>b1){ c0.rt=rt; c0.tt=tt; c0.when=tt0; } }
+        else if(tt0<c0.when){ c0.rt=rt; c0.tt=tt; c0.when=tt0; }
+      }
+      per[k].tries++;
+    });
+    var agg={};
+    Object.keys(per).forEach(function(k){
+      var v=per[k], n=v.name.toLowerCase();
+      /* VA-DOC15-06-08 · VÒNG ĐỌC KHÔNG ĂN THEO THƯỞNG "+1 CẢ ĐỘI ĐÃ NỘP".
+         Nó có thưởng tham gia RIÊNG (+5 / −5), mà hai khoản ấy trả lời cùng một câu
+         hỏi "cả đội có tham gia không" — cộng cả hai là trả công hai lần. Trần vòng
+         đọc là 10 + 5 = 15 (thầy chốt 06/08).
+         Chỉ bỏ dòng -R khỏi phép ĐẾM NGƯỜI; điểm đọc vẫn vào tử số như thường. */
+      var laDoc=/-R$/.test(String(k.slice(k.indexOf('|')+1)||'').toUpperCase());
+      /* VA-KHONGDOAN-BD-17-08 · Đội LẤY TỪ SUPABASE. Em chưa xếp đội thì ĐỂ TRỐNG.
+         Bản cũ đoán theo chữ cái đầu của tên (A–M vào Lions) — chú thích ở đây
+         từng viết "không có mới đoán theo tên gọi", tức là biết mình đang đoán
+         và tưởng thế là an toàn. Nó chỉ an toàn khi mọi em đều đã có đội; còn
+         lại thì deck và web ra hai con số cho cùng một buổi.
+         → LUẬT: "có đường lui" khác "đường lui đúng". */
+      if(!agg[n])agg[n]={name:v.name,rt:0,tt:0,rd:0,parts:0,
+        /* VA-KHONGDOAN-BD-17-08 · em chưa xếp đội thì team = null. list.filter(x.team===t)
+           ở dưới tự loại em ấy khỏi CẢ HAI đội — đúng như deck. */
+        team:((v.team==='L'||v.team==='D')?v.team:null)};
+      agg[n].rt+=v.rt; agg[n].tt+=v.tt; agg[n].parts++;
+      if(!laDoc) agg[n].chung=1;   /* VA-DOC15-06-08 · có bài NGOÀI vòng đọc */
+      /* rd = ĐIỂM (câu game nặng hơn) · rt = số câu, chỉ để hiện chữ */
+      agg[n].rd+=v.rt*(v.dc||1);
+    });
+    var list=Object.keys(agg).map(function(k){var x=agg[k];x.pc=x.tt?x.rt/x.tt:0;return x;});
+    /* có điểm game thầy bấm trên deck thì vẫn hiện bảng, dù chưa bạn nào nộp mã */
+    var hasAny=list.length||game.L||game.D;
+    document.getElementById('empty').style.display=hasAny?'none':'block';
+    document.getElementById('board').style.display=hasAny?'grid':'none';
+
+
+  /* VA-THUONGCAU-16-08 · ĐẾM SỐ CÂU GAME MÀ CẢ ĐỘI ĐỀU CÓ CHỌN (thầy chốt 16/08).
+     Mỗi câu như thế được +1. Điều kiện là CÓ CHỌN — đúng sai không xét, vì đây
+     là thưởng THAM GIA, cùng tinh thần với +1 đủ đội và ±5 vòng đọc.
+     Đếm theo tên đã hạ chữ thường: một bạn nộp lại hai lần vẫn là một người.
+     `lay` rút (tên, nhãn, đội) ra khỏi một dòng — mỗi nơi một hình dạng dữ
+     liệu nên phải truyền vào, còn LUẬT ĐẾM thì chỉ có một bản duy nhất. */
+  function demCauDuDoi(dong, doi, quan, lay) {
+    if (!(quan > 0)) return 0;
+    var theo = {};
+    (dong || []).forEach(function (r) {
+      var o = lay(r); if (!o || o.doi !== doi) return;
+      /* ══ VA-DUPHAN3-05-09 · ĐẾM PHẦN, KHÔNG CHỈ ĐẾM CÂU GAME ═══════════
+         Thầy 05/09: đủ quân xét THEO TỪNG SLIDE CHỐT — A·B·C·G1…G5.
+         `-R` (vòng đọc) đứng ngoài: đã có ±5 tham gia riêng. */
+      var m = /-(A|B|C|G\d+)$/.exec(String(o.nhan || '').toUpperCase());
+      if (!m) return;
+      (theo[m[1]] = theo[m[1]] || {})[String(o.ten || '').toLowerCase()] = 1;
+    });
+    var n = 0;
+    Object.keys(theo).forEach(function (k) {
+      if (Object.keys(theo[k]).length >= quan) n++;
+    });
+    return n;
+  }
+    /* VA-BOTHANG40-05-09 · thang của BÀI NÀY — đo từ `per` vừa gom xong */
+    var THANG_BAI = thangBai(lesson, per);
+    var st={};
+    ['L','D'].forEach(function(t){
+      var mem=list.filter(function(x){return x.team===t;});
+      var rt=0,tt=0,rd=0; mem.forEach(function(x){rt+=x.rt;tt+=x.tt;rd+=(x.rd||0);});
+      var pc=tt?rt/tt:0, size=SIZE[t]||ltSiDung(t, SIZE_TU?SIZE_TU[t]:0)/* VA-COMAT-BD-17-08 */, pp=size?Math.min(1,mem.length/size):0;
+      /* ---- MỘT CÔNG THỨC DUY NHẤT, giống deck và Bảng Thi Đua (thầy chốt 31/07)
+             điểm đội = round( tổng điểm ÷ quân số ) + 1 nếu CẢ ĐỘI đã nộp + game
+         Quân số chưa đọc được (chưa ai vào lớp, mất mạng) thì tạm lấy số bạn đã
+         nộp — có bao nhiêu tính bấy nhiêu, chốt-không-lùi lo phần không cho tụt. */
+      var quan=size||mem.length;
+      /* VA-DOC15-06-08 · chỉ đếm bạn có bài NGOÀI vòng đọc — vòng đọc có +5 riêng. */
+      var memChung=mem.filter(function(x){return x.chung;});
+      var duDoi=quan>0 && memChung.length>=quan;
+      var base=quan?Math.round(rd/quan):0;
+      /* VA-THUONGCAU-16-08 · +1 mỗi câu game cả đội có chọn. Trang này gộp theo (tên|nhãn)
+         nên đếm thẳng từ `per` — khoá của nó CHÍNH LÀ 'tên|nhãn'. */
+      var thCau=demCauDuDoi(Object.keys(per), t, quan, function(k){
+        var v=per[k];
+        return { ten:v.name, nhan:k.slice(k.indexOf('|')+1),
+                 doi:((v.team==='L'||v.team==='D')?v.team:null) };   /* VA-KHONGDOAN-BD-17-08 */
+      });
+      /* VA-DUPHAN3-05-09 · thầy 05/09 bật lại, nay đếm theo slide chốt */
+      void 0;   /* (giữ chỗ) VA-BOTHCAU-25-08 · thầy chốt 25/08: BỎ thưởng "cả đội cùng chọn câu". Nó thưởng sự tham gia, không xét đúng sai, và đội ít người ăn dễ hơn hẳn. Đặt về 0 chứ không cắt biểu thức — muốn lùi thì xoá đúng dòng này. */
+      var tho=base+0/* VA-DUPHAN3-05-09 · khoản cả-bài BỎ */+thCau+(game[t]||0)+(THUONG_DOC[t]||0);   /* VA-THUONGDOC2-06-08 */
+      st[t]={mem:mem.sort(function(a,b){return b.pc-a.pc;}),rt:rt,tt:tt,rd:rd,pc:pc,pp:pp,size:size,
+             quan:quan,duDoi:duDoi,thCau:thCau,toiDa:THANG_BAI,   /* VA-CHUDUDOI-06-09 */
+             base:base,game:game[t]||0,score:chotKhongLui(t,tho)};
+    });
+    DIEM_HIEN={L:st.L.score, D:st.D.score};
+    var lead=st.L.score===st.D.score?'':(st.L.score>st.D.score?'L':'D');
+
+    document.getElementById('board').innerHTML=['L','D'].map(function(t){
+      var d=st[t],T=TEAM[t];
+      var need=d.size?Math.max(0,d.size-d.mem.length):0;
+      return '<div class="tm '+t+(lead===t?' lead':'')+'" id="tm-'+t+'"><div class="crown">👑</div>'+
+        '<div class="nm">'+T.ic+' '+T.nm+'</div>'+
+        '<div class="big" id="sc-'+t+'" data-v="'+(lastScore[t]==null?d.score:lastScore[t])+'">'+d.score+'</div>'+
+        '<div class="cap">'+(d.quan
+            ? ((d.rd||0)+'/'+(d.quan*d.toiDa)+' điểm · '+d.mem.length+'/'+d.quan+' bạn đã nộp')
+            : 'chưa có ai trong lớp')
+          +(d.thCau?' <b style="color:var(--green)">+'+d.thCau+' slide đủ quân</b>':'')
+          +(d.game?' <b style="color:var(--green)">+ '+d.game+' 🎮 game</b>':'')+'</div>'+
+        /* Chia cho THANG BÀI chứ không phải 100 — để nguyên width:score% thì thanh
+           nào cũng gần rỗng, nhìn như cả lớp chưa làm gì. Tổng Quát lấy thang đo
+           được từ dữ liệu (VA-BOTHANG40-05-09), Phát Âm vẫn 40. */
+        '<div class="bar"><i style="width:'+Math.min(100,Math.round(d.score/d.toiDa*100))+'%"></i></div>'+
+        '<div class="mini">'+(d.tt?'<span>✔ Đúng <b>'+Math.round(d.pc*100)+'%</b> ('+d.rt+'/'+d.tt+')</span>':'<span>⏳ chưa ai nộp bài</span>')+
+        '<span>🙋 Đã nộp <b>'+d.mem.length+(d.size?'/'+d.size:'')+'</b></span></div>'+
+        '<div class="names">'+d.mem.slice(0,8).map(function(x){
+          var pc=Math.round(x.pc*100);
+          /* VA-VINHDANH-06-08 · ⭐ cho em đạt 80% ĐIỂM TRỌN BÀI — cÙNG THƯỚC với
+             bảng trên deck. KHÔNG dùng x.pc ở trên: con số ấy là rt/tt, tức câu đúng
+             trên câu ĐÃ LÀM — em chỉ làm mỗi phần A rồi đúng hết cũng ra 100%. Hai
+             bảng lâu nay đo bằng hai thước khác nhau; ở đây tính THÊM một tỉ lệ theo
+             điểm chứ không sửa con số cũ (đổi nghĩa một con số thầy đã quen đọc là
+             việc riêng, phải hỏi). */
+          var pd=THANG_BAI?Math.round((x.rd||0)/THANG_BAI*100):0;
+          var sang=pd>=80;
+          return '<span class="chip'+(pc===100?' perfect':'')+(sang?' vinhdanh':'')+'">'
+                 +(sang?'⭐ ':'')+shortName(x.name)+' <b>'+pc+'%</b>'
+                 +(pc===100?' 💯':'')+'</span>';
+        }).join('')+'</div>'+
+        (need?'<div class="need">🎯 Còn '+need+' bạn nữa là cả đội đã nộp!</div>':
+              (d.size?'<div class="need" style="color:var(--green)">🎉 Cả đội đã nộp!</div>':''))+
+        '</div>';
+    }).join('');
+    /* ==VA-BANGCOT-15-09== Tổng Quát: nối bảng từng em vào cuối #board.
+       Đặt SAU khi innerHTML đã gán xong — gán trước là bị xoá sạch. */
+    (function(){
+      var bd=document.getElementById('board'); if(!bd) return;
+      var on=laTongQuat(lesson);
+      bd.classList.toggle('bcot', on);
+      if(on) bd.insertAdjacentHTML('beforeend',
+        bcBang(list, per, THANG_BAI, String(lesson||'').toUpperCase()));
+    })();
+    ['L','D'].forEach(function(t){
+      var el=document.getElementById('sc-'+t); if(!el)return;
+      countTo(el, st[t].score);
+      if(lastScore[t]!=null && st[t].score>lastScore[t]){
+        var card=document.getElementById('tm-'+t);
+        card.classList.remove('bump'); void card.offsetWidth; card.classList.add('bump');
+      }
+    });
+
+    /* ---------- vừa nộp ---------- */
+    ev.sort(function(a,b){return b.when-a.when;});
+    var top=ev.slice(0,6);
+    document.getElementById('feed').innerHTML = top.length? top.map(function(e){
+      var pc=e.tt?Math.round(e.rt/e.tt*100):0;
+      var ico=pc===100?'💯':(pc>=80?'🔥':(pc>=50?'👏':'💪'));
+      var isNew=!seen[e.k]&&!first;
+      return '<span class="ev'+(pc>=80?' hot':'')+(isNew?' fresh':'')+'">'+ico+' <b>'+shortName(e.name)+'</b> '+
+             e.rt+'/'+e.tt+' <span style="color:var(--mut)">· '+agoText(e.when)+'</span></span>';
+    }).join('') : '<span class="ev" style="opacity:.6">chờ bạn đầu tiên nộp mã…</span>';
+
+    /* ---------- khoảnh khắc ---------- */
+    if(!first){
+      var newPerfect=top.filter(function(e){return !seen[e.k]&&e.tt&&e.rt===e.tt;});
+      var newAny=top.filter(function(e){return !seen[e.k];});
+      if(newPerfect.length){ burst(90); flash('💯 '+shortName(newPerfect[0].name)+' làm đúng hết!'); }
+      else if(newAny.length){ flash('⚡ '+shortName(newAny[0].name)+' vừa nộp '+newAny[0].rt+'/'+newAny[0].tt+'!' ,2600); }
+      if(lead && lead!==lastLead && lastLead!==''){ burst(50); flash('👑 '+TEAM[lead].ic+' '+TEAM[lead].nm+' vượt lên dẫn đầu!'); }
+    }
+    ev.forEach(function(e){seen[e.k]=1;});
+    lastScore.L=st.L.score; lastScore.D=st.D.score; lastLead=lead; first=false;
+
+    document.getElementById('upd').textContent=new Date().toLocaleTimeString('vi-VN')+' · '+modeLabel()
+      + (skipped?' (bỏ '+skipped+' bài cũ)':'');
+  }).catch(function(){document.getElementById('upd').textContent='mất mạng — thử lại…';});
+}
+paintMark(); pull(); setInterval(pull, EVERY);
+</script>
+<!-- WEB-DON-GIAN -->
+<!-- WEB-BO-O-TINH -->
+<!-- CHOT-WEB-DOC -->
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+</body></html>
+
+<!-- VA-CONGDOC-05-08 -->

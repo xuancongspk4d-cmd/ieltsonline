@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><!-- ==VA-NOIBAI-09-11== trang thầy: nối bài buổi cũ (trước khi có mã vào lớp) vào tài khoản phụ huynh · SQL 303 -->
+<title>Nối bài buổi cũ · lớp phát âm miễn phí</title>
+<style>
+body{margin:0;background:#1d1433;color:#f3eefc;font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:18px}
+h1{font-size:24px;margin:6px 0 4px}.ghi{opacity:.8;font-size:14px}
+.the{background:#281d45;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;margin:14px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-top:1px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+select,input{padding:7px 9px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);background:#130d24;color:inherit;font:inherit;max-width:100%}
+button{padding:7px 12px;border-radius:999px;border:0;background:#f8c95c;color:#241a3d;font:700 15px system-ui,Arial,sans-serif;cursor:pointer}
+button.nhe{background:transparent;color:#ffb4a2;border:1px solid rgba(255,180,162,.5)}
+a{color:#f8c95c}.ok{color:#7be08a}.loi{color:#ffb4a2}
+</style></head><body><div class="w">
+<h1>🔗 Nối bài buổi cũ vào tài khoản phụ huynh</h1>
+<div class="ghi">Lớp phát âm miễn phí (PA-99999). Bài các em làm <b>trước khi có mã vào lớp</b> nằm dưới hồ sơ theo tên em tự gõ. Thầy chọn đúng con của phụ huynh rồi bấm <b>Nối</b> —
+máy không sửa bài cũ, chỉ ghi «hồ sơ này là của con ấy»; điểm, bài đọc và tiếng thu sẽ hiện trong «Kết quả của con». Nối nhầm thì bấm <b>Bỏ nối</b>.</div>
+<div class="the" id="khoaMa"><b>🔑 Mã thầy</b> (cùng mã trang giáo viên A2 — chỉ nhập một lần, máy nhớ):
+<input id="ma" type="password" placeholder="dán mã thầy" style="width:320px"> <button id="luu">Lưu</button> <span id="baoMa" class="ghi"></span></div>
+<div class="the"><b>① Hồ sơ cũ chưa nối</b> <span class="ghi">(có bài trong 30 ngày)</span><div class="ghi" style="margin:4px 0">Cột trái: tên em <b>tự gõ</b> khi vào học (chưa có mã). Cột «Bé này là…»: chọn đúng bé ấy trong danh sách bé <b>phụ huynh đã đăng ký</b> (tên bé · email/số điện thoại phụ huynh) — ô trống nghĩa là phụ huynh của em chưa đăng ký.</div> <button class="nhe" id="tai" style="float:right">↻ Tải lại</button>
+<table><thead><tr><th>Tên em gõ</th><th>Số bài · lần cuối</th><th>Bé này là… <span class="ghi">(bé phụ huynh đã đăng ký)</span></th><th></th></tr></thead><tbody id="dsCu"><tr><td colspan="4" class="ghi">Nhập mã thầy để xem.</td></tr></tbody></table></div>
+<div class="the"><b>② Các con phụ huynh đã đăng ký</b>
+<table><thead><tr><th>Tên con</th><th>Email phụ huynh</th><th>Hồ sơ cũ đã nối</th></tr></thead><tbody id="dsCon"></tbody></table></div>
+<div class="the" id="khongEmail"><!-- ==VA-KHONGEMAIL-09-11== --><b>③ Tạo hồ sơ phụ huynh KHÔNG email</b>
+<div class="ghi">Phụ huynh nhắn Zalo số điện thoại + tên các bé. Một số điện thoại đăng ký được nhiều bé (tối đa 6). Máy cấp <b>mã vào lớp</b> cho từng bé
+và <b>một link xem kết quả riêng</b> cho cả nhà — thầy bấm 📋 chép tin rồi dán vào Zalo. Số điện thoại chỉ để thầy tra cứu, không phải mật khẩu.</div>
+<div style="margin-top:8px">Số điện thoại: <input id="kSdt" inputmode="tel" placeholder="09xxxxxxxx" style="width:200px"></div>
+<div style="margin-top:6px">Các bé — mỗi dòng một bé: <i>Tên, lớp</i><br><textarea id="kBe" rows="3" placeholder="Bé Na, 7&#10;Bé Bin, 6" style="width:100%;max-width:420px;padding:7px 9px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);background:#130d24;color:inherit;font:inherit"></textarea></div>
+<button id="kTao" style="margin-top:6px">Tạo / thêm bé</button><div id="kKq" style="margin-top:8px"></div>
+<div style="margin-top:12px"><b>Đã tạo</b></div><div id="kDs" class="ghi">—</div></div>
+<div id="bao" class="ghi"></div>
+</div>
+<script>
+(function(){
+  var SB = 'https://cshembjlifvknhsmucdz.supabase.co', K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk', LS = 'gv_ma_thay', D = document, DS = null;
+  function $(i){ return D.getElementById(i); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function ma(){ try { return localStorage.getItem(LS) || ''; } catch(e){ return ''; } }
+  function rpc(t, b){ return fetch(SB + '/rest/v1/rpc/' + t, { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
+    .then(function(r){ return r.json()['catch'](function(){ return null; }).then(function(j){ return { st: r.status, j: j }; }); }); }
+  function ngay(t){ var x = new Date(new Date(t).getTime() + 7 * 36e5); return ('0' + x.getUTCDate()).slice(-2) + '/' + ('0' + (x.getUTCMonth() + 1)).slice(-2); }
+  function ve(){
+    var cu = (DS && DS.cu) || [], con = (DS && DS.con) || [];
+    var opt = '<option value="">' + (con.length ? '— chọn bé —' : '(chưa phụ huynh nào đăng ký)') + '</option>' + con.map(function(c){ return '<option value="' + esc(c.hs) + '">' + esc(c.ten) + ' · ' + esc(c.email || '?') + '</option>'; }).join('');
+    $('dsCu').innerHTML = cu.length ? cu.map(function(x){ return '<tr><td><b>' + esc(x.ten) + '</b></td><td>' + esc(x.so_bai) + ' bài · ' + ngay(x.lan_cuoi) + '</td><td><select data-cu="' + esc(x.id) + '">' + opt + '</select></td>'
+      + '<td><button data-noi="' + esc(x.id) + '">Nối</button></td></tr>'; }).join('') : '<tr><td colspan="4" class="ghi">Không còn hồ sơ cũ nào chưa nối. 🎉</td></tr>';
+    $('dsCon').innerHTML = con.length ? con.map(function(c){ return '<tr><td><b>' + esc(c.ten) + '</b>' + (c.lop ? ' <span class="ghi">lớp ' + esc(c.lop) + '</span>' : '') + '</td><td>' + esc(c.email || '') + '</td><td>'
+      + ((c.da_noi || []).map(function(k){ return esc(k.ten) + ' <button class="nhe" data-bo="' + esc(k.id) + '">Bỏ nối</button>'; }).join('<br>') || '<span class="ghi">—</span>') + '</td></tr>'; }).join('')
+      : '<tr><td colspan="3" class="ghi">Chưa phụ huynh nào đăng ký trên trang Điểm danh.</td></tr>';
+    [].forEach.call(D.querySelectorAll('[data-noi]'), function(b){ b.onclick = function(){ var id = b.getAttribute('data-noi'), s = D.querySelector('select[data-cu="' + id + '"]');
+      if (!s.value){ $('bao').innerHTML = '<span class="loi">Chọn con trước khi bấm Nối.</span>'; return; }
+      b.disabled = true; rpc('noi_gan', { p_ma: ma(), p_cu: id, p_hs: s.value }).then(function(r){ var j = r.j || {};
+        $('bao').innerHTML = j.ok ? '<span class="ok">✓ Đã nối.</span>' : '<span class="loi">Chưa nối được (' + esc(j.loi || r.st) + ').</span>'; tai(); }); }; });
+    [].forEach.call(D.querySelectorAll('[data-bo]'), function(b){ b.onclick = function(){ b.disabled = true;
+      rpc('noi_bo', { p_ma: ma(), p_cu: b.getAttribute('data-bo') }).then(function(r){ $('bao').innerHTML = (r.j && r.j.ok) ? '<span class="ok">✓ Đã bỏ nối.</span>' : '<span class="loi">Chưa bỏ được.</span>'; tai(); }); }; });
+  }
+  function tai(){
+    if (!ma()){ $('baoMa').textContent = 'Chưa có mã.'; return; }
+    rpc('noi_ds', { p_ma: ma() }).then(function(r){ var j = r.j || {};
+      if (r.st !== 200 || j.loi){ $('baoMa').innerHTML = '<span class="loi">' + (j.loi === 'ma_thay_sai' ? 'Mã thầy chưa đúng.' : 'Chưa tải được (' + r.st + ').') + '</span>'; return; }
+      $('baoMa').innerHTML = '<span class="ok">✓ Mã đúng</span>'; DS = j; ve(); }, function(){ $('baoMa').innerHTML = '<span class="loi">Mạng chập — thử lại.</span>'; });
+  }
+  var q = new URLSearchParams(location.search); if (q.get('ma')){ try { localStorage.setItem(LS, q.get('ma')); } catch(e){} history.replaceState(null, '', location.pathname); }
+  $('luu').onclick = function(){ try { localStorage.setItem(LS, $('ma').value.trim()); } catch(e){} $('ma').value = ''; tai(); };
+  $('tai').onclick = tai;
+  /* ==VA-KHONGEMAIL-09-11== hồ sơ không email (SQL 305) */
+  var KDS = [];
+  /* ==VA-KEMLINK-23-11== mã 6 ký tự → link tiến bộ (SQL 411 gv_link_be, chỉ thầy) */
+  var LINK = {};
+  function napLink(ds, ve){ var mas = []; (ds || []).forEach(function(x){ (x.be || []).forEach(function(b){ if (b.ma && !LINK[b.ma]) mas.push(b.ma); }); });
+    if (!mas.length || !ma()) return; rpc('gv_link_be', { p_ma: ma(), p_ma6: mas }).then(function(r){ if (r.st === 200 && r.j && !r.j.loi){ Object.keys(r.j).forEach(function(k){ LINK[k] = r.j[k]; }); if (ve) ve(); } }); }
+  function tin(x){ var co = (x.be || []).some(function(b){ return LINK[b.ma]; });
+    if (co) {   /* ==VA-TINLINK3-29-11== thầy 29/11 gửi bản gọn: tách từng con một dòng tên + một dòng link · tách 📚 lớp / 📘 tự học / 📱 app · link xem kết quả dành cho phụ huynh */
+      var be = x.be || [], n = be.length, SOCHU = ['', '', 'hai', 'ba', 'bốn', 'năm', 'sáu'], nhieu = n > 1;
+      return 'Chào anh/chị, thầy Công gửi link tiến bộ riêng của ' + (nhieu ? (SOCHU[n] || n) + ' con' : 'con') + ':'
+        + be.map(function(b){ return '\n🧒 ' + b.ten + ':\n' + (LINK[b.ma] ? 'https://ieltsonline.uk/tien-bo?ma=' + LINK[b.ma] : '(mã vào lớp ' + b.ma + ')'); }).join('')
+        + '\n' + (nhieu ? 'Mỗi con mở đúng link mang tên mình để:' : 'Con mở link này để:')
+        + '\n📚 Học lớp tối Chủ Nhật: đăng ký buổi học, vào Zoom, mở bài và xem lại bài đã học.'
+        + '\n📘 Tự học ở nhà: chọn «Gói tự học» → «▶ Bắt đầu học». Chặng 1 miễn phí.'
+        + '\n📱 Muốn vào nhanh lần sau: mở https://ieltsonline.uk/app → bấm «📋 Dán link & vào» → dán link của con. Máy sẽ nhớ để lần sau con chọn tên mình.'
+        + '\n' + (nhieu ? 'Các con' : 'Con') + ' vào bằng link này, không cần đăng nhập email. Nếu trang bài hỏi mã, con sao chép link của mình rồi bấm «📋 Dán».'
+        + (x.xem ? '\n📈 Anh/chị xem kết quả và nghe lại bài con đọc sau buổi học tại:\nhttps://ieltsonline.uk/diem-danh?xem=' + x.xem : '')   /* VA-CONTHIEU-23-11 */
+        + '\n🔒 Đây là ' + (nhieu ? 'các link' : 'link') + ' riêng của gia đình, anh/chị vui lòng không chia sẻ ra ngoài.'
+        + '\nGia đình gặp khó khăn ở bước nào cứ nhắn thầy để được hỗ trợ nhé!';
+    }
+    return 'Chào anh/chị, thầy Công gửi thông tin lớp phát âm Chủ Nhật:\n'
+      + (x.be || []).map(function(b){ return '- Mã vào lớp của ' + b.ten + ': ' + b.ma; }).join('\n')
+      + '\nKhi mở bài, con nhập mã này (máy nhớ, lần sau vào thẳng).\nXem kết quả, nghe lại bài con đọc sau buổi học: https://ieltsonline.uk/diem-danh?xem=' + x.xem
+      + '\n(Link riêng của nhà mình — anh/chị đừng chia sẻ cho người khác nhé.)'; }
+  function chep(txt, b){ var xong = function(){ var c = b.textContent; b.textContent = '✓ Đã chép'; setTimeout(function(){ b.textContent = c; }, 2000); };
+    try { navigator.clipboard.writeText(txt).then(xong, function(){ prompt('Chép tin này:', txt); }); } catch(e){ prompt('Chép tin này:', txt); } }
+  function veK(){ $('kDs').innerHTML = KDS.length ? KDS.map(function(x, i){ return '<div style="margin:4px 0">📱 <b>' + esc(x.sdt) + '</b> — ' + (x.be || []).map(function(b){ return esc(b.ten) + ' <code>' + esc(b.ma) + '</code>' + (LINK[b.ma] ? ' 🔗 <button class="nhe" data-doilink="' + esc(b.ma) + '" data-ten="' + esc(b.ten) + '" title="Phụ huynh lỡ để lộ link → cấp link mới">🔄 Đổi link</button>' : ''); }).join(', ')   /* VA-CONTHIEU-23-11 */   /* VA-KEMLINK-23-11 🔗 = đã có link tiến bộ */
+      + ' <button class="nhe" data-tin="' + i + '">📋 Chép tin Zalo</button></div>'; }).join('') : '—';
+    [].forEach.call(D.querySelectorAll('[data-tin]'), function(b){ b.onclick = function(){ chep(tin(KDS[+b.getAttribute('data-tin')]), b); }; });
+    /* ==VA-CONTHIEU-23-11== đổi link tiến bộ (link cũ hết dùng) */
+    [].forEach.call(D.querySelectorAll('[data-doilink]'), function(b){ b.onclick = function(){ var m6 = b.getAttribute('data-doilink');
+      if (!confirm('Đổi link tiến bộ của ' + b.getAttribute('data-ten') + '?\nLink tiến bộ, mã 6 ký tự và link xem kết quả cũ sẽ HẾT DÙNG ngay — nhớ gửi lại tin Zalo mới cho cả nhà.')) return;   /* VA-SOIGEM4-23-11 */
+      b.disabled = true; rpc('gv_doi_link_be', { p_ma: ma(), p_ma6: m6 }).then(function(r){ var j = r.j || {};
+        if (r.st === 200 && j.ok && j.xem){ LINK[m6] = j.xem; if (j.ma6) LINK[j.ma6] = j.xem; if ($('kKq')) $('kKq').innerHTML = '';   /* VA-SOIGPT5-23-11 khối «Đã tạo» cũ mang tin cũ */
+          $('bao').innerHTML = '<span class="ok">✓ Đã đổi link' + (j.ma6 ? ' + mã ' + esc(j.ma6) : '') + '. Đang tải tin mới… (nếu danh sách không đổi trong vài giây: bấm F5 — đừng gửi tin cũ)</span>';
+          rpc('kem_ds', { p_ma: ma() }).then(function(r2){ if (r2.st === 200 && Array.isArray(r2.j)){ KDS = r2.j; veK(); napLink(KDS, veK); $('bao').innerHTML = '<span class="ok">✓ Đã đổi link — tin MỚI đã sẵn: bấm «📋 Chép tin Zalo» để gửi lại.</span>'; } }); }   /* VA-SOIGEM4-23-11 tải lại: mã 6 + link xem đã đổi */
+        else { b.disabled = false; $('bao').innerHTML = '<span class="loi">Chưa đổi được (' + esc(j.loi || r.st) + ') — đã chạy SQL 417 chưa?</span>'; } }); }; }); }
+  function taiK(){ if (!ma()) return; rpc('kem_ds', { p_ma: ma() }).then(function(r){ if (r.st === 200 && Array.isArray(r.j)){ KDS = r.j; veK(); napLink(KDS, veK); } }); }   /* VA-KEMLINK-23-11 */
+  $('kTao').onclick = function(){
+    var be = $('kBe').value.split(/\n/).map(function(d){ var p = d.split(','); return { ten: (p[0] || '').trim(), lop: (p[1] || '').trim() }; }).filter(function(x){ return x.ten.length >= 2; });
+    if (!be.length){ $('kKq').innerHTML = '<span class="loi">Nhập ít nhất một bé (tên ≥ 2 chữ).</span>'; return; }
+    $('kTao').disabled = true;
+    rpc('kem_tao', { p_ma: ma(), p_sdt: $('kSdt').value, p_be: be }).then(function(r){ $('kTao').disabled = false; var j = r.j || {};
+      if (!j.ok){ $('kKq').innerHTML = '<span class="loi">' + ({ sdt_sai: 'Số điện thoại chưa đúng (10–11 số, bắt đầu bằng 0).', ma_thay_sai: 'Mã thầy chưa đúng.', chua_co_be: 'Chưa có bé nào.' }[j.loi] || 'Chưa tạo được (' + esc(j.loi || r.st) + ').') + '</span>'; return; }
+      var veTao = function(){ $('kKq').innerHTML = '<span class="ok">✓ Đã tạo.</span> <button id="kChep">📋 Chép tin Zalo</button><pre style="white-space:pre-wrap;font-size:14px">' + esc(tin(j)) + '</pre>';
+        $('kChep').onclick = function(){ chep(tin(j), $('kChep')); }; };
+      veTao(); napLink([j], veTao);   /* VA-KEMLINK-23-11 tin có link tiến bộ khi máy chủ trả về */
+      $('kChep').onclick = function(){ chep(tin(j), $('kChep')); };
+      $('kBe').value = ''; taiK(); tai(); }); };
+  window.__noiBai = { tai: tai, ds: function(){ return DS; }, kds: function(){ return KDS; } };
+  tai(); taiK();
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+</body></html>

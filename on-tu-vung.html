@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<!-- DANG-DECK: hs-web -->
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ôn từ vựng hôm nay</title>
+<!--
+  ==ONTUVUNG-29-08== · ÔN TỪ VỰNG MỖI NGÀY — KHOÁ TỔNG QUÁT (A1 · A2)
+
+  VÌ SAO KHÔNG CHÉP `on-hom-nay.html`
+  ───────────────────────────────────
+  Bộ ôn Phát Âm hỏi "nghe ra từ nào" — nó sống bằng CẶP TỐI THIỂU (`bed / bad`),
+  thứ Tổng Quát không có và không thể có: khoá này dạy đọc hiểu, hội thoại, từ
+  vựng theo chủ đề, không dạy phân biệt âm.
+  Cái Tổng Quát có mà Phát Âm không có: KHO TỪ VỰNG KÈM NGHĨA — 467 mục trong
+  56 bài, sinh từ chính deck thầy (`sinh_tu_vung_tq.py` → `tu-vung-tq.json`).
+  Nên câu hỏi ở đây là NGHĨA, không phải âm.
+
+  LUẬT CHỌN TỪ HÔM NAY
+  ────────────────────
+  ① Chỉ lấy từ những bài em ĐÃ HỌC (`tq_buoi` của rpc). Hỏi từ của bài chưa
+     học là đánh đố, không phải ôn.
+  ② Ưu tiên từ em CHƯA gặp lần nào, rồi tới từ lâu nhất chưa gặp lại — giãn
+     cách thật, không phải xóc lại ngẫu nhiên.
+  ③ Tối đa 8 từ. Đặt tên "3 phút" thì phải xong trong 3 phút.
+  ④ Bài nào `tu-vung-tq.json` không biết thì BỎ QUA, không hiện gì — luật của
+     nhà: thà không hứa còn hơn hứa điều chưa đúng.
+
+  ⚠ CHƯA NỘP LÊN SUPABASE — CÓ LÝ DO
+  ──────────────────────────────────
+  Nhãn `-NHA` cho khoá Tổng Quát khớp regex của SQL 24
+  (`^(A1|A2|B1|B2|C1)(LS|RW)C<số>L<số>(-NHA)?$`), nên nếu nộp lượt ôn từ vựng
+  vào `submissions` thì rpc SẼ ĐỌC nó vào `cau`. Mà `q` ở đây là TÊN TỪ, khác
+  hẳn `q` của bài trên lớp (số câu) — `tong_cau` của em có thể phồng lên, và
+  phụ huynh đọc trang tiến bộ thấy con số không khớp bài thật.
+  Chưa đo được hậu quả ấy trên dữ liệu thật thì chưa nộp. Chuỗi ngày luyện tạm
+  đếm trên máy em (localStorage). Muốn thầy nhìn thấy được thì phải đo SQL 24
+  và 26b trước rồi mới mở đường nộp.
+
+  ⚠ Không có tên hay điểm của bạn nào khác ở đây — cùng lời hứa với trang tiến bộ.
+-->
+<style>
+  /* ══ VA-GIONGOT-08-09 · BẢNG MÀU CHÉP NGUYÊN TỪ `on-truong.html`.
+     Thầy 08/09, ảnh hai trang cạnh nhau: "nền bị tối". Đúng — cùng một việc
+     dưới mắt em (mở từ cùng trang tiến bộ, cùng kiểu bài) mà hai bảng màu:
+         nền  #0f2417 → #1e392c        thẻ  #16351f → #2b5340
+     Chép nguyên, KHÔNG pha bảng thứ ba: nhà đang nuôi hai bảng đã là một
+     bảng thừa. */
+  :root{ --nen:#1e392c; --the:#2b5340; --vien:#427a5f; --chu:#e8f5ee;
+         --mo:#9fc4b1; --vang:#f5d67b; --xanh:#4ade80; --do:#f87171;
+         --cam:#f0a868; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--nen); color:var(--chu);
+        font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+        padding:18px 14px 40px; }
+  .bao{ max-width:560px; margin:0 auto; }
+  h1{ font-size:24px; margin:0 0 4px; }
+  .sub{ color:var(--mo); font-size:14px; margin:0 0 18px; }
+  .the{ background:var(--the); border:1px solid var(--vien); border-radius:14px;
+        padding:18px 16px; margin:14px 0; }
+  .dem{ color:var(--mo); font-size:13px; letter-spacing:.04em; }
+  /* ══ VA-GIONGOT-08-09 · BA KHỐI CHÉP TỪ `on-truong.html` ═══════════════
+     `.dau`  — hàng đầu thẻ: chip nhóm bên trái, "câu 3/8" bên phải
+     `.duong`— thanh tiến độ, MỖI CÂU MỘT Ô. Dòng "câu 3/8" nói được em đang
+               ở đâu; thanh nói thêm em ĐANG ĐÚNG MẤY — nửa còn lại của câu
+               hỏi mà em nào cũng hỏi.
+     `.nhan.nhom` — chip loại. Hai màu KHÔNG tuỳ hứng: chúng là đúng hai màu
+               `on-truong` dành cho `tv` và `np`, nên em đi qua lại hai trang
+               vẫn đọc được cùng một mã màu. */
+  .dau{ display:flex; justify-content:space-between; align-items:baseline;
+        gap:10px; }
+  .nhan{ color:var(--mo); font-size:12px; letter-spacing:.08em;
+         text-transform:uppercase; }
+  .nhan.nhom{ font-size:13px; font-weight:800; letter-spacing:.10em;
+              padding:4px 10px; border-radius:999px; color:#12241c; }
+  .nhan.nhom[data-nhom="tv"]{ background:var(--vang); }
+  .nhan.nhom[data-nhom="np"]{ background:var(--cam); }
+  .duong{ display:flex; gap:5px; margin:10px 0 4px; }
+  .duong i{ flex:1; height:6px; border-radius:99px; background:var(--vien);
+            font-style:normal; }
+  .duong i.d{ background:var(--xanh); }
+  .duong i.s{ background:var(--do); }
+  .duong i.n{ background:var(--vang); }        /* câu đang làm */
+  .em{ font-size:40px; line-height:1; margin:2px 0 8px; }
+  .hoi{ font-size:19px; font-weight:700; margin:0 0 4px; }
+  .ipa{ color:var(--mo); font-size:14px; margin:0 0 12px; }
+  /* ==VA-SONGNGU-29-08== · đây là lớp TIẾNG ANH: nghĩa tiếng Anh là thứ em
+     đọc trước, tiếng Việt chỉ là chỗ dựa khi bí. Bản cũ làm ngược — em đọc
+     tiếng Việt xong là xong, dòng tiếng Anh thành trang trí. */
+  .nghiaEn{ font-size:21px; font-weight:700; line-height:1.4; margin:0 0 6px; }
+  .nghiaVi{ color:var(--mo); font-size:15px; margin:0 0 12px; }
+  /* ==VA-DIENCAU-29-08== · dòng tiếng Việt PHỤ dưới mỗi nhãn tiếng Anh.
+     Thầy chốt: giao diện tiếng Anh, tiếng Việt nhỏ ở dưới — em A1/A2 quen dần
+     mà không bị tắc. Đứng thành DÒNG RIÊNG, cỡ 12px, mờ. */
+  /* ══ VA-VSUBNUT-08-09 · CHỮ NHỎ TRÊN NÚT VÀNG ═══════════════════════════
+     Thầy 08/09: "sửa tương phản cho nút này". Đo bằng WCAG, không ước lượng:
+        --mo #9fc3ab trên nền nút --vang #ffd45e = 1,36:1  (sàn 4,5:1)
+     Chữ "Câu tiếp" gần như biến mất. --mo đúng cho mọi chỗ KHÁC (nền tối),
+     nên đừng đổi biến — chỉ đổi ĐÚNG chỗ nó nằm trên nền vàng.
+        #3a5a20 trên #ffd45e = 5,57:1  ✓ đọc được
+     và vẫn nhẹ hơn hẳn nhãn chính #10240f (11,6:1), nên thứ bậc còn nguyên.
+     ⚠ `.nut.phu` nền TRONG SUỐT (trang tối) — ở đó --mo vẫn đúng, nên luật
+       này phải chừa nó ra. */
+  .nut:not(.phu) .vsub{ color:#3a5a20; }
+  .vsub{ display:block; font-size:12px; font-weight:400; color:var(--mo);
+         opacity:.85; letter-spacing:0; margin-top:2px; text-transform:none; }
+  /* ══ VA-GIONGOT-08-09 · Ô LỰA CHỌN MẶC ĐÚNG BỘ MẶT `.pa` CỦA on-truong.
+     ⚠ CHÉP LUẬT, KHÔNG ĐỔI TÊN LỚP. `.pa` bên kia = `.chon` bên này; đổi tên
+       là phải sửa cả bộ chấm lẫn bốn bài kiểm đang gọi `.chon`.
+     ⚠ CĂN TRÁI, không căn giữa — thầy không nhắc, nhưng nhãn A·B·C·D chỉ có
+       nghĩa khi chúng đứng thành một CỘT, và phương án ở đây dài ngắn rất
+       khác nhau (", so" cạnh "; as a result,"). */
+  .chon{ display:block; width:100%; text-align:left; background:transparent;
+         color:var(--vang); border:2px solid var(--vien);
+         border-radius:10px; padding:12px 14px; min-height:48px;
+         font-size:16px; font-weight:600; margin:8px 0 0; cursor:pointer; }
+  /* Nhãn A·B·C·D vẽ bằng CSS từ data-ky — chữ trong nút vẫn NGUYÊN VĂN đáp
+     án, nên phép so `b.getAttribute('data-v')` và mọi bài kiểm cũ không đổi. */
+  .chon[data-ky]::before{ content:attr(data-ky); display:inline-block;
+         width:24px; height:24px; line-height:22px; margin-right:10px;
+         text-align:center; border:2px solid currentColor; border-radius:6px;
+         font-size:13px; font-weight:800; vertical-align:middle; }
+  .chon.dung{ background:#14432a; border-color:var(--xanh); color:var(--xanh); }
+  .chon.sai{ background:#43201f; border-color:var(--do); color:var(--do); }
+  /* ══ VA-THUOTV-07-09 · CHẤM XONG THÌ THU BA Ô CÒN LẠI ═══════════════
+     Thầy 07/09 gửi ảnh trang này trên điện thoại: trả lời xong mà bốn ô
+     vẫn nguyên cỡ, nên phần giải nghĩa và nút Next bị đẩy khỏi màn.
+     Chép đúng luật VA-THUO-06-09 của trang ôn trường: giữ lại ô ĐÚNG và ô
+     em vừa bấm, thu ba ô kia. Chấm xong em chỉ cần so hai cái ấy.
+     ⚠ Ẩn bằng CSS, GIỮ trong DOM — mọi phép đếm .chon vẫn đúng, và còn
+       đường mở lại sau này nếu thầy muốn xem cả bốn. */
+  .chon.an{ display:none; }
+  /* VA-GIONGOT-08-09 · khớp `.tiep` của on-truong: cao 52px, chữ 17px. */
+  .nut{ display:block; text-align:center; background:var(--vang); color:#22331f;
+        font-weight:700; text-decoration:none; border-radius:10px; padding:14px;
+        margin:16px 0 0; border:0; width:100%; font-size:17px;
+        min-height:52px; cursor:pointer; }
+  .nut.phu{ background:transparent; color:var(--vang);
+            border:1px solid var(--vien); font-weight:600; }
+  .to{ font-size:44px; font-weight:800; text-align:center; margin:6px 0 2px; }
+  /* VA-MAUSOT-08-09 · rgba dựng từ vàng MỚI #f5d67b (245,214,123).
+     Trước đó là (255,212,94) — vàng của bảng cũ, nên khung chuỗi ngày lệch
+     tông với mọi thứ vàng còn lại trên trang. */
+  .chuoi{ display:flex; align-items:center; gap:9px; background:rgba(245,214,123,.10);
+          border:1px solid rgba(245,214,123,.40); border-radius:12px;
+          padding:10px 14px; margin:0 0 14px; }
+  .chuoi b{ color:var(--vang); font-size:19px; }
+  /* VA-MAUSOT-08-09 · công thức chép từ `.loa` của on-truong: nền trong
+     suốt 6% trắng, hợp với MỌI nền, thay cho #0d1f14 — mã ấy là nền của bảng
+     màu CŨ, đặt trên thẻ mới #2b5340 thì trông như một cái hố.
+     Giữ min-height 44px: chỗ ngón tay chạm không được bé đi. */
+  .loa{ display:inline-flex; align-items:center; gap:8px;
+        background:rgba(255,255,255,.06);
+        border:1px solid rgba(255,255,255,.18); color:var(--vang);
+        border-radius:10px; padding:9px 14px; min-height:44px;
+        font-size:15px; cursor:pointer; margin-top:10px; }
+  /* VA-LOAGON-09-09 · hai nút loa đứng cạnh nhau thì phải có kẽ hở. */
+  .loa + .loa{ margin-left:8px; }
+  /* ══ VA-LOIVIETTV-09-09 · khối báo lỗi. Công thức chép từ `.baoloi` của
+     on-truong.html để hai trang không trông khác nhau. Giữ min-height 44px:
+     chỗ ngón tay chạm không được bé đi vì đây là nút phụ. */
+  .baoloi{ display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+    margin-top:12px; padding-top:10px; border-top:1px dashed rgba(255,255,255,.18);
+    font-size:13px; color:var(--mo); }
+  .baoloi .hoibl{ flex:1 1 100%; }
+  .baoloi .nutbl{ background:transparent; color:var(--mo); cursor:pointer;
+    border:1px solid rgba(255,255,255,.18); border-radius:8px; padding:6px 12px;
+    min-height:44px; font-size:13px; }
+  .baoloi .nutbl:disabled{ opacity:.55; cursor:default; }
+  .baoloi .nutbl.dachon{ border-color:var(--vang); color:var(--vang); opacity:1; }
+  .baoloi .oviet{ flex:1 1 100%; margin-top:8px; }
+  .oloi{ display:block; width:100%; box-sizing:border-box; resize:vertical;
+    min-height:56px; padding:8px 10px; font-size:14px; line-height:1.4;
+    color:var(--chu); background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.18); border-radius:8px; }
+  .nhacbl{ margin-top:6px; font-size:12px; color:var(--mo); }
+  .nhacbl.chan{ color:var(--vang); }
+  .baoloi .hangbl{ display:flex; gap:8px; margin-top:8px; }
+  .baoloi .guibl{ border-color:var(--vang); color:var(--vang); }
+  /* VA-CHIASETV-09-09 · nút gửi bố mẹ ở cuối màn kết quả. */
+  #chiasetv{ margin-top:10px; }
+</style>
+</head><!-- VA-GOPNP-08-09 · lượt ôn gồm cả ngữ pháp: tối đa 3 mục/lượt, xen kẽ 2 từ vựng · 1 ngữ pháp, tổng vẫn 8. -->
+<!-- VA-GIONGOT-08-09 · bộ mặt lấy chuẩn on-truong.html: bảng màu, thanh tiến độ, chip TỪ VỰNG/NGỮ PHÁP, nhãn A·B·C·D. -->
+<!-- VA-BOTLAP-08-09 · bỏ dòng "GRAMMAR" lặp lại chip đầu thẻ. -->
+<!-- VA-MAUSOT-08-09 · dọn hai luật còn gõ thẳng mã màu của bảng cũ (.loa, .chuoi). -->
+<!-- VA-GIANCACH-08-09 · giãn cách 1·3·7·16 ngày, mục từng sai lên đầu hàng, mục mới ưu tiên 4 bài gần nhất. -->
+<!-- VA-GUINHA-08-09 · cuối mỗi lượt gửi một tín hiệu (mã em · bài · loại · đúng/tổng) vào on_nha_luot. -->
+<!-- VA-CHONCA-08-09 · đỡ thêm kiểu "chọn cả câu" (Word order): đề là nhãn slide, các lựa chọn là câu. -->
+<body>
+
+
+<div class="bao" id="bo"><p class="sub">Đang mở bài ôn hôm nay…</p></div>
+
+<script>
+  var SB_URL = 'https://cshembjlifvknhsmucdz.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+
+  var SO_TU = 10;                      /* "3 phút" thì phải xong trong 3 phút · ==VA-ONTV10-26-09== 8 → 10 để thành một lượt học bổng */
+  /* ══ VA-GOPNP-08-09 · TRONG 8 MỤC ẤY, TỐI ĐA 3 LÀ NGỮ PHÁP ═══════════
+     Thầy 08/09: "học sinh chỉ luyện từ vựng mà chưa luyện ngữ pháp". Gộp vào
+     đây, KHÔNG cộng thêm vào tổng: phần từ vựng lấy `SO_TU - dsNP.length`.
+     Cộng thêm thì lượt ôn thành 11 mục và cái tên "3 phút" thành lời hứa suông. */
+  var SO_NP = 3;
+  var bo = document.getElementById('bo');
+  var ma = (new URLSearchParams(location.search)).get('ma') || '';
+
+  /* ══ VA-CUANGAY-09-09 · CỬA CHẾ ĐỘ THỬ PHẢI MỞ NGAY, ĐỪNG ĐỢI MẠNG ══
+     Thầy 09/09: "bấm vào thì nó chọn chữ thôi."
+
+     Bốn dòng dưới đây trước nằm TRONG `ve()`. Mà `ve()` chỉ chạy trong
+     `.then()` sau bốn lời `fetch`, còn khối cử chỉ ở thẻ script cuối trang
+     thì chạy NGAY lúc phân tích cú pháp — nó gặp `window.__onThuTV` chưa
+     tồn tại, thoát ở dòng đầu, và không đăng ký một tay nghe nào. Không có
+     tay nghe thì không ai chặn `selectstart`: giữ ngón chỉ bôi đen chữ.
+
+     ⚠ ĐỪNG CHUYỂN LẠI VÀO TRONG `ve()`, và đừng "chữa" bằng một vòng
+       `setInterval` đợi cửa — vòng đợi CHE lỗi, lần sau ai đẩy vào trong
+       nữa thì không gì kêu lên. Chốt `F①` của `t_tinhnangtv.js` canh đúng
+       chuyện này và sẽ đỏ.
+     ⚠ `guiNha`/`guiLoi` nằm trong `ve()` vẫn gọi được `dangThu()`: phạm vi
+       con thấy được hàm của phạm vi cha. */
+  var KHOA_THU = 'ontuvung.thu';
+  function dangThu(){
+    try { return localStorage.getItem(KHOA_THU) === '1'; } catch (e) { return false; }
+  }
+  function datThu(b){
+    try {
+      if (b) localStorage.setItem(KHOA_THU, '1');
+      else localStorage.removeItem(KHOA_THU);
+    } catch (e) {}
+    return dangThu();
+  }
+  try { window.__onThuTV = { dang: dangThu, dat: datThu }; } catch (e) {}
+  function esc(t){ return String(t==null?'':t)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function loi(t){ bo.innerHTML = '<div class="the"><h2>Chưa mở được</h2>'
+    + '<p class="sub">' + esc(t) + '</p></div>'; }
+
+  /* ── SỔ TRÊN MÁY EM ──────────────────────────────────────────────────────
+     Lưu: lần gặp gần nhất của từng từ, và các ngày em có luyện (để đếm chuỗi).
+     ⚠ Chỉ dùng cho tiện lợi của em. Không có nó thì trang vẫn chạy — chỉ là
+       chọn từ kém thông minh hơn. Bọc try/catch: chế độ riêng tư của trình
+       duyệt ném lỗi ngay ở dòng đọc. */
+  var KHOA = 'ontuvung:' + ma;
+  function docSo(){
+    try { return JSON.parse(localStorage.getItem(KHOA) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function ghiSo(s){ try { localStorage.setItem(KHOA, JSON.stringify(s)); } catch (e) {} }
+  function homNay(){
+    var d = new Date(Date.now() + 7*3600*1000);   /* giờ Việt Nam */
+    return d.toISOString().slice(0,10);
+  }
+  /* Chuỗi = số ngày LIÊN TIẾP tính lùi từ hôm nay (hoặc hôm qua, nếu hôm nay
+     em chưa luyện — đang giữa chuỗi chứ không phải đã đứt). */
+  function demChuoi(ngay){
+    var co = {}; (ngay||[]).forEach(function(n){ co[n] = 1; });
+    var d = new Date(Date.now() + 7*3600*1000);
+    var s = d.toISOString().slice(0,10);
+    if (!co[s]) { d.setDate(d.getDate() - 1); s = d.toISOString().slice(0,10); }
+    var n = 0;
+    while (co[s]) { n++; d.setDate(d.getDate() - 1); s = d.toISOString().slice(0,10); }
+    return n;
+  }
+
+  /* ══ VA-GIANCACH-08-09 · GIÃN CÁCH TĂNG DẦN, TỪ SAI ĐƯỢC ƯU TIÊN ═══════
+     Đo 08/09: 467 từ A2, mỗi lượt 5 từ → 94 NGÀY mới gặp lại một từ, kể cả
+     khi em ôn mỗi ngày không nghỉ. Ba tháng gặp lại một lần thì không phải ôn
+     tập. Và luật cũ chỉ có MỘT tiêu chí — lần gặp cuối — nên từ em vừa sai
+     xếp hàng y hệt từ em thuộc lòng.
+
+     Khoảng chờ theo BẬC. Đúng thì lên bậc, chờ lâu hơn; sai thì về bậc 0.
+     ⚠ Sai LIÊN TIẾP 2 lần → chờ 0 ngày: gặp lại ngay lượt sau, đừng đợi tới
+       mai. Đó là lúc em đang thật sự vấp. */
+  var CACH_NGAY = [1, 3, 7, 16];
+
+  function _congNgay(ng, n){
+    var d = new Date(ng + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+
+  /* Xếp hàng CHUNG cho cả từ vựng lẫn ngữ pháp.
+     ⚠ Một luật, hai chỗ gọi. Viết hai bản là bảo đảm sau này chúng lệch nhau
+       — và lệch kiểu ấy thì không màn hình nào báo. */
+  function xepHang(co, so, gan){
+    var s = docSo();
+    var lan = s.lan || {}, buoc = s.buoc || {}, sai = s.saiLien || {};
+    var hn = homNay();
+    gan = gan || [];
+    co.forEach(function(x){
+      x.lanCuoi = lan[x.khoa] || '';
+      x.buoc = buoc[x.khoa] || 0;
+      x.sai  = sai[x.khoa] || 0;
+      x.moi  = !x.lanCuoi;
+      var cho = x.sai >= 2 ? 0
+              : CACH_NGAY[Math.min(x.buoc, CACH_NGAY.length - 1)];
+      x.hen  = x.moi ? '' : _congNgay(x.lanCuoi, cho);
+      x.den  = x.moi || x.hen <= hn;
+      x.gan  = gan.indexOf(x.bai) >= 0;
+      /* hạng 0 · đến hạn VÀ từng sai   → thứ em đang vấp
+         hạng 1 · đến hạn
+         hạng 2 · chưa gặp, bài GẦN đây
+         hạng 3 · chưa gặp, bài cũ
+         hạng 4 · chưa tới hạn — vẫn lấy để lượt nào cũng đủ mục */
+      x.hang = x.moi ? (x.gan ? 2 : 3)
+             : (x.den ? (x.sai > 0 ? 0 : 1) : 4);
+    });
+    co.sort(function(a, b){
+      if (a.hang !== b.hang) return a.hang - b.hang;
+      if (a.hen !== b.hen)   return a.hen < b.hen ? -1 : 1;
+      return a.lanCuoi < b.lanCuoi ? -1 : (a.lanCuoi > b.lanCuoi ? 1 : 0);
+    });
+    return co.slice(0, so);
+  }
+
+  /* ── CHỌN TỪ HÔM NAY ─────────────────────────────────────────────────────
+     ① chỉ từ những bài em ĐÃ HỌC
+     ② thứ tự do `xepHang()` quyết (VA-GIANCACH-08-09) */
+  function chonTu(daHoc, KHO, so, gan){
+    var co = [];
+    (daHoc || []).forEach(function(bai){
+      (KHO[bai] || []).forEach(function(x){
+        /* ══ VA-LOAIRAI-08-09 · CHÉP CẢ `loai` ═══════════════════════════
+           Thầy 08/09 gửi ảnh: `borrowed` (động từ) đứng cạnh `mobile device`,
+           `app (application)`, `carry cash`. Luật cùng-từ-loại VA-NHIEULOAI
+           đã có từ 06/09 và ĐANG CHẠY trên mạng — nhưng nó chưa từng cắn một
+           lần nào, vì dòng này dựng object MỚI và quên chép `loai`. Sang tới
+           `nhieu()` thì `dung.loai` rỗng, cả ba nhánh cùng-loại bị bỏ qua,
+           rơi thẳng xuống nhánh đường-cùng (lấy khác loại).
+           ⚠ Bài kiểm t_nhieuloai gọi `nhieu()` với object LẤY THẲNG TỪ KHO —
+             object ấy có `loai`, nên chốt xanh suốt trong khi trang hỏng.
+             Chốt nhận sẵn đầu vào thì không canh được chỗ SINH RA đầu vào;
+             nay có thêm chốt ⑦ đi trọn đường chonTu → nhieu. */
+        co.push({ bai:bai, w:x.w, hien:x.hien||x.w, em:x.em||'',
+                  en:x.en||'', vi:x.vi||'', ipa:x.ipa||'',
+                  loai:x.loai||'',
+                  /* ══ VA-GOPNP-08-09 · KHOÁ SỔ THÀNH MỘT TRƯỜNG.
+                     Từ nay sổ giãn cách chứa cả mục ngữ pháp, nên chỗ ghi và
+                     chỗ đọc phải dùng CHUNG một khoá do chính mục mang theo.
+                     ⚠ Format của từ vựng GIỮ NGUYÊN `bai|w` — đổi nó là xoá
+                       sạch lịch sử giãn cách trên máy mọi em, im lặng. */
+                  khoa: bai + '|' + x.w });
+      });
+    });
+    return xepHang(co, so, gan);
+  }
+
+  /* Ô nhiễu: lấy từ khác trong CÙNG kho, ưu tiên cùng bài — cùng chủ đề thì
+     câu hỏi mới có sức phân biệt. Bốn lựa chọn giống hệt nhau về độ khó thì
+     em đoán mò cũng đúng 1/4, chẳng đo được gì. */
+  /* ══ VA-NHIEULOAI-06-09 · BỐN LỰA CHỌN CÙNG TỪ LOẠI ══════════════════════
+     Thầy 06/09: "các từ trong phần này không cùng từ loại." Ảnh: câu
+     "This group thinks of eating as a ___." với buying power (danh) · affect
+     (động) · decorated (động quá khứ) · social event (danh). Bốn lựa chọn
+     khác loại thì em loại được bằng ngữ pháp, khỏi cần hiểu nghĩa — câu hỏi
+     mất sạch sức đo.
+
+     HAI RÀNG BUỘC XUNG KHẮC. Đo trên kho:
+        đủ 3 bạn cùng loại trong CÙNG BÀI :  178/467 từ (38%)
+        đủ 3 bạn cùng loại trong TOÀN KHO :  465/467 từ (100%)
+     Ép cùng-loại-VÀ-cùng-bài thì 62% số câu không dựng nổi bốn lựa chọn. Nên
+     CÙNG LOẠI là ràng buộc CỨNG, CÙNG BÀI chỉ là ưu tiên mềm — lấy dần ra xa
+     cho tới khi đủ, và chỉ khi hết đường mới đành lấy khác loại. */
+  function nhieu(dung, daHoc, KHO, n){
+    var la = dung.loai || '';
+    function gom(bais, cungLoai){
+      var p = [];
+      bais.forEach(function(b){
+        (KHO[b] || []).forEach(function(x){
+          if (x.w === dung.w) return;
+          if (cungLoai && (x.loai || '') !== la) return;
+          p.push(x.hien || x.w);
+        });
+      });
+      return p;
+    }
+    var ra = [], thay = {};
+    function nhat(pool){
+      while (pool.length && ra.length < n) {
+        var i = Math.floor(Math.random() * pool.length), v = pool.splice(i,1)[0];
+        if (!thay[v] && v !== (dung.hien||dung.w)) { thay[v] = 1; ra.push(v); }
+      }
+    }
+    var moiBai = Object.keys(KHO);
+    if (la) {
+      nhat(gom([dung.bai], true));                    /* ① cùng loại · cùng bài */
+      if (ra.length < n) nhat(gom(daHoc || [], true));/* ② cùng loại · bài đã học */
+      if (ra.length < n) nhat(gom(moiBai, true));     /* ③ cùng loại · toàn kho */
+    }
+    /* ④ ĐƯỜNG CÙNG, không phải đường mặc định: kho có loại chỉ một từ, bỏ
+          nhánh này thì câu ấy hiện ra với một lựa chọn. */
+    if (ra.length < n) nhat(gom([dung.bai], false));
+    if (ra.length < n) nhat(gom(daHoc || [], false));
+    return ra;
+  }
+
+  /* ══ VA-GOPNP-08-09 · MỤC NGỮ PHÁP ════════════════════════════════════
+     Cùng hai luật với từ vựng: chỉ bài ĐÃ HỌC, và mục chưa gặp lên trước.
+     ⚠ Mục thiếu câu / thiếu đáp án / KHÔNG có nhiễu nào thì BỎ. Hiện ra một
+       câu chỉ có đúng một nút bấm thì em bấm bừa cũng đúng — đo được số 0. */
+  function chonNP(daHoc, NP, so, gan){
+    var co = [];
+    (daHoc || []).forEach(function(bai){
+      ((NP && NP[bai]) || []).forEach(function(x){
+        /* ══ VA-CHONCA-08-09 · MỘT NGOẠI LỆ, ĐÚNG MỘT KIỂU.
+           Kiểu 'chon' (Word order) không có ngữ cảnh vì các LỰA CHỌN chính
+           là ngữ cảnh — `cau` rỗng ở đó là cố ý, không phải mục hỏng.
+           ⚠ Nới đúng một kiểu. Bỏ hẳn phép lọc `!x.cau` là mở đường cho mọi
+             mục hỏng đi vào, và cái lọc ấy có chốt riêng vì đã từng cứu trang
+             khỏi hiện một thẻ trống. */
+        if (!x || !x.dung || !(x.nhieu || []).length) return;
+        if (!x.cau && x.kieu !== 'chon') return;
+        co.push({ np:true, bai:bai, q:x.q, khoa:bai + '|np|' + x.q,
+                  kieu:x.kieu || 'dien', nhan:x.nhan || '',
+                  cau:x.cau, dung:x.dung, nhieu:(x.nhieu || []).slice() });
+      });
+    });
+    var ra = xepHang(co, so, gan);
+    /* ==VA-NPLS-27-09== · thầy 27/09: «cho học sinh luyện ngữ pháp ở cả phần này nếu bài trước có dạy ngữ pháp».
+       BÀI VỪA HỌC (gan[0] — buổi gần nhất) có câu ngữ pháp mà lượt này chưa có câu nào của nó thì đổi câu cuối
+       lấy câu xếp hạng cao nhất của bài ấy. Giãn cách vẫn quyết phần còn lại. */
+    var vua = gan && gan[0];
+    if (vua && so > 0 && !ra.some(function(x){ return x.bai === vua; })) {
+      var cua = co.filter(function(x){ return x.bai === vua; })[0];
+      if (cua) { if (ra.length >= so) ra[ra.length - 1] = cua; else ra.push(cua); }
+    }
+    return ra;
+  }
+
+  /* Lựa chọn của mục ngữ pháp = đáp án + đúng những nhiễu đề bài cho.
+     ⚠ KHÔNG độn thêm cho đủ bốn ô. Deck dạy cặp ", so / , but" bằng đúng hai
+       lựa chọn; ô thứ ba do máy nghĩ ra là dạy sai. */
+  function lcNP(x){ return [x.dung].concat(x.nhieu || []); }
+
+  /* XEN KẼ: hai từ vựng thì một ngữ pháp. Nối đuôi thì em đóng tab giữa chừng
+     chẳng bao giờ gặp phần ngữ pháp — mà giữa chừng là chuyện thường. */
+  function tron(a, b){
+    var ra = [], i = 0, j = 0;
+    while (i < a.length || j < b.length) {
+      for (var n = 0; n < 2 && i < a.length; n++) ra.push(a[i++]);
+      if (j < b.length) ra.push(b[j++]);
+    }
+    return ra;
+  }
+
+  /* Nhãn slide → câu hỏi cho em. "Grammar A2 · make the comparative" là cách
+     THẦY đánh số slide, không phải câu hỏi; chữ "Grammar" thì màn hình đã nói
+     rồi, còn "· 1 / · 2" ở đuôi là phần mấy của slide, em không cần biết. */
+  function hoiNP(n){
+    var t = String(n == null ? '' : n)
+      .replace(/^\s*Grammar\s*[A-Za-z]?\d?\s*\u00b7\s*/, '')
+      .replace(/^\s*Grammar\s*\d?\s*$/, '')
+      .replace(/\s*\u00b7\s*\d+\s*$/, '').trim();
+    if (!t) return 'Choose the correct answer';
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  /* Câu ĐẦY ĐỦ sau khi đã điền — dùng cho lời giải và cho nút nghe.
+     Kiểu `nhan` thì câu vốn đã đủ, đáp án là cái TÊN của quan hệ trong câu. */
+  function cauDu(x){
+    /* VA-CHONCA-08-09 · kiểu 'chon': câu ĐÚNG chính là đáp án, và đó cũng là
+       thứ đáng nghe — nghe một câu sai thứ tự thì học được gì. */
+    if (x.kieu === 'chon') return String(x.dung);
+    return x.kieu === 'dien' ? String(x.cau).replace('___', x.dung) : String(x.cau);
+  }
+
+  /* CÂU NGỮ PHÁP ĐỌC BẰNG MÁY, KHÔNG ĐI TÌM FILE.
+     `doc()` thử `audio/us_<tên>.mp3` trước rồi mới rơi về máy — đúng cho TỪ và
+     cho câu điền (đã có file, `chuan_bi_giong_caudien.py` sinh). Bộ ngữ pháp
+     CHƯA có file nào, nên đi qua `doc()` là chắc chắn một lượt 404 kèm độ trễ
+     trước khi máy chịu đọc. Gọi thẳng cho đúng thứ mình đang có. */
+  function docMay(t){
+    try { if (__aTV) { __aTV.pause(); __aTV = null; } } catch (e) {}
+    if (!window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(String(t == null ? '' : t));
+    u.lang = 'en-US'; u.rate = .9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+
+  /* VA-GIONGONTV-06-09 · thu file giong My that TRUOC, het duong moi doc may.
+     Truoc 06/09 ham nay di thang vao SpeechSynthesis — trang on tu vung la
+     dang THU NAM cua tu vung (deck thay - web bai hoc - file Zalo - trang on -
+     trang tien bo), va no bi bo quen khi lam bon dang kia.
+     Ten file dung y het mach trong deck; kho site/audio da co du 917 tu. */
+  var __aTV = null;
+  function doc(w){
+    var fn = 'us_' + String(w || '').toLowerCase()
+                 .replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'') + '.mp3';
+    function may(){
+      if (!window.speechSynthesis) return;
+      var u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .9;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    try { if (__aTV) { __aTV.pause(); __aTV = null; } } catch (e) {}
+    var a = new Audio('audio/' + fn), roi = false;
+    function hong(){ if (roi) return; roi = true; may(); }
+    __aTV = a; a.onerror = hong;
+    var pr = a.play(); if (pr && pr.catch) pr.catch(hong);
+  }
+
+  if (!ma) { loi('Thiếu mã trong link. Mở lại bằng đúng link thầy gửi nhé.'); }
+  else Promise.all([
+    fetch(SB_URL + '/rest/v1/rpc/tien_bo_cua_con', {
+      method:'POST',
+      headers:{ apikey:SB_KEY, Authorization:'Bearer '+SB_KEY,
+                'Content-Type':'application/json' },
+      body: JSON.stringify({ p_ma: ma })
+    }).then(function(r){
+      if (!r.ok) return r.json().then(function(e){
+        throw new Error((e && (e.message||e.hint)) || ('HTTP '+r.status)); });
+      return r.json();
+    }),
+    fetch('tu-vung-tq.json').then(function(r){ return r.ok ? r.json() : {tu:{}}; })
+      .catch(function(){ return {tu:{}}; }),
+    /* ==VA-DIENCAU-29-08== · bộ câu điền, sinh từ span.blank trong deck thầy. Thiếu file
+       này thì trang vẫn chạy — chỉ quay về hỏi nghĩa như cũ. */
+    fetch('cau-dien-tq.json').then(function(r){ return r.ok ? r.json() : {cau:{}}; })
+      .catch(function(){ return {cau:{}}; }),
+    /* ══ VA-GOPNP-08-09 · BỘ NGỮ PHÁP (`rut_ngu_phap.py` rút từ deck A2 Đọc–Viết).
+       Thiếu file thì trả kho rỗng, `chonNP` trả rỗng, lượt ôn quay về toàn từ
+       vựng — y như trước hôm nay. Một file chưa lên mạng không được phép làm
+       trắng trang của em. */
+    fetch('ngu-phap-tq.json').then(function(r){ return r.ok ? r.json() : {cau:{}}; })
+      .catch(function(){ return {cau:{}}; })
+  ]).then(function(kq){ ve(kq[0], (kq[1] && kq[1].tu) || {}, (kq[2] && kq[2].cau) || {},
+                           (kq[3] && kq[3].cau) || {}); })
+   .catch(function(e){ loi(e.message); });
+
+  function ve(d, KHO, CAU, NP){
+    /* ── BÀI EM ĐÃ HỌC ───────────────────────────────────────────────────
+       ⚠ HAI KHOÁ, HAI HÌNH DẠNG KHÁC NHAU — đã đo trên SQL 24 và 26b:
+           tq_buoi    : [{ngay, bai, so_cau, so_dung}]   `bai` là MỘT CHUỖI
+           tq_bai_lop : ["A2LSC4L1", …]                  mảng CHUỖI trần
+       Bản đầu tôi viết `(b.bai || []).forEach(…)` cho cả hai — `bai` là chuỗi
+       nên forEach không tồn tại, danh sách rỗng, trang báo "chưa có gì để ôn"
+       với MỌI em. Hỏng im lặng, không lỗi nào hiện ra.
+       `tq_bai_lop` = bài LỚP đã học (kể cả em chưa nộp) nên gộp cả hai: em vắng
+       buổi vẫn ôn được từ của bài lớp đã qua. */
+    var daHoc = [], thay = {};
+    function themBai(m){
+      m = String(m || '').replace(/-NHA$/i, '');
+      if (m && !thay[m]) { thay[m] = 1; daHoc.push(m); }
+    }
+    (d.tq_buoi || []).forEach(function(b){ themBai(b && b.bai); });
+    (d.tq_bai_lop || []).forEach(themBai);
+    /* ══ VA-GIANCACH-08-09 · BỐN BÀI GẦN NHẤT.
+       Mục CHƯA gặp lần nào của bài mới học lên trước mục chưa gặp của bài từ
+       tháng trước — đó là thứ em sắp bị kiểm tra, và là thứ còn nóng trong
+       đầu. `tq_buoi` có NGÀY nên sắp được; `tq_bai_lop` thì không, nên chỉ
+       dùng làm đường lui khi em chưa nộp buổi nào. */
+    var ganDay = (d.tq_buoi || []).slice()
+      .sort(function(a, b){
+        var x = String((a && a.ngay) || ''), y = String((b && b.ngay) || '');
+        return x > y ? -1 : (x < y ? 1 : 0);
+      })
+      .map(function(b){ return String((b && b.bai) || '').replace(/-NHA$/i, ''); })
+      .filter(function(m, i, l){ return m && l.indexOf(m) === i; })
+      .slice(0, 4);
+    if (!ganDay.length) ganDay = daHoc.slice(-4);
+    /* ══ VA-GOPNP-08-09 · NGỮ PHÁP LẤY TRƯỚC, TỪ VỰNG LẤP PHẦN CÒN LẠI.
+       Thứ tự này quan trọng: lấy từ vựng đủ 8 trước rồi mới thêm ngữ pháp thì
+       lượt ôn phồng lên 11 mục. */
+    var dsNP = chonNP(daHoc, NP, SO_NP, ganDay);
+    var ds = chonTu(daHoc, KHO, SO_TU - dsNP.length, ganDay);
+    /* ==VA-DIENCAU-29-08== · GẮN CÂU ĐIỀN. Hỏi "điền từ nào vào câu này" bắt em hiểu cả
+       CÁCH DÙNG, không chỉ nhớ nghĩa — thầy chốt 29/08.
+       ⚠ Chỉ 33/56 bài có câu điền. Từ nào không có câu thì GIỮ NGUYÊN đường
+         hỏi nghĩa: có gì hỏi nấy, đừng bỏ trống. */
+    ds.forEach(function(x){
+      var ds2 = (CAU && CAU[x.bai]) || [];
+      for (var i2 = 0; i2 < ds2.length; i2++) {
+        if (String(ds2[i2].dung).toLowerCase() === String(x.w).toLowerCase()) {
+          x.cau = ds2[i2].cau;
+          /* VA-NGHECAU-08-09 · mang theo LUÔN chuỗi đọc. `chuan_bi_giong_
+             caudien.py` quyết định chuỗi ấy một lần rồi ghi vào dữ liệu; trang
+             và bộ sinh audio cùng đọc một trường, không bên nào tự ghép lại.
+             ⚠ Đúng chỗ vừa trả giá 08/09: `chonTu()` dựng object mới mà quên
+               chép `loai`, làm cả một luật không chạy suốt hai ngày. Trường
+               nào cần dùng về sau thì chép NGAY tại chỗ gắn nó. */
+          x.nghe = ds2[i2].nghe || '';
+          break;
+        }
+      }
+    });
+    ds = tron(ds, dsNP);
+    var so = docSo(), chuoi = demChuoi(so.ngay || []);
+
+    if (!ds.length) {
+      bo.innerHTML = '<h1>Today\u2019s practice</h1>'
+        + '<div class="the"><h2>Nothing to practise yet'
+        + '<span class="vsub">Hôm nay chưa có gì để ôn</span></h2>'
+        + '<p class="sub">Words come from the lessons you have studied in class. '
+        + 'Come back after your next lesson.'
+        + '<span class="vsub">Từ vựng lấy từ chính những bài con đã học trên lớp. '
+        + 'Học thêm một buổi rồi quay lại đây nhé.</span></p></div>';
+      return;
+    }
+
+    var i = 0, dung = 0;
+    /* VA-GIONGOT-08-09 · thanh tiến độ cần biết TỪNG câu đúng hay sai; trang
+       chỉ đếm tổng `dung`. Thiếu mảng này thì thanh chỉ nói được "đang ở câu
+       mấy" — đúng cái dòng "câu 3/8" đã nói. */
+    var KQ = [];
+    function cau(){
+      if (i >= ds.length) return xong();
+      var x = ds[i];
+      var lc = x.np ? lcNP(x) : [x.hien || x.w].concat(nhieu(x, daHoc, KHO, 3));
+      for (var k = lc.length - 1; k > 0; k--) {           /* xóc */
+        var j = Math.floor(Math.random() * (k + 1)); var t = lc[k]; lc[k] = lc[j]; lc[j] = t;
+      }
+      /* ==VA-SONGNGU-29-08== · TIẾNG ANH làm dòng chính. */
+      var ngh = x.en || x.vi;
+      /* ══ VA-GOPNP-08-09 · TÊN TRANG. Lượt ôn không còn thuần từ vựng nữa,
+         nên tiêu đề cũng đừng hứa thế. */
+      var h = ['<h1>Today\u2019s practice</h1>',
+        '<p class="sub">From your lessons'
+        + '<span class="vsub">Từ vựng và ngữ pháp trong bài con đã học</span></p>'];
+      if (chuoi > 1) h.push('<div class="chuoi">🔥 <span><b>' + chuoi
+        + '</b>-day streak<span class="vsub">Con đã luyện ' + chuoi
+        + ' ngày liền</span></span></div>');
+      /* ══ VA-GIONGOT-08-09 · ĐẦU THẺ GIỐNG on-truong: chip nhóm · "câu i/n"
+         · thanh tiến độ. Số thứ tự dời từ dòng `.sub` xuống đây — nó thuộc về
+         câu đang làm, không thuộc về tiêu đề trang. */
+      h.push('<div class="the">');
+      h.push('<div class="dau"><span class="nhan nhom" data-nhom="'
+        + (x.np ? 'np' : 'tv') + '">' + (x.np ? 'NGỮ PHÁP' : 'TỪ VỰNG')
+        + '</span><span class="nhan">câu ' + (i+1) + '/' + ds.length
+        + '</span></div>');
+      var _d = '<div class="duong">';
+      for (var _z = 0; _z < ds.length; _z++) {
+        _d += '<i class="' + (_z < i ? (KQ[_z] ? 'd' : 's')
+                                     : (_z === i ? 'n' : '')) + '"></i>';
+      }
+      h.push(_d + '</div>');
+      /* ==VA-DIENCAU-29-08== · CÂU ĐIỀN nếu có, không thì quay về hỏi nghĩa. */
+      /* ══ VA-GOPNP-08-09 · NHÁNH NGỮ PHÁP PHẢI ĐỨNG TRƯỚC.
+         Mục ngữ pháp cũng có `.cau`, nên đặt sau thì nó rơi vào nhánh câu điền
+         từ vựng và hiện sai đề. */
+      if (x.np) {
+        /* VA-BOTLAP-08-09 · KHÔNG có dòng nhãn loại ở đây nữa: chip đầu thẻ
+           (VA-GIONGOT-08-09) đã nói đúng chữ ấy, cách hai dòng. Nhánh từ vựng
+           bên dưới thì GIỮ lời dặn của nó, vì đó là lời dặn LÀM GÌ chứ không
+           phải tên loại.
+           ⚠ Chú thích này cố ý không nhắc nguyên văn lời dặn ấy: chốt của bản
+             vá đếm số lần nó xuất hiện trong file, và bản đầu tôi viết nó ra
+             đây làm con số 1 thành 2 — chốt đỏ đúng, người viết sai. */
+        h.push('<p class="hoi">' + esc(hoiNP(x.nhan)) + '</p>');
+        /* VA-CHONCA-08-09 · kiểu 'chon' không có câu để hiện — cả câu nằm
+           trong các nút bên dưới. Đừng đẩy ra một dòng rỗng. */
+        if (x.cau) h.push('<p class="nghiaEn">' + esc(x.cau) + '</p>');
+      } else if (x.cau) {
+        h.push('<p class="dem">CHOOSE THE BEST WORD'
+          + '<span class="vsub">Chọn từ thích hợp điền vào câu</span></p>');
+        h.push('<p class="nghiaEn">' + esc(x.cau) + '</p>');
+      } else {
+        if (x.em) h.push('<div class="em">' + esc(x.em) + '</div>');
+        h.push('<p class="dem">WHICH WORD MEANS THIS?'
+          + '<span class="vsub">Từ nào có nghĩa này</span></p>');
+        h.push('<p class="nghiaEn">' + esc(ngh) + '</p>');
+        if (x.vi && x.en) h.push('<p class="nghiaVi">' + esc(x.vi) + '</p>');
+        else if (x.ipa) h.push('<p class="nghiaVi">' + esc(x.ipa) + '</p>');
+      }
+      /* VA-GIONGOT-08-09 · nhãn A·B·C·D để lời giải chỉ vào được ("con
+         chọn B"). Vẽ bằng CSS ::before từ `data-ky`; chữ trong nút vẫn nguyên
+         văn đáp án nên `data-v` và mọi phép so cũ không đổi. */
+      lc.forEach(function(v, _k){
+        h.push('<button class="chon" data-ky="' + 'ABCD'.charAt(_k)
+          + '" data-v="' + esc(v) + '">' + esc(v) + '</button>');
+      });
+      h.push('</div>');
+      bo.innerHTML = h.join('');
+      [].forEach.call(bo.querySelectorAll('.chon'), function(b){
+        b.addEventListener('click', function(){ tra(b, x, lc); });
+      });
+    }
+    function tra(b, x, lc){
+      if (bo.querySelector('.chon.dung') || bo.querySelector('.chon.sai')) return;
+      var d0 = x.np ? x.dung : (x.hien || x.w);
+      var ok = b.getAttribute('data-v') === d0;
+      [].forEach.call(bo.querySelectorAll('.chon'), function(e){
+        if (e.getAttribute('data-v') === d0) e.className = 'chon dung';
+        else if (e === b) e.className = 'chon sai';
+        /* VA-THUOTV-07-09 · ô sai em KHÔNG bấm thì thu lại, cho lời giải và
+           nút Next vừa màn điện thoại. Em làm ĐÚNG thì cả ba ô kia cùng thu,
+           chỉ còn một ô xanh — đúng như trang ôn trường. */
+        else e.className = 'chon an';
+        e.disabled = true;
+      });
+      if (ok) dung++;
+      KQ[i] = ok;                    /* VA-GIONGOT-08-09 · cho thanh tiến độ */
+      /* ghi sổ NGAY khi trả lời — em đóng tab giữa chừng thì phần đã làm vẫn tính */
+      var s = docSo(); s.lan = s.lan || {};
+      s.lan[x.khoa] = homNay();          /* VA-GOPNP-08-09 · khoá do mục mang theo */
+      /* ══ VA-GIANCACH-08-09 · SỔ GHI CẢ ĐÚNG/SAI, KHÔNG CHỈ NGÀY GẶP.
+         Trước bản vá này sổ chỉ biết "đã gặp ngày nào", nên từ em vừa sai
+         xếp hàng y hệt từ em thuộc lòng — 94 ngày sau mới gặp lại.
+         ⚠ Hai trường MỚI, `s.lan` giữ nguyên: máy em đang có sổ cũ vẫn chạy,
+           chỉ là mọi mục khởi động ở bậc 0. */
+      s.buoc = s.buoc || {}; s.saiLien = s.saiLien || {};
+      if (ok) {
+        s.buoc[x.khoa] = Math.min((s.buoc[x.khoa] || 0) + 1, CACH_NGAY.length - 1);
+        s.saiLien[x.khoa] = 0;
+      } else {
+        s.buoc[x.khoa] = 0;
+        s.saiLien[x.khoa] = (s.saiLien[x.khoa] || 0) + 1;
+      }
+      s.ngay = s.ngay || [];
+      if (s.ngay.indexOf(homNay()) < 0) s.ngay.push(homNay());
+      s.ngay = s.ngay.slice(-400);
+      ghiSo(s);
+      var t = document.createElement('div');
+      /* ==VA-DIENCAU-29-08== · hiện NGHĨA sau khi trả lời — với câu điền thì đây là lời
+         giải: em biết vì sao từ ấy đúng, không chỉ biết mình đúng hay sai. */
+      var giai = '';
+      /* ══ VA-GOPNP-08-09 · LỜI GIẢI CHO MỤC NGỮ PHÁP = CÂU ĐÃ ĐIỀN XONG.
+         Kiểu `nhan` thì câu vốn đã đủ và đang hiện ngay trên đầu thẻ — in lại
+         lần nữa là nói thừa, nên im. */
+      if (x.np) {
+        if (x.kieu === 'dien')
+          giai = '<p class="nghiaEn" style="margin:12px 0 0">' + esc(cauDu(x)) + '</p>';
+      } else if (x.cau) {
+        giai = '<p class="nghiaVi" style="margin:12px 0 0"><b>' + esc(d0) + '</b> \u2014 '
+          + esc(x.en || '') + (x.vi ? ' \u00b7 ' + esc(x.vi) : '') + '</p>';
+      }
+      t.innerHTML = giai
+        /* ══ VA-GOPNP-08-09 · MỤC NGỮ PHÁP NGHE CẢ CÂU, KHÔNG NGHE ĐÁP ÁN.
+           Đáp án ở đây là ", so" hay "; however," — đọc lên nghe vô nghĩa. Cái
+           đáng nghe là câu hoàn chỉnh. */
+        /* ══ VA-LOAGON-09-09 · NHÃN NÚT LOA GỌN — CHÉP LUẬT CỦA on-truong ══
+           Thầy 09/09, kèm ảnh: "sửa phần audio … thành giống trang ôn
+           trường … cho gọn". Luật lấy nguyên từ khối ==VA-NHANLOA-07-09==
+           bên `on-truong.html`, để hai trang không nói khác nhau.
+
+           ⚠ ĐO CHUỖI, ĐỪNG ĐOÁN. ≤24 ký tự VÀ ≤3 từ thì in nguyên; dài
+             hơn thì "cả câu" — in cả câu vào nút là nút dài hơn màn hình.
+             Hai điều kiện, không phải một: "a very long compound noun" chỉ
+             28 ký tự nhưng 5 từ, in ra vẫn tràn trên khổ điện thoại.
+           ⚠ MỘT NÚT THÌ ĐỂ MỖI 🔊. Nhãn chữ sinh ra để phân biệt nút này
+             với nút kia; có một nút thì nó chẳng phân biệt với gì cả.
+           ⚠ BỎ `.vsub` Ở NÚT LOA, GIỮ Ở NÚT "Next". Ở nút loa nó làm nút
+             cao gấp đôi cho một lời dịch mà nhãn mới đã nói rồi. Ở nút Next
+             thì "Câu tiếp" vẫn là bản dịch thật của "Next".
+           ⚠ KHÔNG dựng nút "cả câu" HAI LẦN cho mục ngữ pháp. Mã cũ: nhánh
+             `x.np` đã dựng một nút data-nghe="cau", rồi nhánh `x.nghe` dựng
+             tiếp một nút y hệt. Với nhãn cũ khác chữ nên không ai để ý;
+             với nhãn mới thì thành hai nút "🔊 cả câu" nằm cạnh nhau.
+           ⚠ GIỮ HAI DẤU cho hai bộ chọn ở ngay dưới: nút từ KHÔNG mang
+             `data-nghe`, nút cả câu THÌ CÓ. Đổi là gãy cả bộ chấm. */
+        + (function(){
+            var ds = [];
+            if (x.np) ds.push({ ca: true });
+            else {
+              ds.push({ ca: false, t: d0 });
+              if (x.nghe) ds.push({ ca: true });
+            }
+            var mot = ds.length < 2, h = '';
+            ds.forEach(function(b){
+              var s = String(b.t == null ? '' : b.t), nh;
+              if (mot) nh = '🔊';
+              else if (b.ca) nh = '🔊 cả câu';
+              else nh = (s.length <= 24 && s.split(/\s+/).length <= 3)
+                        ? '🔊 ' + esc(s)
+                        : '🔊 cả câu';
+              h += '<button class="loa"' + (b.ca ? ' data-nghe="cau"' : '')
+                 + ' title="' + esc(b.ca ? 'Nghe cả câu' : s)
+                 + '">' + nh + '</button>';
+            });
+            return h;
+          })()
+        + '<button class="nut" id="tiep">' + (i+1 >= ds.length
+            ? 'See result \u2192<span class="vsub">Xem kết quả</span>'
+            : 'Next \u2192<span class="vsub">Câu tiếp</span>') + '</button>';
+      bo.querySelector('.the').appendChild(t);
+      /* VA-LOIVIETTV-09-09 · CHỈ HIỆN SAU KHI CHẤM. `t` là khối lời giải,
+         chỉ dựng trong nhánh đã trả lời — trước đó bấm được là em đang tìm
+         cách né mục khó. Mã câu lấy `x.khoa` có sẵn, không dựng khoá mới. */
+      veBaoLoi(t, x.khoa, x.bai);
+      var _lt = t.querySelector('.loa:not([data-nghe])');
+      if (_lt) _lt.addEventListener('click', function(){ doc(x.w); });
+      var _nc = t.querySelector('[data-nghe="cau"]');
+      if (_nc) _nc.addEventListener('click', function(){
+        if (x.np) docMay(cauDu(x)); else doc(x.nghe); });
+      t.querySelector('#tiep').addEventListener('click', function(){ i++; cau(); });
+      /* VA-GOPNP-08-09 · KHÔNG tự đọc đáp án của mục ngữ pháp — nó là dấu
+         phẩy và liên từ, máy đọc lên thành tiếng lạ giữa lớp. */
+      if (!x.np) doc(x.w);
+    }
+    /* ══ VA-GUINHA-08-09 · GỬI MỘT TÍN HIỆU VỀ CUỐI MỖI LƯỢT ═══════
+       Đo 08/09: trang này gọi đúng MỘT API và là API đọc, trong khi trang ôn
+       miễn phí cho người lạ thì có ghi `on_truong_luot`. Người lạ để lại dấu,
+       học sinh của thầy thì không.
+       Gửi: mã em · bài · loại · đúng/tổng. KHÔNG gửi nội dung trả lời, không
+       gửi tên. Cùng lời hứa với trang tiến bộ.
+       ⚠ Bảng RIÊNG `on_nha_luot`, không nộp vào `submissions`: nhãn -NHA khớp
+         regex SQL 24 nên `tong_cau` của em sẽ phồng và phụ huynh đọc ra con số
+         không khớp bài thật. */
+    /* ══ VA-CHETHUTV-09-09 · CHẾ ĐỘ THỬ CỦA THẦY ════════════════════
+       Mang từ `on-truong.html` (VA-CHETHU-09-09) sang, nhưng ở đây CẦN HƠN:
+       `guiNha()` gửi kèm MÃ EM. Thầy mở link của một em để xem trang chạy
+       thế nào là lượt thử ấy rơi thẳng vào sổ của em, và trang tiến bộ gửi
+       phụ huynh sẽ đọc ra một con số không phải của con họ. Bên on-truong
+       bảng vốn ẩn danh nên lượt thử chỉ làm phồng thống kê chung.
+
+       ⚠ VẪN GỬI, KHÔNG IM — cùng lẽ với bên kia: thầy thử chính là để biết
+         đường gửi có thông không, và em nào lỡ bật thì dòng của em vẫn nằm
+         nguyên trong `on_nha_thu`, xem lại được.
+       ⚠ MÁY KHÔNG CHO NHỚ → COI NHƯ TẮT. Mặc định phải là "thật".
+       ⚠ MỘT CỬA DUY NHẤT: khối cử chỉ ở cuối trang gọi vào đây, không có
+         bản đọc/ghi riêng. */
+    /* ══ VA-LOIVIETTV-09-09 · RÀO CHO LỜI EM VIẾT — MỘT CHỖ VIẾT LUẬT ═══
+       Chép nguyên luật của `on-truong.html`, và phải khớp TỪNG CHỮ với ràng
+       buộc `on_truong_loi_van_hop_le` (SQL 41):
+           length(loi_van) <= 120
+           length(regexp_replace(loi_van,'[^0-9]','','g')) < 7
+       ⚠ Gộp chữ số rồi mới đếm — số điện thoại hay viết "0912 345 678".
+         Nhưng phải cho qua "câu 3 sai".
+       ⚠ Cắt 120 TRƯỚC khi đếm số: bản đã cắt mới là bản đi vào bảng. */
+    function raoLoiVan(van){
+      var s = String(van == null ? '' : van).replace(/^\s+|\s+$/g, '').slice(0, 120);
+      if (!s) return { ok: true, van: null, vi: '' };
+      if (s.replace(/[^0-9]/g, '').length >= 7)
+        return { ok: false, van: null,
+                 vi: 'Con đừng ghi số điện thoại nhé — '
+                   + 'thầy chỉ cần biết câu nào chưa đúng thôi.' };
+      return { ok: true, van: s, vi: '' };
+    }
+
+    /* ══ VA-LOIVIETTV-09-09 · EM BÁO MỘT MỤC CÓ GÌ CHƯA ĐÚNG ════════════
+       Kho Ôn từ vựng có 670 mục sinh nửa tự động — sai sót là chắc chắn, và
+       trước bản vá này em gặp mục hỏng chỉ có thể đoán bừa rồi đi tiếp.
+
+       ⚠ DÙNG CHUNG BẢNG `on_truong_loi` với trang Ôn trường, không dựng
+         bảng thứ hai. Đã đo: `soi_cau_dang_ngo` gom MỌI dòng của bảng ấy
+         không lọc theo `lop`, và nối `so_luot` bằng
+         `split_part(ma_cau,'|',1)` khớp `'G'||lop||'U'||unit` — mã của
+         trang này (`A2LSC1L1|borrowed`) không khớp cái nối ấy nên `so_luot`
+         ra null và trang Soi in "—", đúng nhánh nó đã đỡ sẵn. Nghĩa là
+         thầy xem MỘT trang Soi cho cả hai nguồn mà không phải sửa một chữ
+         nào trong hàm dùng chung — hàm ấy bốn khoá cùng dùng, mỗi lần ghi
+         đè là một lần có thể mất công phiên khác.
+       ⚠ MÃ CÂU LÀ `x.khoa` CÓ SẴN, đừng dựng khoá thứ hai. Đã đo cả kho:
+         670 khoá, dài nhất 36 ký tự (mép bảng 40), không cái nào trùng.
+       ⚠ `lop` = 'TQ' (mép bảng 3 ký tự), `unit` = mã bài (8 ký tự, mép 8).
+       ⚠ Gói đúng NĂM khoá — không mã em, không tên. Bảng ấy ẩn danh, và
+         trang này CÓ mã em trong tay nên phải cố ý không đụng vào.
+       ⚠ Hỏng thì IM. */
+    var DA_BAO = {};
+    function guiLoi(ma, bai, loai, van){
+      if (!ma || !loai) return false;
+      if (DA_BAO[ma]) return false;           /* một mục, một lần */
+      /* RÀO TRƯỚC, ĐÁNH DẤU SAU: bấm nhầm thì em không mất quyền báo. */
+      var r = raoLoiVan(van);
+      if (!r.ok) return false;
+      DA_BAO[ma] = loai;
+      if (dangThu()) return true;             /* VA-CHETHUTV · thầy sửa thẳng */
+      try {
+        fetch(SB_URL + '/rest/v1/on_truong_loi', {
+          method: 'POST', keepalive: true,
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY,
+                     'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ ma_cau: String(ma).slice(0, 40), lop: 'TQ',
+                                 unit: String(bai || '').slice(0, 8),
+                                 loai: loai, loi_van: r.van })
+        })['catch'](function(){});
+      } catch (e) {}
+      return true;
+    }
+
+    /* Ba nhịp — y hệt `on-truong.html`: bấm nhãn CHƯA gửi; bấm Gửi mới gửi;
+       bấm Thôi thì quay về và `DA_BAO` vẫn trống. */
+    function veBaoLoi(g, ma, bai){
+      if (!g || !ma) return null;
+      var o = document.createElement('div'); o.className = 'baoloi';
+      var daGui = !!DA_BAO[ma];
+      var t = document.createElement('span'); t.className = 'hoibl';
+      t.textContent = daGui ? 'Đã gửi, cảm ơn con.'
+                            : 'Mục này có gì chưa đúng?';
+      o.appendChild(t);
+      var cac = [], oViet = null;
+
+      function donNhip2(){
+        if (!oViet) return;
+        if (oViet.parentNode) oViet.parentNode.removeChild(oViet);
+        oViet = null;
+      }
+      function veNhip1(){
+        donNhip2();
+        t.textContent = 'Mục này có gì chưa đúng?';
+        cac.forEach(function(z){ z.disabled = false; z.className = 'nutbl'; });
+      }
+      function veNhip2(loai, nhan, nut){
+        donNhip2();
+        t.textContent = nhan + ' — kể thêm cho thầy (không bắt buộc):';
+        cac.forEach(function(z){ z.disabled = true; });
+        nut.className = 'nutbl dachon';
+
+        oViet = document.createElement('div');
+        oViet.className = 'oviet';
+        var ta = document.createElement('textarea');
+        ta.className = 'oloi'; ta.rows = 2; ta.maxLength = 120;
+        ta.setAttribute('aria-label', 'Kể thêm cho thầy');
+        oViet.appendChild(ta);
+
+        var nhac = document.createElement('div'); nhac.className = 'nhacbl';
+        nhac.textContent = 'Đừng ghi tên hay số điện thoại nhé.';
+        oViet.appendChild(nhac);
+
+        var hang = document.createElement('div'); hang.className = 'hangbl';
+        var bg = document.createElement('button');
+        bg.type = 'button'; bg.className = 'nutbl guibl';
+        bg.textContent = 'Gửi';
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.className = 'nutbl thoibl';
+        bt.textContent = 'Thôi';
+        hang.appendChild(bg); hang.appendChild(bt);
+        oViet.appendChild(hang);
+
+        bt.addEventListener('click', veNhip1);
+        bg.addEventListener('click', function(){
+          var r = raoLoiVan(ta.value);
+          if (!r.ok) { nhac.className = 'nhacbl chan'; nhac.textContent = r.vi; return; }
+          if (!guiLoi(ma, bai, loai, ta.value)) {
+            nhac.className = 'nhacbl chan';
+            nhac.textContent = 'Chưa gửi được, con thử lại nhé.';
+            return;
+          }
+          donNhip2();
+          t.textContent = 'Đã gửi, cảm ơn con.';
+        });
+
+        o.appendChild(oViet);
+        try { ta.focus(); } catch (e) {}
+      }
+
+      [['dapan',   'Đáp án sai'],
+       ['khohieu', 'Khó hiểu'],
+       ['khac',    'Lỗi khác']].forEach(function(x){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'nutbl';
+        b.setAttribute('data-loai', x[0]);
+        b.textContent = x[1];
+        if (daGui) b.disabled = true;
+        b.addEventListener('click', function(){
+          if (DA_BAO[ma]) return;             /* nhịp 1 KHÔNG gửi gì */
+          veNhip2(x[0], x[1], b);
+        });
+        cac.push(b);
+        o.appendChild(b);
+      });
+      g.appendChild(o);
+      return o;
+    }
+
+    /* ══ VA-CHIASETV-09-09 · CHIA SẺ CHO BỐ MẸ ═══════════════════════════
+       ⚠ KHÔNG MANG LINK CÓ MÃ. Bố mẹ đã có `tien-bo.html?ma=…` thầy gửi
+         riêng; dán lại mã ấy vào một lời chép qua Zalo là mở thêm một đường
+         rò không cần thiết, và mã ấy không hết hạn.
+       ⚠ KHÔNG hứa điều máy không đo được: chỉ nói con số vừa đo.
+       ⚠ Chép không được thì BÀY chữ ra để chép tay — `navigator.clipboard`
+         không chạy trên `file://` và trên vài trình duyệt trong ứng dụng. */
+    function loiChiaSe(dung, tong){
+      return 'Con vừa ôn xong một lượt từ vựng và ngữ pháp — đúng '
+           + dung + '/' + tong + ' mục.\n'
+           + 'Chi tiết nằm ở trang tiến bộ thầy đã gửi cho bố mẹ.';
+    }
+    function veChiaSe(o, dung, tong){
+      if (!o) return null;
+      /* ⚠ CHỤP SỐ LÚC VẼ, đừng đọc lúc bấm: em bấm "Ôn thêm một lượt" rồi
+         quay lại bấm chia sẻ là lời gửi mang số của lượt mới. */
+      var loi = loiChiaSe(dung, tong);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'nut phu chiasetv';
+      b.textContent = '💬 Gửi bố mẹ';
+      var bao = document.createElement('div'); bao.className = 'nhacbl';
+      b.addEventListener('click', function(){
+        function chepTay(){
+          if (o.querySelector('textarea.chepo')) return;
+          var ta = document.createElement('textarea');
+          ta.className = 'oloi chepo'; ta.rows = 3; ta.value = loi;
+          o.appendChild(ta);
+          bao.textContent = 'Máy không cho chép tự động — '
+                          + 'con chép tay hai dòng bên dưới nhé.';
+          try { ta.focus(); ta.select(); } catch (e) {}
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(loi).then(function(){
+              bao.textContent = 'Đã chép. Con dán vào Zalo gửi bố mẹ nhé.';
+            })['catch'](chepTay);
+          } else chepTay();
+        } catch (e) { chepTay(); }
+      });
+      o.appendChild(b);
+      o.appendChild(bao);
+      return b;
+    }
+
+    var _daGui = false;
+    function guiNha(){
+      if (_daGui || !ma) return;
+      _daGui = true;
+      var gom = {}, k;
+      for (var z = 0; z < ds.length; z++) {
+        var m = ds[z];
+        if (!m || !m.bai || KQ[z] === undefined) continue;   /* câu chưa làm */
+        var lo = m.np ? 'np' : 'tu';
+        k = m.bai + '|' + lo;
+        if (!gom[k]) gom[k] = { ma:ma, bai:m.bai, loai:lo, dung:0, tong:0 };
+        gom[k].tong++;
+        if (KQ[z]) gom[k].dung++;
+      }
+      var hang = [];
+      for (k in gom) if (gom[k].tong > 0) hang.push(gom[k]);
+      if (!hang.length) return;
+      /* ⚠ NUỐT LỖI CÓ CHỦ Ý. Tín hiệu là thứ phụ; nó hỏng thì buổi ôn của em
+         vẫn phải chạy bình thường. Không await, không chặn màn hình. */
+      try {
+        /* VA-CHETHUTV-09-09 · CÙNG gói `hang`, chỉ khác cái địa chỉ. Hai
+           bảng cùng hình dạng (SQL 42) — thêm hay bớt một cột là dòng bị
+           từ chối, và khối `catch` ngay dưới nuốt lỗi im lặng. */
+        var pr = fetch(SB_URL + '/rest/v1/'
+                       + (dangThu() ? 'on_nha_thu' : 'on_nha_luot'), {
+          method:'POST', keepalive:true,
+          headers:{ apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY,
+                    'Content-Type':'application/json', Prefer:'return=minimal' },
+          body: JSON.stringify(hang)
+        });
+        if (pr && pr.catch) pr.catch(function(){});
+      } catch (e) {}
+    }
+
+    /* ==VA-ONTV10-26-09== · lượt 10 câu → một lượt học bổng (luyện thêm +10, SQL 111). Cùng ví với Ôn bài ở trường. */
+    /* ==VA-HBPHIEN2-29-09== phiên do máy chủ cấp (SQL 160) */
+    /* ==VA-PHIENSUA-29-09== ChatGPT soi lần 2 tái hiện: lỗi mạng GIỮ phiên cũ (chỉ xoá trong .then) → lượt sau gửi lại phiên đã dùng ·
+       hai lần gọi sát nhau cùng gửi một phiên · HTTP/mạng lỗi im lặng. Nay: phiên là MỘT LỜI HỨA của ĐÚNG lượt ấy, mở ở đầu mỗi lượt
+       (tải trang · «Ôn thêm một lượt»); gửi thì lấy lời hứa ấy rồi bỏ nó đi NGAY (trước fetch); một lượt chỉ gửi MỘT lần;
+       lỗi thì nói ra dưới điểm (#hbBaoLuot); mạng rớt / HTTP ≥ 500 giữ ĐÚNG gói gửi lại khi có mạng. */
+    var PH_OTV = null, PH_OTV_P = null, PH_OTV_LOI = false, OTV_DAGUI = false, OTV_KCHO = 'ontuvung.hbcho', OTV_BAO = '';
+    var OTV_LY = { 'van qua nhanh': 'lượt xong nhanh quá', 'thieu phien': 'chưa mở được phiên (mạng yếu lúc bắt đầu)', 'phien da dung': 'lượt này đã ghi rồi',
+      'qua nhieu luot trong ngay': 'hôm nay đã đủ lượt', 'phien qua han': 'lượt kéo dài quá 3 giờ', 'phien khong dung': 'phiên không khớp',
+      'so cau khong hop le': 'số câu không hợp lệ', 'ho so dang khoa': 'hồ sơ học bổng đang khoá', 'phien cu': 'em đã mở nhiều lượt khác sau lượt này' };
+    function mmOtv(){
+      var K = 'ontruong.hbmm', CHU = '0123456789abcdefghijklmnopqrstuvwxyz', mm = '';
+      try { mm = localStorage.getItem(K) || ''; } catch (e) {}
+      if (!/^m[0-9a-z]{21}$/.test(mm)) {
+        var s = '', i, b;
+        try { b = new Uint8Array(21); window.crypto.getRandomValues(b); for (i = 0; i < 21; i++) s += CHU[b[i] % 36]; } catch (e) { s = ''; }
+        while (s.length < 21) s += CHU[Math.floor(Math.random() * 36)];
+        mm = 'm' + s.slice(0, 21);
+        try { localStorage.setItem(K, mm); } catch (e) {}
+      }
+      return mm;
+    }
+    function moPhienOtv(giu){
+      if (!giu) { PH_OTV = null; OTV_DAGUI = false; }
+      PH_OTV_LOI = false; PH_OTV_P = null;
+      try { if (typeof dangThu === 'function' && dangThu()) return; } catch (e) {}
+      var p;
+      try {
+        p = fetch(SB_URL + '/rest/v1/rpc/hb_mo_phien', { method: 'POST',
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_mm: mmOtv(), p_unit: 'ontuvung' }) })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(k){ return (k && k.ok === true && k.phien) ? k.phien : null; })['catch'](function(){ return null; });
+      } catch (e) { p = Promise.resolve(null); }
+      var cua = p.then(function(ph){ if (PH_OTV_P === cua) { PH_OTV = ph; PH_OTV_LOI = !ph; } return ph; });
+      PH_OTV_P = cua;
+    }
+    try { setTimeout(moPhienOtv, 300); } catch (e) {}
+    try { window.__otvPhien = function(){ return PH_OTV; }; } catch (e) {}
+    function otvBao(s){ OTV_BAO = s; try { var e = document.getElementById('hbBaoLuot'); if (e) e.textContent = s; } catch (e2) {} }
+    function otvDocCho(){ try { var a = JSON.parse(localStorage.getItem(OTV_KCHO) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+    function otvGhiCho(a){ try { if (a.length) localStorage.setItem(OTV_KCHO, JSON.stringify(a.slice(-5))); else localStorage.removeItem(OTV_KCHO); } catch (e) {} }
+    function otvKhoa(o){ return [o.p_phien || '', o.p_dung, o.p_tong].join('|'); }
+    function otvThemCho(o){ if (!o.p_phien) return; var a = otvDocCho().filter(function(x){ return otvKhoa(x) !== otvKhoa(o); }); a.push(o); otvGhiCho(a); }
+    function otvBoCho(o){ otvGhiCho(otvDocCho().filter(function(x){ return otvKhoa(x) !== otvKhoa(o); })); }
+    var H_OTV = function(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; };
+    function otvGanEm(mm){
+      var G = 'ontruong.hbgan', da = '';
+      try { da = localStorage.getItem(G) || ''; } catch (e) {}
+      if (String(ma || '').length < 16 || da === mm + '|' + ma) return;
+      try {
+        fetch(SB_URL + '/rest/v1/rpc/hb_gan_em', { method: 'POST', headers: H_OTV(), body: JSON.stringify({ p_mm: mm, p_ma: ma }) })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(k){ if (k && k.ok === true) { try { localStorage.setItem(G, mm + '|' + ma); } catch (e) {} } })['catch'](function(){});
+      } catch (e) {}
+    }
+    function otvGui(o, lai){
+      try {
+        fetch(SB_URL + '/rest/v1/rpc/hb_ghi_luot', { method: 'POST', keepalive: true, headers: H_OTV(), body: JSON.stringify(o) })
+          .then(function(r){ if (!r.ok) { var e = new Error('http'); e.http = r.status; throw e; } return r.json(); })
+          .then(function(k){
+            otvBoCho(o);
+            if ((k && k.ok === true) || (k && lai && k.vi === 'phien da dung')) { if (!lai) otvBao('🎓 Đã ghi lượt này vào học bổng.'); otvGanEm(o.p_mm); return; }
+            otvBao('🎓 Lượt này chưa ghi học bổng: ' + ((k && (OTV_LY[k.vi] || k.vi)) || 'máy chủ trả lời lạ') + '.');
+          })['catch'](function(e){
+            if (e && e.http && e.http < 500) { otvBoCho(o); otvBao('🎓 Lượt này chưa ghi học bổng: máy chủ từ chối (mã ' + e.http + ').'); return; }
+            otvThemCho(o); otvBao('🎓 Chưa ghi được học bổng (mạng yếu) — máy sẽ tự gửi lại khi có mạng.');
+          });
+      } catch (e) { otvThemCho(o); }
+    }
+    function otvGuiLai(){ otvDocCho().forEach(function(o){ otvGui(o, true); }); }
+    try { window.addEventListener('online', function(){ otvGuiLai(); if (PH_OTV_LOI && PH_OTV_P) moPhienOtv(true); }); } catch (e) {}
+    try { setTimeout(function(){ try { if (!(typeof dangThu === 'function' && dangThu())) otvGuiLai(); } catch (e) {} }, 1500); } catch (e) {}
+    function hbOtv(dung, tong){
+      try { if (typeof dangThu === 'function' && dangThu()) return; } catch (e) {}
+      if (!tong || tong < 10) return;
+      if (OTV_DAGUI) return;   /* một lượt chỉ gửi MỘT lần — lần gọi thứ hai sát nút không lấy lại phiên đã giao */
+      OTV_DAGUI = true;
+      var o = { p_mm: mmOtv(), p_lop: 'OTV', p_unit: 'ontuvung', p_dung: +dung || 0, p_tong: +tong || 0 };
+      var p = PH_OTV_P, ph0 = PH_OTV;
+      PH_OTV_P = null; PH_OTV = null; PH_OTV_LOI = false;   /* bỏ phiên NGAY, trước fetch */
+      otvBao('🎓 Đang ghi học bổng…');
+      if (!p || ph0) { if (ph0) o.p_phien = ph0; otvGui(o, false); }   /* phiên đã về (hoặc không có) → gửi NGAY */
+      else p.then(function(ph){ if (ph) o.p_phien = ph; otvGui(o, false); });   /* ==VA-HBPHIEN2-29-09== phiên còn đang về → chờ */
+    }
+
+    function xong(){
+      guiNha();
+      hbOtv(dung, ds.length);   /* ==VA-ONTV10-26-09== */
+      var s = docSo(), c = demChuoi(s.ngay || []);
+      var h = ['<h1>Well done</h1>',
+        '<div class="the"><div class="to">' + dung + '/' + ds.length + '</div>',
+        '<p class="sub" id="hbBaoLuot" style="text-align:center;opacity:.85">' + OTV_BAO + '</p>',   /* ==VA-PHIENSUA-29-09== */
+        '<p class="sub" style="text-align:center">'
+          + (dung === ds.length
+             ? 'All correct. See you tomorrow!<span class="vsub">Đúng hết. Mai con quay lại nhé.</span>'
+             : 'Good try — you will see these words again.'
+               + '<span class="vsub">Không sao cả — từ nào còn nhầm mai sẽ gặp lại.</span>')
+          + '</p>'];
+      if (c > 0) h.push('<div class="chuoi">🔥 <span><b>' + c
+        + '</b>-day streak<span class="vsub">Chuỗi luyện ' + c + ' ngày liền</span></span></div>');
+      h.push('<a class="nut" href="tien-bo.html?ma=' + encodeURIComponent(ma)
+        + '">\u2190 Back to results<span class="vsub">Về trang kết quả</span></a>');
+      h.push('<button class="nut phu" id="lam2">Practise again'
+        + '<span class="vsub">Ôn thêm một lượt</span></button>');
+      /* VA-CHIASETV-09-09 · chỗ đứng cho nút chia sẻ, CUỐI màn kết quả —
+         sau mọi nút đi tiếp, để nó không chen vào đường em đang đi. */
+      h.push('<div id="chiasetv"></div></div>');
+      bo.innerHTML = h.join('');
+      veChiaSe(document.getElementById('chiasetv'), dung, ds.length);
+      document.getElementById('lam2').addEventListener('click', function(){
+        dsNP = chonNP(daHoc, NP, SO_NP, ganDay);
+        ds = tron(chonTu(daHoc, KHO, SO_TU - dsNP.length, ganDay), dsNP);
+        i = 0; dung = 0; KQ = [];    /* VA-GIONGOT-08-09 · lượt mới, thanh sạch */
+        _daGui = false;              /* VA-GUINHA-08-09 · lượt mới thì gửi lại */
+        moPhienOtv();                /* ==VA-PHIENSUA-29-09== phiên học bổng mở ở ĐẦU LƯỢT */
+        cau();
+      });
+    }
+    cau();
+  }
+</script>
+<script data-va="VA-CHETHUTV-09-09">
+/* ══ VA-CHETHUTV-09-09 · CHẠM-GIỮ 3 GIÂY TRÊN TIÊU ĐỀ ĐỂ BẬT/TẮT CHẾ ĐỘ THỬ
+   ═══════════════════════════════════════════════════════════════════════
+   Cùng cử chỉ với `on-truong.html`, nhưng KHÁC MỘT CHỖ QUAN TRỌNG:
+
+   ⚠ Ở TRANG NÀY h1 BỊ VẼ LẠI MỖI CÂU. `cau()` và `xong()` đều dựng lại
+     `bo.innerHTML`, nên tay nghe gắn thẳng vào phần tử h1 sẽ chết ngay câu
+     thứ hai — và chết IM, thầy chỉ thấy "giữ mãi không ăn". Nên nghe trên
+     `#bo` (thứ không bị thay) rồi lọc bằng `closest('h1')`: h1 mới dựng ra
+     vẫn khớp.
+
+   ⚠ CHỈ NHÌN, KHÔNG CHẶN. Không preventDefault, không stopPropagation,
+     nghe ở pha capture rồi để sự kiện đi tiếp.
+   ⚠ CHIP THƯỜNG TRỰC, `position:fixed` — cử chỉ ẩn mà không có dấu hiệu
+     nhìn thấy được thì có ngày thầy bật rồi quên, và lượt học thật của em
+     rơi vào bảng thử. `pointer-events:none` để nó không cướp chạm nào. */
+(function () {
+  var cua = null;
+  try { cua = window.__onThuTV; } catch (e) {}
+  /* Cửa không mở được thì IM: một quy ước hai chỗ viết là hai chỗ để chúng
+     lệch nhau. IIFE chết thì trang cũng chẳng gửi gì. */
+  if (!cua || !cua.dang || !cua.dat) return;
+
+  var bo = document.getElementById('bo') || document.body;
+  if (!bo) return;
+
+  var GIU = 3000, XE = 12;
+  /* Đo trên chính trang này: mọi thứ chạm được đều là button/textarea/a. */
+  var CHO_BAM = 'button, a, input, select, textarea, [role="button"]';
+
+  var hen = 0, x0 = 0, y0 = 0, dangDem = false, oChip = null, henChip = 0;
+
+  function chan(ev) { if (dangDem && ev && ev.preventDefault) ev.preventDefault(); }
+  function batChan() {
+    try {
+      document.addEventListener('selectstart', chan, true);
+      document.addEventListener('contextmenu', chan, true);
+      var s = window.getSelection && window.getSelection();
+      if (s && s.removeAllRanges) s.removeAllRanges();
+    } catch (e) {}
+  }
+  function thoiChan() {
+    try {
+      document.removeEventListener('selectstart', chan, true);
+      document.removeEventListener('contextmenu', chan, true);
+    } catch (e) {}
+  }
+  function thoi() {
+    if (hen) { clearTimeout(hen); hen = 0; }
+    dangDem = false;
+    thoiChan();
+  }
+
+  function veChip() {
+    var bat = cua.dang();
+    if (oChip && oChip.parentNode) oChip.parentNode.removeChild(oChip);
+    oChip = null;
+    if (henChip) { clearTimeout(henChip); henChip = 0; }
+    if (!bat) return;
+    oChip = document.createElement('div');
+    oChip.id = 'chipthu';
+    oChip.setAttribute('data-thu', '1');
+    oChip.textContent = '🧪 Đang thử — không vào sổ của em';
+    oChip.style.cssText = 'position:fixed;top:8px;right:8px;z-index:99999;'
+      + 'pointer-events:none;padding:5px 9px;border-radius:999px;'
+      + 'background:#7a3d00;color:#ffe9c9;border:1px solid #c98a3c;'
+      + 'font:600 12px/1.3 system-ui,-apple-system,sans-serif;'
+      + 'box-shadow:0 2px 8px rgba(0,0,0,.35)';
+    document.body.appendChild(oChip);
+  }
+  /* Tắt xong chip biến mất — mà "không thấy gì" dễ đọc nhầm thành "chưa ăn". */
+  function baoTat() {
+    var o = document.createElement('div');
+    o.id = 'chipthutat';
+    o.textContent = '🧪 Đã tắt chế độ thử';
+    o.style.cssText = 'position:fixed;top:8px;right:8px;z-index:99999;'
+      + 'pointer-events:none;padding:5px 9px;border-radius:999px;'
+      + 'background:#1f3d2b;color:#cfe9d8;border:1px solid #4c8a67;'
+      + 'font:600 12px/1.3 system-ui,-apple-system,sans-serif;'
+      + 'box-shadow:0 2px 8px rgba(0,0,0,.35)';
+    document.body.appendChild(o);
+    henChip = setTimeout(function () {
+      if (o.parentNode) o.parentNode.removeChild(o);
+      henChip = 0;
+    }, 2200);
+  }
+
+  function doiCho() {
+    thoi();
+    var moi = !cua.dang();
+    var that = cua.dat(moi);
+    veChip();
+    if (!that && !moi) baoTat();
+  }
+  function datNgon(x, y) {
+    x0 = x; y0 = y;
+    dangDem = true;
+    batChan();
+    hen = setTimeout(doiCho, GIU);
+  }
+
+  bo.addEventListener('pointerdown', function (ev) {
+    if (hen) return;
+    var o = ev && ev.target;
+    if (!o || !o.closest) return;
+    if (o.closest(CHO_BAM)) return;      /* đang bấm nút → kệ */
+    if (!o.closest('h1')) return;        /* ngoài tiêu đề → kệ */
+    datNgon(ev.clientX || 0, ev.clientY || 0);
+  }, true);
+
+  bo.addEventListener('pointermove', function (ev) {
+    if (!hen) return;
+    var x = ev.clientX || 0, y = ev.clientY || 0;
+    if (Math.abs(x - x0) > XE || Math.abs(y - y0) > XE) thoi();
+  }, true);
+
+  bo.addEventListener('pointerup', thoi, true);
+  bo.addEventListener('pointercancel', thoi, true);
+  bo.addEventListener('pointerleave', thoi, true);
+  window.addEventListener('blur', thoi);
+
+  veChip();          /* mở trang mà lượt trước còn bật thì phải thấy ngay */
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+
+<!-- VA-NUTGAME-18-09 -->
+<style id="VA-NUTGAME-18-09-css">
+#nutGameTu{
+  position:fixed; right:14px; z-index:2147483200;
+  bottom:calc(14px + env(safe-area-inset-bottom));
+  display:flex; align-items:center; gap:8px;
+  padding:12px 16px; min-height:48px; border-radius:999px;
+  /* màu của nhà (xanh #4ade80 trong :root của on-truong/on-tu-vung) —
+     nút xanh biển trên nền xanh rừng trông như của trang khác */
+  background:#4ade80; color:#10281c; font:800 16px/1 Calibri,Arial,sans-serif;
+  border:none; box-shadow:0 8px 22px rgba(0,0,0,.35);
+  text-decoration:none; cursor:pointer;
+}
+#nutGameTu:active{ transform:translateY(1px); }
+@media print{ #nutGameTu{ display:none; } }
+</style>
+<a id="nutGameTu" href="game-tu-vung.html">🎮 <span>Game từ vựng</span></a>
+<script>
+/* ══ VA-NUTGAME-18-09 · MỘT NÚT, HAI ĐƯỜNG — ĐƯỜNG VÀO QUYẾT ĐỊNH ══════════
+   Thầy 18/09: *"Game từ vựng trong khoá tổng quát để riêng trong link tiến
+   bộ của con mà thôi."*
+   Trang này có `?ma=` (tức em đang đứng trong link tiến bộ của chính mình)
+   thì nút dẫn vào game khoá A2 và MANG THEO mã ấy. Trang Ôn bài ở trường
+   không có mã, nút dẫn vào game Ôn trường — chọn lớp rồi chọn bài.
+   ⚠ MỘT khối cho cả hai trang, và nó tự đo bằng chính URL. Viết hai bản
+     nút cho hai trang là hai nơi giữ một luật, và luật ấy sẽ lệch.
+   ⚠ Mã đi qua `encodeURIComponent`: mã xem là 22 ký tự sinh ở máy chủ, đừng
+     giả định nó chỉ có chữ và số.                                        */
+(function(){
+  try {
+    var ma = (new URLSearchParams(location.search).get('ma') || '').trim();
+    if (!ma) return;                       /* không mã → giữ game Ôn trường */
+    var a = document.getElementById('nutGameTu');
+    if (!a) return;
+    a.href = 'game-tu-vung.html?nguon=a2&ma=' + encodeURIComponent(ma);
+    var n = a.querySelector('span');
+    if (n) n.textContent = 'Game từ vựng A2';
+  } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+</body></html>

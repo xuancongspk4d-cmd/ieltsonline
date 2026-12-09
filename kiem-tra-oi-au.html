@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm tra phát âm ɔɪ / aʊ · 20 điểm · Thầy Công</title>
+<!-- ==VA-SEOMOTA-23-10== -->
+<meta name="description" content="Bài kiểm tra phát âm ɔɪ / aʊ miễn phí: đọc to 20 âm, xem kết quả cuối bài. Làm trước và sau buổi học để thấy tiến bộ. Dùng Chrome và cho phép micrô.">
+<link rel="canonical" href="https://ieltsonline.uk/kiem-tra-oi-au">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(130% 100% at 50% -10%,#45195f 0%,#2c1042 55%,#1c0a30 100%);min-height:100vh;color:#f7f2ea;padding:22px 16px 60px}
+.wrap{max-width:600px;margin:0 auto}
+.badge{display:inline-flex;gap:8px;padding:7px 16px;border:2px solid rgba(34,193,182,.5);border-radius:999px;color:#22c1b6;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:25px;line-height:1.15;margin-bottom:6px}h1 span{color:#f4c04f}
+.sub{color:#c9b6d8;font-size:14.5px;margin-bottom:20px;line-height:1.5}
+.card{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:24px 20px;text-align:center}
+label{display:block;text-align:left;font-size:13.5px;color:#c9b6d8;font-weight:700;margin:12px 0 5px}
+input,select{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#f7f2ea;font-size:15px}
+select option{background:#2c1042;color:#f7f2ea}
+.btn{border:2px solid rgba(255,255,255,.25);background:transparent;color:#f7f2ea;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;cursor:pointer}
+.btn.teal{background:#22c1b6;border-color:#22c1b6;color:#08312e}.btn.gold{background:#f4c04f;border-color:#f4c04f;color:#3b2a05}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.prog{height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin:0 0 16px;overflow:hidden}.prog>i{display:block;height:100%;background:#22c1b6;width:0;transition:width .3s}
+.kind{font-size:13px;color:#9c88b2;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.word{font-family:'Cambria',Georgia,serif;font-weight:700;font-size:60px;margin:6px 0 2px;color:#f4c04f}
+.sent{font-family:'Cambria',Georgia,serif;font-size:28px;line-height:1.5;margin:8px 0}
+.sent .tw{padding:1px 5px;border-radius:7px;font-weight:700}
+.tw.L{color:#f4c04f}.tw.S{color:#22c1b6}
+.tw.ok{background:#2ea86a;color:#fff!important;box-shadow:0 0 0 3px rgba(46,168,106,.4)}.tw.near{background:#e8a33d;color:#2a1602!important;box-shadow:0 0 0 3px rgba(232,163,61,.4)}.tw.no{background:#e5484d;color:#fff!important;box-shadow:0 0 0 3px rgba(229,72,77,.45)}.tw.miss{background:rgba(255,255,255,.16);color:#cbb9dc!important;text-decoration:underline dotted 2px}
+.ipa{font-size:16px;color:#22c1b6;font-weight:700;margin-bottom:6px}
+.mic{width:88px;height:88px;border-radius:50%;font-size:36px;border:none;background:#f4c04f;color:#3b2a05;cursor:pointer;box-shadow:0 8px 24px rgba(244,192,79,.4);margin:14px auto 4px;display:block}
+.mic.rec{background:#e5484d;color:#fff;animation:pulse 1s infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.fb{min-height:24px;margin-top:10px;font-size:15px;font-weight:700;color:#c9b6d8}
+.row{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.big-score{font-size:64px;font-weight:800;color:#f4c04f;line-height:1}
+.review{text-align:left;margin-top:16px}
+.ritem{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:15px}
+.ritem .rp{float:right;font-weight:800}
+.warn{background:rgba(229,72,77,.12);border:2px solid rgba(229,72,77,.5);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.55;color:#f7c9cb;margin-top:16px}
+a.back{display:inline-block;margin-top:20px;color:#22c1b6;font-weight:700;text-decoration:none;font-size:15px}
+.pill{display:inline-block;margin-top:10px;font-size:13px;color:#9c88b2}
+</style></head><body>
+
+<div class="wrap">
+<div class="badge">🎤 Kiểm tra phát âm</div>
+<h1>Bài test ɔɪ / aʊ · <span>20 điểm</span></h1>
+<p class="sub">Làm <b style="color:#f7f2ea">trước</b> và <b style="color:#f7f2ea">sau</b> buổi học để thấy tiến bộ. Đọc to <b>từ đầu đến cuối</b> — kết quả chỉ hiện ở cuối bài. 4 câu, mỗi câu 5 âm.</p>
+
+<div id="intro" class="card" style="display:none">
+  <div style="font-size:44px">🎯</div>
+  <div id="lastBox" style="display:none;background:rgba(34,193,182,.1);border:1px solid rgba(34,193,182,.4);border-radius:12px;padding:10px 14px;font-size:14px;color:#d8f5f2;margin-bottom:4px;line-height:1.5"></div>
+  <label>Tên của em</label><input id="nm" placeholder="Họ và tên">
+  <label>Làm bài lúc nào?</label>
+  <select id="when"><option value="TRƯỚC bài học">TRƯỚC bài học</option><option value="SAU bài học">SAU bài học</option></select>
+  <div class="row"><button class="btn teal" onclick="startTest()">▶ Bắt đầu</button></div>
+  <div class="pill">Cần Chrome (Android/máy tính) &amp; cho phép micrô.</div>
+</div>
+
+<div id="test" style="display:none">
+  <div class="prog"><i id="bar"></i></div>
+  <div class="card">
+    <div class="kind" id="kind"></div>
+    <div id="stage"></div>
+    <button class="btn" onclick="playSample()" style="font-size:14px;padding:7px 15px">🔊 Nghe mẫu</button>
+    <button class="mic" id="mic" onclick="toggleRec()">🎤</button>
+    <div style="font-size:13px;color:#9c88b2">Bấm micrô rồi đọc to · đọc lại được, chưa hiện đúng/sai đâu nhé</div>
+    <div class="fb" id="fb">Bấm 🎤 rồi đọc to</div>
+    <div class="row"><button class="btn teal" id="nextBtn" onclick="nextItem()" disabled>➡ Tiếp theo</button></div>
+  </div>
+</div>
+
+<div id="result" class="card" style="display:none">
+  <div style="font-size:15px;color:#c9b6d8" id="rWho"></div>
+  <div class="big-score" id="rScore">0/20</div>
+  <div id="rCompare" style="display:none;background:rgba(244,192,79,.12);border:1px solid rgba(244,192,79,.45);border-radius:12px;padding:10px 14px;font-size:15px;color:#f7e9c8;margin-top:10px;line-height:1.5"></div>
+  <div id="rBreak" style="font-size:15px;color:#d8c6e6;margin-top:8px"></div>
+  <div id="rMsg" style="font-size:15px;margin-top:12px;line-height:1.5"></div>
+  <div class="review" id="rReview"></div>
+  <div style="margin-top:16px;background:rgba(244,192,79,.1);border:2px solid rgba(244,192,79,.5);border-radius:18px;padding:18px 16px">
+    <div style="font-size:15px;color:#e2d3ef;line-height:1.55">🏆 <b>Nộp điểm cho đội</b> — tạo mã rồi gửi cho thầy, điểm của em tính cho cả đội!</div>
+    <div class="row" style="margin-top:10px"><button class="btn gold" onclick="makeCode()">📤 Tạo mã nộp cho đội</button></div>
+    <div id="codeOut" style="display:none;margin-top:12px">
+      <div id="codeTxt" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:11px 13px;word-break:break-all;line-height:1.5"></div>
+      <div class="row" style="margin-top:10px"><button class="btn teal" onclick="copyCode()">📋 Chép mã</button></div>
+    </div>
+  </div>
+  <div style="margin-top:16px;background:rgba(34,193,182,.1);border:2px solid rgba(34,193,182,.45);border-radius:18px;padding:18px 16px">
+    <div style="font-size:15px;color:#e2d3ef;line-height:1.55;margin-bottom:12px">📸 <b>Nộp bài:</b> chụp màn hình điểm số này rồi gửi vào nhóm Zalo của lớp để thầy ghi nhận nhé!</div>
+    <a class="btn teal" href="https://zalo.me/g/5kcvmcp0xi9kxttg1l2t" target="_blank" rel="noopener" style="font-size:15.5px;padding:12px 24px">💬 Vào nhóm Zalo nộp bài ▸</a>
+  </div>
+  <div class="row"><button class="btn gold" onclick="location.reload()">🔄 Làm lại</button></div>
+</div>
+
+<div class="warn" id="warn" style="display:none"></div>
+<div class="warn" id="localBox" style="display:none;border-color:rgba(244,192,79,.5);background:rgba(244,192,79,.08);color:#f4d78a"></div>
+<a class="back" href="cham-oi-au.html">🎧 Trang luyện tập (có chấm ngay từng âm) ▸</a>
+</div>
+<script>
+// CÂU BÀI HỌC iː / ɪ
+var SENTS=[
+ {t:"The boy put oil on the foil, then saw an owl and a cow.", a:"audio/oi-au/sent-1.mp3", k:[["boy","bough",1],["oil","owl",1],["foil","fowl",1],["owl","oil",0],["cow","coy",0]]},
+ {t:"Roy will boil the soy, then coil the towel.", a:"audio/oi-au/sent-2.mp3", k:[["Roy","row",1],["boil","bowel",1],["soy","sow",1],["coil","cowl",1],["towel","toil",0]]},
+ {t:"The coy boy saw a cow near the owl on the bough.", a:"audio/oi-au/sent-3.mp3", k:[["coy","cow",1],["boy","bough",1],["cow","coy",0],["owl","oil",0],["bough","boy",0]]},
+ {t:"It is a ploy: oil the plough, then toil with a towel.", a:"audio/oi-au/sent-4.mp3", k:[["ploy","plough",1],["oil","owl",1],["plough","ploy",0],["toil","towel",1],["towel","toil",0]]}
+];
+var ITEMS=[];
+SENTS.forEach(function(x){ITEMS.push({type:'s',data:x,max:x.k.length,got:0,marks:null});});
+var TOTAL=ITEMS.reduce(function(a,b){return a+b.max;},0);
+var idx=0, rec=null, recognizing=false, name='', when='', attempted=false, netRetry=0, listenTimer=null;
+
+// ===== LƯU ĐIỂM TRƯỚC/SAU (theo từng cặp âm, ngay trên máy học sinh) =====
+var KQ_KEY='kq-'+location.pathname.replace(/[^a-z0-9-]/gi,'');
+function kqLoad(){try{return JSON.parse(localStorage.getItem(KQ_KEY)||'{}');}catch(e){return {};}}
+function kqSave(o){try{localStorage.setItem(KQ_KEY,JSON.stringify(o));}catch(e){}}
+function kqShowIntro(){
+  var kq=kqLoad(), parts=[];
+  if(kq.TRUOC)parts.push('TRƯỚC bài học: <b style="color:#f4c04f">'+kq.TRUOC.s+'/20</b>');
+  if(kq.SAU)parts.push('SAU bài học: <b style="color:#22c1b6">'+kq.SAU.s+'/20</b>');
+  if(parts.length){var b=document.getElementById('lastBox');b.style.display='block';
+    b.innerHTML='📊 Lần gần nhất của em — '+parts.join(' · ');}
+  try{var n=localStorage.getItem('hs-ten');if(n)document.getElementById('nm').value=n;}catch(e){}
+}
+
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){document.getElementById('warn').style.display='block';
+  document.getElementById('warn').innerHTML='⚠ Máy/trình duyệt này chưa hỗ trợ chấm giọng.<br>Hãy mở bằng <b>Chrome trên Android</b> hoặc <b>máy tính (Chrome)</b>. iPhone/Safari chưa dùng được.';
+}else{document.getElementById('intro').style.display='block';
+  kqShowIntro();
+  rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=6;rec.continuous=false;
+  // Chấm giọng NGAY TRÊN MÁY (Chrome 139+): không phụ thuộc máy chủ Google
+  window.useLocal=false;
+  if(typeof SR.available==='function'){
+    SR.available({langs:['en-US'],processLocally:true}).then(function(st){
+      var box=document.getElementById('localBox');
+      if(st==='available'){window.useLocal=true;}
+      else if(st==='downloadable'||st==='downloading'){
+        box.style.display='block';
+        box.innerHTML='🖥️ <b>Dùng máy tính hay bị "máy nhận giọng không phản hồi"?</b><br>Bấm nút dưới để tải bộ chấm giọng chạy NGAY TRÊN MÁY (tải 1 lần duy nhất):<div style="margin-top:10px"><button class="btn teal" id="dlLocal">⬇ Bật chấm giọng trên máy</button></div>';
+        document.getElementById('dlLocal').onclick=function(){var b=this;b.disabled=true;b.textContent='⏳ Đang tải gói tiếng Anh… giữ nguyên trang nhé';
+          SR.install({langs:['en-US'],processLocally:true}).then(function(ok){
+            if(ok){window.useLocal=true;box.innerHTML='✅ <b>Xong!</b> Từ giờ máy chấm giọng ngay trên máy tính — không lo lỗi mạng nữa.';}
+            else{b.disabled=false;b.textContent='⚠ Không tải được — bấm thử lại';}
+          }).catch(function(){b.disabled=false;b.textContent='⚠ Lỗi mạng — bấm thử lại';});
+        };
+      }
+    }).catch(function(){});
+  }
+  rec.onresult=function(e){netRetry=0;var a=[];for(var i=0;i<e.results[0].length;i++)a.push(e.results[0][i].transcript.toLowerCase().replace(/[^a-z' ]/g,' '));score(a);};
+  rec.onerror=function(e){
+    if(e.error==='network'&&netRetry<3){netRetry++;stopUI();
+      document.getElementById('fb').textContent='⏳ Đang kết nối máy chấm giọng (Google)… thử lại lần '+netRetry;
+      setTimeout(function(){try{rec.start();recognizing=true;document.getElementById('mic').classList.add('rec');document.getElementById('fb').textContent='🎙️ Đang nghe…';}catch(_){}},600);return;}
+    stopUI();document.getElementById('fb').textContent=
+      e.error==='not-allowed'?'🎤 Chưa cấp quyền micrô — bấm 🔒 trên thanh địa chỉ → Cho phép.':
+      e.error==='no-speech'?'🤔 Chưa nghe thấy gì — bấm 🎤 và đọc to nhé.':
+      e.error==='network'?'📡 Máy chấm giọng của Google tạm không kết nối được (thường gặp trên máy tính). Cách chắc nhất: mở trang này bằng Chrome trên điện thoại Android. Hoặc bấm 🎤 thử lại.':
+      '⚠ '+e.error;};
+  rec.onend=function(){stopUI();var f=document.getElementById('fb');
+    if(f.textContent.indexOf('Đang nghe')>=0){f.textContent='⏸ Máy đã ngừng nghe mà chưa ghi được gì. Bấm 🎤 rồi đọc NGAY, to và rõ nhé.';}};
+}
+function startTest(){name=(document.getElementById('nm').value||'').trim();if(!name){alert('Nhập tên trước nhé.');return;}
+  try{localStorage.setItem('hs-ten',name);}catch(e){}
+  when=document.getElementById('when').value;document.getElementById('intro').style.display='none';
+  document.getElementById('test').style.display='block';idx=0;showItem();}
+function speak(w){if('speechSynthesis'in window){var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.82;speechSynthesis.cancel();speechSynthesis.speak(u);}}
+var sampleAudio=null;
+function playSample(){var it=ITEMS[idx];var url=it.data.a,txt=it.type==='w'?it.data.w:it.data.t;
+  if('speechSynthesis'in window)speechSynthesis.cancel();
+  if(sampleAudio){sampleAudio.pause();sampleAudio=null;}
+  if(url){sampleAudio=new Audio(url);sampleAudio.onerror=function(){speak(txt);};
+    var p=sampleAudio.play();if(p&&p.catch)p.catch(function(){speak(txt);});}
+  else speak(txt);}
+function renderSent(s,marks){var km={};s.k.forEach(function(x){km[x[0].toLowerCase()]=x;});
+  return s.t.replace(/\b([A-Za-z']+)\b/g,function(m){var lw=m.toLowerCase(),kk=km[lw];if(!kk)return m;
+    var cls='tw '+(kk[2]?'L':'S');if(marks&&marks[lw])cls+=' '+marks[lw];return '<span class="'+cls+'">'+m+'</span>';});}
+function showItem(){var it=ITEMS[idx];attempted=false;
+  document.getElementById('bar').style.width=(idx/ITEMS.length*100)+'%';
+  document.getElementById('nextBtn').disabled=true;
+  document.getElementById('nextBtn').textContent=idx===ITEMS.length-1?'✓ Nộp bài':'➡ Tiếp theo';
+  document.getElementById('fb').textContent='Bấm 🎤 rồi đọc to';
+  if(it.type==='w'){document.getElementById('kind').textContent='Từ '+(idx+1)+' / '+ITEMS.length+' · đọc 1 từ';
+    document.getElementById('stage').innerHTML='<div class="word">'+it.data.w+'</div><div class="ipa">'+it.data.ipa+'</div>';}
+  else{document.getElementById('kind').textContent='Câu '+(idx+1)+' / '+ITEMS.length+' · đọc cả câu';
+    document.getElementById('stage').innerHTML='<div class="sent">'+renderSent(it.data,null)+'</div>';}}
+function toggleRec(){if(!rec)return;if(recognizing){rec.stop();return;}netRetry=0;
+  try{rec.processLocally=!!window.useLocal;}catch(_){}
+  try{rec.start();recognizing=true;document.getElementById('mic').classList.add('rec');document.getElementById('fb').textContent='🎙️ Đang nghe… (đọc xong bấm micrô lần nữa)';
+    clearTimeout(listenTimer);listenTimer=setTimeout(function(){if(recognizing){try{rec.stop();}catch(_){}
+      setTimeout(function(){if(recognizing){stopUI();document.getElementById('fb').textContent='⚠ Máy nhận giọng không phản hồi. Trên máy tính: thử mở trang bằng Microsoft Edge. Hoặc dùng Chrome trên điện thoại Android.';}},1800);}},8000);}catch(_){}}
+function stopUI(){recognizing=false;clearTimeout(listenTimer);document.getElementById('mic').classList.remove('rec');}
+function nrm(t){return t.toLowerCase().replace(/[^a-z']/g,'').replace(/(.)\1+/g,'$1');}
+function toks(alts){return alts.join(' ').toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);}
+function hasTok(T,w){var n=nrm(w);for(var i=0;i<T.length;i++){if(T[i]===w||nrm(T[i])===n)return true;}return false;}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));return d[m][n];}
+function judge(T,w,sib){if(hasTok(T,w))return 'ok';if(sib&&hasTok(T,sib))return 'no';var nw=nrm(w),best=99;for(var i=0;i<T.length;i++){var d=lev(nrm(T[i]),nw);if(d<best)best=d;}return best<=(nw.length<=4?1:2)?'near':'miss';}
+function score(alts){var T=toks(alts),it=ITEMS[idx];
+  if(it.type==='w'){var r0=judge(T,it.data.w,it.data.sib);var got=r0==='ok'?1:0;
+    if(got>=it.got){it.got=got;it.marks=r0;}
+  }else{var marks={},good=0;
+    it.data.k.forEach(function(x){var w=x[0].toLowerCase(),sib=x[1].toLowerCase();
+      var r=judge(T,w,sib); marks[w]=r; if(r==='ok')good++;});
+    if(good>=it.got){it.got=good;it.marks=marks;}}
+  attempted=true;
+  document.getElementById('fb').textContent='✅ Đã ghi lần đọc — đọc lại hoặc bấm "'+(idx===ITEMS.length-1?'Nộp bài':'Tiếp theo')+'".';
+  document.getElementById('nextBtn').disabled=false;}
+function nextItem(){if(recognizing){try{rec.stop();}catch(_){}}
+  idx++;if(idx<ITEMS.length)showItem();else showResult();}
+/* ---------- mã nộp điểm cho đội ---------- */
+var PKEY='A1LS-oc';
+function sum32(str){var s=0;for(var i=0;i<str.length;i++){s=(s*31+str.charCodeAt(i))>>>0;}return s;}
+function pack(str){var b=new TextEncoder().encode(str),o='';
+  for(var i=0;i<b.length;i++){o+=String.fromCharCode(b[i]^PKEY.charCodeAt(i%PKEY.length));}
+  return btoa(o).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function makeCode(){
+  var nm=String(name||'').trim().replace(/[|~]/g,' ');
+  if(!nm){alert('Chưa có tên — làm lại bài và ghi tên nhé!');return;}
+  var d=new Date(), hh=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  var q=0, toks=[];
+  ITEMS.forEach(function(it){
+    if(it.type==='w'){q++;toks.push('G'+q+(it.got?'+':'-')+':'+it.data.w);}
+    else{ it.data.k.forEach(function(x){ q++;
+      var mk=(it.marks&&it.marks[x[0].toLowerCase()])||'miss';
+      toks.push('G'+q+(mk==='ok'?'+':'-')+':'+x[0]); }); }
+  });
+  var got=ITEMS.reduce(function(a,b){return a+b.got;},0);
+  var plain=nm+'|'+hh+' '+(when.indexOf('TRƯỚC')>=0?'TRUOC':'SAU')+'|'+got+'/'+TOTAL+'|'+toks.join(',');
+  var blob=pack(plain), sig=sum32(blob).toString(36).toUpperCase().slice(-4);
+  document.getElementById('codeTxt').textContent='TEST-OI-AU~'+blob+'~'+sig;
+  document.getElementById('codeOut').style.display='block';
+}
+function copyCode(){var t=document.getElementById('codeTxt').textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){alert('✅ Đã chép mã — dán vào nhóm Zalo gửi thầy nhé!');},function(){prompt('Chép mã này:',t);});
+  else prompt('Chép mã này:',t);}
+function showResult(){document.getElementById('test').style.display='none';
+  var got=ITEMS.reduce(function(a,b){return a+b.got;},0);
+  document.getElementById('rWho').textContent=name+' · '+when;
+  document.getElementById('rScore').textContent=got+'/'+TOTAL;
+  // so sánh với lần trước + lưu lại
+  (function(){
+    var kq=kqLoad(), key=when.indexOf('TRƯỚC')>=0?'TRUOC':'SAU', lines=[];
+    var prev=kq[key];
+    if(prev){var d=got-prev.s;
+      lines.push('Lần trước ('+when+'): <b>'+prev.s+'/20</b> → Hôm nay: <b>'+got+'/20</b> '+(d>0?'🎉 +'+d:(d===0?'⚖ bằng':'▼ '+d)));}
+    if(key==='SAU'&&kq.TRUOC){var d2=got-kq.TRUOC.s;
+      lines.push('So với TRƯỚC bài học ('+kq.TRUOC.s+'/20): '+(d2>0?'<b style="color:#22c1b6">tiến bộ +'+d2+' điểm! 🎉</b>':(d2===0?'bằng điểm':'▼ '+d2+' — luyện thêm rồi làm lại nhé')));}
+    if(lines.length){var cb=document.getElementById('rCompare');cb.style.display='block';cb.innerHTML=lines.join('<br>');}
+    kq[key]={s:got,d:new Date().toISOString().slice(0,10),n:name};kqSave(kq);
+  })();
+  document.getElementById('rBreak').innerHTML='4 câu · mỗi câu 5 âm iː / ɪ';
+  document.getElementById('rMsg').textContent=got>=16?'🌟 Xuất sắc! Phát âm iː / ɪ rất rõ.':got>=10?'👍 Khá tốt — luyện thêm các từ tô đỏ nhé.':'💪 Cố lên! Xem video &amp; luyện shadowing rồi làm lại sau bài học.';
+  var rev='<div style="font-weight:700;color:#f4c04f;margin:6px 0 8px">Chi tiết từng câu:</div>';
+  ITEMS.forEach(function(it,i){
+    var body = it.type==='w'
+      ? '<span class="tw '+(it.data.long?'L':'S')+' '+(it.marks||'miss')+'">'+it.data.w+'</span>'
+      : renderSent(it.data,it.marks);
+    rev+='<div class="ritem"><span class="rp" style="color:'+(it.got===it.max?'#22c1b6':'#ff8a5c')+'">'+it.got+'/'+it.max+'</span>'+body+'</div>';
+  });
+  document.getElementById('rReview').innerHTML=rev;
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});}
+</script>
+<script>
+// Phát hiện mở trong app Zalo → micrô bị chặn, hướng dẫn mở Chrome
+if(/zalo/i.test(navigator.userAgent)){
+  (function(){var d=document.createElement('div');
+  d.style.cssText='background:#e5484d;color:#fff;font-weight:700;padding:14px 16px;border-radius:14px;margin-bottom:16px;font-size:15px;line-height:1.55;box-shadow:0 8px 24px rgba(229,72,77,.35)';
+  d.innerHTML='⚠ Em đang mở trong Zalo — micrô sẽ KHÔNG chạy!<br>Bấm nút <b style="font-size:18px">⋮</b> ở góc trên bên phải → chọn <b>"Mở bằng trình duyệt"</b> → Chrome.';
+  var w=document.querySelector('.wrap');if(w)w.insertBefore(d,w.firstChild);})();
+}
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+<script>
+/* ==VA-TRONGAPP-14-10== mở trong app (Facebook · Messenger · Instagram · TikTok · Zalo) → micrô/chấm giọng không chạy: mời sang Chrome */
+(function () {
+  var ua = navigator.userAgent || '';
+  var app = /FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger/i.test(ua) ? 'Facebook' : /Instagram/i.test(ua) ? 'Instagram'
+    : /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? 'TikTok' : /Zalo/i.test(ua) ? 'Zalo' : '';
+  window.__trongApp = app;
+  if (!app) return;
+  var adr = /Android/i.test(ua);
+  function sangChrome(u) { return 'intent://' + String(u).replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u) + ';end'; }
+  /* bỏ khung nhắc Zalo cũ — khung này thay nó */
+  [].forEach.call(document.querySelectorAll('div'), function (d) { if (!d.children.length || d.children.length < 4) { if (/Em đang mở trong Zalo/.test(d.textContent) && d.textContent.length < 220) d.remove(); } });
+  var d = document.createElement('div'); d.id = 'trongApp';
+  d.style.cssText = 'background:#e5484d;color:#fff;font-weight:700;padding:14px 16px;border-radius:14px;margin:0 0 16px;font-size:15px;line-height:1.55;box-shadow:0 8px 24px rgba(229,72,77,.35);font-family:system-ui,-apple-system,Segoe UI,sans-serif';
+  var h = '⚠ Bạn đang mở trong ' + app + ' — phần <u>đọc câu cho máy chấm</u> và <u>làm test</u> KHÔNG chạy ở đây.<br>';
+  if (adr) h += '<a id="trongAppNut" href="' + sangChrome(location.href) + '" style="display:inline-block;margin:10px 0 6px;background:#fff;color:#b4232a;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:16px">🌐 Mở bằng Chrome</a>'
+    + '<br><span style="font-weight:500;font-size:13.5px">Không mở được? Bấm <b style="font-size:17px">⋮</b> góc trên bên phải → <b>«Mở bằng trình duyệt»</b>.</span>';
+  else h += '<span style="font-weight:500">Bấm <b>⋯</b> (góc trên hoặc dưới bên phải) → <b>«Mở trong trình duyệt»</b>. iPhone chưa chấm giọng được — bạn vẫn luyện được bước ① 👂 Tai và 📹 Luyện theo video.</span>';
+  d.innerHTML = h;
+  var w = document.querySelector('.wrap') || document.body; w.insertBefore(d, w.firstChild);
+  if (adr) [].forEach.call(document.querySelectorAll('a[href]'), function (a) {   /* ② ③ bấm là sang Chrome luôn */
+    if (/(^|\/)(cham|kiem-tra)-[a-z-]+(\.html)?([?#].*)?$/.test(a.getAttribute('href'))) a.href = sangChrome(a.href);
+  });
+})();
+</script>
+</body></html>

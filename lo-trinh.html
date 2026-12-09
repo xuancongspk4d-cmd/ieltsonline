@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Lộ trình khoá A2 · Thầy Công">
+<meta property="og:description" content="Khoá A2 đi qua 8 chương, 68 buổi. Con nghỉ buổi nào thì ôn lại đúng bài ấy trên web.">
+<meta property="og:image" content="https://ieltsonline.uk/og-khoa-a2.png">
+<meta property="og:type" content="website">
+<title>🗺 Lộ trình khoá A2 · Thầy Công</title>
+<!-- ==VA-SEOMOTA-23-10== -->
+<meta name="description" content="Lộ trình khoá Tiếng Anh A2 cho phụ huynh: 8 chương, 68 buổi, 2 buổi mỗi tuần, khoảng 8 tháng — con học gì ở từng chặng.">
+<link rel="canonical" href="https://ieltsonline.uk/lo-trinh">
+<!-- ==VA-LOTRINH-21-09== · TRANG TĨNH cho phụ huynh.
+     Không gọi Supabase, không có khoá, không có dữ liệu của ai cả.
+
+     Thầy chốt 21/09 (món nợ duy nhất còn lại từ bản rà 11/09):
+       · con nghỉ buổi → TỰ ÔN BÀI TRÊN WEB, không xếp buổi dạy bù
+       · 2 buổi mỗi tuần
+
+     ⚠ SỐ BUỔI ĐO TỪ CHÍNH THƯ MỤC site/, không gõ tay:
+         8 chương × (4 Nghe–Nói + 4 Đọc–Viết) = 64 buổi
+         + 2 buổi giữa khoá + 2 buổi cuối khoá  = 68 buổi
+       Thêm bài mới lên web thì con số này CŨ ĐI. Đo lại bằng:
+         ls site/ | grep -E "^hoc-a2-" | wc -l
+       và sửa ở đây. (Trang tĩnh nên không tự đếm được.)
+
+     ⚠ KHÔNG HỨA ĐIỀU CHƯA ĐÚNG. Trang này nói với phụ huynh, nên mỗi
+       câu phải là thứ thầy làm được MỌI TUẦN, không phải thứ làm được
+       trong tuần đầu hào hứng. Chỗ nào chưa chắc thì viết là chưa
+       chắc — sửa một lời hứa đã gửi đi đắt hơn nhiều so với viết cẩn
+       thận ngay từ đầu. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(130% 100% at 50% -10%,#45195f 0%,#2c1042 55%,#1c0a30 100%);background-attachment:fixed;min-height:100vh;color:#f7f2ea;padding:22px 15px 80px;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto}
+a.home{display:inline-block;color:#22c1b6;font-weight:700;text-decoration:none;font-size:14px;margin-bottom:14px}
+.badge{display:inline-flex;gap:8px;padding:7px 16px;border:2px solid rgba(244,192,79,.5);border-radius:999px;color:#f4c04f;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(22px,5.2vw,29px);line-height:1.2;margin-bottom:6px;letter-spacing:-.01em}
+h1 span{color:#f4c04f}
+.who{color:#c9b6d8;font-size:14px;margin-bottom:18px}
+h2{font-size:17px;color:#f4c04f;line-height:1.35;margin:0 0 11px}
+.card{background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.13);border-radius:18px;padding:18px 17px;margin-bottom:13px;font-size:15px;line-height:1.7;color:#e2d3ef}
+.card b{color:#f7f2ea}
+.card.hi{border-color:rgba(34,193,182,.42);background:rgba(34,193,182,.07)}
+ul{margin:0;padding-left:20px}
+li{margin:7px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
+th{color:#c9b6d8;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+td.n{color:#f4c04f;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.vidu{background:rgba(244,192,79,.09);border:1.5px solid rgba(244,192,79,.42);border-radius:16px;padding:16px 17px;margin:12px 0 2px;font-size:15px;line-height:1.75;color:#f3e6cd}
+.vidu .sum{display:block;margin-top:10px;font-size:clamp(16px,4vw,19px);font-weight:800;color:#f4c04f;letter-spacing:-.01em}
+.vidu .sum small{display:block;font-size:13.5px;font-weight:400;color:#d8c39a;letter-spacing:0;margin-top:5px;font-style:italic}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+.btn{border:2px solid rgba(255,255,255,.25);background:transparent;color:#f7f2ea;font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block;text-align:center;flex:1 1 auto}
+.btn.gold{background:linear-gradient(135deg,#f9d477,#f4c04f);border-color:#f4c04f;color:#3b2a05;box-shadow:0 10px 30px rgba(244,192,79,.2)}
+.foot{margin-top:24px;color:#8f7ba3;font-size:13px;line-height:1.7;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+.foot a{color:#22c1b6;text-decoration:none;font-weight:700}
+.foot b{color:#c9b6d8}
+</style>
+<style id="VA-LINKTOI-16-11">/* ==VA-LINKTOI-16-11== link trần trên nền tối: hết xanh mặc định khó đọc */a:not([class]):link,a:not([class]):visited,a.venha{color:#5fe0cf;font-weight:700}</style>
+<body>
+<div class="wrap">
+<a class="home" href="/">← Trang chủ</a>
+<div class="badge">🗺 Lộ trình khoá A2</div>
+<h1>Con sẽ đi qua <span>8 chương</span>, <span>68 buổi</span></h1>
+<div class="who">Trang dành cho phụ huynh khoá Tiếng Anh Tổng Quát A2</div>
+<!-- ==VA-LOTRINH2-26-09== · thầy 26/09 dán góp ý (7 điểm): 64+4 buổi · hai mạch học có việc VIẾT, không hứa buổi nào cũng thu âm ·
+     bảng tám chương rõ cột · học bù ngắn gọn · hạn nộp · «buổi đã học» dựa vào bài làm, chưa phải điểm danh. Số buổi đo lại 26/09:
+     ls site/hoc-a2-*.html = 69 = 64 bài chương + 4 ôn (midterm/final × LS/RW) + 1 bài thử (hoc-a2-thu, không tính). -->
+<p class="who" style="margin-top:-8px"><b>64 buổi học theo 8 chương + 4 buổi ôn giữa và cuối khoá.</b></p>
+
+<div class="card hi">
+  <p style="margin:.4em 0 1em">📄 Từng buổi con học gì: <a href="syllabus-a2.html">Syllabus khoá A2 (68 buổi)</a> <!-- VA-SYLLABUS-25-09 --></p>
+  <h2>Nhìn một lượt</h2>
+  <table>
+    <tr><td>Mỗi tuần</td><td class="n">2 buổi</td></tr>
+    <tr><td>Mỗi chương</td><td class="n">8 buổi ≈ 4 tuần</td></tr>
+    <tr><td>Cả khoá</td><td class="n">68 buổi ≈ 8 tháng</td></tr>
+  </table>
+  <p style="margin-top:10px;font-size:14px;color:#c9b6d8">
+    Tám tháng là tính theo lịch học đều. Nghỉ Tết, nghỉ hè hay lớp hoãn
+    buổi nào thì khoá dài thêm đúng bấy nhiêu — thầy sẽ báo trước, không
+    để phụ huynh tự đoán.</p>
+</div>
+
+<div class="card">
+  <h2>Mỗi tuần hai buổi, hai mạch học</h2>
+  <ul>
+    <li><b>Buổi Nghe – Nói.</b> Con nghe hội thoại, luyện nghe hiểu và tập
+        nói theo mẫu, theo cặp. Những bài có nhiệm vụ thu âm sẽ được giao
+        rõ để con nộp và thầy nhận xét.</li>
+    <li><b>Buổi Đọc – Viết.</b> Con học từ vựng, đọc hiểu và luyện viết
+        từng bước: từ câu ngắn đến chuẩn bị ý cho đoạn văn. Bài viết dài
+        hơn được giao về nhà theo hướng dẫn.</li>
+  </ul>
+  <p style="margin-top:8px">Hai mạch học bổ trợ cho nhau và chạy song song
+     trong suốt khoá.</p>
+</div>
+
+<div class="card">
+  <h2>Tám chương</h2>
+  <table>
+    <tr><th>Phần học</th><th>Số buổi</th><th>Thời gian dự kiến</th></tr>
+    <tr><td>Mỗi chương, từ chương 1 đến 8</td><td>4 Nghe–Nói + 4 Đọc–Viết</td><td class="n">Khoảng 4 tuần</td></tr>
+    <tr><td>Ôn giữa khoá (chương 1 → 4)</td><td>2 buổi</td><td class="n">Khoảng 1 tuần</td></tr>
+    <tr><td>Ôn cuối khoá (cả khoá)</td><td>2 buổi</td><td class="n">Khoảng 1 tuần</td></tr>
+  </table>
+  <p style="margin-top:10px;font-size:14px;color:#c9b6d8">
+    Các buổi ôn không phải kỳ thi. Chúng để thầy nhìn ra phần nào cả lớp
+    còn yếu và quay lại dạy kỹ chỗ ấy.</p>
+</div>
+
+<div class="card hi">
+  <h2>Con nghỉ một buổi thì sao ạ?</h2>
+  <p><b>Khoá học không có buổi dạy bù riêng.</b> Khi con vắng, thầy gửi
+     bài tương ứng để con tự học lại trên web. Con nộp bài để thầy theo dõi
+     và hỗ trợ những phần còn vướng.</p>
+  <ul>
+    <li>Mọi bài của khoá đều có sẵn ở <b>thaycong.com</b> — cùng bài đọc,
+        cùng bài nghe, cùng câu hỏi thầy dùng trên lớp.</li>
+    <li>Con có thể mở lại bài để tự ôn bất cứ lúc nào. <b>Hạn nộp bài tập
+        là 21:30 tối hôm trước buổi học kế tiếp</b> — ví dụ lớp học tối thứ Ba và
+        thứ Bảy thì bài giao tối thứ Ba cần xong trước 21:30 tối thứ Sáu,
+        bài giao tối thứ Bảy cần xong trước 21:30 tối thứ Hai.</li>
+    <li><!-- ==VA-BTTRE-28-09== --><b>Nộp sau hạn</b> bài vẫn được chấm nhưng chỉ được <b>một nửa điểm</b> (điểm học bổng và điểm thi đua đội). Con cần thêm thời gian thì phụ huynh nhắn thầy <b>trước hạn</b> — được gia hạn thì con nộp tới giờ vào lớp mà không bị trừ. Con không làm bài hai buổi liền, thầy sẽ nhắn phụ huynh.</li>
+    <!-- ==VA-LOTRINH2-26-09== thầy 26/09: «Lớp này học tối thứ 3 và thứ 7 hàng tuần. Nên hạn chót hoàn thành bài tập là 24 giờ
+         trước giờ học nhé.» · «mỗi tháng tức mỗi 8 buổi» · nhận xét riêng: chốt giữ. -->
+  </ul>
+  <!-- ==VA-QUYDINH-23-09== · câu cũ bỏ ngỏ "tính riêng" mà không nói
+       tính thế nào. Nay đã có luật, nên trỏ thẳng sang trang quy định
+       thay vì để phụ huynh phải nhắn hỏi mới biết. -->
+  <p style="margin-top:10px;font-size:14px;color:#c9b6d8">
+     Con nghỉ nhiều buổi liền, ốm dài ngày, hoặc nhà mình phải dừng giữa
+     chừng thì phần học phí đã đóng mà chưa học tới <b>được bảo lưu</b> —
+     cách tính và thời hạn ở
+     <a href="/quy-dinh.html" style="color:#22c1b6;font-weight:700">📜 Quy
+     định về học phí đã đóng</a>.</p>
+</div>
+
+<div class="card">
+  <h2>Nhà mình theo dõi con thế nào</h2>
+  <ul>
+    <li><b>Mỗi tháng (khoảng 8 buổi) một báo cáo.</b> Thầy gửi Zalo một ảnh: con học mấy
+        buổi, làm mấy bài, đúng bao nhiêu phần trăm, và một đoạn nhận xét
+        thầy viết riêng cho con.</li>
+    <li><b>Trang tiến bộ xem lúc nào cũng được.</b> Thầy gửi một link
+        riêng của con; mở ra là thấy số mới nhất, không phải chờ tới cuối
+        tháng. Cách xem: <a href="huong-dan-phu-huynh.html" style="color:#22c1b6;font-weight:700">📘 Hướng dẫn xem trang kết quả của con</a>.</li>
+  </ul>
+  <p style="margin-top:10px;font-size:14px;color:#c9b6d8">
+     <!-- ==VA-LOTRINH2-26-09== thầy 26/09 chốt: «buổi đã học» giữ đúng nghĩa báo cáo tháng đang dùng → trả lại câu cũ, khớp chữ
+          trên ảnh báo cáo (⚠ đừng chép câu ấy vào lời chú — be_ma_lotrinh ⑧ neo vào chữ đầu tiên và trượt). -->
+     Trong báo cáo, <b>“buổi đã học”</b> đếm những buổi lớp có học và con
+     có mặt — máy nhận ra con qua bài con làm trong buổi ấy. Con tới lớp
+     mà hôm ấy không làm bài nào thì ô ấy có thể đếm thiếu; phụ huynh
+     thấy số nào lạ thì cứ nhắn thầy xem lại.</p>
+</div>
+
+<div class="card">
+  <h2>Còn thắc mắc gì</h2>
+  <p>Phụ huynh nhắn Zalo cho thầy theo số
+     <a href="https://zalo.me/0982830711" target="_blank" rel="noopener"
+        style="color:#22c1b6;font-weight:700">0982 830 711</a> nhé ạ.</p>
+</div>
+
+</div>
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com · <a href="mailto:lienhe@thaycong.com" data-lh="VA-EMAILLH-04-10" style="color:inherit;text-decoration:underline">📩 lienhe@thaycong.com</a></div>
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+<script src="/bot-ph.js?v=62944d65" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body></html>

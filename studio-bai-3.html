@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ieltsonline.uk/studio-bai-3"><!-- ==VA-CANON-09-11== -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio · Bài 3 — Nguyên Âm /uː ʊ ɜː ə/</title>
+<style>
+  :root{
+    --bg:#300f47; --teal:#22c1b6; --gold:#f4c04f; --ink:#f7f2ea;
+    --muted:#b7a3cc; --dim:#9c88b2; --panel:rgba(255,255,255,0.05);
+    --line:rgba(255,255,255,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:#1c0a30;
+    font-family:'Calibri',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink); display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  /* 16:9 stage, scales to viewport, container for cq units */
+  .stage{
+    position:relative; width:min(98vw, 174.2vh); aspect-ratio:16/9;
+    border-radius:18px; overflow:hidden;
+    background:radial-gradient(130% 100% at 85% 108%, #123f45 0%, #241041 55%, #1c0a30 100%);
+    box-shadow:0 18px 60px rgba(0,0,0,.5);
+    container-type:size;
+  }
+  .slide{position:absolute; inset:0; display:none; padding:4.2cqh 4.6cqw;}
+  .slide.active{display:flex; flex-direction:column;}
+
+  /* floating vowel decorations */
+  .floats{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
+  .floats span{position:absolute; font-family:Georgia,serif; font-weight:700;
+    color:rgba(244,192,79,.08); font-size:26cqh;}
+
+  /* ===== top bar ===== */
+  .top{display:flex; align-items:center; gap:2cqw; z-index:2;}
+  .pill{display:inline-flex; align-items:center; gap:.8cqw; padding:1cqh 1.8cqw;
+    border:0.35cqh solid rgba(34,193,182,.55); border-radius:999px;
+    font-size:2.5cqh; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal);}
+  .sub{font-size:2.7cqh; color:var(--dim);}
+  .counter{margin-left:auto; font-size:3cqh; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:700;}
+
+  /* ===== pair layout ===== */
+  .body{flex:1; display:flex; gap:3cqw; min-height:0; margin-top:2cqh;}
+  .content{flex:1; display:flex; flex-direction:column; min-width:0;}
+  .vsline{display:flex; align-items:baseline; gap:2.2cqw; margin:1cqh 0 2.4cqh;}
+  .vsline h2{font-family:'Cambria',Georgia,serif; font-weight:700; font-size:6.4cqh;}
+  .vsline .t{color:var(--teal)} .vsline .g{color:var(--gold)}
+  .vsline .x{color:var(--muted); font-size:3.4cqh; font-weight:600;}
+
+  .cards{flex:1; display:flex; flex-direction:column; justify-content:center; gap:2.4cqh;}
+  .card{display:flex; align-items:center; gap:2.4cqw; background:var(--panel);
+    border:0.4cqh solid var(--line); border-radius:2.6cqh; padding:2.6cqh 3cqw;}
+  .card.a{border-left:0.9cqh solid var(--teal);}
+  .card.b{border-left:0.9cqh solid var(--gold);}
+  .emoji{font-size:8.5cqh; line-height:1; flex-shrink:0;}
+  .wordwrap{display:flex; flex-direction:column; min-width:0;}
+  .word{font-family:'Cambria',Georgia,serif; font-weight:700; font-size:9.2cqh; line-height:1.02;}
+  .card.a .word{color:var(--teal)} .card.b .word{color:var(--gold)}
+  .ipa{font-size:3.4cqh; color:var(--muted); margin-top:.4cqh; font-family:'Cambria',Georgia,serif;}
+  .chip{margin-left:auto; flex-shrink:0; font-family:'Cambria',Georgia,serif; font-weight:700;
+    font-size:4.6cqh; padding:1cqh 1.8cqw; border-radius:1.6cqh; align-self:center;}
+  .card.a .chip{color:var(--teal); background:rgba(34,193,182,.12); border:0.35cqh solid rgba(34,193,182,.4);}
+  .card.b .chip{color:var(--gold); background:rgba(244,192,79,.12); border:0.35cqh solid rgba(244,192,79,.4);}
+  .say{display:inline-flex; gap:.7cqw; margin-left:1.4cqw; flex-shrink:0;}
+  .say button{width:6cqh; height:6cqh; border-radius:50%; border:0.35cqh solid rgba(34,193,182,.5);
+    background:rgba(34,193,182,.1); font-size:3cqh; cursor:pointer; line-height:1; transition:.15s;}
+  .say button:hover{background:rgba(34,193,182,.28);}
+
+  /* ===== video panel (right third) ===== */
+  .tw-grid{flex:1; display:flex; gap:2.4cqw; margin-top:2cqh; min-height:0; z-index:2;}
+  .tw-col{flex:1; display:flex; flex-direction:column; gap:0.9cqh; min-width:0;}
+  .tw-head{font-size:3cqh; font-weight:700; color:var(--muted);}
+  .tw-line{font-size:2.7cqh; line-height:1.28; background:rgba(255,255,255,.04); border-left:0.5cqh solid rgba(244,192,79,.5); border-radius:1cqh; padding:0.6cqh 1cqw;}
+  .tw-line b{color:var(--gold);}
+  .tw-grid.c3 .tw-line{font-size:2.25cqh; line-height:1.22; padding:0.45cqh 0.9cqw;}
+  .tw-grid.c3 .tw-head{font-size:2.6cqh;}
+  .video{width:50%; flex-shrink:0; border:0.5cqh dashed rgba(255,255,255,.28);
+    border-radius:2.6cqh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1.4cqh; color:var(--muted); text-align:center; padding:2cqh; background:rgba(255,255,255,.03);}
+  .video .cam{font-size:9cqh; line-height:1; opacity:.8;}
+  .video .vt{font-size:2.7cqh; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);}
+  .video .vs{font-size:2.2cqh; color:var(--dim); line-height:1.35;}
+
+  /* ===== footer strip ===== */
+  .foot{display:flex; align-items:center; justify-content:space-between; z-index:2;
+    font-size:2.5cqh; color:var(--muted); border-top:0.25cqh solid rgba(255,255,255,.1);
+    padding-top:1.6cqh; margin-top:1.6cqh;}
+  .foot .steps{display:flex; gap:2.4cqw;}
+  .foot .steps b{color:var(--ink); font-weight:700;}
+
+  /* ===== cover & section slides ===== */
+  .center{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:2.4cqh; z-index:2;}
+  .cover-title{font-family:'Cambria',Georgia,serif; font-weight:700; font-size:11cqh; line-height:1.02;}
+  .cover-title .t{color:var(--teal)} .cover-title .g{color:var(--gold)}
+  .cover-sub{font-size:3.6cqh; color:var(--muted); max-width:70%;}
+  .contrasts{display:flex; gap:2.4cqw; margin-top:1cqh; flex-wrap:wrap; justify-content:center;}
+  .contrasts .c{font-family:'Cambria',Georgia,serif; font-size:4.6cqh; font-weight:700;
+    padding:1.6cqh 2.6cqw; border-radius:2cqh; border:0.4cqh solid var(--line); background:var(--panel);}
+  .contrasts .c .t{color:var(--teal)} .contrasts .c .g{color:var(--gold)} .contrasts .c .x{color:var(--muted); font-size:3cqh}
+
+  .sec-vowels{display:flex; align-items:center; gap:3cqw; margin:1cqh 0;}
+  .sec-vowels .big{font-family:'Cambria',Georgia,serif; font-weight:700; font-size:20cqh; line-height:1;}
+  .sec-vowels .t{color:var(--teal)} .sec-vowels .g{color:var(--gold)}
+  .sec-vowels .vs{font-size:5cqh; color:var(--muted); font-weight:600;}
+  .sec-labels{display:flex; gap:6cqw; font-size:3.4cqh; color:var(--muted);}
+  .sec-labels .t{color:var(--teal); font-weight:700} .sec-labels .g{color:var(--gold); font-weight:700}
+  .hint{font-size:3cqh; color:var(--dim); margin-top:1cqh;}
+
+  /* ===== controls (outside stage) ===== */
+  .bar{position:fixed; bottom:14px; left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; gap:10px; background:rgba(28,10,48,.85);
+    border:1px solid var(--line); border-radius:999px; padding:8px 12px; z-index:50; backdrop-filter:blur(6px);}
+  .bar button{border:none; background:rgba(255,255,255,.08); color:var(--ink); font-size:15px;
+    padding:9px 14px; border-radius:999px; cursor:pointer; font-weight:600; transition:.15s;}
+  .bar button:hover{background:rgba(255,255,255,.18);}
+  .bar .num{color:var(--muted); font-variant-numeric:tabular-nums; font-size:14px; min-width:52px; text-align:center;}
+  .progress{position:fixed; top:0; left:0; height:4px; background:var(--teal); width:0; z-index:60; transition:width .25s;}
+
+  /* presenter (clean) mode hides guides */
+  body.present .bar{opacity:0; pointer-events:none;}
+  body.present .video{border-color:transparent; background:transparent;}
+  body.present .video .cam,body.present .video .vt,body.present .video .vs{opacity:0;}
+  body.present .say{display:none;}
+  body.present .progress{opacity:0;}
+  body.present:hover .bar{opacity:1; pointer-events:auto;}
+  .kbd{position:fixed; top:10px; right:14px; font-size:12px; color:var(--dim); z-index:50;}
+  body.present .kbd{opacity:0;}
+
+.body{position:relative}
+.prompt{position:absolute;top:2cqh;left:52%;right:2%;display:flex;justify-content:center;gap:1.4cqw;align-items:center;z-index:6;pointer-events:none;
+  background:rgba(18,7,30,.62);border:0.25cqh solid rgba(255,255,255,.2);border-radius:999px;padding:1cqh 2cqw;
+  font-weight:700;font-size:3.8cqh;font-family:Cambria,Georgia,serif;}
+.prompt .pa{color:#22c1b6}.prompt .pb{color:#f4c04f}.prompt .dot{color:#8f7ba3;font-size:3cqh}
+</style>
+</head>
+<body>
+
+
+<div class="progress" id="prog"></div>
+<div class="kbd">← → to move · <b>P</b> = presenter mode · <b>F</b> = fullscreen</div>
+<div class="stage" id="stage"></div>
+
+<div class="bar">
+  <button id="prev">◂ Prev</button>
+  <span class="num" id="num">1 / 1</span>
+  <button id="next">Next ▸</button>
+  <button id="present">🎬 Presenter</button>
+  <button id="full">⛶ Full</button>
+</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const ROUNDS = [
+  {
+    "n": 1,
+    "a": "uː",
+    "b": "ʊ",
+    "aLabel": "kiss lips, long",
+    "bLabel": "loose lips, short",
+    "pairs": [
+      {
+        "a": "pool",
+        "ai": "",
+        "ae": "🏊",
+        "b": "pull",
+        "bi": "",
+        "be": "💪",
+        "tw": "Pull Paul from the pool."
+      },
+      {
+        "a": "fool",
+        "ai": "",
+        "ae": "🤡",
+        "b": "full",
+        "bi": "",
+        "be": "🥛",
+        "tw": "The fool is full of food."
+      },
+      {
+        "a": "Luke",
+        "ai": "",
+        "ae": "👦",
+        "b": "look",
+        "bi": "",
+        "be": "👀",
+        "tw": "Look, Luke, a blue moon!"
+      },
+      {
+        "a": "suit",
+        "ai": "",
+        "ae": "👔",
+        "b": "soot",
+        "bi": "",
+        "be": "⬛",
+        "tw": "Soot got on my new suit."
+      },
+      {
+        "a": "who'd",
+        "ai": "",
+        "ae": "🤷",
+        "b": "hood",
+        "bi": "",
+        "be": "🧥",
+        "tw": "Who'd wear a wooden hood?"
+      },
+      {
+        "a": "wooed",
+        "ai": "",
+        "ae": "💘",
+        "b": "wood",
+        "bi": "",
+        "be": "🪵",
+        "tw": "He wooed her in the wood."
+      },
+      {
+        "a": "cooed",
+        "ai": "",
+        "ae": "🕊️",
+        "b": "could",
+        "bi": "",
+        "be": "💪",
+        "tw": "The dove cooed as loud as it could."
+      },
+      {
+        "a": "shooed",
+        "ai": "",
+        "ae": "👋",
+        "b": "should",
+        "bi": "",
+        "be": "🤔",
+        "tw": "You should have shooed the goose."
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "a": "ɜː",
+    "b": "ə",
+    "aLabel": "strong “er” — stressed",
+    "bLabel": "weak “uh” — unstressed",
+    "pairs": [
+      {
+        "a": "bird",
+        "ai": "",
+        "ae": "🐦",
+        "b": "about",
+        "bi": "",
+        "be": "💭",
+        "tw": "A bird flew about the yard."
+      },
+      {
+        "a": "girl",
+        "ai": "",
+        "ae": "👧",
+        "b": "teacher",
+        "bi": "",
+        "be": "👩‍🏫",
+        "tw": "The girl heard her teacher."
+      },
+      {
+        "a": "learn",
+        "ai": "",
+        "ae": "📖",
+        "b": "banana",
+        "bi": "",
+        "be": "🍌",
+        "tw": "Learn to say banana better."
+      },
+      {
+        "a": "work",
+        "ai": "",
+        "ae": "💼",
+        "b": "doctor",
+        "bi": "",
+        "be": "🧑‍⚕️",
+        "tw": "The doctor goes to work early."
+      },
+      {
+        "a": "turn",
+        "ai": "",
+        "ae": "🔄",
+        "b": "camera",
+        "bi": "",
+        "be": "📷",
+        "tw": "Turn the camera, Bert."
+      }
+    ]
+  }
+];
+
+/* ---------------- BUILD SLIDES ---------------- */
+const stage = document.getElementById('stage');
+const slides = [];
+function add(html){ const d=document.createElement('div'); d.className='slide'; d.innerHTML=html; stage.appendChild(d); slides.push(d); }
+const floats = '<div class="floats"><span style="top:-4cqh;left:60cqw">iː</span><span style="bottom:-8cqh;left:6cqw">æ</span></div>';
+
+/* cover */
+add(floats + `
+  <div class="center">
+    <div class="cover-title">Minimal Pairs<br><span class="t">Watch</span> · <span class="g">Listen</span> · Repeat</div>
+    <div class="cover-sub">Reading practice for Bài 3 · Nguyên Âm /uː ʊ ɜː ə/. Watch my mouth, then say each pair with me.</div>
+    <div class="contrasts">${ROUNDS.map(R=>`<div class="c"><span class="t">${R.a}</span> <span class="x">vs</span> <span class="g">${R.b}</span></div>`).join('')}
+    </div>
+  </div>
+  <div class="foot"><span>Bài 3 · Nguyên Âm /uː ʊ ɜː ə/</span><span>${ROUNDS.reduce((t,R)=>t+R.pairs.length,0)} pairs · ${ROUNDS.length} contrasts</span></div>`);
+
+ROUNDS.forEach(R=>{
+  /* section slide */
+  add(floats + `
+    <div class="top"><span class="pill">Round ${R.n}</span><span class="sub">Get ready — ${R.pairs.length} pairs</span></div>
+    <div class="body">
+      <div class="content">
+        <div class="center">
+          <div class="sec-vowels"><span class="big t">${R.a}</span><span class="vs">vs</span><span class="big g">${R.b}</span></div>
+          <div class="sec-labels" style="flex-direction:column; gap:1.2cqh; align-items:center"><span><span class="t">${R.a}</span> — ${R.aLabel}</span><span><span class="g">${R.b}</span> — ${R.bLabel}</span></div>
+          <div class="hint">👀 Watch the mouth shape change. 👂 Hear the difference. 🗣️ Repeat after me.</div>
+        </div>
+      </div>
+      <div class="video" title="Bấm hoặc nhấn phím C để bật/tắt camera">
+        <span class="cam">🎥</span>
+        <span class="vt">Your video</span>
+        <span class="vs">Click or press <b>C</b> to turn ON camera<br>Bấm vào khung hoặc nhấn phím C</span>
+      </div>
+    </div>
+    <div class="foot"><span>Bài 3 · Nguyên Âm /uː ʊ ɜː ə/</span><span>Round ${R.n} · /${R.a}/ vs /${R.b}/</span></div>`);
+  /* pair slides */
+  R.pairs.forEach((p,i)=>{
+    add(`
+      <div class="top">
+        <span class="pill">Round ${R.n}</span>
+        <span class="sub">/${R.a}/ vs /${R.b}/</span>
+        <span class="counter">${i+1} / 10</span>
+      </div>
+      <div class="body">
+        <div class="content">
+          <div class="cards">
+            <div class="card a">
+              <span class="emoji">${p.ae||''}</span>
+              <div class="wordwrap"><span class="word">${p.a}</span>${p.ai?`<span class="ipa">/${p.ai}/</span>`:''}</div>
+              <span class="say"><button data-say="${p.a}" data-acc="us" title="US">🔊</button></span>
+              <span class="chip">${R.a}</span>
+            </div>
+            <div class="card b">
+              <span class="emoji">${p.be||''}</span>
+              <div class="wordwrap"><span class="word">${p.b}</span>${p.bi?`<span class="ipa">/${p.bi}/</span>`:''}</div>
+              <span class="say"><button data-say="${p.b}" data-acc="us" title="US">🔊</button></span>
+              <span class="chip">${R.b}</span>
+            </div>
+          </div>
+          <div class="foot">
+            <span class="steps"><span>👀 <b>Watch</b></span><span>👂 <b>Listen</b></span><span>🗣️ <b>Repeat</b></span></span>
+            <span>${p.a} → ${p.b}</span>
+          </div>
+        </div>
+        <div class="prompt"><span class="pa">${p.a}</span><span class="dot">·</span><span class="pb">${p.b}</span></div>
+        <div class="video" id="camPanel" title="Bấm hoặc nhấn phím C để bật/tắt camera">
+          <span class="cam">🎥</span>
+          <span class="vt">Your video</span>
+          <span class="vs">Click or press <b>C</b> to turn ON camera<br>Bấm vào khung hoặc nhấn phím C</span>
+        </div>
+      </div>`);
+  });
+});
+
+/* twister bonus slide */
+add(floats + `
+  <div class="top"><span class="pill">Bonus</span><span class="sub">Tongue twisters — say each 3× fast!</span></div>
+  <div class="body">
+    <div class="content" style="justify-content:center; gap:2.2cqh">
+      ${ROUNDS.map(R=>`<div class="tw-col"><div class="tw-head"><span class="t">${R.a}</span> vs <span class="g">${R.b}</span></div>`
+        + R.pairs.filter(p=>p.tw).slice(0,2).map(p=>`<div class="tw-line"><b>${p.a} · ${p.b}</b> — ${p.tw}</div>`).join('') + `</div>`).join('')}
+    </div>
+    <div class="video" title="Bấm hoặc nhấn phím C để bật/tắt camera">
+      <span class="cam">🎥</span>
+      <span class="vt">Your video</span>
+      <span class="vs">Click or press <b>C</b> to turn ON camera<br>Bấm vào khung hoặc nhấn phím C</span>
+    </div>
+  </div>
+  <div class="foot"><span>Bài 3 · Nguyên Âm /uː ʊ ɜː ə/</span><span>🌀 Bonus round</span></div>`);
+
+/* ---------------- NAV ---------------- */
+let idx=0;
+const num=document.getElementById('num'), prog=document.getElementById('prog');
+function show(i){
+  idx=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===idx));
+  num.textContent=(idx+1)+' / '+slides.length;
+  prog.style.width=((idx)/(slides.length-1)*100)+'%';
+}
+document.getElementById('next').onclick=()=>show(idx+1);
+document.getElementById('prev').onclick=()=>show(idx-1);
+document.getElementById('present').onclick=()=>document.body.classList.toggle('present');
+document.getElementById('full').onclick=()=>{ if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}else{document.exitFullscreen&&document.exitFullscreen();} };
+stage.addEventListener('click',e=>{ if(e.target.closest('button'))return; if(e.target.closest('.video'))return; show(idx+1); });
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(idx+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(idx-1);}
+  else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1);}
+  else if(e.key==='p'||e.key==='P'){document.body.classList.toggle('present');}
+  else if(e.key==='f'||e.key==='F'){document.getElementById('full').click();}
+});
+
+/* ---------------- TTS ---------------- */
+let voices=[];
+function loadVoices(){ voices=window.speechSynthesis?window.speechSynthesis.getVoices():[]; }
+if('speechSynthesis' in window){ loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; }
+stage.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-say]'); if(!b)return;
+  e.stopPropagation();
+  if(!('speechSynthesis' in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));
+  u.lang='en-US'; u.rate=0.85;
+  const v=voices.find(v=>/en-US/i.test(v.lang)); if(v)u.voice=v;
+  window.speechSynthesis.speak(u);
+});
+
+show(0);
+
+/* ---------- CAMERA TRỰC TIẾP TRONG SLIDE ---------- */
+(function(){
+  var stream = null, vid = null, cur = null, saved = new Map();
+  function visiblePanel(){
+    var list = document.querySelectorAll('.video');
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) return list[i];
+    }
+    return null;
+  }
+  function restore(p){
+    if (!p) return;
+    p.innerHTML = saved.get(p) || '';
+    p.style.borderStyle = 'dashed'; p.style.padding = ''; p.style.overflow = '';
+  }
+  function place(panel){
+    if (!panel || panel === cur) return;
+    restore(cur);
+    if (!saved.has(panel)) saved.set(panel, panel.innerHTML);
+    panel.innerHTML = '';
+    panel.style.borderStyle = 'solid'; panel.style.padding = '0'; panel.style.overflow = 'hidden';
+    panel.appendChild(vid);
+    cur = panel;
+  }
+  function stop(){
+    if (stream) stream.getTracks().forEach(function(t){ t.stop(); });
+    stream = null; restore(cur); cur = null;
+  }
+  function fail(panel, msg){
+    var vs = panel.querySelector('.vs');
+    if (vs) vs.innerHTML = msg;
+  }
+  document.addEventListener('click', function(e){
+    var panel = e.target && e.target.closest && e.target.closest('.video');
+    if (!panel) return;
+    if (stream) { stop(); return; }
+    start(panel);
+  });
+  function start(panel){
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      fail(panel, '⚠️ Trình duyệt chặn camera khi mở file trực tiếp.<br>Dùng bản web: thaycong.netlify.app/doc-minimal-pairs');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 }, audio: false })
+      .then(function(st){
+        stream = st;
+        vid = document.createElement('video');
+        vid.autoplay = true; vid.muted = true; vid.playsInline = true;
+        vid.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:inherit;transform:scaleX(-1);';
+        vid.srcObject = st;
+        place(panel);
+      })
+      .catch(function(err){
+        var n = (err && err.name) || '';
+        if (n === 'NotReadableError' || n === 'AbortError')
+          fail(panel, '⚠️ Camera đang bị ứng dụng khác giữ (thường là <b>Zoom</b>).<br>Tắt hẳn Zoom rồi bấm lại.');
+        else if (n === 'NotAllowedError')
+          fail(panel, '⚠️ Quyền camera bị chặn.<br>Bấm biểu tượng 🎥/🔒 trên thanh địa chỉ → Allow → bấm lại.');
+        else if (n === 'NotFoundError')
+          fail(panel, '⚠️ Không tìm thấy camera trên máy.');
+        else
+          fail(panel, '⚠️ Không mở được camera (' + n + ').');
+      });
+  }
+  document.addEventListener('keydown', function(e){
+    if ((e.key || '').toLowerCase() !== 'c') return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (stream) { stop(); return; }
+    var p = visiblePanel() || document.querySelector('.video');
+    if (p) start(p);
+  });
+  setInterval(function(){ if (stream) { var p = visiblePanel(); if (p) place(p); } }, 400);
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+</body>
+</html>

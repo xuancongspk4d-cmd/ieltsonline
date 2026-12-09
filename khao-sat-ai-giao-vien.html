@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<!-- ==VA-KSAIGV-08-12== phiếu khảo sát giáo viên phổ thông muốn học dùng AI (thầy 08/12). Nộp qua rpc ks_ai_gv_nop (SQL 509).
+     Mất mạng / SQL chưa chạy → hiện bản chữ để thầy/cô chép gửi Zalo thầy. Không lưu gì ngoài máy trừ khi bấm Gửi. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ieltsonline.uk/khao-sat-ai-giao-vien">
+<title>Phiếu khảo sát: thầy cô muốn dùng AI vào việc gì? · Thầy Công</title>
+<meta name="description" content="Phiếu ngắn (khoảng 5 phút) để thầy Công thiết kế buổi hướng dẫn dùng AI đúng với công việc của giáo viên phổ thông.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#1d2433;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:22px;line-height:1.3;margin:6px 0 8px;color:#172a4f}
+.gt{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nhom{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0b6b52;margin:22px 4px 8px}
+.cau{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.cau>b{display:block;margin-bottom:4px}
+.cau .goi{font-size:14px;color:#5b6475;margin:0 0 8px}
+.cau label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:8px;cursor:pointer}
+.cau label:hover{background:#f1f5ff}
+.cau label.tieu{display:block;padding:0 0 4px}.cau label.tieu:hover{background:none}
+.dem{font-weight:700;color:#0b6b52}
+.mo{opacity:.4}
+.cau input[type=checkbox],.cau input[type=radio]{margin-top:4px;width:18px;height:18px;flex:none}
+.cau input[type=text],.cau textarea,.cau select{width:100%;font:inherit;padding:9px 11px;border:1px solid #cfd6e4;border-radius:10px;background:#fff}
+.cau textarea{min-height:84px;resize:vertical}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.hai{grid-template-columns:1fr}}
+.bat{color:#c0392b}
+.loi{color:#c0392b;font-size:14px;margin-top:6px;display:none}
+.cau.sai{outline:2px solid #e74c3c}
+.nut{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#172a4f;color:#fff;font:700 17px system-ui;cursor:pointer;margin-top:8px}
+.nut:disabled{opacity:.6}
+.kq{display:none;background:#e9f8f1;border:1px solid #9bd8bd;border-radius:14px;padding:16px;margin-top:14px}
+.kq.loi2{background:#fff6e5;border-color:#f2c779}
+.kq textarea{width:100%;min-height:160px;font:13px/1.45 ui-monospace,Consolas,monospace;margin-top:8px}
+.nho{font-size:13px;color:#6b7383}
+a{color:#0b6b52}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Thầy cô muốn dùng AI vào việc gì?</h1>
+<div class="gt">
+  Phiếu khoảng <b>5 phút</b>, phần lớn là bấm chọn. Thầy Công dùng câu trả lời để thiết kế buổi hướng dẫn dùng AI
+  <b>đúng với việc thầy cô đang làm hằng tuần</b>: soạn bài, ra đề, chấm bài, làm slide, nhận xét học sinh…
+  <div class="nho" style="margin-top:6px">Thông tin chỉ dùng để thầy Công thiết kế buổi học và liên hệ lại với thầy cô; không chia sẻ cho ai khác.
+  Dấu <span class="bat">*</span> là câu bắt buộc.</div>
+</div>
+
+<form id="ks" novalidate>
+
+<div class="nhom">1 · Công việc hằng ngày</div>
+<div class="cau" data-cau="ton_tg" data-bat="1" data-toida="3">
+  <b>1. Ngoài giờ lên lớp, việc nào tốn thời gian nhất? <span class="bat">*</span></b>
+  <div class="goi">Chọn tối đa 3. <span class="dem">(0/3)</span></div>
+  <label><input type="checkbox" name="ton_tg" value="Soạn kế hoạch bài dạy (giáo án)">Soạn kế hoạch bài dạy (giáo án)</label>
+  <label><input type="checkbox" name="ton_tg" value="Ra đề, làm ma trận / bản đặc tả">Ra đề, làm ma trận / bản đặc tả</label>
+  <label><input type="checkbox" name="ton_tg" value="Chấm bài, nhận xét bài làm">Chấm bài, nhận xét bài làm</label>
+  <label><input type="checkbox" name="ton_tg" value="Làm slide bài giảng">Làm slide bài giảng</label>
+  <label><input type="checkbox" name="ton_tg" value="Làm phiếu bài tập, học liệu, trò chơi">Làm phiếu bài tập, học liệu, trò chơi</label>
+  <label><input type="checkbox" name="ton_tg" value="Nhận xét học sinh, học bạ, sổ điểm">Nhận xét học sinh, học bạ, sổ điểm</label>
+  <label><input type="checkbox" name="ton_tg" value="Hồ sơ, giấy tờ, báo cáo">Hồ sơ, giấy tờ, báo cáo</label>
+  <label><input type="checkbox" name="ton_tg" value="Nhắn tin, trao đổi với phụ huynh">Nhắn tin, trao đổi với phụ huynh</label>
+  <input type="text" name="ton_tg_khac" maxlength="200" placeholder="Việc khác (nếu có)">
+  <div class="loi">Thầy cô chọn từ 1 đến 3 việc.</div>
+</div>
+<div class="cau" data-cau="bot_truoc">
+  <b>2. Nếu mỗi tuần được bớt 3 giờ, thầy cô muốn bớt việc nào TRƯỚC?</b>
+  <input type="text" name="bot_truoc" maxlength="300" placeholder="VD: ra đề 15 phút cho 4 lớp">
+</div>
+
+<div class="nhom">2 · Mức độ hiện tại</div>
+<div class="cau" data-cau="muc_ai" data-bat="1">
+  <b>3. Thầy cô đã dùng AI tới mức nào? <span class="bat">*</span></b>
+  <label><input type="radio" name="muc_ai" value="Chưa dùng bao giờ">Chưa dùng bao giờ</label>
+  <label><input type="radio" name="muc_ai" value="Thử vài lần">Thử vài lần</label>
+  <label><input type="radio" name="muc_ai" value="Dùng hằng tuần">Dùng hằng tuần</label>
+  <label><input type="radio" name="muc_ai" value="Dùng gần như hằng ngày">Dùng gần như hằng ngày</label>
+  <div class="goi" style="margin-top:8px">Đã dùng công cụ nào? (chọn nhiều)</div>
+  <label><input type="checkbox" name="cong_cu" value="ChatGPT">ChatGPT</label>
+  <label><input type="checkbox" name="cong_cu" value="Gemini">Gemini</label>
+  <label><input type="checkbox" name="cong_cu" value="Copilot">Copilot</label>
+  <label><input type="checkbox" name="cong_cu" value="Claude">Claude</label>
+  <label><input type="checkbox" name="cong_cu" value="Canva AI">Canva AI</label>
+  <label><input type="checkbox" name="cong_cu" value="NotebookLM">NotebookLM</label>
+  <input type="text" name="cong_cu_khac" maxlength="200" placeholder="Công cụ khác · thường dùng vào việc gì?">
+  <div class="loi">Thầy cô chọn một mức.</div>
+</div>
+<div class="cau" data-cau="chua_on">
+  <b>4. Lần dùng AI gần nhất, chỗ nào chưa được như ý?</b>
+  <div class="goi">Chọn nhiều. Chưa dùng thì bỏ qua.</div>
+  <label><input type="checkbox" name="chua_on" value="Trả lời chung chung">Trả lời chung chung, không dùng được ngay</label>
+  <label><input type="checkbox" name="chua_on" value="Sai kiến thức">Sai kiến thức / bịa thông tin</label>
+  <label><input type="checkbox" name="chua_on" value="Không đúng mẫu, định dạng">Không đúng mẫu, định dạng mình cần</label>
+  <label><input type="checkbox" name="chua_on" value="Không biết hỏi sao cho đúng">Không biết hỏi (viết lệnh) sao cho đúng</label>
+  <label><input type="checkbox" name="chua_on" value="Sửa lại mất nhiều thời gian">Sửa lại mất nhiều thời gian</label>
+  <label><input type="checkbox" name="chua_on" value="Khó đưa sang Word, slide">Khó đưa kết quả sang Word / slide</label>
+</div>
+<div class="cau" data-cau="tin_hoc">
+  <b>5. Thầy cô dùng máy tính (Word, Google Drive, PowerPoint/slide) ở mức nào?</b>
+  <label><input type="radio" name="tin_hoc" value="Cơ bản">Cơ bản — gõ văn bản, mở file được</label>
+  <label><input type="radio" name="tin_hoc" value="Khá">Khá — định dạng, chia sẻ file, làm slide được</label>
+  <label><input type="radio" name="tin_hoc" value="Thành thạo">Thành thạo — dùng nhiều công cụ, tự tìm cách làm</label>
+</div>
+
+<div class="nhom">3 · Sản phẩm muốn làm ra</div>
+<div class="cau" data-cau="muon_lam" data-bat="1" data-toida="3">
+  <b>6. Học xong, thầy cô muốn TỰ LÀM được gì bằng AI? <span class="bat">*</span></b>
+  <div class="goi">Chọn tối đa 3 — buổi học sẽ thực hành đúng những việc này. <span class="dem">(0/3)</span></div>
+  <label><input type="checkbox" name="muon_lam" value="Đề kiểm tra kèm ma trận, đáp án">Đề kiểm tra kèm ma trận, đáp án</label>
+  <label><input type="checkbox" name="muon_lam" value="Phiếu bài tập phân hoá">Phiếu bài tập phân hoá (nhiều mức)</label>
+  <label><input type="checkbox" name="muon_lam" value="Kế hoạch bài dạy">Kế hoạch bài dạy</label>
+  <label><input type="checkbox" name="muon_lam" value="Slide bài giảng">Slide bài giảng</label>
+  <label><input type="checkbox" name="muon_lam" value="Trò chơi ôn tập">Trò chơi ôn tập</label>
+  <label><input type="checkbox" name="muon_lam" value="Nhận xét học sinh, học bạ">Nhận xét học sinh, học bạ</label>
+  <label><input type="checkbox" name="muon_lam" value="Bài tập trực tuyến chấm tự động">Bài tập trực tuyến chấm tự động</label>
+  <label><input type="checkbox" name="muon_lam" value="Tin nhắn phụ huynh, báo cáo">Tin nhắn phụ huynh, báo cáo</label>
+  <input type="text" name="muon_lam_khac" maxlength="200" placeholder="Việc khác (nếu có)">
+  <div class="loi">Thầy cô chọn từ 1 đến 3 việc.</div>
+</div>
+<div class="cau" data-cau="mau_bat_buoc">
+  <b>7. Trường có MẪU bắt buộc nào thầy cô phải theo?</b>
+  <div class="goi">Chọn nhiều — AI sẽ được hướng dẫn làm đúng mẫu ấy.</div>
+  <label><input type="checkbox" name="mau_bat_buoc" value="Kế hoạch bài dạy theo CV 5512 (THCS/THPT) / CV 2345 (tiểu học)">Kế hoạch bài dạy theo CV 5512 (THCS/THPT) / CV 2345 (tiểu học)</label>
+  <label><input type="checkbox" name="mau_bat_buoc" value="Ma trận và bản đặc tả đề kiểm tra">Ma trận và bản đặc tả đề kiểm tra</label>
+  <label><input type="checkbox" name="mau_bat_buoc" value="Mẫu nhận xét đánh giá học sinh">Mẫu nhận xét đánh giá học sinh</label>
+  <label><input type="checkbox" name="mau_bat_buoc" value="Mẫu báo cáo riêng của trường">Mẫu báo cáo riêng của trường</label>
+  <label><input type="checkbox" name="mau_bat_buoc" value="Không có mẫu bắt buộc">Không có mẫu bắt buộc</label>
+</div>
+
+<div class="nhom">4 · Điều kiện thực tế</div>
+<div class="cau" data-cau="hinh_thuc" data-bat="1">
+  <b>8. Thầy cô muốn học theo hình thức nào? <span class="bat">*</span></b>
+  <div class="goi">Chọn nhiều.</div>
+  <label><input type="checkbox" name="hinh_thuc" value="1 kèm 1 qua Zoom">1 kèm 1 qua Zoom</label>
+  <label><input type="checkbox" name="hinh_thuc" value="Nhóm nhỏ qua Zoom">Nhóm nhỏ qua Zoom</label>
+  <label><input type="checkbox" name="hinh_thuc" value="Gặp trực tiếp">Gặp trực tiếp</label>
+  <label><input type="checkbox" name="hinh_thuc" value="Video tự học + hỏi đáp">Video tự học + buổi hỏi đáp</label>
+  <div class="goi" style="margin-top:8px">Thời gian thầy cô rảnh (chọn nhiều, không bắt buộc)</div>
+  <label><input type="checkbox" name="gio_ranh" value="Trong tuần, lúc trống tiết">Trong tuần, lúc trống tiết (sáng/chiều)</label>
+  <label><input type="checkbox" name="gio_ranh" value="Tối trong tuần">Tối trong tuần</label>
+  <label><input type="checkbox" name="gio_ranh" value="Sáng cuối tuần">Sáng cuối tuần</label>
+  <label><input type="checkbox" name="gio_ranh" value="Chiều cuối tuần">Chiều cuối tuần</label>
+  <label><input type="checkbox" name="gio_ranh" value="Tối cuối tuần">Tối cuối tuần</label>
+  <div class="loi">Thầy cô chọn ít nhất một hình thức.</div>
+</div>
+<div class="cau" data-cau="so_buoi">
+  <b>9. Khoá học bao nhiêu buổi là vừa?</b>
+  <label><input type="radio" name="so_buoi" value="1 buổi 2–3 giờ">1 buổi dài 2–3 giờ</label>
+  <label><input type="radio" name="so_buoi" value="3–4 buổi, mỗi buổi 90 phút">3–4 buổi, mỗi buổi 90 phút</label>
+  <label><input type="radio" name="so_buoi" value="6–8 buổi, mỗi buổi 60–90 phút">6–8 buổi, mỗi buổi 60–90 phút</label>
+</div>
+<div class="cau" data-cau="chi_phi">
+  <b>10. Về chi phí</b>
+  <div class="goi">Công cụ AI:</div>
+  <label><input type="radio" name="phi_cong_cu" value="Chỉ dùng bản miễn phí">Chỉ dùng bản miễn phí</label>
+  <label><input type="radio" name="phi_cong_cu" value="Sẵn sàng trả gói tháng nếu thật sự đỡ việc">Sẵn sàng trả gói tháng nếu thật sự đỡ việc</label>
+  <div class="goi" style="margin-top:8px">Học phí cả khoá thầy cô thấy hợp lý (giúp thầy Công chọn hình thức học phù hợp):</div>
+  <label><input type="radio" name="phi_khoa" value="Dưới 500.000đ">Dưới 500.000đ</label>
+  <label><input type="radio" name="phi_khoa" value="500.000đ – 1.000.000đ">500.000đ – 1.000.000đ</label>
+  <label><input type="radio" name="phi_khoa" value="1.000.000đ – 2.000.000đ">1.000.000đ – 2.000.000đ</label>
+  <label><input type="radio" name="phi_khoa" value="Trên 2.000.000đ">Trên 2.000.000đ</label>
+  <label><input type="radio" name="phi_khoa" value="Tuỳ nội dung">Tuỳ nội dung, xem chương trình rồi quyết</label>
+</div>
+<div class="cau" data-cau="hoc_cung">
+  <b>11. Thầy cô học một mình hay có đồng nghiệp muốn học cùng?</b>
+  <label><input type="radio" name="hoc_cung" value="Một mình">Một mình</label>
+  <label><input type="radio" name="hoc_cung" value="Thêm 1–2 người">Thêm 1–2 người</label>
+  <label><input type="radio" name="hoc_cung" value="Nhóm 3–5 người">Nhóm 3–5 người</label>
+  <label><input type="radio" name="hoc_cung" value="Cả tổ chuyên môn (6+)">Cả tổ chuyên môn (6 người trở lên)</label>
+</div>
+
+<div class="nhom">5 · Lo ngại</div>
+<div class="cau" data-cau="lo_ngai">
+  <b>12. Thầy cô lo điều gì khi dùng AI?</b>
+  <div class="goi">Chọn nhiều.</div>
+  <label><input type="checkbox" name="lo_ngai" value="Sai kiến thức">AI sai kiến thức mà mình không phát hiện</label>
+  <label><input type="checkbox" name="lo_ngai" value="Học sinh dùng AI gian lận">Học sinh dùng AI để gian lận</label>
+  <label><input type="checkbox" name="lo_ngai" value="Lộ dữ liệu học sinh">Lộ dữ liệu, thông tin học sinh</label>
+  <label><input type="checkbox" name="lo_ngai" value="Nhà trường chưa cho phép">Nhà trường chưa cho phép / chưa có quy định</label>
+  <label><input type="checkbox" name="lo_ngai" value="Không có thời gian học">Không có thời gian học</label>
+  <input type="text" name="lo_ngai_khac" maxlength="200" placeholder="Điều khác (nếu có)">
+</div>
+
+<div class="nhom">Việc thật tuần này (không bắt buộc)</div>
+<div class="cau" data-cau="viec_that">
+  <b>Tuần này thầy cô đang phải làm việc gì cụ thể?</b>
+  <div class="goi">VD: «ra đề 15 phút Unit 4 lớp 7», «soạn bài 12 Ngữ văn 8». Buổi đầu thầy Công sẽ làm luôn việc đó cùng thầy cô bằng AI.
+    Có file (đề, giáo án mẫu) thì gửi qua Zalo thầy <a href="https://zalo.me/0982830711" target="_blank" rel="noopener">0982 830 711</a>.</div>
+  <textarea name="viec_that" maxlength="2000"></textarea>
+</div>
+
+<div class="nhom">Thông tin để thầy Công liên hệ lại</div>
+<div class="cau" data-cau="ten" data-bat="1">
+  <div class="hai">
+    <div><label class="tieu" for="kTen"><b>Họ tên <span class="bat">*</span></b></label><input id="kTen" type="text" name="ten" maxlength="120" autocomplete="name"></div>
+    <div><label class="tieu" for="kLh"><b>Zalo / số điện thoại <span class="bat">*</span></b></label><input id="kLh" type="text" name="lien_he" placeholder="VD: 09xx xxx xxx" maxlength="120" inputmode="tel" autocomplete="tel"></div>
+  </div>
+  <div class="loi">Thầy cô ghi giúp họ tên và Zalo/số điện thoại để thầy Công liên hệ lại.</div>
+</div>
+<div class="cau" data-cau="truong">
+  <div class="hai">
+    <div><label class="tieu" for="kCap"><b>Cấp dạy</b></label>
+      <select id="kCap" name="cap"><option value="">— chọn —</option><option>Tiểu học</option><option>THCS</option><option>THPT</option><option>Liên cấp / trung tâm</option></select></div>
+    <div><label class="tieu" for="kMon"><b>Môn dạy · khối · số tiết/tuần</b></label><input id="kMon" type="text" name="mon" maxlength="200" placeholder="VD: Tiếng Anh · khối 6, 8 · 18 tiết"></div>
+  </div>
+</div>
+
+<button type="submit" class="nut" id="nutGui">📤 Gửi phiếu cho thầy Công</button>
+<div class="kq" id="kq"></div>
+</form>
+
+<p class="nho" style="margin-top:22px">Thầy Công · 15 năm dạy tiếng Anh · <a href="/ve-thay-cong">Về thầy</a></p>
+</div>
+<script>
+/* ==VA-KSAIGV-08-12== gom câu trả lời → rpc ks_ai_gv_nop; lỗi thì hiện bản chữ để gửi Zalo */
+(function () {
+  var SB_URL = 'https://cshembjlifvknhsmucdz.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+  var f = document.getElementById('ks'), kq = document.getElementById('kq'), nut = document.getElementById('nutGui');
+
+  /* chặn chọn quá «tối đa N» */
+  [].forEach.call(f.querySelectorAll('[data-toida]'), function (c) {
+    var n = +c.getAttribute('data-toida');
+    c.addEventListener('change', function (e) {
+      if (e.target.type !== 'checkbox') return;
+      var da = c.querySelectorAll('input[type=checkbox]:checked');
+      if (da.length > n) { e.target.checked = false; }
+      var dm = c.querySelector('.dem'); if (dm) dm.textContent = '(' + c.querySelectorAll('input[type=checkbox]:checked').length + '/' + n + ')';
+    });
+  });
+  /* chọn «Chưa dùng bao giờ» → làm mờ phần công cụ + câu 4 (vẫn bấm được nếu muốn) */
+  f.addEventListener('change', function (e) {
+    if (e.target.name !== 'muc_ai') return;
+    var chua = e.target.value === 'Chưa dùng bao giờ';
+    var c3 = f.querySelector('[data-cau="muc_ai"]'), c4 = f.querySelector('[data-cau="chua_on"]');
+    [].forEach.call(c3.querySelectorAll('[name=cong_cu],[name=cong_cu_khac]'), function (x) { (x.closest('label') || x).classList.toggle('mo', chua); });
+    c4.classList.toggle('mo', chua);
+  });
+
+  function gom() {
+    var d = {}, fd = new FormData(f);
+    fd.forEach(function (v, k) {
+      v = String(v).trim(); if (!v) return;
+      if (f.querySelectorAll('[name="' + k + '"][type=checkbox]').length) { (d[k] = d[k] || []).push(v); }
+      else d[k] = v;
+    });
+    d._trang = location.pathname;
+    return d;
+  }
+  function kiem(d) {
+    var sai = [];
+    [].forEach.call(f.querySelectorAll('.cau'), function (c) { c.classList.remove('sai'); var l = c.querySelector('.loi'); if (l) l.style.display = 'none'; });
+    function hong(ten) { var c = f.querySelector('[data-cau="' + ten + '"]'); c.classList.add('sai'); var l = c.querySelector('.loi'); if (l) l.style.display = 'block'; sai.push(c); }
+    if (!d.ten || !d.lien_he) hong('ten');
+    if (!d.ton_tg || d.ton_tg.length > 3) hong('ton_tg');
+    if (!d.muc_ai) hong('muc_ai');
+    if (!d.muon_lam || d.muon_lam.length > 3) hong('muon_lam');
+    if (!d.hinh_thuc) hong('hinh_thuc');
+    return sai;
+  }
+  function banChu(d) {
+    var t = ['PHIẾU KHẢO SÁT DÙNG AI · ' + new Date().toLocaleString('vi-VN')];
+    Object.keys(d).forEach(function (k) { if (k.charAt(0) !== '_') t.push(k + ': ' + (Array.isArray(d[k]) ? d[k].join('; ') : d[k])); });
+    return t.join('\n');
+  }
+  function hien(ok, d, lydo) {
+    kq.style.display = 'block';
+    if (ok) {
+      kq.className = 'kq';
+      kq.innerHTML = '✅ <b>Thầy Công đã nhận phiếu.</b> Cảm ơn thầy cô! Thầy sẽ nhắn Zalo khi có lịch buổi hướng dẫn.';
+      [].forEach.call(f.querySelectorAll('input,textarea,select,button.nut'), function (x) { x.disabled = true; });
+    } else {
+      kq.className = 'kq loi2';
+      kq.innerHTML = '⚠ Chưa gửi được (' + lydo + '). Thầy cô bấm giữ để chép phần dưới rồi gửi Zalo thầy ' +
+        '<a href="https://zalo.me/0982830711" target="_blank" rel="noopener">0982 830 711</a> nhé:<textarea readonly></textarea>';
+      kq.querySelector('textarea').value = banChu(d);
+      nut.disabled = false;
+    }
+    kq.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = gom(), sai = kiem(d);
+    if (sai.length) { sai[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    nut.disabled = true; nut.textContent = 'Đang gửi…';
+    fetch(SB_URL + '/rest/v1/rpc/ks_ai_gv_nop', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p: d })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject('mã ' + r.status); })
+      .then(function (t) {
+        nut.textContent = '📤 Gửi phiếu cho thầy Công';
+        if (t === 'ok') hien(true, d);
+        else hien(false, d, t === 'nhieu' ? 'gửi quá nhiều lần trong ngày' : 'máy chủ báo ' + t);
+      })
+      .catch(function (x) { nut.textContent = '📤 Gửi phiếu cho thầy Công'; hien(false, d, typeof x === 'string' ? x : 'lỗi mạng'); });
+  });
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+</body></html>

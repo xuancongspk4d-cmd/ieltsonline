@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Hướng dẫn phụ huynh · trang kết quả của con (khoá A2)">
+<meta property="og:description" content="Đọc 2 phút: xem trang kết quả của con thế nào, trước và sau mỗi buổi học.">
+<meta property="og:image" content="https://ieltsonline.uk/og-khoa-a2.png">
+<meta property="og:type" content="website">
+<title>📘 Hướng dẫn phụ huynh · khoá A2 · Thầy Công</title>
+<!-- ==VA-SEOMOTA-23-10== -->
+<meta name="description" content="Hướng dẫn phụ huynh khoá A2: cách mở trang kết quả riêng của con qua link Zalo, không cần đăng nhập, xem con đã làm bài nào và cần luyện gì.">
+<link rel="canonical" href="https://ieltsonline.uk/huong-dan-phu-huynh">
+<!-- ==VA-HDPH-26-09== · ==VA-MAUPH-26-09== (khung minh hoạ = CHÍNH trang thật + ?mau=1 · dữ liệu bạn mẫu trong mau-ph.js, không gọi máy chủ) · TRANG TĨNH cho phụ huynh khoá A2 — link trong tin nhắn nút 🔗 Link của Quản Lý Lớp.
+     Không gọi Supabase, không có khoá, không có dữ liệu của ai cả.
+
+     Thầy 26/09 (tối khai giảng A2): «Có nên tạo 1 file hướng dẫn phụ huynh không nhỉ?» → «làm A2 · vừa thôi».
+
+     ⚠ MỖI CÂU LÀ THỨ ĐÃ ĐO TRÊN TRANG THẬT (26/09, chạy tien-bo.html + syllabus-a2.html trong jsdom):
+       · hồ sơ A2 chưa có bài: trang hiện «Chưa có bài nào được ghi nhận», nút «📄 Syllabus khoá A2 · bài sắp học»,
+         «🎥 Vào lớp Zoom», ô «🎓 Học bổng chuyên cần» (VA-TBTQRONG-26-09)
+       · syllabus khi lớp chưa học bài nào: thẻ «📚 Từ vựng bài sắp học» + nút «🃏 Học từ vựng bài này» (VA-SYLTUDAU-26-09)
+       · sau buổi: «Làm lại N câu sai» · «Ôn lại» · nhóm «Lớp đã học nhưng con chưa làm» (VA-TINTQ-25-09)
+     Nút trên trang đổi tên thì sửa ở đây. KHÔNG ghi con số điểm học bổng (thang còn đổi) — chỉ trỏ về ô 🎓.
+     ⚠ KHÔNG HỨA link riêng tư tuyệt đối: an toàn nằm ở mã ngẫu nhiên, không ở mật khẩu → chỉ NHỜ giữ riêng. -->
+<style>
+/* ==VA-HDPH-26-09== thầy 26/09: «đổi sang nền xanh của khoá tổng quát» — chép bảng màu syllabus-a2.html (--bg #172a4f · thẻ rgba(20,36,70,.72) · viền #2f4c80 · chữ #eef4ff/#9fb3cf) */
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:linear-gradient(160deg,#172a4f,#223f78 60%,#1a3160);background-attachment:fixed;min-height:100vh;color:#eef4ff;padding:22px 15px 80px;-webkit-text-size-adjust:100%;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto}
+.badge{display:inline-flex;gap:8px;padding:7px 16px;border:2px solid rgba(244,192,79,.5);border-radius:999px;color:#f4c04f;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(22px,5.2vw,28px);line-height:1.25;margin-bottom:6px}
+h1 span{color:#f4c04f}
+.who{color:#9fb3cf;font-size:15px;margin-bottom:18px}
+.the{background:rgba(20,36,70,.72);border:1px solid #2f4c80;border-radius:16px;padding:16px 16px 14px;margin:12px 0}
+.the h2{font-size:18px;margin-bottom:8px;color:#7ff0e6}
+.the p{margin:6px 0;font-size:16px}
+.the ul{margin:6px 0 4px 20px;padding:0}
+.the li{margin:5px 0;font-size:16px}
+/* thầy 26/09: nhãn nút chỉ là MINH HOẠ — viền đứt, không bóng nút, được xuống dòng (nhãn dài không tràn thẻ khi màn hẹp / chữ to) */
+.nut{display:inline;padding:1px 7px;border-radius:8px;background:rgba(244,192,79,.12);border:1px dashed rgba(244,192,79,.55);color:#ffe3a3;font-weight:700;font-size:15px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:default;line-height:1.9}
+.luuy{background:rgba(62,232,211,.08);border:1px solid rgba(62,232,211,.35);border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 6px}
+.anh{margin:12px 0 4px;border:1px solid #2f4c80;border-radius:14px;overflow:hidden;background:#0f1d38}
+.anh figcaption{font-size:13px;color:#9fb3cf;padding:7px 12px;border-bottom:1px solid #2f4c80}
+/* khung là ẢNH: không bấm, không cuộn — bấm thật ở link của con */
+.anh iframe{display:block;width:100%;border:0;pointer-events:none;background:#172a4f}
+.the.phu{background:rgba(20,36,70,.45)} .the.phu h2{font-size:17px;color:#bcd2f0}
+.mo{color:#9fb3cf;font-size:14px}
+a{color:#22c1b6;font-weight:700}
+.cuoi{margin-top:22px;color:#9fb3cf;font-size:14px;text-align:center}
+</style></head><body><div class="wrap">
+<div class="badge">📘 Hướng dẫn phụ huynh · Khoá A2</div>
+<h1>Trang kết quả của con — <span>xem thế nào?</span></h1>
+<p class="who">Đọc khoảng 3 phút. Trang kết quả là đường link riêng thầy gửi qua Zalo — mở bằng điện thoại, không cần đăng nhập.</p>
+<p class="luuy">ℹ️ Các tên nút màu vàng bên dưới chỉ là <b>minh hoạ</b>, bấm ở đây không có tác dụng. Anh/chị mở <b>link kết quả riêng của con</b> trong Zalo để thao tác theo hướng dẫn.</p>
+
+<div class="the"><h2>① Trước buổi học đầu tiên</h2>
+<!-- ==VA-HDPH-26-09== lượt 3 · thầy 26/09: «để ảnh trang tiến bộ trước và syllabus sau theo thứ tự phụ huynh sẽ thấy» — mục này đi
+     đúng đường bấm: mở link của con (trang kết quả) → bấm 📄 Syllabus → bấm 🃏 Học từ vựng. -->
+<p><b>Bước 1 · Mở link kết quả của con</b> (link thầy gửi qua Zalo). Trước buổi 1, trang còn trống là <b>bình thường</b>: trang ghi «Chưa có bài nào được ghi nhận». Sau khi con nộp bài ở buổi 1, kết quả tự hiện.</p>
+<figure class="anh"><figcaption>🖼 Ảnh minh hoạ — trang kết quả trước buổi 1 (bạn mẫu, không phải của con)</figcaption><iframe src="tien-bo.html?ma=MAUMAUMAUMAUMAUMAU0001&amp;mau=1&amp;truoc=1" height="520" loading="lazy" tabindex="-1" aria-hidden="true" title="Ảnh minh hoạ trang kết quả trước buổi 1"></iframe></figure>
+<p><b>Bước 2 · Bấm <span class="nut">📄 Syllabus khoá A2 · bài sắp học</span></b> ở đầu trang kết quả (Syllabus = lịch và nội dung từng buổi học). Trang Syllabus mở ra ô <b>«📚 Từ vựng bài sắp học»</b> — bấm <span class="nut">🃏 Học từ vựng bài này</span> để con chơi một ván 10 câu, làm quen trước với từ của buổi 1.</p>
+<figure class="anh"><figcaption>🖼 Ảnh minh hoạ — trang Syllabus trước buổi 1 (bạn mẫu, không phải của con)</figcaption><iframe src="syllabus-a2.html?ma=MAUMAUMAUMAUMAUMAU0001&amp;lop=99999&amp;mau=1&amp;truoc=1" height="560" loading="lazy" tabindex="-1" aria-hidden="true" title="Ảnh minh hoạ trang Syllabus"></iframe></figure>
+<p><b>Bước 3 · Giờ học, vào Zoom trên máy thứ nhất</b> (máy tính, máy tính bảng hoặc điện thoại): con bấm <span class="nut">🎥 Vào lớp Zoom</span> — ở đầu trang kết quả của con (trang Syllabus cũng có nút này).</p>
+<!-- ==VA-HDPH-26-09== lượt 4 · thầy 26/09: «vẫn sót bước con vào bằng thiết bị thứ 2 nữa nhé». Trên lớp một máy một em, quét QR chung
+     (hoc-*.html: «Trên lớp thì một máy một em, quét QR chung») — máy Zoom để nghe nhìn, máy thứ hai để làm bài và nộp. -->
+<!-- ==VA-HDPH2411-24-11== --><p><b>Bước 4 · Chuẩn bị thêm thiết bị thứ hai để làm bài</b> (thường là điện thoại). Trong giờ học, thầy chiếu <b>mã QR</b> của bài hôm đó lên Zoom — con dùng thiết bị thứ hai quét mã, bấm <span class="nut">📋 Dán link tiến bộ</span> là vào thẳng bài. Máy không dán được thì gõ <b>Mã lớp</b> và <b>mã PIN</b> (có trong tin nhắn thầy gửi kèm link) rồi bấm <span class="nut">Vào lớp</span>. Máy nhớ cho con, lần sau mở thẳng bài. Máy Zoom để con nghe thầy và xem bài chiếu; máy thứ hai để con trả lời và bấm nộp ngay trên lớp.</p>
+</div>
+
+<div class="the"><h2>② Sau mỗi buổi học</h2>
+<ul>
+<li><b>Xem kết quả:</b> con đã làm bài nào, tỉ lệ đúng, và kết quả từng kỹ năng Nghe · Nói · Đọc · Viết.
+  Trang có hai con số: <b>«Đúng ngay lần đầu»</b> là câu trả lời đầu tiên con nộp; <b>«Sau luyện và sửa bài»</b> là kết quả sau khi con làm lại, nghe/đọc lại bài — nên cao hơn.</li><!-- ==VA-HDPH0711-07-11== -->
+<li><b>Làm lại câu sai:</b> vào mục «Các bài của con», chọn nút <span class="nut">Làm lại … câu sai</span> — con chỉ làm lại đúng mấy câu ấy. Bài đã xong thì nút ghi <span class="nut">Ôn lại</span>.</li>
+<li><b>Làm bài về nhà:</b> phần Extra (luyện thêm), bài nói hoặc bài viết — nút nằm ngay trong dòng bài tương ứng. <b>Hạn nộp: 21:30 tối hôm trước buổi học kế tiếp.</b> <!-- ==VA-BTTRE-28-09== -->Nộp sau hạn vẫn được chấm nhưng chỉ được một nửa điểm; con cần thêm thời gian thì phụ huynh nhắn thầy trước hạn để được gia hạn (không bị trừ).</li>
+</ul>
+<figure class="anh"><figcaption>🖼 Ảnh minh hoạ — trang kết quả sau hai buổi học (bạn mẫu, không phải của con)</figcaption><iframe src="tien-bo.html?ma=MAUMAUMAUMAUMAUMAU0001&amp;mau=1" height="720" loading="lazy" tabindex="-1" aria-hidden="true" title="Ảnh minh hoạ trang kết quả"></iframe></figure>
+</div>
+
+<div class="the"><h2>③ Hôm con vắng</h2>
+<p>Mục «Các bài của con» có nhóm <b>«Lớp đã học nhưng con chưa làm»</b> — bấm vào là con làm bù đúng bài ấy ở nhà. Xem thêm: <a href="lo-trinh.html">🗺 Lộ trình khoá A2 · nghỉ và học bù</a>.</p></div>
+
+<div class="the"><h2>🎤 Lớp miễn phí tối Chủ Nhật 20:00</h2><!-- ==VA-HDPH2411-24-11== -->
+<p>Thầy mở thêm lớp <b>miễn phí 20:00 Chủ Nhật</b> qua Zoom. Học sinh lớp Tổng Quát đăng ký <b>bằng chính link kết quả của con</b> — không cần tạo tài khoản.</p>
+<ul>
+<li><b>Đăng ký:</b> trên trang kết quả, bấm vào thẻ lớp Chủ Nhật (hoặc mở <a href="diem-danh.html">trang đăng ký lớp Chủ Nhật</a> rồi dán link kết quả của con) → bấm <span class="nut">✋ Bấm để đăng ký buổi này</span>. Chỉ bấm khi chắc con học được.</li>
+<li><b>Ưu tiên cho lớp trả phí:</b> từ buổi 29/11, học sinh lớp Tổng Quát được đăng ký sớm <b>từ 12:00 thứ Năm đến 12:00 thứ Sáu</b> (tối đa 8 chỗ); từ 12:00 thứ Sáu mở cho mọi bạn. Có tuần lớp chỉ dành cho học sinh Tổng Quát — trang đăng ký ghi rõ.</li>
+<li><b>Chỗ và giờ chốt:</b> mỗi buổi 15 chỗ; hết chỗ thì vào danh sách chờ theo thứ tự. Lớp chốt lúc <b>18:00 Chủ Nhật</b>; đủ người mới mở. Tới giờ học, con bấm <span class="nut">👉 Vào học</span> trên trang đăng ký (hoặc thẻ lớp Chủ Nhật trên trang kết quả).</li>
+</ul></div>
+
+<div class="the"><h2>📖 Tra từ trong bài · 📒 Sổ từ của con</h2><!-- ==VA-HDPH2411-24-11== -->
+<ul>
+<li><b>📖 Tra từ:</b> trong trang bài học, con bấm nút <span class="nut">📖 Tra từ</span> rồi chạm vào một từ tiếng Anh — hiện nghĩa tiếng Việt, phiên âm và nút 🔊 nghe đọc. Câu hỏi kiểm tra nghĩa từ thì tạm khoá tra cho tới khi con nộp câu ấy.</li>
+<li><b>📒 Sổ từ em đã tra:</b> những từ con đã tra tự vào sổ trên trang kết quả. Bấm <span class="nut">🃏 Ôn 5 thẻ</span> để ôn bằng thẻ lật — từ con bấm «Hôm nay nhớ» sẽ quay lại sau vài ngày để ôn tiếp.</li>
+</ul></div>
+
+<div class="the"><h2>⭐ Ôn bài ở trường — con dùng được hết</h2><!-- ==VA-HDPHGOIOT-08-11== -->
+<p>Trang <a href="on-truong.html">Ôn bài ở trường</a> (lớp 1–12, bám sách giáo khoa) có thêm các phần của <b>gói Ôn trường</b>: máy chấm phát âm từng từ, <b>✍️ Viết đoạn văn · AI chấm</b> (lớp 1–12, 3 bài mỗi ngày), bài đọc 2 · bài nghe 2 mỗi Unit, và đề thi vào 10 từ đề 2.</p>
+<ul>
+<li><b>Con đang học lớp Tổng Quát của thầy:</b> mở trang Ôn trường bằng nút trên trang kết quả của con là <b>dùng được hết, không cần mua gói</b>.</li>
+<li><b>Anh chị em trong nhà chưa học lớp:</b> bấm <span class="nut">⭐ Gói Ôn trường</span> trên trang Ôn trường, nhập email để nhận mã — được <b>dùng thử 7 ngày miễn phí</b>, không cần chuyển khoản. Muốn dùng tiếp thì mua gói hoặc đổi điểm học bổng. <a href="goi-on-truong.html">📖 Xem gói Ôn trường</a></li>
+</ul></div>
+
+<div class="the phu"><h2>💬 Hỏi nhanh: Trợ lý lớp học</h2>
+<!-- ==VA-HDPH2411-24-11== --><p>Trong trang kết quả của con có nút <span class="nut">💬 Trợ lý lớp học</span> (trợ lý tự động, không phải thầy trả lời trực tiếp). Anh/chị hoặc con bấm để xem nhanh: <b>mã lớp và mã PIN</b>, link bài sắp học, bài còn thiếu và hạn nộp, link vào lớp Zoom, điểm học bổng chuyên cần — hoặc bấm <span class="nut">✍️ Luyện viết câu</span> để sửa một câu tiếng Anh. Việc riêng cần thầy xử lý thì vẫn nhắn Zalo thầy.</p></div>
+
+<div class="the phu"><h2>🎓 Học bổng chuyên cần</h2>
+<p>Con làm bài ở nhà bằng chính link kết quả của con thì được cộng điểm: học từ vựng bài mới, làm lại cho đúng hết, Extra, bài nói, bài viết, luyện thêm.</p>
+<p>Điểm của con xem trong ô <b>🎓 Học bổng chuyên cần</b> trên trang kết quả. <a href="khoa-a2.html#hoc-bong">📖 Xem chi tiết cách tính học bổng chuyên cần</a>.</p>
+<p>Trang kết quả còn có phần <b>🗣 Luyện nói IELTS</b> — điểm phát âm khi con nhắc lại câu mẫu trong app (chỉ hiện khi con đã luyện), và thứ hạng học bổng của con trong tháng (khi đã có điểm).</p></div><!-- ==VA-HBLINK-26-09== · VA-HDPH0711-07-11 -->
+
+<div class="the phu"><h2>🎁 Giới thiệu bạn cùng học</h2><!-- ==VA-HDPH0711-07-11== -->
+<p>Trên trang kết quả có thẻ <span class="nut">🎁 Giới thiệu bạn cùng học</span> với link giới thiệu riêng của con — bấm để gửi qua Zalo. Bạn mới đăng ký qua link được kiểm tra trình độ miễn phí và giảm học phí đợt đầu; gia đình giới thiệu được ưu đãi trừ vào học phí. <a href="the-le.html">📖 Xem thể lệ «Gia đình đồng hành»</a>.</p></div>
+
+<div class="the phu"><h2>🔗 Giữ link giúp thầy</h2>
+<!-- ==VA-HDPH2411-24-11== --><p>Link mở thẳng trang của con, không cần mật khẩu — <b>ai có link là mở được</b>, nên anh/chị chỉ giữ trong gia đình và gửi cho con để con tự học, tự ôn. Lỡ gửi nhầm cho người ngoài thì nhắn thầy để thầy đổi link mới. Trang chỉ hiện kết quả của con.</p></div>
+
+<p class="cuoi">Có gì chưa rõ, anh/chị nhắn thầy Công qua Zalo nhé ạ.</p>
+</div>
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com · <a href="mailto:lienhe@thaycong.com" data-lh="VA-EMAILLH-04-10" style="color:inherit;text-decoration:underline">📩 lienhe@thaycong.com</a></div>
+<script src="/bot-ph.js?v=62944d65" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body></html>

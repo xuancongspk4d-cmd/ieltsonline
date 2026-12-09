@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="vi">
+<head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Đo: thu cả câu hỏi lẫn câu trả lời · thầy Công</title>
+<!-- DOTRON-15-09 · TRANG ĐO, không phải trang dạy. Không trang nào dẫn tới đây.
+     Thầy 15/09: "Học sinh bấm nút thu âm, rồi bấm loa play câu hỏi rồi mới trả
+     lời. Lúc thu âm là thu luôn phần tiếng trước đó."
+     → Làm được, nhưng KHÔNG bằng cách để loa kêu rồi mic nghe: điện thoại tự
+       khử tiếng vọng nên nó cắt đúng tiếng loa ra khỏi bản thu, và em đeo tai
+       nghe thì mic không nghe thấy gì. Cách đúng là TRỘN Ở TẦNG TÍN HIỆU:
+       mic và tiếng câu hỏi cùng đổ vào một MediaStreamDestination, rồi thu
+       chính cái đích ấy.
+     → Ba thứ chỉ máy thật mới trả lời được, trang này đo đúng ba thứ ấy:
+       ① lấy được file tiếng về để trộn không (CORS qua 301 sang R2)
+       ② máy có cho Web Audio + MediaRecorder chạy cùng lúc không (iOS hay dở)
+       ③ bản thu ra có THẬT SỰ mang tiếng câu hỏi không -->
+<style>
+:root{ --nen:#eef1f7; --muc:#14213d; --nhat:#5c6980; --vien:#e2e7f0;
+       --xanh:#0a7d2b; --do:#c0392b; --vang:#f8c95c; --dam1:#1d3f86; --dam2:#0d2148; }
+*{ box-sizing:border-box; }
+body{ margin:0; padding:0 0 48px; background:var(--nen); color:var(--muc);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+header{ background:linear-gradient(135deg,var(--dam1),var(--dam2)); color:#faf6ee;
+  padding:16px 0; }
+.boc{ max-width:720px; margin:0 auto; padding:0 16px; }
+h1{ margin:0; font-size:19px; } h1 b{ color:var(--vang); }
+.the{ background:#fff; border:1px solid var(--vien); border-radius:15px;
+  padding:16px; margin:15px 0; box-shadow:0 2px 10px rgba(20,33,61,.07); }
+h2{ margin:0 0 8px; font-size:17px; }
+button{ font:inherit; font-weight:700; padding:13px 18px; min-height:52px;
+  border-radius:12px; border:2px solid var(--dam1); background:var(--dam1);
+  color:#fff; cursor:pointer; width:100%; }
+button.phu{ background:#fff; color:var(--dam1); }
+button:disabled{ opacity:.5; }
+.ket{ margin-top:10px; font-size:15px; white-space:pre-wrap; }
+.ok{ color:var(--xanh); font-weight:700; } .xau{ color:var(--do); font-weight:700; }
+.nho{ color:var(--nhat); font-size:14px; }
+audio{ width:100%; margin-top:10px; }
+table{ width:100%; border-collapse:collapse; font-size:14px; }
+td{ padding:4px 0; border-bottom:1px solid var(--vien); vertical-align:top; }
+td:first-child{ color:var(--nhat); width:45%; }
+</style>
+</head>
+<body>
+
+
+
+<header><div class="boc"><h1>🎛 Đo: thu <b>cả câu hỏi lẫn câu trả lời</b></h1>
+<div class="nho" style="color:rgba(250,246,238,.8);margin-top:4px">
+Trang đo cho thầy — không phải trang dạy. Mở bằng <b>điện thoại của em</b> thì số mới đúng.</div>
+</div></header>
+
+<div class="boc">
+
+  <div class="the">
+    <h2>① Máy này có gì</h2>
+    <table id="bangMay"></table>
+  </div>
+
+  <div class="the">
+    <h2>② Lấy được file tiếng về để trộn không</h2>
+    <div class="nho">Tiếng nằm ở <b>audio.thaycong.com</b> (khác origin). Muốn trộn vào bản thu
+      thì phải tải về được — chỗ này cần CORS mở.</div>
+    <button class="phu" id="nTai" style="margin-top:10px">Đo lấy tiếng</button>
+    <div class="ket" id="ketTai"></div>
+  </div>
+
+  <div class="the">
+    <h2>③ Thu thử — đúng trình tự thầy muốn</h2>
+    <div class="nho">Bấm <b>Thu</b> → bấm <b>🔊 Câu hỏi</b> → nói câu trả lời → bấm <b>Dừng</b>.
+      Nếu bản thu nghe lại có CẢ câu hỏi lẫn giọng em thì cách này chạy được trên máy này.</div>
+    <button id="nThu" style="margin-top:10px">🎙 Thu</button>
+    <button class="phu" id="nHoi" style="margin-top:8px" disabled>🔊 Câu hỏi</button>
+    <div class="ket" id="ketThu"></div>
+    <div id="choTieng"></div>
+  </div>
+
+  <div class="the">
+    <h2>④ Kết luận</h2>
+    <div class="ket" id="ketLuan" class="nho">Làm xong ② và ③ rồi đọc ở đây.</div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var D = document, G = function (i) { return D.getElementById(i); };
+  /* ⚠ Đường TƯƠNG ĐỐI, để đi đúng lối /audio/* → 301 → R2 mà trang thật dùng.
+     Đo bằng một lối khác lối thật thì con số không nói gì về trang thật. */
+  var TIENG = 'audio/noimau/a2lsc1l2-de.mp3';
+  var mr = null, cuc = [], ctx = null, dich = null, dongMic = null, theHoi = null;
+  var bCu = null, batDau = 0, daPhatHoi = false;
+
+  function hang(a, b) { return '<tr><td>' + a + '</td><td>' + b + '</td></tr>'; }
+  var AC = window.AudioContext || window.webkitAudioContext;
+  G('bangMay').innerHTML =
+      hang('Trang an toàn (https)', window.isSecureContext ? '<b class="ok">có</b>' : '<b class="xau">KHÔNG</b>')
+    + hang('Web Audio', AC ? '<b class="ok">có</b>' : '<b class="xau">KHÔNG</b>')
+    + hang('MediaRecorder', window.MediaRecorder ? '<b class="ok">có</b>' : '<b class="xau">KHÔNG</b>')
+    + hang('Trộn được nhiều nguồn', (AC && AC.prototype && AC.prototype.createMediaStreamDestination)
+        ? '<b class="ok">có</b>' : '<b class="xau">KHÔNG</b>')
+    + hang('Máy', navigator.userAgent.slice(0, 90));
+
+  /* ── ② tải file tiếng về ────────────────────────────────────────── */
+  G('nTai').addEventListener('click', function () {
+    var o = G('ketTai'); o.innerHTML = 'đang đo…';
+    fetch(TIENG, { mode: 'cors' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (b) {
+      var c = new AC();
+      return c.decodeAudioData(b.slice(0)).then(function (buf) {
+        o.innerHTML = '<span class="ok">✓ lấy được</span> · ' + Math.round(b.byteLength / 1024)
+          + ' KB · dài ' + buf.duration.toFixed(1) + ' giây\nCORS mở → trộn được vào bản thu.';
+        window.__coCors = 1; ketLuan();
+      });
+    }).catch(function (e) {
+      o.innerHTML = '<span class="xau">✗ không lấy được</span> · ' + (e.message || e)
+        + '\nNhiều khả năng là CORS chưa mở cho audio.thaycong.com.'
+        + '\nVẫn còn đường khác: cho Worker phục vụ file tiếng. Gửi ảnh màn này cho tôi.';
+      window.__coCors = 0; ketLuan();
+    });
+  });
+
+  /* ── ③ thu thử: mic + câu hỏi cùng vào MỘT đích ─────────────────── */
+  G('nThu').addEventListener('click', function () {
+    if (mr && mr.state === 'recording') { try { mr.stop(); } catch (e) {} return; }
+    G('ketThu').innerHTML = 'đang xin micro…';
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (dong) {
+      dongMic = dong;
+      ctx = new AC();
+      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      dich = ctx.createMediaStreamDestination();
+      ctx.createMediaStreamSource(dong).connect(dich);      /* mic → đích */
+
+      /* ⚠ Thẻ audio phải có crossOrigin trước khi đặt src, không thì Web Audio
+         coi nó là "bẩn" và trộn ra im lặng — hỏng mà không báo. */
+      theHoi = new Audio();
+      theHoi.crossOrigin = 'anonymous';
+      theHoi.src = TIENG;
+      try {
+        var ng = ctx.createMediaElementSource(theHoi);
+        ng.connect(dich);            /* câu hỏi → đích (vào bản thu) */
+        ng.connect(ctx.destination);  /* và → loa (em nghe được) */
+      } catch (e) {
+        G('ketThu').innerHTML = '<span class="xau">✗ không nối được tiếng câu hỏi vào bàn trộn</span> · '
+          + (e.message || e);
+      }
+
+      cuc = [];
+      mr = new MediaRecorder(dich.stream);
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) cuc.push(e.data); };
+      mr.onstop = function () {
+        var giay = Math.round((Date.now() - batDau) / 1000);
+        bCu = new Blob(cuc, { type: mr.mimeType || 'audio/webm' });
+        try { dongMic.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        G('nThu').textContent = '🎙 Thu lại';
+        G('nHoi').disabled = true;
+        G('choTieng').innerHTML = '<audio controls src="' + URL.createObjectURL(bCu) + '"></audio>';
+        G('ketThu').innerHTML = '<span class="ok">✓ thu xong</span> · '
+          + Math.round(bCu.size / 1024) + ' KB · ' + giay + ' giây · ' + (mr.mimeType || '?')
+          + '\n' + (daPhatHoi
+            ? 'Em đã bấm 🔊 trong lúc thu — nghe lại xem có tiếng câu hỏi không.'
+            : '⚠ Chưa bấm 🔊 lần nào, nên bản thu này không chứng minh được gì.');
+        window.__daThu = daPhatHoi ? 1 : 0; ketLuan();
+      };
+      mr.start();
+      batDau = Date.now(); daPhatHoi = false;
+      G('nThu').textContent = '⏹ Dừng';
+      G('nHoi').disabled = false;
+      G('ketThu').innerHTML = 'đang thu… bấm <b>🔊 Câu hỏi</b> rồi nói câu trả lời.';
+    }).catch(function (e) {
+      G('ketThu').innerHTML = '<span class="xau">✗ không bật được micro</span> · ' + (e.name || e.message);
+    });
+  });
+
+  G('nHoi').addEventListener('click', function () {
+    if (!theHoi) return;
+    daPhatHoi = true;
+    try { theHoi.currentTime = 0; } catch (e) {}
+    var p = theHoi.play();
+    if (p && p['catch']) p['catch'](function (e) {
+      G('ketThu').innerHTML += '\n<span class="xau">✗ không phát được câu hỏi</span> · ' + (e.message || e);
+    });
+  });
+
+  function ketLuan() {
+    var t = [];
+    if (window.__coCors === 1) t.push('✓ Lấy được file tiếng → trộn được.');
+    if (window.__coCors === 0) t.push('✗ Chưa lấy được file tiếng — phải mở CORS cho audio.thaycong.com, hoặc cho Worker phục vụ tiếng.');
+    if (window.__daThu === 1) t.push('✓ Đã thu thử có bấm 🔊 — nghe lại bản thu ở trên: CÓ tiếng câu hỏi thì cách này chạy được trên máy này.');
+    if (window.__daThu === 0) t.push('⚠ Lần thu vừa rồi chưa bấm 🔊 — thu lại và nhớ bấm.');
+    G('ketLuan').innerHTML = t.join('\n') || 'Làm xong ② và ③ rồi đọc ở đây.';
+  }
+})();
+</script>
+
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+</body>
+</html>

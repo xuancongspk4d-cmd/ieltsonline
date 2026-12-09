@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- ==VA-GOITUHOC-H4-27-11== trang GÓI TỰ HỌC «Lấy lại căn bản» (Vòng 1). Mã ở /tu-hoc.js (file chung, _headers no-cache),
+     nội dung ở /tu-hoc.json (sinh bởi sinh_tu_hoc_json.py). Lượt làm bài lưu qua rpc gth_nop (SQL 450) — KHÔNG ghi submissions.
+     Bài kiểm: Khoa A2/6 - Bai Kiem Node/t_tuhoc_trang.js · bộ bẻ be_ma_tuhoc_trang.py. -->
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2417">
+<title>Gói tự học · Lấy lại căn bản</title>
+<style>/* ==VA-TUHOCFONT-27-11== nút: tách font viết tắt (inherit trong shorthand làm rơi cả dòng) */
+  :root{ --nen:#0f2417; --the:#16351f; --vien:#2b5a3a; --chu:#eef7f0; --mo:#a9cbb4; --vang:#ffd45e; --xanh:#5ad18a; --do:#ff8a80; }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--nen); color:var(--chu); font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:14px 14px 40px; }
+  #th{ max-width:600px; margin:0 auto; }
+  h1{ font-size:26px; margin:8px 0 4px; line-height:1.25; }
+  h2{ font-size:21px; margin:18px 0 8px; }
+  h3{ font-size:19px; margin:18px 0 6px; color:var(--vang); }
+  a{ color:#8ff0bd; }
+  .sub{ color:var(--mo); font-size:16px; margin:0 0 14px; }
+  .mo{ color:var(--mo); font-size:15.5px; margin:6px 0; }
+  .the{ background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:16px; margin:14px 0; }
+  .the.hom{ border-color:rgba(255,212,94,.55); }
+  .the.canh{ border-color:var(--do); }
+  .the.ok{ border-color:var(--xanh); }
+  .the h2{ margin-top:0; }
+  .nut{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:52px; padding:12px 18px; margin:6px 0;
+        background:var(--vang); color:#10240f; border:0; border-radius:14px; font-weight:800; font-size:18px; line-height:1.25; font-family:inherit; cursor:pointer; text-decoration:none; text-align:center; }
+  .nut.to{ display:flex; width:100%; }
+  .nut.phu{ background:transparent; color:var(--vang); border:1.5px solid rgba(255,212,94,.6); }
+  .nut.nho{ min-height:46px; font-size:16px; padding:9px 14px; }
+  .nut.bat{ background:var(--xanh); color:#062a14; border-color:var(--xanh); }
+  .nut[disabled]{ opacity:.45; cursor:default; }
+  .hang2{ display:flex; flex-wrap:wrap; gap:8px; }
+  .hang2 .nut{ flex:1 1 140px; }
+  .dau{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .lui{ background:transparent; border:0; color:#8ff0bd; font-weight:700; font-size:16px; font-family:inherit; padding:10px 0; cursor:pointer; }
+  .cham-buoc{ display:flex; gap:6px; margin:8px 0 2px; }
+  .cham-buoc span{ flex:1; height:6px; border-radius:3px; background:#2b4a36; }
+  .cham-buoc span.qua{ background:var(--xanh); } .cham-buoc span.nay{ background:var(--vang); }
+  .dong-buoi{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid var(--vien); }
+  .dong-buoi .khoa{ background:#4a4f5c; border-color:#4a4f5c; color:#d8dbe2; white-space:nowrap; }   /* VA-GOITUHOC-SUA3-27-11: nút xám «🔒 Chưa mở» */
+  .cau{ background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:14px; margin:12px 0; }
+  .cau .so{ color:var(--mo); font-size:14px; letter-spacing:.04em; }
+  .than{ font-size:20px; font-weight:700; margin:6px 0 10px; }
+  .lenh{ color:var(--mo); margin:4px 0; }
+  .pa{ display:block; width:100%; text-align:left; min-height:54px; margin:8px 0 0; padding:12px 14px; border-radius:12px; cursor:pointer;
+       background:transparent; color:var(--chu); border:1.5px solid #3c6b4c; font-weight:600; font-size:19px; line-height:1.35; font-family:inherit; }
+  .pa.chon{ border-color:var(--vang); background:rgba(255,212,94,.12); }
+  .pa.dung{ border-color:var(--xanh); background:rgba(90,209,138,.16); color:#bff5d3; }
+  .pa.sai{ border-color:var(--do); background:rgba(255,138,128,.14); color:#ffd0cb; }
+  .pa[disabled]{ cursor:default; }
+  .lg{ margin-top:10px; padding:10px 12px; border-radius:12px; font-size:17px; }
+  .lg.ok{ background:rgba(90,209,138,.12); } .lg.x{ background:rgba(255,138,128,.12); } .lg.cb{ background:rgba(255,255,255,.06); } /* VA-SOITVTUHOC-GEM2-28-11 */
+  .lg .vs{ margin-top:6px; }
+  .dien{ display:flex; gap:8px; flex-wrap:wrap; }
+  .o{ flex:1 1 160px; min-height:52px; font-weight:600; font-size:20px; font-family:inherit; padding:10px 12px; border-radius:12px; border:1.5px solid #3c6b4c; background:#0b1c12; color:var(--chu); }
+  .xep-dong{ min-height:56px; padding:10px; border:1.5px dashed #3c6b4c; border-radius:12px; font-size:19px; margin:6px 0; }
+  .xep-kho{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .manh{ min-height:48px; padding:8px 14px; border-radius:12px; border:1.5px solid var(--vang); background:transparent; color:var(--vang); font-weight:700; font-size:18px; font-family:inherit; cursor:pointer; }
+  .manh.dat{ background:rgba(255,212,94,.15); }
+  .loa{ display:inline-flex; align-items:center; gap:6px; min-height:48px; padding:8px 16px; border-radius:999px; border:1px solid var(--vien); background:#0d1f14; color:var(--chu); font-weight:600; font-size:17px; font-family:inherit; cursor:pointer; }
+  .loa.nho{ min-height:40px; padding:4px 10px; }
+  .ht{ background:#0d1f14; border:1px solid var(--vien); border-radius:16px; padding:14px; margin:10px 0; }
+  .ht-ng{ display:flex; gap:10px; margin:6px 0 10px; }
+  .ng{ flex:1; text-align:center; padding:10px; border-radius:12px; border:1.5px solid #3c6b4c; font-weight:800; color:var(--mo); transition:all .15s; }
+  .ng.sang{ background:var(--vang); color:#10240f; border-color:var(--vang); transform:scale(1.04); }
+  .ht-loi{ margin-top:10px; }
+  .ht-dong{ padding:8px 6px; border-radius:10px; font-size:18px; }
+  .ht-dong.sang{ background:rgba(255,212,94,.15); }
+  .vi{ color:var(--mo); font-size:15.5px; }
+  .muc{ display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--vien); }
+  .muc .en{ font-size:21px; font-weight:800; }
+  .nho-nhanh{ border-color:rgba(255,212,94,.55); }
+  .khung{ font-size:19px; font-weight:700; color:var(--vang); }
+  .doc{ font-size:19px; }
+  .ticks{ margin:8px 0; }
+  .tick{ display:flex; align-items:center; gap:10px; min-height:48px; font-size:18px; cursor:pointer; }
+  .tick input{ width:26px; height:26px; }
+  .go{ width:100%; font-size:18px; font-family:inherit; padding:10px; border-radius:12px; border:1.5px solid #3c6b4c; background:#0b1c12; color:var(--chu); margin:8px 0; }
+  .cai .nut{ margin:4px 0; }
+</style>
+</head><body>
+<div id="th"><p class="sub">Đang mở gói tự học…</p></div>
+<noscript><p style="text-align:center">Trang này cần bật JavaScript.</p></noscript>
+<script src="/tu-hoc.js" defer></script>
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+</body></html>

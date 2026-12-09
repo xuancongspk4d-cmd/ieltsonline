@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<!-- ==VA-LUYENPA-25-11== trang LUYỆN THÊM PHÁT ÂM ở nhà (bản nhẹ) — 22 cặp âm «nghe rồi chọn từ» + đuôi -s/-es · -ed «nghe rồi chọn cách đọc đuôi» (VA-LUYENDUOI-25-11) — sinh bằng sinh_luyengia.py từ luyen_pa_trang.html + site/tu-cau.json (đừng sửa tay site/luyen-pa.html).
+     Thầy 25/11: «Phần Phát âm chưa có bài luyện thêm riêng … Soạn thêm nhé.» /luyen-pa.html?cap=ai-oi&ma=<mã 6> (hoặc &xem=<mã xem>) · mỗi lượt tối đa 10 cặp từ RÚT NGẪU NHIÊN
+     trong các cặp từ của buổi (A · C · Game, bỏ trùng: 5–15 cặp) · tiếng có sẵn audio.thaycong.com/us_<từ>.mp3 (không sinh tiếng mới) · nộp mp_nop nhãn EX-PA-<CẶP> (không lẫn vào thống kê PA-…). -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>🎧 Luyện thêm phát âm · Thầy Công</title>
+<style>
+:root{--nen:#0f1b2d;--the:#16263d;--vang:#f8c95c;--xanh:#4fdd80;--do:#ff8a80;--chu:#f4efe4}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+.boc{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px;margin:4px 0 0;color:var(--vang)}.phu{opacity:.8;font-size:14px;margin-bottom:8px}
+.ai{font-size:14px;opacity:.85;margin:6px 0 10px}
+.cau{background:var(--the);border:1.5px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;margin:10px 0}
+.cau .so{font-weight:800;color:var(--vang);margin-right:6px}.cau .de{font-weight:600}
+.chon{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chon button{font:inherit;font-weight:700;padding:9px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:var(--chu);cursor:pointer}
+.nghe{font:inherit;font-weight:800;padding:8px 14px;border-radius:999px;border:0;background:#2d8cff;color:#fff;cursor:pointer;margin-top:8px}
+.chon button.on{background:var(--vang);color:#2a1d00;border-color:var(--vang)}
+input.go{font:inherit;width:100%;margin-top:8px;padding:9px 12px;border-radius:10px;border:2px solid rgba(248,201,92,.6);background:#0a1422;color:#fff}
+.cau.dung{border-color:var(--xanh)}.cau.sai{border-color:var(--do)}
+.vi{font-size:14px;margin-top:6px}.cau.dung .vi{color:var(--xanh)}.cau.sai .vi{color:#ffc2bb}
+.nut{display:block;width:100%;margin-top:14px;font:800 17px system-ui,sans-serif;padding:13px;border:0;border-radius:12px;background:var(--vang);color:#2a1d00;cursor:pointer}
+.nut.phu2{background:transparent;color:var(--vang);border:1.5px solid var(--vang)}
+.kq{text-align:center;font-size:20px;font-weight:800;margin:14px 0 4px}
+.ghi{font-size:13px;opacity:.7;text-align:center;margin-top:8px}
+a{color:var(--vang)}
+</style>
+</head><body><div class="boc">
+<h1 id="tieuDe">🎧 Luyện thêm phát âm</h1>
+<div class="phu" id="chuDe"></div>
+<div class="ai" id="ai">Đang mở…</div>
+<div id="ds"></div>
+<button class="nut" id="nop" type="button" hidden>✓ Chấm bài</button>
+<div class="kq" id="kq"></div>
+<button class="nut phu2" id="lai" type="button" hidden>🔁 Làm lại câu sai</button>
+<div class="ghi" id="ghi"></div>
+</div>
+<script>
+/* ==VA-LUYENPA-25-11== */
+(function(){
+  var DATA = {"cap": {"aa-uh": [["cut", "cart"], ["hut", "heart"], ["calm", "come"], ["duck", "dark"], ["barn", "bun"], ["march", "much"], ["lark", "luck"], ["harsh", "hush"], ["harm", "hum"]], "ai-oi": [["buy", "boy"], ["toy", "tie"], ["foil", "file"], ["noise", "nice"], ["spoil", "smile"], ["vice", "voice"], ["pint", "point"], ["bile", "boil"], ["tile", "toil"], ["ally", "alloy"], ["buys", "boys"], ["ties", "toys"]], "au-ou": [["no", "now"], ["town", "tone"], ["load", "loud"], ["house", "hose"], ["coach", "couch"], ["found", "phoned"], ["clone", "clown"], ["gout", "goat"], ["drown", "drone"], ["fowl", "foal"], ["bout", "boat"], ["cowed", "code"]], "aw-o": [["short", "shot"], ["spot", "sport"], ["port", "pot"], ["wok", "walk"], ["corn", "con"], ["fox", "fork"], ["cod", "cord"], ["caught", "cot"], ["dawn", "don"], ["stalk", "stock"], ["sort", "sot"]], "ch-j": [["cheap", "jeep"], ["jerry", "cherry"], ["jill", "chill"], ["chain", "jane"], ["joke", "choke"], ["batch", "badge"], ["chunk", "junk"], ["etch", "edge"], ["rich", "ridge"], ["lunch", "lunge"], ["cheer", "jeer"]], "e-ae": [["bed", "bad"], ["pan", "pen"], ["man", "men"], ["sad", "said"], ["bet", "bat"], ["send", "sand"], ["sat", "set"], ["head", "had"], ["lend", "land"], ["ten", "tan"], ["met", "mat"]], "ei-ai": [["day", "die"], ["lane", "line"], ["rate", "right"], ["fail", "file"], ["mine", "main"], ["pain", "pine"], ["white", "wait"], ["late", "light"], ["say", "sigh"], ["tame", "time"]], "ei-e": [["pen", "pain"], ["let", "late"], ["wait", "wet"], ["test", "taste"], ["gate", "get"], ["bait", "bet"], ["tested", "tasted"], ["sale", "sell"], ["tale", "tell"], ["main", "men"], ["paper", "pepper"], ["raid", "red"]], "er-uh": [["bud", "bird"], ["gull", "girl"], ["shut", "shirt"], ["hurt", "hut"], ["bun", "burn"], ["bust", "burst"], ["third", "thud"], ["turn", "ton"], ["curt", "cut"], ["curl", "cull"]], "f-v": [["fan", "van"], ["vine", "fine"], ["vast", "fast"], ["ferry", "very"], ["few", "view"], ["fault", "vault"], ["leaf", "leave"], ["proof", "prove"], ["safe", "save"], ["half", "have"], ["fear", "veer"]], "ia-ea": [["hair", "here"], ["deer", "dare"], ["cheer", "chair"], ["mare", "mere"], ["fear", "fair"], ["ear", "air"], ["beer", "bear"], ["peer", "pair"], ["steer", "stair"], ["dear", "dare"], ["pier", "pear"], ["really", "rarely"]], "ii-i": [["ship", "sheep"], ["feel", "fill"], ["seat", "sit"], ["dip", "deep"], ["bin", "bean"], ["hit", "heat"], ["live", "leave"], ["green", "grin"], ["cheap", "chip"], ["peak", "pick"]], "k-g": [["coat", "goat"], ["gap", "cap"], ["gum", "come"], ["girl", "curl"], ["bag", "back"], ["glass", "class"], ["guard", "card"], ["clue", "glue"], ["cold", "gold"], ["cave", "gave"]], "oi-au": [["fowl", "foil"], ["oil", "owl"], ["boy", "bough"], ["toil", "towel"], ["coy", "cow"]], "ou-aw": [["ball", "bowl"], ["call", "coal"], ["law", "low"], ["bald", "bold"], ["bought", "boat"], ["cord", "code"], ["hall", "hole"], ["coat", "court"], ["pose", "pause"], ["woke", "walk"], ["so", "saw"], ["oh", "awe"]], "ou-ua": [["tour", "toe"], ["sure", "show"], ["lure", "low"], ["dour", "dough"], ["moor", "mow"]], "p-b": [["bin", "pin"], ["pig", "big"], ["pack", "back"], ["bat", "pat"], ["pea", "bee"], ["pear", "bear"], ["pull", "bull"], ["lap", "lab"], ["lamp", "lamb"], ["park", "bark"]], "s-sh": [["sea", "she"], ["sip", "ship"], ["sheet", "seat"], ["shame", "same"], ["shave", "save"], ["sock", "shock"], ["mess", "mesh"], ["self", "shelf"], ["sign", "shine"], ["sort", "short"]], "t-d": [["two", "do"], ["den", "ten"], ["dime", "time"], ["down", "town"], ["dough", "toe"], ["drain", "train"], ["try", "dry"], ["hat", "had"], ["bat", "bad"], ["tie", "die"]], "th-dh": [["tree", "three"], ["sink", "think"], ["sick", "thick"], ["tank", "thank"], ["tin", "thin"], ["path", "pass"], ["mouth", "mouse"], ["breath", "breathe"], ["day", "they"], ["den", "then"]], "uu-u": [["pool", "pull"], ["fool", "full"], ["luke", "look"], ["food", "foot"], ["book", "boot"], ["cook", "cool"]], "z-zh": [["sip", "zip"], ["sue", "zoo"], ["price", "prize"], ["eyes", "ice"], ["buzz", "bus"], ["peas", "peace"], ["pleasure", "pressure"], ["mission", "vision"], ["place", "plays"], ["rice", "rise"], ["police", "please"]]}, "duoi": {"s-es": {"ten": "Đuôi -s / -es", "nhan": ["/s/", "/z/", "/ɪz/"], "vi": ["Sau âm /p, t, k, f, θ/, đuôi -s đọc /s/.", "Sau nguyên âm hoặc âm hữu thanh khác (trừ nhóm /ɪz/), đuôi -s đọc /z/.", "Sau âm /s, z, ʃ, ʒ, tʃ, dʒ/, đuôi -s/-es đọc /ɪz/."], "tu": [["cats", 0], ["books", 0], ["cups", 0], ["laughs", 0], ["months", 0], ["maps", 0], ["desks", 0], ["chips", 0], ["dogs", 1], ["bags", 1], ["pens", 1], ["plays", 1], ["trees", 1], ["beds", 1], ["rooms", 1], ["toys", 1], ["buses", 2], ["watches", 2], ["boxes", 2], ["roses", 2], ["washes", 2], ["dishes", 2]]}, "ed": {"ten": "Đuôi -ed", "nhan": ["/t/", "/d/", "/ɪd/"], "vi": ["Sau âm /p, k, f, s, ʃ, tʃ, θ/, đuôi -ed đọc /t/.", "Sau nguyên âm hoặc âm hữu thanh khác (trừ /d/), đuôi -ed đọc /d/.", "Sau âm /t, d/, đuôi -ed đọc /ɪd/."], "tu": [["walked", 0], ["watched", 0], ["helped", 0], ["washed", 0], ["stopped", 0], ["finished", 0], ["asked", 0], ["liked", 0], ["played", 1], ["opened", 1], ["cleaned", 1], ["called", 1], ["lived", 1], ["moved", 1], ["closed", 1], ["arrived", 1], ["wanted", 2], ["needed", 2], ["visited", 2], ["started", 2], ["planted", 2]]}}, "ten": {"aa-uh": "/ɑː/ – /ʌ/", "ai-oi": "/aɪ/ – /ɔɪ/", "au-ou": "/aʊ/ – /əʊ/", "aw-o": "/ɔː/ – /ɒ/", "ch-j": "/tʃ/ – /dʒ/", "e-ae": "/e/ – /æ/", "ei-ai": "/eɪ/ – /aɪ/", "ei-e": "/eɪ/ – /e/", "er-uh": "/ɜː/ – /ə/", "f-v": "/f/ – /v/", "ia-ea": "/ɪə/ – /eə/", "ii-i": "/iː/ – /ɪ/", "k-g": "/k/ – /g/", "oi-au": "/ɔɪ/ – /aʊ/", "ou-aw": "/əʊ/ – /ɔː/", "ou-ua": "/əʊ/ – /ʊə/", "p-b": "/p/ – /b/", "s-sh": "/s/ – /ʃ/", "t-d": "/t/ – /d/", "th-dh": "/θ/ – /ð/", "uu-u": "/uː/ – /ʊ/", "z-zh": "/z/ – /ʒ/"}};
+  var SBU = 'https://cshembjlifvknhsmucdz.supabase.co', SK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk', AU = 'https://audio.thaycong.com/';
+  var D = document, q = new URLSearchParams(location.search), $ = function(i){ return D.getElementById(i); };
+  var cap = String(q.get('cap') || '').toLowerCase().replace(/[^a-z-]/g, ''), P = DATA.cap[cap], DU = (DATA.duoi || {})[cap];   /* ==VA-LUYENDUOI-25-11== đuôi -s/-es · -ed: nghe từ → chọn cách đọc đuôi */
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function slug(t){ return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''); }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function ss(k, v){ try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function rpc(t, b){ return fetch(SBU + '/rest/v1/rpc/' + t, { method: 'POST', headers: { apikey: SK, Authorization: 'Bearer ' + SK, 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) })
+    .then(function(r){ return r.json()['catch'](function(){ return null; }).then(function(j){ return { st: r.status, j: j }; }); }); }
+  if (!P && !DU){ $('ai').innerHTML = 'Không thấy bài này. <a href="/tien-bo">Về trang tiến bộ</a>'; return; }
+  var tenCap = cap.split('-').join(' · ');
+  $('chuDe').textContent = DU ? DU.ten + ' · nghe rồi chọn cách đọc đuôi' : ((DATA.ten || {})[cap] ? 'Âm ' + DATA.ten[cap] : 'Cặp âm ' + tenCap) + ' · nghe rồi chọn từ đúng';   /* ==VA-GEMTHUVAI-25-11== ④ ký hiệu thật */
+  /* ── vào lớp (như trang luyện ngữ pháp) ── */
+  var MA = '', TEN = '';
+  function sach(m){ return String(m || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
+  function kiem(m){ m = sach(m); if (m.length !== 6) return Promise.resolve(false);
+    return rpc('mp_vao', { p_ma: m }).then(function(r){ if (r.st === 200 && r.j && r.j.hs){ MA = m; TEN = r.j.ten || ''; ss('gia:ma', m); ls('mpstu:ma', m); return true; } return false; }, function(){ return false; }); }
+  function tim(){ var x = String(q.get('xem') || '').trim(), m6 = sach(q.get('ma') || '');
+    if (m6.length === 6) return kiem(m6);
+    if (x.length >= 16) return rpc('gia_ma_tu_xem', { p_xem: x }).then(function(r){ return r.j && r.j.ma ? kiem(r.j.ma) : false; }, function(){ return false; });
+    var m = sach(ss('gia:ma') || ls('mpstu:ma') || ''); return m.length === 6 ? kiem(m) : Promise.resolve(false); }
+  /* ── rút 10 cặp, mỗi cặp một từ đích ngẫu nhiên ── */
+  var B = [], CH = {}, xong = false, A = null;
+  function tron(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rut(){ if (DU){ B = tron(DU.tu.slice()).slice(0, Math.min(10, DU.tu.length)).map(function(x){ return { chon: DU.nhan.slice(), dap: x[1], dich: x[0], duoi: true }; }); return; }
+    var ds = P.slice(); for (var i = ds.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = ds[i]; ds[i] = ds[j]; ds[j] = t; }
+    B = ds.slice(0, Math.min(10, ds.length)).map(function(p){ var d = Math.random() < .5 ? 0 : 1; return { chon: Math.random() < .5 ? [p[0], p[1]] : [p[1], p[0]], dich: p[d] }; });
+    B.forEach(function(c){ c.dap = c.chon.indexOf(c.dich); }); }
+  function phat(w, nut){ var cu = nut && nut.textContent;   /* ==VA-THUVAI-25-11== ⑤ báo đang phát / lỗi */
+    function bao(t){ if (nut) nut.textContent = t; }
+    try { if (A) A.pause(); A = new Audio(AU + 'us_' + slug(w) + '.mp3');
+      bao('🔊 Đang phát');   /* ==VA-THUVAI2-25-11== hiện ngay lúc bấm (tiếng cặp âm chỉ 0,6 s) */
+      A.onplaying = function(){ bao('🔊 Đang phát'); }; A.onended = function(){ setTimeout(function(){ if (nut && nut.textContent === '🔊 Đang phát') bao(cu); }, 800); }; A.onerror = function(){ bao('Chưa phát được — bấm lại'); };
+      A.play()['catch'](function(){ bao('Chưa phát được — bấm lại'); }); } catch (e) { bao('Chưa phát được — bấm lại'); } }
+  function ve(){
+    CH = {}; xong = false;
+    $('ds').innerHTML = B.map(function(c, i){
+      return '<div class="cau" data-i="' + i + '"><span class="so">' + (i + 1) + '.</span><span class="de">' + (c.duoi ? 'Đuôi của từ này đọc là…' : 'Nghe rồi chọn từ em nghe được') + '</span>'
+        + '<div><button type="button" class="nghe" data-nghe="' + i + '">▶ Nghe</button>' + (c.duoi ? ' <b style="font-size:20px;margin-left:8px">' + esc(c.dich) + '</b>' : '') + '</div>'
+        + '<div class="chon">' + c.chon.map(function(o, k){ return '<button type="button" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>'
+        + '<div class="vi" hidden></div></div>'; }).join('');
+    $('nop').hidden = false; $('kq').textContent = ''; $('ghi').textContent = ''; $('lai').hidden = true;
+  }
+  D.addEventListener('click', function(e){
+    var n = e.target.closest && e.target.closest('[data-nghe]'); if (n){ phat(B[+n.getAttribute('data-nghe')].dich, n); return; }
+    var w = e.target.closest && e.target.closest('[data-tu]'); if (w){ phat(w.getAttribute('data-tu'), w); return; }
+    var b = e.target.closest && e.target.closest('.chon button'); if (!b || xong) return;
+    var c = b.closest('.cau'), i = +c.getAttribute('data-i'); if (c.classList.contains('dung')) return;
+    [].forEach.call(c.querySelectorAll('.chon button'), function(x){ x.classList.toggle('on', x === b); });
+    CH[i] = +b.getAttribute('data-k');
+  });
+  function cham(){
+    var dung = 0, trong = 0, items = [];
+    B.forEach(function(c, i){
+      var el = D.querySelector('.cau[data-i="' + i + '"]'), a = CH[i], ok = a === c.dap;
+      if (a === undefined) trong++; if (ok) dung++;
+      el.classList.toggle('dung', ok); el.classList.toggle('sai', !ok);
+      var vi = el.querySelector('.vi'); vi.hidden = false;
+      vi.innerHTML = c.duoi ? (ok ? '✓ ' : '✗ Đọc là <b>' + esc(c.chon[c.dap]) + '</b> · ') + esc(DU.vi[c.dap]) + ' <button type="button" class="nghe" data-tu="' + esc(c.dich) + '">▶ ' + esc(c.dich) + '</button>'
+        : (ok ? '✓ ' : '✗ Từ đúng: <b>' + esc(c.dich) + '</b> · ') + 'Nghe lại: ' + c.chon.map(function(w){ return '<button type="button" class="nghe" data-tu="' + esc(w) + '">▶ ' + esc(w) + '</button>'; }).join(' ');
+      items.push({ q: String(i + 1), a: a === undefined ? '' : c.chon[a], dap: c.duoi ? c.dich + ' ' + c.chon[c.dap] : c.dich, ok: ok });
+    });
+    return { dung: dung, trong: trong, items: items };
+  }
+  $('nop').addEventListener('click', function(){
+    var k = cham(); xong = true;
+    $('kq').textContent = 'Đúng ' + k.dung + '/' + B.length + (k.dung === B.length ? ' 🎉' : '');
+    $('nop').hidden = true; $('lai').hidden = false; $('lai').textContent = '🔁 Lượt mới';
+    if (!MA){ $('ghi').innerHTML = 'Đã chấm trên máy. Chưa gửi cho thầy — muốn thầy nhận: mở từ <b>link tiến bộ</b>.'; return; }   /* ==VA-THUVAI-25-11== ④ */
+    $('ghi').textContent = 'Đang gửi bài cho thầy…';
+    rpc('mp_nop', { p_ma: MA, p_dong: { lesson: 'EX-PA-' + cap.toUpperCase(), right_cnt: k.dung, total_cnt: B.length, blank_cnt: k.trong, source: 'luyen', items: k.items } })
+      .then(function(r){ $('ghi').textContent = r.st === 200 && r.j && r.j.ok !== false ? '✓ Thầy đã nhận bài.' : 'Chưa gửi được bài — làm lượt mới rồi nộp lại, hoặc báo thầy.'; },
+            function(){ $('ghi').textContent = 'Mất mạng — nộp lại sau nhé.'; });
+  });
+  $('lai').addEventListener('click', function(){ rut(); ve(); window.scrollTo(0, 0); });
+  rut(); ve();
+  tim().then(function(ok){ if (ok) $('nop').textContent = '📤 Nộp bài'; $('ai').innerHTML = (ok ? 'Chào <b>' + esc(TEN || 'em') + '</b> — ' : '') + (DU ? 'Nghe từ rồi chọn âm cuối.' : 'Bấm ▶ nghe, chọn từ.') + (ok ? '' : ' Muốn thầy nhận bài: mở từ <b>link tiến bộ</b>.'); });
+  window.__luyenPa = { cap: cap, cham: cham, B: function(){ return B; } };
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+</body></html>

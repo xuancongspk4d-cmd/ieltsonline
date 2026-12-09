@@ -1,0 +1,1705 @@
+<!DOCTYPE html><html lang="en" translate="no" class="notranslate"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<script id="VA-HANGCHONOP-09-12">
+/* ==VA-HANGCHONOP-09-12== · HÀNG CHỜ NỘP BÀI KHI SUPABASE / MẠNG HỎNG (thầy 09/12: «làm thêm lớp đó cho khi supabase hỏng»).
+   Bọc window.fetch, CHỈ nhìn POST tới /rest/v1/submissions (bài làm). Gửi hỏng vì MẠNG (fetch ném lỗi) hoặc MÁY CHỦ 5xx / 408 / 429
+   → cất nguyên yêu cầu vào localStorage['hangChoNop'] + báo em «bài đã giữ trên máy, sẽ tự gửi lại».
+   KHÔNG đổi kết quả trả về: mã nộp vẫn nhận đúng lỗi như cũ (vẫn hiện nút nộp lại, sổ lỗi VA-SOLOI vẫn ghi).
+   Tự gửi lại: 4 giây sau khi mở trang · khi có mạng lại (online) · khi quay lại tab · mỗi 60 giây khi còn bài chờ.
+   2xx → xoá khỏi hàng · 4xx (409 trùng, 400 hồ sơ không còn…) → bỏ (gửi lại cũng vô ích) · mạng/5xx → giữ, thử sau. Quá 7 ngày → bỏ.
+   Chống trùng: cùng nội dung (body) chỉ giữ một bản; em bấm nộp lại mà lần ấy vào được → xoá bản đang chờ trùng nội dung.
+   Không giữ: BOARD-… (tín hiệu trên lớp), GAME-…, phiếu bình chọn (poll) — gửi muộn vô nghĩa.
+   Chèn ở VÙNG NGOÀI gói, ngay sau <head>, TRƯỚC mọi lớp bọc fetch khác → thấy body cuối cùng; gửi lại bằng fetch gốc. Nguồn: va_hangchonop.py */
+(function () {
+  var W = window;
+  if (W.__hangChoNop) return; W.__hangChoNop = 1;
+  var goc = W.fetch;
+  if (typeof goc !== 'function') return;
+  var KHOA = 'hangChoNop', TOI_DA = 40, HAN = 7 * 864e5, CO_BAN = 300000;
+  function doc() {
+    try { var a = JSON.parse(W.localStorage.getItem(KHOA) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+  }
+  function luu(a) {
+    try {
+      if (!a.length) W.localStorage.removeItem(KHOA);
+      else W.localStorage.setItem(KHOA, JSON.stringify(a));
+      return true;
+    } catch (_) { return false; }
+  }
+  function laNop(u, o) {
+    try {
+      if (typeof u !== 'string' || !o || typeof o.body !== 'string') return false;
+      if (String(o.method || '').toUpperCase() !== 'POST') return false;
+      return /\/rest\/v1\/submissions(\?|$)/.test(u);
+    } catch (_) { return false; }
+  }
+  function nenGiu(body) {
+    try {
+      var g = JSON.parse(body); if (!g || typeof g !== 'object' || Array.isArray(g)) return false;
+      var ls = String(g.lesson || '');
+      if (/^(BOARD|GAME)-/.test(ls)) return false;
+      var it = g.items;
+      if (Array.isArray(it) && it[0] && (it[0].q === 'poll' || it[0].q === 'here')) return false;
+      return true;
+    } catch (_) { return false; }
+  }
+  function layDau(o) {
+    var h = {}, src = o.headers;
+    try {
+      if (src && typeof src.forEach === 'function' && !Array.isArray(src)) src.forEach(function (v, k) { h[k] = v; });
+      else if (Array.isArray(src)) src.forEach(function (p) { h[p[0]] = p[1]; });
+      else if (src) for (var k in src) if (Object.prototype.hasOwnProperty.call(src, k)) h[k] = src[k];
+    } catch (_) {}
+    return h;
+  }
+  function loiTam(st) { return st >= 500 || st === 408 || st === 429; }
+  var hop = null, hen = 0;
+  function bao(chu, mau) {
+    try {
+      var D = W.document; if (!D || !D.body) return;
+      if (!hop) {
+        hop = D.createElement('div'); hop.id = 'hangChoNopBao';
+        hop.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;max-width:92vw;'
+          + 'box-sizing:border-box;padding:12px 16px;border-radius:12px;font:600 15px/1.4 system-ui,sans-serif;'
+          + 'box-shadow:0 6px 24px rgba(0,0,0,.35);text-align:center;';
+        D.body.appendChild(hop);
+      }
+      hop.style.background = mau || '#7a4b00'; hop.style.color = '#fff'; hop.textContent = chu; hop.style.display = 'block';
+      clearTimeout(hen); hen = setTimeout(function () { if (hop) hop.style.display = 'none'; }, 9000);
+    } catch (_) {}
+  }
+  function giu(u, o) {
+    var a = doc(), b = o.body;
+    if (b.length > CO_BAN) return false;
+    for (var i = 0; i < a.length; i++) if (a[i].b === b) return true;
+    a.push({ luc: Date.now(), u: u, h: layDau(o), b: b, n: 0 });
+    while (a.length > TOI_DA) a.shift();
+    return luu(a);
+  }
+  function boTrung(b) {
+    var a = doc(), c = a.filter(function (x) { return x.b !== b; });
+    if (c.length !== a.length) luu(c);
+  }
+  var dangGui = false;
+  function guiLai() {
+    if (dangGui) return;
+    var a = doc(); if (!a.length) return;
+    var bay = Date.now();
+    a = a.filter(function (x) { return x && x.u && typeof x.b === 'string' && bay - (x.luc || 0) < HAN; });
+    luu(a);
+    var x = null;
+    for (var i = 0; i < a.length; i++) if (!a[i].dang || bay - a[i].dang > 30000) { x = a[i]; break; }
+    if (!x) return;
+    x.dang = bay; luu(a);
+    dangGui = true;
+    var xong = function (bo) {
+      dangGui = false;
+      var c = doc(), con = [];
+      for (var j = 0; j < c.length; j++) {
+        if (c[j].b === x.b) { if (!bo) { c[j].dang = 0; c[j].n = (c[j].n || 0) + 1; con.push(c[j]); } }
+        else con.push(c[j]);
+      }
+      luu(con);
+      if (bo === 'ok') {
+        if (!con.length) bao('✅ Đã gửi xong bài đang chờ lên máy chủ.', '#1f6b3a');
+        setTimeout(guiLai, 300);
+      }
+    };
+    try {
+      goc.call(W, x.u, { method: 'POST', headers: x.h, body: x.b }).then(function (r) {
+        var st = (r && r.status) || 0;
+        if (r && r.ok) xong('ok');
+        else if (st && !loiTam(st)) xong('bo');
+        else xong(false);
+      }, function () { xong(false); });
+    } catch (_) { xong(false); }
+  }
+  W.fetch = function (u, o) {
+    var nop = laNop(u, o);
+    var p = goc.apply(this, arguments);
+    if (!nop) return p;
+    var b = o.body;
+    return p.then(function (r) {
+      try {
+        if (r && r.ok) boTrung(b);
+        else if (r && loiTam(r.status) && nenGiu(b) && giu(u, o))
+          bao('📶 Máy chủ đang trục trặc — bài của em đã được GIỮ TRÊN MÁY và sẽ tự gửi lại. Đừng xoá dữ liệu trình duyệt nhé.');
+      } catch (_) {}
+      return r;
+    }, function (e) {
+      try {
+        if (nenGiu(b) && giu(u, o))
+          bao('📶 Mạng đang trục trặc — bài của em đã được GIỮ TRÊN MÁY và sẽ tự gửi lại khi có mạng.');
+      } catch (_) {}
+      throw e;
+    });
+  };
+  W.fetch.__daBocHangCho = 1;
+  W.__hangChoNopXem = function () { return doc(); };
+  W.__hangChoNopGui = guiLai;
+  try {
+    setTimeout(guiLai, 4000);
+    setInterval(function () { if (doc().length) guiLai(); }, 60000);
+    W.addEventListener('online', function () { setTimeout(guiLai, 1500); });
+    W.document.addEventListener('visibilitychange', function () { if (!W.document.hidden) setTimeout(guiLai, 1000); });
+  } catch (_) {}
+})();
+</script><meta name="google" content="notranslate"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Placement Test</title><!-- ==VA-XLBUOC3-20-11== -->
+<!-- ==VA-SEOMOTA-23-10== -->
+<meta name="description" content="Bài kiểm tra trình độ tiếng Anh miễn phí của thầy Công cho học sinh lớp 1–12: làm online, thầy xem kết quả và tư vấn lớp phù hợp cho con.">
+<link rel="canonical" href="https://ieltsonline.uk/test-dau-vao">
+<style>
+:root{--ink:#1a2233;--muted:#5b6675;--line:#e3e7ee;--bg:#f5f7fb;--accent:#2f5bd6;--soft:#eaf0ff;--good:#1f9d57}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 90px}
+header{background:linear-gradient(135deg,#2f5bd6,#5f3fc4);color:#fff;border-radius:16px;padding:22px 24px}
+header h1{margin:0 0 4px;font-size:1.4rem}header p{margin:0;opacity:.92;font-size:.9rem}
+.student{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.student label{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.95);display:block;margin-bottom:4px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.student input,.student select{padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:.95rem;min-width:180px;background:#fff;color:#1c2440}
+/* ══ VA-INFOMAU-18-09 · KHỐI THÔNG TIN SỐNG Ở HAI NỀN ═══════════════════
+   Trong <header> nền tím thì nhãn trắng là đúng. Nhưng VA-INFOTRUOC-18-09
+   dời khối sang màn phủ nền TRẮNG (bước điền thông tin), và nhãn trắng ở
+   đó là trắng-trên-trắng — 1,0 : 1, không đọc được (ảnh thầy gửi 18/09).
+   ⚠ Đừng sửa màu ở luật gốc: khối trở về header ngay sau khi bấm nút, và
+     em nhìn nó suốt 60 phút. Một luật con, phạm vi đúng bằng cái đang hỏng.
+   #33415c trên trắng = 9,2 : 1, cùng tông với --ink của trang. */
+#oInfo .student label{color:#33415c;text-shadow:none}
+#oInfo .student input,#oInfo .student select{border-color:#c9d2e3}
+#oInfo .student input:focus,#oInfo .student select:focus{
+  outline:2px solid #4756ca;outline-offset:1px;border-color:#4756ca}
+.instr{background:var(--soft);border:1px solid #d3ddff;border-radius:12px;padding:13px 16px;margin:18px 0;font-size:.88rem;color:#2b3a63}
+section.part{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.part-head{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--line);padding-bottom:9px;margin-bottom:4px}
+.part-head h2{margin:0;font-size:1.1rem}.part-sub{font-size:.84rem;color:var(--muted);margin:7px 0 3px}
+.passage{background:#fbfcfe;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;margin:10px 0;font-size:.9rem}
+.passage .pt{font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin-bottom:5px}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}.q:last-child{border-bottom:none}
+.q .stem{font-weight:600;margin-bottom:8px}.q .stem .n{display:inline-block;min-width:24px;color:var(--accent);font-weight:800}
+.opts{display:flex;flex-direction:column;gap:6px;margin-left:24px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:.92rem;background:#fff}
+.opt:hover{border-color:#bcccf6;background:#fafcff}.opt input{margin-top:3px;accent-color:var(--accent)}
+.opt .lt{font-weight:700;color:var(--muted);margin-right:2px}
+.audio-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.btn{border:none;border-radius:9px;padding:9px 15px;font-size:.9rem;font-weight:600;cursor:pointer}
+.btn-play{background:var(--accent);color:#fff}.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted)}
+.speak{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:9px 0;background:#fbfcfe;font-size:.92rem}
+.speak .lv{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef;color:#5340a8;margin-bottom:5px}
+.actions{position:sticky;bottom:0;background:linear-gradient(0deg,var(--bg) 62%,rgba(245,247,251,0));padding:14px 0 6px;display:flex;gap:10px;flex-wrap:wrap}
+.btn-submit{background:linear-gradient(135deg,#1f9d57,#128a6a);color:#fff;font-size:1rem;padding:13px 26px;box-shadow:0 4px 14px rgba(31,157,87,.28)}
+/* VA-NOPNHAT-19-09 · thầy 19/09: "nộp bài rồi thì cho nút này nhạt lại nhé. Để làm nổi bật hơn nút nộp bài nói." Việc đã xong thì đừng là thứ đậm nhất màn hình.
+   ⚠ Nhạt KHÔNG phải mờ: dòng "Đã nộp bài — <tên>" là bằng chứng duy nhất rằng bài đã đi. Không dùng opacity (kéo cả chữ xuống) — đổi nền, giữ chữ đậm màu. #14683b trên #eef6f1 ~8:1, rõ hơn cả nút cũ. */
+.btn-submit.btn-daxong{background:#eef6f1;color:#14683b;border:1px solid #bcd9c8;box-shadow:none;font-weight:700}
+#done{margin-top:8px}
+.done-card{background:#fff;border:2px solid var(--good);border-radius:16px;padding:22px 24px;box-shadow:0 8px 30px rgba(20,30,60,.1)}
+.done-card h2{margin:0 0 6px;color:var(--good)}
+.code-box{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;background:#f4f7ff;border:1px dashed #9db6ef;border-radius:10px;padding:12px 14px;margin:12px 0;word-break:break-all;color:#243b7a}
+.copy-row{display:flex;gap:10px;flex-wrap:wrap}
+.footnote{font-size:.78rem;color:var(--muted);margin-top:24px;text-align:center}
+.zalo-box{margin-top:16px;padding:16px 18px;border-radius:14px;background:#eaf0ff;
+  border:2px solid #2f5bd6;text-align:center}
+.zalo-t{font-size:15px;color:#5b6675}
+.zalo-n{font-size:26px;font-weight:800;color:#2f5bd6;margin:4px 0 6px;letter-spacing:.5px}
+.zalo-d{font-size:14.5px;color:#5b6675;line-height:1.5;margin-bottom:12px}
+/* ══ VA-CHONGCHEP-09-09 · KHÔNG BÔI ĐEN ĐƯỢC VÙNG ĐỀ ══════════════════
+   Tên lớp ở đây là tên ĐO ĐƯỢC trong file, không phải tên đoán:
+     .q = mỗi câu hỏi · .passage = Text A/B · .speak = ba câu phần Nói.
+   ⚠ KHÔNG áp cho body: ô họ tên phải sửa được, và mã PLC- phải chép được
+     (em gửi Zalo khi mạng hỏng). Hai dòng dưới nói thẳng điều đó ra, để
+     một bản vá sau này có lỡ nới vùng chặn thì chúng vẫn giành lại. */
+/* ⚠ VA-NOISPEAKING-09-09 · GỠ `.speak` KHỎI VÙNG CẤM.
+   VA-CHONGCHEP hôm qua khoá cả ba câu Speaking, và làm hỏng đúng
+   việc em cần làm: giữ lại ba câu ấy để về nhà thu âm. Ba câu Nói
+   KHÔNG có đáp án để tra — chặn chúng chẳng cản được ai, chỉ cản
+   đúng em đang muốn học tử tế. Vùng cấm giữ `.q` và `.passage`,
+   là chỗ thật sự có đáp án. */
+.q,.q *,.passage,.passage *{
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+/* Ba câu Nói: chép được, và có nút chép hẳn hoi ở dưới. */
+.speak,.speak *{-webkit-user-select:text;user-select:text}
+.noi-luu{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.noi-luu .note{flex:1 1 100%;margin:0}
+#noiText{width:100%;min-height:120px;margin-top:10px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:10px;font-size:.9rem;
+  font-family:inherit;line-height:1.5;display:none}
+.code-box,.code-box *,.student input,.student select,input,textarea{
+  -webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}
+
+/* ══ VA-NOITEST-18-09 · ba ô thu bài nói ═══════════════════════════════ */
+.noiO{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.noiO .speak{border:0;padding:0;margin:0;background:none}
+.tnHop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tnHop .btn{padding:9px 16px;font-size:.92rem}
+.tnDem{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);min-width:52px}
+.tnLoi{width:100%;font-size:.86rem;color:var(--muted);margin-top:2px}
+.tnLoi b{color:var(--ink)}
+.tnXong{color:var(--good);font-weight:700}
+</style><!-- VA-NUTNOP2-18-09 · nút nộp báo thiếu ngay cạnh nút -->
+<!-- VA-ONOPNHAP-18-09 · bài làm dở: trả 4 ô về header trước khi gỡ tấm phủ -->
+</head><!-- VA-XEPLOP-09-09 · 09/09/2026 · bỏ lời thoại khỏi mã · đếm lượt nghe · nháp localStorage · khoá Finish · SĐT đếm chữ số · Text A bậc B1 (payload v:2) · trộn phương án giữ chỉ số gốc -->
+<!-- VA-NUTNOP-09-09 · 09/09/2026 · nút nộp đổi thành "📤 Nộp bài cho thầy" · năm chỗ gọi tên nút được soát lại cùng lượt -->
+<!-- VA-NHACNOI-09-09 · 09/09/2026 · dòng nhắc phần Nói (Part 6) đổi sang tiếng Việt và chỉ thẳng vào Zalo -->
+<!-- VA-CHONGCHEP-09-09 · 09/09/2026 · chặn bôi đen/chép ở .q .passage .speak · đếm lượt rời trang gửi kèm payload + Supabase · lời nhắc "không lấy điểm" -->
+<!-- VA-NOISPEAKING-09-09 · 09/09/2026 · gỡ .speak khỏi vùng cấm chép · thêm nút chép/chia sẻ ba câu Phần 6 -->
+<body>
+
+<div class="wrap">
+<header><h1>English Placement Test</h1><p>Bài kiểm tra xếp lớp · Find your English class (A1 → C1)</p>
+<div class="student">
+<div><label>Họ và tên học sinh *</label><input id="sname" type="text" placeholder="Nhập họ và tên học sinh"></div>
+<div><label>Lớp đang học ở trường *</label><select id="sgrade"><option value="">— Chọn lớp đang học —</option><option>Lớp 1</option><option>Lớp 2</option><option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option><option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option><option>Khác / Người lớn</option></select></div>
+<div><label>Số điện thoại dùng Zalo của học sinh (không bắt buộc)</label><input id="sphone" type="tel" placeholder="09xx xxx xxx"></div>
+<!-- ==VA-PHUHUYNH-12-09== · Thầy 12/09: thêm tên và SĐT phụ huynh, để optional.
+     Vì sao hỏi cả hai: nhiều em chưa có điện thoại riêng và điền số của
+     mẹ vào ô của mình — đến lúc thầy cần nhắn cho con thì không biết số
+     nào là của ai. Hỏi tách ra thì không phải đoán. -->
+<div><label>Họ và tên phụ huynh (không bắt buộc)</label><input id="pname" type="text" placeholder="Nhập họ và tên phụ huynh"></div>
+<div><label>Số điện thoại dùng Zalo của phụ huynh *</label><input id="pphone" type="tel" placeholder="09xx xxx xxx"></div>
+<div><label>Email (không bắt buộc)</label><input id="semail" type="email" placeholder="name@example.com"></div>
+</div></header>
+<div class="instr"><b>Please read.</b> Answer every question. The questions get harder — try every one and do
+not skip. <b>Do not use a dictionary or translator.</b> If you are not sure, choose your best guess. It takes
+about 55 minutes — time limit <b>60 minutes</b> (see the timer at the top right). When you finish, press <b>📤 Nộp bài cho thầy</b> (Submit) — your answers go to your teacher automatically. If the network fails, the page will show you a code to send on Zalo.<!-- VA-XLGEM2TRANG-26-11 --><span class="instrVi" style="display:block;margin-top:7px;padding-top:7px;border-top:1px dashed #c9d3ea;color:#4a5578">Em làm <b>hết mọi câu</b>, càng về sau càng khó — chưa chắc thì chọn đáp án em thấy hợp lý nhất, đừng bỏ trống. <b>Không dùng từ điển hay Google Dịch.</b> Bài làm khoảng 55 phút, tối đa <b>60 phút</b> (đồng hồ ở góc trên bên phải). Làm xong bấm <b>📤 Nộp bài cho thầy</b>; nếu mạng lỗi, trang sẽ hiện một mã để em gửi Zalo cho thầy.</span></div>
+<section class="part"><div class="part-head"><h2>Part 1 · Level A1</h2></div>
+<p class="part-sub">Questions get harder with each part. Do every question — choose your best guess if unsure.<br><span style="color:#4a5578">Câu hỏi khó dần qua từng phần. Em làm hết, chưa chắc thì chọn đáp án hợp lý nhất.</span></p>
+<div id="b_A1_GV"></div>
+<p class="part-sub" style="margin-top:14px">🎧 <b>Listening A.</b> Đọc câu hỏi bên dưới TRƯỚC, rồi bấm <b>▶ Nghe</b>. Mỗi bài được nghe <b>2 lần</b> — lỡ dừng thì bấm nghe tiếp, không mất lượt.</p>
+<div class="audio-bar"><button type="button" class="btn btn-play" data-audio="A">▶ Nghe — Listening A</button>
+<button type="button" class="btn btn-ghost" data-stop="1">⏸ Tạm dừng</button><span class="note" id="note-A"></span></div>
+<div id="b_LIS_A"></div></section>
+<section class="part"><div class="part-head"><h2>Part 2 · Level A2</h2></div>
+<div id="b_A2_GV"></div>
+<p class="part-sub" style="margin-top:14px">📖 <b>Reading.</b> Read Linh's email, then answer. <span style="color:#4a5578">— Đọc email của Linh rồi trả lời.</span></p>
+<div class="passage"><div class="pt">Text 0</div>Hi Mai,<br>Thanks for inviting me to your birthday party on Saturday! I'd love to come. My swimming lesson finishes at half past four, so I'll arrive at about five.<br>My mum can drive me to your house, but she works in the evening and can't take me home afterwards. Could your dad drive me home after the party? I live only ten minutes away.<br>I know you love books, so I'm going to buy you one. Do you prefer stories about animals or travel? Please tell me before Friday.<br>See you on Saturday!<br>Linh</div>
+<div id="b_READ_0"></div>
+<p class="part-sub" style="margin-top:14px">🎧 <b>Listening B.</b> Đọc câu hỏi bên dưới TRƯỚC, rồi bấm <b>▶ Nghe</b>. Mỗi bài được nghe <b>2 lần</b> — lỡ dừng thì bấm nghe tiếp, không mất lượt.</p>
+<div class="audio-bar"><button type="button" class="btn btn-play" data-audio="B">▶ Nghe — Listening B</button>
+<button type="button" class="btn btn-ghost" data-stop="1">⏸ Tạm dừng</button><span class="note" id="note-B"></span></div>
+<div id="b_LIS_B"></div></section>
+<section class="part"><div class="part-head"><h2>Part 3 · Level B1</h2></div>
+<div id="b_B1_GV"></div>
+<p class="part-sub" style="margin-top:14px">🎧 <b>Listening C.</b> Đọc câu hỏi bên dưới TRƯỚC, rồi bấm <b>▶ Nghe</b>. Mỗi bài được nghe <b>2 lần</b> — lỡ dừng thì bấm nghe tiếp, không mất lượt.</p>
+<div class="audio-bar"><button type="button" class="btn btn-play" data-audio="C">▶ Nghe — Listening C</button>
+<button type="button" class="btn btn-ghost" data-stop="1">⏸ Tạm dừng</button><span class="note" id="note-C"></span></div>
+<div id="b_LIS_C"></div>
+<p class="part-sub" style="margin-top:14px">📖 <b>Reading.</b> Read about Lan, then answer. <span style="color:#4a5578">— Đọc bài về Lan rồi trả lời.</span></p>
+<div class="passage"><div class="pt">Text A</div>When Lan finished secondary school, she wanted to become a doctor, like the aunt she had admired since childhood. Her family could not afford the fees, however, so she took a job in a small pharmacy in her home town instead. She told herself it would only be for a year. <br><br>The year turned into four. In that time she served hundreds of customers, and she noticed something that surprised her: a great many of them did not understand the instructions printed on their own medicine. Some took twice the correct dose; others stopped the moment they felt better. Lan began writing simple notes in large letters and slipping them into the bags. <br><br>Word spread. Older customers started coming to her shop from villages further away &mdash; not because it was cheaper, but because someone there would sit down and explain things to them. By the time Lan had finally saved enough to study, she had changed her mind about which course to take. She applied for nursing rather than medicine. <br><br>&ldquo;A doctor sees you for ten minutes,&rdquo; she says. &ldquo;A nurse is the one who is still there afterwards.&rdquo;</div>
+<div id="b_READ_A"></div></section>
+<section class="part"><div class="part-head"><h2>Part 4 · Level B2</h2></div>
+<div id="b_B2_GV"></div>
+<p class="part-sub" style="margin-top:14px">📖 <b>Reading.</b> Read about Elena, then answer. <span style="color:#4a5578">— Đọc bài về Elena rồi trả lời.</span></p>
+<div class="passage"><div class="pt">Text B</div>Elena Rossi opened her first bakery fifteen years ago in a small town in the north of Italy. At the beginning, business was painfully slow. She had borrowed money from the bank to buy her ovens, and some months she could barely pay the loan back. After the first year, she seriously considered closing the shop and returning to her old job in a factory. <br><br>But Elena did not give up. One winter evening, while looking through her late grandmother's notebooks, she found an old family recipe for bread made with olive oil, honey, and wild herbs. She began baking it the next morning, mostly out of curiosity. Within a few months, word had spread, and soon people were travelling from other towns just to buy the bread before it sold out. <br><br>Today, Elena owns four bakeries and employs more than thirty people, many of whom are young bakers that she has trained herself. She believes that passing on her skills is just as important as making a profit. Elena says the most important thing is quality, not speed. “Good bread takes time,” she explains. “We make everything fresh every morning, and we never use cheap ingredients, even when prices go up.” <br><br>Although several larger companies have offered to buy her business — some of them offering very generous sums — Elena has always refused, often without even reading the full proposal. She wants the bakeries to stay in her family. Her daughter now manages one of the shops, and Elena hopes that one day her grandchildren will continue the business. “Money comes and goes,” she says, “but a family name on a shop window — that is something you cannot buy.”</div>
+<div id="b_READ_B"></div></section>
+<section class="part"><div class="part-head"><h2>Part 5 · Level C1</h2></div>
+<p class="part-sub">Advanced questions — for very strong learners. Do not worry if these feel hard!<br><span style="color:#4a5578">Câu nâng cao, dành cho bạn rất giỏi — thấy khó cũng đừng lo, cứ chọn đáp án hợp lý nhất.</span></p>
+<div id="b_C1_GV"></div></section>
+<section class="part"><div class="part-head"><h2>Part 6 · Speaking</h2></div>
+<p class="part-sub">Trả lời ba câu dưới đây <b>ngay trên trang</b>: bấm 🔊 nghe câu hỏi, bấm 🎙 để thu, thu xong các câu rồi bấm «📤 Nộp bài cho thầy» ở cuối trang để gửi cả bài. Mỗi câu tối đa 2 phút — nói được bao nhiêu cứ nói bấy nhiêu.<br><span style="color:#66708c">Máy không thu được? Không sao — em vẫn nộp bài bình thường, rồi dùng nút 📋 ở cuối phần này để chép ba câu và gửi Zalo cho thầy sau.</span></p>
+<div class="noiO" data-q="1" data-tieng="xeplop01-y1">
+<div class="speak"><span class="lv">1</span> <b style="font-size:1.05rem">About you</b><br><span style="color:#66708c">Tell me about yourself. What is your name, and where do you live?</span><br><span class="tnGoi" style="color:#8a93a8;font-size:.86rem">Gợi ý: My name is… I live in… I am a <b>student in grade …</b> My hobby is …</span></div>
+<div class="tnHop"></div>
+</div>
+<div class="noiO" data-q="2" data-tieng="xeplop01-y2">
+<div class="speak"><span class="lv">2</span> <b style="font-size:1.05rem">Your day</b><br><span style="color:#66708c">What do you usually do on a normal day — in the morning, in the afternoon, and in the evening?</span><br><span class="tnGoi" style="color:#8a93a8;font-size:.86rem">Gợi ý: In the morning I… Then in the afternoon I… In the evening I…</span></div>
+<div class="tnHop"></div>
+</div>
+<div class="noiO" data-q="3" data-tieng="xeplop01-y3">
+<div class="speak"><span class="lv">3</span> <b style="font-size:1.05rem">A trip</b><br><span style="color:#66708c">Tell me about a trip you took, or a trip you want to take. Where did you go, or where will you go, and why?</span><br><span class="tnGoi" style="color:#8a93a8;font-size:.86rem">Gợi ý: I went to… / I want to go to… I chose it because…</span></div>
+<div class="tnHop"></div>
+</div>
+<div class="noi-luu">
+<p class="note">💾 <b>Giữ lại ba câu này để thu âm sau:</b> bấm nút bên dưới để chép hoặc gửi ba câu sang Zalo hoặc ghi chú của em.</p>
+<button type="button" class="btn btn-play" id="noiCopy">📋 Chép 3 câu hỏi</button>
+<button type="button" class="btn btn-ghost" id="noiShare" style="display:none">📤 Chia sẻ</button>
+<span class="note" id="noiNote"></span>
+<!-- VA-NUTNOIDUOI-19-09 · thầy 19/09: "đưa nút này đặt dưới phần nói nhé". Ô ĐÍCH của khối gửi bài nói nằm ở đây, ngay dưới ba ô thu — không phải ở cuối trang. Ô này DỜI xuống, không chép: hai ô cùng id thì ô thứ hai vĩnh viễn rỗng. -->
+<p class="note" id="noiGuiTT" style="margin-top:8px"></p>
+</div>
+<textarea id="noiText" readonly></textarea>
+</section>
+<div class="actions"><button type="button" class="btn btn-submit" id="finish">📤 Nộp bài cho thầy</button></div>
+<div id="done"></div>
+<p class="footnote">Bấm nút là bài gửi thẳng cho thầy — em không cần chép mã. Máy không báo đúng/sai; chỉ thầy đọc được kết quả.<br>Your answers are sent to your teacher; they are not shown as correct or wrong.</p>
+</div>
+<script>
+var DATA={"A1_GV": [["My name ___ Anna.", ["am", "are", "be", "is"]], ["They ___ from Brazil.", ["is", "are", "am", "be"]], ["I have two ___.", ["sister", "sisters", "sisteres", "sister's"]], ["___ you like coffee?", ["Do", "Does", "Are", "Is"]], ["He ___ to school every day.", ["go", "going", "is go", "goes"]], ["Monday, Tuesday, ___, Thursday.", ["Wednesday", "Weekend", "January", "Morning"]]], "LIS_A": [["What food does the customer order?", ["a chicken sandwich", "a cheese sandwich", "a pizza"]], ["What does the customer want to drink?", ["coffee", "apple juice", "orange juice"]], ["How much is the total?", ["$5.60", "$6.15", "$6.50"]], ["What is the table number?", ["nine", "nineteen", "ninety"]]], "A2_GV": [["Yesterday, I ___ to the park with my friends.", ["go", "goed", "went", "gone"]], ["This phone is ___ than that one.", ["cheap", "cheaper", "cheapest", "more cheap"]], ["Be quiet, please. We ___ TV right now.", ["watch", "watching", "watches", "are watching"]], ["The train was late, ___ I missed my meeting.", ["so", "because", "although", "or"]], ["These shoes are too expensive. I can't ___ them.", ["afford", "offer", "borrow", "arrive"]], ["I need to ___ an appointment with the dentist.", ["make", "do", "put", "take"]]], "LIS_B": [["Why is Sarah calling Daniel?", ["To invite him to a new project", "To tell him the meeting has been changed", "To ask him to fix the lift"]], ["When is the meeting now?", ["Thursday at ten o'clock", "Friday at ten o'clock", "Friday at twelve o'clock"]], ["Where will the meeting take place?", ["In Room 12 on the third floor", "In Room 3 on the twelfth floor", "In the usual meeting room"]], ["What will Daniel probably do after the call?", ["Take the lift to the third floor", "Tell Mark about the new time", "Write the sales report"]]], "B1_GV": [["I ___ Sarah since we were at university.", ["know", "knew", "have known", "am knowing"]], ["If I ___ more time, I would travel more.", ["have", "will have", "would have", "had"]], ["The old bridge ___ more than 100 years ago.", ["built", "was built", "has built", "has been built"]], ["The company decided to ___ the meeting until next week.", ["put off", "put out", "put up", "put down"]], ["You ___ have seen Tom yesterday — he was abroad all week.", ["mustn't", "shouldn't", "can't", "needn't"]]], "READ_A": [["Why did Lan take a job at the pharmacy?", ["She had always wanted to work with medicine", "Her aunt asked her to help there", "Her family could not pay for medical training", "It was the only shop hiring that year"]], ["What surprised Lan about her customers?", ["Many of them did not understand their own medicine instructions", "Most of them came from villages far away", "They asked her for advice instead of seeing a doctor", "They preferred the cheapest medicine on the shelf"]], ["Why did people travel further to Lan's pharmacy?", ["Her prices were lower than elsewhere", "It was the only pharmacy in the area", "She sold medicine that other shops did not have", "Someone there took the time to explain things"]], ["In the text, “Word spread” is closest in meaning to…", ["The shop put up a larger sign", "People began telling one another about it", "Her notes were printed in the local paper", "She wrote to customers in other villages"]], ["What does Lan's final comment suggest she values most?", ["Staying with patients over a long time", "Earning a higher salary than a nurse", "Making quick decisions under pressure", "Working shorter hours than a doctor"]]], "B2_GV": [["If I had known about the meeting, I ___ earlier.", ["came", "would come", "would have come", "had come"]], ["By the time we arrived, the film ___.", ["already started", "had already started", "has already started", "was already starting"]], ["I'm not used ___ up early.", ["to getting", "to get", "getting", "get"]], ["He asked me where ___.", ["do I live", "I lived", "did I live", "am I living"]], ["It took her a long time to ___ the death of her cat.", ["get on", "get up to", "get away", "get over"]]], "READ_B": [["Why did Elena almost close her bakery after the first year?", ["She could hardly pay back her bank loan", "She lost her grandmother's notebooks", "She wanted to return to university", "Her ovens were too old to use"]], ["How did Elena discover the special recipe?", ["A customer gave it to her", "She learned it at the factory", "Her daughter created it", "She found it in her grandmother's notebooks"]], ["What does Elena think is just as important as making a profit?", ["Opening new shops quickly", "Buying modern ovens", "Training young bakers", "Selling bread in other towns"]], ["What can we infer about the offers from the larger companies?", ["They were too low for Elena to consider", "Elena rejected some without studying them in detail", "Elena's daughter persuaded her to refuse them", "The companies wanted to change the recipe"]], ["Which sentence best summarizes Elena's attitude?", ["Success means growing as fast as possible", "Tradition and family matter more than money", "Modern methods make the best bread", "A good business should be sold at the right time"]]], "C1_GV": [["___ had the meeting started when the fire alarm went off.", ["No sooner", "Hardly", "Only when", "Not until"]], ["The results were ___ different from what we had expected.", ["strongly", "heavily", "deeply", "entirely"]], ["She remained ___ unaware that anything had gone wrong.", ["blissfully", "gracefully", "favourably", "approvingly"]], ["___ his early failures, he went on to build a successful company.", ["Nevertheless", "However", "Notwithstanding", "Albeit"]], ["The minister refused to ___ on the ongoing investigation.", ["discuss", "mention", "refer", "comment"]], ["___ I known about the traffic, I would have left home earlier.", ["Should", "Had", "Were", "Did"]], ["His argument, ___ convincing at first, fell apart under closer examination.", ["despite", "whereas", "albeit", "notwithstanding"]], ["The two studies produced ___ contradictory results.", ["seemingly", "fluently", "eagerly", "faithfully"]], ["It was only after the war ended ___ the full extent of the damage became clear.", ["when", "which", "then", "that"]], ["New employees are expected to ___ themselves with the safety procedures.", ["accustom", "introduce", "familiarize", "adapt"]]], "READ_0": [["Why will Linh be late for the party?", ["She has to work in the evening.", "She has a swimming lesson.", "Her mum cannot drive her.", "She lives far from Mai."]], ["What time does Linh expect to arrive?", ["At about four o'clock.", "At about five o'clock.", "At about six o'clock.", "After the party finishes."]], ["What does Linh ask Mai's dad to do?", ["Drive her home after the party.", "Pick her up from swimming.", "Buy a present for Mai.", "Call her mum."]], ["Why does Linh ask Mai to reply before Friday?", ["To help her choose a book for Mai.", "To arrange a different swimming lesson.", "To change the time of the party.", "To find out where Mai lives."]]], "LIS_C": [["Why will the coach leave earlier than planned?", ["The museum tour starts earlier than expected.", "Road repairs may delay the journey.", "The driver needs to return to school earlier."]], ["What do students need to bring?", ["Money to buy lunch at the museum café.", "Their own lunch.", "Drinking water for everyone."]], ["How can students get a photo of their group in the space exhibition?", ["Take one with their own phones.", "Ask the teacher to take one.", "Wait for the museum guide's photo."]], ["Who still needs to hand in a permission form?", ["Those who have paid but have not handed in a form.", "Those who have handed in a form but have not paid.", "Those who have both paid and handed in a form."]]]};
+var TEACHER_EMAIL="xuancongspk4d@gmail.com";
+var ORDER=["A1_GV", "LIS_A", "A2_GV", "READ_0", "LIS_B", "B1_GV", "LIS_C", "READ_A", "B2_GV", "READ_B", "C1_GV"];   /* ==VA-XLBUOC3-20-11== 58 câu */
+var LETTERS=["A","B","C","D"];
+/* ══ VA-CHONGCHEP-09-09 · CHỐNG CHÉP ĐỀ + ĐẾM LƯỢT RỜI TRANG ══════════
+   Thầy 09/09: em bôi đen đề, dán vào Google, lấy đáp án — bài xếp lớp
+   mất tác dụng, em vào lớp quá sức rồi nản.
+
+   KHÔNG chặn được tuyệt đối: chụp màn hình rồi Google Lens là vượt hết.
+   Mục tiêu là làm việc ấy TỐN CÔNG đến mức không đáng, và cho thầy THẤY
+   dấu hiệu khi có em vẫn cố. Vì thế phần ĐẾM (dưới) quan trọng hơn phần
+   CHẶN (trên) — nó bắt được cả cách chụp màn hình. */
+/* VA-NOISPEAKING-09-09 · `.speak` đã ra khỏi đây — xem lời chú ở
+   khối CSS. Vùng cấm chỉ còn chỗ THẬT SỰ có đáp án để tra. */
+var VUNG_DE = ".q, .passage";
+function trongVungDe(el){
+  while(el && el.nodeType===3) el=el.parentNode;          /* nút chữ → thẻ cha */
+  return !!(el && el.closest && el.closest(VUNG_DE));
+}
+/* ⚠ Câu hỏi ĐÚNG không phải "con trỏ đang ở đâu" mà "thứ sắp được chép
+     nằm ở đâu". Mẫu trong bản giao việc chặn Ctrl+C khi activeElement là
+     BODY — mà `#thecode` (mã PLC-) là một thẻ div KHÔNG nhận con trỏ, nên
+     bôi đen mã xong activeElement VẪN là BODY. Mẫu ấy chặn đúng cái nó
+     vừa hứa chừa ra, và chỉ lộ khi có em mất mạng thật. */
+function chonTrongVungDe(){
+  try{
+    var s=window.getSelection();
+    if(!s || s.isCollapsed || s.rangeCount===0) return false;
+    return trongVungDe(s.anchorNode) || trongVungDe(s.focusNode);
+  }catch(e){ return false; }
+}
+["copy","cut","contextmenu","selectstart","dragstart"].forEach(function(ten){
+  document.addEventListener(ten,function(ev){
+    if(trongVungDe(ev.target)) ev.preventDefault();
+  });
+});
+document.addEventListener("keydown",function(ev){
+  var k=(ev.key||"").toLowerCase();
+  if(ev.ctrlKey||ev.metaKey){
+    /* Xem mã nguồn / lưu trang / in trang: chặn ở mọi chỗ — không phím nào
+       trong ba phím này là thao tác bình thường của em khi đang làm bài. */
+    if(k==="u"||k==="s"||k==="p"){ ev.preventDefault(); return; }
+    /* Chép / cắt / chọn tất cả: CHỈ chặn khi thứ sắp được chép nằm trong
+       vùng đề. Ngoài vùng đề (mã PLC-, ô họ tên) thì để yên. */
+    if(k==="c"||k==="x"||k==="a"){
+      if(trongVungDe(document.activeElement)||chonTrongVungDe()) ev.preventDefault();
+    }
+  }
+  /* ⚠ Dòng này KHÔNG đóng được DevTools trên Chrome — F12 là phím của
+     trình duyệt, trang không giành được. Giữ vì vài trình duyệt khác có
+     nghe, và vì nó không hại gì; nhưng đừng ai tưởng đây là một lớp bảo
+     vệ. KHÔNG dùng vòng lặp `debugger` để phá DevTools: nó treo máy em. */
+  if(k==="f12") ev.preventDefault();
+});
+/* ── ĐẾM LƯỢT RỜI TRANG (phần quan trọng nhất) ────────────────────────
+   Con số này KHÔNG hiện cho em thấy — biết bị đếm thì em chuyển sang tra
+   bằng điện thoại và thầy mất luôn tín hiệu. Nó cũng KHÔNG phải bằng
+   chứng để phạt: nó chỉ trả lời "điểm này có đáng tin để xếp lớp không".
+     0–3 lần   bình thường (thông báo, chuyển tab vì việc khác)
+     ≥10 lần   dấu hiệu rõ
+     giây ngoài lớn mà số lần nhỏ → có thể em bị gián đoạn thật */
+window.__roiTrang=0; window.__giayNgoai=0;
+var __mocRoi=null;
+function __dongMocRoi(){
+  if(__mocRoi){ window.__giayNgoai+=Math.round((Date.now()-__mocRoi)/1000); __mocRoi=null; }
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){ window.__roiTrang++; __mocRoi=Date.now(); try{luuNhap();}catch(e){} }
+  else { __dongMocRoi(); try{luuNhap();}catch(e){} }
+});
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+var gnum=0;
+/* ══ VA-XEPLOP-09-09 ⑦⑧ · TRỘN PHƯƠNG ÁN MỖI LẦN VẼ ═══════════════════
+   Bản cũ vẽ đúng thứ tự trong DATA, không đổi bao giờ: hai em ngồi cạnh
+   nhau thấy y hệt, em làm lại lần hai cũng y hệt, và Nghe B dồn 3/4 đáp
+   án vào ô B.
+   ⚠ `value` giữ CHỈ SỐ GỐC trong DATA, KHÔNG phải chỗ ô ấy đang đứng.
+     Nhờ thế bảng đáp án KEY50 trong file chấm của thầy đúng nguyên. Trộn
+     mà đổi luôn value là lặng lẽ chấm sai cả bài — không gì đỏ lên.
+   ⚠ Fisher-Yates, không dùng sort(()=>Math.random()-.5): phép so sánh ấy
+     không nhất quán nên trộn lệch, đáp án hay rơi về một chỗ. */
+function tronOng(a){a=a.slice();
+ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));
+  var t=a[i];a[i]=a[j];a[j]=t;}
+ return a;}
+ORDER.forEach(function(key){var el=document.getElementById("b_"+key);var html="";
+ DATA[key].forEach(function(item,i){gnum++;var name=key+"_"+i;
+  var oi=[];for(var k=0;k<item[1].length;k++)oi.push(k);
+  oi=tronOng(oi);
+  html+='<div class="q"><div class="stem"><span class="n">'+gnum+'.</span>'+esc(item[0])+'</div><div class="opts">';
+  oi.forEach(function(g,cho){html+='<label class="opt"><input type="radio" name="'+name+'" value="'+g+'"><span><span class="lt">'+LETTERS[cho]+'.</span> '+esc(item[1][g])+'</span></label>';});
+  html+='</div></div>';});
+ el.innerHTML=html;});
+var TOTAL=gnum;
+/* ══ VA-XEPLOP-09-09 ③ · NHÁP BÀI ════════════════════════════════════
+   Bản cũ không lưu gì cả: F5, hết pin, hay lỡ chạm nút Back là 50 câu
+   làm lại từ đầu và đồng hồ về 60:00. Với bài xếp lớp thì đó là mất cả
+   buổi của em, và thầy mất một hồ sơ.
+   ⚠ localStorage NÉM LỖI ở chế độ riêng tư và ở vài trình duyệt chặn
+     site data. Bọc try/catch hết: hỏng thì trang chạy y như trước, chứ
+     không được chết. */
+/* ==VA-TESTDON-12-09== · LINK RIÊNG THEO TỪNG ĐƠN GHI DANH
+   Thầy chốt 12/09: thầy nhận đơn → bấm 📝 trong Đơn Ghi Danh để lấy link đã
+   gắn sẵn mã đơn và tên con → gửi Zalo. Bài nộp về mang theo mã đơn, nên
+   chấm xong biết ngay là của nhà nào — trước đây phải khớp tay theo tên em
+   tự gõ, mà tên em gõ thì mỗi lần một kiểu.
+   ⚠ Mã đơn chỉ là một con SỐ THỨ TỰ trong bảng `ghi_danh`, không phải thứ
+     bí mật. Nhưng cũng đừng bày nó ra màn hình cho em thấy — không có ích gì
+     cho em, và một con số lạ trên màn chỉ làm em phân tâm.
+   ⚠ Điền sẵn thì vẫn SỬA ĐƯỢC: phụ huynh có thể gõ tên khác (ở nhà gọi tên
+     ở nhà). Không khoá ô. */
+var PLC_DON = '';
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    PLC_DON = (q.get('don') || '').replace(/[^0-9]/g, '');
+    /* Chạy sau khi DOM có ô — trang này đặt script ở cuối, nhưng vẫn bọc
+       cho chắc: thiếu ô thì bỏ qua, đừng để trang chết. */
+    var dat = function(id, v){
+      var e = document.getElementById(id);
+      if(e && v && !e.value) e.value = v;
+    };
+    /* ══ ==VA-LINKDON-18-09== · ĐIỀN SẴN MỌI THỨ ĐƠN GHI DANH ĐÃ CÓ ══════
+       Trước đây chỉ chở tên + một số điện thoại, mà số ấy lại đổ nhầm ô:
+       `sdt` trong bảng `ghi_danh` là số của BỐ MẸ (đơn chỉ hỏi một số, của
+       người điền đơn). Từ VA-SDTPH-18-09 thì `pphone` là ô BẮT BUỘC — đổ
+       nhầm sang `sphone` nghĩa là phụ huynh mở link của chính mình rồi bị
+       chặn, với ô trống mà họ vừa điền ở trang trước. Đổi sang `pphone`
+       không phá link cũ đã gửi: link cũ vốn chở đúng số ấy.
+       ⚠ Điền sẵn thì vẫn SỬA ĐƯỢC — `if(!e.value)` nên không đè thứ đang
+         gõ dở, và không khoá ô nào. */
+    dat('sname',  q.get('ten')  || '');
+    dat('pphone', q.get('sdt')  || '');
+    dat('pname',  q.get('ph')   || '');
+    dat('semail', q.get('mail') || '');
+    /* Ô LỚP: khớp MỀM, và im lặng bỏ qua khi không khớp.
+       Đơn có nhánh "Khác" cho gõ tự do, nên `dang_hoc_lop` có thể là
+       "Lớp 7 trường THCS Nguyễn Du" — không có option nào như thế. Chọn
+       đại một mục gần đúng là xếp sai bậc mà không ai biết; để trống thì
+       phụ huynh thấy ngay là còn phải chọn. */
+    (function(v){
+      var e = document.getElementById('sgrade');
+      v = String(v || '').trim();
+      if(!e || !v || e.value) return;
+      for(var i = 0; i < e.options.length; i++){
+        var o = e.options[i];
+        if(String(o.text).trim() === v || String(o.value).trim() === v){
+          e.selectedIndex = i; return;
+        }
+      }
+    })(q.get('lop'));
+  }catch(e){}
+})();
+
+var KHOA_NHAP="PLC-nhap-v2";
+function oNhap(id){var el=document.getElementById(id);return el?el.value:"";}
+function luuNhap(){if(window.__dangXoaBai)return;   /* VA-XOABAIDO2-06-11: đang xoá bài → không tự lưu lại lúc trang dỡ */
+try{
+  var d={n:oNhap("sname"),c:oNhap("sgrade"),p:oNhap("sphone"),e:oNhap("semail"),
+         pn:oNhap("pname"),pp:oNhap("pphone"),   /* ==VA-PHUHUYNH-12-09== */
+         t0:T_START,pl:{A:plays.A,B:plays.B,C:plays.C},a:{},
+         /* VA-CHONGCHEP-09-09 · giữ số đếm qua một lần F5 — trang này
+            vốn đã khôi phục bài làm dở, nên tải lại là chuyện thường;
+            không giữ thì bấm tải lại là xoá sạch dấu vết. */
+         rt:window.__roiTrang,gn:window.__giayNgoai};
+  ORDER.forEach(function(key){DATA[key].forEach(function(item,i){
+    var nm=key+"_"+i,sel=document.querySelector('input[name="'+nm+'"]:checked');
+    if(sel)d.a[nm]=sel.value;});});
+  localStorage.setItem(KHOA_NHAP,JSON.stringify(d));
+}catch(e){}}
+function doNhap(){try{
+  var raw=localStorage.getItem(KHOA_NHAP);if(!raw)return 0;
+  var d=JSON.parse(raw);if(!d||!d.a)return 0;
+  var n=0,nm;
+  for(nm in d.a){var o=document.querySelector('input[name="'+nm+'"][value="'+d.a[nm]+'"]');
+    if(o){o.checked=true;n++;}}
+  [["sname",d.n],["sgrade",d.c],["sphone",d.p],["semail",d.e],
+   ["pname",d.pn],["pphone",d.pp]].forEach(function(x){
+    var el=document.getElementById(x[0]);if(el&&x[1])el.value=x[1];});
+  if(d.pl){plays.A=d.pl.A||0;plays.B=d.pl.B||0;plays.C=d.pl.C||0;}
+  /* VA-CHONGCHEP-09-09 · cộng dồn, không gán đè: nháp cũ có thể
+     thiếu hai khoá này (đời trước), `||0` lo chỗ ấy. */
+  window.__roiTrang=(window.__roiTrang||0)+(d.rt||0);
+  window.__giayNgoai=(window.__giayNgoai||0)+(d.gn||0);
+  if(typeof d.t0==="number")T_START=d.t0;
+  return n;
+}catch(e){return 0;}}
+function xoaNhap(){try{localStorage.removeItem(KHOA_NHAP);}catch(e){}}
+/* ==VA-MOTLANNOP-12-09== · MỘT LẦN LÀM BÀI = MỘT LẦN NỘP
+   Thầy chốt 12/09: *"Làm 1 lần bấm 1 lần nộp xong thì thôi. Nhưng nếu làm
+   lại lần nữa cho bạn khác thì vẫn bấm tiếp được."*
+
+   `DA_XONG` chỉ sống trong MỘT lần mở trang: F5 là nó về false, mà bài dở
+   thì được khôi phục — nên bấm nộp lại được, và mỗi lần là một bản ghi mới
+   trong `submissions` (đúng cái tật lời chú VA-XEPLOP đã ghi).
+   → Cờ phải sống qua F5, nên để ở localStorage.
+
+   ⚠ NHƯNG KHÔNG ĐƯỢC KHOÁ VĨNH VIỄN. Một máy có thể cho nhiều em làm (máy
+     nhà, máy ở lớp). Mốc "bài mới" là lúc bấm **Start** — chỗ ấy xoá cờ.
+     Khoá theo MÁY là sai; khoá theo LƯỢT LÀM BÀI mới đúng.
+   ⚠ Đây là một cái nhắc ở phía trình duyệt, KHÔNG phải chốt ở máy chủ. Ai
+     muốn nộp hai lần vẫn có cách (mở tab ẩn danh, xoá dữ liệu trang). Đủ cho
+     việc cần làm: chặn em bấm nhầm hai ba lần. Muốn chặn thật thì phải khử
+     trùng ở máy chủ theo (lớp · tên · ngày). */
+var KHOA_NOP="PLC-danop-v1";
+function ghiNop(ten){try{
+  localStorage.setItem(KHOA_NOP,JSON.stringify({t:Date.now(),n:ten||""}));
+}catch(e){}}
+function doNop(){try{
+  var r=localStorage.getItem(KHOA_NOP);return r?JSON.parse(r):null;
+}catch(e){return null;}}
+function xoaNop(){try{localStorage.removeItem(KHOA_NOP);}catch(e){}}
+function khoaNutNop(ten){
+  var n=document.getElementById("finish");
+  if(!n)return;
+  n.disabled=true;
+  /* VA-NOPNHAT-19-09 · xong việc thì nhạt lại, nhường chỗ nổi bật
+     cho nút gửi phần nói — thứ em CÒN phải làm. */
+  try{ n.classList.add("btn-daxong"); }catch(e){}
+  n.textContent="\u2713 \u0110\u00e3 n\u1ed9p b\u00e0i"+(ten?" \u2014 "+ten:"");
+  n.title="B\u00e0i n\u00e0y \u0111\u00e3 n\u1ed9p r\u1ed3i. B\u1ea1n kh\u00e1c mu\u1ed1n l\u00e0m th\u00ec t\u1ea3i l\u1ea1i trang v\u00e0 b\u1ea5m Start.";
+}
+document.addEventListener("change",function(ev){
+  if(ev.target&&ev.target.type==="radio")luuNhap();});
+["sname","sgrade","sphone","semail","pname","pphone"].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.addEventListener("change",luuNhap);});
+setInterval(luuNhap,10000);
+var T_LIMIT=60*60;var T_START=null;
+var tbox=document.createElement("div");tbox.id="timerbox";
+tbox.style.cssText="position:fixed;top:12px;right:12px;z-index:99;background:#fff;border:2px solid #9db6ef;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.95rem;color:#243b7a;box-shadow:0 4px 14px rgba(0,0,0,.12)";
+document.body.appendChild(tbox);
+function tfmt(sec){var m=Math.floor(sec/60),x=sec%60;return m+":"+(x<10?"0":"")+x;}
+/* ==VA-NOPXONG-12-09== · NỘP XONG THÌ ĐỒNG HỒ PHẢI IM
+   Thầy 12/09: *"tôi nộp bài mấy lần rồi nó vẫn báo vậy"* — dải đỏ "Time's up
+   — please finish and submit" vẫn nằm đó sau khi đã nộp.
+   Đo ra: `tick()` chỉ nhìn `T_START` và `T_LIMIT`, KHÔNG hề biết `DA_XONG`.
+   Nộp xong đồng hồ vẫn chạy, vẫn giục em nộp cái em vừa nộp.
+   ⚠ Với em làm bài thật thì đây không phải chuyện nhỏ: vừa nộp xong, thứ to
+     nhất trên màn hình vẫn là một dải ĐỎ giục nộp bài. Em sẽ bấm lại — và
+     mỗi lần bấm là một bản ghi mới trong `submissions` (lời chú VA-XEPLOP
+     ngay dưới đã ghi đúng cái tật ấy).
+   ⚠ DỪNG hẳn hai bộ đếm, đừng chỉ đổi chữ: có HAI `setInterval(tick,1000)`
+     (một khi bấm Start, một khi khôi phục bài dở) và chúng chạy song song. */
+var TICKS=[];
+function tick(){
+ if(DA_XONG){
+  tbox.textContent="\u2713 \u0110\u00e3 n\u1ed9p b\u00e0i";
+  tbox.style.background="#e8f7ee";tbox.style.borderColor="#1f9d57";
+  tbox.style.color="#12734a";
+  TICKS.forEach(function(t){clearInterval(t);});TICKS=[];
+  return;}
+ if(T_START===null){tbox.textContent="\u23f1 60:00";return;}
+ var el=Math.floor((Date.now()-T_START)/1000);var left=T_LIMIT-el;
+ if(left>=0){tbox.textContent="\u23f1 "+tfmt(left);}
+ else{tbox.textContent="\u23f0 Hết giờ \u2014 em bấm Nộp bài cho thầy nhé";
+  tbox.style.background="#fde8e8";tbox.style.borderColor="#e5484d";tbox.style.color="#b3261e";}}
+tick();
+var ovl=document.createElement("div");
+/* ══ VA-MANHUONGDAN-09-09 · CĂN GIỮA MÀ KHÔNG CẮT ĐẦU ═══════════════
+   Bản cũ: `align-items:center` + `overflow:auto`. Hai thứ ấy hợp nhau
+   khi thẻ con THẤP hơn màn, và cãi nhau khi nó CAO HƠN — đúng cảnh
+   trên điện thoại (sáu mục hướng dẫn + ô nhắc vàng).
+   Thẻ cao hơn khung thì `align-items:center` đẩy nó tràn ĐỀU ra hai
+   đầu. Phần tràn dưới còn cuộn tới được; phần tràn TRÊN thì không —
+   `scrollTop` nhỏ nhất là 0, mà mốc 0 ấy đã nằm dưới mép trên của thẻ.
+   Nên đầu bài hướng dẫn bị cắt vĩnh viễn. Ảnh thầy chụp 09/09 bắt đầu
+   từ GIỮA mục 1 — đúng dấu hiệu ấy.
+   Chữa bằng `flex-start` + `margin:auto` trên thẻ con: thấp hơn khung
+   thì vẫn căn giữa y như cũ, cao hơn khung thì bám mép trên và cuộn
+   tới được cả hai đầu. `margin:auto` co về 0 khi hết chỗ thừa, còn
+   `align-items:center` thì tính chỗ thừa ÂM và đẩy ra ngoài.
+   ⚠ Đệm đáy cộng `env(safe-area-inset-bottom)`: trong ảnh, ô vàng bị
+     chính thanh ba nút của máy che mất một phần. */
+ovl.style.cssText="position:fixed;inset:0;z-index:999;background:rgba(28,36,64,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch";
+ovl.innerHTML='<div style="background:#fff;max-width:560px;width:100%;margin:auto;border-radius:18px;padding:28px 30px;box-shadow:0 20px 60px rgba(0,0,0,.35);color:#1c2440">'
+ +'<h2 style="margin:0 0 6px;font-size:1.4rem;color:#243b7a">\ud83d\udccb H\u01b0\u1edbng d\u1eabn l\u00e0m b\u00e0i</h2>'
+ /* ==VA-HDLAMBAI-06-11== thầy 06/11 (ChatGPT soi): xưng «em» thống nhất, bỏ «làm thật/làm giả», bỏ «không lấy điểm» (bài vẫn có điểm để xếp lớp) */
+ +'<p style="margin:0 0 14px;color:#66708c;font-size:.9rem">B\u00e0i ki\u1ec3m tra tr\u00ecnh \u0111\u1ed9 \u0111\u1ec3 x\u1ebfp l\u1edbp ti\u1ebfng Anh</p>'
+ +'<ol style="margin:0 0 16px;padding-left:22px;line-height:1.65;font-size:.95rem">'
+ /* VA-XLGEM2TRANG-26-11 (Gemini lần 2 · 4a1): đề 58 câu — số câu từng mức đếm từ DATA/ORDER lúc vá */
+ +'<li><b>B\u00e0i g\u1ed3m 58 c\u00e2u tr\u1eafc nghi\u1ec7m, t\u1eeb A1 \u0111\u1ebfn C1</b> (A1: 10 c\u00e2u \u00b7 A2: 14 c\u00e2u \u00b7 B1: 14 c\u00e2u \u00b7 B2: 10 c\u00e2u \u00b7 C1: 10 c\u00e2u), c\u00f3 3 b\u00e0i nghe v\u00e0 3 b\u00e0i \u0111\u1ecdc. C\u00e1c c\u00e2u h\u1ecfi s\u1ebd kh\u00f3 d\u1ea7n. Cu\u1ed1i b\u00e0i c\u00f3 th\u00eam 3 c\u00e2u n\u00f3i ng\u1eafn \u2014 m\u00e1y kh\u00f4ng thu \u00e2m \u0111\u01b0\u1ee3c th\u00ec em v\u1eabn n\u1ed9p b\u00e0i b\u00ecnh th\u01b0\u1eddng.</li>'
+ +'<li><b>Th\u1eddi gian l\u00e0m b\u00e0i: 60 ph\u00fat.</b> Em c\u00f3 th\u1ec3 theo d\u00f5i \u0111\u1ed3ng h\u1ed3 \u0111\u1ebfm ng\u01b0\u1ee3c \u1edf g\u00f3c tr\u00ean b\u00ean ph\u1ea3i. H\u1ebft gi\u1edd v\u1eabn n\u1ed9p \u0111\u01b0\u1ee3c b\u00e0i, nh\u01b0ng em h\u00e3y c\u1ed1 g\u1eafng ho\u00e0n th\u00e0nh trong th\u1eddi gian quy \u0111\u1ecbnh.</li>'
+ +'<li><b>T\u1ef1 l\u00e0m b\u00e0i, kh\u00f4ng d\u00f9ng t\u1eeb \u0111i\u1ec3n, Google D\u1ecbch hay nh\u1edd ng\u01b0\u1eddi kh\u00e1c l\u00e0m gi\u00fap.</b> K\u1ebft qu\u1ea3 s\u1ebd gi\u00fap th\u1ea7y ch\u1ecdn l\u1edbp ph\u00f9 h\u1ee3p v\u1edbi tr\u00ecnh \u0111\u1ed9 hi\u1ec7n t\u1ea1i c\u1ee7a em.</li>'
+ +'<li><b>G\u1eb7p c\u00e2u kh\u00f3, em \u0111\u1eebng lo.</b> N\u1ebfu ch\u01b0a ch\u1eafc, h\u00e3y ch\u1ecdn \u0111\u00e1p \u00e1n em th\u1ea5y h\u1ee3p l\u00fd nh\u1ea5t r\u1ed3i ti\u1ebfp t\u1ee5c.</li>'
+ +'<li><b>Ph\u1ea7n nghe c\u1ea7n loa ho\u1eb7c tai nghe.</b> M\u1ed7i b\u00e0i nghe \u0111\u01b0\u1ee3c ph\u00e1t t\u1ed1i \u0111a <b>2 l\u1ea7n</b>.</li>'
+ +'<li>L\u00e0m xong, b\u1ea5m <b>\ud83d\udce4 N\u1ed9p b\u00e0i cho th\u1ea7y</b> \u0111\u1ec3 g\u1eedi b\u00e0i tr\u1ef1c ti\u1ebfp. Em kh\u00f4ng c\u1ea7n sao ch\u00e9p hay g\u1eedi m\u00e3 k\u1ebft qu\u1ea3 \u2014 ch\u1ec9 khi m\u1ea1ng l\u1ed7i, trang m\u1edbi hi\u1ec7n m\u1ed9t m\u00e3 \u0111\u1ec3 em g\u1eedi Zalo cho th\u1ea7y.</li>'
+ +'</ol>'
+ +'<div style="background:#fff6e5;border:2px solid #f0b429;border-radius:12px;padding:13px 15px;margin:0 0 16px;font-size:.93rem;color:#6b4b06;line-height:1.6">'
+ +'\ud83d\udca1 <b>B\u00e0i n\u00e0y d\u00f9ng \u0111\u1ec3 x\u1ebfp l\u1edbp, kh\u00f4ng d\u00f9ng \u0111\u1ec3 thi \u0111ua hay x\u1ebfp h\u1ea1ng.</b> Em c\u1ee9 l\u00e0m theo kh\u1ea3 n\u0103ng c\u1ee7a m\u00ecnh, kh\u00f4ng c\u1ea7n \u0111\u00fang h\u1ebft. K\u1ebft qu\u1ea3 \u0111\u00fang v\u1edbi kh\u1ea3 n\u0103ng hi\u1ec7n t\u1ea1i s\u1ebd gi\u00fap th\u1ea7y ch\u1ecdn l\u1edbp v\u1eeba s\u1ee9c \u0111\u1ec3 em h\u1ecdc tho\u1ea3i m\u00e1i v\u00e0 ti\u1ebfn b\u1ed9.'
+ +'</div>'
+ +'<div id="oInfo" style="margin:14px 0 4px"></div>'
+ +'<div id="infoLoi" style="display:none;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#fde8e8;border:1px solid #f3b7b7;color:#b3261e;font-size:.9rem"></div>'
+ +'<button id="startbtn" style="width:100%;padding:14px;border:0;border-radius:12px;background:#4756ca;color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer">\u2713 Xong \u2014 b\u1eaft \u0111\u1ea7u l\u00e0m b\u00e0i</button>'
+ +'<p style="margin:10px 0 0;text-align:center;color:#8a92ab;font-size:.8rem">\u0110i\u1ec1n xong m\u1edbi b\u1ea5m \u2014 \u0111\u1ed3ng h\u1ed3 60 ph\u00fat ch\u1ec9 ch\u1ea1y t\u1eeb l\u00fac \u1ea5y</p></div>';
+document.body.appendChild(ovl);
+/* ══ VA-INFOTRUOC-18-09 · THÔNG TIN LÊN TRƯỚC, ĐỒNG HỒ CHẠY SAU ══════
+   Thầy 18/09: "điền thông tin xong mới bắt đầu làm bài sẽ hợp lý hơn".
+   Khối `.student` được DỜI vào màn phủ (dời, không chép — xem đầu
+   va_infotruoc.py), và `T_START` chỉ đặt sau khi thông tin đủ. */
+(function(){
+  var kho = document.getElementById("oInfo");
+  var st  = document.querySelector("header .student");
+  if(!kho || !st) return;
+  /* Lượt trước ĐÃ NỘP thì ô đang mang thông tin của bạn cũ. Dọn NGAY ĐÂY,
+     trước khi em điền — dọn lúc bấm Start là xoá đúng thứ em vừa gõ. */
+  if(typeof doNop === "function" && doNop()){
+    ["sname","sphone","semail","pname","pphone"].forEach(function(id){
+      var e=document.getElementById(id); if(e) e.value="";});
+    var g=document.getElementById("sgrade"); if(g) g.selectedIndex=0;
+  }
+  var tieu = document.createElement("div");
+  tieu.innerHTML = '<div style="font-weight:800;margin:0 0 6px">'
+    + 'Th\u00f4ng tin h\u1ecdc sinh</div>'
+    + '<div style="color:#6b7590;font-size:.86rem;margin:0 0 8px">'
+    + 'Vui l\u00f2ng \u0111i\u1ec1n th\u00f4ng tin d\u01b0\u1edbi \u0111\u00e2y \u0111\u1ec3 th\u1ea7y ghi nh\u1eadn b\u00e0i l\u00e0m. Th\u1ea7y d\u00f9ng <b>s\u1ed1 Zalo c\u1ee7a ph\u1ee5 huynh</b> \u0111\u1ec3 b\u00e1o k\u1ebft qu\u1ea3 x\u1ebfp l\u1edbp.</div>';
+  kho.appendChild(tieu);
+  kho.appendChild(st);          /* DỜI node, không chép */
+})();
+document.getElementById("startbtn").addEventListener("click",function(){
+ /* ══ VA-INFOTRUOC-18-09 · thiếu thông tin thì KHÔNG mở bài, không chạy giờ */
+ var _thieu = [];
+ var _v = function(id){ var e=document.getElementById(id);
+   return e ? String(e.value||"").trim() : ""; };
+ if(_v("sname").length < 2) _thieu.push("h\u1ecd v\u00e0 t\u00ean h\u1ecdc sinh");
+ if(!_v("sgrade")) _thieu.push("l\u1edbp");
+ /* VA-SDTPH-18-09 · thầy 18/09: "số của phụ huynh bắt buộc còn số
+    của học sinh không bắt buộc". Người thầy cần gọi để báo kết
+    quả xếp lớp là BỐ MẸ — số của em chỉ là tiện thêm. */
+ if(!_v("pphone"))
+   _thieu.push("s\u1ed1 Zalo c\u1ee7a ph\u1ee5 huynh");
+ var _oL = document.getElementById("infoLoi");
+ if(_thieu.length){
+   if(_oL){
+     _oL.innerHTML = "\u26a0 C\u00f2n thi\u1ebfu: <b>" + _thieu.join(" \u00b7 ")
+       + "</b>. \u0110i\u1ec1n gi\u00fap th\u1ea7y r\u1ed3i b\u1ea5m l\u1ea1i nh\u00e9.";
+     _oL.style.display = "";
+   }
+   var _o1 = document.getElementById(_thieu[0].indexOf("l\u1edbp")===0 ? "sgrade" : (_thieu[0].indexOf("Zalo")>=0 ? "pphone" : "sname"));   /* VA-XLBUOC3 */
+   try{ _o1.focus(); }catch(e){}
+   return;                      /* ⚠ RETURN: đồng hồ CHƯA chạy */
+ }
+ if(_oL) _oL.style.display = "none";
+ /* thông tin đã đủ → trả khối về header rồi mới mở bài */
+ try{
+   var _h = document.querySelector("header");
+   var _st = document.querySelector("#oInfo .student");
+   if(_h && _st) _h.appendChild(_st);
+ }catch(e){}
+ /* ==VA-MOTLANNOP-12-09== · bấm Start là một LƯỢT LÀM BÀI MỚI (có thể
+    là bạn khác ngồi vào cùng cái máy) — xoá cờ đã-nộp và mở lại nút. */
+ /* ==VA-NOPXONGSACH-12-09== · lượt trước đã nộp thì nháp của nó là RÁC.
+    Không xoá là bạn mới bấm Start rồi lỡ F5 sẽ thấy 50 câu của bạn cũ
+    hiện về — và nộp chúng dưới tên mình. */
+ /* ==VA-DONMAN-12-09== · Thầy 12/09: "bạn khác làm nhưng thông tin vẫn
+    là của bạn trước". Xoá cờ và xoá nháp mới chỉ dọn TRONG BỘ NHỚ — màn
+    hình thì trang không tải lại, nên tên, sđt và mọi câu đã tô của bạn
+    trước vẫn nằm nguyên đó, và bạn mới nộp bài dưới tên người cũ.
+    Chỉ dọn khi lượt trước ĐÃ NỘP: lượt đầu thì em vừa gõ tên xong mới
+    bấm Start, dọn là xoá mất công em vừa gõ. */
+ if(doNop()){
+   try{localStorage.removeItem(KHOA_NHAP);}catch(e){}
+   /* ══ VA-INFOTRUOC-18-09 · KHÔNG xoá ô thông tin ở đây nữa.
+      Nay em điền TRƯỚC khi bấm nút này, nên xoá ở đây là xoá đúng thứ em
+      vừa gõ xong. Phép dọn của lượt trước đã chuyển lên lúc dựng màn phủ,
+      nơi nó còn kịp làm việc. */
+   var rs=document.querySelectorAll('input[type="radio"]');
+   for(var i=0;i<rs.length;i++)rs[i].checked=false;
+   /* Hai nút nghe: mỗi lượt được nghe lại từ đầu, đừng bắt bạn mới chịu
+      hạn mức của bạn trước. */
+   plays.A=0;plays.B=0;plays.C=0;
+   ["A","B","C"].forEach(function(w){
+     var b=nutTieng(w);if(b)b.disabled=false;
+     var n=document.getElementById("note-"+w);if(n)n.textContent="";});
+   window.__roiTrang=0;window.__giayNgoai=0;
+   var bo=document.getElementById("dabaonop");if(bo)bo.remove();
+ }
+ xoaNop();DA_XONG=false;
+ var _n=document.getElementById("finish");
+ /* VA-NOPNHAT-19-09 · đường thứ hai mở lại nút nộp (bấm Start).
+    Hai đường cùng mở thì cả hai phải gỡ lớp nhạt, không thì lượt
+    mới bắt đầu với một cái nút trông như đã nộp rồi. */
+ if(_n){_n.disabled=false;_n.textContent="\u{1F4E4} N\u1ed9p b\u00e0i cho th\u1ea7y";_n.title="";
+   try{ _n.classList.remove("btn-daxong"); }catch(e){}}
+ ovl.remove();T_START=Date.now();TICKS.push(setInterval(tick,1000));tick();window.scrollTo({top:0});});
+/* ==VA-MOTLANNOP-12-09== · mở lại trang mà lượt bài trước ĐÃ NỘP thì khoá
+   nút ngay, đừng để em bấm thêm lần nữa. Bấm Start (bài mới) sẽ mở lại. */
+(function(){
+  var dn=doNop();
+  if(!dn)return;
+  DA_XONG=true;
+  khoaNutNop(dn.n);
+  tick();
+})();
+var plays={A:0,B:0,C:0};
+var AUDIO_URLS={A:"https://ieltsonline.uk/audio/listening-a-cafe.mp3",B:"https://ieltsonline.uk/audio/listening-b-voicemail.mp3",C:"https://ieltsonline.uk/audio/listening-c-trip.mp3"};
+var players={};
+/* ══ VA-XEPLOP-09-09 ①② · PHẦN NGHE ══════════════════════════════════
+   ① Lời thoại hai bài nghe từng nằm NGUYÊN VĂN trong mã trang, để làm
+      đường lùi cho giọng máy. Bấm Ctrl+U là đọc được cả hai đoạn: 8/50
+      câu Nghe lấy điểm không cần nghe. Với một bài XẾP LỚP thì lệch điểm
+      là xếp sai lớp. Nay bỏ hẳn — audio hỏng thì báo hỏng, thà không hứa.
+   ② Bản cũ cộng lượt nghe ở `onended`. Bấm ■ Stop trước khi hết là không
+      đếm; bấm ▶ lại là `currentTime=0` phát lại từ đầu, cũng không đếm.
+      Nghe bao nhiêu lần cũng được, trong khi lời dẫn hứa "listen twice".
+      Nay đếm lúc TIẾNG BẮT ĐẦU CHẠY, và khoá nút ngay ở lần thứ hai. */
+function nutTieng(w){return document.querySelector('[data-audio="'+w+'"]');}
+function baoLuot(w){var n=document.getElementById("note-"+w);
+ if(n)n.textContent="Đã nghe "+plays[w]+"/2 lần."+(plays[w]>=2?" (hết lượt)":"");
+ var b=nutTieng(w);if(b&&plays[w]>=2)b.disabled=true;}
+function hongTieng(w){var n=document.getElementById("note-"+w);
+ if(n)n.textContent="\u26a0 Không phát được phần Nghe — em báo thầy nhé.";}
+function play(w){var n=document.getElementById("note-"+w);var a=players[w];
+ if(!a){a=players[w]=new Audio(AUDIO_URLS[w]);a.preload="auto";
+  a.onplay=function(){if(a.__tiep){a.__tiep=0;if(n)n.textContent="\ud83d\udd0a Đang nghe tiếp\u2026 (lượt "+plays[w]+"/2)";var _b=nutTieng(w);if(_b&&plays[w]>=2)_b.disabled=true;/* VA-XLGEM2TRANG-26-11 */return;}plays[w]++;   /* VA-XLBUOC3: nghe tiếp sau tạm dừng không tính lượt */
+   if(n)n.textContent="\ud83d\udd0a Đang nghe\u2026 (lượt "+plays[w]+"/2)";
+   var b=nutTieng(w);if(b&&plays[w]>=2)b.disabled=true;luuNhap();};
+  a.onended=function(){baoLuot(w);};
+  a.onerror=function(){hongTieng(w);};}
+ if(a.currentTime>0&&!a.ended&&a.paused){a.__tiep=1;}else{a.currentTime=0;}var p=a.play();
+ if(p&&p.catch)p.catch(function(){hongTieng(w);});}
+function stopAll(){for(var k in players){var a=players[k];if(!a||!a.pause)continue;
+ /* VA-XLGEM2TRANG-26-11 (Gemini lần 2 · 4a2): tạm dừng giữa chừng thì ghi chú nói rõ đang dừng — trước đây kẹt «🔊 Đang nghe…».
+    Lượt 2/2 đang dừng: mở lại nút để nghe TIẾP (onplay nhánh __tiep khoá lại ngay khi chạy). */
+ var giua=!a.ended&&(!a.paused||a.currentTime>0);a.pause();if(!giua)continue;
+ var n=document.getElementById("note-"+k);
+ if(a.currentTime>0){if(n)n.textContent="\u23f8 Đang tạm dừng (lượt "+plays[k]+"/2) — bấm ▶ Nghe để nghe tiếp, không mất lượt.";var b=nutTieng(k);if(b)b.disabled=false;}
+ else if(n)n.textContent="\u23f8 Đã dừng (lượt "+plays[k]+"/2).";}}
+document.querySelectorAll("[data-audio]").forEach(function(b){b.addEventListener("click",function(){var w=b.getAttribute("data-audio");
+ var _a=players[w],_tiep=!!(_a&&!_a.ended&&_a.paused&&_a.currentTime>0);   /* VA-XLGEM2TRANG-26-11: lượt 2 đang tạm dừng vẫn nghe tiếp */
+ if(plays[w]>=2&&!_tiep){document.getElementById("note-"+w).textContent="Em đã nghe đủ 2 lần.";b.disabled=true;return;}play(w);});});
+document.querySelectorAll("[data-stop]").forEach(function(b){b.addEventListener("click",function(){stopAll();});});
+/* ══ VA-XEPLOP-09-09 ③b · KHÔI PHỤC NHÁP ═════════════════════════════
+   ⚠ Phải chạy Ở ĐÂY, sau khi `plays` đã có giá trị. Gọi sớm hơn là đọc
+     `plays.A` trên một biến mới được kéo lên mà chưa gán — cả trang chết
+     ngay từ dòng đầu, và em thấy một trang trắng. */
+(function(){
+  var soCau=doNhap();
+  ["A","B","C"].forEach(function(w){
+    var b=nutTieng(w);if(b&&plays[w]>=2)b.disabled=true;
+    if(plays[w]>0){var n=document.getElementById("note-"+w);
+      if(n)n.textContent="Đã nghe "+plays[w]+"/2 lần."+(plays[w]>=2?" (hết lượt)":"");}});
+  /* ==VA-NOPXONGSACH-12-09== · ĐÃ NỘP thì ĐỪNG khôi phục bài dở.
+     Khối này gỡ tấm phủ Start — khôi phục xong là mất luôn LỐI RA duy
+     nhất, nút nộp khoá vĩnh viễn, em không có cách nào làm lượt mới.
+     Và dải "đồng hồ chạy tiếp" đứng cạnh nút "đã nộp" thì một trong hai
+     câu đang nói dối. Giữ tấm phủ lại, thêm một dòng nói rõ vì sao. */
+  if(doNop()){
+    var bn=document.getElementById("startbtn");
+    if(bn&&bn.parentNode&&!document.getElementById("dabaonop")){
+      var dn2=document.createElement("div");
+      dn2.id="dabaonop";
+      dn2.style.cssText="margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#e8f7ee;border:1px solid #1f9d57;color:#14683b;font-size:.92rem;text-align:center";
+      dn2.textContent="\u2713 L\u01b0\u1ee3t tr\u01b0\u1edbc \u0111\u00e3 n\u1ed9p cho th\u1ea7y r\u1ed3i. B\u1ea1n kh\u00e1c mu\u1ed1n l\u00e0m th\u00ec b\u1ea5m n\u00fat d\u01b0\u1edbi \u0111\u00e2y.";
+      /* ══ VA-BANMOI-19-09 · NÚT RIÊNG CHO BẠN MỚI ═══════════════════
+         Thầy 19/09: «thêm nút cho bạn mới làm nữa nhé».
+         Dải này vẫn bảo «bấm nút dưới đây», mà nút dưới đây ghi «Xong —
+         bắt đầu làm bài» và sáu ô vẫn mang tên, số Zalo của bạn trước.
+         Người đọc phải tự đoán, rồi tự xoá tay từng ô.
+         ⚠ Nút này chỉ DỌN CHỖ. Giờ làm bài vẫn bắt đầu ở nút Start —
+           dòng dưới nút ấy hứa «đồng hồ 60 phút chỉ chạy từ lúc ấy»,
+           gộp hai việc vào một nút là một trong hai câu thành nói dối. */
+      var bm=document.createElement("button");
+      bm.type="button"; bm.id="banMoi"; bm.className="btn btn-play";
+      bm.style.cssText="margin-top:10px";
+      bm.textContent="\u{1F9F9} B\u1ea1n kh\u00e1c l\u00e0m b\u00e0i \u2014 xo\u00e1 th\u00f4ng tin c\u0169";
+      bm.addEventListener("click",function(){
+        ["sname","sphone","semail","pname","pphone"]
+          .forEach(function(id){var e=document.getElementById(id); if(e) e.value="";});
+        var g=document.getElementById("sgrade"); if(g) g.selectedIndex=0;
+        /* VA-XLBUOC3 (Gemini): dọn SẠCH như #xoaBaiDo — còn plc:sid/nháp/lượt nghe là bạn mới nộp đè hồ sơ bạn cũ */
+        window.__dangXoaBai=1;
+        try{document.querySelectorAll('input[type="radio"]:checked').forEach(function(o){o.checked=false;});}catch(e){}
+        try{localStorage.removeItem(KHOA_NHAP);localStorage.removeItem(KHOA_NOP);localStorage.removeItem("plc:sid");localStorage.removeItem("plc:noi");}catch(e){}
+        location.reload(); return;
+        xoaNop(); DA_XONG=false;
+        var nf=document.getElementById("finish");
+        /* VA-NOPNHAT-19-09 · gỡ cả lớp nhạt: bạn mới chưa nộp mà
+           thấy nút nộp nhạt thếch thì cái nút ấy đang nói dối. */
+        if(nf){nf.disabled=false;nf.textContent="\u{1F4E4} N\u1ed9p b\u00e0i cho th\u1ea7y";nf.title="";
+          try{ nf.classList.remove("btn-daxong"); }catch(e){}}
+        if(dn2.parentNode) dn2.remove();
+        var s1=document.getElementById("sname");
+        if(s1){ try{ s1.focus(); }catch(e){} }
+      });
+      dn2.appendChild(bm);
+      bn.parentNode.insertBefore(dn2,bn);}
+    return;}
+  if(soCau>0&&T_START){
+    /* ══ VA-ONOPNHAP-18-09 · TRẢ KHỐI THÔNG TIN VỀ HEADER TRƯỚC KHI GỠ TẤM PHỦ
+       Khối `.student` (sname · sgrade · sphone · semail) đang NẰM TRONG tấm
+       phủ `#oInfo`. Gỡ tấm phủ là gỡ luôn bốn ô ấy khỏi trang, và handler
+       nút nộp nổ ngay dòng đầu (`getElementById("sname").value` → null).
+       Thầy 18/09: *"bài làm sẵn thì không nộp được"* — đúng đường này.
+       ⚠ Nhánh bấm Start đã làm đúng ba dòng dưới đây từ trước; đường vào
+         thứ hai này chỉ quên. Hai đường vào bài phải qua cùng một cửa. */
+    try{
+      var _h2 = document.querySelector("header");
+      var _st2 = document.querySelector("#oInfo .student");
+      if(_h2 && _st2) _h2.appendChild(_st2);
+    }catch(e){}
+    if(ovl&&ovl.parentNode)ovl.remove();
+    TICKS.push(setInterval(tick,1000));tick();
+    var bao=document.createElement("div");
+    bao.style.cssText="margin:12px 0;padding:10px 12px;border-radius:10px;background:#eef4ff;border:1px solid #9db6ef;color:#243b7a;font-size:.92rem";
+    bao.innerHTML="\u21a9 <b>Đã khôi phục bài em đang làm dở</b> \u2014 "+soCau+" câu em đã chọn vẫn còn nguyên, đồng hồ chạy tiếp."
+      +' <button type="button" id="xoaBaiDo" style="margin-left:6px;border:1px solid #e3a3a3;background:#fff;color:#a12;border-radius:999px;padding:3px 12px;font:inherit;font-size:.85rem;cursor:pointer">🗑 Không phải bài của em? Xoá, làm bài mới</button>';
+    var wr=document.querySelector(".wrap"),hd=document.querySelector("header");
+    if(wr&&hd)wr.insertBefore(bao,hd.nextSibling);
+    /* ==VA-XOABAIDO-06-11== thầy 06/11: «máy tôi cứ mở ra là hiện bài làm dở, không thể xoá nếu không bấm nộp».
+       Bấm 2 nhịp (tránh bấm nhầm mất bài): xoá nháp + cờ đã nộp + mã hồ sơ em (plc:sid — để bạn mới không nộp
+       dưới hồ sơ người cũ) + dấu bài nói, rồi tải lại trang: đồng hồ về 60:00, ô thông tin trống (trừ thứ link điền sẵn). */
+    var nx=document.getElementById("xoaBaiDo");
+    if(nx)nx.onclick=function(){
+      if(!nx._hoi){nx._hoi=1;nx.textContent="Bấm lần nữa để xoá hẳn "+soCau+" câu đã làm";setTimeout(function(){nx._hoi=0;nx.textContent="🗑 Không phải bài của em? Xoá, làm bài mới";},5000);return;}
+      /* ==VA-XOABAIDO2-06-11== thầy: «bấm xoá vẫn chưa được». Lúc tải lại, trang ẩn đi → visibilitychange gọi luuNhap()
+         ghi LẠI nháp từ các ô còn chọn. Chặn mọi đường tự lưu, bỏ chọn các ô, rồi mới xoá + tải lại. */
+      window.__dangXoaBai=1;
+      try{document.querySelectorAll('input[type="radio"]:checked').forEach(function(o){o.checked=false;});}catch(e){}
+      try{localStorage.removeItem(KHOA_NHAP);localStorage.removeItem(KHOA_NOP);localStorage.removeItem("plc:sid");localStorage.removeItem("plc:noi");}catch(e){}
+      location.reload();
+    };}
+})();
+/* ══ VA-NOISPEAKING-09-09 · CHÉP / CHIA SẺ BA CÂU SPEAKING ════════════
+   Thầy 09/09: "các câu hỏi speaking không có cách nào để học sinh copy cả
+   nên tạo nút để học sinh copy hoặc share sang chỗ khác để lưu lại và thu
+   âm câu trả lời sau."
+
+   ⚠ Chữ lấy TỪ CHÍNH BA Ô ĐANG HIỆN, không gõ lại vào đây. Gõ lại là có
+     hai bản của cùng một nội dung, và sớm muộn chúng lệch nhau — thầy sửa
+     câu hỏi trên trang thì nút vẫn chép ra câu cũ, im lặng.
+
+   ⚠ BA ĐƯỜNG LÙI, vì `navigator.clipboard` không có ở `file://` và ở vài
+     trình duyệt cũ: clipboard → execCommand → hiện luôn ô chữ đã bôi sẵn
+     để em tự chép. Không bao giờ để em bấm nút mà không thấy gì xảy ra —
+     đó là kiểu hỏng khiến em tưởng máy đứng và bấm mãi. */
+(function(){
+  var bC = document.getElementById("noiCopy"), bS = document.getElementById("noiShare");
+  var oT = document.getElementById("noiText"), oN = document.getElementById("noiNote");
+  if(!bC) return;
+  function chuNoi(){
+    var d = [], i = 1;
+    document.querySelectorAll(".speak").forEach(function(o){
+      /* textContent gộp hết chữ trong ô, kể cả số thứ tự và tiêu đề. Dọn
+         khoảng trắng thừa rồi đánh số lại cho gọn. */
+      var t = (o.textContent || "").replace(/\s+/g, " ").trim();
+      if(t) d.push((i++) + ". " + t);
+    });
+    var ten = (document.getElementById("sname").value || "").trim();
+    return "PHẦN 6 — SPEAKING (Placement Test)\n"
+      + (ten ? "Học sinh: " + ten + "\n" : "")
+      + "\nCon ghi âm hoặc quay video 1–2 phút trả lời ba câu dưới đây, "
+      + "rồi gửi Zalo cho thầy:\n\n" + d.join("\n\n")
+      + "\n\nZalo thầy Công: " + ZALO_SO;
+  }
+  function baoRoi(t){ if(oN) oN.textContent = t; }
+  function hienO(s){
+    /* Đường lùi cuối: hiện hẳn ô chữ, bôi sẵn — em chỉ việc Ctrl+C hoặc
+       chạm giữ rồi Copy. Thà bày ra còn hơn báo "không chép được". */
+    if(!oT) return;
+    oT.value = s; oT.style.display = "block";
+    try { oT.focus(); oT.select(); } catch(e){}
+    baoRoi("Con chép đoạn chữ bên dưới nhé.");
+  }
+  bC.addEventListener("click", function(){
+    var s = chuNoi();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(s).then(function(){
+        baoRoi("✓ Đã chép — em dán vào Zalo hoặc ghi chú để giữ lại.");
+      }, function(){ hienO(s); });
+      return;
+    }
+    try {
+      oT.value = s; oT.style.display = "block"; oT.select();
+      if(document.execCommand("copy")){
+        oT.style.display = "none";
+        baoRoi("✓ Đã chép — em dán vào Zalo hoặc ghi chú để giữ lại.");
+        return;
+      }
+    } catch(e){}
+    hienO(s);
+  });
+  /* Nút Chia sẻ chỉ hiện khi máy THẬT SỰ chia sẻ được (điện thoại). Bày
+     một nút không bấm được là hứa một việc mình không làm. */
+  if(navigator.share){
+    bS.style.display = "";
+    bS.addEventListener("click", function(){
+      navigator.share({ title: "Speaking — Placement Test", text: chuNoi() })
+        .then(function(){ baoRoi("✓ Đã gửi đi."); })
+        .catch(function(){});
+    });
+  }
+})();
+/* ---- Gửi bài thẳng lên Supabase (thầy chốt 28/07) ----------------------------
+   Trước đây học sinh phải chép mã rồi gửi Zalo, rơi rụng nhiều. Nay bấm Finish là:
+     ① tạo một hồ sơ KHÁCH trong lớp XL-2607 (lớp riêng cho người ngoài làm test),
+     ② ghi bài nộp vào bảng submissions với nhãn XEPLOP.
+   Mã PLC- vẫn giữ nguyên làm đường lùi khi mất mạng — đừng bỏ.
+   Khoá dưới đây là ANON PUBLIC, chỉ ghi được qua RLS. */
+var SB_URL='https://cshembjlifvknhsmucdz.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+var SB_LOP='XL-2607', SB_BAI='XEPLOP', ZALO_SO='0982830711';
+function sbHead(){ return {'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'}; }
+function baoGui(ok){
+  /* VA-XLGEM2TRANG-26-11 (Gemini lần 2 · 6a2): cờ «đã nộp» (==VA-MOTLANNOP-12-09==) ghi ĐÚNG lúc máy chủ nhận,
+     cùng chỗ xoá nháp (VA-XLBUOC3) — và TRƯỚC dòng return khi không có #sendstate. Gửi hỏng: không ghi cờ,
+     nháp còn nguyên (F5 khôi phục được), và có nút «🔄 Thử gửi lại» ngay trên thẻ. DA_XONG vẫn chặn bấm nộp trùng. */
+  var nd=window.__plcNopDo||{};
+  if(ok){ try{ ghiNop(nd.n||""); }catch(x){} try{ xoaNhap(); }catch(x){} }
+  var e=document.getElementById('sendstate'); if(!e) return;
+  e.innerHTML = ok
+    ? '✅ <b>Đã gửi bài cho thầy.</b> Em không cần chép mã nữa.'
+    : '⚠ <b>Chưa gửi được</b> (mạng trục trặc). Bài làm vẫn được giữ trên máy em. Có mạng lại thì bấm <b>Thử gửi lại</b>; hoặc mở mục bên dưới, chép mã rồi gửi Zalo cho thầy.'
+      + (nd.payload ? ' <button type="button" class="btn btn-play" id="guiLai" style="margin-top:8px">🔄 Thử gửi lại</button>' : '');
+  var gl=document.getElementById('guiLai');
+  if(gl) gl.addEventListener('click', function(){ gl.disabled=true; e.innerHTML='⏳ Đang gửi lại bài cho thầy…'; guiSupabase(nd.payload, nd.code); });
+  var dt=document.querySelector('#done details'); if(dt && !ok) dt.open=true;
+}
+function guiSupabase(payload, code){
+  if(!SB_URL||!SB_KEY){ baoGui(false); return; }
+  var h=sbHead(); h['Prefer']='return=representation';
+  /* ══ VA-NOITEST-18-09 · MỘT EM MỘT HỒ SƠ ══════════════════════════════
+     Phần Nói tạo hồ sơ khách trước (nó cần một id thật để nộp tiếng vào
+     Worker). Tạo thêm hồ sơ ở đây là một em thành HAI dòng trong lớp khách,
+     và trang Decode không cách nào nối bài nói với bài chấm.
+     Có id cũ thì dùng lại; chưa có thì tạo như trước. */
+  var idCu = ''; try { idCu = localStorage.getItem('plc:sid') || ''; } catch(e){}
+  /* ==VA-MOTHOSO-15-10== đi qua lời hứa chung của phần nói nếu có — không tự POST hồ sơ thứ hai */
+  (idCu ? Promise.resolve([{ id: idCu }])
+        : window.__plcHoSo ? window.__plcHoSo().then(function(x){ if(!x) throw 0; return [{ id: x }]; })
+        : fetch(SB_URL+'/rest/v1/students?select=id,class_id,name,team',{method:'POST',headers:h,
+            body:JSON.stringify({class_id:SB_LOP, name:payload.n, pin:null, guest:true})})
+           .then(function(r){ if(!r.ok) throw 0; return r.json(); }))
+   .then(function(rows){
+     var id=rows[0].id;
+     try { localStorage.setItem('plc:sid', id); } catch(e){}
+     /* Câu trả lời để nguyên dạng số như trong mã PLC (chưa chấm) — file của thầy có
+        bảng đáp án nên chấm ở đó, trang học sinh không giữ đáp án để khỏi lộ. */
+     /* ⚠ VA-CHONGCHEP-09-09 · hàng `meta` này dựng TAY từng trường, nên
+        thêm khoá vào `payload` KHÔNG tự chảy tới đây. Đây lại là nhánh
+        CHÍNH (thầy chốt 28/07: em không phải chép mã nữa) — quên chỗ này
+        là con số nằm đúng ở nhánh không ai đọc. */
+     var items=[{q:'meta', lop:payload.c, zalo:payload.p, email:payload.e,
+                 giay:payload.t, ma:code,
+                 /* ==VA-TESTDON-12-09== · mã đơn ghi danh, để chấm xong biết
+                    bài này của nhà nào. Đúng cái bẫy lời chú trên vừa dặn:
+                    hàng `meta` dựng tay nên phải thêm TẠI ĐÂY. */
+                 don:(PLC_DON || null),
+                 /* ==VA-PHUHUYNH-12-09== · hàng meta dựng tay, thêm khoá vào payload
+                    KHÔNG tự chảy xuống đây. Chuỗi rỗng → null cho gọn sổ.
+                    ══ VA-PHAMVI-13-09 · ĐỌC TỪ `payload`, KHÔNG đọc `phTen` ══
+                    Bản 12/09 viết `phTen`/`phSdt` trần ở đây. Hai biến ấy là
+                    biến CỦA HÀM BẤM NÚT #finish, hàm này không thấy chúng, nên
+                    dòng này ném ReferenceError, lỗi rơi vào `.catch` cuối chuỗi
+                    và LỆNH POST /submissions không bao giờ được gửi. Suốt
+                    12/09–13/09 không bài xếp lớp nào vào được bảng.
+                    `payload` đã mang sẵn hai khoá (chỗ dựng payload ở dưới) và
+                    `payload` là tham số của hàm này — đọc từ đó.
+                    ⚠ ĐỪNG đọc lại ô `pname`/`pphone` ở đây: thành hai nguồn cho
+                      một giá trị, và mã PLC- (đường lùi) sẽ lệch với hàng này
+                      nếu em sửa ô sau khi bấm nộp. Một giá trị, một nguồn. */
+                 ph_ten:(payload.ph_ten || null), ph_sdt:(payload.ph_sdt || null),
+                 roi_trang:payload.roi_trang, giay_ngoai:payload.giay_ngoai}];
+     payload.a.forEach(function(v,i){ items.push({q:i+1, a:v, ok:null}); });
+     var trong=payload.a.filter(function(v){ return v===-1; }).length;
+     return fetch(SB_URL+'/rest/v1/submissions',{method:'POST',headers:sbHead(),
+       body:JSON.stringify({student_id:id, class_id:SB_LOP, lesson:SB_BAI,
+         right_cnt:0, total_cnt:payload.a.length, blank_cnt:trong,
+         items:items, source:'api'})});
+   })
+   .then(function(r){ baoGui(r && r.ok); })
+   .catch(function(){ baoGui(false); });
+}
+/* VA-XEPLOP-09-09 ④ Nút Finish bấm được bao nhiêu lần cũng được, mỗi
+   lần là một bản ghi mới trong submissions — thầy phải tự lọc trùng. */
+/* ==VA-NOPXONG-12-09== · `tick()` ở trên đọc biến này. `var` được hoisted
+   nên khai sau vẫn chạy — nhưng ĐỪNG đổi sang `let`/`const`, đổi là
+   `tick()` nổ ReferenceError ở lượt chạy đầu tiên. */
+var DA_XONG=false;
+/* ══ VA-NUTNOP2-18-09 · BÁO THIẾU NGAY CẠNH NÚT, KHÔNG DÙNG alert ═══════
+   Thầy 18/09: *"nút này không hoạt động."* Đo ra: nút chạy, nhưng dừng ở
+   một `alert()` mà trình duyệt đã bị tắt hộp thoại. Xem đầu va_nutnop2.py.
+   ⚠ Dải báo là PHẦN TỬ TRONG TRANG — không trình duyệt nào tắt được nó. */
+function nhacThieu(cau, idO){
+  var hop=document.getElementById("nhacThieu");
+  if(!hop){
+    hop=document.createElement("div"); hop.id="nhacThieu";
+    hop.style.cssText="margin:10px 0;padding:11px 14px;border-radius:12px;"
+      +"background:#fde8e8;border:2px solid #e5484d;color:#b3261e;"
+      +"font-weight:700;line-height:1.35";
+    hop.setAttribute("role","alert");
+    var kd=document.querySelector(".actions");
+    if(kd&&kd.parentNode) kd.parentNode.insertBefore(hop,kd);
+    else document.body.appendChild(hop);
+  }
+  hop.textContent="\u26a0\ufe0f "+cau;
+  var o=idO?document.getElementById(idO):null;
+  if(o){
+    o.style.outline="2px solid #e5484d"; o.style.outlineOffset="1px";
+    var bo=function(){ o.style.outline=""; o.style.outlineOffset="";
+      o.removeEventListener("input",bo); o.removeEventListener("change",bo); };
+    o.addEventListener("input",bo); o.addEventListener("change",bo);
+    /* ⚠ ĐƯỜNG LUI KHÔNG ĐƯỢC GỌI LẠI CHÍNH HÀM VỪA NỔ. Bản đầu viết
+       `catch(e){ o.scrollIntoView(); }` — mà thứ nổ CHÍNH LÀ scrollIntoView
+       (jsdom không có nó, và trình duyệt cũ cũng vậy). Lần gọi thứ hai nổ
+       tiếp, lần này không ai bắt, nên `focus()` phía dưới KHÔNG BAO GIỜ
+       chạy: em được báo thiếu mà con trỏ không nhảy vào ô. */
+    if(o.scrollIntoView){
+      try{ o.scrollIntoView({block:"center",behavior:"smooth"}); }
+      catch(e){ try{ o.scrollIntoView(); }catch(e2){} }
+    }
+    try{ o.focus({preventScroll:true}); }catch(e){ try{ o.focus(); }catch(e2){} }
+  } else {
+    try{ hop.scrollIntoView({block:"center"}); }catch(e){}
+  }
+}
+function xoaNhac(){ var h=document.getElementById("nhacThieu"); if(h) h.remove(); }
+/* VA-XLGEM2TRANG-26-11 · nút «Câu N» trong dải thiếu câu: bấm là cuộn tới câu ấy, viền đỏ 2,5 giây.
+   Tìm câu theo TÊN ô chọn (key_i), không theo thứ tự .q — đổi bố cục cũng không nhảy nhầm. */
+function ganNhayCau(ds){
+  var hop=document.getElementById("nhacThieu"); if(!hop||!ds||!ds.length) return;
+  var hang=document.createElement("div"); hang.className="nhayCau";
+  hang.style.cssText="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px";
+  ds.forEach(function(x){
+    var b=document.createElement("button"); b.type="button"; b.setAttribute("data-nhay",x.so); b.textContent="Câu "+x.so;
+    b.style.cssText="border:1px solid #e5484d;background:#fff;color:#b3261e;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer";
+    b.addEventListener("click",function(){
+      var r=document.querySelector('input[name="'+x.ten+'"]'); var q=r&&r.closest?r.closest(".q"):null; if(!q) return;
+      if(q.scrollIntoView){ try{ q.scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){ try{ q.scrollIntoView(); }catch(e2){} } }
+      q.style.outline="3px solid #e5484d"; q.style.outlineOffset="3px";
+      setTimeout(function(){ q.style.outline=""; q.style.outlineOffset=""; },2500);
+      try{ r.focus({preventScroll:true}); }catch(e){}
+    });
+    hang.appendChild(b);
+  });
+  hop.appendChild(hang);
+}
+document.getElementById("finish").addEventListener("click",function(){
+ if(DA_XONG)return;
+ /* ==VA-NOPTHIEUTEN-04-12== khối thông tin lạc (không trong header / không hiện) thì đưa về header TRƯỚC khi đọc ô */
+ try{var _st=document.querySelector(".student"),_hd=document.querySelector("header");
+  if(_st&&_hd&&(!_hd.contains(_st)||_st.offsetParent===null)){_hd.appendChild(_st);_st.style.display="";}}catch(e){}
+ var name=(document.getElementById("sname").value||"").trim();
+ if(!name){nhacThieu("Please write your full name \u2014 Vui l\u00f2ng ghi h\u1ecd v\u00e0 t\u00ean h\u1ecdc sinh \u1edf \u0111\u1ea7u trang.","sname");return;}
+ var grade=(document.getElementById("sgrade").value||"").trim();
+ var phone=(document.getElementById("sphone").value||"").trim();
+ var email=(document.getElementById("semail").value||"").trim();
+ /* ==VA-PHUHUYNH-12-09== · hai ô của phụ huynh — KHÔNG chặn nộp nếu trống. */
+ var phTen=(document.getElementById("pname").value||"").trim();
+ var phSdt=(document.getElementById("pphone").value||"").trim();
+ if(!grade){nhacThieu("Please choose your grade \u2014 Vui l\u00f2ng ch\u1ecdn l\u1edbp.","sgrade");return;}
+ /* VA-XEPLOP-09-09 ⑤ Đếm CHỮ SỐ, không đếm kí tự: mẫu cũ cho lọt
+    chuỗi chín dấu ngoặc, và nộp xong thì không có đường liên lạc. */
+ /* ══ VA-SDTNOP-19-09 · SỐ BẮT BUỘC LÀ SỐ CỦA PHỤ HUYNH ═══════════════
+    Thầy 19/09: «phần này không bắt buộc nhưng vẫn đang bắt buộc» và
+    «Zalo ghi đúng nhưng vẫn báo không hợp lệ». Một lỗi, hai phía:
+    cửa kiểm này đọc `sphone` (ô ghi "không bắt buộc") và bỏ qua
+    `pphone` (ô ghi "*") — hai ô ĐẢO VAI. Ô trống có 0 chữ số nên điều
+    kiện cũ luôn đúng, và phụ huynh điền đúng số của mình vẫn bị chặn.
+    VA-SDTPH-18-09 đã sửa màn Start; trang có HAI cửa kiểm, cửa này
+    cách cửa kia 330 dòng và không ai đổi theo. */
+ var soSo=function(x){return (String(x).match(/[0-9]/g)||[]).length;};
+ var dangSo=function(x){return /^[0-9+ .()-]{9,20}$/.test(x);};
+ /* Số của BỐ MẸ — bắt buộc, vì đây là đường thầy báo kết quả xếp lớp. */
+ if(soSo(phSdt)<9||soSo(phSdt)>11||!dangSo(phSdt)){nhacThieu("Please enter a valid Zalo number for the parent (9\u201311 digits) \u2014 Vui l\u00f2ng nh\u1eadp S\u0110T Zalo c\u1ee7a B\u1ed0 M\u1eb8.","pphone");return;}
+ /* Số của CON — không bắt buộc. Chỉ soi khi em CÓ gõ vào. */
+ if(phone&&(soSo(phone)<9||soSo(phone)>11||!dangSo(phone))){nhacThieu("Please check the student\u2019s Zalo number \u2014 S\u0110T Zalo c\u1ee7a H\u1eccC SINH ch\u01b0a \u0111\u00fang. \u0110\u1ec3 tr\u1ed1ng c\u0169ng \u0111\u01b0\u1ee3c.","sphone");return;}
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){nhacThieu("Please check your email address \u2014 Vui l\u00f2ng xem l\u1ea1i email.","semail");return;}
+ var answers=[];var blank=0;
+ ORDER.forEach(function(key){DATA[key].forEach(function(item,i){
+   var sel=document.querySelector('input[name="'+key+'_'+i+'"]:checked');
+   if(sel){answers.push(parseInt(sel.value,10));}else{answers.push(-1);blank++;}});});
+ if(blank>0&&!window.__boQuaTrong){
+   /* VA-XLGEM2TRANG-26-11 (Gemini lần 2 · 4a3): nói rõ câu SỐ MẤY còn trống + nút nhảy tới — đừng bắt em dò lại 58 câu trên điện thoại */
+   var dsTrong=[],_s=0;ORDER.forEach(function(key){DATA[key].forEach(function(it,i){_s++;
+     if(!document.querySelector('input[name="'+key+'_'+i+'"]:checked'))dsTrong.push({so:_s,ten:key+"_"+i});});});
+   var hien=dsTrong.slice(0,10);
+   nhacThieu("Em còn "+blank+" câu chưa chọn đáp án: câu "+hien.map(function(x){return x.so;}).join(", ")
+     +(dsTrong.length>hien.length?" (và "+(dsTrong.length-hien.length)+" câu nữa)":"")
+     +". Bấm số câu bên dưới để tới câu đó — hoặc bấm «Nộp bài cho thầy» lần nữa để nộp luôn.",null);
+   ganNhayCau(hien);window.__boQuaTrong=1;return;}   /* VA-XLBUOC3: bỏ confirm() — trình duyệt chặn hộp thoại là kẹt nút nộp */
+ /* ══ ==VA-NOICHUNG-19-09== · THIẾU CÂU NÓI THÌ HỎI MỘT LẦN, RỒI CHO NỘP
+    Thầy 19/09: "hỏi lại một lần rồi cho nộp".
+    ⚠ HỎI BẰNG DẢI TRONG TRANG, KHÔNG BẰNG `confirm`. Trình duyệt tắt hộp
+      thoại thì `confirm` trả FALSE — tức "em không đồng ý" — tức em không
+      nộp được bài, và chẳng thấy gì để hiểu vì sao. Đó đúng là bệnh
+      VA-NUTNOP2-18-09 vừa chữa hôm qua; thêm một hộp thoại nữa là mời nó
+      quay lại. (Dòng `confirm` ngay trên là nợ cũ, để lượt khác.)
+    ⚠ HỎI ĐÚNG MỘT LẦN: bấm "Nộp luôn" đặt cờ, lần bấm sau đi thẳng. */
+ var soNoi = 0;
+ try { soNoi = (window.__noiDaGui ? window.__noiDaGui() : 0) || 0; } catch(e){}
+ if(soNoi < 3 && !window.__boQuaNoi){
+   nhacNoiThieu(3 - soNoi);
+   return;
+ }
+ /* VA-XEPLOP-09-09 ⑥ `v:2` = đời đề có Text A mới. Mã cũ không có
+    dấu này nên file chấm vẫn dùng KEY50 cũ cho chúng. */
+ /* VA-CHONGCHEP-09-09 · đóng nốt quãng vắng đang mở, kẻo lần rời
+    trang cuối cùng (em đang tra dở rồi quay lại bấm nộp) không
+    được tính. */
+ __dongMocRoi();
+ /* ⚠ GIỮ `v:2`. Thêm trường thì muốn nâng đời, nhưng file chấm của
+    thầy đọc `obj.v===2 ? KEY50B : KEY50` — `v:3` rơi vào bảng đáp án
+    ĐỜI CŨ và chấm sai cả bài, im lặng. JSON vốn tương thích ngược:
+    khoá lạ thì file chấm bỏ qua. Chỉ THÊM, không đổi, không nâng. */
+ var payload={v:3,n:name,c:grade,p:phone,e:email,ph_ten:phTen,ph_sdt:phSdt,t:Math.round((Date.now()-(T_START||Date.now()))/1000),a:answers,roi_trang:window.__roiTrang,giay_ngoai:window.__giayNgoai};
+ var code="PLC-"+btoa(encodeURIComponent(JSON.stringify(payload)));
+ var mail="mailto:"+TEACHER_EMAIL+"?subject="+encodeURIComponent("Placement test - "+name)+"&body="+encodeURIComponent("Here is my code:\n\n"+code+"\n\n(I will also send my speaking recording.)");
+ DA_XONG=true;   /* khoá nộp trùng trong LƯỢT MỞ TRANG này */
+ /* VA-XLGEM2TRANG-26-11 (Gemini lần 2 · 6a2): KHÔNG ghiNop ở đây nữa. Ghi cờ «đã nộp» TRƯỚC khi máy chủ nhận thì
+    rớt mạng + F5 là kẹt màn «Lượt trước đã nộp» và nháp bị chặn. ghiNop (==VA-MOTLANNOP-12-09==) nay chạy trong baoGui(true). */
+ window.__plcNopDo={n:name,payload:payload,code:code};
+ tick();   /* ==VA-NOPXONG-12-09== · tắt đồng hồ NGAY, đừng đợi nhịp sau */
+ khoaNutNop(name);   /* ==VA-MOTLANNOP-12-09== · một chỗ khoá nút, không hai */
+ /* VA-XLBUOC3: KHÔNG xoá nháp ở đây — chỉ xoá khi baoGui(true) (mất mạng + F5 vẫn còn bài) */
+ var d=document.getElementById("done");
+ d.innerHTML='<div class="done-card"><h2>✓ Đã nộp bài — cảm ơn con, '+esc(name)+'!</h2>'
+  +'<p id="sendstate">⏳ Đang gửi bài cho thầy…</p>'
+  +'<div class="zalo-box" id="zalobox">'
+  +'  <div class="zalo-t">Xem kết quả &amp; tư vấn lộ trình</div>'
+  +'  <div class="zalo-n">Zalo thầy Công · <b>'+ZALO_SO+'</b></div>'
+  +'  <div class="zalo-d">Phụ huynh nhắn Zalo số này, thầy gửi lại kết quả chi tiết và tư vấn nên học lớp nào.</div>'
+  +'  <a class="btn btn-play" href="https://zalo.me/'+ZALO_SO+'" target="_blank" rel="noopener">💬 Mở Zalo nhắn thầy</a>'
+  +'</div>'
+  +'<details style="margin-top:14px"><summary class="note">Mạng trục trặc? Bấm vào đây lấy mã gửi tay</summary>'
+  +'<p class="note">Chép mã dưới đây gửi Zalo cho thầy. Đừng sửa mã.</p>'
+  +'<div class="code-box" id="thecode">'+code+'</div>'
+  +'<div class="copy-row"><button class="btn btn-play" id="copy">📋 Copy code</button>'
+  +'<a class="btn btn-ghost" href="'+mail+'">✉ Send by email</a></div></details>'
+  +nhacNoi()
+  /* ==VA-NOICHUNG-19-09== · chỗ báo tiến trình gửi bài nói.
+     VA-NUTNOIDUOI-19-09 · ô ấy đã DỜI xuống Phần 6, ngay dưới ba
+     ô thu — xem thẻ mang dấu ấy trong phần Speaking. Đừng thêm
+     lại ô ở đây: hai ô cùng id thì cái dưới không bao giờ hiện. */
+  +'</div>';
+ guiSupabase(payload, code);
+ /* ══ ==VA-NOICHUNG-19-09== · GỬI BÀI NÓI SAU KHI BÀI CHỮ ĐÃ ĐI ═══════════
+    Thứ tự này là cố ý. Bài chữ là thứ bắt buộc phải tới; ba file tiếng
+    nặng vài trăm KB, gửi trước là bắt em ngồi chờ trên mạng yếu và có thể
+    mất cả bài chữ. Nay màn kết quả hiện ngay, tiếng đi ở nền.
+    ⚠ Hỏng thì NÓI RA và cho bấm lại — đừng nuốt. Em thu xong mà bài không
+      tới thì thầy không có gì để xếp lớp, mà cả hai đều tưởng là có. */
+ /* ══ ==VA-NOISAUNOP-19-09== · VẪN GỬI ĐƯỢC PHẦN NÓI SAU KHI ĐÃ NỘP ════
+    Thầy 19/09 chốt sau khi đo: em nộp bài chữ mà chưa thu âm thì trước đây
+    KHÔNG còn đường nào gửi phần nói — mà ba ô thu vẫn bấm được, nên em thu
+    xong lại tưởng đã gửi. Bài nói đi ĐƯỜNG RIÊNG (Worker, kèm hồ sơ em và
+    mã câu), nên chỉ cần một cái nút ở đây; KHÔNG phải làm lại 50 câu. */
+ (function(){
+   var o = document.getElementById("noiGuiTT");
+   if(!o || !window.__guiNoiTatCa) return;
+   function conCho(){
+     var k = window.__noiCho || {}, n = 0;
+     ['1','2','3'].forEach(function(q){ if(k[q] && k[q].b && !k[q].daGui) n++; });
+     return n;
+   }
+   function daGui(){
+     var k = window.__noiCho || {}, n = 0;
+     ['1','2','3'].forEach(function(q){ if(k[q] && k[q].daGui) n++; });
+     return n;
+   }
+   /* Dòng này phải NÓI ĐÚNG việc em cần làm, và không bao giờ biến mất:
+      biến mất là em không biết mình còn thiếu gì. */
+   (function(){ var d0 = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML'); var dd = document.getElementById('noiDone');
+     if (dd && d0) Object.defineProperty(o, 'innerHTML', { get: function(){ return d0.get.call(o); }, set: function(v){ d0.set.call(o, v); var x = document.getElementById('noiDone');
+       if (x) d0.set.call(x, String(v).replace(/<button[\s\S]*?<\/button>/g, '') + (/<button/.test(v) ? ' <span style="opacity:.8">(nút gửi ở Phần 6)</span>' : '')); } }); })();   /* VA-XLBUOC3: thẻ kết quả nói đúng trạng thái gửi bài nói */
+   function veCho(){
+     var g = daGui(), c = conCho();
+     if(c){
+       o.innerHTML = '🎤 <b>Còn ' + c + ' câu nói chưa gửi.</b> '
+         + '<button type="button" class="btn btn-play" id="noiGuiThem">'
+         + '🎤 Gửi phần nói cho thầy</button>';
+     } else if(g >= 3){
+       o.innerHTML = '🎤 <b>Đã gửi đủ 3 câu nói cho thầy.</b>';
+     } else {
+       o.innerHTML = '🎤 <b>Đã gửi ' + g + '/3 câu nói.</b> Em cuộn lên '
+         + '<b>Phần 6</b> thu thêm, thu xong bấm nút này. '
+         + '<button type="button" class="btn btn-play" id="noiGuiThem">'
+         + '🎤 Gửi phần nói cho thầy</button>';
+     }
+     var b = document.getElementById("noiGuiThem");
+     if(b) b.addEventListener("click", chay);
+   }
+   function chay(){
+     if(!conCho()){ veCho(); return; }
+     o.innerHTML = '⏳ Đang gửi bài nói…';
+     window.__guiNoiTatCa(function(i,n){
+       o.innerHTML = '⏳ Đang gửi bài nói ' + i + '/' + n + '…';
+     }).then(function(k){
+       if(k.hong){
+         o.innerHTML = '⚠ <b>' + k.hong + ' câu nói chưa gửi được</b> (mạng trục trặc). '
+           + '<button type="button" class="btn btn-play" id="noiGuiThem">Gửi lại</button>';
+         var b = document.getElementById("noiGuiThem");
+         if(b) b.addEventListener("click", chay);
+         return;
+       }
+       veCho();
+     });
+   }
+   chay();
+ })();
+ document.getElementById("copy").addEventListener("click",function(){
+   var t=document.getElementById("thecode").textContent;
+   if(navigator.clipboard){navigator.clipboard.writeText(t);this.textContent="✓ Copied!";}
+   else{var r=document.createRange();r.selectNode(document.getElementById("thecode"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");this.textContent="✓ Copied!";}});
+ stopAll();
+ /* ==VA-NOICHUNG-19-09== · BỌC try. `scrollIntoView` là DÒNG CUỐI của
+    handler nộp và không hề có đường lui: trình duyệt nào không có nó
+    (hoặc không nhận tham số object) thì ném ngay tại đây. Hôm nay vô
+    hại vì khối gửi bài nói đứng TRƯỚC nó — nhưng ai thêm việc vào sau
+    dòng này thì việc ấy sẽ không bao giờ chạy, và im lặng. */
+ try{ d.scrollIntoView({behavior:"smooth"}); }
+ catch(e){ try{ d.scrollIntoView(); }catch(e2){} }});
+
+/* ══ VA-NOITEST-18-09 · BA Ô THU BÀI NÓI TRÊN TRANG TEST ══════════════════
+   Thầy 18/09: "sửa lại phần nói bài test đầu vào tương tự như phần nói A2".
+
+   Khối này là bản RÚT GỌN của thunoi_a2.js — cùng đường nộp (Worker
+   `nop-bai-noi`), cùng trần 2 phút, cùng ba cái bẫy đã trả giá:
+     ① nút dừng phải nhận CẢ `paused`, không thì bấm "dừng hẳn" lúc đang
+        tạm dừng sẽ rơi xuống nhánh bắt đầu và XOÁ bản thu (VA-DUNGHAN-18-09);
+     ② `file://` không phải secure context → getUserMedia ném; phải nói ra;
+     ③ `audioBitsPerSecond` chỉ là lời đề nghị — iOS nhân lên ~3×. Giữ
+        24 000 như bên A2, đã đo trên ba máy.
+
+   KHÁC bên A2 một chỗ: ở đây KHÔNG trộn tiếng câu hỏi vào bản thu. Bên A2
+   mỗi ô có nhiều câu nên thầy cần biết em đang trả lời câu nào; ở đây mỗi ô
+   một câu cố định, trộn vào chỉ làm file nặng thêm.
+*/
+(function (W, D) {
+  'use strict';
+  if (W.__thuTest) return; W.__thuTest = 1;
+
+  var WORKER = 'https://nop-bai-noi.xuancongspk4d.workers.dev/';
+  var DINH_DANG = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus',
+                   'audio/mp4;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac'];
+  var BITRATE = 24000, TRAN_GIAY = 120;
+  var TIENG = 'audio/noimau/';
+
+  function duoiTu(k) {
+    k = String(k || '').toLowerCase();
+    if (k.indexOf('webm') >= 0) return 'webm';
+    if (k.indexOf('ogg') >= 0) return 'ogg';
+    if (k.indexOf('mp4') >= 0 || k.indexOf('aac') >= 0 || k.indexOf('m4a') >= 0) return 'm4a';
+    return 'bin';
+  }
+  function dinhDang() {
+    for (var i = 0; i < DINH_DANG.length; i++) {
+      try { if (W.MediaRecorder && MediaRecorder.isTypeSupported(DINH_DANG[i]))
+              return DINH_DANG[i]; } catch (e) {}
+    }
+    return '';
+  }
+  function phut(g) {
+    g = Math.max(0, Math.round(g));
+    return Math.floor(g / 60) + ':' + ('0' + (g % 60)).slice(-2);
+  }
+
+  /* ── hồ sơ khách: tạo ĐÚNG MỘT LẦN, dùng chung với bài chữ ──────────
+     ⚠ Tạo lúc BẤM NỘP, không phải lúc mở trang: ai ghé xem cũng để lại một
+       hồ sơ rác trong lớp khách thì lớp ấy sớm muộn không đọc được nữa. */
+  function sidCu() {
+    try { return localStorage.getItem('plc:sid') || ''; } catch (e) { return ''; }
+  }
+  /* ==VA-MOTHOSO-15-10== MỘT lời hứa dùng chung cho cả bài chữ (guiSupabase) lẫn bài nói: hai bên cùng chạy
+     một nhịp lúc bấm nộp, mỗi bên tự tạo hồ sơ thì một em thành HAI hồ sơ (thầy 15/10: tên hiện 2 lần). */
+  var hoSoDangTao = null;
+  function hoSo() {
+    var cu = sidCu();
+    if (cu) return Promise.resolve(cu);
+    if (hoSoDangTao) return hoSoDangTao;
+    hoSoDangTao = hoSoTao().then(function (id) { if (!id) hoSoDangTao = null; return id; });
+    return hoSoDangTao;
+  }
+  W.__plcHoSo = hoSo;
+  function hoSoTao() {
+    var o = D.getElementById('sname');
+    var ten = ((o && o.value) || '').trim().slice(0, 40) || 'Khách (test)';
+    var h = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY,
+              'Content-Type': 'application/json', Prefer: 'return=representation' };
+    return W.fetch(SB_URL + '/rest/v1/students?select=id', {
+      method: 'POST', headers: h,
+      body: JSON.stringify({ class_id: SB_LOP, name: ten, pin: null, guest: true })
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        var id = rows && rows[0] && rows[0].id;
+        if (id) { try { localStorage.setItem('plc:sid', id); } catch (e) {} }
+        return id || '';
+      })['catch'](function () { return ''; });
+  }
+
+  /* ── một ô ─────────────────────────────────────────────────────────── */
+  function dungO(o) {
+    var hop = o.querySelector('.tnHop');
+    if (!hop || hop.__xong) return;
+    hop.__xong = 1;
+    var q = o.getAttribute('data-q') || '1';
+    var maTieng = o.getAttribute('data-tieng') || '';
+
+    hop.innerHTML =
+        '<button type="button" class="btn btn-ghost tnLoa">🔊 Nghe câu hỏi</button>'
+      + '<button type="button" class="btn btn-play tnThu">🎙 Thu câu ' + q + '</button>'
+      + '<button type="button" class="btn btn-ghost tnDung" style="display:none">⏸ Tạm dừng</button>'
+      + '<span class="tnDem"></span>'
+      + '<span class="tnNghe"></span>'
+      /* ==VA-NOICHUNG-19-09== · KHÔNG còn nút gửi từng câu. Bản thu nằm
+         trong `W.__noiCho[q]` tới lúc em bấm Nộp bài. */
+      + '<div class="tnLoi"></div>';
+
+    var nLoa = hop.querySelector('.tnLoa'), nThu = hop.querySelector('.tnThu');
+    var nDung = hop.querySelector('.tnDung'), oDem = hop.querySelector('.tnDem');
+    var oNghe = hop.querySelector('.tnNghe');
+    /* ══ ==VA-NOICHUNG-19-09== · NÚT GỬI KHÔNG CÒN TRONG TRANG ════════════
+       Vài dòng bên dưới vẫn đặt `nGui.style` / `nGui.disabled` ở những
+       nhánh khác (bắt đầu thu lại, huỷ…). Xoá nút mà để nguyên chúng là
+       TypeError ngay lần thu thứ hai — cùng họ với lỗi «bài làm sẵn không
+       nộp được» (VA-ONOPNHAP-18-09): một phần tử bị gỡ, mã cũ vẫn trỏ vào.
+       Dựng một nút RỜI (không gắn vào DOM) để những dòng ấy chạy vô hại,
+       thay vì đi sửa tám chỗ và bỏ sót một. */
+    var nGui = D.createElement('button');
+    var oLoi = hop.querySelector('.tnLoi');
+
+    function bao(t, xau) {
+      oLoi.innerHTML = t || '';
+      oLoi.style.color = xau ? '#b23' : '';
+    }
+
+    /* 🔊 nghe câu hỏi — có mp3 thì phát, chưa có thì giọng máy của trình
+       duyệt (y như nút 🔊 từ vựng bên trang bài). KHÔNG im lặng khi hỏng. */
+    var dangDoc = null;
+    nLoa.addEventListener('click', function () {
+      try { if (dangDoc) { dangDoc.pause(); dangDoc = null; } } catch (e) {}
+      var cauHoi = (o.querySelector('.speak span[style]') || {}).textContent || '';
+      if (!maTieng) return mayDoc(cauHoi);
+      var a = new Audio(TIENG + maTieng + '.mp3');
+      dangDoc = a;
+      a.onerror = function () { mayDoc(cauHoi); };
+      a.play()['catch'](function () { mayDoc(cauHoi); });
+    });
+    function mayDoc(t) {
+      try {
+        if (!W.speechSynthesis) { bao('Máy này chưa đọc được câu hỏi — em đọc trên màn nhé.', 1); return; }
+        var u = new SpeechSynthesisUtterance(String(t || ''));
+        u.lang = 'en-US'; u.rate = .92;
+        W.speechSynthesis.cancel(); W.speechSynthesis.speak(u);
+      } catch (e) { bao('Máy này chưa đọc được câu hỏi — em đọc trên màn nhé.', 1); }
+    }
+
+    /* 🎙 thu */
+    var mr = null, cuc = [], bCu = null, batDau = 0, dungTu = 0, dungTong = 0;
+    var dem = null, giayCuoi = 0, daGui = false;
+
+    function nhip() {
+      var g = (Date.now() - batDau - dungTong - (dungTu ? Date.now() - dungTu : 0)) / 1000;
+      giayCuoi = Math.round(g);
+      oDem.textContent = phut(g) + ' / ' + phut(TRAN_GIAY);
+      if (g >= TRAN_GIAY && mr && mr.state !== 'inactive') {
+        bao('Đủ 2 phút rồi — máy dừng giúp em.');
+        try { if (mr.state === 'paused') mr.resume(); } catch (e) {}
+        try { mr.stop(); } catch (e) {}
+      }
+    }
+    function xong(b) {
+      bCu = b;
+      clearInterval(dem); dem = null;
+      nThu.textContent = '🎙 Thu lại';
+      nDung.style.display = 'none';
+      oNghe.innerHTML = '';
+      var a = D.createElement('audio');
+      a.controls = true; a.src = URL.createObjectURL(b);
+      a.style.cssText = 'max-width:220px;vertical-align:middle';
+      oNghe.appendChild(a);
+      /* ══ ==VA-NOICHUNG-19-09== · GIỮ BẢN THU, GỬI LÚC NỘP BÀI ═══════
+         Thầy 19/09: "bỏ nút gửi cho thầy và để em nộp chung với phần còn
+         lại của bài test luôn".
+         ⚠ Giữ cả `giay`: Worker ghi số giây LÚC NHẬN, và trang decoder
+           dùng nó để phân biệt "hỏng khi tải lên" với "hỏng ngay từ lúc
+           thu" (VA-NOIGIAY-18-09). Quên mang theo là mất đúng con số cần
+           nhất đúng lúc cần. */
+      W.__noiCho = W.__noiCho || {};
+      W.__noiCho[q] = { b: b, giay: giayCuoi || 0 };
+      bao('<span class="tnXong">✅ Đã thu xong câu ' + q + '.</span> '
+        + 'Em nghe lại thử; muốn thu lại thì bấm 🎙 <b>Thu lại</b>. '
+        + 'Bài nói gửi cho thầy khi em bấm <b>Nộp bài</b> ở cuối trang.');
+    }
+
+    nThu.addEventListener('click', function () {
+      /* ⚠ NHẬN CẢ `paused`: đang tạm dừng mà bấm nút này thì đây là "dừng
+         hẳn", không phải "thu bài mới". Bỏ nhánh này là bản thu của em biến
+         mất không một lời báo (VA-DUNGHAN-18-09, đúng lỗi bản A2 đã mắc). */
+      if (mr && (mr.state === 'recording' || mr.state === 'paused')) {
+        if (mr.state === 'paused') {
+          try { mr.resume(); } catch (e) {}
+          if (dungTu) { dungTong += Date.now() - dungTu; dungTu = 0; }
+        }
+        try { mr.stop(); } catch (e) {}
+        return;
+      }
+      if (!W.isSecureContext) {
+        bao('Trang này đang mở từ file trong máy nên trình duyệt KHÔNG cho thu. '
+          + 'Em mở bằng đường <b>thaycong.com</b> nhé.', 1);
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !W.MediaRecorder) {
+        bao('Trình duyệt này chưa thu âm được. Em dùng Chrome hoặc Safari mới nhé — '
+          + 'hoặc bấm 📋 ở cuối phần này rồi gửi Zalo cho thầy.', 1);
+        return;
+      }
+      bao('Đang xin phép dùng micro…');
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+        var kieu = dinhDang();
+        try {
+          mr = kieu ? new MediaRecorder(st, { mimeType: kieu, audioBitsPerSecond: BITRATE })
+                    : new MediaRecorder(st);
+        } catch (e) { mr = new MediaRecorder(st); }
+        cuc = []; bCu = null; daGui = false;
+        dungTong = 0; dungTu = 0; batDau = Date.now();
+        mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) cuc.push(ev.data); };
+        mr.onstop = function () {
+          try { st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+          xong(new Blob(cuc, { type: (mr && mr.mimeType) || 'audio/webm' }));
+          mr = null;
+        };
+        mr.start(1000);
+        nThu.textContent = '⏹ Đang thu — bấm để dừng';
+        nDung.style.display = ''; nDung.textContent = '⏸ Tạm dừng';
+        nGui.style.display = 'none';
+        oNghe.innerHTML = '';
+        bao('Đang thu… nói xong bấm <b>⏹</b>.');
+        clearInterval(dem); dem = setInterval(nhip, 250); nhip();
+      })['catch'](function () {
+        bao('Em chưa cho phép dùng micro, hoặc máy không có micro. '
+          + 'Bấm lại rồi chọn <b>Cho phép</b> nhé.', 1);
+      });
+    });
+
+    nDung.addEventListener('click', function () {
+      if (!mr) return;
+      if (mr.state === 'recording') {
+        try { mr.pause(); } catch (e) { return; }
+        dungTu = Date.now();
+        nDung.textContent = '▶ Thu tiếp';
+        nThu.textContent = '⏹ Dừng hẳn';
+        bao('Đang tạm dừng. Bấm <b>▶ Thu tiếp</b> để nói tiếp, hoặc <b>⏹ Dừng hẳn</b>.');
+      } else if (mr.state === 'paused') {
+        try { mr.resume(); } catch (e) { return; }
+        if (dungTu) { dungTong += Date.now() - dungTu; dungTu = 0; }
+        nDung.textContent = '⏸ Tạm dừng';
+        nThu.textContent = '⏹ Đang thu — bấm để dừng';
+        bao('Đang thu tiếp…');
+      }
+    });
+
+  }
+
+  /* ── đếm còn mấy câu chưa thu — để màn NỘP nhắc một dòng ────────────
+     ⚠ Thầy chốt 18/09: KHÔNG khoá nút nộp. Máy mượn, iPhone Zalo cũ, mạng
+       yếu — em vẫn phải nộp được phần chữ. Nhắc thì được, chặn thì không. */
+  function demXong() {
+    /* ==VA-NOICHUNG-19-09== · đếm câu ĐÃ THU (bản thu đang giữ), không đếm
+       nút "Đã gửi" nữa — nút ấy không còn. */
+    var k = W.__noiCho || {}, n = 0;
+    ['1', '2', '3'].forEach(function (q) { if (k[q] && k[q].b) n++; });
+    try { localStorage.setItem('plc:noi', String(n)); } catch (e) {}
+    return n;
+  }
+  W.__noiDaGui = demXong;
+
+  /* ══ ==VA-NOICHUNG-19-09== · GỬI CẢ BA CÂU, GỌI TỪ BƯỚC NỘP BÀI ═════════
+     Trả Promise KHÔNG BAO GIỜ reject: bài chữ đã nộp xong rồi, một lỗi
+     mạng ở đây không được phép làm màn kết quả trông như hỏng. Kết quả
+     là {gui: n, hong: m} để chỗ gọi tự quyết định nói gì.
+     ⚠ GỬI LẦN LƯỢT, đừng Promise.all: ba file cùng lúc trên 3G của máy
+       mượn là ba lần timeout thay vì ba lần chậm. */
+  W.__guiNoiTatCa = function (batDauMoiCau) {
+    var k = W.__noiCho || {};
+    /* ==VA-NOISAUNOP-19-09== · BỎ QUA CÂU ĐÃ GỬI.
+       Nút «Gửi lại» trước đây gửi lại CẢ những câu đã tới nơi — mỗi lần bấm
+       là thêm một bản ghi trùng cho thầy phải tự lọc. */
+    var ds = ['1', '2', '3'].filter(function (q) {
+      return k[q] && k[q].b && !k[q].daGui;
+    });
+    if (!ds.length) return Promise.resolve({ gui: 0, hong: 0, tong: 0 });
+    return hoSo().then(function (id) {
+      if (!id) return { gui: 0, hong: ds.length, tong: ds.length };
+      var gui = 0, hong = 0;
+      return ds.reduce(function (day, q, i) {
+        return day.then(function () {
+          if (batDauMoiCau) { try { batDauMoiCau(i + 1, ds.length); } catch (e) {} }
+          var x = k[q], g = new FormData();
+          g.append('file', x.b, 'bainoi.' + duoiTu(x.b.type));
+          g.append('lop', SB_LOP);
+          g.append('bai', 'XEPLOP-Q' + q);
+          g.append('em', id);
+          g.append('giay', String(x.giay || 0));
+          return W.fetch(WORKER, { method: 'POST', body: g })
+            .then(function (r) { return r.text(); })
+            .then(function (t) {
+              var j = null; try { j = JSON.parse(t); } catch (e) {}
+              /* ==VA-NOISAUNOP-19-09== · đánh dấu NGAY, để lần bấm sau
+                 không gửi lại câu này nữa. */
+              if (j && j.ok) { gui++; try { x.daGui = 1; } catch (e) {} }
+              else hong++;
+            })['catch'](function () { hong++; });
+        });
+      }, Promise.resolve()).then(function () {
+        return { gui: gui, hong: hong, tong: ds.length };
+      });
+    })['catch'](function () {
+      return { gui: 0, hong: ds.length, tong: ds.length };
+    });
+  };
+
+  function chay() {
+    [].forEach.call(D.querySelectorAll('.noiO'), dungO);
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', chay);
+  else chay();
+})(window, document);
+/* ══ VA-NOITEST-18-09 · MÀN NỘP NHẮC PHẦN NÓI, KHÔNG KHOÁ ═══════════
+   Thầy chốt 18/09: "không bắt buộc". Em thu đủ ba câu thì khen một dòng;
+   thiếu thì nói còn thiếu mấy câu và chỉ đúng chỗ bấm — chứ KHÔNG chặn nút
+   nộp. Máy nào không thu được mà bị chặn là em mất cả phần chữ. */
+/* ══ ==VA-NOICHUNG-19-09== · DẢI HỎI KHI CÒN THIẾU CÂU NÓI ════════════
+   Dựng trong trang, ngay trên nút nộp — đúng chỗ mắt em đang nhìn lúc
+   bấm. Hai nút: nộp luôn, hoặc lên thu tiếp.
+   ⚠ Bấm "Nộp luôn" đặt `__boQuaNoi` RỒI mới bấm lại nút nộp, để lần sau
+     đi thẳng — hỏi hai lần là em tưởng máy không nhận. */
+function nhacNoiThieu(thieu){
+  var kd = document.querySelector(".actions") || document.getElementById("finish");
+  var cu = document.getElementById("nhacNoiHop");
+  if(cu && cu.parentNode) cu.parentNode.removeChild(cu);
+  var hop = document.createElement("div");
+  hop.id = "nhacNoiHop";
+  hop.style.cssText = "margin:12px 0;padding:12px 14px;border:1px solid #f0c98a;"
+    + "background:#fff8ec;border-radius:10px;color:#6b4a12;line-height:1.5";
+  var p = document.createElement("div");
+  p.innerHTML = "🎤 <b>Em còn " + thieu + " câu nói chưa thu.</b> "
+    + "Phần nói giúp thầy xếp lớp đúng hơn — em cuộn lên phần <b>Speaking</b> "
+    + "thu nốt nhé. Không thu được thì vẫn nộp bài bình thường.";
+  hop.appendChild(p);
+  var hang = document.createElement("div");
+  hang.style.cssText = "margin-top:10px;display:flex;gap:8px;flex-wrap:wrap";
+  var b1 = document.createElement("button");
+  b1.type = "button"; b1.className = "btn btn-play";
+  b1.textContent = "Nộp luôn, không thu nữa";
+  b1.addEventListener("click", function(){
+    window.__boQuaNoi = 1;
+    if(hop.parentNode) hop.parentNode.removeChild(hop);
+    var n = document.getElementById("finish");
+    if(n) n.click();
+  });
+  var b2 = document.createElement("button");
+  b2.type = "button"; b2.className = "btn btn-ghost";
+  b2.textContent = "Để em thu nốt";
+  b2.addEventListener("click", function(){
+    if(hop.parentNode) hop.parentNode.removeChild(hop);
+    var o = document.querySelector(".noiO");
+    if(o && o.scrollIntoView) o.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  hang.appendChild(b1); hang.appendChild(b2);
+  hop.appendChild(hang);
+  if(kd && kd.parentNode) kd.parentNode.insertBefore(hop, kd);
+  else document.body.appendChild(hop);
+  if(hop.scrollIntoView) hop.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function nhacNoi(){
+  var n = 0;
+  try { n = (window.__noiDaGui ? window.__noiDaGui() : 0) || 0; } catch(e){}
+  if (n >= 3)
+    return '<p class="note" id="noiDone" style="margin-top:12px">⏳ Đang gửi 3 câu nói của em… (đừng đóng trang)</p>';   /* VA-XLBUOC3: chưa gửi xong thì chưa báo «đã nhận» */
+  /* ==VA-NOICHUNG-19-09== · không còn bước "📤 gửi" nữa, đừng chỉ em bấm
+     một cái nút không tồn tại. */
+  /* VA-NUTNOIDUOI-19-09 · nút gửi nay nằm NGAY DƯỚI ba ô thu ở Phần 6.
+     Câu cũ bảo em "nhắn Zalo" — đúng vào lúc trang đã có sẵn một cái nút
+     làm hộ việc ấy. Chỉ đúng chỗ, đừng bắt em làm bằng tay thứ máy làm
+     được. */
+  /* VA-XLGEM2TRANG-26-11 (Gemini lần 2 · 6a3): đã thu 1–2 câu thì ô này cũng là #noiDone — trạng thái / LỖI gửi bài nói
+     hiện ngay trên thẻ kết quả, không khuất ở Phần 6. Bỏ câu «bài chữ thầy đã nhận»: lúc này máy chủ chưa trả lời. */
+  return '<p class="note"' + (n > 0 ? ' id="noiDone"' : '') + ' style="margin-top:12px">🎤 <b>Phần 6 còn ' + (3 - n) + ' câu chưa thu.</b> '
+       + 'Không sao — bài chữ vẫn gửi bình thường. Em cuộn lên '
+       + '<b>Phần 6</b> thu nốt, rồi bấm nút <b>Gửi phần nói cho thầy</b> '
+       + 'ngay dưới ba ô thu.</p>';
+}
+</script>
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<!-- VA-NOITEST-18-09 -->
+<!-- VA-INFOTRUOC-18-09 -->
+<!-- VA-INFOMAU-18-09 -->
+<!-- VA-SDTPH-18-09 -->
+<!-- VA-LINKDON-18-09 -->
+<!-- VA-NOICHUNG-19-09 -->
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+</body></html>

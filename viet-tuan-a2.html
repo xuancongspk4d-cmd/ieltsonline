@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Weekly Writing · A2</title>
+<!--
+  ==VA-VIETTUAN-04-11== · ĐỀ VIẾT TUẦN A2 — em viết, MÁY CHẤM (Claude qua worker /viettuan), máy chủ ghi kết quả. Thầy 04/11: «làm nhé».
+  · Đề theo chương lớp đang học (bài mới nhất trong tq_bai_lop), đổi đề a/b theo tuần chẵn/lẻ; em có thể chọn đề còn lại.
+  · Trước khi viết em bấm điều kiện làm (VA-DNDK). Nháp + mã lượt lưu trên máy: tải lại không mất; gửi lại CÙNG mã lượt → máy chủ trả kết quả cũ, không chấm hai lần.
+  · Điểm do MÁY CHỦ tính; trang chỉ hiện. Lạc đề → «Not included: task requirements not met» (luật thầy: bài sai yêu cầu không tính).
+-->
+<style>
+:root{ --nen:#0f1a2b; --the:#17263d; --chu:#eef3fb; --mo:#9fb3cf; --amber:#f8c95c; --xanh:#3ecf8e; --do:#ff6b6b; --teal:#2bb3c0; }
+*{ box-sizing:border-box; } body{ margin:0; background:var(--nen); color:var(--chu); font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main{ max-width:680px; margin:0 auto; padding:18px 14px 60px; }
+h1{ font-size:1.35rem; margin:.2rem 0; } .vi{ display:block; color:var(--mo); font-size:.86rem; font-weight:400; }
+.sub{ color:var(--mo); font-size:.95rem; margin:.3rem 0 .8rem; } .the{ background:var(--the); border-radius:16px; padding:16px; margin:12px 0; }
+.de{ font-size:1.08rem; font-weight:600; } ul{ margin:.4rem 0 .2rem 1.1rem; padding:0; }
+textarea{ width:100%; min-height:220px; font:inherit; font-size:16px; padding:12px; border-radius:12px; border:2px solid #2c4670; background:#0e1828; color:var(--chu); }
+button{ font:inherit; cursor:pointer; } .nut{ background:var(--amber); color:#1b1b1b; border:0; border-radius:12px; padding:11px 18px; font-weight:800; margin:6px 6px 0 0; }
+.nut.phu{ background:#2c4670; color:var(--chu); } .nut[disabled]{ opacity:.45; cursor:default; }
+.chon{ display:block; width:100%; text-align:left; margin:8px 0; padding:12px 14px; border-radius:12px; border:2px solid #2c4670; background:#1c2f4d; color:var(--chu); }
+.dem{ color:var(--mo); font-size:.9rem; } .dem.ok{ color:var(--xanh); } .loi{ color:var(--do); }
+.diem{ font-size:2.1rem; font-weight:800; color:var(--amber); } .tag{ display:inline-block; font-size:.78rem; background:#2c4670; padding:2px 9px; border-radius:999px; color:#cfe0ff; }
+table{ width:100%; border-collapse:collapse; margin:.4rem 0; } td{ padding:6px 4px; border-bottom:1px solid #24395c; vertical-align:top; } td.so{ text-align:right; font-weight:800; white-space:nowrap; }
+.chip{ display:inline-block; margin:4px 6px 4px 0; padding:6px 11px; border-radius:999px; border:1px solid #3a5a8a; background:#1c2f4d; color:var(--chu); font-size:.95rem; text-align:left; }
+.chip.nho{ font-size:.88rem; color:#cfe0ff; } details summary{ cursor:pointer; } ol{ margin:.3rem 0 .3rem 1.2rem; padding:0; }
+.nx{ white-space:pre-line; margin:.5rem 0; } .dau{ color:#4b5f80; font-size:.7rem; text-align:center; margin-top:30px; }
+</style>
+</head><body><main id="app"><p class="sub">Loading… · Đang mở…</p></main>
+<p class="dau">VA-VIETTUAN-04-11 · VA-VTGOIY-04-11 · VA-VTDKNOP-04-11</p>
+<script>
+(function(){
+  'use strict';
+  /* ==VA-VIETTUAN-04-11== */
+  var SB = 'https://cshembjlifvknhsmucdz.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk', WORKER = 'https://nop-bai-noi.xuancongspk4d.workers.dev';
+  var Q = new URLSearchParams(location.search), MA = (Q.get('ma') || '').trim();
+  var EM = null, BAI_LOP = [], DE = [], BAI = null, DANG = false;
+  var $app = document.getElementById('app');
+  var TC = [['nd','Content','Đủ nội dung đề yêu cầu'],['bc','Organisation','Bố cục hợp thể loại'],['tv','Vocabulary & linking','Từ vựng & từ nối'],['np','Grammar & spelling','Ngữ pháp · chính tả · dấu câu']];
+  function H(){ return { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function lay(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function dat(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+  function soTu(s){ s = String(s || '').trim(); return s ? s.split(/\s+/).length : 0; }
+  function so(x){ return String(Math.round(x * 10) / 10).replace('.', ','); }
+  function maLuot(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function kNhap(id){ return 'vtNhap:' + (EM ? EM.id : '?') + ':' + id; }
+  function tuan(){ var d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); var n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n);
+    return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); }
+  function chuongNay(){ var c = 0; BAI_LOP.forEach(function(b){ var m = /^A2(LS|RW)C(\d)L\d$/.exec(b); if (m && +m[2] > c) c = +m[2]; }); return c || 1; }
+  function deTuan(c, khac){ var ds = DE.filter(function(d){ return d.chuong === c; }); if (!ds.length) return null; var i = (tuan() % 2) ^ (khac ? 1 : 0); return ds[i % ds.length]; }
+
+  function veDe(d){
+    var nhap = null; try { nhap = JSON.parse(lay(kNhap(d.id)) || 'null'); } catch(e){}
+    BAI = nhap && nhap.id === d.id ? nhap : { id: d.id, doan: '', dk: null, luot: null };
+    var h = '<h1>✍ Weekly Writing · Chapter ' + d.chuong + '<span class="vi">Đề viết tuần · máy chấm, có kết quả ngay</span></h1>'
+      + '<p class="sub">' + esc(EM && EM.name || '') + '</p>'
+      + '<div class="the"><div class="de">' + esc(d.en) + '</div><span class="vi">' + esc(d.vi) + '</span>'
+      + '<p class="sub" style="margin-top:.6rem"><b>Your text must include · Bài cần có:</b></p><ul>' + d.y.map(function(y){ return '<li>' + esc(y) + '</li>'; }).join('') + '</ul>'
+      + '<p class="sub">' + d.tu[0] + '–' + d.tu[1] + ' words · ' + d.tu[0] + '–' + d.tu[1] + ' từ</p>'
+      + '<button class="nut phu" data-khac="1">Use the other task · Đổi sang đề còn lại</button></div>';
+    /* ==VA-VTGOIY-04-11== gợi ý dàn ý + cụm từ + mẫu câu (bấm để chèn vào bài) · ==VA-VTDKNOP-04-11== ô viết hiện NGAY; hỏi «tự viết / có hỗ trợ» lúc bấm nộp */
+    if (d.dan || d.cum || d.mau) {
+      h += '<details class="the" open><summary><b>💡 Ideas & useful language · Gợi ý & cụm từ</b> <span class="vi">Bấm vào cụm từ / mẫu câu để chèn vào bài</span></summary>';
+      if (d.dan) h += '<p class="sub" style="margin-top:.6rem"><b>Plan · Dàn ý</b></p><ol>' + d.dan.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+      if (d.mau) h += '<p class="sub"><b>Sentence starters · Mẫu câu</b></p><div>' + d.mau.map(function(x){ return '<button class="chip" data-chen="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
+      if (d.cum) h += '<p class="sub"><b>Words & phrases · Từ, cụm từ</b></p><div>' + d.cum.map(function(x){ return '<button class="chip nho" data-chen="' + esc(x.replace(/\s*\(.*\)$/, '')) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
+      h += '</details>';
+    }
+    h += '<div class="the"><textarea id="doan" placeholder="Write here… · Viết bài ở đây…">' + esc(BAI.doan) + '</textarea>'
+      + '<div class="dem" id="dem"></div><button class="nut" id="gui">Submit for marking · Nộp để máy chấm</button><div id="hoiDk"></div><div id="kq"></div></div>';
+    $app.innerHTML = h; $app.dataset.de = d.id;
+    var ta = document.getElementById('doan');
+    if (ta){ var cap = function(){ BAI.doan = ta.value; dat(kNhap(d.id), JSON.stringify(BAI)); var n = soTu(ta.value), e = document.getElementById('dem');
+        e.textContent = n + ' words · từ' + (n < 25 ? ' — cần ít nhất 25 từ để máy chấm' : n < d.tu[0] ? ' — mục tiêu ' + d.tu[0] + '–' + d.tu[1] : n > d.tu[1] + 40 ? ' — hơi dài, mục tiêu ' + d.tu[0] + '–' + d.tu[1] : ' ✓');
+        e.className = 'dem' + (n >= d.tu[0] && n <= d.tu[1] + 40 ? ' ok' : ''); document.getElementById('gui').disabled = n < 25 || DANG; };
+      ta.addEventListener('input', cap); cap(); }
+  }
+
+  function hoiDk(){
+    document.getElementById('hoiDk').innerHTML = '<div class="the" style="background:#22385b"><p><b>Did you write it on your own? · Em tự viết hoàn toàn hay có hỗ trợ?</b></p>'
+      + '<button class="chon" data-dk="mot_minh">🙋 All on my own<span class="vi">Em tự viết hoàn toàn (có dùng gợi ý trên trang vẫn tính là tự viết)</span></button>'
+      + '<button class="chon" data-dk="co_giup">📚 I had outside help<span class="vi">Có hỗ trợ bên ngoài (người khác, dịch máy, bài mẫu trên mạng…)</span></button>'
+      + '<p class="sub">Both are fine — this only tells your teacher how to read the result.<span class="vi">Chọn nào cũng được — chỉ để thầy hiểu đúng kết quả.</span></p></div>';
+  }
+  function gui(d){
+    if (DANG) return; var ta = document.getElementById('doan'); if (!ta || soTu(ta.value) < 25) return;
+    if (!BAI.dk){ hoiDk(); return; }   /* VA-VTDKNOP-04-11: hỏi lúc nộp */
+    DANG = true; document.getElementById('gui').disabled = true;
+    /* ==VA-VTLUOT-04-11== thầy 04/11: sửa bài trong ô rồi nộp lại mà máy trả nhận xét bài cũ — mã lượt chỉ giữ khi CHỮ không đổi (nộp lại vì mạng chập) */
+    if (BAI.luot && BAI.doanLuot !== ta.value) BAI.luot = null;
+    if (!BAI.luot){ BAI.luot = maLuot(); BAI.xong = new Date().toISOString(); BAI.doanLuot = ta.value; }
+    BAI.doan = ta.value; dat(kNhap(d.id), JSON.stringify(BAI));
+    var kq = document.getElementById('kq'); kq.innerHTML = '<p class="sub">Marking… · Máy đang chấm (khoảng 10–20 giây)…</p>';
+    var ac = window.AbortController ? new AbortController() : null, hen = setTimeout(function(){ if (ac) ac.abort(); }, 60000);
+    fetch(WORKER + '/viettuan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ac ? ac.signal : undefined,
+      body: JSON.stringify({ ma: MA || lay('dnTV:ma'), de_id: d.id, doan: BAI.doan, dk: BAI.dk, luot: BAI.luot, xong: BAI.xong }) })
+      .then(function(r){ return r.json().then(function(j){ return { st: r.status, j: j }; }); })
+      .then(function(x){ veKq(d, x.st, x.j); })
+      .catch(function(e){ kq.innerHTML = '<p class="loi">⚠ Could not reach the marker (' + esc(e.name === 'AbortError' ? 'timeout' : e.message) + '). Your text is saved — try again.<span class="vi">Chưa gửi được — bài vẫn giữ trên máy, bấm nộp lại.</span></p>'; })
+      .then(function(){ clearTimeout(hen); DANG = false; var g = document.getElementById('gui'); if (g) g.disabled = soTu((document.getElementById('doan') || {}).value) < 25; });
+  }
+  var LOI = { BAI_QUA_NGAN: 'Your text is too short (at least 25 words). · Bài quá ngắn — cần ít nhất 25 từ.',
+    HET_LUOT_HOM_NAY: 'You have used your 3 markings for today. Try again tomorrow. · Hôm nay em đã dùng hết 3 lượt chấm.',
+    LOP_KHONG_TRA_PHI: 'Weekly writing is for the A2 paid class. · Đề viết tuần dành cho lớp A2 trả phí.',
+    MA_SAI: 'This link is not valid. Open it from your progress page. · Link không đúng — mở lại từ trang tiến bộ.' };
+  function veKq(d, st, j){
+    var kq = document.getElementById('kq');
+    if (!j || !j.ok){ kq.innerHTML = '<p class="loi">⚠ ' + esc(LOI[j && j.loi] || ('Not marked yet (' + (j && j.loi || st) + '). Try again. · Chưa chấm được — thử lại nhé.')) + '</p>'; return; }
+    var r = j.kq, h = '<p><span class="tag">Machine feedback · Nhận xét tự động</span></p>';
+    if (r.khong_tinh) h += '<p class="loi"><b>Not included: task requirements not met</b><span class="vi">Bài chưa đúng yêu cầu đề nên chưa được tính. Đọc lại đề và các ý cần có, rồi viết lại nhé.</span></p>';
+    else h += '<div class="diem">' + so(r.diem) + '/10</div>';
+    h += '<table>' + TC.map(function(t){ return '<tr><td><b>' + t[1] + '</b><span class="vi">' + t[2] + '</span></td><td class="so">' + so(r.tc[t[0]]) + '/2,5</td></tr>'; }).join('') + '</table>';
+    if (r.y_thieu && r.y_thieu.length) h += '<p><b>Still missing · Còn thiếu:</b></p><ul>' + r.y_thieu.map(function(y){ return '<li>' + esc(y) + '</li>'; }).join('') + '</ul>';
+    h += '<div class="nx">👍 ' + esc(r.tot) + '</div><div class="nx">💡 ' + esc(r.hon) + '</div><div class="nx">✏️ ' + esc(r.loi) + '</div>';
+    h += j.luu === false ? '<p class="loi">⚠ The result was not saved for your teacher yet. Press Submit again. · Kết quả chưa lưu được cho thầy — bấm nộp lại.</p>'
+      : '<p class="sub">✓ Saved for your teacher. · Đã lưu kết quả cho thầy.' + (j.lai ? ' (bài này đã chấm trước đó)' : '') + '</p>'
+        + '<p class="sub">Writing it again after reading the feedback counts as practice. · Viết lại sau khi xem nhận xét được tính là luyện tập.</p><button class="nut phu" data-moi="1">Write again · Viết lại</button>';
+    kq.innerHTML = h;
+    if (j.luu !== false) { BAI.daCham = true; dat(kNhap(d.id), JSON.stringify(BAI)); }
+  }
+
+  $app.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button') : null; if (!t || t.disabled) return;
+    var d = DE.filter(function(x){ return x.id === $app.dataset.de; })[0];
+    if (t.hasAttribute('data-dk')) { BAI.dk = t.getAttribute('data-dk'); dat(kNhap(d.id), JSON.stringify(BAI)); document.getElementById('hoiDk').innerHTML = ''; gui(d); return; }
+    if (t.hasAttribute('data-chen')) { var ta = document.getElementById('doan'); if (!ta) return; var v = t.getAttribute('data-chen'), a0 = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
+      var truoc = ta.value.slice(0, a0), sau = ta.value.slice(ta.selectionEnd != null ? ta.selectionEnd : a0); var dem = (truoc && !/\s$/.test(truoc) ? ' ' : '') + v + ' ';
+      ta.value = truoc + dem + sau; ta.focus(); try { ta.selectionStart = ta.selectionEnd = (truoc + dem).length; } catch(e){} ta.dispatchEvent(new Event('input')); return; }
+    if (t.id === 'gui') { gui(d); return; }
+    if (t.hasAttribute('data-moi')) { dat(kNhap(d.id), JSON.stringify({ id: d.id, doan: BAI.doan, dk: null, luot: null })); veDe(d); return; }
+    if (t.hasAttribute('data-khac')) { var k = deTuan(d.chuong, d.id === (deTuan(d.chuong, false) || {}).id); if (k) veDe(k); return; }
+  });
+
+  function loi(s){ $app.innerHTML = '<p class="loi">' + s + '</p>'; }
+  var ma = MA || lay('dnTV:ma') || '';
+  if (!ma) { loi('Please open this page from your progress page link.<span class="vi">Mở bằng nút trong trang tiến bộ của em nhé.</span>'); return; }
+  Promise.all([
+    fetch('de-viet-tuan-a2.json').then(function(r){ return r.json(); }).then(function(j){ DE = j.de || []; }),
+    fetch(SB + '/rest/v1/rpc/vao_lop_ma', { method: 'POST', headers: H(), body: JSON.stringify({ p_ma: ma }) }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+    fetch(SB + '/rest/v1/rpc/tien_bo_cua_con', { method: 'POST', headers: H(), body: JSON.stringify({ p_ma: ma }) }).then(function(r){ return r.ok ? r.json() : null; })
+  ]).then(function(kq){
+    var rows = kq[1]; if (!rows || !rows[0]) { loi('This link is not valid.<span class="vi">Link không đúng — mở lại từ trang tiến bộ.</span>'); return; }
+    EM = { id: rows[0].id, name: rows[0].name }; MA = ma; dat('dnTV:ma', ma);
+    BAI_LOP = ((kq[2] && kq[2].tq_bai_lop) || []).map(function(b){ return String(b).replace(/-NHA$/i, ''); });
+    var d = deTuan(chuongNay(), false); if (!d) { loi('No task for this chapter yet.<span class="vi">Chương này chưa có đề.</span>'); return; }
+    veDe(d);
+  }).catch(function(e){ loi('Could not load (' + esc(e.message || e) + '). Please reload.<span class="vi">Chưa mở được — tải lại trang nhé.</span>'); });
+  window.__vietTuan = { deTuan: deTuan, chuongNay: chuongNay, bai: function(){ return BAI; } };
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+</body></html>

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="vi">
+<head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ieltsonline.uk/thu-thu"><!-- ==VA-CANON-09-11== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thử thu âm bài nói — thaycong.com</title>
+<style>
+  :root{
+    --nen:#0f2438; --nen2:#16324b; --vien:#2b5a3a;
+    --xanh:#8ff0bd; --vang:#f4c04f; --do:#ff8a80; --chu:#e8eef5; --mo:#9fb3c8;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:linear-gradient(160deg,#0d1f31,#14324c 60%,#0f2438);
+    color:var(--chu); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh; padding:16px 14px 40px; }
+  .boc{ max-width:640px; margin:0 auto; }
+  h1{ font-size:20px; margin:4px 0 2px; letter-spacing:.2px; }
+  .duoi{ color:var(--mo); font-size:13px; margin:0 0 18px; }
+  .the{ background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+    border-radius:14px; padding:14px; margin-bottom:14px; }
+  .the h2{ font-size:15px; margin:0 0 10px; color:var(--vang); letter-spacing:.3px; }
+  .dai{ font-size:13px; color:var(--mo); margin:0 0 12px; }
+  button{ font:inherit; cursor:pointer; }
+  .nutTo{ width:100%; min-height:72px; border-radius:16px; border:2px solid var(--xanh);
+    background:#12402f; color:#d8f5e3; font-size:20px; font-weight:800; }
+  .nutTo[disabled]{ opacity:.45; }
+  .nutTo.dangThu{ background:#4a1420; border-color:var(--do); color:#ffd9d4; }
+  .hang{ display:flex; gap:10px; margin-top:10px; }
+  .hang button{ flex:1; min-height:48px; border-radius:12px; border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.07); color:var(--chu); font-size:15px; }
+  .dong{ display:flex; justify-content:space-between; gap:12px; padding:7px 0;
+    border-bottom:1px dashed rgba(255,255,255,.12); font-size:14px; }
+  .dong:last-child{ border-bottom:0; }
+  .dong b{ font-weight:700; color:#fff; text-align:right; word-break:break-word; }
+  .tot{ color:var(--xanh); } .xau{ color:var(--do); }
+  audio{ width:100%; margin-top:12px; }
+  .dem{ font-size:44px; font-weight:800; text-align:center; margin:14px 0 2px;
+    font-variant-numeric:tabular-nums; }
+  .loi{ background:#4a1420; border:1px solid var(--do); color:#ffd9d4;
+    border-radius:12px; padding:12px; font-size:14px; margin-top:12px; }
+  .loi b{ display:block; margin-bottom:4px; }
+  pre{ white-space:pre-wrap; word-break:break-word; font-size:12px; color:var(--mo);
+    background:rgba(0,0,0,.25); border-radius:10px; padding:10px; margin:10px 0 0; }
+/* NOPTHU-15-09 */
+#theNop input{ width:100%; box-sizing:border-box; padding:9px 10px; margin:4px 0;
+  font-size:15px; border:1px solid #ccc; border-radius:8px; }
+#theNop .dong2{ display:flex; gap:6px; }
+#theNop .dong2 input{ flex:1 1 0; min-width:0; }
+#theNop .dong2 button{ flex:none; min-width:46px; }
+#nopRa .tot{ color:#0a7d2b; font-weight:700; margin-top:8px; }
+#nopRa .xau{ color:#b00; font-weight:700; margin-top:8px; }
+#nopRa pre{ white-space:pre-wrap; word-break:break-all; font-size:12px;
+  background:#f4f4f4; padding:8px; border-radius:8px; }
+</style>
+</head>
+<body>
+
+
+<div class="boc">
+
+  <h1>🎙 Thử thu âm bài nói</h1>
+  <p class="duoi">Bản THỬ của thầy Công · chưa gửi đi đâu cả, tiếng chỉ nằm trong máy này.</p>
+
+  <div class="the">
+    <h2>① Máy này có thu được không?</h2>
+    <div id="mayMoc"></div>
+  </div>
+
+  <div class="the">
+    <h2>② Thu thử</h2>
+    <p class="dai">Bấm nút, nói vài câu tiếng Anh, rồi bấm dừng. Nên thu khoảng <b>30 giây</b>.</p>
+    <div class="dem" id="dem">0:00</div>
+    <button class="nutTo" id="nut">🎙 Bấm để thu</button>
+    <div class="hang">
+      <button id="lai" disabled>↺ Thu lại</button>
+      <button id="chep" disabled>📋 Chép số đo</button>
+    </div>
+    <div id="choLoi"></div>
+    <div id="choNghe"></div>
+  </div>
+
+  <div class="the">
+    <h2>③ Đo kỹ — thử 4 cách, mỗi cách 5 giây</h2>
+    <p class="dai">Bấm một lần rồi <b>nói liên tục ~22 giây</b>. Máy tự đổi cách thu
+      bốn lần để xem cách nào nhẹ nhất trên máy này.</p>
+    <button class="nutTo" id="doKy" style="min-height:56px;font-size:17px">🔬 Đo kỹ</button>
+    <div id="bangKy"></div>
+  </div>
+
+  <!-- NOPTHU-15-09 -->
+  <div class="the" id="theNop">
+    <h2>⑤ Nộp thử lên Worker</h2>
+    <p class="nho">Thu xong ở mục ② rồi bấm nút dưới. Đây là nhát gõ cửa
+      thật: điện thoại → Internet → thùng R2.</p>
+    <div class="dong2">
+      <input id="nLop" placeholder="mã lớp" autocapitalize="characters">
+      <input id="nBai" placeholder="mã bài (vd C5L2)" autocapitalize="characters">
+    </div>
+    <div class="dong2">
+      <input id="nEm" placeholder="id em (uuid)">
+      <button id="nRandom" type="button">🎲</button>
+    </div>
+    <p class="nho">Bấm 🎲 để lấy một id thử. Với id thử thì <b>tiếng vẫn vào
+      R2</b>, còn dòng sổ sẽ báo <code>so-hong-*</code> vì Supabase không có
+      em nào mang id ấy — đúng như mong đợi, không phải lỗi.</p>
+    <input id="nUrl" placeholder="đường Worker">
+    <button class="nutTo" id="nopThu" disabled>📤 Nộp thử</button>
+    <div id="nopRa"></div>
+  </div>
+
+  <div class="the" id="theSo" hidden>
+    <h2>④ Số đo — thầy chụp màn hình phần này</h2>
+    <div id="soDo"></div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var D = document;
+  var nut = D.getElementById('nut'), dem = D.getElementById('dem'),
+      lai = D.getElementById('lai'), chep = D.getElementById('chep'),
+      choLoi = D.getElementById('choLoi'), choNghe = D.getElementById('choNghe'),
+      theSo = D.getElementById('theSo'), soDo = D.getElementById('soDo');
+  /* NOPTHU-15-09 */
+  var bCu = null, giayCuoi = 0;
+  var nLop = D.getElementById('nLop'), nBai = D.getElementById('nBai'),
+      nEm = D.getElementById('nEm'), nUrl = D.getElementById('nUrl'),
+      nRandom = D.getElementById('nRandom'), nopThu = D.getElementById('nopThu'),
+      nopRa = D.getElementById('nopRa');
+  var WORKER = 'https://nop-bai-noi.xuancongspk4d.workers.dev/';
+
+  /* ── Danh sách định dạng, xếp theo thứ tự MUỐN dùng ───────────────────
+     Opus nhẹ hơn AAC nhiều; iPhone trước iOS 18.4 chỉ có mp4/AAC nên phải
+     có đường lui. KHÔNG viết cứng một định dạng nào. */
+  var DINH_DANG = [
+    'audio/webm;codecs=opus',
+    'audio/ogg;codecs=opus',
+    'audio/mp4;codecs=opus',
+    'audio/webm',
+    'audio/mp4',
+    'audio/aac'
+  ];
+  var BITRATE = 24000;      /* đo 15/09: 24 kbps ≈ 150 KB/phút, thừa cho giọng nói */
+
+  function hang(ten, giatri, lop) {
+    return '<div class="dong"><span>' + ten + '</span><b' +
+      (lop ? ' class="' + lop + '"' : '') + '>' + giatri + '</b></div>';
+  }
+
+  /* ── ① soi máy ────────────────────────────────────────────────────── */
+  var coMR = typeof window.MediaRecorder !== 'undefined';
+  var coMic = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  var nhan = [];
+  if (coMR) {
+    for (var i = 0; i < DINH_DANG.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(DINH_DANG[i])) nhan.push(DINH_DANG[i]); }
+      catch (e) {}
+    }
+  }
+  var chon = nhan.length ? nhan[0] : '';
+  var sanSang = coMR && coMic && window.isSecureContext && !!chon;
+
+  D.getElementById('mayMoc').innerHTML =
+    hang('Trang chạy qua HTTPS', window.isSecureContext ? 'có' : 'KHÔNG',
+         window.isSecureContext ? 'tot' : 'xau') +
+    hang('Máy có bộ thu âm', coMR ? 'có' : 'KHÔNG', coMR ? 'tot' : 'xau') +
+    hang('Mở được micro', coMic ? 'có' : 'KHÔNG', coMic ? 'tot' : 'xau') +
+    hang('Định dạng máy nhận', nhan.length ? nhan.length + ' kiểu' : 'KHÔNG kiểu nào',
+         nhan.length ? 'tot' : 'xau') +
+    hang('Sẽ thu bằng', chon || '—', chon ? 'tot' : 'xau');
+
+  if (!sanSang) {
+    nut.disabled = true;
+    choLoi.innerHTML = '<div class="loi"><b>Máy này chưa thu được.</b>' +
+      (!window.isSecureContext
+        ? 'Trang đang KHÔNG chạy qua https — trình duyệt không cho mở micro. Hãy mở bằng đường https://ieltsonline.uk/… chứ đừng mở file đã tải về máy.'
+        : (!coMR ? 'Trình duyệt quá cũ, chưa có bộ thu âm. Thử cập nhật hệ điều hành rồi mở lại.'
+                 : 'Không tìm được định dạng nào để thu.')) + '</div>';
+  }
+
+  /* ── ② thu ────────────────────────────────────────────────────────── */
+  var mr = null, cuc = [], dong = null, batDau = 0, nhip = null, tiengCu = null;
+
+  function veDem(giay) {
+    var p = Math.floor(giay / 60), g = Math.floor(giay % 60);
+    dem.textContent = p + ':' + (g < 10 ? '0' : '') + g;
+  }
+
+  function baoLoi(e) {
+    var ten = (e && e.name) || 'Lỗi';
+    var loi = {
+      NotAllowedError: 'Em (hoặc máy) đã từ chối cho dùng micro. Bấm vào biểu tượng ổ khoá 🔒 cạnh thanh địa chỉ → cho phép Micro → tải lại trang.',
+      NotFoundError: 'Máy không tìm thấy micro nào.',
+      NotReadableError: 'Micro đang bị ứng dụng khác chiếm. Đóng app gọi/ghi âm rồi thử lại.',
+      SecurityError: 'Trình duyệt chặn vì trang không chạy qua https.',
+      NotSupportedError: 'Trình duyệt không cho mở micro ở đây (thường vì trang không chạy qua https).',
+      AbortError: 'Máy ngắt giữa chừng.'
+    }[ten] || ((e && e.message) || 'Không rõ nguyên do.');
+    choLoi.innerHTML = '<div class="loi"><b>' + ten + '</b>' + loi + '</div>';
+    /* ⚠ ghi lại cả tên lỗi vào bảng số — đây chính là thứ cần biết khi thử máy */
+    inSo({ loi: ten });
+  }
+
+  function inSo(k) {
+    theSo.hidden = false;
+    var ua = navigator.userAgent;
+    var html =
+      hang('Kết quả', k.loi ? ('HỎNG · ' + k.loi) : 'THU ĐƯỢC', k.loi ? 'xau' : 'tot') +
+      (k.loi ? '' :
+        hang('Định dạng dùng thật', k.mime) +
+        hang('Dài', k.giay.toFixed(1) + ' giây') +
+        hang('Nặng', k.kb + ' KB') +
+        hang('Quy ra một phút', k.kbPhut + ' KB/phút', k.kbPhut <= 260 ? 'tot' : 'xau') +
+        hang('Bitrate đặt', (BITRATE / 1000) + ' kbps') +
+        hang('Bitrate thật', k.kbpsThat + ' kbps')) +
+      hang('Màn', window.innerWidth + '×' + window.innerHeight) +
+      hang('Máy', ua.length > 90 ? ua.slice(0, 90) + '…' : ua);
+    soDo.innerHTML = html;
+    soDo.innerHTML += '<pre id="chuoi">' + JSON.stringify(Object.assign(
+      { may: ua, man: window.innerWidth + 'x' + window.innerHeight,
+        https: window.isSecureContext, nhan: nhan }, k)) + '</pre>';
+    chep.disabled = false;
+  }
+
+  nut.addEventListener('click', function () {
+    /* ⚠ getUserMedia PHẢI khởi đầu từ cú chạm này — iPhone bắt buộc thế. */
+    if (mr && mr.state === 'recording') { mr.stop(); return; }
+    choLoi.innerHTML = '';
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (dong2) {
+      dong = dong2;
+      cuc = [];
+      var opt = { mimeType: chon };
+      try { opt.audioBitsPerSecond = BITRATE; } catch (e) {}
+      try { mr = new MediaRecorder(dong, opt); }
+      catch (e) {
+        /* ⚠ tật của iPhone: isTypeSupported nói CÓ mà dựng vẫn ném lỗi.
+           Lui về không đặt gì cả, để máy tự chọn. */
+        try { mr = new MediaRecorder(dong); chon = mr.mimeType || chon; }
+        catch (e2) { baoLoi(e2); return; }
+      }
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) cuc.push(e.data); };
+      mr.onstop = function () {
+        clearInterval(nhip);
+        dong.getTracks().forEach(function (t) { t.stop(); });
+        var giay = (Date.now() - batDau) / 1000;
+        var kieu = mr.mimeType || chon;
+        var b = new Blob(cuc, { type: kieu });
+        bCu = b; giayCuoi = Math.round(giay);                     /* NOPTHU-15-09 */
+        try { nopThu.disabled = false; } catch (e) {}
+        nut.classList.remove('dangThu');
+        nut.textContent = '🎙 Bấm để thu';
+        lai.disabled = false;
+        if (tiengCu) URL.revokeObjectURL(tiengCu);
+        tiengCu = URL.createObjectURL(b);
+        choNghe.innerHTML = '<audio controls src="' + tiengCu + '"></audio>';
+        inSo({
+          mime: kieu, giay: giay,
+          kb: Math.round(b.size / 1024),
+          kbPhut: Math.round(b.size / 1024 / giay * 60),
+          kbpsThat: Math.round(b.size * 8 / giay / 1000)
+        });
+      };
+      mr.start();
+      batDau = Date.now();
+      veDem(0);
+      nhip = setInterval(function () { veDem((Date.now() - batDau) / 1000); }, 200);
+      nut.classList.add('dangThu');
+      nut.textContent = '⏹ Đang thu — bấm để dừng';
+    }).catch(baoLoi);
+  });
+
+  lai.addEventListener('click', function () {
+    choNghe.innerHTML = ''; choLoi.innerHTML = '';
+    theSo.hidden = true; veDem(0); chep.disabled = true;
+  });
+
+  /* ── ③ đo kỹ ──────────────────────────────────────────────────────────
+     ⚠ iPhone BỎ QUA audioBitsPerSecond (đo 15/09: đặt 24 kbps, ra 51 kbps —
+       gấp 3,2 lần Android). Nên phải thử nhiều đường rồi CHỌN THEO SỐ, chứ
+       không tin một lệnh đặt. Bốn đường dưới đây là bốn giả thuyết khác nhau
+       về chỗ có thể ăn: bitrate thấp hơn nữa · đổi sang AAC · hạ chất lượng
+       nguồn (một kênh, 16 kHz) · và bản hiện nay để làm mốc so. */
+  var doKy = D.getElementById('doKy'), bangKy = D.getElementById('bangKy');
+  var CACH = [
+    { ten: 'A · như hiện nay', bps: 24000, rang: { audio: true } },
+    { ten: 'B · ép 8 kbps', bps: 8000, rang: { audio: true } },
+    { ten: 'C · nguồn 1 kênh 16 kHz', bps: 24000,
+      rang: { audio: { channelCount: 1, sampleRate: 16000, echoCancellation: true,
+                       noiseSuppression: true, autoGainControl: true } } },
+    { ten: 'D · ép mp4/AAC', bps: 24000, rang: { audio: true }, kieu: 'audio/mp4' }
+  ];
+
+  function thuMot(c, giay) {
+    return new Promise(function (xong, hong) {
+      navigator.mediaDevices.getUserMedia(c.rang).then(function (dong) {
+        var kieu = c.kieu && window.MediaRecorder && MediaRecorder.isTypeSupported(c.kieu)
+                   ? c.kieu : chon;
+        var m;
+        try { m = new MediaRecorder(dong, { mimeType: kieu, audioBitsPerSecond: c.bps }); }
+        catch (e) { try { m = new MediaRecorder(dong); } catch (e2) { hong(e2); return; } }
+        var cuc2 = [], t0 = Date.now();
+        m.ondataavailable = function (e) { if (e.data && e.data.size) cuc2.push(e.data); };
+        m.onstop = function () {
+          dong.getTracks().forEach(function (t) { t.stop(); });
+          var g = (Date.now() - t0) / 1000;
+          var bb = new Blob(cuc2, { type: m.mimeType || kieu });
+          var vet = dong.getAudioTracks()[0];
+          var cai = {};
+          try { cai = vet && vet.getSettings ? vet.getSettings() : {}; } catch (e) {}
+          xong({ ten: c.ten, mime: m.mimeType || kieu, giay: g,
+                 kb: Math.round(bb.size / 1024),
+                 kbPhut: Math.round(bb.size / 1024 / g * 60),
+                 kbps: Math.round(bb.size * 8 / g / 1000),
+                 kenh: cai.channelCount || '?', hz: cai.sampleRate || '?' });
+        };
+        m.start();
+        setTimeout(function () { try { m.stop(); } catch (e) {} }, giay * 1000);
+      }).catch(hong);
+    });
+  }
+
+  doKy.addEventListener('click', function () {
+    doKy.disabled = true;
+    bangKy.innerHTML = '<p class="dai">Đang đo… cứ nói tiếp nhé.</p>';
+    var ra = [], i = 0;
+    (function tiep() {
+      if (i >= CACH.length) {
+        doKy.disabled = false;
+        var nhe = ra.slice().sort(function (a, b) { return a.kbPhut - b.kbPhut; })[0];
+        var h = '';
+        ra.forEach(function (k) {
+          h += hang(k.ten + '<br><span style="opacity:.6;font-size:12px">' + k.mime +
+                    ' · ' + k.kenh + ' kênh · ' + k.hz + ' Hz</span>',
+                    k.kbPhut + ' KB/phút<br><span style="opacity:.6;font-size:12px">' +
+                    k.kbps + ' kbps</span>',
+                    (nhe && k.ten === nhe.ten) ? 'tot' : '');
+        });
+        bangKy.innerHTML = h + '<pre>' + JSON.stringify({ may: navigator.userAgent, doKy: ra }) + '</pre>';
+        return;
+      }
+      var c = CACH[i++];
+      bangKy.innerHTML = '<p class="dai">Đang đo <b>' + c.ten + '</b> (' + i + '/' + CACH.length + ')… nói tiếp nhé.</p>';
+      thuMot(c, 5).then(function (k) { ra.push(k); tiep(); },
+                        function (e) { ra.push({ ten: c.ten, mime: 'LỖI ' + (e && e.name), kbPhut: 0, kbps: 0, kenh: '-', hz: '-', giay: 0, kb: 0 }); tiep(); });
+    })();
+  });
+
+  /* ── NOPTHU-15-09 · nộp thử ──────────────────────────────────────── */
+  function uuid() {
+    /* crypto.randomUUID chỉ có ở máy mới; tự dựng cho chắc */
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var d = '';
+    for (var i = 0; i < 36; i++) {
+      if (i === 8 || i === 13 || i === 18 || i === 23) { d += '-'; continue; }
+      if (i === 14) { d += '4'; continue; }
+      d += '0123456789abcdef'.charAt(Math.floor(Math.random() * 16));
+    }
+    return d;
+  }
+
+  function nhoLai(k, o, md) {
+    try { var v = localStorage.getItem('nopthu.' + k); if (v) o.value = v; } catch (e) {}
+    if (!o.value && md) o.value = md;
+    o.addEventListener('change', function () {
+      try { localStorage.setItem('nopthu.' + k, o.value); } catch (e) {}
+    });
+  }
+  (function () {
+    var q = new URLSearchParams(location.search);
+    nhoLai('lop', nLop, q.get('lop') || '');
+    nhoLai('bai', nBai, q.get('bai') || '');
+    nhoLai('em', nEm, '');
+    nhoLai('url', nUrl, WORKER);
+  })();
+
+  nRandom.addEventListener('click', function () {
+    nEm.value = uuid();
+    try { localStorage.setItem('nopthu.em', nEm.value); } catch (e) {}
+  });
+
+  nopThu.addEventListener('click', function () {
+    if (!bCu) { nopRa.innerHTML = '<div class="xau">Chưa thu bài nào ở mục ②.</div>'; return; }
+    var url = (nUrl.value || WORKER).trim();
+    if (!url) { nopRa.innerHTML = '<div class="xau">Chưa có đường Worker.</div>'; return; }
+    var g = new FormData();
+    /* ⚠ tên trường phải khớp Worker: file · lop · bai · em · giay */
+    g.append('file', bCu, 'bainoi.' +
+      (bCu.type.indexOf('webm') >= 0 ? 'webm' :
+       bCu.type.indexOf('ogg') >= 0 ? 'ogg' : 'm4a'));
+    g.append('lop', nLop.value || '');
+    g.append('bai', nBai.value || '');
+    g.append('em', nEm.value || '');
+    g.append('giay', String(giayCuoi || 0));
+    nopThu.disabled = true;
+    nopRa.innerHTML = '<div class="nho">Đang gửi ' + Math.round(bCu.size / 1024) + ' KB…</div>';
+    fetch(url, { method: 'POST', body: g }).then(function (r) {
+      return r.text().then(function (t) { return { ma: r.status, t: t }; });
+    }).then(function (k) {
+      var j = null; try { j = JSON.parse(k.t); } catch (e) {}
+      var tot = k.ma === 200 && j && j.ok;
+      nopRa.innerHTML = '<div class="' + (tot ? 'tot' : 'xau') + '">HTTP ' + k.ma +
+        (tot ? ' — ĐÃ CẤT' : ' — chưa được') + '</div>' +
+        '<pre>' + (j ? JSON.stringify(j, null, 1) : k.t).replace(/</g, '&lt;') + '</pre>' +
+        (tot && j.so && j.so.indexOf('so-hong') === 0
+          ? '<div class="nho">Tiếng đã vào R2 rồi; chỉ dòng sổ trượt (' + j.so +
+            '). Với id thử thì đúng là vậy.</div>' : '');
+      nopThu.disabled = false;
+    }).catch(function (e) {
+      nopRa.innerHTML = '<div class="xau">Không gọi được Worker — ' +
+        String(e && e.message || e) + '</div>' +
+        '<div class="nho">Thường là: Worker chưa Deploy · sai đường · ' +
+        'hoặc trang này đang mở từ tên miền không nằm trong danh sách NHA.</div>';
+      nopThu.disabled = false;
+    });
+  });
+
+  chep.addEventListener('click', function () {
+    var t = D.getElementById('chuoi');
+    if (!t) return;
+    var xong = function () { chep.textContent = '✓ Đã chép'; setTimeout(function () { chep.textContent = '📋 Chép số đo'; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t.textContent).then(xong, function () {});
+    } else {
+      var r = D.createRange(); r.selectNodeContents(t);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); xong();
+    }
+  });
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<script>
+(function () {
+  /* ==VA-TUKIEMPHIM-21-09== Ctrl+Alt+K mo bang tu kiem.
+     Khoi nay CO Y nhe: khong dung DOM, khong cham engine dung slide.
+     Ca bang kiem 60 KB chi duoc tai ve KHI CO NGUOI BAM PHIM. */
+  var W = window, D = document;
+  if (W.__tuKiemPhim) return;
+  W.__tuKiemPhim = 1;
+  var NGUON = 'https://ieltsonline.uk/tukiem.js';
+  function bao(t) {
+    var d = D.createElement('div');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;'
+      + 'z-index:2147483600;background:#b5563a;color:#fff;padding:12px 16px;'
+      + 'border-radius:12px;font:700 15px Calibri,Arial,sans-serif';
+    d.textContent = t;
+    D.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+  }
+  function mo() {
+    if (W.__tuKiem) { try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {} return; }
+    bao('Dang tai bang tu kiem...');
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var s = D.createElement('script');
+      s.textContent = t;
+      D.head.appendChild(s);
+      setTimeout(function () {
+        try { W.__tuKiemChay && W.__tuKiemChay(); } catch (e) {}
+      }, 60);
+    }).catch(function (e) {
+      bao('Khong tai duoc bang tu kiem (' + e.message + '). '
+        + 'File nay mo offline thi phai co mang moi kiem duoc.');
+    });
+  }
+  D.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); mo();
+    }
+  }, true);
+
+  /* ==VA-DOSAU5-21-09== DECK THAY NHO DO HO — thay 21/09: «do ca deck thay
+     va ban web hoc sinh bang 1 lan bam nhe». Deck thay mo trang nay o tab
+     ⚠ LOI CHU KHONG DUOC CO DAU NHAY KEP: khoi nay chen vao NGUYEN VAN va
+       rao `if chr(34) in JS` chan ngay — mot cau trich dan loi thay cung
+       du lam ca ban va dung (do 21/09).
+     moi roi gui mot loi nhan; ta tai bang kiem, chay kich ban mot buoi hoc,
+     rui tra ket qua ve. Khong ai gui loi nhan thi khoi nay van im.
+     ⚠ CHI NGHE hai loai loi nhan: tu thaycong.com, hoac tu CHINH TAB DA
+       MO TRANG NAY (W.opener). Trang la khong thoa duoc ca hai. */
+  W.addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.tuKiem !== 'dosau') return;
+    /* ⚠ deck thay chay tu file:// nen origin la chuoi «null» — rao chi
+       nhan thaycong.com vut mat lenh (do 21/09). Loi thu hai: TAB NAY DO
+       CHINH NO MO RA. Xem SO TAY, muc VA-DOSAU5. */
+    var tuNha = (function (o) { var m = o.split('//'); return m.length === 2 && m[0] === 'https:' && (m[1] === 'thaycong.com' || m[1].slice(-13) === '.thaycong.com'); })(String(ev.origin || ''));   /* ==VA-DOSAUCHAT-21-11== nguon nha dung ten mien */
+    var tuNguoiMo = !!(ev.source && W.opener && ev.source === W.opener && String(ev.origin) === 'null');   /* chi deck thay file:// */
+    if (!tuNha && !tuNguoiMo) return;
+    var nguon = ev.source;
+    function traLoi(ds) {
+      /* origin «null» khong lam targetOrigin duoc — dung * cho truong
+         hop ay; thu gui ve chi la bang ket qua do. */
+      var dich = tuNha ? ev.origin : '*';
+      try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, dich); }
+      catch (e) {
+        try { nguon.postMessage({ tuKiem: 'ketqua', ds: ds }, '*'); }
+        catch (e2) {}
+      }
+    }
+    if (W.__tuKiemSauLang) { traLoi(W.__tuKiemSauLang()); return; }
+    fetch(NGUON + '?cb=' + Date.now()).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var s = D.createElement('script');
+        s.textContent = t;
+        D.head.appendChild(s);
+        setTimeout(function () {
+          traLoi(W.__tuKiemSauLang ? W.__tuKiemSauLang()
+            : [{ ten: 'Ban hoc sinh', tt: 'chua', vi: 'khong nap duoc bang kiem' }]);
+        }, 120);
+      }).catch(function (e) {
+        traLoi([{ ten: 'Ban hoc sinh', tt: 'chua',
+                  vi: 'khong tai duoc bang kiem: ' + e.message }]);
+      });
+  }, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<!-- ==VA-TRATK-23-11== Trang thầy: từ các em tra nhiều — theo tuần · tháng · toàn thời gian · theo bài. Nguồn: rpc tra_tu_thong_ke (SQL 410). Sinh bằng va_tratk.py — sửa khuôn, đừng sửa tay site/. -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>📖 Từ các em tra nhiều — Thầy Công</title>
+<style>
+body{margin:0;background:#0f2133;color:#eaf2f8;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:18px 14px 60px}h1{font-size:24px;margin:0 0 4px}.ph{opacity:.75;font-size:14px;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tabs button,.loc select,.loc input,.nut{border:1.5px solid #3c6a8f;background:#16304a;color:#eaf2f8;border-radius:999px;padding:7px 14px;font:700 14px system-ui,sans-serif;cursor:pointer}
+.tabs button.on{background:#f8c95c;color:#1d1400;border-color:#f8c95c}.loc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+.tong{font-size:15px;margin:8px 0}.tong b{color:#ffe08a}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 8px;border-bottom:1px solid #24435f;text-align:left;vertical-align:top}th{color:#9fc3df;font-size:13px}
+td.so{text-align:right;white-space:nowrap}tr.chua td{color:#ffb3a7}.w1{font-weight:800;color:#fff}.ipa{color:#9fc3df;font-size:13px}
+.nut{border-radius:12px;background:#f8c95c;color:#1d1400;border-color:#f8c95c}.bao{min-height:1.3em;color:#7fe6d6;font-size:14px;margin:6px 0}
+#hopMa{background:#16304a;border:1.5px solid #3c6a8f;border-radius:14px;padding:14px;margin:12px 0}#hopMa input{padding:8px 12px;border-radius:10px;border:1px solid #3c6a8f;background:#0f2133;color:#fff;font:600 15px system-ui;width:220px}
+h2{font-size:18px;margin:22px 0 6px}
+</style></head><body><div class="w">
+<h1>📖 Từ các em tra nhiều</h1>
+<div class="ph">Từ các em chạm «📖 Tra từ» trên trang bài. Xếp theo <b>số em</b> tra (rồi số lượt) — từ nhiều em cùng vấp là ý tưởng tốt cho video ngắn / reel.</div>
+<div id="hopMa" hidden>🔑 Mã thầy (như ô mã trên trang Ôn trường thầy): <input id="oMa" type="password" autocomplete="off"> <button class="nut" id="nutMa">Vào</button><div class="bao" id="baoMa"></div></div>
+<div id="than" hidden>
+<div class="tabs" id="tabs"><button data-k="tuan" class="on">Tuần này</button><button data-k="thang">Tháng này</button><button data-k="30">30 ngày qua</button><button data-k="tat">Toàn thời gian</button></div>
+<div class="loc">Khoá <select id="khoa"><option value="">Mọi khoá</option><option>A1</option><option>A2</option><option>B1</option><option>GIA</option></select>
+ Bài <select id="bai"><option value="">Mọi bài</option></select>
+ <button class="nut" id="chep">📋 Chép top 10 làm ý tưởng reel</button></div>
+<div class="tong" id="tong"></div><div class="bao" id="bao"></div>
+<table><thead><tr><th>#</th><th>Từ</th><th>Nghĩa</th><th class="so">Số em</th><th class="so">Lượt</th><th>Bài tra nhiều nhất</th></tr></thead><tbody id="ds"></tbody></table>
+<h2 id="hChua" hidden>⚠️ Từ các em tra mà từ điển CHƯA có nghĩa</h2><div id="chua" style="font-size:15px"></div>
+</div>
+</div>
+<script>
+(function(){
+  var SB = 'https://cshembjlifvknhsmucdz.supabase.co', K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+  var D = document, KY = 'tuan', MA = '', TD = null, KQ = null;
+  function $(i){ return D.getElementById(i); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function layMa(){ try { return localStorage.getItem('gv:ma:A2') || localStorage.getItem('otthay.ma') || ''; } catch (e) { return ''; } }
+  function khoang(k, bay){
+    var d = new Date(bay || Date.now());
+    if (k === 'tuan'){ var t = new Date(d.getFullYear(), d.getMonth(), d.getDate()); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); return t; }
+    if (k === 'thang') return new Date(d.getFullYear(), d.getMonth(), 1);
+    if (k === '30') return new Date(d.getTime() - 30 * 864e5);
+    return null;
+  }
+  var LUOT = 0;   /* VA-TRATUSOI-24-11: đổi bộ lọc khi mạng chậm — chỉ nhận phản hồi của lượt hỏi MỚI NHẤT */
+  function goi(cb){
+    var tu = khoang(KY), so = ++LUOT;
+    var body = { p_ma: MA, p_tu: tu ? tu.toISOString() : null, p_den: null, p_khoa: $('khoa').value || null, p_bai: $('bai').value || null };
+    $('bao').textContent = 'Đang tải…';
+    fetch(SB + '/rest/v1/rpc/tra_tu_thong_ke', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.ok ? r.json() : r.text().then(function(t){ throw new Error(r.status + ' ' + t.slice(0, 120)); }); })
+      .then(function(j){ if (so === LUOT) cb(j); })['catch'](function(e){ if (so !== LUOT) return; $('bao').textContent = /404|tra_tu_thong_ke/.test(String(e)) ? 'Máy chủ chưa có hàm — thầy chạy SQL 421 rồi tải lại trang.' : 'Lỗi tải: ' + e.message; });
+  }
+  function nghia(w){ var k = TD && TD[w]; return k ? { vi: k[1] || '', ipa: k[2] || '' } : null; }
+  function ve(){
+    var j = KQ; if (!j) return;
+    if (j.loi === 'sai_ma'){ try { localStorage.removeItem('gv:ma:A2'); } catch (e) {} $('than').hidden = true; $('hopMa').hidden = false; $('baoMa').textContent = 'Mã chưa đúng.'; return; }
+    $('bao').textContent = '';
+    var sel = $('bai'), giu = sel.value;
+    sel.innerHTML = '<option value="">Mọi bài</option>' + (j.bai || []).map(function(b){ return '<option value="' + esc(b.bai) + '">' + esc(b.bai) + ' (' + b.n + ')</option>'; }).join('');
+    sel.value = giu;
+    var tu = j.tu || [];
+    $('tong').innerHTML = '<b>' + (j.tong || 0) + '</b> lượt tra · <b>' + (j.so_em || 0) + '</b> em · <b>' + tu.length + '</b> từ khác nhau' + (tu.length >= 150 ? ' (hiện 150 từ đầu)' : '') + (j.luot_khoa ? ' · <span title="Em chạm vào từ đang khoá ở câu kiểm nghĩa từ — không tính vào bảng">🔒 ' + j.luot_khoa + ' lượt chạm từ đang khoá</span>' : '');   /* VA-TRATUSOI2-24-11 */
+    var chua = [];
+    $('ds').innerHTML = tu.length ? tu.map(function(x, i){
+      var m = nghia(x.w); if (x.co === 'false' || !m) chua.push(x);
+      return '<tr' + (m ? '' : ' class="chua"') + '><td>' + (i + 1) + '</td><td class="w1">' + esc(x.w) + (x.co === 'khoa' ? ' 🔒' : '') + '</td><td>' + (m ? esc(m.vi) + ' <span class="ipa">' + esc(m.ipa) + '</span>' : '(chưa có)') + '</td><td class="so">' + x.em + '</td><td class="so">' + x.n + '</td><td>' + esc(x.bai || '') + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" style="opacity:.7">Chưa có em nào tra trong khoảng này.</td></tr>';
+    $('hChua').hidden = !chua.length;
+    $('chua').innerHTML = chua.map(function(x){ return '<b>' + esc(x.w) + '</b> ×' + x.n; }).join(' · ');
+  }
+  function tai(){ goi(function(j){ KQ = j; ve(); }); }
+  function topReel(){
+    var tu = (KQ && KQ.tu || []).filter(function(x){ return x.co !== 'khoa'; }).slice(0, 10);
+    var nhan = { tuan: 'tuần này', thang: 'tháng này', '30': '30 ngày qua', tat: 'từ trước tới nay' }[KY];
+    return 'Top ' + tu.length + ' từ học sinh tra nhiều nhất ' + nhan + ($('khoa').value ? ' (khoá ' + $('khoa').value + ')' : '') + ($('bai').value ? ' · bài ' + $('bai').value : '') + ':\n'
+      + tu.map(function(x, i){ var m = nghia(x.w); return (i + 1) + '. ' + x.w + (m && m.ipa ? ' ' + m.ipa : '') + ' — ' + (m ? m.vi : '?') + ' (' + x.em + ' em, ' + x.n + ' lượt)'; }).join('\n')
+      + '\n\nGợi ý reel: «' + tu.length + ' từ học sinh hay phải tra nhất» · đoán nghĩa 3 giây · đặt câu với từ.';
+  }
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; KY = b.getAttribute('data-k');
+    [].forEach.call($('tabs').children, function(x){ x.classList.toggle('on', x === b); }); tai(); });
+  $('khoa').addEventListener('change', function(){ $('bai').value = ''; tai(); });
+  $('bai').addEventListener('change', tai);
+  $('chep').addEventListener('click', function(){ var t = topReel(); var ok = function(){ $('bao').textContent = '✓ Đã chép top 10 — dán vào ghi chú ý tưởng video.'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){ prompt('Chép:', t); }); else prompt('Chép:', t); });
+  function vao(){ MA = layMa(); if (!MA){ $('hopMa').hidden = false; return; } $('hopMa').hidden = true; $('than').hidden = false; tai(); }
+  $('nutMa').addEventListener('click', function(){ var v = $('oMa').value.trim(); if (!v) return; try { localStorage.setItem('gv:ma:A2', v); } catch (e) {} MA = v; vao(); });
+  fetch('/tu-dien-tra.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ TD = (j && j.td) || {}; ve(); })['catch'](function(){ TD = {}; });
+  window.__traTK = { khoang: khoang, nap: function(j, td){ KQ = j; if (td) TD = td; ve(); }, top: topReel, dat: function(k){ KY = k; } };   /* bài kiểm */
+  vao();
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+</body></html>

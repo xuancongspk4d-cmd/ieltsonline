@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="vi">
+<head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Góc giáo viên — trang thầy</title>
+<!-- ==VA-GVPTTHAY-08-12== trang quản trị của thầy Công: duyệt giáo viên · nạp khoá đáp án — thiết kế bản 3 mục 2 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--nen:#f2f5fb;--chu:#14213b;--mo:#5b6b84;--tim:#172a4f;--vien:#d9e1ee;--do:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--nen);color:var(--chu);padding:0 16px 60px}
+.khung{max-width:1000px;margin:0 auto}
+h1{font-size:20px;color:var(--tim)}
+.the{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:16px;margin:12px 0}
+input{font:inherit;padding:10px;border:1.5px solid var(--vien);border-radius:10px}
+button{font:inherit;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;background:#e6ecf5;color:var(--tim)}
+button.chinh{background:var(--tim);color:#fff;font-weight:700}
+button.do{background:#fdecea;color:var(--do)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--vien);text-align:left;vertical-align:top}
+.mo{color:var(--mo);font-size:14px}
+.bao{padding:10px 12px;border-radius:10px;margin-top:10px;background:#e7f6f4;color:#0d6d66}
+.bao.loi{background:#fdecea;color:var(--do)}
+code{background:#ecf1f9;padding:2px 6px;border-radius:6px;word-break:break-all}
+[hidden]{display:none!important}
+/* ==VA-GVPTMAUXANH-08-12== tông tím → xanh thương hiệu thaycong (#172a4f) */
+/* ==VA-GVPTVONGLAP12-09-12== số liệu tuần · khoá thiếu · sửa đáp án + chấm lại */
+.suaO{background:#f6f8fc;border:1px solid var(--vien);border-radius:10px;padding:10px;margin-top:8px}
+.suaO label{display:block;padding:4px 0;cursor:pointer}
+.suaO textarea{width:100%;font:inherit;padding:8px;border:1.5px solid var(--vien);border-radius:8px}
+.canh{background:#fff6e0;color:#7a5200}
+</style>
+</head>
+<body>
+<div class="khung">
+  <h1>🔑 Góc giáo viên — trang thầy</h1>
+  <div id="bao"></div>
+  <section class="the" id="mVao" hidden>
+    <input type="email" id="email" placeholder="email của thầy" style="width:100%"><p><button class="chinh" id="gui">Gửi link đăng nhập</button></p>
+  </section>
+  <section class="the" id="mToi" hidden></section>
+  <section id="mThay" hidden>
+    <div class="the"><h2 style="margin-top:0">Giáo viên</h2><div id="ds"></div>
+      <p><input type="email" id="emTruoc" placeholder="email giáo viên được duyệt trước" style="width:min(360px,100%)"> <button id="duyetTruoc">Duyệt trước email này</button></p></div>
+    <div class="the"><h2 style="margin-top:0">Số liệu</h2><div id="soLieu" class="mo">Đang tải…</div></div>
+    <div class="the"><h2 style="margin-top:0">💳 Ví &amp; thu phí</h2><div id="viThay" class="mo">Đang tải…</div></div>   <!-- ==VA-GVPTVIUI-09-12== -->
+    <div class="the"><h2 style="margin-top:0">📈 Số liệu tuần (vòng lặp cải tiến)</h2><div id="soTuan" class="mo">Đang tải…</div></div>   <!-- ==VA-GVPTVONGLAP12-09-12== -->
+    <div class="the"><h2 style="margin-top:0">🚩 Giáo viên báo câu sai</h2><div id="baoCau" class="mo">Đang tải…</div></div>   <!-- ==VA-GVPT10MUC-08-12== -->
+    <div class="the"><h2 style="margin-top:0">Nạp khoá đáp án</h2>
+      <p class="mo">Chọn file <code>_Chung/GVPT khoa dap an (KHONG dua len web)/gvpt-khoa.json</code> trên máy thầy. Chỉ nạp phần mới — bấm lại không sao.</p>
+      <div id="khoaThieu" class="mo">Đang kiểm khoá…</div>
+      <input type="file" id="tep" accept=".json"><div id="tienNap" class="mo"></div></div>
+  </section>
+</div>
+<script src="/gvpt.js"></script>
+<script>
+/* ==VA-GVPTTHAY-08-12== */
+(function () {
+  'use strict';
+  var G = window.GVPT, $ = function (i) { return document.getElementById(i); }, E = G.esc;
+  function bao(c, loi) { $('bao').innerHTML = c ? '<div class="bao' + (loi ? ' loi' : '') + '">' + E(c) + '</div>' : ''; }
+  if (!G.daCauHinh()) return bao('Chưa điền URL + khoá dự án Supabase 2 trong gvpt.js.', true);
+  var l = G.nhanTuLink(); if (l && l.loi) bao(l.loi, true);
+  if (!G.docPhien()) { $('mVao').hidden = false; }
+  else G.rpc('gp_toi').then(function (t) {
+    $('mToi').hidden = false;
+    $('mToi').innerHTML = 'Đăng nhập: <b>' + E(t.email) + '</b> · mã tài khoản (UUID): <code>' + E(t.id) + '</code>'
+      + (t.la_thay ? ' · ✅ quyền thầy' : '<div class="bao loi">Tài khoản này CHƯA có quyền thầy. Gửi Claude mã UUID ở trên để ghi vào gp_cau_hinh.</div>');
+    if (t.la_thay) { $('mThay').hidden = false; taiDs(); taiSoLieu(); taiBaoCau(); taiSoTuan(); kiemKhoa(); taiVi(); }
+  }, function (e) { bao(e.message, true); });
+  $('email').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('gui').click(); } });   /* ==VA-GVPTENTER-08-12== */
+  $('gui').onclick = function () { G.guiLink($('email').value.trim()).then(function () { bao('Đã gửi link — mở hộp thư.'); }, function (e) { bao(e.message, true); }); };
+
+  /* VA-GVPT10MUC-08-12 ⑨: số liệu chung + danh sách báo câu sai */
+  function taiSoLieu() {
+    G.rpc('gp_thay_so_lieu').then(function (s) {
+      var o = [['Giáo viên', s.so_gv + ' (có lớp: ' + s.so_gv_co_lop + ' · có em nộp: ' + s.so_gv_co_nop + ' · mới 7 ngày: ' + s.gv_moi_7_ngay + ')'], ['Lớp', s.so_lop], ['Học sinh', s.so_em], ['Bài đã giao', s.so_giao],
+        ['Lượt nộp', s.so_luot + ' (7 ngày qua: ' + s.luot_7_ngay + ')'], ['Câu bị báo chưa xử lý', s.bao_cau_chua_xu_ly], ['Dung lượng CSDL', s.csdl_mb + ' MB / 500 MB gói miễn phí']];
+      $('soLieu').innerHTML = '<table>' + o.map(function (x) { return '<tr><td>' + E(x[0]) + '</td><td><b>' + E(String(x[1])) + '</b></td></tr>'; }).join('') + '</table>';
+    }, function (e) { $('soLieu').textContent = e.message; });
+  }
+  /* ==VA-GVPTVONGLAP12-09-12== số liệu tuần — gp_so_lieu_tuan (SQL 12). Chưa chạy SQL 12 thì báo nhẹ, không vỡ trang. */
+  function taiSoTuan() {
+    G.rpc('gp_so_lieu_tuan').then(function (s) {
+      if (!s || !s.pheu) { $('soTuan').textContent = 'Chưa có số liệu.'; return; }
+      var p = s.pheu, d = s.dung_tiep_21_ngay, b = s.bao_cau;
+      var h = (s.mau_nho ? '<div class="bao canh">Mẫu nhỏ (dưới 5 giáo viên thật) — chỉ xem để biết, đừng kết luận.</div>' : '')
+        + '<table><tr><td>Phễu (không tính ' + s.so_gv_thu_bi_loai + ' tài khoản thầy/thử)</td><td><b>' + p.dang_ky + '</b> đăng ký → <b>' + p.tao_lop + '</b> tạo lớp → <b>' + p.them_em + '</b> thêm em → <b>' + p.giao_bai + '</b> giao bài → <b>' + p.co_5_em_nop + '</b> có ≥ 5 em nộp</td></tr>'
+        + '<tr><td>Đăng ký → giao bài đầu (trung vị)</td><td><b>' + (s.ngay_dang_ky_den_bai_dau_trung_vi == null ? '—' : s.ngay_dang_ky_den_bai_dau_trung_vi + ' ngày') + '</b></td></tr>'
+        + '<tr><td>Dùng tiếp trong 21 ngày sau bài đầu</td><td><b>' + d.co_giao_tiep + '/' + d.du_dieu_kien + '</b> giáo viên</td></tr>'
+        + '<tr><td>Câu nghi lỗi (sai ≥ 70% ở ≥ 2 lớp)</td><td>' + (s.cau_nghi_loi.length ? s.cau_nghi_loi.map(function (c) { return '<code>' + E(c.ma) + '</code> ' + c.so_sai + '/' + c.so_luot + ' sai · ' + c.so_lop_sai_nhieu + ' lớp'; }).join('<br>') : '<b>0</b>') + '<div class="mo">Chỉ là gợi ý soi — câu khó hợp lệ cũng bị sai nhiều.</div></td></tr>'
+        + '<tr><td>Báo câu sai</td><td><b>' + b.chua_xu_ly + '</b> chưa xử lý' + (b.cu_nhat_chua_xu_ly_ngay != null ? ' (cũ nhất ' + b.cu_nhat_chua_xu_ly_ngay + ' ngày)' : '') + ' · ' + b.da_xu_ly + ' đã xử lý · ' + s.sua_khoa + ' lần sửa đáp án</td></tr>'
+        + '<tr><td>Chạm trần gói miễn phí</td><td>' + s.cham_tran.gv_du_so_lop + ' giáo viên đủ số lớp · ' + s.cham_tran.lop_du_so_em + ' lớp đủ số em</td></tr>'
+        + '<tr><td>8 tuần gần nhất</td><td>' + s.tuan.map(function (t) { return E(t.tu) + ': ' + t.giao + ' bài · ' + t.luot + ' lượt · ' + t.gv_moi + ' GV mới'; }).join('<br>') + '</td></tr></table>';
+      $('soTuan').innerHTML = h;
+    }, function (e) { $('soTuan').textContent = /gp_so_lieu_tuan|function|schema cache/i.test(e.message) ? 'Chưa có — thầy chạy «SQL - GVPT - 12 …» trên Supabase là thấy.' : e.message; });
+  }
+  /* ==VA-GVPTVONGLAP12-09-12== G9-01: phiên bản trên web mà máy chủ chưa có khoá → giáo viên KHÔNG giao được bài ấy */
+  function kiemKhoa() {
+    G.mucLuc().then(function (m) {
+      var ds = [];
+      Object.keys(m.lop || {}).forEach(function (l) {
+        (m.lop[l].unit || []).forEach(function (u) { ds.push({ nguon: 'l' + l + '-u' + u.so, phien_ban: u.phien_ban }); });
+        (m.lop[l].de || []).forEach(function (d) { ds.push({ nguon: 'de-l' + l + '-' + d.ky, phien_ban: d.phien_ban }); });
+      });
+      return G.rpc('gp_thay_khoa_thieu', { p_ds: ds }).then(function (thieu) {
+        $('khoaThieu').innerHTML = thieu.length
+          ? '<div class="bao loi">⚠ Còn <b>' + thieu.length + '</b>/' + ds.length + ' bài trên web CHƯA có khoá — giáo viên chưa giao được: ' + thieu.slice(0, 8).map(function (x) { return '<code>' + E(x.nguon) + '</code>'; }).join(' ') + (thieu.length > 8 ? ' …' : '') + '. Chọn tệp khoá bên dưới để nạp.</div>'
+          : '<div class="bao">✅ Đủ khoá cho cả ' + ds.length + ' bài trên web.</div>';
+      });
+    }).catch(function (e) { $('khoaThieu').textContent = /gp_thay_khoa_thieu|function|schema cache/i.test(e.message) ? '(Kiểm khoá thiếu: cần chạy SQL GVPT 12.)' : 'Không kiểm được khoá: ' + e.message; });
+  }
+  /* ==VA-GVPTVIUI-09-12== ví & thu phí (SQL 14): khai trương · bật thu phí / nạp · phiếu nháp → chốt · khoản cần xem · điều chỉnh · gia hạn thử.
+     Việc đụng tiền (bật thu phí, chốt & trừ ví, hoàn) phải bấm HAI lần (lần 1 nút đổi chữ «Bấm lần nữa để xác nhận»). */
+  function tienVN(n) { return (Number(n) || 0).toLocaleString('vi-VN') + 'đ'; }
+  var VI = null, DS_GV = [], MA_TT = '';   /* VA-GVPTVISOI3-09-12 (P3-04): mã thao tác — bấm lại không ghi hai lần */
+  function haiLan(b, lam) { if (b.dataset.xn === '1') { b.disabled = true; lam(); return; } b.dataset.xn = '1'; b.dataset.cu = b.textContent; b.textContent = 'Bấm lần nữa để xác nhận'; setTimeout(function () { if (b.dataset.xn === '1' && !b.disabled) { b.dataset.xn = ''; b.textContent = b.dataset.cu; } }, 6000); }
+  function viLoi(e) { bao(e.message, true); taiVi(); }
+  function taiVi() {
+    G.rpc('gp_thay_ds').then(function (d) { DS_GV = d || []; }, function () {}).then(function () { return G.rpc('gp_thay_vi_tong'); }).then(function (v) {
+      if (!v || !v.kt) { $('viThay').textContent = 'Chưa có — cần chạy SQL GVPT 14.'; return; }
+      VI = v; MA_TT = 'dc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); var k = v.kt, pt = k.ngan_sach ? Math.round(k.da_cap * 100 / k.ngan_sach) : 0;
+      var optGv = DS_GV.map(function (g) { return '<option value="' + E(g.id) + '">' + E(g.email) + '</option>'; }).join('');
+      var h = '<p><b>Khai trương</b> (tới ' + E(k.den) + '): đã cấp ' + tienVN(k.da_cap) + ' / ' + tienVN(k.ngan_sach) + ' (' + pt + '%) · đã dùng ' + tienVN(k.da_dung)
+        + (pt >= 80 ? ' <span style="color:var(--do)">— gần chạm ngân sách</span>' : '') + (k.bat && k.nhan === false ? ' <span class="mo">(đã ngừng nhận lượt mới: hết hạn hoặc hết ngân sách)</span>' : '') + ' · <button data-vi="kt">' + (k.bat ? 'Tắt khai trương' : 'Bật khai trương') + '</button>'
+        + ' <input id="viNs" type="number" step="500000" min="' + k.ngan_sach + '" value="' + k.ngan_sach + '" style="width:130px"> <button data-vi="ns">Nâng ngân sách</button></p>'
+        + '<p><b>Thu phí:</b> ' + (v.thu_phi_bat ? '✅ đang bật' : '⏸ chưa bật') + ' <button data-vi="thu">' + (v.thu_phi_bat ? 'Tắt thu phí' : 'Bật thu phí') + '</button>'
+        + ' · <b>Nạp tiền trên trang giáo viên:</b> ' + (v.nap_bat ? '✅ đang hiện' : '⏸ đang ẩn') + ' <button data-vi="nap">' + (v.nap_bat ? 'Ẩn nạp tiền' : 'Hiện nạp tiền') + '</button></p>'
+        + '<p><b>Phiếu nháp</b> <button data-vi="lap">Lập nháp tháng trước</button></p>'
+        + (v.nhap.length ? '<table><tr><th>Tháng</th><th>Số giáo viên</th><th>Tổng tiền</th><th></th></tr>' + v.nhap.map(function (n) {
+            return '<tr><td>' + E(n.thang) + '</td><td>' + n.so_gv + '</td><td>' + tienVN(n.tong_tien) + '</td><td><button class="chinh" data-chot="' + E(n.thang) + '"' + (v.thu_phi_bat ? '' : ' disabled title="Bật thu phí trước"') + '>Chốt &amp; trừ ví</button></td></tr>'; }).join('') + '</table>' : '<p class="mo">Chưa có phiếu nháp.</p>')
+        + '<p><b>Khoản cần xem</b> (SePay không tự khớp được)</p>'
+        + (v.can_xem.length ? '<table><tr><th>Giao dịch</th><th>Lý do</th><th>Ghép cho</th></tr>' + v.can_xem.map(function (c) {
+            return '<tr><td>' + tienVN(c.so_tien) + ' · ' + E(c.moi_truong) + ' #' + E(c.sepay_id) + (c.ma ? '<br><code>' + E(c.ma) + '</code>' : '') + (c.luc_ve ? '<div class="mo">' + G.gioVN(c.luc_ve) + '</div>' : '') + '</td><td>' + E(c.ly_do || '') + '</td>'
+              + '<td><select data-gvch="' + c.id + '"><option value="">— chọn giáo viên —</option>' + optGv + '</select> <button data-ghep="' + c.id + '">Ghép</button> <button class="do" data-bo="' + c.id + '">Bỏ qua</button></td></tr>'; }).join('') + '</table>' : '<p class="mo">Không có.</p>')
+        + '<p><b>Số dư giáo viên</b></p>'
+        + (v.gv.length ? '<table><tr><th>Giáo viên</th><th>Nạp</th><th>Thưởng</th><th>Thử đến</th></tr>' + v.gv.map(function (g) {
+            return '<tr><td>' + E(g.email) + '</td><td>' + tienVN(g.nap_con) + '</td><td>' + tienVN(g.thuong_con) + '</td><td>' + (g.thu_den ? new Date(g.thu_den).toLocaleDateString('vi-VN') : '') + '</td></tr>'; }).join('') + '</table>' : '<p class="mo">Chưa có giáo viên nào có ví.</p>')
+        + '<details><summary><b>Điều chỉnh · hoàn tiền · gia hạn dùng thử</b></summary><p><select id="viGv"><option value="">— chọn giáo viên —</option>' + optGv + '</select></p>'
+        + '<p><input id="viSo" type="number" placeholder="số tiền (âm = trừ)" style="width:170px"> <input id="viLy" placeholder="lý do" style="width:min(320px,100%)"> <label><input type="checkbox" id="viHoan"> hoàn tiền nạp (đã chuyển tay xong)</label> <button data-vi="dc">Ghi</button></p>'
+        + '<p>Gia hạn dùng thử đến <input id="viDen" type="date"> <button data-vi="gh">Gia hạn</button></p></details>';
+      $('viThay').innerHTML = h;
+    }, function (e) { $('viThay').textContent = /gp_thay_vi_tong|function|schema cache/i.test(e.message) ? 'Chưa có — cần chạy SQL GVPT 14.' : e.message; });
+  }
+  $('viThay').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !VI) return;
+    var cfg = function (khoa, gt) { G.rpc('gp_thay_dat_cau_hinh', { p_khoa: khoa, p_gia_tri: gt }).then(taiVi, viLoi); };
+    if (b.dataset.vi === 'kt') return cfg('kt_bat', !VI.kt.bat);
+    if (b.dataset.vi === 'ns') { var ns = Math.round(+$('viNs').value); if (!(ns > VI.kt.ngan_sach)) return bao('Ngân sách mới phải LỚN hơn ' + tienVN(VI.kt.ngan_sach) + ' (chỉ được nâng).', true); return cfg('kt_ngan_sach', ns); }
+    if (b.dataset.vi === 'thu') return VI.thu_phi_bat ? cfg('thu_phi_bat', false) : haiLan(b, function () { cfg('thu_phi_bat', true); });
+    if (b.dataset.vi === 'nap') return cfg('nap_bat', !VI.nap_bat);
+    if (b.dataset.vi === 'lap') return G.rpc('gp_thay_lap_nhap', {}).then(function (n) { bao('Đã lập phiếu nháp cho ' + n + ' giáo viên.'); taiVi(); }, viLoi);
+    if (b.dataset.chot) return haiLan(b, function () { G.rpc('gp_thay_chot_thang', { p_thang: b.dataset.chot }).then(function (r) { bao('Đã chốt & trừ ví tháng ' + b.dataset.chot + ' cho ' + r.so_gv + ' giáo viên.'); taiVi(); }, viLoi); });
+    if (b.dataset.ghep) { var gv = document.querySelector('[data-gvch="' + b.dataset.ghep + '"]').value; if (!gv) return bao('Chọn giáo viên để ghép.', true);
+      return G.rpc('gp_thay_ghep_giao_dich', { p_id: +b.dataset.ghep, p_gv: gv }).then(taiVi, viLoi); }
+    if (b.dataset.bo) return haiLan(b, function () { G.rpc('gp_thay_bo_giao_dich', { p_id: +b.dataset.bo }).then(taiVi, viLoi); });
+    if (b.dataset.vi === 'dc') { var g2 = $('viGv').value, so = Math.round(+$('viSo').value), ly = $('viLy').value.trim(), hoan = $('viHoan').checked;
+      if (!g2 || !so || !ly) return bao('Chọn giáo viên, ghi số tiền (khác 0) và lý do.', true);
+      if (hoan && so > 0) return bao('Hoàn tiền thì ghi số ÂM (vd -50000).', true);
+      return (hoan ? haiLan : function (x, f) { f(); })(b, function () { G.rpc('gp_thay_dieu_chinh', { p_gv: g2, p_so_tien: so, p_ly_do: ly, p_hoan: hoan, p_ma: MA_TT }).then(function () { bao('Đã ghi.'); taiVi(); }, viLoi); }); }
+    if (b.dataset.vi === 'gh') { var g3 = $('viGv').value, den = $('viDen').value; if (!g3 || !den) return bao('Chọn giáo viên và ngày.', true);
+      return G.rpc('gp_thay_gia_han', { p_gv: g3, p_den: den }).then(function () { bao('Đã gia hạn dùng thử.'); taiVi(); }, viLoi); }
+  });
+  var CAU_BC = {};
+  function taiBaoCau() {
+    G.rpc('gp_thay_bao_cau').then(function (ds) {
+      if (!ds.length) { $('baoCau').textContent = 'Chưa có báo câu nào.'; return; }
+      var cap = []; ds.forEach(function (b) { var k = b.nguon + '|' + b.phien_ban; if (cap.indexOf(k) < 0) cap.push(k); });
+      /* VA-GVPTVONGLAP12: đọc đúng PHIÊN BẢN giáo viên đã báo (trước đây đọc bản hiện tại — câu đã đổi thì hiện sai câu) */
+      Promise.all(cap.map(function (k) { var x = k.split('|'); return G.taiNoiDung(x[0], x[1]).then(function (nd) { return [k, nd]; }, function () { return [k, null]; }); })).then(function (kq) {
+        CAU_BC = {}; kq.forEach(function (x) { if (x[1]) G.phang(x[1]).forEach(function (y) { CAU_BC[x[0] + '|' + y.c.id] = y.c; }); });
+        $('baoCau').innerHTML = '<table><tr><th>Câu</th><th>Giáo viên báo</th><th></th></tr>' + ds.map(function (b) { var c = CAU_BC[b.nguon + '|' + b.phien_ban + '|' + b.ma];
+          return '<tr style="' + (b.xong ? 'opacity:.5' : '') + '"><td><code>' + E(b.nguon + ' · ' + b.ma) + '</code><br>' + (c ? (c.cau ? G.htmlAnToan(c.cau) : 'Sắp xếp: ' + E(c.dich || '')) : '(không còn trong kho)') + '<div data-o="' + b.id + '"></div></td>'
+            + '<td>' + E(b.ly_do) + '<div class="mo">' + E(b.email) + ' · ' + G.gioVN(b.tao_luc) + '</div></td><td>'
+            + (c && !b.xong ? '<button style="white-space:nowrap;margin-bottom:6px" data-sua="' + b.id + '" data-nguon="' + E(b.nguon) + '" data-pb="' + E(b.phien_ban) + '" data-ma="' + E(b.ma) + '">✏ Sửa đáp án</button><br>' : '')
+            + '<button style="white-space:nowrap" data-xl="' + b.id + '" data-v="' + (b.xong ? '0' : '1') + '">' + (b.xong ? 'Mở lại' : 'Đã xử lý') + '</button></td></tr>'; }).join('') + '</table>';
+      });
+    }, function (e) { $('baoCau').textContent = e.message; });
+  }
+  /* ==VA-GVPTVONGLAP12-09-12== L9-13: bài ĐÃ giao lỡ có đáp án sai → sửa khoá ĐÚNG phiên bản ấy + chấm lại từ câu em đã chọn.
+     Hai bước bắt buộc: «Xem trước» (không ghi gì, báo bao nhiêu em đổi điểm) rồi mới «Sửa & chấm lại». Lùi = sửa lại về đáp án cũ. */
+  function moSua(nut) {
+    var o = document.querySelector('[data-o="' + nut.dataset.sua + '"]'); if (!o) return;
+    if (o.innerHTML) { o.innerHTML = ''; return; }
+    var pb = nut.dataset.pb, ma = nut.dataset.ma, c = CAU_BC[nut.dataset.nguon + '|' + pb + '|' + ma];
+    o.innerHTML = '<div class="suaO mo">Đang đọc khoá hiện tại…</div>';
+    G.rpc('gp_thay_sua_dap_an', { p_phien_ban: pb, p_ma: ma }).then(function (k) {
+      var h = '<div class="suaO"><b>Đáp án đúng phải là:</b>';
+      if (k.loai === 'mc' && c && c.lc) h += c.lc.map(function (l) { return '<label><input type="radio" name="sua' + E(nut.dataset.sua) + '" value="' + E(l.id) + '"' + (l.id === k.dung ? ' checked' : '') + '> ' + G.htmlAnToan(l.t) + (l.id === k.dung ? ' <span class="mo">(khoá đang ghi)</span>' : '') + '</label>'; }).join('');
+      else h += '<div class="mo">Mỗi dòng một cách viết được chấp nhận (máy tự bỏ hoa/thường, dấu câu).</div><textarea rows="3">' + E((k.chap || []).join('\n')) + '</textarea>';
+      h += '<p style="margin:8px 0 0"><button data-b="xem">Xem trước</button> <button class="chinh" data-b="ghi" disabled>Sửa &amp; chấm lại</button></p><div data-kq class="mo">Bài đã giao dùng phiên bản này: ' + k.so_luot + ' lượt nộp.</div>'
+        + '<div class="mo">Sau khi sửa ở đây, nhớ sửa cả nguồn Ôn trường để bài giao SAU cũng đúng.</div></div>';
+      o.innerHTML = h;
+      var giaTri = function () {
+        if (k.loai === 'mc') { var r = o.querySelector('input[type=radio]:checked'); return r ? { p_dung: r.value } : null; }
+        var t = o.querySelector('textarea').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); return t.length ? { p_chap: t } : null;
+      };
+      var kq = o.querySelector('[data-kq]'), bGhi = o.querySelector('[data-b=ghi]');
+      o.addEventListener('change', function () { bGhi.disabled = true; });
+      o.addEventListener('input', function () { bGhi.disabled = true; });
+      o.querySelector('[data-b=xem]').onclick = function () {
+        var v = giaTri(); if (!v) { kq.textContent = 'Chọn / ghi đáp án đúng trước.'; return; }
+        G.rpc('gp_thay_sua_dap_an', Object.assign({ p_phien_ban: pb, p_ma: ma, p_thu: true }, v)).then(function (r) {
+          kq.innerHTML = 'Xem trước: <b>' + r.so_luot + '</b> lượt nộp, <b>' + r.so_doi_diem + '</b> lượt sẽ đổi điểm' + (r.doi.length ? ' (' + r.doi.slice(0, 6).map(function (x) { return x.diem_cu + '→' + x.diem_moi; }).join(', ') + (r.doi.length > 6 ? ' …' : '') + ')' : '') + '. Chưa ghi gì.'
+            + (r.pb_khac_cung_cau ? '<br>Câu này còn có trong ' + r.pb_khac_cung_cau + ' phiên bản khác — bài giao bằng bản khác KHÔNG bị đổi.' : '');
+          bGhi.disabled = false;
+        }, function (e) { kq.textContent = e.message; });
+      };
+      bGhi.onclick = function () {
+        var v = giaTri(); if (!v) return; bGhi.disabled = true;
+        G.rpc('gp_thay_sua_dap_an', Object.assign({ p_phien_ban: pb, p_ma: ma, p_thu: false }, v)).then(function (r) {
+          kq.innerHTML = '✅ Đã sửa khoá và chấm lại ' + r.so_luot + ' lượt (' + r.so_doi_diem + ' lượt đổi điểm). Giáo viên mở bảng điểm là thấy điểm mới.';
+          return G.rpc('gp_thay_xu_ly_bao', { p_id: +nut.dataset.sua, p_xong: true });
+        }).then(function () { setTimeout(function () { taiBaoCau(); taiSoLieu(); taiSoTuan(); }, 1500); }, function (e) { kq.textContent = e.message; bGhi.disabled = false; });
+      };
+    }, function (e) { o.innerHTML = '<div class="suaO bao loi">' + E(/gp_thay_sua_dap_an|function|schema cache/i.test(e.message) ? 'Cần chạy SQL GVPT 12 trước.' : e.message) + '</div>'; });
+  }
+  $('baoCau').addEventListener('click', function (e) { var s = e.target.closest('[data-sua]'); if (s) moSua(s); });
+  function taiDs() {
+    G.rpc('gp_thay_ds').then(function (ds) {
+      $('ds').innerHTML = ds.length ? '<table><tr><th>Giáo viên</th><th>Dùng</th><th>Trạng thái</th><th></th></tr>' + ds.map(function (g) {
+        return '<tr><td><b>' + E(g.ten || '(chưa điền tên)') + '</b><div class="mo">' + E(g.email) + '<br>' + E(g.truong || '') + ' · ' + E(g.mon || '') + '<br>đăng ký ' + G.gioVN(g.tao_luc) + '</div></td>'
+          + '<td>' + g.so_lop + ' lớp · ' + g.so_em + ' em · ' + g.so_luot + ' lượt nộp</td>'
+          + '<td>' + (g.khoa ? '🔒 khoá' : g.duyet ? '✅ đã duyệt' : '⏳ chờ duyệt') + '</td>'
+          + '<td>' + (g.duyet ? '' : '<button class="chinh" data-d="' + g.id + '">Duyệt</button> ') + '<button class="' + (g.khoa ? '' : 'do') + '" data-k="' + g.id + '" data-v="' + (g.khoa ? 0 : 1) + '">' + (g.khoa ? 'Mở khoá' : 'Khoá') + '</button></td></tr>';
+      }).join('') + '</table>' : '<p class="mo">Chưa có giáo viên nào đăng ký.</p>';
+    }, function (e) { bao(e.message, true); });
+  }
+  $('ds').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var p = b.dataset.d ? { p_gv: b.dataset.d, p_duyet: true, p_khoa: null } : { p_gv: b.dataset.k, p_duyet: null, p_khoa: b.dataset.v === '1' };
+    G.rpc('gp_thay_duyet', p).then(taiDs, function (er) { bao(er.message, true); });
+  });
+  $('duyetTruoc').onclick = function () { G.rpc('gp_thay_duyet_email', { p_email: $('emTruoc').value }).then(function () { bao('Đã duyệt trước.'); taiDs(); }, function (e) { bao(e.message, true); }); };
+  $('tep').onchange = function () {
+    var f = this.files[0]; if (!f) return;
+    f.text().then(function (s) {
+      var goi = JSON.parse(s).goi, i = 0, moi = 0;
+      function lo() {
+        if (i >= goi.length) { $('tienNap').textContent = '✅ Xong: ' + goi.length + ' gói, thêm mới ' + moi + ' câu (câu đã có thì bỏ qua).'; kiemKhoa(); return; }
+        var phan = goi.slice(i, i + 10);
+        $('tienNap').textContent = 'Đang nạp ' + (i + 1) + '–' + Math.min(i + 10, goi.length) + '/' + goi.length + '…';
+        G.rpc('gp_thay_nap_khoa', { p_goi: phan }).then(function (n) { moi += n; i += 10; lo(); }, function (e) { $('tienNap').textContent = '⛔ Dừng ở gói ' + (i + 1) + ': ' + e.message + ' — chọn lại file để nạp tiếp.'; });
+      }
+      lo();
+    }).catch(function (e) { $('tienNap').textContent = 'File không đọc được: ' + e.message; });
+  };
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+</body>
+</html>

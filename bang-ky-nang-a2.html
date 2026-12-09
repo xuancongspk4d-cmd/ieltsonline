@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bảng kỹ năng cả lớp · A2 (chỉ thầy)</title>
+<!--
+  ==VA-BANGKN-04-11== · BẢNG KỸ NĂNG CẢ LỚP — CHỈ THẦY XEM (bước 2 của thứ tự thầy chốt 04/11)
+  Đọc submissions của lớp (120 ngày) → bang-chung-a2.js (LUỒNG TÍNH CHUNG, theo LUẬT BẰNG CHỨNG bản 2) → vẽ bảng.
+  Mỗi ô: trạng thái BẰNG CHỨNG (không phải năng lực) · mức làm được (chỉ khi đủ độ phủ) · số câu/nhiệm vụ độc lập · tham khảo (chưa rõ điều kiện) · cờ.
+  Chưa mở cho phụ huynh. Cổng mềm: máy phải có mã thầy (gv:ma:A2, SQL 155) như trang giáo viên.
+-->
+<style>
+body{ margin:0; background:#151a2b; color:#eef1f8; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main{ padding:14px; }
+h1{ font-size:1.25rem; margin:0 0 4px; }
+.sub{ color:#a9b3cc; margin:2px 0 10px; }
+.thanh{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+input,button{ font:inherit; padding:5px 10px; border-radius:8px; border:1px solid #3a4566; background:#1e2540; color:#eef1f8; }
+button{ cursor:pointer; background:#f2c94c; color:#1b1b1b; border-color:#f2c94c; font-weight:700; }
+.boc{ overflow:auto; border:1px solid #2c3554; border-radius:10px; }
+table{ border-collapse:collapse; min-width:1250px; }
+th,td{ border-bottom:1px solid #2c3554; border-right:1px solid #232b47; padding:6px 7px; vertical-align:top; }
+th{ position:sticky; top:0; background:#1e2540; text-align:left; font-size:12.5px; }
+td.ten{ position:sticky; left:0; background:#1a2036; font-weight:700; white-space:nowrap; }
+.tt{ display:inline-block; font-size:11.5px; padding:1px 7px; border-radius:999px; font-weight:700; }
+.tt.chua_du{ background:#3a4160; color:#c8cfe4; } .tt.so_bo{ background:#4a4220; color:#e9cf7a; } .tt.nhat_quan{ background:#24382f; color:#9fd3b8; }
+.muc{ font-weight:800; font-size:17px; } .muc small{ font-weight:400; font-size:11.5px; color:#a9b3cc; } .nho{ color:#a9b3cc; font-size:12px; } .tk{ color:#7f8aa8; font-size:12px; }
+.co{ color:#ff9f8f; font-size:12px; } .cl{ margin-top:12px; color:#a9b3cc; font-size:13px; } .vang{ color:#f2c94c; font-size:12px; }
+.thieuT{ color:#c8cfe4; font-weight:700; } .ct{ background:none; border:1px solid #3a4566; color:#a9c4ff; font-weight:400; font-size:11.5px; padding:1px 7px; margin-top:3px; }
+.ctBox{ display:none; margin-top:4px; padding:5px 7px; border-radius:7px; background:#121729; color:#c8cfe4; font-size:11.5px; line-height:1.5; } .ctBox.mo{ display:block; }
+td.viec{ min-width:210px; font-size:12.5px; } td.viec div{ margin-bottom:3px; } .them{ display:none; } table.coThem .them{ display:table-cell; }
+.bao2{ margin:8px 0; padding:7px 10px; border-radius:8px; background:#1e2540; color:#c8cfe4; font-size:12.5px; }
+select{ font:inherit; padding:5px 8px; border-radius:8px; border:1px solid #3a4566; background:#1e2540; color:#eef1f8; }
+.chu{ margin-top:10px; padding:10px 12px; border:1px solid #2c3554; border-radius:10px; color:#c8cfe4; font-size:13px; }
+.dau{ color:#4b5677; font-size:11px; text-align:center; margin-top:16px; }
+</style>
+</head><body><main>
+<h1>📊 Bảng kỹ năng cả lớp · A2 <span class="nho">— chỉ thầy xem</span></h1>
+<p class="sub">Số chính trong mỗi ô = <b>tỉ lệ đúng ở lần trả lời có chấm đầu tiên</b> (6 tuần gần nhất). Đây chưa phải kết luận toàn bộ năng lực của em.</p>
+<div class="thanh"><label>Lớp <input id="lop" size="10" value="A2-26092"></label><button id="xem">Xem</button><label>Lọc <select id="loc"><option value="">Tất cả</option><option value="bo_sung">Cần bổ sung dữ liệu</option><option value="xac_minh">Cần xác minh</option><option value="du">Đủ để giao luyện</option></select></label><label class="nho"><input type="checkbox" id="xemThem"> Xem thêm cột (Viết TN · Nói · Viết)</label><span id="bao" class="nho"></span></div>
+<div id="bao2"></div>
+<div class="boc"><table id="bang"></table></div>
+<div id="cl" class="cl"></div>
+<div class="chu">
+  <b>Cách đọc bảng</b> <span class="nho">(VA-BANGKN4-04-11)</span><br>
+  • Số chính = tỉ lệ đúng ở lần trả lời có chấm đầu tiên, gộp theo câu, trong phạm vi đang xét; chưa phải kết luận toàn bộ năng lực của em.<br>
+  • <span class="tt chua_du">Chưa đủ</span> <span class="tt so_bo">Sơ bộ</span> <span class="tt nhat_quan">Đủ phạm vi</span> là trạng thái BẰNG CHỨNG, không phải giỏi/kém. «Đủ phạm vi» = đủ số câu, số bài, số tuần — máy chưa kiểm kết quả có ổn định giữa các bài.<br>
+  • Chưa đủ: ô ghi đang thiếu số câu, số bài hay độ phủ — không coi là học yếu.<br>
+  • «Sau sửa» = kết quả cuối, có thể gồm nghe/đọc lại, gợi ý và chữa bài; khoảng cách với lần đầu KHÔNG chứng minh em dựa vào gợi ý.<br>
+  • Nói/Viết chưa nối đủ nguồn chấm thì ghi riêng, không hiểu là em chưa làm bài.<br>
+  <b>Thầy dùng bảng</b>: ① xem đúng lớp và dòng chất lượng dữ liệu ở cuối · ② xử lý ô thiếu dữ liệu trước · ③ ô kết quả thấp: bấm «Chi tiết», chọn một phần để xác minh hoặc luyện · ④ lần đầu và sau sửa chênh lớn: giao một bài MỚI làm độc lập, đừng tự kết luận nguyên nhân · ⑤ mỗi em tối đa 1–2 việc (cột «Việc tiếp theo»). Chưa dùng bảng để xếp hạng hay kết luận trình độ A2.<br>
+  <span class="nho">Luật đầy đủ: _Chung/LUAT BANG CHUNG KY NANG A2 (04-11).md</span>
+</div>
+<p class="dau">VA-BANGKN-04-11 · VA-BANGKN2-04-11 · VA-BANGKN3-04-11 · VA-BCCHUARO-04-11 · VA-LUONGBC-04-11 · VA-BANGKN4-04-11</p>
+</main>
+<script src="bang-chung-a2.js?v=9c560f63"></script><!-- VA-BCVER-04-11: đổi số khi bang-chung-a2.js đổi (trình duyệt giữ bản cũ) -->
+<script>
+(function(){
+  'use strict';
+  /* ==VA-BANGKN-04-11== */
+  var SB = 'https://cshembjlifvknhsmucdz.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
+  var H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
+  /* ==VA-BANGKN4-04-11== trình bày lại theo soi lần 4 + thầy chốt 04/11 */
+  var CHINH = [['nghe','Nghe'],['doc','Đọc'],['tv_nb','Từ · nhận biết'],['np_nb','Ngữ pháp · nhận biết']];
+  var THEM = [['viet_tn','Viết (trắc nghiệm)'],['noi','Nói theo chủ đề'],['pa','Phát âm trong bài nói'],['tv_dung','Từ · dùng khi nói'],['viet','Viết'],['np_dung','Ngữ pháp · dùng khi viết']];
+  var TEN_TT = { chua_du: 'Chưa đủ', so_bo: 'Sơ bộ', nhat_quan: 'Đủ phạm vi' };
+  var GAP = 30;   /* lần đầu ↔ sau sửa chênh ≥ 30 điểm % → đề nghị xác minh */
+  function $(i){ return document.getElementById(i); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function ng(t){ if (!t) return ''; var d = new Date(t + 7 * 36e5); return d.getUTCDate() + '/' + (d.getUTCMonth() + 1); }
+  function so(x){ return String(Math.round(x * 10) / 10).replace('.', ','); }
+  function pt(a, b){ return b ? Math.round(100 * a / b) : 0; }
+  function lyDo(t){ if (!t) return ''; var a = []; if (t.cau) a.push('thêm ' + t.cau + ' câu'); if (t.nguon) a.push('thêm ' + t.nguon + ' bài'); if (t.phu) a.push('phủ ' + t.phu); return a.join(' · '); }
+  function chiTiet(c){
+    var a = [];
+    if (c.loai === 'tn') {
+      Object.keys(c.docLap.diem).sort().forEach(function(k){ var p = c.docLap.diem[k]; a.push(esc(k.split(':')[1].replace(/^A2/, '')) + ': đúng lần đầu ' + p.dung + '/' + p.tong); });
+      if (c.sauSua && c.sauSua.so) a.push('Kết quả cuối (cùng tập câu): ' + c.sauSua.dung + '/' + c.sauSua.so);
+      if (c.thamKhao.so && c.thamKhao.so !== c.docLap.so) a.push('Kể cả bài em khai «có giúp»: ' + c.thamKhao.dung + '/' + c.thamKhao.so);
+      if (c.docLap.cuoi) a.push('Ghi nhận gần nhất: ' + ng(c.docLap.cuoi));
+    } else {
+      var tn = c.docLap.theoNguon || {};
+      if (tn.thay) a.push('Thầy chấm: ' + tn.thay.map(so).join(' · ') + ' /10');
+      if (tn.may) a.push('Máy chấm: ' + tn.may.map(so).join(' · ') + ' /10');
+      if (c.thamKhao.so !== c.docLap.so) a.push('Kể cả bài «có giúp»: ' + c.thamKhao.so + ' bài');
+      if (c.khongTinh) a.push(c.khongTinh + ' bài không tính (chưa đáp ứng yêu cầu đề)');
+      if (c.docLap.cuoi) a.push('Ghi nhận gần nhất: ' + ng(c.docLap.cuoi));
+    }
+    return a.length ? '<button class="ct" data-ct>Chi tiết</button><div class="ctBox">' + a.join('<br>') + '</div>' : '';
+  }
+  function o(c, them){
+    var cls = them ? ' class="them"' : '';
+    if (!c) return '<td' + cls + '></td>';
+    var h = '';
+    if (c.loai === 'tn') {
+      if (!c.docLap.so && !c.thamKhao.so) return '<td' + cls + '><span class="nho">chưa có câu</span></td>';
+      if (c.docLap.muc != null) {
+        h += '<div class="muc">' + Math.round(c.docLap.muc) + '% <small>đúng lần đầu</small></div>';
+        h += '<div class="nho"><span class="tt ' + c.trangThai + '">' + TEN_TT[c.trangThai] + '</span> · ' + c.docLap.so + ' câu · ' + c.docLap.nguon + ' bài</div>';
+        if (c.sauSua && c.sauSua.so && c.sauSua.dung !== c.docLap.dung) h += '<div class="tk">Sau sửa: ' + c.sauSua.dung + '/' + c.sauSua.so + '</div>';
+      } else {
+        h += '<div class="thieuT">Chưa đủ dữ liệu</div>';
+        h += '<div class="nho">đúng lần đầu ' + c.docLap.dung + '/' + c.docLap.so + ' — chưa kết luận</div>';
+        if (c.thieu) h += '<div class="vang">cần ' + esc(lyDo(c.thieu)) + '</div>';
+      }
+    } else {
+      if (!c.docLap.so && !c.thamKhao.so && !c.khongTinh) return '<td' + cls + '><span class="nho">—</span></td>';
+      h += '<div class="nho"><span class="tt ' + c.trangThai + '">' + TEN_TT[c.trangThai] + '</span> · ' + c.docLap.so + ' bài · ' + c.docLap.ngay + ' ngày</div>';
+      if (c.docLap.tb != null) h += '<div class="muc">' + so(c.docLap.tb) + '<small>/10</small></div>';
+      else if (c.docLap.theoNguon && c.docLap.theoNguon.thay && c.docLap.theoNguon.may) h += '<div class="tk">điểm thầy và máy xem riêng trong Chi tiết</div>';
+    }
+    if (c.co && c.co.indexOf('can_xac_minh') >= 0) h += '<div class="vang">⚠ cần xác minh</div>';
+    if (c.canCapNhat) h += '<div class="vang">⏳ chỉ có bằng chứng cũ hơn 6 tuần</div>';
+    return '<td' + cls + '>' + h + chiTiet(c) + '</td>';
+  }
+  function viec(e){   /* tối đa 2 việc tiếp theo · trả cả nhóm lọc */
+    var bs = [], xm = [], lu = [];
+    CHINH.forEach(function(k){ var c = e.cot[k[0]]; if (!c) return;
+      if (c.trangThai === 'chua_du') { if (/\/0$/.test(c.docLap.phu)) return;   /* lớp chưa học bài nào có kỹ năng này */
+        bs.push(c.docLap.so || c.thamKhao.so ? 'Bổ sung ' + k[1] + ': ' + lyDo(c.thieu) : 'Bổ sung ' + k[1] + ': chưa có câu nào'); return; }
+      var dau = c.docLap.muc, cuoi = c.sauSua && c.sauSua.so ? pt(c.sauSua.dung, c.sauSua.so) : null;
+      if (cuoi != null && cuoi - dau >= GAP) xm.push({ t: 'Xác minh ' + k[1] + ' bằng một bài MỚI làm độc lập (đầu ' + Math.round(dau) + '% · sau sửa ' + cuoi + '%)', d: dau });
+      else if (dau < 60) lu.push({ t: 'Luyện ' + k[1] + ' (đúng lần đầu ' + Math.round(dau) + '%) — mở Chi tiết chọn bài', d: dau });
+    });
+    xm.sort(function(a, b){ return a.d - b.d; }); lu.sort(function(a, b){ return a.d - b.d; });
+    /* một việc «làm tiếp» (xác minh trước, rồi luyện) + một việc «bổ sung» — để em thiếu dữ liệu ở cột này vẫn thấy việc ở cột kia */
+    var lam = xm.length ? xm[0].t : lu.length ? lu[0].t : null, ds = [];
+    if (lam) ds.push(lam); if (bs.length) ds.push(bs[0]); if (ds.length < 2 && lam && (xm.concat(lu)).length > 1) ds.push((xm.concat(lu))[1].t);
+    var nhom = []; if (bs.length) nhom.push('bo_sung'); if (xm.length) nhom.push('xac_minh'); if (!bs.length && !xm.length) nhom.push('du');
+    return { ds: ds.slice(0, 2), nhom: nhom.join(' ') };
+  }
+  document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-ct]'); if (!b) return; var x = b.nextElementSibling; if (x) x.classList.toggle('mo'); });
+  function maThay(){ var m = ''; try { m = localStorage.getItem('gv:ma:A2') || ''; } catch(e){}
+    if (!m){ m = String(prompt('Dán MÃ THẦY (SQL 155) — nhập một lần, máy nhớ:', '') || '').trim(); if (/^[0-9a-f]{32,}$/i.test(m)) try { localStorage.setItem('gv:ma:A2', m); } catch(e){} else m = ''; }
+    return m; }
+  function lay(u){ return fetch(SB + '/rest/v1/' + u, { headers: H }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+  function layHet(u){   /* phân trang 1000 dòng */
+    var ra = [];
+    function trang(i){ return fetch(SB + '/rest/v1/' + u, { headers: Object.assign({ Range: (i * 1000) + '-' + (i * 1000 + 999), 'Range-Unit': 'items' }, H) })
+      .then(function(r){ if (!r.ok && r.status !== 206) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){ ra = ra.concat(d); return d.length === 1000 && i < 30 ? trang(i + 1) : ra; }); }
+    return trang(0);
+  }
+  function chay(){
+    var lop = $('lop').value.trim().toUpperCase(); if (!lop) return;
+    if (!maThay()){ $('bao').textContent = 'Cần mã thầy.'; return; }
+    $('bao').textContent = 'Đang tải…';
+    var tu = new Date(Date.now() - 120 * 864e5).toISOString();
+    Promise.all([
+      lay('students?class_id=eq.' + encodeURIComponent(lop) + '&select=id,name,guest,active'),   /* VA-BANGKN2: ẩn tài khoản thử (guest) · VA-BANGKN3: ẩn em đã xoá khỏi lớp (active = false, như Quản Lý Lớp) */
+      layHet('submissions?class_id=eq.' + encodeURIComponent(lop) + '&created_at=gte.' + tu + '&select=student_id,lesson,items,created_at&order=created_at.asc'),
+      fetch('ky-cau-a2.json').then(function(r){ return r.json(); }),
+      fetch('ngan-np-a2.json').then(function(r){ return r.json(); })
+    ]).then(function(kq){
+      var hs = (kq[0] || []).filter(function(x){ return !x.guest && x.active !== false; }), subs = kq[1], ky = kq[2].ky, npBai = {};
+      Object.keys(kq[3].chuong || {}).forEach(function(n){ kq[3].chuong[n].forEach(function(c){ npBai[c.id] = c.bai; }); });
+      var cua = Date.now() - 42 * 864e5, baiLop = {};
+      subs.forEach(function(r){ var m = /^(A2(LS|RW)C\d+L\d+)(-(?!NHA).*)?$/.exec(r.lesson || ''); if (m && Date.parse(r.created_at) >= cua && !/NHA/i.test(r.lesson)) baiLop[m[1]] = 1; });
+      var R = BangChung.tinh({ subs: subs, ky: ky, npBai: npBai, now: Date.now(), baiLop: Object.keys(baiLop) });
+      var h = '<tr><th>Em</th>' + CHINH.map(function(c){ return '<th>' + c[1] + '</th>'; }).join('') + '<th>Việc tiếp theo</th>'
+        + THEM.map(function(c){ return '<th class="them">' + c[1] + '</th>'; }).join('') + '</tr>';
+      var coNhiemVu = false;
+      hs.sort(function(a, b){ return String(a.name).localeCompare(String(b.name), 'vi'); }).forEach(function(s){
+        var e = R.em[s.id];
+        if (!e) { h += '<tr data-nhom="bo_sung"><td class="ten">' + esc(s.name) + '</td><td colspan="5" class="nho">chưa có bài nào trong 6 tuần</td>' + THEM.map(function(){ return '<td class="them"></td>'; }).join('') + '</tr>'; return; }
+        ['noi','viet','pa','tv_dung','np_dung'].forEach(function(k){ var c = e.cot[k]; if (c && (c.docLap.so || c.thamKhao.so)) coNhiemVu = true; });
+        var v = viec(e);
+        h += '<tr data-nhom="' + v.nhom + '"><td class="ten">' + esc(s.name) + '</td>' + CHINH.map(function(c){ return o(e.cot[c[0]]); }).join('')
+          + '<td class="viec">' + (v.ds.length ? v.ds.map(function(x){ return '<div>• ' + esc(x) + '</div>'; }).join('') : '<span class="nho">chưa có việc gấp</span>') + '</td>'
+          + THEM.map(function(c){ return o(e.cot[c[0]], true); }).join('') + '</tr>';
+      });
+      $('bao2').innerHTML = coNhiemVu ? '' : '<div class="bao2">Nói/Viết: chưa kết nối đủ nguồn chấm — chưa đánh giá trên bảng này (bấm «Xem thêm cột» để xem).</div>';
+      $('bang').innerHTML = h; loc();
+      var cl = R.chatLuong;
+      $('cl').innerHTML = 'Chất lượng dữ liệu (120 ngày): ' + subs.length + ' dòng nộp · bài lớp đã học trong 6 tuần: ' + Object.keys(baiLop).length
+        + ' · lượt trùng bỏ: ' + cl.trung + ' · câu trả lời KHÔNG khớp bản đồ: ' + cl.khongKhop + ' · câu trả lời chưa phân loại: ' + cl.chuaPhanLoai
+        + ' · câu trả lời «skill check» (không tính): ' + cl.skill + ' · (đếm mọi lượt, kể cả làm lại; đã ẩn tài khoản thử và em đã xoá khỏi lớp)' + ' · bài không tính (sai yêu cầu): ' + cl.khongTinh;
+      $('bao').textContent = 'Xong · ' + new Date().toLocaleString('vi-VN');
+    }).catch(function(e){ $('bao').textContent = '⚠ ' + (e.message || e); });
+  }
+  function loc(){ var v = $('loc').value; [].forEach.call($('bang').querySelectorAll('tr[data-nhom]'), function(tr){ tr.style.display = !v || (' ' + tr.getAttribute('data-nhom') + ' ').indexOf(' ' + v + ' ') >= 0 ? '' : 'none'; });
+    $('bang').classList.toggle('coThem', $('xemThem').checked); }
+  $('loc').addEventListener('change', loc); $('xemThem').addEventListener('change', loc);
+  $('xem').addEventListener('click', chay);
+  try { var q = new URLSearchParams(location.search).get('lop'); if (q) $('lop').value = q; } catch(e){}
+  window.__bangKN = { chay: chay };
+})();
+</script>
+
+<!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
+<div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+</body></html>
