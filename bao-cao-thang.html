@@ -48,6 +48,9 @@
   .bao.xau{ color:var(--do); }
   .bao.ok{ color:var(--xanh); }
   .nut{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  /* VA-BCCALOP-17-12 */ .caLop{ margin:12px 0; } .caHang{ display:flex; gap:14px; align-items:center; padding:10px 0; border-top:1px solid rgba(255,255,255,.12); }
+  .caAnh canvas{ width:72px; height:auto; border-radius:6px; display:block; } .caGiua{ flex:1; min-width:0; } .caPhu{ font-size:13px; opacity:.8; margin:2px 0 6px; }
+  .caNut{ display:flex; gap:8px; flex-wrap:wrap; } .caNut button{ min-height:40px; }
   .ghi{ font-size:12.5px; color:var(--mo); margin-top:8px; line-height:1.6; }
 </style>
 </head>
@@ -151,11 +154,12 @@
        một nhịp để nhận số; để mở suốt là để hở mà chẳng được gì thêm.
      ⚠ CHẠY TRƯỚC MỌI THỨ KHÁC, vì `window.name` có thể bị ghi đè bởi
        bất kỳ thư viện nào tải sau. */
-  var SDT_NHA = '';
+  var SDT_NHA = '', SDT_DS = [];   /* VA-BCCALOP-17-12 */
   (function () {
     try {
       var n = String(W.name || '');
       if (n.indexOf('bcz|') === 0) SDT_NHA = n.slice(4).replace(/[^0-9]/g, '');
+      if (n.indexOf('bczs|') === 0) SDT_DS = n.slice(5).split(',').map(function (x) { return x.replace(/[^0-9]/g, ''); });   /* VA-BCCALOP-17-12 cả lớp: số theo thứ tự ?ds= */
       W.name = '';
       if (W.opener) { try { W.opener = null; } catch (_) {} }
     } catch (_) {}
@@ -355,7 +359,7 @@
   }
   var TEN_DANG = { nghe: 'Nghe', doc: 'Đọc hiểu', tv: 'Từ vựng', np: 'Ngữ pháp', viet: 'Viết', skill: 'Kỹ năng' };
   function ganCau(s, k) {   /* ==VA-BCSOI5-22-11== r = [bài, câu, đúng lần đầu, đúng lần cuối] — máy chủ đã lọc câu có LẦN ĐẦU trong kỳ */
-    s.cau_sai = null; s.cau_loi = '';
+    s.cau_sai = null; s.cau_loi = ''; s.sua_cau = null;   /* VA-BCSOI1712-17-12 */
     var g = k && k[0], kj = k && k[1];
     if (Array.isArray(g)) g = g[0];
     if (!g || g.loi) { s.cau_loi = g && g.loi === 'chua_sql' ? 'máy chủ chưa có bao_cao_dot_cau — thầy chạy SQL 379' : g && g.loi ? 'phần dạng câu báo «' + g.loi + '»' : ''; return; }
@@ -363,7 +367,8 @@
     if (!kj || kj.loi || !kj.ky) { s.cau_loi = 'chưa tải được bảng phân loại câu — phần dạng câu bị bỏ, các phần khác đã sẵn sàng'; return; }
     var ky = kj.ky, dem = {};
     g.cau.forEach(function (r) {
-      var d = ky[r[0]] && ky[r[0]][String(r[1])]; if (!TEN_DANG[d]) return;
+      if (typeof r[2] === 'boolean') { s.sua_cau = s.sua_cau || { sua: 0, tong: 0 }; s.sua_cau.tong++; if (r[2] === false && r[3] === true) s.sua_cau.sua++; }   /* VA-BCSOI1712-17-12 đếm TRỰC TIẾP câu sai lần đầu → lần cuối đúng */
+      var d = ky[r[0]] && ky[r[0]][String(r[1])]; if (!TEN_DANG[d] || typeof r[2] !== 'boolean') return;   /* VA-BCSOI1712-17-12 không tăng mẫu số khi chưa có kết quả lần đầu */
       dem[d] = dem[d] || { tong: 0, sai: 0, con: 0 }; dem[d].tong++;
       if (r[2] === false) { dem[d].sai++; if (r[3] === false) dem[d].con++; }
     });
@@ -371,7 +376,7 @@
     Object.keys(dem).forEach(function (d) { var x = dem[d]; if (x.tong < 5 || x.sai < 2) return;
       if (!tot || x.sai / x.tong > tot.sai / tot.tong) tot = { ten: TEN_DANG[d], sai: x.sai, tong: x.tong, con_sai: x.con }; });
     s.cau_sai = tot;
-    /* ==VA-BCKYNANG-22-11== bốn kỹ năng, tỉ lệ theo lần làm gần nhất; skill → Nghe (LS) / Đọc (RW) */
+    /* ==VA-BCKYNANG-22-11== bốn kỹ năng, tỉ lệ theo lần làm ĐẦU (VA-BCSOI1712-17-12 sửa chú thích); skill → Nghe (LS) / Đọc (RW) */
     var K4 = [['nghe', 'Nghe'], ['doc', 'Đọc'], ['tv', 'Từ vựng'], ['np', 'Ngữ pháp']], d4 = {};
     g.cau.forEach(function (r) {
       var d = ky[r[0]] && ky[r[0]][String(r[1])];
@@ -415,7 +420,7 @@
     var tile = s.cau ? Math.round(s.dung / s.cau * 100) : null;
 
     /* ⚠⚠ HAI CÂU TỰ PHỦ NHẬN NHAU — bắt được trên số thật 22/09.
-       Em Trọng Bằng: buoi 0 · buoi_lop 3 · bai 7. Bản trước soạn ra:
+       Em X (tên đã bỏ — VA-BCSOI1712-17-12): buoi 0 · buoi_lop 3 · bai 7. Bản trước soạn ra:
          "Tháng này con học 0/3 buổi. Con làm 7 bài trên lớp, đúng 58%."
        Không có số nào sai, nhưng đọc lên thì vô lý, và chữ "TRÊN LỚP"
        là sai hẳn: em làm bài mà máy không ghi nhận em có mặt buổi nào.
@@ -438,30 +443,38 @@
     var knM = (s.ky_nang || []).filter(function (k) { return k.ten === s.manh; })[0], tiM = knM && knM.tong ? knM.dung / knM.tong : 0;   /* VA-BCSOI3-21-11 ngưỡng 75% */
     /* ==VA-BCSOI4-22-11== câu mạnh nói rõ là bài MÁY CHẤM · thêm một câu VIỆC TIẾP THEO cụ thể (chỉ khi có bài đã đến hạn còn thiếu / dạng câu cần luyện) */
     /* ==VA-BCKYNANG-22-11== có đủ dữ liệu kỹ năng → mạnh/yếu theo kỹ năng (chênh ≥ 5 điểm %); không thì giữ theo nhóm bài */
+    /* ==VA-BCBOTRONGNX-17-12== bỏ trống trong giờ ≥ 20 % câu phần chính → câu ĐẦU nhận xét nói thẳng (thanh kỹ năng đếm cả ở nhà nên trông như không sao) */
+    var boTrong = (s.dot && typeof s.tra_loi === 'number' && s.cau) ? Math.max(0, s.cau - s.tra_loi) : 0, nhieuTrong = boTrong > 0 && boTrong / s.cau >= 0.2 && s.buoi !== 0;   /* VA-BCSOI1712-17-12 nghỉ cả kỳ thì không nói «bỏ trống» */
+    if (nhieuTrong) c.push('Trong giờ học, con còn bỏ trống ' + boTrong + '/' + s.cau + ' câu phần chính' + (s.tra_loi >= 10 && s.dung / s.tra_loi >= 0.8 ? '; những câu con làm thì đúng nhiều' : '') + '.');
     var k4 = (s.kn4 || []).filter(function (k) { return k.du; }).map(function (k) { return { ten: k.ten, ti: k.dung / k.tong }; });
     k4.sort(function (a, b) { return b.ti - a.ti; });
     if (k4.length >= 2 && k4[0].ti - k4[k4.length - 1].ti >= 0.05) {
-      c.push('Trong các bài máy chấm, con ' + (k4[0].ti >= 0.75 ? 'có kết quả tốt' : 'làm tốt hơn') + ' ở phần ' + k4[0].ten + '.');
-      c.push('Con cần luyện thêm phần ' + k4[k4.length - 1].ten + '.');
+      c.push('Trong bốn kỹ năng, con làm đúng ngay lần đầu nhiều nhất ở phần ' + k4[0].ten + '.');   /* VA-BCSOI1712-17-12 «tốt hơn» không có đối tượng so sánh */
+      c.push(k4[k4.length - 1].ti >= 0.75 ? 'Con có thể rèn thêm phần ' + k4[k4.length - 1].ten + '.' : 'Con cần luyện thêm phần ' + k4[k4.length - 1].ten + '.');
     } else if (k4.length >= 2) {
       c.push(KY1 + ' này kết quả các kỹ năng của con khá đều nhau.');
     } else {
     if (s.manh) c.push('Trong các bài máy chấm, con ' + (tiM >= 0.75 ? 'có kết quả tốt' : 'làm tốt hơn') + ' ở nhóm bài ' + s.manh + '.');
     if (s.yeu) c.push('Con cần luyện thêm nhóm bài ' + s.yeu + '.');
     }
+    /* ==VA-BCTHONGNHAT-17-12== thanh kỹ năng (lần ĐẦU, gộp) thấp hơn ô phần chính (lần CUỐI) ≥ 20 điểm → em sai lần đầu rồi mới sửa */
+    var k4t = (s.kn4 || []).filter(function (k) { return k.du; }).reduce(function (a, k) { a[0] += k.dung; a[1] += k.tong; return a; }, [0, 0]);
+    var sc = s.sua_cau;   /* VA-BCSOI1712-17-12 chỉ nói khi ĐẾM ĐƯỢC câu sai lần đầu → lần cuối đúng (Codex + agy: so ô với thanh là so hai tập câu khác nhau) */
+    if (sc && sc.sua >= 5 && sc.sua * 5 >= sc.tong) c.push('Ở ' + sc.sua + '/' + sc.tong + ' câu trên lớp, con nhầm ở lần làm đầu rồi mới sửa đúng; thầy mong con đọc/nghe kỹ hơn trước khi làm bài.');
     if (s.nha) c.push('Thầy ghi nhận ' + s.nha + ' lượt con luyện qua nút «Ôn lại bài».');
     /* ==VA-BCSOI5-22-11== xét ĐÚNG TỪNG BÀI đã đến hạn (bt.bai[].nhom === 'dh'), không ghép hai tập số khác nhau */
     var viec = [], baiDH = (bt && Array.isArray(bt.bai) ? bt.bai : []).filter(function (b) { return b.nhom === 'dh'; });
     /* VA-BCNHO-22-11 ③ nêu tên bài (tối đa 2) để phụ huynh biết bài nào */
     function tenBai(k) { var t = baiDH.filter(function (b) { return b[k] === true; }).map(function (b) {
-        return String(b.bai || '').replace(/^A[12](LS|RW)C(\d+)L(\d+).*$/, '$1 Ch$2 L$3'); }).filter(Boolean);
+        return String(b.bai || '').replace(/^A[12](LS|RW)C(\d+)L(\d+).*$/, function (_, k, c, l) { return (k === 'LS' ? 'Nghe-Nói' : 'Đọc-Viết') + ' Ch' + c + ' Bài ' + l; }); }).filter(Boolean);   /* VA-BCHBTEN-18-12 thầy 18/12: «LS Ch2 L3» → «Nghe-Nói Ch2 Bài 3» */
       return t.length ? ' (' + t.slice(0, 2).join(', ') + (t.length > 2 ? '…' : '') + ')' : ''; }
     if (baiDH.some(function (b) { return b.thieu_viet === true; })) viec.push('hoàn thành bài viết đã đến hạn' + tenBai('thieu_viet'));
     if (baiDH.some(function (b) { return b.thieu_noi === true; })) viec.push('hoàn thành bài nói đã đến hạn' + tenBai('thieu_noi'));
     if (thieuBt && !viec.length) viec.push('hoàn thành phần bài tập đã đến hạn còn thiếu');
+    if (nhieuTrong) viec.unshift('làm hết bài ngay trong giờ học');   /* VA-BCBOTRONGNX-17-12 */
     if (s.cau_sai) viec.push(s.cau_sai.con_sai > 0 ? 'làm lại các câu ' + String(s.cau_sai.ten).toLowerCase() + ' còn sai'
                                                   : 'ôn lại nhóm câu ' + String(s.cau_sai.ten).toLowerCase() + ' từng làm sai ở lần làm đầu');
-    if (viec.length) c.push(KY1 + ' tới, con ưu tiên ' + viec.join(' và ') + '.');
+    if (viec.length) c.push(KY1 + ' tới, con ưu tiên ' + (viec.length > 1 ? viec.slice(0, -1).join(', ') + ' và ' + viec[viec.length - 1] : viec[0]) + '.');   /* VA-BCSOI1712-17-12 */
     if (!c.length && (s.ky_nang || []).length >= 2) c.push(KY1 + ' này kết quả các nhóm bài của con khá đều nhau.');   /* VA-BCSOI3-21-11 */
     if (!c.length && hoc) c.push(hoc + '.');
     return c.join(' ');
@@ -671,8 +684,8 @@
       (function () {
         var co = s.dot && typeof s.tra_loi === 'number' && s.cau, bo = co ? Math.max(0, s.cau - s.tra_loi) : 0;
         var phu = !co || bo === 0 ? soTiLe(s)
-          : 'bỏ trống ' + bo + '/' + s.cau + ' câu' + (s.truoc && s.truoc.ti_le != null ? ' · ' + KYT + ' ' + Math.round(s.truoc.ti_le * 100) + '%' : '');
-        return [co ? 'Phần chính làm đúng trong giờ' : 'Tỉ lệ đúng (lần làm gần nhất)', s.cau ? Math.round(s.dung / s.cau * 100) + '%' : null, phu];
+          : 'bỏ trống ' + bo + '/' + s.cau + ' câu (tính sai)' + (s.truoc && s.truoc.ti_le != null ? ' · ' + KYT + ' ' + Math.round(s.truoc.ti_le * 100) + '%' : '');
+        return [co ? 'Trong giờ · lần trả lời cuối' : 'Tỉ lệ đúng (lần làm gần nhất)',   /* VA-BCTHONGNHAT-17-12 */ s.cau ? Math.round(s.dung / s.cau * 100) + '%' : null, phu];
       })(),
       ['Ôn qua nút «Ôn lại bài»', s.nha == null ? null : s.nha + ' lượt']   /* VA-BCHAIANH-21-11 (thầy đổi nhãn 21/11) */
     ];
@@ -698,7 +711,7 @@
     /* thanh theo kỹ năng */
     var Y = Y0 + 2 * (h + g) + 54;
     x.fillStyle = '#eaf1fb'; x.font = '700 32px system-ui';
-    x.fillText(s.kn4 ? 'Kết quả theo kỹ năng · đúng ngay lần đầu' : 'Kết quả theo nhóm bài', 64, Y);   /* VA-BCKYNANG2-22-11 */ Y += 28;   /* VA-BCSOI2-21-11 · VA-BCKYNANG-22-11 */
+    x.fillText(s.kn4 ? 'Kỹ năng · đúng ngay lần đầu (trên lớp + ở nhà)' : 'Kết quả theo nhóm bài', 64, Y);   /* VA-BCBOTRONGNX-17-12 */   /* VA-BCKYNANG2-22-11 */ Y += 28;   /* VA-BCSOI2-21-11 · VA-BCKYNANG-22-11 */
     var kn = s.kn4 || s.ky_nang || [];
     if (!kn.length) {
       x.fillStyle = '#9fb3cd'; x.font = '26px system-ui';
@@ -772,7 +785,7 @@
        thì vẽ ở ảnh 1; không thì cả nhóm sang ĐẦU ảnh 2/2. Học bổng KHÔNG ghi tiền (thầy: chưa trừ cho tới khoá sau). */
     var DONG = [], DONG2 = [], hb = s.hb, nh = s.nha2, pn = [];   /* ==VA-BCSOI5-22-11== chữ rõ nghĩa + xuống dòng theo bề ngang TRƯỚC khi chia ảnh */
     if (hb && hb.diem > 0)
-      DONG.push(['hb', 'Học bổng hiện tại: ' + hb.diem + ' điểm tích luỹ' + (hb.thang ? ' · riêng tháng ' + hb.ten_thang + ': +' + hb.thang : '') + ' · trừ học phí khóa sau', '#f8c95c']);
+      DONG.push(['hb', 'Học bổng hiện tại: ' + hb.diem + ' điểm tích luỹ' + (hb.thang ? ' · riêng tháng ' + hb.ten_thang + ': +' + hb.thang : '') + ' · được dùng để trừ vào học phí khi con đăng ký khóa sau', '#f8c95c']   /* VA-BCHBTEN-18-12 */);
     if (nh) {
       if (nh.game_luot > 0) pn.push('game từ vựng ' + nh.game_luot + ' lượt' + (nh.game_tu ? ' (' + nh.game_tu + ' từ khác nhau)' : ''));
       if (nh.vo_bai > 0) pn.push('gửi ảnh vở ' + nh.vo_bai + ' bài');
@@ -1129,7 +1142,7 @@
       if (p.length) d.push('• Bài tập về nhà: ' + p.join(' · ') + '.');
     }
     if (hb && hb.diem > 0)
-      d.push('• Học bổng hiện tại: ' + hb.diem + ' điểm tích luỹ' + (hb.thang ? ' (riêng tháng ' + hb.ten_thang + ': +' + hb.thang + ')' : '') + ' — sẽ trừ vào học phí khóa sau.');
+      d.push('• Học bổng hiện tại: ' + hb.diem + ' điểm tích luỹ' + (hb.thang ? ' (riêng tháng ' + hb.ten_thang + ': +' + hb.thang + ')' : '') + ' — được dùng để trừ vào học phí khi con đăng ký khóa sau.');   /* VA-BCHBTEN-18-12 */
     var pn = [];
     if (nh) {
       if (nh.game_luot > 0) pn.push('game từ vựng ' + nh.game_luot + ' lượt' + (nh.game_tu ? ' (' + nh.game_tu + ' từ khác nhau)' : ''));
@@ -1137,7 +1150,13 @@
       if (nh.pod_phut > 0) pn.push('podcast ' + nh.pod_phut + ' phút'); else if (nh.pod_giay > 0) pn.push('podcast dưới 1 phút');
     }
     if (pn.length) d.push('• Luyện tập ghi nhận trong kỳ: ' + pn.join(' · ') + '.');
-    if (s.cau_sai) d.push('• Cần luyện thêm: câu ' + String(s.cau_sai.ten).toLowerCase() + ' — làm lần đầu sai ' + s.cau_sai.sai + '/' + s.cau_sai.tong + ' câu.');
+    var k4y = (s.kn4 || []).filter(function (k) { return k.du; }).sort(function (a, b) { return a.dung / a.tong - b.dung / b.tong; })[0];   /* VA-BCSOI1712-17-12 cùng nguồn với thanh */
+    if (k4y) d.push('• Trọng tâm cần ôn: phần ' + k4y.ten + ' — làm lần đầu sai ' + (k4y.tong - k4y.dung) + '/' + k4y.tong + ' câu.');
+    else if (s.cau_sai) {   /* ==VA-BCTHONGNHAT-17-12== cùng số với thanh kỹ năng trên ảnh (khỏi hai con số Nghe khác nhau) */
+      var tk = { 'Đọc hiểu': 'Đọc' }[s.cau_sai.ten] || s.cau_sai.ten, kx = (s.kn4 || []).filter(function (k) { return k.du && k.ten === tk; })[0];
+      var sai = kx ? kx.tong - kx.dung : s.cau_sai.sai, tong = kx ? kx.tong : s.cau_sai.tong;
+      d.push('• Cần luyện thêm: câu ' + String(s.cau_sai.ten).toLowerCase() + ' — làm lần đầu sai ' + sai + '/' + tong + ' câu.');
+    }
     return d.length ? 'Chi tiết thêm:\n' + d.join('\n') : '';
   }
   function soanTin(s, nx) {
@@ -1166,8 +1185,15 @@
     return d.join('\n\n');
   }
 
+  /* ==VA-BCCHEPTIN2-17-12== báo NGAY TRÊN NÚT 📝 — ô #bao ở đầu trang thường đã ra khỏi màn khi thầy bấm (thầy 17/12) */
+  var hTin = 0;
+  function nhayTin(t, xau) {
+    var n = E('cheptin'); if (!n) return;
+    clearTimeout(hTin); n.textContent = t; n.style.outline = '3px solid ' + (xau ? '#f08a8a' : '#5ad1a0');
+    hTin = setTimeout(function () { n.style.outline = ''; n.textContent = '📝 Chép tin'; }, xau ? 5000 : 3000);
+  }
   function chepTin() {
-    if (!SO) { bao('Lấy số liệu (hoặc xem thử) trước đã nhé.', 'xau'); return; }
+    if (!SO) { bao('Lấy số liệu (hoặc xem thử) trước đã nhé.', 'xau'); nhayTin('⚠ Bấm Lấy số liệu trước', 1); return; }
     if (chanSoMau()) return;
     ve(SO);   /* VA-BCSOI3-21-11 biết đúng số ảnh trước khi soạn tin */
     var t = soanTin(SO, E('nx').value);
@@ -1178,7 +1204,7 @@
              + 'Rồi bấm 📋 Chép ảnh và dán tiếp (bảng nhớ chỉ giữ được một thứ).';
     if (N.clipboard && N.clipboard.writeText) {
       N.clipboard.writeText(t)
-        .then(function () { bao(nhac, 'ok'); })
+        .then(function () { bao(nhac, 'ok'); nhayTin('✓ Đã chép tin — Ctrl+V vào Zalo'); })
         .catch(function () { chepTay(t); });
       return;
     }
@@ -1199,11 +1225,11 @@
     try { xong = D.execCommand('copy'); } catch (_) {}
     if (xong) {
       o.remove();
-      bao('✓ Đã chép TIN NHẮN — dán vào Zalo trước, rồi mới bấm 📋 Chép ảnh.', 'ok');
+      bao('✓ Đã chép TIN NHẮN — dán vào Zalo trước, rồi mới bấm 📋 Chép ảnh.', 'ok'); nhayTin('✓ Đã chép tin — Ctrl+V vào Zalo');
       return;
     }
     bao('Máy này không cho chép tự động. Chữ đã bôi sẵn ở ô dưới — '
-      + 'thầy bấm Ctrl+C rồi bấm ra ngoài ô để đóng.', 'xau');
+      + 'thầy bấm Ctrl+C rồi bấm ra ngoài ô để đóng.', 'xau'); nhayTin('⚠ Bấm Ctrl+C ở ô dưới', 1);
     o.addEventListener('blur', function () { o.remove(); });
   }
 
@@ -1294,6 +1320,91 @@
     };
   }
 
+
+  /* ══ ==VA-BCCALOP-17-12== BÁO CÁO CẢ LỚP ══════════════════════════════
+     Thầy 17/12: «bấm vào là nó tạo sẵn báo cáo lần lượt từng bạn cho cả lớp … thêm 2 nút cạnh mỗi bạn để chép ảnh và tin nhắn».
+     ⚠ CHẠY ĐÚNG NÚT «Lấy số liệu» CHO TỪNG EM (một luồng, một nhận xét máy soạn) — không viết luồng thứ hai để khỏi lệch.
+     ⚠ CHỤP NGAY khi em ấy xong (sao canvas + soạn tin) rồi mới sang em sau — báo cáo đang hiện sẽ bị em sau ghi đè.
+     ⚠ Bảng nhớ giữ MỘT thứ: mỗi em bấm 📝 → dán → 📋 → dán. Ảnh 2 trang: 📋 lần 1 chép 1/2, lần 2 chép 2/2. */
+  var CA = [];
+  function choXong(toi) {   /* chờ nút Lấy số liệu xong: ô báo hết «Đang lấy…» (tối đa 90 giây) */
+    return new Promise(function (r) { var t0 = Date.now();
+      (function vong() { var b = E('bao').textContent;
+        if ((b && b !== 'Đang lấy…') || Date.now() - t0 > 90000) return r(); setTimeout(vong, 300); })(); });
+  }
+  function nhayCa(n, t, xau) { var g = n.getAttribute('data-goc') || n.textContent; n.setAttribute('data-goc', g);
+    clearTimeout(n.__h); n.textContent = t; n.style.outline = '3px solid ' + (xau ? '#f08a8a' : '#5ad1a0');
+    n.__h = setTimeout(function () { n.style.outline = ''; n.textContent = n.getAttribute('data-nhan') || g; }, xau ? 5000 : 3000); }
+  function chepAnhCa(it, n) {
+    var hai = !!it.b, t2 = hai && it.tiep === 1, cv = t2 ? it.b : it.a, ten = t2 ? it.ten.replace(/\.png$/, '-2.png') : it.ten;
+    cv.toBlob(function (b) {
+      if (!(N.clipboard && W.ClipboardItem && N.clipboard.write)) { taiVe(b, ten, true); nhayCa(n, '📥 Đã tải ảnh'); return; }
+      N.clipboard.write([new W.ClipboardItem({ 'image/png': b })]).then(function () {
+        if (hai) { it.tiep = t2 ? 0 : 1; n.setAttribute('data-nhan', t2 ? '📋 Chép ảnh 1/2' : '📋 Chép ảnh 2/2'); }
+        nhayCa(n, hai ? (t2 ? '✓ Ảnh 2/2 — Ctrl+V' : '✓ Ảnh 1/2 — Ctrl+V, rồi bấm lại') : '✓ Đã chép ảnh — Ctrl+V');
+      }).catch(function () { taiVe(b, ten); nhayCa(n, '📥 Không chép được — đã tải', 1); });
+    }, 'image/png');
+  }
+  function chepTinCa(it, n) {
+    if (N.clipboard && N.clipboard.writeText) {
+      N.clipboard.writeText(it.tin).then(function () { nhayCa(n, '✓ Đã chép tin — Ctrl+V'); })
+        .catch(function () { chepTay(it.tin); nhayCa(n, '⚠ Bấm Ctrl+C ở ô dưới', 1); });
+      return;
+    }
+    chepTay(it.tin); nhayCa(n, '⚠ Bấm Ctrl+C ở ô dưới', 1);
+  }
+  function hangCa(it, i) {
+    var h = D.createElement('div'); h.className = 'caHang';
+    var anh = D.createElement('div'); anh.className = 'caAnh';
+    if (it.a) { var c = saoChep(it.a, 'caAnh' + i); anh.appendChild(c); }
+    var giua = D.createElement('div'); giua.className = 'caGiua';
+    giua.innerHTML = '<b></b><div class="caPhu"></div><div class="caNut"></div>';
+    giua.querySelector('b').textContent = (i + 1) + '. ' + (it.ten_em || 'Em ' + (i + 1));
+    giua.querySelector('.caPhu').textContent = it.loi ? ('⚠ ' + it.loi) : ((it.b ? '2 ảnh (1/2 · 2/2) · ' : '1 ảnh · ') + (it.sdt ? 'có số Zalo' : 'chưa có số Zalo') + (it.tran ? ' · ⚠ ảnh tràn — bấm ✏ Sửa để rút gọn' : ''));
+    var nut = giua.querySelector('.caNut');
+    function them(chu, f, phu) { var b = D.createElement('button'); b.type = 'button'; b.textContent = chu; if (phu) b.className = 'phu'; b.onclick = f; nut.appendChild(b); return b; }
+    if (!it.loi) {
+      var bA = them(it.b ? '📋 Chép ảnh 1/2' : '📋 Chép ảnh', function () { chepAnhCa(it, bA); });
+      if (it.b) bA.setAttribute('data-nhan', '📋 Chép ảnh 1/2');
+      var bT = them('📝 Chép tin', function () { chepTinCa(it, bT); });
+      if (it.sdt) them('💬 Zalo', function () { W.open('https://zalo.me/' + encodeURIComponent(it.sdt), '_blank', 'noopener'); }, 1);
+    }
+    them('✏ Sửa', function () {   /* nạp em này vào khung chính để sửa nhận xét / mục tiêu rồi dùng các nút ở trên */
+      E('ma').value = it.ma; SDT_NHA = it.sdt || ''; SDT_MA = it.ma; E('zalo').disabled = !SDT_NHA;
+      E('ma').scrollIntoView({ behavior: 'smooth', block: 'center' }); E('lay').onclick();
+    }, 1);
+    h.appendChild(anh); h.appendChild(giua); return h;
+  }
+  function caLop(ds) {
+    var k = D.createElement('div'); k.className = 'o caLop'; k.id = 'caLop';
+    k.innerHTML = '<label>📚 Báo cáo cả lớp · ' + ds.length + ' em · báo cáo mới nhất của từng em</label><div class="caTien bao" id="caTien">Đang tạo…</div><div id="caDs"></div>'
+      + '<div class="ghi">Mỗi em: bấm <b>📝 Chép tin</b> → dán vào Zalo → bấm <b>📋 Chép ảnh</b> → dán (bảng nhớ chỉ giữ một thứ). Nhận xét do máy soạn — muốn sửa thì bấm <b>✏ Sửa</b> (nạp em ấy vào khung trên).</div>';
+    var dau = E('dau'); dau.parentNode.insertBefore(k, dau.nextSibling);
+    if (E('kieu').value !== 'dot') { E('kieu').value = 'dot'; E('kieu').onchange(); }
+    var i = 0;
+    (function tiep() {
+      if (i >= ds.length) { E('caTien').textContent = '✓ Xong ' + CA.filter(function (x) { return !x.loi; }).length + '/' + ds.length + ' em. Kéo xuống từng em để chép.'; E('caTien').className = 'caTien bao ok'; return; }
+      var ma = ds[i], sdt = SDT_DS[i] || '';
+      E('caTien').textContent = '⏳ Đang tạo ' + (i + 1) + '/' + ds.length + '…';
+      E('ma').value = ma; E('dot').innerHTML = '<option value="">Báo cáo mới nhất</option>'; E('dot').value = '';
+      E('bao').textContent = '';
+      E('lay').onclick();
+      choXong().then(function () {
+        var it = { ma: ma, sdt: sdt };
+        if (SO && !SO.mau && !SO.loi) {
+          ve(SO);
+          it.ten_em = SO.ten; it.tran = !!W.__bcTran; it.ten = tenAnh();
+          it.a = saoChep(E('tranh'), 'caA' + i); it.b = (W.__bcTrang === 2 && E('tranh2')) ? saoChep(E('tranh2'), 'caB' + i) : null;
+          it.tin = soanTin(SO, E('nx').value);
+        } else it.loi = E('bao').textContent || 'không lấy được số liệu';
+        CA.push(it); E('caDs').appendChild(hangCa(it, i));
+        i++; setTimeout(tiep, 200);
+      });
+    })();
+  }
+  var DS_CA = String(q.get('ds') || '').split(/[.,]/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 16; });
+  if (DS_CA.length) setTimeout(function () { caLop(DS_CA); }, 300);
+
   ve(null);
   /* ⚠ MỞ CỬA CHO BÀI KIỂM ĐO HÀNH VI, KHÔNG ĐO CHỮ. 22/09 hai phép bẻ
      (㉗ ㉘) không cắn vì chốt chỉ dò chuỗi `bao(` và `SO.mau` — bọc
@@ -1303,7 +1414,7 @@
                   chanSoMau: chanSoMau, taiVe: taiVe,
                   moZalo: moZalo, soNha: function () { return SDT_NHA; },
                   /* ==VA-CHEPTINBC-22-09== */
-                  soanTin: soanTin, chepTin: chepTin, thangChu: thangChu };
+                  soanTin: soanTin, chepTin: chepTin, thangChu: thangChu, caLop: function () { return CA; } };   /* VA-BCCALOP-17-12 */
 })();
 </script>
 <!--

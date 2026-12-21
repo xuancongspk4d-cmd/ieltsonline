@@ -334,7 +334,9 @@
   function pIdTrung() {
     return anToan('id trùng', function () {
       var dem = {}, trung = [];
+      var kieu = {};   /* ==VA-TUKIEMSUA16-16-12== <style> trùng id mà nội dung giống hệt: cả hai đều áp, không khối nào chết — không tính */
       [].forEach.call(D.querySelectorAll('[id]'), function (x) {
+        if (x.tagName === 'STYLE') { var nd = x.textContent || ''; if (kieu[x.id] === nd) return; kieu[x.id] = nd; }
         dem[x.id] = (dem[x.id] || 0) + 1;
       });
       Object.keys(dem).forEach(function (k) { if (dem[k] > 1) trung.push(k); });
@@ -1130,7 +1132,23 @@
               /* ==VA-TUKIEMGIO-02-12== đồng hồ hết giờ chặn game / Bắt đầu buổi chưa thả khoá (thầy bắt 01–02/12) */
               pGioGame,
               /* ==VA-TUKIEMKHUON-04-12== khuôn chung: dấu bản dựng đè · viền ô mờ · tràn ngang / ảnh quá cao (đợt sửa khuôn 04/12) */
-              pKhuonDau, pKhuonVien, pKhuonTran];
+              pKhuonDau, pKhuonVien, pKhuonTran,
+              /* ==VA-TUKIEMPHONE-10-12== nút nổi che chữ · nút nhỏ (quét A2 điện thoại 10/12) */
+              pNoiChe, pNutNho,
+              /* ==VA-TUKIEMCHONG-11-12== nút / dấu / 📋 ở hàng công cụ đè nhau (soi 11/12) */
+              pNutChong,
+              /* ==VA-TUKIEMNGHE-12-12== slide bảo nghe + câu chấm mà không có tiếng (thầy bắt 12/12) */
+              pBaoNghe,
+              /* ==VA-TUKIEMCUON-14-12== bảng 📝 Bài viết vẽ lại làm nhảy cuộn (thầy bắt 13/12) */
+              pCuonBang,
+              /* ==VA-TUKIEM3PHEP-14-12== một slide hiện · mốc chữ Dictation · câu nghe thiếu neo */
+              pMotSlide, pDictMoc, pNeoThieu,
+              /* ==VA-TUKIEMDEM15-15-12== thẻ điểm đội · sổ đã cộng bị xoá · nút vòng trôi · slide viết không đếm (thầy bắt 15/12) */
+              pChampDoi, pSoCong, pVongBar, pVietDem,
+              /* ==VA-TUKIEMGUITRUNG-16-12== hai nút Send to teacher trên một slide (thầy bắt 16/12) */
+              pGuiTrung,
+              /* ==VA-TUKIEMNGOAIKHUNG-17-12== slide rơi ra ngoài khung #page — trang em kẹt «12 / 12» (thầy bắt 16/12) */
+              pNgoaiKhung];
 
   /* ══ ĐỢT 5 (VA-TUKIEM10-23-09) · BÀI NGHE ══════════════════════════
      Bốn phép, mỗi phép sinh từ MỘT lần thầy tự mắt bắt lỗi ngày 23/09
@@ -1217,17 +1235,218 @@
     return b;
   }
   function khThay(e) { var r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== 'hidden' && +c.opacity > 0; }
+  /* ══ VA-TUKIEMCHONG-11-12 · nút / dấu bản dựng / 📋 ở hàng công cụ đè nhau ══
+     Lỗi thật 11/12: A2 RW Ch3 L3 📋 đè «Keywords» (thầy chụp) · A1 dấu đè «Clear» ở màn 1920 · GIA 📋 lạc giữa màn.
+     Chỉ đọc. Bỏ phần tử bị khung cuộn cắt (B1 «Nghe lại» trong .rqs: báo giả). */
+  /* ==VA-TUKIEMNGHE-12-12== BẢO NGHE MÀ KHÔNG CÓ TIẾNG — thầy 12/12 (A2 LS Ch4 L2 slide 10 «Listen once» + 4 câu chấm, không file tiếng):
+     «bảo học sinh nghe mà không có tiếng là không chấp nhận được». Chỉ đọc DOM mọi slide; chữ HIỆN = bỏ .vi, style, script, chữ bài đọc .rs/.pn/.rtext (lời dặn là thuộc tính). */
+  function pBaoNghe() {
+    var TEN = 'Slide bảo nghe phải có tiếng';
+    return anToan(TEN, function () {
+      var BAO = /\b(?:listen|hear)\b|🎧|(?:^|[.!?»:]\s*)Nghe\b/i,
+          NGUON = /<audio\b[^>]*\bsrc=|data-af=|data-dt-a=|data-file=|\.mp3\b|\bdvGoi\b|data-ts=|data-cum-t=/;
+      var xau = [], nhac = 0, ds = D.querySelectorAll('section.slide');
+      [].forEach.call(ds, function (s, i) {
+        var c = s.cloneNode(true);
+        [].forEach.call(c.querySelectorAll('.vi, style, script, .rs, .pn, .rtext, [data-qn], .qitem, .crow, .tfrow'), function (x) { if (x.parentNode) x.parentNode.removeChild(x); });   /* ==VA-TUKIEMSUA16-16-12== chữ TRONG câu hỏi («We’d love to hear it») không phải lời dặn nghe */
+        /* nút «🎧 Nghe lại» do máy gắn lúc chạy (chỉ chỗ đáp án) = nguồn tiếng — bỏ khỏi chữ, tính là có tiếng */
+        var ngheLai = [].some.call(s.querySelectorAll('button'), function (x) { return /Nghe l\u1EA1i/.test(x.textContent || ''); });
+        if (ngheLai || !BAO.test(c.textContent || '') || NGUON.test(s.outerHTML)) return;
+        if (s.querySelector('[data-qn]')) xau.push('slide ' + (i + 1) + ' «' + (s.getAttribute('data-label') || '').slice(0, 30) + '»'); else nhac++;
+      });
+      if (xau.length) return { ten: TEN, tt: 'xau', vi: 'bảo em nghe + có câu chấm mà không có tiếng: ' + xau.join(' · ') };
+      return { ten: TEN, tt: 'ok', vi: 'không slide chấm nào thiếu tiếng' + (nhac ? ' (' + nhac + ' slide nhắc nghe không chấm — thường là thầy đọc / nghe bạn)' : '') };
+    });
+  }
+
+  /* ==VA-TUKIEMCUON-14-12== BẢNG 📝 BÀI VIẾT KÉO CUỘN KHÔNG NHẢY — thầy 13/12 giữa buổi GIA 05 «kéo xuống để xem và sửa thì nó nhảy liên tục».
+     Gốc: bảng vẽ lại cả khung (innerHTML) 5 giây/lần dù không có bài mới. Bản vá (VA-GIA05ANBAI4) bọc innerHTML của #voPanel: y hệt → không vẽ.
+     Chỉ đọc: hỏi #voPanel có bọc riêng không — không bấm, không cuộn. */
+  function pCuonBang() {
+    var TEN = 'Bảng 📝 Bài viết kéo cuộn không nhảy';
+    return anToan(TEN, function () {
+      var p = D.getElementById('voPanel');
+      if (!p) {
+        if (!W.__vietOLoc && !D.getElementById('cVietDs')) return { ten: TEN, tt: 'ok', vi: 'bài này không có bảng Bài viết tại lớp' };
+        return { ten: TEN, tt: 'chua', vi: 'bảng 📝 chưa mở — mở 📝 Bài viết rồi bấm 🩺 lần nữa' };
+      }
+      var d = Object.getOwnPropertyDescriptor(p, 'innerHTML');
+      if (d && d.set) return { ten: TEN, tt: 'ok', vi: 'bảng chỉ vẽ lại khi có bài mới (VA-GIA05ANBAI4)' };
+      return { ten: TEN, tt: 'xau', vi: 'bảng vẽ lại mỗi 5 giây → kéo thanh cuộn sẽ nhảy (thiếu khối VA-GIA05ANBAI4 — chạy va_lan3vatoi.py)' };
+    });
+  }
+
+  /* ==VA-TUKIEM3PHEP-14-12== ba phép chỉ đọc (VIEC #78 · #66 · #69) */
+  function tenSl(s, i) { var l = s.getAttribute('data-label') || ''; return 'slide ' + (i + 1) + (l ? ' «' + l.slice(0, 30) + '»' : ''); }
+  function pMotSlide() {
+    var TEN = 'Chỉ một slide hiện trên màn';
+    return anToan(TEN, function () {
+      var ss = [].slice.call(D.querySelectorAll('section.slide')); if (!ss.length) return { ten: TEN, tt: 'ok', vi: 'không áp dụng' };
+      var x = []; ss.forEach(function (s, i) { if (s.classList.contains('on')) return; var cs = W.getComputedStyle(s); if (cs.display === 'none' || cs.visibility === 'hidden') return; if (s.getBoundingClientRect().width > 0) x.push(tenSl(s, i)); });
+      if (!x.length) return { ten: TEN, tt: 'ok', vi: ss.length + ' slide · chỉ slide đang mở hiện' };
+      return { ten: TEN, tt: 'xau', vi: x.length + ' slide KHÔNG mở mà vẫn hiện (đè lên slide khác): ' + x.slice(0, 4).join(' · ') };
+    });
+  }
+  function pDictMoc() {
+    var TEN = 'Mốc chữ Dictation nằm trong đoạn phát';
+    return anToan(TEN, function () {
+      var rs = [].slice.call(D.querySelectorAll('.dictRow[data-tu][data-dt-a][data-dt-b]')); if (!rs.length) return { ten: TEN, tt: 'ok', vi: 'bài này không có Dictation có mốc chữ' };
+      var x = [];
+      rs.forEach(function (r) {
+        var a = parseFloat(r.getAttribute('data-dt-a')), b = parseFloat(r.getAttribute('data-dt-b')), tu = (r.getAttribute('data-tu') || '').split(',');
+        var d = parseFloat((tu[0] || '').split(':')[0]), c = parseFloat((tu[tu.length - 1] || '').split(':')[1]);
+        if (isNaN(a) || isNaN(b) || isNaN(d) || isNaN(c)) return;
+        if (d < a - 0.6 || c > b + 0.6) { var q = r.querySelector('.qno'); x.push('câu ' + (q ? q.textContent.trim() : '?')); }
+      });
+      if (!x.length) return { ten: TEN, tt: 'ok', vi: rs.length + ' dòng Dictation · mốc chữ khớp đoạn phát' };
+      return { ten: TEN, tt: 'xau', vi: x.length + ' dòng mốc chữ lệch đoạn phát (chữ sáng không theo tiếng): ' + x.slice(0, 6).join(', ') };
+    });
+  }
+  function pNeoThieu() {   /* tên khác pNeoNghe có sẵn (trùng tên → hàm sau đè, phép mất — đo Chrome 14/12) */
+    var TEN = 'Câu nghe có neo chỉ chỗ đáp án';
+    return anToan(TEN, function () {
+      if (!D.querySelector('#script')) return { ten: TEN, tt: 'ok', vi: 'bài này không có lời thoại 📜' };
+      var x = [], n = 0;
+      [].forEach.call(D.querySelectorAll('section.slide'), function (s, i) {
+        if (!s.querySelector('.aud')) return; if (/skill|model/i.test(s.getAttribute('data-label') || '')) return;
+        [].forEach.call(s.querySelectorAll('.qitem[data-qn],.crow[data-qn],.tfrow[data-qn]'), function (q) {
+          if (q.classList.contains('dictRow') || q.hasAttribute('data-nocham') || q.closest('[data-loi]')) { n++; return; }
+          var so = q.querySelector('.qno'); x.push('câu ' + (so ? so.textContent.trim() : q.getAttribute('data-qn')) + ' (slide ' + (i + 1) + ')');
+        });
+      });
+      if (!x.length) return { ten: TEN, tt: 'ok', vi: n + ' câu nghe đều có neo 🎧' };
+      return { ten: TEN, tt: 'xau', vi: x.length + ' câu nghe thiếu neo (số câu không bấm được 🎧): ' + x.slice(0, 6).join(', ') };
+    });
+  }
+
+  /* ==VA-TUKIEMDEM15-15-12== bốn phép chỉ đọc (lỗi thầy bắt 15/12 tối) */
+  function pChampDoi() {
+    var TEN = 'Slide champion hiện điểm tổng hai đội';
+    return anToan(TEN, function () {
+      var c = D.getElementById('champ0'); if (!c) return { ten: TEN, tt: 'ok', vi: 'bài này không có thẻ điểm đội' };
+      var g = c.parentElement; while (g && !(g.classList && g.classList.contains('grid'))) g = g.parentElement; g = g || c.parentElement;
+      if (W.getComputedStyle(g).display === 'none' || W.getComputedStyle(c).display === 'none')
+        return { ten: TEN, tt: 'xau', vi: 'hai thẻ 🦁/🐬 bị ẩn (display:none) — slide cuối chỉ còn bảng từng em; chạy va_champhien.py' };
+      return { ten: TEN, tt: 'ok', vi: 'thẻ 🦁/🐬 hiện' };
+    });
+  }
+  function pSoCong() {
+    var TEN = 'Sổ «đã cập nhật điểm» không bị xoá oan';
+    return anToan(TEN, function () {
+      var b = ((D.body && D.body.getAttribute('data-lesson')) || '').trim(); if (!b || typeof W.__daiBac !== 'function') return { ten: TEN, tt: 'ok', vi: 'deck không có dải cập nhật điểm' };
+      var chot = [], log = [], dd = null;
+      try { chot = JSON.parse(W.localStorage.getItem('tq:daiChot:' + b) || '[]') || []; } catch (_) {}
+      try { log = JSON.parse(W.localStorage.getItem('tq:daiQuenLog:' + b) || '[]') || []; } catch (_) {}
+      try { dd = W.__diemDoi && W.__diemDoi(); } catch (_) {}
+      var han = Date.now() - 6 * 3600000, oan = log.filter(function (x) { return x && +x.luc > han && /^bang-0-0/.test(String(x.ly || '')) && x.chot && x.chot.length   /* ==VA-TUKIEMSUA16-16-12== buoi-moi (ngày/lớp/▶ mới) là dọn ĐÚNG luật */; });
+      if (!oan.length) return { ten: TEN, tt: 'ok', vi: chot.length + ' phần đã cập nhật · không có lần xoá nào trong 6 giờ' };
+      var cuoi = oan[oan.length - 1], gio = new Date(+cuoi.luc), hh = ('0' + gio.getHours()).slice(-2) + ':' + ('0' + gio.getMinutes()).slice(-2);
+      var bang = dd && ((+dd[0] || 0) || (+dd[1] || 0));
+      return { ten: TEN, tt: (bang && !chot.length) ? 'xau' : 'chua',
+        vi: oan.length + ' lần sổ bị xoá (gần nhất ' + hh + ' · ' + cuoi.ly + ' · mất phần ' + cuoi.chot.join(',') + ')'
+          + ((bang && !chot.length) ? ' — bảng còn điểm mà sổ trống: bấm lại «Cập nhật điểm» ở các phần ấy. Chỉ mở deck ở MỘT tab (khởi động lại máy thì đóng tab cũ)' : '') };
+    });
+  }
+  function pVongBar() {
+    var TEN = 'Nút chuyển vòng game luôn trong tầm tay';
+    return anToan(TEN, function () {
+      var n = D.querySelectorAll('section.slide .vgHang').length; if (!n) return { ten: TEN, tt: 'ok', vi: 'bài này không có game hai vòng' };
+      if (!W.__vongBar) return { ten: TEN, tt: 'xau', vi: n + ' slide game có nút vòng chỉ ở đầu slide — xong vòng slide cuộn xuống là mất nút; chạy va_vongbar.py' };
+      return { ten: TEN, tt: 'ok', vi: n + ' slide game · có bản nút vòng trên thanh game' };
+    });
+  }
+  function pVietDem() {
+    var TEN = 'Slide viết được đếm bài nộp (📝 N)';
+    return anToan(TEN, function () {
+      var x = [];
+      [].forEach.call(D.querySelectorAll('section.slide[data-othu]'), function (s, i) {
+        var l = s.getAttribute('data-label') || ''; if (!/your ideas|\bwrite\b|viết/i.test(l)) return;
+        if (s.querySelector('textarea, .voHop') || s.hasAttribute('data-viet-luon')) return;
+        x.push('slide ' + (i + 1) + ' «' + l.slice(0, 28) + '»');
+      });
+      if (!x.length) return { ten: TEN, tt: 'ok', vi: 'slide viết đều được bộ đếm 📝 nhận' };
+      return { ten: TEN, tt: 'chua', vi: 'nếu trang em có ô viết ở ' + x.slice(0, 3).join(' · ') + ' thì 📝 không đếm — thêm data-viet-luon (va_vietchip.py)' };
+    });
+  }
+
+  function pGuiTrung() {   /* ==VA-TUKIEMGUITRUNG-16-12== */
+    var TEN = 'Mỗi slide viết chỉ MỘT nút gửi (📤 Send to teacher)';
+    return anToan(TEN, function () {
+      var x = [], co = 0;
+      [].forEach.call(D.querySelectorAll('section.slide'), function (s, i) {
+        var n = s.querySelectorAll('.gnSend').length; if (n) co++;
+        if (n > 1) x.push('slide ' + (i + 1) + ' «' + (s.getAttribute('data-label') || '').slice(0, 24) + '» có ' + n + ' nút');
+      });
+      if (!co) return { ten: TEN, tt: 'ok', vi: 'trang này không có nút Send to teacher' };
+      if (!x.length) return { ten: TEN, tt: 'ok', vi: co + ' slide · mỗi slide một nút' };
+      return { ten: TEN, tt: 'xau', vi: x.slice(0, 3).join(' · ') + ' — chạy va_gnsendmot.py' };
+    });
+  }
+
+  function pNgoaiKhung() {   /* ==VA-TUKIEMNGOAIKHUNG-17-12== */
+    var TEN = 'Mọi slide nằm trong khung trang (bộ đếm thấy đủ)';
+    return anToan(TEN, function () {
+      var all = [].slice.call(D.querySelectorAll('section.slide')).filter(function (s) { return s.hasAttribute('data-label'); });
+      var pg = D.getElementById('page');
+      if (!pg || !all.length) return { ten: TEN, tt: 'ok', vi: 'không có khung #page (deck thầy)' };
+      var ngoai = all.filter(function (s) { return !pg.contains(s); });
+      if (!ngoai.length) return { ten: TEN, tt: 'ok', vi: all.length + ' slide đều trong khung' };
+      return { ten: TEN, tt: 'xau', vi: ngoai.length + '/' + all.length + ' slide nằm NGOÀI khung (bộ đếm không thấy) — đầu tiên «' + (ngoai[0].getAttribute('data-label') || '').slice(0, 24) + '»: thẻ <div> lệch (thiếu mở / thừa đóng) ở slide ngay trước' };
+    });
+  }
+
+  function pNutChong() {
+    var TEN = 'Nút hàng công cụ không đè nhau';
+    return anToan(TEN, function () {
+      var w = W.innerWidth, h = W.innerHeight, hop0 = D.getElementById('tkHop');
+      function an(e) { for (var p = e; p && p !== D.documentElement; p = p.parentElement) { var c = getComputedStyle(p); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) return true; } return false; }
+      function cat(e, r) { for (var p = e.parentElement; p && p !== D.body; p = p.parentElement) { var c = getComputedStyle(p); if (/auto|scroll|hidden|clip/.test(c.overflowX + c.overflowY)) { var q = p.getBoundingClientRect(); if (r.bottom <= q.top + 1 || r.top >= q.bottom - 1 || r.right <= q.left + 1 || r.left >= q.right - 1) return true; } } return false; }
+      function khung(e) { var r = e.getBoundingClientRect(); if (e.id === 'banDung') { try { var rg = D.createRange(); rg.selectNodeContents(e); var rs = rg.getClientRects(); if (rs.length) r = rs[0]; } catch (x) {} } return r; }
+      function ten(e) { return e.id === 'banDung' ? 'dấu bản dựng' : e.id === 'chepSlide' ? '📋' : '«' + ((e.textContent || e.title || '').trim().replace(/\s+/g, ' ').slice(0, 14) || e.id || e.className) + '»'; }
+      function cuon(e) { for (var p = e.parentElement; p && p !== D.body; p = p.parentElement) { var oy = getComputedStyle(p).overflowY; if (/auto|scroll/.test(oy) && p.scrollHeight > p.clientHeight + 2) return true; } return false; }
+      function noi(e) { for (var p = e; p && p !== D.body; p = p.parentElement) { var ps = getComputedStyle(p).position; if (ps === 'fixed' || ps === 'sticky') return true; } return false; }
+      var ds = [];
+      [].forEach.call(D.querySelectorAll('button,#banDung,select'), function (e) {
+        if (hop0 && hop0.contains(e)) return;
+        var r = khung(e); if (r.width < 4 || r.height < 4 || r.bottom <= 0 || r.right <= 0 || r.left >= w || r.top >= h) return;
+        if (!(r.top < 150 || r.bottom > h - 120) || an(e) || cat(e, r)) return; /* VA-TUKIEMCHONG3-11-12: lọc lớp nổi ở bước so cặp (thay VA-TUKIEMCHONG2-11-12) */
+        ds.push([e, r]);
+      });
+      var chong = [], so = 0;
+      for (var i = 0; i < ds.length; i++) for (var j = i + 1; j < ds.length; j++) {
+        var a = ds[i][0], ra = ds[i][1], b = ds[j][0], rb = ds[j][1];
+        if (a.contains(b) || b.contains(a)) continue;
+        if (!(noi(a) && noi(b))) { var khac = noi(a) ? b : noi(b) ? a : null; if (!khac || cuon(khac)) continue; }   /* VA-TUKIEMCHONG3-11-12 */
+        var x0 = Math.max(ra.left, rb.left), x1 = Math.min(ra.right, rb.right), y0 = Math.max(ra.top, rb.top), y1 = Math.min(ra.bottom, rb.bottom);
+        if (x1 - x0 <= 2 || y1 - y0 <= 1) continue;
+        var t = D.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2);
+        if (!t || !(a.contains(t) || b.contains(t) || a.id === 'banDung' || b.id === 'banDung')) continue;
+        so++; if (chong.length < 4) chong.push(ten(a) + ' ⨯ ' + ten(b) + ' ' + Math.round(x1 - x0) + '×' + Math.round(y1 - y0) + 'px');
+      }
+      var c = D.getElementById('chepSlide'), d = D.getElementById('banDung');
+      if (c && d && c.style.display !== 'none' && khThay(c)) { var rd = khung(d), rc = c.getBoundingClientRect();
+        if (rd.width && (Math.abs((rc.top + rc.bottom) / 2 - (rd.top + rd.bottom) / 2) > 14 || rc.left - rd.right > 20 || rc.left < rd.right - 2)) { so++; chong.push('📋 lạc xa dấu bản dựng (' + Math.round(rc.left) + ',' + Math.round(rc.top) + ')'); } }
+      return { ten: TEN, tt: so ? 'xau' : 'ok',
+        vi: so ? chong.join(' · ') + ' — VA-DAUTRANH / VA-CHEPVITRI2' : ds.length + ' nút/dấu ở hàng trên–dưới, không chỗ nào đè' };
+    });
+  }
   function pKhuonDau() {
     return anToan('Dấu bản dựng không đè chữ/nút', function () {
       var d = D.getElementById('banDung');
       if (!d || !khThay(d)) return { ten: 'Dấu bản dựng không đè chữ/nút', tt: 'chua', vi: 'không thấy dấu bản dựng đang hiện' };
-      var R = d.getBoundingClientRect(), de = [];
+      var R = d.getBoundingClientRect(), de = []; try { var rgD = D.createRange(); rgD.selectNodeContents(d); var rsD = rgD.getClientRects(); if (rsD.length) R = rsD[0]; } catch (eD) {} /* VA-TUKIEMCHONG-11-12: đo dòng chữ, không đo hộp */
       [].forEach.call(D.body.querySelectorAll('*'), function (e) {
         if (de.length > 2 || e === d || e.children.length || d.contains(e) || e.contains(d)) return;
         if (e.closest && e.closest('#tkHop,#tkNut,[id^="tk"]')) return;
         var t = (e.textContent || '').trim(); if (!t || !khThay(e)) return;
-        var Q = e.getBoundingClientRect();
-        if (Q.left < R.right && Q.right > R.left && Q.top < R.bottom && Q.bottom > R.top) de.push('«' + t.slice(0, 22) + '»');
+        /* ==VA-TUKIEMC3L3-11-12== chỉ phần chữ NHÌN THẤY: tổ tiên ẩn → bỏ; khung cuộn/cắt → cắt hộp theo khung. A2 RW Ch3 L3 11/12: cuộn .rtext,
+           đoạn ¶1 trượt khuất sau mép khung nhưng hộp vẫn trùng toạ độ dấu → báo «đè» oan. */
+        var Q = e.getBoundingClientRect(), q0 = { l: Q.left, t: Q.top, r: Q.right, b: Q.bottom };
+        for (var pa = e.parentElement; pa && pa !== D.documentElement; pa = pa.parentElement) {
+          var cp = getComputedStyle(pa); if (cp.display === 'none' || cp.visibility === 'hidden' || +cp.opacity < 0.05) return;
+          if (pa !== D.body && /auto|scroll|hidden|clip/.test(cp.overflowX + cp.overflowY)) { var P = pa.getBoundingClientRect();
+            q0 = { l: Math.max(q0.l, P.left), t: Math.max(q0.t, P.top), r: Math.min(q0.r, P.right), b: Math.min(q0.b, P.bottom) }; if (q0.r <= q0.l || q0.b <= q0.t) return; } }
+        if (Math.min(q0.r, R.right) - Math.max(q0.l, R.left) > 1 && Math.min(q0.b, R.bottom) - Math.max(q0.t, R.top) > 1) de.push('«' + t.slice(0, 22) + '»');
       });
       return { ten: 'Dấu bản dựng không đè chữ/nút', tt: de.length ? 'xau' : 'ok',
         vi: de.length ? 'đè ' + de.join(' · ') + ' — xem khuon_deck.css (deck) / khoi_dtkhuon.js (trang em)' : 'dấu nằm chỗ trống' };
@@ -1257,7 +1476,7 @@
     return anToan('Không tràn ngang · ảnh vừa màn', function () {
       var sl = khSlide(); if (!sl) return { ten: 'Không tràn ngang · ảnh vừa màn', tt: 'chua', vi: 'không thấy slide đang mở' };
       var Wd = D.documentElement.clientWidth || W.innerWidth, H = W.innerHeight, tran = [], cao = [];
-      function cat(e) { for (var p = e.parentElement; p && p !== D.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') return true; return false; }
+      function cat(e) { for (var p = e.parentElement; p && p !== D.body; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return true; return false; } /* VA-TUKIEMMEP-10-12: hidden/clip = bị cắt, KHÔNG tha */
       [].forEach.call(sl.querySelectorAll('*'), function (e) {
         if (!khThay(e)) return;
         var R = e.getBoundingClientRect(), c = getComputedStyle(e);
@@ -1415,6 +1634,73 @@
     });
   }
 
+
+  /* ══ VA-TUKIEMPHONE-10-12 · hai phép từ đợt quét 69 trang A2 điện thoại (sổ LOI CAN THEM VAO NUT SOI 10/12) ══
+     CHỈ ĐỌC: không cuộn trang — tính vị trí chữ KHI ĐÃ KÉO HẾT XUỐNG bằng số học. */
+  /* ==VA-PNOICHE-13-12== khung cuộn dọc gần nhất (trong slide) của một phần tử, hoặc null */
+  function khCuonCha(t, sl) {
+    for (var p = t.parentElement; p && p !== sl.parentElement; p = p.parentElement) {
+      var c = getComputedStyle(p);
+      if (/(auto|scroll)/.test(c.overflowY) && p.scrollHeight > p.clientHeight + 2) return p;
+    }
+    return null;
+  }
+  function pNoiChe() {
+    var TEN = 'Lớp nổi không che chữ (kể cả khi kéo hết xuống)';
+    return anToan(TEN, function () {
+      var sl = khSlide(); if (!sl) return { ten: TEN, tt: 'chua', vi: 'không thấy slide đang mở' };
+      var H = W.innerHeight, de = D.scrollingElement || D.documentElement;
+      var conCuon = Math.max(0, de.scrollHeight - H - (W.scrollY || de.scrollTop || 0));
+      var noi = [].filter.call(D.body.querySelectorAll('*'), function (e) {
+        if (sl.contains(e) || e.contains(sl) || !khThay(e)) return false;
+        if (e.closest && e.closest('#tkHop,#tkNut,[id^="tk"]')) return false;
+        var c = getComputedStyle(e); if (c.position !== 'fixed') return false;
+        if (/Không tìm thấy audio|Đăng nhập/.test(e.textContent || '')) return false;
+        var r = e.getBoundingClientRect(); return r.width > 10 && r.height > 10 && r.width < W.innerWidth * 0.98 && r.top > H * 0.4;
+      }).map(function (e) { return [e, e.getBoundingClientRect()]; });
+      if (!noi.length) return { ten: TEN, tt: 'ok', vi: 'không có nút nổi ở nửa dưới màn' };
+      var bi = [];
+      [].forEach.call(sl.querySelectorAll('*'), function (t) {
+        if (bi.length > 2 || !khThay(t)) return;
+        if (![].some.call(t.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })) return;
+        /* ==VA-PNOICHE-13-12== chữ trong CỘT TỰ CUỘN: có vị trí cuộn nào đưa chữ ra khỏi lớp nổi không (số cuộn × tỉ lệ thu) */
+        var a = t.getBoundingClientRect(), h = a.height, aT = a.top - conCuon, sc = khCuonCha(t, sl), cr = sc && sc.getBoundingClientRect();
+        noi.forEach(function (fr) {
+          var r = fr[1], ix = Math.min(a.right, r.right) - Math.max(a.left, r.left), che;
+          if (ix <= 4 || bi.length > 2) return;
+          if (sc) {
+            var k = sc.clientHeight ? cr.height / sc.clientHeight : 1, rem = (sc.scrollHeight - sc.clientHeight - sc.scrollTop) * k,
+                lo = aT - rem, hi = aT + sc.scrollTop * k, bT = cr.top - conCuon, bB = Math.min(cr.bottom - conCuon, r.top);
+            che = !(Math.max(lo, bT) <= Math.min(hi, bB - 0.7 * h));
+          } else {
+            var iy = Math.min(aT + h, r.bottom) - Math.max(aT, r.top);
+            che = iy > 4 && ix * iy > 0.3 * a.width * h;
+          }
+          if (che)
+            bi.push('«' + (t.textContent || '').trim().slice(0, 22) + '» dưới «' + (fr[0].textContent || fr[0].id || '').trim().slice(0, 18) + '»');
+        });
+      });
+      return { ten: TEN, tt: bi.length ? 'xau' : 'ok',
+        vi: bi.length ? bi.join(' · ') + ' — kéo hết xuống vẫn bị che (VA-PHIEUNOI / VA-PHONEA2)' : noi.length + ' nút nổi, không che chữ nào' };
+    });
+  }
+  function pNutNho() {
+    var TEN = 'Nút đủ to để chạm (điện thoại)';
+    return anToan(TEN, function () {
+      if (W.innerWidth > 700) return { ten: TEN, tt: 'chua', vi: 'chỉ đo trên màn hẹp (≤ 700px) — mở trên điện thoại hoặc thu cửa sổ' };
+      var sl = khSlide(); if (!sl) return { ten: TEN, tt: 'chua', vi: 'không thấy slide đang mở' };
+      var nho = [], vua = [], so = 0;
+      [].forEach.call(sl.querySelectorAll('button,[onclick],[role="button"]'), function (e) {
+        if (!khThay(e)) return; so++;
+        var r = e.getBoundingClientRect(), m = Math.min(r.width, r.height);
+        var ten = '«' + ((e.textContent || e.title || '').trim().slice(0, 14) || e.className) + '» ' + Math.round(r.width) + '×' + Math.round(r.height);
+        if (m < 24) { if (nho.length < 4) nho.push(ten); } else if (m < 32 && vua.length < 3) vua.push(ten);
+      });
+      if (!so) return { ten: TEN, tt: 'chua', vi: 'slide này không có nút' };
+      return { ten: TEN, tt: nho.length ? 'xau' : (vua.length ? 'chua' : 'ok'),
+        vi: nho.length ? 'dưới 24px: ' + nho.join(' · ') : vua.length ? 'hơi nhỏ (24–32px): ' + vua.join(' · ') : so + ' nút đủ to' };
+    });
+  }
   function chay() {
     nap();
     var h = D.getElementById('tkHop');
@@ -2899,6 +3185,9 @@
        ⚠ Và xác nhận bằng DẤU VẾT THẬT — ô có đổi giá trị / lên class
          filled — chứ không phải bằng «ta đã bấm». */
     function traLoiThu(q) {
+      /* ==VA-TUKIEMC3L3-11-12== Word Hunt: ô .gap ẩn + readonly, em trả lời bằng CHẠM CHỮ và chỉ khi thầy đang mở câu (conGio)
+         → ngoài giờ không máy nào trả lời được. Không tính vào mẫu số (A2 RW Ch3 L3 «17/18» 11/12: câu hỏng là Word Hunt q120). */
+      if (q.closest && q.closest('.dictSlide[data-dict-kieu="tim"]') && /\bdictRow\b/.test(q.className || '')) return 'game';
       /* ==VA-TFBTN-24-09== BIẾT Ô ĐÚNG/SAI, VÀ NỚI LÊN CHA KHI ĐỀ Ở NGOÀI Ô.
          Bản cũ chỉ soi bốn dạng ô TRONG q, mà câu True-False của nhà
          dùng .tfbtn trong .tfrow — ô trả lời THẬT (tay nghe gắn .sel,
@@ -2960,7 +3249,7 @@
       return !/\bcumNoiDung\b/.test(s.className || '') && !(s.closest && s.closest('#cumThan'));
     });
     var dau = D.querySelector('section.slide.on');
-    var bam = 0, im = 0, mat = [], daTraLoi = 0, tongCau = 0, tuLuan = 0;
+    var bam = 0, im = 0, mat = [], daTraLoi = 0, tongCau = 0, tuLuan = 0, game = 0, khong = [];   /* VA-TUKIEMC3L3-11-12 */
     /* ⚠ PHẢI VỀ SLIDE ĐẦU TRƯỚC KHI ĐI. Trang em NHỚ slide lần trước —
        14:21 ngày 21/09 nó mở sẵn ở slide 25 (slide cuối), nên 25 lần
        ArrowRight không đi đâu cả: cả lượt đi chỉ đứng ở một slide, và
@@ -3006,8 +3295,10 @@
       for (var m2 = 0; m2 < qs2.length; m2++) {
         var r2 = traLoiThu(qs2[m2]);
         if (r2 === 'tu') { tuLuan++; continue; }
+        if (r2 === 'game') { game++; continue; }   /* VA-TUKIEMC3L3-11-12 */
         tongCau++;
         if (r2) daTraLoi++;
+        else if (khong.length < 6) khong.push(nhan(nay) + ' câu ' + (qs2[m2].getAttribute('data-qn') || '?'));   /* VA-TUKIEMC3L3-11-12 nói câu NÀO */
       }
       nhanPhim('ArrowRight');
     }
@@ -3045,9 +3336,11 @@
         vi: daTraLoi === tongCau
           ? ('câu nào cũng trả lời được (bài khai ' + het + ' ô câu hỏi'
              + (tuLuan ? ' · ' + tuLuan + ' câu tự luận, không có ô chọn là đúng' : '')
+             + (game ? ' · ' + game + ' câu Word Hunt (chạm chữ khi thầy mở câu) không tính' : '')
              + ')')
-          : ((tongCau - daTraLoi) + ' câu KHÔNG nhận được câu trả lời — '
+          : ((tongCau - daTraLoi) + ' câu KHÔNG nhận được câu trả lời: ' + khong.join(' · ') + ' — '
              + 'xem lại ô đáp án của mấy câu ấy'
+             + (game ? ' (' + game + ' câu Word Hunt — chạm chữ khi thầy mở câu — không tính)' : '')
              + (tuLuan ? ' (' + tuLuan + ' câu tự luận đã bỏ khỏi mẫu số)' : '')) });
     } else if (het) {
       ra.push({ ten: 'Em trả lời các câu', tt: 'chua',

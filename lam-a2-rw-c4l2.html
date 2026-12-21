@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A2RWC4L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -223,10 +238,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Choose the best answer. 🎨</h2>
   <div class="vi">Chọn đáp án đúng — thử kỹ năng vừa học.</div>
   <div class="grid">
-    <div class="crow" data-qn="143"><span class="qno">1</span>Which sentence helps the reader <b>see</b> the lion better? <span class="qopt inline" data-q="c4w1" data-ok="">a · The lion is big, red and gold.</span><span class="qopt inline" data-q="c4w1">b · The lion is nice.</span><span class="qopt inline" data-q="c4w1">c · There is a lion.</span></div>
-    <div class="crow" data-qn="146"><span class="qno">2</span>Which sentence does <b>not</b> belong in a paragraph about a water puppet show? <span class="qopt inline" data-q="c4w2">a · The puppets move quickly on the water.</span><span class="qopt inline" data-q="c4w2">b · The music starts when the show begins.</span><span class="qopt inline" data-q="c4w2" data-ok="">c · I had rice for breakfast yesterday.</span></div>
-    <div class="crow" data-qn="13"><span class="qno">3</span>Which sentence is correct? <span class="qopt inline" data-q="s5">A · She wore a dress red and long.</span><span class="qopt inline" data-q="s5" data-ok="">B · She wore a long, red dress.</span><span class="qopt inline" data-q="s5">C · She wore a long dress red.</span></div>
-    <div class="crow" data-qn="149"><span class="qno">4</span>Choose the correct sentence. <span class="qopt inline" data-q="c4w4">a · The drums are loudly.</span><span class="qopt inline" data-q="c4w4">b · The drums loud are.</span><span class="qopt inline" data-q="c4w4" data-ok="">c · The drums are loud.</span></div>
+    <div class="crow" data-qn="143"><span class="qno">1</span>Which sentence helps the reader <b>see</b> the lion better?<br class="lcDong"><span class="qopt inline" data-q="c4w1" data-ok="">a · The lion is big, red and gold.</span><span class="qopt inline" data-q="c4w1">b · The lion is nice.</span><span class="qopt inline" data-q="c4w1">c · There is a lion.</span></div>
+    <div class="crow" data-qn="146"><span class="qno">2</span>Which sentence does <b>not</b> belong in a paragraph about a water puppet show?<br class="lcDong"><span class="qopt inline" data-q="c4w2">a · The puppets move quickly on the water.</span><span class="qopt inline" data-q="c4w2">b · The music starts when the show begins.</span><span class="qopt inline" data-q="c4w2" data-ok="">c · I had rice for breakfast yesterday.</span></div>
+    <div class="crow" data-qn="13"><span class="qno">3</span>Which sentence is correct?<br class="lcDong"><span class="qopt inline" data-q="s5">A · She wore a dress red and long.</span><span class="qopt inline" data-q="s5" data-ok="">B · She wore a long, red dress.</span><span class="qopt inline" data-q="s5">C · She wore a long dress red.</span></div>
+    <div class="crow" data-qn="149"><span class="qno">4</span>Choose the correct sentence.<br class="lcDong"><span class="qopt inline" data-q="c4w4">a · The drums are loudly.</span><span class="qopt inline" data-q="c4w4">b · The drums loud are.</span><span class="qopt inline" data-q="c4w4" data-ok="">c · The drums are loud.</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -249,7 +264,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="crow" data-qn="86"><span class="qno">5</span><select class="gap" data-a="Because"><option value="">— choose —</option><option value="So">So</option><option value="Because">Because</option><option value="However">However</option><option value="In addition">In addition</option></select> I wanted to see a shadow play, I bought a ticket.</div>
     <div class="crow" data-qn="87"><span class="qno">6</span><b>Choose the word that introduces the result.</b> The play was six hours long, <select class="gap" data-a="so"><option value="">— choose —</option><option value="because">because</option><option value="although">although</option><option value="so">so</option><option value="in addition">in addition</option></select> I became tired and hungry.</div>
     <div class="crow" data-qn="37"><span class="qno">7</span>___ the rain, the puppet show started late. <span class="qopt inline" data-q="j1">A · Because</span><span class="qopt inline" data-q="j1" data-ok="">B · Because of</span><span class="qopt inline" data-q="j1">C · So</span></div>
-    <div class="crow" data-qn="40"><span class="qno">8</span>Which sentence is correct? <span class="qopt inline" data-q="j2" data-ok="">A · It rained all day. As a result, we stayed at home.</span><span class="qopt inline" data-q="j2">B · It rained all day, as a result we stayed at home.</span><span class="qopt inline" data-q="j2">C · As a result it rained all day, we stayed at home.</span></div>
+    <div class="crow" data-qn="40"><span class="qno">8</span>Which sentence is correct?<br class="lcDong"><span class="qopt inline" data-q="j2" data-ok="">A · It rained all day. As a result, we stayed at home.</span><span class="qopt inline" data-q="j2">B · It rained all day, as a result we stayed at home.</span><span class="qopt inline" data-q="j2">C · As a result it rained all day, we stayed at home.</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -264,9 +279,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Read the model. Answer the questions.</div>
   <div class="card"><div data-nghecau="A2_RW_C4L2_mau_{n}_v4.mp3" class="sub"><span class="rs"><b class="spNum">1</b>Water puppetry is a traditional show from northern Vietnam.</span> <span class="rs"><b class="spNum">2</b>The performance takes place on the water, and people watch from the side of the pond.</span> <span class="rs"><b class="spNum">3</b>The puppets are small, wooden and very colorful.</span> <span class="rs"><b class="spNum">4</b>A curtain hides the performers, so we cannot see them.</span> <span class="rs"><b class="spNum">5</b>The musicians play the drums loudly.</span> <span class="rs"><b class="spNum">6</b>As a result, I feel excited.</span> <span class="rs"><b class="spNum">7</b>I like it because the stories are funny.</span></div><div class="sub">Four parts: </div></div>
   <div class="grid">
-    <div class="crow" data-qn="152"><span class="qno">9</span>Which sentence <b>names</b> the show? <span class="qopt inline" data-q="c4w9" data-ok="">a · Sentence 1</span><span class="qopt inline" data-q="c4w9">b · Sentence 2</span><span class="qopt inline" data-q="c4w9">c · Sentence 7</span></div>
-    <div class="crow" data-qn="155"><span class="qno">10</span>Which sentence tells you what the puppets <b>look like</b>? <span class="qopt inline" data-q="c4w10">a · Sentence 2</span><span class="qopt inline" data-q="c4w10" data-ok="">b · Sentence 3</span><span class="qopt inline" data-q="c4w10">c · Sentence 5</span></div>
-    <div class="crow" data-qn="158"><span class="qno">11</span>Which sentence tells you something you can <b>hear</b>? <span class="qopt inline" data-q="c4w11">a · Sentence 4</span><span class="qopt inline" data-q="c4w11">b · Sentence 6</span><span class="qopt inline" data-q="c4w11" data-ok="">c · Sentence 5</span></div>
+    <div class="crow" data-qn="152"><span class="qno">9</span>Which sentence <b>names</b> the show?<br class="lcDong"><span class="qopt inline" data-q="c4w9" data-ok="">a · Sentence 1</span><span class="qopt inline" data-q="c4w9">b · Sentence 2</span><span class="qopt inline" data-q="c4w9">c · Sentence 7</span></div>
+    <div class="crow" data-qn="155"><span class="qno">10</span>Which sentence tells you what the puppets <b>look like</b>?<br class="lcDong"><span class="qopt inline" data-q="c4w10">a · Sentence 2</span><span class="qopt inline" data-q="c4w10" data-ok="">b · Sentence 3</span><span class="qopt inline" data-q="c4w10">c · Sentence 5</span></div>
+    <div class="crow" data-qn="158"><span class="qno">11</span>Which sentence tells you something you can <b>hear</b>?<br class="lcDong"><span class="qopt inline" data-q="c4w11">a · Sentence 4</span><span class="qopt inline" data-q="c4w11">b · Sentence 6</span><span class="qopt inline" data-q="c4w11" data-ok="">c · Sentence 5</span></div>
     <div class="crow" data-qn="161"><span class="qno">12</span>In sentence 4, which word introduces the <b>result</b>? <span class="qopt inline" data-q="c4w12">a · and</span><span class="qopt inline" data-q="c4w12" data-ok="">b · so</span><span class="qopt inline" data-q="c4w12">c · because</span></div>
   </div></div>
 <div class="ket"></div>
@@ -284,11 +299,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="spStep"><span class="st xong"><b>✓</b><i>model</i></span><span class="ar">→</span><span class="st xong"><b>✓</b><i>plan + write</i></span><span class="ar">→</span><span class="st on"><b>3</b><i>read aloud</i></span></div><div class="spStepTen">read aloud</div>
   <div class="vi">Đọc to bốn câu em vừa viết · nghe thầy nhận xét.</div>
   <div class="card"><div class="sub"><b class="spNum">1</b> Read your four sentences aloud.<br><b class="spNum">2</b> Listen to your teacher’s feedback.</div></div><div data-kcdoc="kcC4a1,kcC4a2,kcC4a3,kcC4a4"></div></details>
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Word Hunt · Round 1</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Word Hunt · Round 1</div><div class="vgHang"></div>
   <h2>Find it fast 🔎</h2>
-<div class="vi">Mỗi lần một từ — chạm thật nhanh đúng từ ấy trong đoạn văn ⏱.</div>
+<div class="vi">👀 Từ / cụm từ hiện ở khung vàng → chạm đúng chỗ ấy trong đoạn văn. Nhanh + đúng = nhiều điểm ⏱</div>
   <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">📌 Bắt buộc ở nhà (5 từ) — mỗi lần một từ: chạm đúng từ ấy trong đoạn văn. Xong cả 5 thì bấm 📤 Nộp bài.</div>
+  <div class="dictGhi">Chưa nộp trên lớp: tự làm 5 từ / cụm từ ở nhà rồi bấm 📤 Nộp bài.</div>
   <div class="whCho"></div>
   <div class="grid">
     <div class="crow dictRow" data-qn="120" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">13</span></span>Find: <b class="whDich">performers</b> <input class="gap" data-a="performers" readonly></div>
@@ -352,11 +367,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="21" data-p="7">
 <div class="phead"><span class="pso">Phần 7/7 · EXTRA</span> · 🔎 Word Hunt · Round 2 · câu 22–26</div>
 
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Word Hunt · Round 2 · ở nhà</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Word Hunt · Round 2 · ở nhà</div><div class="vgHang"></div>
   <h2>Find it fast 🔎</h2>
-<div class="vi">Đọc nghĩa tiếng Anh — chạm thật nhanh từ đúng trong đoạn văn ⏱.</div>
+<div class="vi">👀 Đọc nghĩa tiếng Anh → chạm đúng từ / cụm từ có nghĩa ấy trong đoạn văn (đúng dạng chữ: có thể có -s, -ed…) ⏱</div>
   <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà (5 từ) — mỗi lần một nghĩa: chạm từ có nghĩa ấy trong đoạn văn. Xong cả 5 thì bấm 📤 Nộp bài. Chạm ĐÚNG DẠNG từ trong đoạn (có thể có -s, -ed…). Tap the word exactly as it appears in the passage.</div>
+  <div class="dictGhi">⭐ Tự chọn ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
   <div class="whCho"></div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">22</span></span>Find the word that means: <i class="whDich">a small figure moved by hand or strings</i> <input class="gap" data-a="puppets" readonly></div>
@@ -377,14 +392,14 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Trước buổi học sau…</h2>
 <div class="vi">Việc cần làm trước buổi sau — làm ở nhà. Nộp trước hạn: cộng điểm thi đua buổi sau; nộp trễ chỉ được một nửa điểm.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">✍️ Viết bài về nhà rồi bấm nộp</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Học từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>✍️ Viết bài về nhà rồi bấm nộp</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
   <div class="grid btvnViet"><div class="card">
       <div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div>
       <div class="sub">✍️ <b>First draft ~20 phút</b>: 6–7 câu tả một buổi diễn truyền thống, có ít nhất một <i>because</i> hoặc <i>so</i>. Nộp → đọc phản hồi → viết lại một lần.<table><tr><td>The show</td><td><b>1–2 câu</b></td></tr><tr><td>Performers / puppets</td><td><b>2 câu</b></td></tr><tr><td>Music / place</td><td><b>2 câu</b></td></tr><tr><td>Why I like it</td><td><b>1 câu</b></td></tr></table></div>
     </div></div>
   <div class="sub">👋 Hẹn gặp em ở <span class="glow">Bài 3 — Apply Your Skills: Digital Storytelling</span>! ✍️</div>
-<div class="vnNha"><div class="big">Viết đoạn văn của em ở đây rồi bấm nộp</div><textarea id="vnDoan" placeholder="I like paying with … because …"></textarea>
-<div id="vnDem" class="vi">0 câu · 0 chữ (cần 6–10 câu)</div><button type="button" class="vnNut" id="vnNop">📤 Nộp bài về nhà</button> <span id="vnBao"></span></div></section>
+<div class="vnNha"><div class="big">Viết đoạn văn của em ở đây rồi bấm nộp</div><textarea id="vnDoan" placeholder="Write your paragraph here… · Viết đoạn văn của em ở đây"></textarea>
+<div id="vnDem" class="vi" data-can="cần 6–7 câu · từ 40 chữ được cộng học bổng">0 câu · 0 chữ (cần 6–7 câu · từ 40 chữ được cộng học bổng)</div><button type="button" class="vnNut" id="vnNop">📤 Nộp bài về nhà</button> <span id="vnBao"></span></div></section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
 <script>
@@ -975,7 +990,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

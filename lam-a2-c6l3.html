@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A2LSC6L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -353,11 +368,18 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="15" data-p="4" id="extra">
 <div class="phead"><span class="pso">Phần 4/6 · EXTRA</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
-  <h2>Retell the World Islands 🏝</h2>
-  <div class="vi">Dùng sequence map của em. Nghĩ 1 phút rồi nói khi thầy gọi — em khá nói thêm câu ⭐.</div>
-  <div class="sub"><b>Use your sequence map. Complete the frame.</b> Think for 1 minute.</div>
-  <div class="note"><div class="big">First, they ___.</div><div class="big">Then, ___.</div><div class="big">But then ___.</div><div class="sub">⭐ I would / wouldn’t like to stay there because ___.</div></div>
-  <div class="sub goiY">💡 Use your notes from Listen 2.</div></details>
+  <div class="uwHang"><h2>Retell the World Islands 🏝</h2><div class="uwBuoc"><span data-b="1"><b>①</b>Think</span><span data-b="2"><b>②</b>Write</span><span data-b="3"><b>③</b>Listen</span><span data-b="4"><b>④</b>Speak</span></div></div>
+  <div class="uwThe">
+    <div>
+      <div class="uwHd">Use your sequence map. Complete the frame. Think for 1 minute.</div>
+      <div class="uwMau"><div>First, they ___.</div><div>Then, ___.</div><div>But then ___.</div></div>
+    </div>
+    <div class="uwPhai">
+      <div class="note uwMeo">Need ideas?</div>
+      <div class="goiY"><span class="uwY">💡 Use your notes from Listen 2.</span><span class="uwRieng">You can use your own ideas, too.</span></div>
+    </div>
+  </div>
+  <div class="uwDuoi"><div class="uwThach">⭐ <b>Optional ·</b> I would / wouldn’t like to stay there because ___.</div><div class="uwNoiDong">🎤 <b>Try to say it in your own words!</b></div></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 End-of-lesson game · Dictation</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
@@ -365,10 +387,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
     <div class="crow dictRow" data-qn="120" data-dt-a="45.34" data-dt-b="49.01"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=45.34,49.01"></audio></span>Building the islands took a lot of <input class="gap" data-a="work" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="121" data-dt-a="65.97" data-dt-b="71.10"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=65.97,71.10"></audio></span>Once the islands were created, they needed to develop <input class="gap" data-a="structures" placeholder="1 word"> on the islands.</div>
-    <div class="crow dictRow" data-qn="122" data-dt-a="110.74" data-dt-b="114.34"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=110.74,114.34"></audio></span>Next, they thought about what was <input class="gap" data-a="important" placeholder="1 word"> to have on each island.</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="65.74" data-dt-b="71.63"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=65.74,71.63"></audio></span>Once the islands were created, they needed to develop <input class="gap" data-a="structures" placeholder="1 word"> on the islands.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="110.78" data-dt-b="115.56"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=110.78,115.56"></audio></span>Next, they thought about what was <input class="gap" data-a="important" placeholder="1 word"> to have on each island.</div>
     <div class="crow dictRow" data-qn="123" data-dt-a="126.43" data-dt-b="132.08"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=126.43,132.08"></audio></span>After that, countries began planning, <input class="gap" data-a="designing" placeholder="1 word">, and building.</div>
-    <div class="crow dictRow" data-qn="124" data-dt-a="0.01" data-dt-b="3.50"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=0.01,3.50"></audio></span>Today, we are going to look at the <input class="gap" data-a="process" placeholder="1 word"> of building and re-building the World Islands.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="0.19" data-dt-b="6.89"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=0.19,6.89"></audio></span>Today, we are going to look at the <input class="gap" data-a="process" placeholder="1 word"> of building and re-building the World Islands.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -419,16 +441,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="80.30" data-dt-b="86.23"><span class="dictDau"><span class="qno">21</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=80.30,86.23"></audio></span>In fact, at one point, the building completely <input class="gap" data-a="stopped" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="126" data-dt-a="178.37" data-dt-b="186.88"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=178.37,186.88"></audio></span>So the World Islands are a good example of how the process of designing and planning can <input class="gap" data-a="change" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="170.69" data-dt-b="177.94"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=170.69,177.94"></audio></span>Finally, Dubai says that all the islands should be <input class="gap" data-a="finished" placeholder="1 word"> by the year 2020.</div>
     <div class="crow dictRow" data-qn="127" data-dt-a="101.48" data-dt-b="103.83"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=101.48,103.83"></audio></span>How are they <input class="gap" data-a="doing" placeholder="1 word"> this?</div>
-    <div class="crow dictRow" data-qn="128" data-dt-a="7.12" data-dt-b="10.52"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=7.12,10.52"></audio></span>First, what are the World <input class="gap" data-a="Islands" placeholder="1 word">?</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="165.27" data-dt-b="169.97"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=165.27,169.97"></audio></span>Dubai is also trying to get more <input class="gap" data-a="investors" placeholder="1 word"> to help them.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
-<div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🎧 Dictation Round 1 (5 câu, cuối bài) · 🗣 nói lại ba câu của em</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng (chép tay)</div><div class="btvnDong">🃏 Học từ vựng bài mới</div></div>
+<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 1 (5 câu, cuối bài)</div><div class="btvnNut nv nvBat"><b class="nvSo">2</b>🗣 Nói lại ba câu của em</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -1020,7 +1042,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

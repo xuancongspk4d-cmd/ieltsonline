@@ -47,7 +47,7 @@ ul{padding-left:20px}li{margin:3px 0}
   <ul class="mute" style="margin:6px 0 0">
     <li class="chiChoMo">Từ <b class="ngXin">…</b>, nếu lớp vẫn chưa khai giảng, gia đình có thể yêu cầu <b>hoàn 100%</b> cọc trong thời gian lớp chưa mở.</li>
     <li class="chiChoMo">Đến <b class="ngTu">…</b> lớp vẫn chưa mở: thầy <b>chủ động chuyển trả</b> 100% cọc (trừ gia đình đã chọn chờ lớp sau — vẫn xin lại được bất cứ lúc nào).</li>
-    <li>Sau khi trao đổi, nếu thầy thấy con chưa phù hợp lớp <span class="tenKh">A2</span>: <b>hoàn 100%</b> cọc.</li>
+    <li>Sau khi trao đổi, nếu thầy thấy con chưa phù hợp lớp <span class="tenKh">này</span><!-- VA-A0SOI2-16-12 D1: chữ mặc định trung tính khi JS chưa chạy -->: <b>hoàn 100%</b> cọc.</li>
     <li>Sau hai buổi đầu, nếu gia đình quyết định học tiếp và đã đóng phần học phí còn lại, việc dừng học sau đó áp dụng <a href="/quy-dinh">quy định học phí</a>.</li>
     <li>Tiền về khi lớp đã đủ chỗ: thầy nhắn hỏi gia đình chờ lớp sau hay nhận lại tiền. Đã chọn chờ lớp sau thì muốn nhận lại cọc <b>lúc nào cũng được</b>. Chuyển thừa: thầy hoàn phần dư (chỗ vẫn giữ).</li>
     <li>Khoản hoàn được chuyển trong <b>3 ngày làm việc</b> kể từ lúc gia đình nhắn yêu cầu hoặc thầy thông báo sẽ hoàn, về tài khoản gia đình điền dưới đây. Với trường hợp lớp chưa mở đến mốc chủ động hoàn, thầy chuyển trả trong 3 ngày làm việc kể từ mốc ấy. Chi tiết: <a href="/quy-dinh#coc">quy định học phí</a>.</li>
@@ -127,12 +127,12 @@ ul{padding-left:20px}li{margin:3px 0}
     var l=j.lich||{}, gio=(l.gio!=null?('0'+l.gio).slice(-2)+':'+('0'+(l.phut||0)).slice(-2):''), cacThu=(l.thu||[]).map(function(t){ return THU_VN[t]||''; }).join(' & ');
     if(l.gio!=null){ var ket=(+l.gio*60+(+l.phut||0)+60); gio+='–'+('0'+Math.floor(ket/60)%24).slice(-2)+':'+('0'+ket%60).slice(-2); }   /* VA-COCLOPTRANG2: buổi 60 phút */
     var khoaHoc=String(j.lop||'').split('-')[0]||'A2';
-    var tenKhoa=/^(A1|A2|B1)$/.test(khoaHoc)?'Tiếng Anh Tổng Quát '+khoaHoc:khoaHoc;   /* VA-COCLOPTRANG3 */
+    var tenKhoa=/^(A0|A1|A2|B1)$/.test(khoaHoc)?'Tiếng Anh Tổng Quát '+khoaHoc:khoaHoc;   /* VA-COCLOPTRANG3 */
     $('tenLop').textContent='lớp '+tenKhoa+(j.chinh_sach==='vao_giua'?'':' mới');
     var lichHoc=(cacThu?'🕗 Lịch học'+(DU_KIEN[j.lop]?' dự kiến':'')+': <b>tối '+(l.thu||[]).map(function(t){ return THU_VN[t]||''; }).join(' và ')+(gio?', '+gio:'')+'</b>, qua Zoom':'');
     var buoi=(cacThu?' · tối <b>'+cacThu+(gio?', '+gio:'')+'</b> qua Zoom.':'');
     if(DU_KIEN[j.lop] && lichHoc) lichHoc+=' <span class="mute">(lịch chốt sau, thầy báo từng gia đình)</span><br><span class="mute">Ngày khai giảng và lịch học của lớp A1 hiện là <b>dự kiến</b>. Thầy xác nhận lịch chính thức với từng gia đình trước buổi đầu khoảng 7–10 ngày. Nếu lịch chính thức khác lịch dự kiến và gia đình không tham gia được, gia đình được <b>hoàn 100% cọc</b> trong 3 ngày làm việc kể từ khi báo thầy — không cần chờ tới mốc hoàn. Thầy chỉ chuyển cọc sang lớp khác khi gia đình đồng ý.</span>';   /* VA-LOPA126121 · VA-COCA1SOI */
-    if(/^(A1|A2|B1)$/.test(khoaHoc)){ var lv=document.querySelector('main > p.mute a[href^="/khoa-"]'); if(lv){ lv.href='/khoa-'+khoaHoc.toLowerCase(); lv.textContent='← Khoá '+khoaHoc; }
+    if(/^(A0|A1|A2|B1)$/.test(khoaHoc)){ var lv=document.querySelector('main > p.mute a[href^="/khoa-"]'); if(lv){ lv.href='/khoa-'+khoaHoc.toLowerCase(); lv.textContent='← Khoá '+khoaHoc; }
       document.title='Giữ chỗ lớp '+khoaHoc+' mới · Thầy Công'; [].forEach.call(document.querySelectorAll('.tenKh'),function(e){ e.textContent=khoaHoc; }); }
     /* ==VA-COCCHOTRANG-19-11== lớp danh sách chờ */
     if(j.chinh_sach==='cho_lop'){ $('tenLop').textContent='danh sách chờ lớp '+tenKhoa;
@@ -145,7 +145,7 @@ ul{padding-left:20px}li{margin:3px 0}
         l0.parentNode.insertBefore(li, l0); }
       return; }
     if(j.chinh_sach==='vao_giua'){ $('lichLop').innerHTML=(j.ngay_vao?'📅 Con vào học từ buổi: <b>'+thuCua(j.ngay_vao)+', '+ngay(j.ngay_vao)+'</b><br>':'')+lichHoc; anTat('.chiChoMo'); }
-    else if(QUAN_TAM[j.lop]){ $('lichLop').innerHTML='📝 Lớp đang nhận đăng ký quan tâm · dự kiến khai giảng <b>'+QUAN_TAM[j.lop]+'</b>, đủ bạn thầy báo ngày cụ thể cho từng gia đình.<br>'+lichHoc;   /* ==VA-A1QUANTAM-06-12== */
+    else if(QUAN_TAM[j.lop]){ $('lichLop').innerHTML='📝 Lớp chưa có lịch khai giảng · đang nhận đăng ký quan tâm, đủ bạn thầy báo ngày cụ thể cho từng gia đình.<br>'+lichHoc;   /* ==VA-A1QUANTAM-06-12== */
       var x=document.querySelector('.ngXin'), y=document.querySelector('.ngTu');
       if(x&&x.closest('li')) x.closest('li').innerHTML='Lớp chưa khai giảng: gia đình xin hoàn <b>100%</b> cọc bất cứ lúc nào, thầy chuyển trả trong 3 ngày làm việc.';   /* như quy-dinh (VA-QUYDINHCOC-04-12) */
       if(y&&y.closest('li')) y.closest('li').hidden=true; }
@@ -223,4 +223,16 @@ ul{padding-left:20px}li{margin:3px 0}
 </script>
 <!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
 <div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
+<script>
+/* ==VA-A0COC-15-12== trang cọc lớp A0 (A0-CHO / A0-xxxxx): học phí A0 MỘT mức 1.200.000đ/8 buổi, đóng 16 + 8 buổi, tối đa 8 bạn — thay hai dòng suất 900k… của A1/A2/B1 */
+(function(){
+  var l = (new URLSearchParams(location.search).get('lop') || '').toUpperCase();
+  if (!/^A0-/.test(l)) return;
+  [].forEach.call(document.querySelectorAll('ul.mute li'), function(x){
+    var t = x.textContent || '';
+    if (/Suất học phí \(900/.test(t)) x.innerHTML = 'Học phí khoá <b>A0</b>: <b>1.200.000đ / 8 buổi</b>, một mức cho mọi bạn (không chia theo suất). Con vẫn <b>giữ một suất</b> trong quỹ chung: học xong A0 lên A1 thì tính mức học phí A1 của suất ấy. Lớp A0 tối đa <b>8 bạn</b>, mở khi đủ 4 bạn.';
+    else if (/đợt 16 buổi/.test(t)) x.innerHTML = 'Học phí A0 đóng hai đợt: <b>2.400.000đ</b> (16 buổi đầu) và <b>1.200.000đ</b> (8 buổi cuối). Sau 2 buổi đầu, nếu con học tiếp, gia đình đóng phần còn lại của đợt đầu sau khi trừ 200.000đ cọc: <b>2.200.000đ</b>.';
+  });
+})();
+</script>
 </body></html>

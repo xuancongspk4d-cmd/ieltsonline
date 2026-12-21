@@ -68,6 +68,11 @@ th{background:var(--acc2);color:var(--acc)}
   <div class="card" id="shThe"><h2>⏳ Sắp hết dùng thử<span id="shSo" class="so"></span></h2><!-- ==VA-QLGSAPHET-08-11== -->
     <div class="mute">Dùng thử hết trong 3 ngày tới hoặc vừa hết trong 3 ngày qua, chưa mua gói (100 người đăng ký mới nhất mỗi app). Bấm 📋 để chép tin nhắc rồi gửi qua email/Zalo.</div>
     <div id="shDs"></div><div class="bao" id="shBao"></div></div>
+  <div class="card" id="fbThe"><h2>⭐ Gói Facebook · buổi Chủ Nhật thêm (75.000đ)</h2><!-- ==VA-FBNUT-09-12== -->
+    <div class="mute">Người đăng ký gói Facebook (lớp FB-99999) được 1 buổi Chủ Nhật tuần riêng mỗi tháng. Nhận chuyển khoản 75.000đ xong → chọn bé + ngày → «Ghi buổi thêm»; bé vào trang tiến bộ bấm Đăng ký lại.</div>
+    <div class="dong"><button class="phu" id="fbTai" type="button">Tải danh sách</button></div><div id="fbDs"></div>
+    <div class="dong"><select id="fbBe"><option value="">— chọn bé —</option></select> <select id="fbNgay"></select> <input id="fbGhi" maxlength="200" placeholder="Ghi chú (vd CK 75k ngày …)" style="width:16em"> <button id="fbNut" type="button">Ghi buổi thêm</button></div>
+    <div class="bao" id="fbBao"></div></div>
   <div class="card"><h2>Thành viên</h2>
     <div class="nhom" id="ctThe"><!-- ==VA-GOICONGTAY-05-11== --><b>Cộng tay theo email</b> <span class="mute">— người đăng ký Facebook Subscriptions, tặng… Người ấy phải đăng nhập app một lần trước. Gói tháng nối tiếp sau hạn còn lại.</span>
       <div class="dong"><input id="ctEmail" type="email" placeholder="Email người được cộng" style="width:18em"> <select id="ctSp" title="Sản phẩm"><option value="ielts">IELTS</option><option value="tapdoc">Tập đọc</option><option value="ontruong">Ôn trường</option></select> <select id="ctGoi"><!-- ==VA-GOITAPDOC-06-11== --><option value="1th">1 tháng</option><option value="3th">3 tháng</option><option value="12th">1 năm</option><option value="tron_doi">trọn đời</option></select> <input id="ctGhi" value="Facebook" maxlength="40" placeholder="Ghi chú" style="width:9em"> <button id="ctNut" type="button">Cộng tay</button></div><div class="bao" id="ctBao"></div></div>
@@ -370,6 +375,41 @@ th{background:var(--acc2);color:var(--acc)}
  function quet(){ try{ [].forEach.call(document.querySelectorAll('.bao'),toBao); demCanXem(); }catch(e){} }
  try{ new MutationObserver(quet).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
  quet();
+})();
+</script>
+<script id="VA-FBNUT-09-12">/* ==VA-FBNUT-09-12== khung gói Facebook: fb_ds_gv / fb_them_buoi_gv (SQL 511) — va_fbnut.py */
+(function(){
+ var SBU='https://cshembjlifvknhsmucdz.supabase.co', D=document;
+ function K(){ var m=/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/.exec(D.documentElement.innerHTML); return m?m[0]:''; }
+ function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+ function ng(d){ var p=String(d||'').split('-'); return p.length===3?(+p[2])+'/'+(+p[1]):String(d||''); }
+ async function api(duong,than,tk){ var r=await fetch(SBU+duong,{method:'POST',headers:{apikey:K(),'Content-Type':'application/json',Authorization:'Bearer '+(tk||K())},body:JSON.stringify(than||{})});
+   var j=await r.json().catch(function(){ return null; }); return {st:r.status,j:j}; }
+ async function token(){ var p=null; try{ p=JSON.parse(localStorage.getItem('qlg_phien')||'null'); }catch(e){} if(!p||!p.at) return ''; if(Date.now()<p.het) return p.at;
+   var r=await api('/auth/v1/token?grant_type=refresh_token',{refresh_token:p.rt}); var j=r.j||{};
+   if(j.access_token&&j.refresh_token){ var n={at:j.access_token,rt:j.refresh_token,het:Date.now()+Math.max(60,(+j.expires_in||3600)-60)*1000,email:p.email}; try{ localStorage.setItem('qlg_phien',JSON.stringify(n)); }catch(e){} return n.at; }
+   return ''; }
+ async function rpc(ten,than){ var t=await token(); if(!t) return {st:401,j:null}; return api('/rest/v1/rpc/'+ten,than,t); }
+ function bao(t,loi){ var b=D.getElementById('fbBao'); if(!b) return; b.textContent=t; b.className='bao'+(loi?' loiO':''); }
+ var LOI={KHONG_PHAI_QUAN_TRI:'Chưa đăng nhập tài khoản quản trị (đăng nhập ở đầu trang).',KHONG_PHAI_TUAN_RIENG:'Ngày ấy không phải buổi tuần riêng.',KHONG_CO_BE:'Không thấy bé trong lớp FB-99999.',CHUA_CO_LINK:'Bé chưa có link tiến bộ — Quản Lý Lớp bấm 🔗 Link trước.'};
+ function loiChu(j){ var m=(j&&(j.loi||j.message))||''; for(var k in LOI) if(m.indexOf(k)>=0) return LOI[k]; if(/fb_ds_gv|fb_them_buoi_gv|does not exist|PGRST202/.test(m)) return 'Máy chủ chưa có hàm — chạy SQL 511 trước.'; return m||'Lỗi không rõ — thử lại.'; }
+ async function tai(){ bao('Đang tải…'); var r=await rpc('fb_ds_gv',{}); var j=r.j;
+   if(r.st===401){ bao('Chưa đăng nhập tài khoản quản trị (đăng nhập ở đầu trang).',1); return; }
+   if(!j||!j.ok){ bao(loiChu(j),1); return; }
+   var be=j.be||[], s=D.getElementById('fbBe'), n=D.getElementById('fbNgay');
+   s.innerHTML='<option value="">— chọn bé —</option>'+be.map(function(b){ return '<option value="'+esc(b.id)+'">'+esc(b.ten)+'</option>'; }).join('');
+   n.innerHTML=(j.buoi||[]).map(function(d){ return '<option value="'+esc(d)+'">CN '+esc(ng(d))+'</option>'; }).join('');
+   D.getElementById('fbDs').innerHTML=be.length?('<table><tr><th>Bé</th><th>Đã đăng ký (tuần riêng)</th><th>Đã mua thêm</th></tr>'+be.map(function(b){
+     return '<tr><td>'+esc(b.ten)+(b.co_link?'':' <span class="loi">(chưa có link)</span>')+'</td><td>'+(b.dang_ky||[]).map(ng).join(', ')+'</td><td>'+(b.mua_them||[]).map(ng).join(', ')+'</td></tr>'; }).join('')+'</table>'):'<div class="mute">Lớp FB-99999 chưa có bé nào đang học.</div>';
+   bao(''); }
+ async function ghi(){ var hs=D.getElementById('fbBe').value, ngay=D.getElementById('fbNgay').value, g=D.getElementById('fbGhi').value;
+   if(!hs||!ngay){ bao('Chọn bé và ngày trước.',1); return; }
+   bao('Đang ghi…'); var r=await rpc('fb_them_buoi_gv',{p_hs:hs,p_ngay:ngay,p_ghi:g||null}); var j=r.j;
+   if(r.st===401){ bao('Chưa đăng nhập tài khoản quản trị.',1); return; }
+   if(!j||!j.ok){ bao(loiChu(j),1); return; }
+   await tai(); bao('✓ Đã ghi: '+j.ten+' được học thêm buổi CN '+ng(j.ngay)+'. Nhắn phụ huynh: vào trang tiến bộ bấm Đăng ký lại.'); }
+ function gan(){ var a=D.getElementById('fbTai'), b=D.getElementById('fbNut'); if(!a||a.__fb) return; a.__fb=1; a.addEventListener('click',tai); b.addEventListener('click',ghi); }
+ if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',gan); else gan();
 })();
 </script>
 </body>

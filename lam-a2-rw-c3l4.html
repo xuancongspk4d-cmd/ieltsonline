@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A2RWC3L4">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -209,13 +224,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
 <section class="phan" data-si="6" data-p="1">
-<div class="phead"><span class="pso">Phần 1/9</span> · 📊 Think visually · screen time · câu 1–2</div>
+<div class="phead"><span class="pso">Phần 1/10</span> · 📊 Think visually · screen time · câu 1–2</div>
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>📊 Think visually · read the data</div>
   <h2>Daily screen time (minutes per day) 📱</h2>
-<div class="vi">Đọc thông tin trong bảng, biểu đồ hay sơ đồ — không phải chữ.</div>
+<div class="vi">Đọc số liệu trong bảng (không phải đoạn văn).</div>
   <div>
-    <div class="card">
+    <div class="card" data-tvbang="1">
       <table>
         <tbody><tr><th>Country</th><th>TV</th><th>Computer</th><th>Tablet</th><th>Phone</th><th>TOTAL</th></tr>
         <tr><td>China</td><td>89</td><td>161</td><td>59</td><td>170</td><td><b>479</b></td></tr>
@@ -234,8 +249,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div>
       <div class="sub"><b>Look at the table. Choose the answer.</b></div>
       <div class="grid">
-        <div class="crow" data-qn="150"><span class="qno">1</span> Which country spends the most total time on screens?<span class="qopt inline" data-q="st1" data-ok="">China</span><span class="qopt inline" data-q="st1">US</span><span class="qopt inline" data-q="st1">Saudi Arabia</span></div>
-        <div class="crow" data-qn="151"><span class="qno">2</span> Look at the TOTAL row. Which screen do people spend the most time on?<span class="qopt inline" data-q="st2">TV</span><span class="qopt inline" data-q="st2">Computer</span><span class="qopt inline" data-q="st2" data-ok="">Phone</span></div>
+        <div class="crow" data-qn="150"><span class="qno">1</span> Which country spends the most total time on screens?<br class="lcDong"><span class="qopt inline" data-q="st1" data-ok="">China</span><span class="qopt inline" data-q="st1">US</span><span class="qopt inline" data-q="st1">Saudi Arabia</span></div>
+        <div class="crow" data-qn="151"><span class="qno">2</span> Look at the TOTAL row. Which screen has the highest total?<br class="lcDong"><span class="qopt inline" data-q="st2">TV</span><span class="qopt inline" data-q="st2">Computer</span><span class="qopt inline" data-q="st2" data-ok="">Phone</span></div>
       </div>
       <div class="card"><div class="big">💬 If there is time: How much time do <b>you</b> spend on screens?</div></div>
     </div>
@@ -244,7 +259,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="7" data-p="2">
-<div class="phead"><span class="pso">Phần 2/9</span> · 📖 Chapter review · read · câu 3–7</div>
+<div class="phead"><span class="pso">Phần 2/10</span> · 📖 Chapter review · main idea · câu 3</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -256,10 +271,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Chapter review · questions 3–7</div>
+      <div class="rhead">Chapter review · question 3 · main idea</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 3–7 · Multiple choice</div>
+          <div class="qhead">Question 3 · Main idea</div>
           <span class="qrule">Choose the best answer.</span>
           <div class="qvi-vi">👉 Chọn đáp án đúng nhất.</div>
           <div class="qitem" data-qn="5"><div class="qt"><span class="qno">3</span>What is the main idea of the article?</div>
@@ -268,6 +283,32 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="cr1">c · One Thousand and One Nights was written by different authors.</div>
             <div class="qopt" data-q="cr1">d · One Thousand and One Nights has many different characters.</div>
           </div>
+          </div>
+      </div>
+    </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="8" data-p="3">
+<div class="phead"><span class="pso">Phần 3/10</span> · 📖 Chapter review · read · câu 4–7</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">One Thousand and One Nights</div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">A frame story is a story that takes place within another story and is told by one of its characters.</span> <span class="rs">One Thousand and One Nights is one of the most famous examples of a frame story.</span> <span class="rs">It includes 1,001 Middle Eastern and Indian stories that have been <b class="rw" data-nghia="to bring things together from different places or times">collected</b> over centuries.</span> <span class="rs">The entertaining stories were written by different authors, probably from different cultures.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The main story that ties or connects all the stories in the book together is about King Shahryar and his wife.</span> <span class="rs">The king discovers that his wife has <b class="rw" data-nghia="to treat someone unfairly">wronged</b> him, so he has her killed.</span> <span class="rs">He later marries other women and has them killed too until he marries Shahrazad, who is an amazing storyteller.</span> <span class="rs">She protects herself by telling the king a different story every night, but she stops right before the <b class="rw" data-nghia="the final part of a story">ending</b>.</span> <span class="rs">She then <b class="rw" data-nghia="to say that you will surely do something">promises</b> to finish the story the next evening.</span> <span class="rs">Because the king wants to hear the rest of the tale, he doesn’t have her killed.</span> <span class="rs">Instead, he has her return to complete the story and begin a new one for 1,001 nights.</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">One of her tales is called The Fisherman and the <b class="rw" data-nghia="a magical creature in Arabian folktales">Genie</b>.</span> <span class="rs">In the style of Shahrazad, here is a summary of the story without the ending:</span></span></p><p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Once there was a poor fisherman who cast his net into the sea.</span> <span class="rs">He hoped to catch fish for his family, but instead, he pulled out a large, old <b class="rw" data-nghia="an object that uses oil to make light">oil lamp</b>.</span> <span class="rs">When he opened the lid, a genie with an ugly evil face came out of it.</span> <span class="rs">The genie laughed and said in a loud voice, “I have been in that lamp for a long time, and I am hungry.</span> <span class="rs">I am going to eat you right now!”</span> <span class="rs">This <b class="rw" data-nghia="to make someone feel afraid">frightened</b> the fisherman.</span> <span class="rs">He needed to think of a way to <b class="rw" data-nghia="to escape from a person or place">get away</b> from the genie.</span> <span class="rs">Then he had an idea…</span></span></p>
+      </div>
+    </div>
+    <div class="rws-right">
+      <div class="rhead">Chapter review · questions 4–7</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Questions 4–7 · Multiple choice</div>
+          <span class="qrule">Choose the best answer.</span>
+          <div class="qvi-vi">👉 Chọn đáp án đúng nhất.</div>
           <div class="qitem" data-qn="6"><div class="qt"><span class="qno">4</span>According to the article, what is a frame story?</div>
             <div class="qopt" data-q="cr2">a · a story that includes animals as the main character</div>
             <div class="qopt" data-q="cr2">b · a story that entertains and teaches a lesson</div>
@@ -280,7 +321,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="cr3">c · by finding a magical oil lamp in the sea with a genie inside of it</div>
             <div class="qopt" data-q="cr3" data-ok="">d · by telling the king an entertaining and incomplete story every night</div>
           </div>
-          <div class="qitem" data-qn="9"><div class="qt"><span class="qno">6</span>What is the correct meaning of the word connect in Paragraph 2?</div>
+          <div class="qitem" data-qn="9"><div class="qt"><span class="qno">6</span>What does “connects” mean in Paragraph 2?</div>
             <div class="qopt" data-q="cr5">a · to separate</div>
             <div class="qopt" data-q="cr5" data-ok="">b · to bring together</div>
             <div class="qopt" data-q="cr5">c · to describe in detail</div>
@@ -299,72 +340,108 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="8" data-p="3">
-<div class="phead"><span class="pso">Phần 3/9</span> · ✍ Chapter review · grammar · câu 8–9</div>
+<section class="phan" data-si="9" data-p="4">
+<div class="phead"><span class="pso">Phần 4/10</span> · ✍ Chapter review · grammar · câu 8–9</div>
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>Chapter review · grammar</div>
   <h2>Which sentence is correct? 🧩</h2>
-  <div class="note">💡 can = now · could = past</div>
-  <div class="vi">Chọn hoặc điền đáp án đúng. 🔑 chấm điểm.</div>
+  <div class="vi">Chọn câu đúng. Có tính điểm.</div>
   <div class="grid">
-    <div class="crow" data-qn="13"><span class="qno">8</span> Which sentence is correct?<span class="qopt inline" data-q="cg9" data-ok="">I could play the piano when I was young.</span><span class="qopt inline" data-q="cg9">I can play the piano when I was young.</span></div>
-    <div class="crow" data-qn="16"><span class="qno">9</span> Which sentence is correct?<span class="qopt inline" data-q="cg12">She can’t to go to the movies with us.</span><span class="qopt inline" data-q="cg12" data-ok="">She can’t go to the movies with us.</span></div>
+    <div class="crow" data-qn="13"><span class="qno">8</span> Which sentence is correct?<br class="lcDong"><span class="qopt inline" data-q="cg9" data-ok="">I could play the piano when I was young.</span><span class="qopt inline" data-q="cg9">I can play the piano when I was young.</span></div>
+    <div class="crow" data-qn="16"><span class="qno">9</span> Which sentence is correct?<br class="lcDong"><span class="qopt inline" data-q="cg12">She can’t to go to the movies with us.</span><span class="qopt inline" data-q="cg12" data-ok="">She can’t go to the movies with us.</span></div>
     </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="10" data-p="4">
-<div class="phead"><span class="pso">Phần 4/9</span> · 📝 Feedback · check &amp; role-play · câu 10–12</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 📝 Soft skill · Teacher feedback</summary><div class="kick k-amber"><span class="dot"></span>📝 Develop soft skills · Understanding feedback</div>
-  <h2>“Understanding Feedback”</h2>
-<div class="vi">Kỹ năng sống: hiểu nhận xét của thầy cô để tiến bộ.</div>
-  <div>
-    <div>
-      <div class="card"><div class="big">🔄 Writing is a <b>process</b></div>
-        <div class="sub"><b>1</b> First, you hand in a <b>draft</b>. &nbsp; <b>2</b> Then the teacher gives you <b>feedback</b>. &nbsp; <b>3</b> Next, you use the feedback to make <b>changes</b>. &nbsp; <b>4</b> Finally, you hand in a <b>revised</b> — rewritten and improved — draft.</div></div>
-      <div class="card"><div class="big">📊 What is a <b>rubric</b>?</div>
-        <div class="sub">A rubric is a chart with <b class="rw" data-nghia="your ability to do something well">performance</b> descriptions — for example <i>Good / OK / Needs work</i>. Read the description for the <b>highest</b> category. Find your level on the chart. Compare it with the top level. What can you improve? Try that in your next draft.</div>
-        <div></div></div>
+<section class="phan" data-si="14" data-p="5">
+<div class="phead"><span class="pso">Phần 5/10</span> · 📝 Feedback · check &amp; role-play · câu 10–12</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 📝 Feedback ① · Write your draft</summary><div class="kick k-amber"><span class="dot"></span>💡 Soft skills</div>
+  <h2>Understanding feedback</h2>
+<div class="vi">Kỹ năng sống: đọc nhận xét (của thầy cô, của AI) rồi tự sửa bài.</div>
+  <div class="s10 s10G">
+  <ol class="s10Buoc"><li class="nay"><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b><span>Make <b>changes</b></span></li><li><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+    <div class="s10Khung">
+      <div class="s10Nho">📄 Lan’s draft</div>
+      <div class="s10Nhap">Yesterday I go to the park with my frend.</div>
+      <div class="s10QkMau">Quick checks: <b class="ok">✓ Capital letter</b> <b class="sai">✗ Past tense</b> <b class="ok">✓ Period</b></div>
     </div>
-    <div class="card">
-      <div class="big">✍️ What do the comments mean?</div>
-      <div class="sub">
-        <b>?</b> above an underlined word usually means something is <b>not clear</b>.<br><br>
-        <b>SP</b> often means there is a <b>spelling problem</b>.<br><br>
-        If your teacher uses codes, be sure you get an <b>explanation</b> of them.<br><br>
-        <b>Don’t understand?</b> Write <b class="rw" data-nghia="saying clearly and exactly what you mean">specific</b> questions — ask <i>“How can I make my ending clearer?”</i>, not <i>“How can I get a better grade?”</i> Then ask your teacher after class or send a short message.
-      </div>
-      <div class="sub">💡 TIP: try to learn your teacher’s handwriting. If you can’t read it, ask a friend — then ask your teacher.</div>
+    <div class="s10Lam2">
+      <div class="s10Lenh">👀 Which Quick check is <b>✗</b>? Which verb?<span class="vi">Mục nào bị ✗? Động từ nào sai?</span></div>
+      <details class="s10Xem"><summary>👀 Check your answer</summary><b>✗ Past tense</b> → <b>go</b></details>
+    </div>
+  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 📝 Feedback ② · Read the feedback</summary><div class="kick k-amber"><span class="dot"></span>💡 Soft skills</div>
+  <h2>Understanding feedback</h2>
+  <div class="s10 s10G">
+  <ol class="s10Buoc"><li><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li class="nay"><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b><span>Make <b>changes</b></span></li><li><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+    <div class="s10Khung">
+      <div class="s10Nho">🔍 Check grammar → AI feedback</div>
+      <span class="s10Pill">🔍 2 chỗ cần sửa</span>
+      <div class="s10Cau">Yesterday I <span class="nw"><span class="s10Sai">go</span><b class="s10Sup">1</b></span> to the park with my <span class="nw"><span class="s10Sai">frend</span><b class="s10Sup">2</b>.</span></div>
+      <div class="s10Goi"><b class="s10So">1</b><span><b class="w">go</b><span class="loai">Ngữ pháp</span><span class="g">Có <i>yesterday</i> → dạng quá khứ của <i>go</i> là gì?</span></span></div>
+      <div class="s10Goi"><b class="s10So">2</b><span><b class="w">frend</b><span class="loai">Chính tả</span><span class="g">Thiếu một chữ giữa <b>r</b> và <b>e</b>.</span></span></div>
+    </div>
+    <div class="s10Lam2">
+      <div class="s10Lenh">🔴 Read the hint for each red number. AI gives hints, not answers.<span class="vi">Số đỏ → đọc thẻ cùng số. AI chỉ gợi ý, không cho đáp án.</span></div>
+    </div>
+  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 📝 Soft skill · Teacher feedback</summary><div class="kick k-amber"><span class="dot"></span>💡 Soft skills</div>
+  <h2>Understanding feedback</h2>
+  <div class="s10 s10G">
+  <ol class="s10Buoc"><li><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li class="nay"><b class="s10So">3</b><span>Make <b>changes</b></span></li><li><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+    <div class="s10Lam2">
+      <div class="s10Lenh">✏️ Fix both mistakes. Tap 🔍 Check grammar. Red box? Fix and tap again.<span class="vi">Còn hộp đỏ thì sửa, bấm lại — tới khi hộp xanh ✓.</span></div>
+      <div class="s10GoiDong">Hints: <b>1</b> go → past tense · <b>2</b> frend → spelling (r_e)</div>
+    </div>
+  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 📝 Feedback ④ · Hand in</summary><div class="kick k-amber"><span class="dot"></span>💡 Soft skills</div>
+  <h2>Understanding feedback</h2>
+  <div class="s10 s10G">
+  <ol class="s10Buoc"><li><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b><span>Make <b>changes</b></span></li><li class="nay"><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+    <div class="s10Lam2">
+      <div class="s10Lenh">✅ Green box ✓? Read it once more, then hand it in.<span class="vi">Hộp xanh ✓ → đọc lại câu một lần rồi nộp.</span></div>
+    </div>
+    <div class="s10Khung">
+      <div class="s10Nho">Lan’s revised draft</div>
+      <div class="s10Nhap">Yesterday I <span class="s10Moi">went</span> to the park with my <span class="s10Moi">friend</span>.</div>
+      <div class="s10Nho">Draft: <span class="s10Bo">go</span> → went · <span class="s10Bo">frend</span> → friend</div>
     </div>
   </div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✔ True / False</div>
   <h2>True or false? 📝</h2>
-<div class="vi">Đọc lại bài ở slide trước, chọn True hoặc False.</div>
+<div class="vi">Xem lại 4 bước ở slide 10–13, chọn True hoặc False.</div>
   <div class="grid twocol">
     <div>
-      <span class="qrule">Do the statements agree with the passage? <b>TRUE</b> — the text agrees · <b>FALSE</b> — the text says the opposite</span>
-      <div class="tfrow tfcheck" data-qn="1"><div class="qt"><span class="qno">10</span>You hand in a revised draft before the teacher gives you feedback.</div><div class="tfwrap"><div class="qopt" data-q="tf1">True</div><div class="qopt" data-q="tf1" data-ok="">False</div></div><span class="fix">✎ First the draft, then feedback, <b>then</b> the revised draft.</span></div>
-      <div class="tfrow tfcheck" data-qn="2"><div class="qt"><span class="qno">11</span>A short code in a comment can tell you that you spelled a word wrong.</div><div class="tfwrap"><div class="qopt" data-q="tf2" data-ok="">True</div><div class="qopt" data-q="tf2">False</div></div></div>
-      <div class="tfrow tfcheck" data-qn="3"><div class="qt"><span class="qno">12</span>If you can’t read your teacher’s handwriting, you should ignore the comment.</div><div class="tfwrap"><div class="qopt" data-q="tf3">True</div><div class="qopt" data-q="tf3" data-ok="">False</div></div><span class="fix">✎ Ask a friend — then <b>ask</b> your teacher.</span></div>
+      <span class="qrule">1 minute: is each statement <b>TRUE</b> or <b>FALSE</b>? Then submit.</span>
+      <div class="tfrow tfcheck" data-qn="1"><div class="qt"><span class="qno">10</span>You make changes before you hand in your revised draft.</div><div class="tfwrap"><div class="qopt" data-q="tf1" data-ok="">True</div><div class="qopt" data-q="tf1">False</div></div><span class="fix">✎ Draft → feedback → <b>changes</b> → revised draft.</span></div>
+      <div class="tfrow tfcheck" data-qn="2"><div class="qt"><span class="qno">11</span>The AI hint tells you the correct word.</div><div class="tfwrap"><div class="qopt" data-q="tf2">True</div><div class="qopt" data-q="tf2" data-ok="">False</div></div><span class="fix">✎ It only gives a <b>hint</b> — you fix it yourself.</span></div>
+      <div class="tfrow tfcheck" data-qn="3"><div class="qt"><span class="qno">12</span>After you fix the sentence, you tap 🔍 Check grammar again.</div><div class="tfwrap"><div class="qopt" data-q="tf3" data-ok="">True</div><div class="qopt" data-q="tf3">False</div></div><span class="fix">✎ Fix → <b>check again</b> → until you see ✓.</span></div>
       </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="16" data-p="5" id="extra">
-<div class="phead"><span class="pso">Phần 5/9 · EXTRA</span> · 🔎 Word Hunt · Round 1 · câu 13–17</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 💬 Your ideas · using feedback</summary><div class="kick k-green"><span class="dot"></span>💬 Your ideas · speaking · not graded</div>
-  <h2>Using teacher feedback 📝</h2>
-  <div class="sub"><b>Choose one idea for each sentence. Think for 30 seconds. Say both sentences when your teacher calls on you.</b></div>
-  <div class="vi">Chọn một ý cho mỗi câu. Nghĩ 30 giây. Thầy gọi tên thì nói cả hai câu.</div>
-  <div class="card"><div>1 · If my teacher writes “SP” next to a word, I’ll <span>___</span>.</div><div><span class="chip">check the spelling</span><span class="chip">look it up in a dictionary</span></div></div>
-  <div class="card"><div>2 · If I can’t read a comment, I’ll <span>___</span>.</div><div><span class="chip">ask a friend first</span><span class="chip">ask my teacher</span></div></div>
-  <div class="note">💡 Hints</div><div class="goiY">💡 If my teacher writes “SP” next to a word, I’ll check the spelling. If I can’t read a comment, I’ll ask my teacher.</div></details>
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Word Hunt · Round 1</div>
+<section class="phan" data-si="20" data-p="6" id="extra">
+<div class="phead"><span class="pso">Phần 6/10 · EXTRA</span> · 🔎 Word Hunt · Round 1 · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 💬 Your ideas · using feedback</summary><div class="kick k-green"><span class="dot"></span>✍ Your ideas · write · not graded</div>
+  <h2>Using feedback 📝</h2>
+  <div class="s10 s10G">  <ol class="s10Buoc"><li><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b><span>Make <b>changes</b></span></li><li><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+  </div>
+  <div class="sub"><b>✍ Do steps 1–4 with your own 2 sentences.</b></div>
+  <div class="vi">Viết 2 câu → xem Quick checks → bấm 🔍 Check grammar → sửa tới khi ✓ xanh → 📤 Nộp.</div>
+  <div class="note">
+    <div class="utHai">
+      <div class="utThe">
+        <div class="big"><span class="utSo">1</span>If the AI puts a red line under a word, I’ll <span class="spO">&#8203;</span>.</div>
+        <div class="utChip goiY"><span>read the hint</span><span>fix it and check again</span></div></div>
+      <div class="utThe">
+        <div class="big"><span class="utSo">2</span>If I don’t understand the feedback, I’ll <span class="spO">&#8203;</span>.</div>
+        <div class="utChip goiY"><span>ask a friend first</span><span>ask my teacher</span></div></div>
+    </div>
+    <div class="sub rev utHelp">🔑 Sample answer: If the AI puts a red line under a word, I’ll read the hint and fix it. If I don’t understand the feedback, I’ll ask my teacher.</div>
+  </div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Word Hunt · Round 1</div><div class="vgHang"></div>
   <h2>Find it fast 🔎</h2>
-<div class="vi">Mỗi lần một từ — chạm thật nhanh đúng từ ấy trong đoạn văn ⏱.</div>
+<div class="vi">👀 Từ / cụm từ hiện ở khung vàng → chạm đúng chỗ ấy trong đoạn văn. Nhanh + đúng = nhiều điểm ⏱</div>
   <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">📌 Bắt buộc ở nhà (5 từ) — mỗi lần một từ: chạm đúng từ ấy trong đoạn văn. Xong cả 5 thì bấm 📤 Nộp bài.</div>
+  <div class="dictGhi">Chưa nộp trên lớp: tự làm 5 từ / cụm từ ở nhà rồi bấm 📤 Nộp bài.</div>
   <div class="whCho"></div>
   <div class="grid">
     <div class="crow dictRow" data-qn="120" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">13</span></span>Find: <b class="whDich">cast</b> <input class="gap" data-a="cast" readonly></div>
@@ -382,8 +459,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="17" data-p="6">
-<div class="phead"><span class="pso">Phần 6/9 · EXTRA</span> · 📖 Chapter review · read (more) · câu 18–19</div>
+<section class="phan" data-si="21" data-p="7">
+<div class="phead"><span class="pso">Phần 7/10 · EXTRA</span> · 📖 Chapter review · read (more) · câu 18–19</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -420,52 +497,51 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="7">
-<div class="phead"><span class="pso">Phần 7/9 · EXTRA</span> · ✍ Chapter review · can / could (more) · câu 20–21</div>
+<section class="phan" data-si="22" data-p="8">
+<div class="phead"><span class="pso">Phần 8/10 · EXTRA</span> · ✍ Chapter review · can / could (more) · câu 20–21</div>
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>Extra · chapter review · grammar</div>
   <h2>Which sentence is correct? 🧩</h2>
-  <div class="note">💡 can = now · could = past</div>
-  <div class="vi">Tự chọn, làm ở nhà: chọn câu đúng.</div>
+  <div class="vi">Bắt buộc, làm ở nhà: chọn câu đúng. Có tính điểm.</div>
   <div class="grid">
-    <div class="crow" data-qn="14"><span class="qno">20</span> Which sentence is correct?<span class="qopt inline" data-q="cg10">Tie-ming can to speak four languages.</span><span class="qopt inline" data-q="cg10" data-ok="">Tie-ming can speak four languages.</span></div>
-    <div class="crow" data-qn="20"><span class="qno">21</span> Which sentence is correct?<span class="qopt inline" data-q="cg16" data-ok="">He couldn’t walk until he was two years old.</span><span class="qopt inline" data-q="cg16">He couldn’t to walk until he was two years old.</span></div>
+    <div class="crow" data-qn="14"><span class="qno">20</span> Which sentence is correct?<br class="lcDong"><span class="qopt inline" data-q="cg10">Tie-ming can to speak four languages.</span><span class="qopt inline" data-q="cg10" data-ok="">Tie-ming can speak four languages.</span></div>
+    <div class="crow" data-qn="20"><span class="qno">21</span> Which sentence is correct?<br class="lcDong"><span class="qopt inline" data-q="cg16" data-ok="">He couldn’t walk until he was two years old.</span><span class="qopt inline" data-q="cg16">He can’t walk until he was two years old.</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="19" data-p="8">
-<div class="phead"><span class="pso">Phần 8/9 · EXTRA</span> · ✍ Chapter review · vocabulary · câu 22–27</div>
+<section class="phan" data-si="23" data-p="9">
+<div class="phead"><span class="pso">Phần 9/10 · EXTRA</span> · ✍ Chapter review · vocabulary · câu 22–27</div>
 
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>Chapter review · vocabulary</div>
   <h2>Complete the sentences 🗂</h2>
   <div><span class="tuchip">cultures</span><span class="tuchip">customs</span><span class="tuchip">ending</span><span class="tuchip">handwriting</span><span class="tuchip">return</span><span class="tuchip">revise</span><span class="tuchip">share</span><span class="tuchip">spelling</span></div>
-  <div class="vi">Bấm một thẻ rồi bấm vào chỗ trống — mỗi thẻ dùng một lần, có 2 thẻ thừa. 🔑 chấm điểm.</div>
+  <div class="vi">Bấm một thẻ rồi bấm vào chỗ trống — mỗi thẻ dùng một lần, có 2 thẻ thừa. Có tính điểm.</div>
   <div class="grid">
     <div class="qitem" data-qn="21"><div class="qline"><span class="qno">22</span>After getting feedback, I will <select class="blank" data-w="revise"><option value="">— chọn —</option><option>cultures</option><option>customs</option><option>ending</option><option>handwriting</option><option>return</option><option>revise</option><option>share</option><option>spelling</option></select> my draft to make it clearer.</div></div>
     <div class="qitem" data-qn="23"><div class="qline"><span class="qno">23</span>Bowing to say hello is one of the traditional <select class="blank" data-w="customs"><option value="">— chọn —</option><option>cultures</option><option>customs</option><option>ending</option><option>handwriting</option><option>return</option><option>revise</option><option>share</option><option>spelling</option></select> in this country.</div></div>
 <div class="qitem" data-qn="25"><div class="qline"><span class="qno">24</span>I forgot to <select class="blank" data-w="return"><option value="">— chọn —</option><option>cultures</option><option>customs</option><option>ending</option><option>handwriting</option><option>return</option><option>revise</option><option>share</option><option>spelling</option></select> the book to the library.</div></div>
-    <div class="qitem" data-qn="26"><div class="qline"><span class="qno">25</span>Traveling abroad is the best way to learn about different <select class="blank" data-w="cultures"><option value="">— chọn —</option><option>cultures</option><option>customs</option><option>ending</option><option>handwriting</option><option>return</option><option>revise</option><option>share</option><option>spelling</option></select>.</div></div>
+    <div class="qitem" data-qn="26"><div class="qline"><span class="qno">25</span>People from many different <select class="blank" data-w="cultures"><option value="">— chọn —</option><option>cultures</option><option>customs</option><option>ending</option><option>handwriting</option><option>return</option><option>revise</option><option>share</option><option>spelling</option></select> live and work together in big cities.</div></div>
     <div class="qitem" data-qn="27"><div class="qline"><span class="qno">26</span>The way you form letters when writing by hand is your <select class="blank" data-w="handwriting"><option value="">— chọn —</option><option>cultures</option><option>customs</option><option>ending</option><option>handwriting</option><option>return</option><option>revise</option><option>share</option><option>spelling</option></select>.</div></div>
     <div class="qitem" data-qn="28"><div class="qline"><span class="qno">27</span>Please <select class="blank" data-w="share"><option value="">— chọn —</option><option>cultures</option><option>customs</option><option>ending</option><option>handwriting</option><option>return</option><option>revise</option><option>share</option><option>spelling</option></select> a story about your childhood with us. We’d love to hear it.</div></div>
   </div>
-  <div class="card"><div class="big">📖 Use a dictionary: <i>busy</i> and <i>shake</i> <span>· not graded</span></div><div class="sub">Both words are in «Hats for Jizo» (Lesson 3). For each one, write: <b>part of speech</b> · <b>pronunciation</b> · <b>other forms</b> · <b>definition</b> · the <b>sentence from the story</b> · <b>your own sentence</b>.</div><textarea class="win" placeholder="busy — adjective · /ˈbɪzi/ · busier, busiest · having a lot to do · “everyone was too busy” · My own sentence: …"></textarea></div></div>
+  <div class="card"><div class="big">📖 Use a dictionary: <i>busy</i> and <i>brush</i> <span>· optional · not graded (tự chọn · không chấm)</span></div><div class="sub">Both words are in «Hats for Jizo» (Lesson 3). For each one, write: <b>part of speech</b> (noun / verb / adj) · <b>pronunciation</b> · <b>other forms</b> · <b>definition</b> · the <b>sentence from the story</b> · <b>your own sentence</b>.</div><textarea class="win" placeholder="busy — adjective · /ˈbɪzi/ · busier, busiest · having a lot to do · “everyone was too busy” · My own sentence: …"></textarea></div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="20" data-p="9">
-<div class="phead"><span class="pso">Phần 9/9 · EXTRA</span> · 🔎 Word Hunt · Round 2 · câu 28–32</div>
+<section class="phan" data-si="24" data-p="10">
+<div class="phead"><span class="pso">Phần 10/10 · EXTRA</span> · 🔎 Word Hunt · Round 2 · câu 28–32</div>
 
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Word Hunt · Round 2 · ở nhà</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Word Hunt · Round 2 · ở nhà</div><div class="vgHang"></div>
   <h2>Find it fast 🔎</h2>
-<div class="vi">Đọc nghĩa tiếng Anh — chạm thật nhanh từ đúng trong đoạn văn ⏱.</div>
+<div class="vi">👀 Đọc nghĩa tiếng Anh → chạm đúng từ / cụm từ có nghĩa ấy trong đoạn văn (đúng dạng chữ: có thể có -s, -ed…) ⏱</div>
   <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà (5 từ) — mỗi lần một nghĩa: chạm từ có nghĩa ấy trong đoạn văn. Xong cả 5 thì bấm 📤 Nộp bài. Chạm ĐÚNG DẠNG từ trong đoạn (có thể có -s, -ed…). Tap the word exactly as it appears in the passage.</div>
+  <div class="dictGhi">⭐ Tự chọn ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
   <div class="whCho"></div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">28</span></span>Find the word that means: <i class="whDich">to bring things together from different places or times</i> <input class="gap" data-a="collected" readonly></div>
     <div class="crow dictRow" data-qn="126" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">29</span></span>Find the word that means: <i class="whDich">to make someone feel afraid</i> <input class="gap" data-a="frightened" readonly></div>
-    <div class="crow dictRow" data-qn="127" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">30</span></span>Find the word that means: <i class="whDich">to escape from a person or place</i> <input class="gap" data-a="get away" readonly></div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">30</span></span>Find the phrase that means: <i class="whDich">to escape from a person or place</i> <input class="gap" data-a="get away" readonly></div>
     <div class="crow dictRow" data-qn="128" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">31</span></span>Find the word that means: <i class="whDich">to treat someone unfairly</i> <input class="gap" data-a="wronged" readonly></div>
     <div class="crow dictRow" data-qn="129" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">32</span></span>Find the word that means: <i class="whDich">to say that you will surely do something</i> <input class="gap" data-a="promises" readonly></div>
   </div>
@@ -480,7 +556,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
   <h2>Trước buổi học sau…</h2>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnDong">⭐ Extra: read (2) + can / could (2) + vocabulary (6)</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng (chép tay)</div><div class="btvnDong">🃏 Học từ vựng bài mới</div></div>
+<div class="vi">Nộp trước hạn: cộng điểm thi đua buổi sau; nộp trễ chỉ được một nửa điểm.</div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Extra: read (2) + can / could (2) + vocabulary (6)</div><div class="btvnNut nv nvBat"><b class="nvSo">4</b>🔎 Word Hunt vòng 1 <span class="nvGhi">(nếu chưa nộp trên lớp)</span></div><details class="tuChon"><summary>Tự chọn · Optional (3)</summary><div class="btvnNut nv nvTu">🔎 Word Hunt vòng 2</div><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
   <div class="sub">👋 Hẹn gặp em ở <span class="glow">Chương 4</span>! ✍️</div>
 </section>
 </main>
@@ -1073,7 +1150,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

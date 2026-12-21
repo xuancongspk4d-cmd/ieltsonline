@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A2LSC7L4">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -281,15 +296,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <details class="hoc"><summary>📘 Học trước khi làm · 🥗 Keisha&#x27;s advice</summary><div class="kick k-green"><span class="dot"></span>Soft skill summary · keep this list</div>
   <h2>How to eat well at university 🥗</h2>
   <div class="vi">Lời khuyên của chuyên gia dinh dưỡng Keisha Brownlee.</div>
-  <div class="gt">
-    <div class="gh">Advice</div><div class="gh">Why it works</div>
-    <div class="gc"><b>Look at the menu before lunch</b></div><div class="gc">The cafeteria website has all the week’s menus, with calories, fat, protein and sugar. Plan the week and you save time.</div>
-    <div class="gc"><b>Choose fresh and low in fat</b></div><div class="gc">Visit the salad bar. Fill up on vegetables and leafy greens like lettuce and spinach.</div>
-    <div class="gc"><b>Eat fruit, drink lots of water</b></div><div class="gc">Water helps you feel full.</div>
-    <div class="gc"><b>Eat a good breakfast</b></div><div class="gc">It will help you get through the whole day.</div>
-    <div class="gc"><b>Stay away from fast food</b></div><div class="gc">Having a salad can be just as quick.</div>
-    <div class="gc"><b>Carry healthy snacks</b></div><div class="gc">If you feel hungry, have a snack — then you don’t eat too much later.</div>
-  </div>
+  <div class="tipBox" data-nghecau="A2_LS_C7L4_tip_{n}_v4.mp3"><div class="tipGrid"><span class="rs tip"><b class="spNum">1</b><span><span class="tipT"><b>Look at the menu before lunch</b></span><span class="tipD">The cafeteria website has all the week’s menus, with calories, fat, protein and sugar. Plan the week and you save time.</span></span></span><span class="rs tip"><b class="spNum">2</b><span><span class="tipT"><b>Choose fresh and low in fat</b></span><span class="tipD">Visit the salad bar. Fill up on vegetables and leafy greens like lettuce and spinach.</span></span></span><span class="rs tip"><b class="spNum">3</b><span><span class="tipT"><b>Eat fruit, drink lots of water</b></span><span class="tipD">Water helps you feel full.</span></span></span><span class="rs tip"><b class="spNum">4</b><span><span class="tipT"><b>Eat a good breakfast</b></span><span class="tipD">It will help you get through the whole day.</span></span></span><span class="rs tip"><b class="spNum">5</b><span><span class="tipT"><b>Stay away from fast food</b></span><span class="tipD">Having a salad can be just as quick.</span></span></span><span class="rs tip"><b class="spNum">6</b><span><span class="tipT"><b>Carry healthy snacks</b></span><span class="tipD">If you feel hungry, have a snack — then you don’t eat too much later.</span></span></span></div></div>
   <div class="pill amber">⚠ One double cheeseburger with fries can be around <b>1,200 calories</b> — about half a whole day.</div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Grammar · giving advice with should</summary><div class="kick k-lav"><span class="dot"></span>Grammar for speaking · bổ sung</div>
   <h2>Giving advice with should ✍</h2>
   <div class="vi">should = nên · shouldn’t = không nên · Should I …? = Em có nên …?</div>
@@ -386,8 +393,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Choose the correct form ⛓</h2>
   <div class="vi">Chọn dạng đúng của từ. 🔑 chấm điểm.</div>
   <div class="grid">
-    <div class="crow" data-qn="23"><span class="qno">10</span> A: Organic farming is <b>___</b> intensive farming. B: Yes. Industrial farming is terrible for the environment! Organic farming is good for it.<span class="qopt inline" data-q="lg9">as sustainable</span><span class="qopt inline" data-q="lg9">as sustainable as</span><span class="qopt inline" data-q="lg9">more sustainable</span><span class="qopt inline" data-q="lg9" data-ok="">more sustainable than</span></div>
-    <div class="crow" data-qn="24"><span class="qno">11</span> A: The apples at this market are expensive—three dollars per pound! B: That is expensive. But it’s the same at Flatbush Market. The apples there are <b>___</b> apples here.<span class="qopt inline" data-q="lg10">expensive than</span><span class="qopt inline" data-q="lg10">more expensive than</span><span class="qopt inline" data-q="lg10">expensive as</span><span class="qopt inline" data-q="lg10" data-ok="">as expensive as</span></div>
+    <div class="crow" data-qn="23"><span class="qno">10</span> A: Organic farming is <b>___</b> intensive farming. B: Yes. Industrial farming is terrible for the environment! Organic farming is good for it.<br class="lcDong"><span class="qopt inline" data-q="lg9">as sustainable</span><span class="qopt inline" data-q="lg9">as sustainable as</span><span class="qopt inline" data-q="lg9">more sustainable</span><span class="qopt inline" data-q="lg9" data-ok="">more sustainable than</span></div>
+    <div class="crow" data-qn="24"><span class="qno">11</span> A: The apples at this market are expensive—three dollars per pound! B: That is expensive. But it’s the same at Flatbush Market. The apples there are <b>___</b> apples here.<br class="lcDong"><span class="qopt inline" data-q="lg10">expensive than</span><span class="qopt inline" data-q="lg10">more expensive than</span><span class="qopt inline" data-q="lg10">expensive as</span><span class="qopt inline" data-q="lg10" data-ok="">as expensive as</span></div>
     <div class="crow" data-qn="26"><span class="qno">12</span> A: The food at this restaurant is terrible! B: I know! It’s even <b>___</b> than the food at our school cafeteria. And the cafeteria’s food isn’t great!<span class="qopt inline" data-q="lg12">bad</span><span class="qopt inline" data-q="lg12" data-ok="">worse</span><span class="qopt inline" data-q="lg12">worst</span><span class="qopt inline" data-q="lg12">as bad</span></div>
   </div></div>
 <div class="ket"></div>
@@ -416,11 +423,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
   <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="120" data-dt-a="1.86" data-dt-b="6.88"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/assess-test7.mp3#t=1.86,6.88"></audio></span>Let’s continue our discussion about farming and <input class="gap" data-a="sustainable" placeholder="1 word"> agriculture.</div>
-    <div class="crow dictRow" data-qn="121" data-dt-a="83.88" data-dt-b="85.52"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/assess-test7.mp3#t=83.88,85.52"></audio></span>The <input class="gap" data-a="chemicals" placeholder="1 word"> weren’t expensive, and you make more money, a bigger profit, from selling the crop.</div>
-    <div class="crow dictRow" data-qn="122" data-dt-a="161.28" data-dt-b="163.94"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/assess-test7.mp3#t=161.28,163.94"></audio></span><input class="gap" data-a="Surprisingly" placeholder="1 word">, organic farming is very efficient.</div>
-    <div class="crow dictRow" data-qn="123" data-dt-a="167.30" data-dt-b="169.04"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/assess-test7.mp3#t=167.30,169.04"></audio></span>I’ve <input class="gap" data-a="researched" placeholder="1 word"> this and found that organic farms are at least 80 percent as efficient as intensive farms.</div>
-    <div class="crow dictRow" data-qn="124" data-dt-a="185.52" data-dt-b="191.50"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/assess-test7.mp3#t=185.52,191.50"></audio></span>Either way, organic food production is a fast-growing <input class="gap" data-a="industry" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="120" data-dt-a="1.82" data-dt-b="7.33"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/assess-test7.mp3#t=1.82,7.33"></audio></span>Let’s continue our discussion about farming and <input class="gap" data-a="sustainable" placeholder="1 word"> agriculture.</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="83.87" data-dt-b="90.81"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/assess-test7.mp3#t=83.87,90.81"></audio></span>The <input class="gap" data-a="chemicals" placeholder="1 word"> weren’t expensive, and you make more money, a bigger profit, from selling the crop.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="160.87" data-dt-b="165.63"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/assess-test7.mp3#t=160.87,165.63"></audio></span><input class="gap" data-a="Surprisingly" placeholder="1 word">, organic farming is very efficient.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="166.49" data-dt-b="176.27"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/assess-test7.mp3#t=166.49,176.27"></audio></span>I’ve <input class="gap" data-a="researched" placeholder="1 word"> this and found that organic farms are at least 80 percent as efficient as intensive farms.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="185.41" data-dt-b="191.05"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/assess-test7.mp3#t=185.41,191.05"></audio></span>Either way, organic food production is a fast-growing <input class="gap" data-a="industry" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -433,8 +440,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="vi">Chọn dạng đúng của từ. 🔑 chấm điểm.</div>
   <div class="grid">
     <div class="crow" data-qn="25"><span class="qno">18</span> A: Do you think it’s easy being a student? B: It depends. It’s certainly <b>___</b> than being a farmer. Farmers do a lot more work and wake up really early in the morning!<span class="qopt inline" data-q="lg11" data-ok="">easier</span><span class="qopt inline" data-q="lg11">easy</span><span class="qopt inline" data-q="lg11">more easier</span><span class="qopt inline" data-q="lg11">more ease</span></div>
-<div class="crow" data-qn="39"><span class="qno">19</span> A: I think English is <b>___</b> math. B: I agree. I like them both the same, too.<span class="qopt inline" data-q="lg13">more interesting</span><span class="qopt inline" data-q="lg13">more interesting than</span><span class="qopt inline" data-q="lg13">as interesting</span><span class="qopt inline" data-q="lg13" data-ok="">as interesting as</span></div>
-    <div class="crow" data-qn="40"><span class="qno">20</span> A: There are a lot of people in this classroom today. Usually, there are not so many people. B: Yeah, it’s <b>___</b> other classes because of the guest speaker.<span class="qopt inline" data-q="lg14">as crowds</span><span class="qopt inline" data-q="lg14">as crowded as</span><span class="qopt inline" data-q="lg14">more crowds than</span><span class="qopt inline" data-q="lg14" data-ok="">more crowded than</span></div>
+<div class="crow" data-qn="39"><span class="qno">19</span> A: I think English is <b>___</b> math. B: I agree. I like them both the same, too.<br class="lcDong"><span class="qopt inline" data-q="lg13">more interesting</span><span class="qopt inline" data-q="lg13">more interesting than</span><span class="qopt inline" data-q="lg13">as interesting</span><span class="qopt inline" data-q="lg13" data-ok="">as interesting as</span></div>
+    <div class="crow" data-qn="40"><span class="qno">20</span> A: There are a lot of people in this classroom today. Usually, there are not so many people. B: Yeah, it’s <b>___</b> other classes because of the guest speaker.<br class="lcDong"><span class="qopt inline" data-q="lg14">as crowds</span><span class="qopt inline" data-q="lg14">as crowded as</span><span class="qopt inline" data-q="lg14">more crowds than</span><span class="qopt inline" data-q="lg14" data-ok="">more crowded than</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -448,18 +455,18 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
   <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="125" data-dt-a="15.16" data-dt-b="17.96"><span class="dictDau"><span class="qno">21</span><audio controls preload="none" src="audio/assess-test7.mp3#t=15.16,17.96"></audio></span>Humans have grown <input class="gap" data-a="crops" placeholder="1 word"> for thousands of years.</div>
-    <div class="crow dictRow" data-qn="126" data-dt-a="19.16" data-dt-b="27.90"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/assess-test7.mp3#t=19.16,27.90"></audio></span>For almost all that time, we’ve done intensive farming; in other words, we try to make farms <input class="gap" data-a="efficient" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="125" data-dt-a="14.35" data-dt-b="19.19"><span class="dictDau"><span class="qno">21</span><audio controls preload="none" src="audio/assess-test7.mp3#t=14.35,19.19"></audio></span>Humans have grown <input class="gap" data-a="crops" placeholder="1 word"> for thousands of years.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="19.20" data-dt-b="27.45"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/assess-test7.mp3#t=19.20,27.45"></audio></span>For almost all that time, we’ve done intensive farming; in other words, we try to make farms <input class="gap" data-a="efficient" placeholder="1 word">.</div>
     <div class="crow dictRow" data-qn="127" data-dt-a="104.30" data-dt-b="111.20"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/assess-test7.mp3#t=104.30,111.20"></audio></span>But you used chemicals—great for you, but not always great for the <input class="gap" data-a="environment" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="128" data-dt-a="141.16" data-dt-b="144.12"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/assess-test7.mp3#t=141.16,144.12"></audio></span>Their focus is not on <input class="gap" data-a="money" placeholder="1 word">, though many organic farms make more money than traditional, intensive farmers.</div>
-    <div class="crow dictRow" data-qn="129" data-dt-a="110.86" data-dt-b="113.78"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/assess-test7.mp3#t=110.86,113.78"></audio></span>Only focusing on <input class="gap" data-a="efficiency" placeholder="1 word"> can be a problem.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="140.97" data-dt-b="149.27"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/assess-test7.mp3#t=140.97,149.27"></audio></span>Their focus is not on <input class="gap" data-a="money" placeholder="1 word">, though many organic farms make more money than traditional, intensive farmers.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="110.83" data-dt-b="114.95"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/assess-test7.mp3#t=110.83,114.95"></audio></span>Only focusing on <input class="gap" data-a="efficiency" placeholder="1 word"> can be a problem.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
   <h2>Bài tập về nhà 📚</h2>
-<div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🎧 Dictation Round 1 (5 câu, cuối bài) · 🗣 nói lại lời khuyên của em</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Học từ vựng bài mới</div></div>
+<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 1 (5 câu, cuối bài)</div><div class="btvnNut nv nvBat"><b class="nvSo">2</b>🗣 Nói lại lời khuyên của em</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -1051,7 +1058,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

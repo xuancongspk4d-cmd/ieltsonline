@@ -146,17 +146,19 @@ function linkGhiDanh(ma) {
 function tinMauC2(ma) {
   var L = linkGhiDanh(ma);
   return [
-    'Chào chị ơi, con mình đang học lớp tiếng Anh này, thấy hay nên gửi chị tham khảo 😊',
+    /* ==VA-GDDHTIN-12-12== khoá Tổng Quát (ChatGPT soi 12/12: bản cũ giới thiệu nhầm thành lớp phát âm) */
+    'Chào chị ơi, con mình đang học lớp tiếng Anh của thầy Công, thấy hay nên gửi chị tham khảo 😊',
     '',
-    '🌟 Thầy Công · Luyện Phát Âm & Tiếng Anh cho học sinh lớp 6–12',
-    '• Lớp nhỏ, thầy đưa camera sát miệng cho các con nhìn khẩu hình rồi sửa trực tiếp từng bạn',
-    '• Học qua trò chơi nên các con rất thích, không sợ nói sai',
+    '🌟 Thầy Công · Tiếng Anh Tổng Quát cho học sinh lớp 6–12 · học qua Zoom',
+    '• Kiểm tra trình độ miễn phí, thầy xếp lớp theo đúng trình độ của con',
+    '• Lớp nhỏ, con được nói nhiều và được thầy sửa trực tiếp, cả phát âm',
+    '• Học qua trò chơi nên các con mạnh dạn nói, không sợ sai',
     '• Có slide riêng trên điện thoại, con làm bài ngay trong buổi học',
     '• Bài tập về nhà được thầy nhận xét riêng cho từng bạn',
     '',
     'Thầy Công có 15 năm giảng dạy, từng là giảng viên Viện ISB – ĐH Kinh tế TP.HCM, IELTS 8.0 (Speaking 8.0).',
     '',
-    '🎁 Chị đăng ký qua link này thì được giảm 200.000đ vào đợt đóng học phí đầu tiên nhé:',
+    '🎁 Chị đăng ký qua link này thì được giảm 200.000đ vào đợt đóng học phí đầu tiên nhé (con học 2 buổi rồi gia đình mới đóng học phí):',
     '👉 ' + L,
     '👉 Thông tin lớp: thaycong.com'
   ].join('\n');
@@ -174,7 +176,8 @@ function chuTienDo(n) {
    nên nó phải hiện ngay cả khi n = 0. */
 function chuTiepTheo(n) {
   n = Math.floor(Number(n)); if (!(n >= 0)) n = 0;
-  return 'Bạn tiếp theo (bạn thứ ' + (n + 1) + ') được giảm <b>' +
+  /* ==VA-GDDHTIN-12-12== nói rõ AI được giảm — câu cũ đọc như bạn mới được giảm theo bậc */
+  return 'Khi bạn tiếp theo (bạn thứ ' + (n + 1) + ') học đủ 2 buổi và đóng học phí đợt đầu, gia đình mình được giảm <b>' +
          UuDai.dinhDangTien(UuDai.mucGiamBanTiepTheo(n)) + '</b>.';
 }
 
@@ -408,4 +411,4 @@ function demSoBan(ma, fetchFn) {
   }, false);
 })();
 </script>
-<script src="/bot-ph.js?v=62944d65" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body></html>
+<script src="/bot-ph.js?v=e9881650" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body></html>

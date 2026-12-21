@@ -178,6 +178,17 @@ label{display:block;font-weight:600;margin-bottom:8px;color:var(--muc)}
 #ma{--o6:calc(1ch + 24px);display:block;width:calc(6 * var(--o6));font:800 28px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:24px;text-transform:uppercase;
   padding:14px 0 14px 12px;border:0;border-radius:4px;color:var(--muc);caret-color:var(--ngoc);outline:none;
   background:linear-gradient(90deg,#fff calc(100% - 6px),transparent calc(100% - 6px)) 0 0/var(--o6) 100% repeat-x;filter:drop-shadow(0 0 1px #9fb0c8)}
+/* ==VA-GVHSDT-10-12== (Gemini lần 10 #12, #15) điện thoại hẹp */
+#ma{width:calc(6 * var(--o6) + 12px);clip-path:inset(-3px 12px -3px -3px)}   /* 12px lề trái của chữ nằm TRONG bề rộng → gõ ký tự thứ 6 không còn đẩy lệch cả hàng */
+body .dai button{flex-basis:40px;min-height:40px;height:40px}
+body .loa{min-height:44px}   /* VA-GVHSDT2: thêm «body» để thắng luật gốc đặt sau */
+body:has(#hop:not([hidden])) #ttNut,body:has(#hop:not([hidden])) #ttHint,body:has(#hop:not([hidden])) #ttO{display:none!important}
+.hang{flex-wrap:wrap}.hang button{min-width:140px}
+.dauc{gap:8px;flex-wrap:wrap}
+@media (max-width:400px){
+  .giay{padding:16px 12px 16px 28px;background-image:linear-gradient(90deg,transparent 16px,var(--le) 16px,var(--le) 17.5px,transparent 17.5px),repeating-linear-gradient(0deg,transparent 0 23px,#e4ebf5 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#f1f5fa 23px 24px)}
+  #ma{font-size:24px;letter-spacing:18px;--o6:calc(1ch + 18px);padding-left:9px;width:calc(6 * var(--o6) + 9px);clip-path:inset(-3px 9px -3px -3px)}
+}
 #ma:focus{filter:drop-shadow(0 0 1.5px var(--ngoc)) drop-shadow(0 0 1px var(--ngoc))}
 .nho{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:400;font-size:15px;color:var(--mo)}
 .nho input{width:20px;height:20px;margin-top:2px;accent-color:var(--ngoc)}
@@ -233,7 +244,8 @@ audio{width:100%;margin:6px 0 12px}
 .giai ul{margin:6px 0 0;padding-left:18px}
 .hop{position:fixed;inset:0;background:rgba(15,27,52,.5);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:30}
 .hop .the{max-width:440px;width:100%;margin:0 0 env(safe-area-inset-bottom)}
-@media (min-width:600px){.hop{align-items:center}}
+.hop{overflow-y:auto;align-items:flex-start}.hop .the{margin:auto 0 env(safe-area-inset-bottom)}   /* ==VA-GVHSHOP-10-12== thẻ ngữ pháp cao hơn màn → cuộn được, nút Đóng không bị khuất (Claude thử 10/12, màn cao 495px kẹt) */
+@media (min-width:600px){.hop .the{margin:auto 0}}.hop{overscroll-behavior:contain}   /* VA-GVHSLO #8: căn giữa bằng margin auto — tràn thì vẫn cuộn lên đầu được */
 .hang{display:flex;gap:10px;margin-top:14px}.hang button{flex:1}
 /* ==VA-GVPTDEDAY-08-12== thầy 08/12 «bấm Tiếp còn không được»: chân trang đè thanh nút — thanh nút + hộp hỏi luôn nằm trên */
 .chan-bq{position:relative;z-index:1}
@@ -304,7 +316,8 @@ audio{width:100%;margin:6px 0 12px}
   function dsHien() { return CHI || DS.map(function (x, k) { return k; }); }
   function viTri() { var d = dsHien(), p = d.indexOf(I); return p < 0 ? 0 : p; }
 
-  function hien(id) { ['mVao', 'mChao', 'mLam', 'mKq'].forEach(function (k) { $(k).hidden = k !== id; }); $('dieu').hidden = id !== 'mLam'; }
+  function hien(id) { if (id !== 'mLam' && $('hop')) { $('hop').hidden = true; $('hop').__l = ($('hop').__l || 0) + 1; }   /* VA-GVHSLO #6: nộp xong / về màn khác thì đóng hộp hỏi cũ */
+    ['mVao', 'mChao', 'mLam', 'mKq'].forEach(function (k) { $(k).hidden = k !== id; }); $('dieu').hidden = id !== 'mLam'; }
   function bao(o, chu, loai) { $(o).innerHTML = chu ? '<div class="bao ' + (loai || 'loi') + '">' + G.esc(chu) + '</div>' : ''; }
   /* VA-GVPTSOI5SUA-08-12 (ChatGPT): khoá nháp KHÔNG chứa mã em — máy dùng chung không để lộ mã trong bộ nhớ trình duyệt. Nháp cũ (khoá có mã) được chuyển sang rồi xoá. */
   function bamMa(m) { var h = 5381; for (var i = 0; i < m.length; i++) h = ((h * 33) ^ m.charCodeAt(i)) >>> 0; return h.toString(36); }
@@ -314,6 +327,26 @@ audio{width:100%;margin:6px 0 12px}
     return k;
   }
   function luuNhap() { G.luu(khoaNhap(), { tl: TL, i: I, khoa_nop: KHOA_NOP, pb: BAI && BAI.phien_ban, chi: CHI }); }
+  /* ==VA-GVHSTAB-10-12== (Gemini lần 10 #7) bài mở ở HAI tab: tab kia lưu nháp → tab này nhận đáp án + khoá nộp mới nhất (khỏi ghi đè nhau,
+     khỏi nộp thành 2 lượt); tab kia đã nộp xong (nháp bị xoá) → tab này báo và không cho nộp thêm từ bản cũ. */
+  window.addEventListener('storage', function (e) {
+    try {
+      if (!MA || !BAI || e.key !== khoaNhap() || $('mLam').hidden || window.__nopTabKhac) return;
+      if (e.newValue == null) {
+        window.__nopTabKhac = true; if ($('dongHoGio')) $('dongHoGio').hidden = true; /* VA-GVHSSOI3-10-12 */ clearInterval(NHIP_GIO); NHIP_GIO = 0; HET_GIO = 0; GUI = null; $('nop').disabled = true;   /* VA-GVHSTAB2: tab kia đã nộp → tắt đồng hồ, khoá nộp ở tab này */
+        hopHoi('Bài này vừa được <b>nộp ở một tab khác</b>. Em tải lại trang để xem kết quả nhé.', [{ chu: 'Tải lại trang', gt: true, lop: 'chinh' }]).then(function () { location.reload(); });
+        return;
+      }
+      if (DANG_NOP) return;
+      var nh = JSON.parse(e.newValue);
+      if (!nh || nh.pb !== BAI.phien_ban) return;
+      if (GUI) return;   /* VA-GVHSTAB2: tab này đang chờ gửi lại → giữ nguyên lượt đang gửi */
+      TL = nh.tl || {}; if (nh.khoa_nop) KHOA_NOP = nh.khoa_nop; CHI = Array.isArray(nh.chi) && nh.chi.length ? nh.chi.filter(function (k) { return k < DS.length; }) : null; if (CHI && !CHI.length) CHI = null;
+      if (dsHien().indexOf(I) < 0) I = dsHien()[0] || 0;
+      ve();
+      bao('baoChung', 'Bài đang mở ở một tab khác — trang này đã lấy câu trả lời mới nhất. Em nên làm ở MỘT tab thôi nhé.', 'tin');
+    } catch (er) {}
+  });
   /* ==VA-GVPTTHENP-09-12== thầy 09/12 «làm thẻ ngữ pháp»: câu phần Ngữ pháp của BÀI LUYỆN (không phải đề kiểm tra) có nút «📘 Xem lại ngữ pháp» → thẻ giảng
      của đúng Unit (site/on-truong-np.json — 170 thẻ trang Ôn trường, khoá «lớp|unit»). Lần đầu em tới câu ngữ pháp của bài: thẻ tự mở MỘT lần (nhớ theo máy · bài).
      Không có thẻ / tải hỏng → không nút (bài làm như cũ). */
@@ -326,7 +359,7 @@ audio{width:100%;margin:6px 0 12px}
   }
   function coTheNP(x) {
     if (!BAI || BAI.loai === 'de' || x.nhom !== 'np' || !theKhoa()) return false;
-    if (THE_NP === null) { napTheNP().then(function () { if (THE_NP[theKhoa()] && !$('mLam').hidden) ve(); }); return false; }   /* tải xong mới vẽ nút */
+    if (THE_NP === null) { napTheNP().then(function () { if (THE_NP[theKhoa()] && !$('mLam').hidden && DS[I] && DS[I].nhom === 'np') ve(); }); return false; }   /* tải xong mới vẽ nút */
     return !!THE_NP[theKhoa()];
   }
   function htmlTheNP(t, lop) {
@@ -342,11 +375,11 @@ audio{width:100%;margin:6px 0 12px}
   }
   function moTheNP() {
     return napTheNP().then(function () { var k = theKhoa(), t = THE_NP[k]; if (!t) return;
-      return hopHoi(htmlTheNP(t, +k.split('|')[0]), [{ chu: 'Đóng · làm tiếp', gt: true, lop: 'chinh' }]); });
+      return hopHoi(htmlTheNP(t, +k.split('|')[0]), [{ chu: 'Đóng · làm tiếp', gt: true, lop: 'chinh', dongNgoai: true }]); });
   }
   function tuMoTheNP() {
     var k = 'gvpt_thenp_' + MAG; if (G.doc(k)) return; G.luu(k, 1);
-    setTimeout(function () { if (!$('mLam').hidden) moTheNP(); }, 50);
+    setTimeout(function () { if (!$('mLam').hidden && $('hop').hidden && !window.__nopTabKhac) moTheNP(); }, 50);
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-thenp]'); if (b) { e.preventDefault(); moTheNP(); } });
   window.__gvptTheNP = { theKhoa: theKhoa, coTheNP: coTheNP, moTheNP: moTheNP };
@@ -356,7 +389,14 @@ audio{width:100%;margin:6px 0 12px}
       $('hopChu').innerHTML = chu; $('hopNut').innerHTML = '';
       nut.forEach(function (n) { var b = document.createElement('button'); b.className = n.lop || 'phu'; b.textContent = n.chu;
         b.onclick = function () { $('hop').hidden = true; ok(n.gt); }; $('hopNut').appendChild(b); });
-      $('hop').hidden = false;
+      $('hop').__l = ($('hop').__l || 0) + 1; $('hop').hidden = false;
+      var dong1 = (nut.length === 1 && nut[0].dongNgoai) ? nut[0].gt : undefined;   /* VA-GVHSHOP: hộp một nút (thẻ ngữ pháp) đóng được bằng Esc / chạm nền tối */
+      if (dong1 !== undefined) {
+        var luotHop = $('hop').__l = ($('hop').__l || 0) + 1;
+        var thoat = function (e) { if ($('hop').__l !== luotHop || $('hop').hidden) { document.removeEventListener('keydown', thoat); $('hop').removeEventListener('click', thoat); return; } if (e.type === 'keydown' ? e.key === 'Escape' : e.target === $('hop')) { $('hop').hidden = true; document.removeEventListener('keydown', thoat); $('hop').removeEventListener('click', thoat); ok(dong1); } };
+        document.addEventListener('keydown', thoat); $('hop').addEventListener('click', thoat);
+      }
+      $('hop').scrollTop = 0;
     });
   }
 
@@ -389,14 +429,16 @@ audio{width:100%;margin:6px 0 12px}
                      : r.ly_do === 'SAI_MA' ? 'Mã chưa đúng. Kiểm tra lại phiếu (chữ O và số 0 không có trong mã).' : 'Không vào được bài.');
         G.luu('gvpt_nho_' + MAG, null); return false;
       }
-      MA = ma; PHIEN = r.phien;
+      MA = ma; PHIEN = r.phien; if (r.dong) BAI.dong = true;
       G.luu('gvpt_nho_' + MAG, $('nho').checked ? ma : null);
       $('tenEm').textContent = r.ten; TEN_EM = r.ten;
       var nh = G.doc(khoaNhap());
       $('chaoTin').textContent = r.dong ? 'Bài đã đóng — em chỉ xem lại được kết quả.'
+        : r.so_lan && hetLuot(r.so_lan) ? 'Em đã nộp ' + (BAI.loai === 'de' ? 'đề này' : 'đủ số lần cho phép') + ' — bấm «Xem kết quả các lần trước» bên dưới.'   /* VA-GVTUYCHINH2-10-12 (Gemini soi lần 1): hết lượt xét TRƯỚC nháp dở */
         : (nh && nh.pb === BAI.phien_ban && Object.keys(nh.tl || {}).length ? 'Em có bài đang làm dở (' + Object.keys(nh.tl).filter(function (k) { return k.indexOf('#') < 0 && nh.tl[k]; }).length + ' câu đã làm) — bấm Bắt đầu để làm tiếp.'
-        : (r.so_lan ? 'Em đã nộp ' + r.so_lan + ' lần. Có thể làm lại.' : BAI.ds_cau.length + ' câu. Làm từng câu, bấm «Câu tiếp ›» hoặc vuốt sang trái. Tới câu cuối sẽ có nút «Nộp bài».'));
-      $('batDau').hidden = !!r.dong;
+        : (r.so_lan && hetLuot(r.so_lan) ? 'Em đã nộp ' + (BAI.loai === 'de' ? 'đề này' : 'đủ số lần cho phép') + ' — bấm «Xem kết quả các lần trước» bên dưới.' :   /* VA-GVTUYCHINH-10-12 */
+           r.so_lan ? 'Em đã nộp ' + r.so_lan + ' lần. Có thể làm lại' + (toiDa() > 0 ? ' — còn ' + (toiDa() - r.so_lan) + ' lần.' : '.')   /* VA-GVCONLAN-10-12 */ : BAI.ds_cau.length + ' câu. Làm từng câu, bấm «Câu tiếp ›» hoặc vuốt sang trái. Tới câu cuối sẽ có nút «Nộp bài».'));
+      $('batDau').hidden = !!r.dong || hetLuot(r.so_lan);   /* VA-GVTUYCHINH-10-12 */
       $('xemCu').hidden = !r.so_lan;
       hien('mChao');
       return true;
@@ -405,10 +447,14 @@ audio{width:100%;margin:6px 0 12px}
 
   $('khongPhai').onclick = function () { G.luu('gvpt_nho_' + MAG, null); PHIEN = null; MA = ''; ND = null; DS = []; TL = {};   /* VA-GVPT3YTSOI-08-12: bỏ thứ tự đã xáo của em trước */ $('ma').value = ''; $('nho').checked = false; hien('mVao'); };
   $('xemCu').onclick = function () {
+    var nut = $('xemCu'); if (nut.disabled) return; nut.disabled = true; $('khongPhai').disabled = true; $('batDau').disabled = true; bao('baoChung', ''); var ph = PHIEN;
+    var mo = function () { nut.disabled = false; $('khongPhai').disabled = false; $('batDau').disabled = false; };   /* VA-GVHSLO2: khoá nút lúc tải, báo lỗi mạng */
     G.rpc('gp_ket_qua', { p_phien: PHIEN }, false).then(function (r) {
-      if (!r.ok) { bao('baoChung', 'Phiên đã hết hạn — gõ lại mã nhé.'); hien('mVao'); return; }
-      taiNd().then(function () { var l = r.luot[r.luot.length - 1]; veKetQua(l, r.giai, r.loi_giai_mo, r.luot); });
-    });
+      if (!r.ok) { nut.disabled = false; bao('baoChung', 'Phiên đã hết hạn — gõ lại mã nhé.'); hien('mVao'); return; }
+      if (!r.luot || !r.luot.length) { nut.disabled = false; bao('baoChung', 'Em chưa có lần nộp nào.', 'tin'); return; }
+      return taiNd().then(function () { mo(); if (PHIEN !== ph) return; if (r.dong) BAI.dong = true;   /* VA-GVTUYCHINH2-10-12 (Gemini soi lần 1) */
+        var l = r.luot[r.luot.length - 1]; veKetQua(l, r.giai, r.loi_giai_mo, r.luot); });
+    }).then(function () { mo(); }).catch(function (e) { mo(); bao('baoChung', (e && e.message) || 'Chưa tải được — thử lại nhé.'); });
   };
   /* VA-GVPT3YT-08-12 ③ đề kiểm tra: mỗi em một thứ tự. Chỉ đổi CHỖ HIỆN — máy chủ chấm theo mã câu / mã lựa chọn nên không lệch điểm.
      Xáo trong từng khối liền nhau cùng phần + cùng bài đọc/nghe (câu bài đọc vẫn đi cùng bài). Hạt giống cố định → tải lại vẫn y thứ tự. */
@@ -434,25 +480,27 @@ audio{width:100%;margin:6px 0 12px}
       if (nd.phien_ban !== BAI.phien_ban) {
         /* kho đã cập nhật sau lúc giao: chấm vẫn theo bản đã giao trên máy chủ; câu nào còn có trong file mới thì vẫn hiện */
       }
-      ND = nd;
       var tat = G.phang(nd), theoMa = {};
       tat.forEach(function (x) { theoMa[x.c.id] = x; });
       DS = BAI.ds_cau.map(function (m) { return theoMa[m]; }).filter(Boolean);
-      if (BAI.loai === 'de' && MA && DS.length === BAI.ds_cau.length) DS = xaoDe(DS, MA + '|' + MAG);   /* ==VA-GVPT3YT-08-12== ③ */
+      if (coXao() && MA && DS.length === BAI.ds_cau.length) DS = xaoDe(DS, MA + '|' + MAG);   /* VA-GVTUYCHINH-10-12 */   /* ==VA-GVPT3YT-08-12== ③ */
       /* VA-GVPTSOI5SUA-08-12 (ChatGPT): kho đã đổi làm mất câu của bài đã giao → không cho làm (đề hiện ra sẽ lệch đề máy chấm) */
-      if (DS.length !== BAI.ds_cau.length) { DS = []; throw new Error('Bài này vừa được cập nhật nên thiếu ' + (BAI.ds_cau.length - DS.length || 'một số') + ' câu. Em báo thầy/cô giao lại bài nhé — bài em đã làm (nếu có) vẫn còn trên máy.'); }
+      if (DS.length !== BAI.ds_cau.length) { var thieu = BAI.ds_cau.length - DS.length; DS = []; throw new Error('Bài này vừa được cập nhật nên thiếu ' + thieu + ' câu. Em báo thầy/cô giao lại bài nhé.'); }
+      ND = nd;   /* VA-GVHSLO #9: gán sau khi đã đủ câu — thiếu câu thì lần bấm sau tải lại, không sập */
       return nd;
     });
   }
 
+  function khoaChao(k) { ['batDau', 'xemCu', 'khongPhai'].forEach(function (id) { $(id).disabled = k; }); }
   $('batDau').onclick = function () {
-    taiNd().then(function () {
+    if ($('batDau').disabled) return; khoaChao(true); bao('baoChung', ''); var ph = PHIEN;
+    taiNd().then(function () { khoaChao(false); if (PHIEN !== ph || !PHIEN) return;
       var nh = G.doc(khoaNhap());
       if (nh && nh.pb === BAI.phien_ban) { TL = nh.tl || {}; I = Math.min(nh.i || 0, DS.length - 1); KHOA_NOP = nh.khoa_nop || null; CHI = Array.isArray(nh.chi) && nh.chi.length ? nh.chi.filter(function (k) { return k < DS.length; }) : null; }
       else { TL = {}; I = 0; KHOA_NOP = null; CHI = null; }
       if (!KHOA_NOP) KHOA_NOP = G.uuid();
       luuNhap(); hien('mLam'); ve(); batGio();   /* VA-GVPTGIO-09-12 */
-    }, function (e) { bao('baoChung', e.message); });
+    }, function (e) { khoaChao(false); bao('baoChung', e.message); });
   };
 
   /* ==VA-GVPTMATMANG-08-12== Antigravity 08/12: mất mạng giữa chừng em hoảng tắt trang → dải báo rõ, bài vẫn lưu trên máy */
@@ -470,25 +518,26 @@ audio{width:100%;margin:6px 0 12px}
     return ra.length === c.manh.length ? ra : [];
   }
   function daLam(x) { var v = TL[x.c.id]; return v != null && v !== ''; }
-  function veDai() {
+  function veDai(khongCuon) {
     var d = $('dai'), h = '';
     dsHien().forEach(function (k) { var x = DS[k]; h += '<button type="button" data-di="' + k + '" class="' + (daLam(x) ? 'xong' : '') + (k === I ? ' nay' : '') + '" aria-label="Câu ' + (k + 1) + (daLam(x) ? ', đã làm' : '') + '">' + (k + 1) + '</button>'; });
     d.innerHTML = h;
-    var nay = d.querySelector('.nay'); if (nay && nay.scrollIntoView) try { nay.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    var nay = d.querySelector('.nay'); if (!khongCuon && nay && nay.scrollIntoView) try { nay.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
   }
   function soDaLam() { return dsHien().filter(function (k) { var v = TL[DS[k].c.id]; return v != null && v !== ''; }).length; }
 
-  function ve() {
+  function ve(chiKhung) {   /* VA-GVHSAUDIO-10-12: chiKhung = chỉ vẽ lại thanh số câu/nút, không đụng câu đang hiện */
     var x = DS[I], c = x.c, h = '';
     var dh = dsHien(), vt = viTri(), cuoi = vt === dh.length - 1;
     $('soCau').textContent = CHI ? 'Câu sai ' + (vt + 1) + ' / ' + dh.length + ' · câu ' + (I + 1) : 'Câu ' + (I + 1) + ' / ' + DS.length;
-    $('tienI').textContent = CHI ? 'Đã sửa ' + soDaLam() + '/' + dsHien().length + ' câu' : 'Đã làm ' + soDaLam();
-    veDai();
+    $('tienI').textContent = CHI ? 'Đã sửa ' + soDaLam() + '/' + dsHien().length + ' câu' : 'Đã làm ' + soDaLam() + '/' + dh.length + ' câu';
+    veDai(chiKhung);
     $('truoc').disabled = vt === 0; $('sau').disabled = cuoi;
-    var moNop = soDaLam() === dh.length || cuoi;   /* ==VA-GVPTNOPXA-08-12== Nộp chỉ hiện khi đã làm hết hoặc đang ở câu cuối */
+    var moNop = !!GUI || !!window.__daHetGio || soDaLam() === dh.length || cuoi;   /* VA-GVHSLO #3: đang chờ gửi lại thì luôn hiện nút Gửi lại */   /* ==VA-GVPTNOPXA-08-12== Nộp chỉ hiện khi đã làm hết hoặc đang ở câu cuối */
     $('nop').hidden = !moNop; $('dieu').classList.toggle('chuaNop', !moNop);
     $('sau').textContent = moNop ? '›' : 'Câu tiếp ›';
     if (!DANG_NOP) $('nop').textContent = GUI ? 'Gửi lại' : CHI ? 'Nộp lại cả bài' : 'Nộp bài';
+    if (chiKhung) return;
     h += '<div class="nhom">' + G.esc(G.TEN_NHOM[x.nhom] || '') + '</div>';
     if (coTheNP(x)) { h += '<button class="loa" data-thenp="1">📘 Xem lại ' + (theKhoa().split('|')[0] <= 2 ? 'mẫu câu' : 'ngữ pháp') + '</button>'; tuMoTheNP(); }   /* VA-GVPTTHENP-09-12 */
     if (x.ctx && x.ctx.doan) h += '<div class="doan"><b>' + G.esc(x.ctx.ten) + '</b><br>' + G.htmlAnToan(x.ctx.doan) + '</div>';
@@ -505,7 +554,8 @@ audio{width:100%;margin:6px 0 12px}
       if (c.hd) h += '<div class="hd">' + G.esc(c.hd) + '</div>';   /* ==VA-GVPTHD-08-12== hướng dẫn trước, câu sau */
       h += '<div class="cau">' + G.htmlAnToan(c.cau) + '</div>';
       if (c.nghe_de) h += c.nghe_de.map(function (w) { return '<button class="loa" data-doc="' + G.esc(w) + '">🔊 ' + G.esc(w) + '</button>'; }).join('');
-      if (c.nghe) h += '<div>' + c.nghe.map(function (w) { return '<button class="loa" data-doc="' + G.esc(w) + '">🔊 ' + G.esc(w) + '</button>'; }).join('') + '</div>';
+      if (c.nghe) h += '<div>' + (c.lc ? c.lc.map(function (l) { return l.t; }).filter(function (t) { return c.nghe.indexOf(t) >= 0; }).concat(c.nghe.filter(function (t) { return !c.lc.some(function (l) { return l.t === t; }); })) : c.nghe).map(   /* ==VA-GVHSLO-10-12== (Gemini lần 10 #1): nút loa theo thứ tự A–D, không lộ đáp án ở nút đầu */
+        function (w) { return '<button class="loa" data-doc="' + G.esc(w) + '">🔊 ' + G.esc(w) + '</button>'; }).join('') + '</div>';
       h += '<div class="lcs" role="group">' + c.lc.map(function (l) { return '<button class="lc' + (TL[c.id] === l.id ? ' chon' : '') + '" data-lc="' + l.id + '" aria-pressed="' + (TL[c.id] === l.id) + '"><span>' + G.htmlAnToan(l.t) + '</span></button>'; }).join('') + '</div>';
     }
     $('oCau').innerHTML = h;
@@ -514,16 +564,20 @@ audio{width:100%;margin:6px 0 12px}
   $('oCau').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.dataset.thenp) return;   /* VA-GVPTTHENP-09-12: nút thẻ do bộ nghe riêng lo */
     var c = DS[I].c;
-    if ((DANG_NOP || GUI) && !b.dataset.doc) { bao('baoChung', 'Bài đang chờ gửi — bấm «Gửi lại» trước, rồi mới sửa được.'); return; }
+    if ((DANG_NOP || GUI) && !b.dataset.doc) { bao('baoChung', 'Bài đang chờ gửi lên máy chủ — bấm «Gửi lại» để nộp xong lượt này nhé.'); return; }
     if (b.dataset.doc) { G.docTu(b.dataset.doc); return; }
-    if (b.dataset.lc) { TL[c.id] = b.dataset.lc; }
+    if (b.dataset.lc) {   /* ==VA-GVHSAUDIO-10-12== (Gemini lần 10 #10): chọn đáp án chỉ đổi lớp nút — KHÔNG vẽ lại cả câu (trước: file nghe dừng về 0:00, đoạn đọc cuộn lên đầu) */
+      TL[c.id] = b.dataset.lc;
+      Array.prototype.forEach.call(b.parentNode.querySelectorAll('.lc'), function (o) { var on = o === b; o.classList.toggle('chon', on); o.setAttribute('aria-pressed', String(on)); });
+      luuNhap(); ve(true); return;
+    }
     else if (b.dataset.lay || b.dataset.bo) {
       var ch = (TL[c.id + '#'] || []).slice();
       if (b.dataset.lay) ch.push(b.dataset.lay); else ch.splice(ch.indexOf(b.dataset.bo), 1);
       TL[c.id + '#'] = ch;
       TL[c.id] = ch.length === c.manh.length ? ch.map(function (mid) { return c.manh.filter(function (y) { return y.id === mid; })[0].t; }).join(' ') : '';
     } else return;
-    luuNhap(); ve();
+    luuNhap(); ve(true);
   });
   $('dai').addEventListener('click', function (e) { var b = e.target.closest('[data-di]'); if (!b) return; I = +b.dataset.di; luuNhap(); ve(); window.scrollTo(0, 0); });
   $('truoc').onclick = function () { var d = dsHien(), p = viTri(); if (p > 0) { I = d[p - 1]; luuNhap(); ve(); window.scrollTo(0, 0); } };
@@ -552,16 +606,17 @@ audio{width:100%;margin:6px 0 12px}
     return o;
   }
   function veGio() {
-    if ($('mLam').hidden || !HET_GIO) { clearInterval(NHIP_GIO); NHIP_GIO = 0; if ($('dongHoGio')) $('dongHoGio').hidden = true; return; }
+    if ($('mLam').hidden || !HET_GIO || window.__nopTabKhac) { clearInterval(NHIP_GIO); NHIP_GIO = 0; if ($('dongHoGio')) $('dongHoGio').hidden = true; return; }
     var con = Math.max(0, Math.round((HET_GIO - Date.now()) / 1000)), o = oGio();
     o.hidden = false; o.textContent = '⏱ Còn ' + Math.floor(con / 60) + ':' + ('0' + con % 60).slice(-2);
     o.style.background = con <= 60 ? '#fde2e1' : con <= 300 ? '#fff4d6' : '#eaf0f8';
-    if (con <= 0) { clearInterval(NHIP_GIO); NHIP_GIO = 0; HET_GIO = 0; o.textContent = '⏰ Hết giờ — bài đang tự nộp…'; if (!DANG_NOP) nop(); }
+    if (con <= 0) { clearInterval(NHIP_GIO); NHIP_GIO = 0; HET_GIO = 0; window.__daHetGio = true; o.textContent = '⏰ Hết giờ — bài đang tự nộp…'; if (!DANG_NOP) nop(); }
   }
   function batGio() {
+    window.__daHetGio = false; if ($('dongHoGio')) $('dongHoGio').hidden = true;   /* VA-GVHSLO2 */
     HET_GIO = 0;
     G.rpc('gp_bat_dau', { p_phien: PHIEN }, false).then(function (r) {
-      if (!r || !r.ok || !r.het_luc) return;
+      if (!r || !r.ok || !r.het_luc || window.__nopTabKhac || $('mLam').hidden) return;
       HET_GIO = Date.now() + (Date.parse(r.het_luc) - Date.parse(r.bay_gio));
       clearInterval(NHIP_GIO); NHIP_GIO = setInterval(veGio, 500); veGio();
     }, function () {});   /* máy chủ chưa có hàm (chưa chạy SQL 11) → làm bài như cũ, không đồng hồ */
@@ -573,13 +628,15 @@ audio{width:100%;margin:6px 0 12px}
     var con = dsHien().length - soDaLam();
     (con && !GUI ? hopHoi('Em còn <b>' + con + ' câu</b> chưa làm. Vẫn nộp bài?', [{ chu: 'Đến câu chưa làm', gt: 'den', lop: 'phu' }, { chu: 'Vẫn nộp', gt: true, lop: 'chinh' }]) : Promise.resolve(true))
       .then(function (ok) {
-        if (ok === 'den') { var k = dsHien().filter(function (j) { var v = TL[DS[j].c.id]; return v == null || v === ''; })[0]; if (k != null) { I = k; luuNhap(); ve(); window.scrollTo(0, 0); } return; }
-        if (ok) nop();
+        if (DANG_NOP) return; if (ok === 'den') { var k = dsHien().filter(function (j) { var v = TL[DS[j].c.id]; return v == null || v === ''; })[0]; if (k != null) { I = k; luuNhap(); ve(); window.scrollTo(0, 0); } return; }
+        if (ok && !DANG_NOP) nop();
       });
   };
 
   var GUI = null;   /* VA-GVPTSOI5SUA-08-12 (ChatGPT): bản đáp án đã gửi giữ nguyên tới khi biết kết quả — «Gửi lại» gửi ĐÚNG bản ấy với cùng khoá nộp */
   function nop() {
+    if (DANG_NOP || window.__nopTabKhac) return;   /* VA-GVHSSOI3-10-12 */
+    if (!$('hop').hidden) { $('hop').__l = ($('hop').__l || 0) + 1; $('hop').hidden = true; }
     DANG_NOP = true; $('nop').disabled = true; $('nop').textContent = 'Đang nộp…';
     if (!GUI) { GUI = {}; DS.forEach(function (x) { var v = TL[x.c.id]; if (v) GUI[x.c.id] = v; }); }
     var gui = GUI;
@@ -595,20 +652,33 @@ audio{width:100%;margin:6px 0 12px}
       if (r.ly_do === 'HET_PHIEN') {
         return hopHoi('Phiên làm bài đã hết hạn (quá 3 giờ). Bài làm của em <b>vẫn còn</b> — vào lại bằng đúng mã của em để nộp:<br><br><b style="font-size:22px;letter-spacing:4px">' + G.esc(MA) + '</b><br><span class="dich">Bài sẽ nộp dưới tên <b>' + G.esc(TEN_EM) + '</b>.</span>',   /* VA-GVPTSOI5SUA-08-12 (ChatGPT): không cho đổi mã ở bước này — đổi mã là nộp nháp của em này dưới tên em khác */
           [{ chu: 'Nộp lại', gt: true, lop: 'chinh' }]).then(function () {
+          DANG_NOP = true; $('nop').disabled = true;
+          var keGio = function () { DANG_NOP = false; $('nop').disabled = false; var dg = $('dongHoGio'); if (dg && window.__daHetGio) dg.textContent = '⏰ Hết giờ — chưa nộp được, bấm «Gửi lại»'; };
           return G.rpc('gp_vao', { p_ma_giao: MAG, p_ma: MA }, false).then(function (v) {
-            if (v.ok && (!TEN_EM || v.ten === TEN_EM)) { PHIEN = v.phien; nop(); } else bao('baoChung', 'Chưa vào lại được — bài vẫn được giữ trên máy, bấm «Nộp bài» để thử lại.');
-          }, function () { bao('baoChung', 'Chưa có mạng — bài vẫn được giữ trên máy, có mạng thì bấm «Nộp bài» lại.'); });
+            if (v.ok && (!TEN_EM || v.ten === TEN_EM)) { DANG_NOP = false; PHIEN = v.phien; nop(); } else { keGio(); bao('baoChung', 'Chưa vào lại được — bài vẫn được giữ trên máy, bấm «Gửi lại» để thử lại.'); ve(true); }
+          }, function () { keGio(); bao('baoChung', 'Chưa có mạng — bài vẫn được giữ trên máy, có mạng thì bấm «Gửi lại».'); ve(true); });
         });
       }
-      var tb = { NOP_NHANH: 'Em vừa nộp xong — chờ khoảng 20 giây rồi nộp lại nhé.', DA_DONG: 'Thầy/cô đã đóng bài này — không nộp thêm được.',
-                 DA_AN: 'Tên em đã được thầy/cô ẩn khỏi lớp.', BAI_KHONG_HOP_LE: 'Bài nộp không hợp lệ.' }[r.ly_do] || 'Chưa nộp được.';
+      var tb = { HET_LUOT: 'Em đã dùng hết số lần nộp của bài này — bấm «Xem kết quả» để xem điểm.', DE_DA_NOP: 'Em đã nộp đề này rồi.',   /* VA-GVTUYCHINH-10-12 */
+                 NOP_NHANH: 'Em vừa nộp xong — chờ khoảng 20 giây rồi nộp lại nhé.', DA_DONG: 'Thầy/cô đã đóng bài này — không nộp thêm được.',
+                 DA_AN: 'Tên em đã được thầy/cô ẩn khỏi lớp. Em báo lại thầy/cô nhé.', BAI_KHONG_HOP_LE: 'Bài nộp chưa hợp lệ — em tải lại trang rồi nộp lại, hoặc báo thầy/cô nhé.' }[r.ly_do] || 'Chưa nộp được — em thử bấm nộp lại hoặc báo thầy/cô nhé.';
+      ve(true); var dg2 = $('dongHoGio'); if (dg2 && window.__daHetGio) dg2.textContent = '⏰ Hết giờ — chưa nộp được, xem thông báo';
+      if (r.ly_do === 'HET_LUOT' || r.ly_do === 'DE_DA_NOP') {   /* VA-GVTUYCHINH2-10-12 (Gemini soi lần 1): hết lượt: bỏ nháp, dừng đồng hồ, mở thẳng kết quả */
+        G.luu(khoaNhap(), null); clearInterval(NHIP_GIO); NHIP_GIO = 0; HET_GIO = 0; if ($('dongHoGio')) $('dongHoGio').hidden = true;
+        hopHoi(G.esc(tb), [{ chu: 'Xem kết quả', gt: true, lop: 'chinh' }]).then(function () { hien('mChao'); $('batDau').hidden = true; $('xemCu').hidden = false; $('xemCu').click(); });
+        return;
+      }
       hopHoi(G.esc(tb), [{ chu: 'Đã hiểu', gt: true, lop: 'chinh' }]);
     }, function (e) {
-      DANG_NOP = false; $('nop').disabled = false; $('nop').textContent = 'Gửi lại';
+      DANG_NOP = false; $('nop').disabled = false; $('nop').textContent = 'Gửi lại'; ve(true); var dg = $('dongHoGio'); if (dg && window.__daHetGio) dg.textContent = '⏰ Hết giờ — chưa gửi được, bấm «Gửi lại» khi có mạng';   /* VA-GVHSLO #3 */
       hopHoi(G.esc(e.message) + '<br>Bài làm vẫn được giữ trên máy. Bấm <b>Gửi lại</b> khi có mạng — không bị tính thành 2 lần. Lúc chờ gửi lại, đáp án tạm khoá để gửi đúng bản em đã bấm nộp.', [{ chu: 'Đã hiểu', gt: true, lop: 'chinh' }]);
     });
   }
 
+  /* ==VA-GVTUYCHINH-10-12== tuỳ chỉnh của giáo viên (gp_xem_giao): số lần nộp · xáo · lúc hiện đáp án. Máy chủ cũ chưa có trường → theo loại bài như trước. */
+  function toiDa() { return BAI && BAI.so_lan_toi_da != null ? +BAI.so_lan_toi_da : (BAI && BAI.loai === 'de' ? 1 : 0); }
+  function hetLuot(n) { var t = toiDa(); return t > 0 && (+n || 0) >= t; }
+  function coXao() { return BAI && BAI.xao != null ? !!BAI.xao : !!(BAI && BAI.loai === 'de'); }
   function veKetQua(r, giai, mo, tatCa) {
     hien('mKq');
     var theoMa = {}; (r.chi_tiet || []).forEach(function (x) { theoMa[x.ma] = x; });
@@ -616,14 +686,15 @@ audio{width:100%;margin:6px 0 12px}
     /* VA-GVPTSOI5SUA-08-12: chỉ cho «Làm lại câu sai» khi mọi câu đúng còn đủ đáp án cũ để gửi lại */
     var duDapAn = DS.every(function (x) { var t = theoMa[x.c.id]; return !t || !t.dung || (t.chon != null && t.chon !== ''); });
     /* thầy chốt 08/12: ĐỀ KIỂM TRA trước khi mở lời giải → chỉ hiện điểm tổng, không đúng/sai từng câu, không làm lại */
-    var anDe = BAI.loai === 'de' && !mo;
+    var anDe = (BAI.loai === 'de' && !mo) || !Array.isArray(r.chi_tiet);   /* VA-GVTUYCHINH-10-12: máy chủ không trả đúng/sai từng câu (chưa tới lúc xem đáp án) → chỉ hiện điểm tổng */
     var soSai = duDapAn && !anDe ? sai.length : 0;
     var h = '<div class="giay kq-dau"><div>' + (r.lap_lai ? 'Bài đã được nộp trước đó' : 'Đã nộp' + (r.lan ? ' lần ' + r.lan : '')) + '</div>'
       + '<div class="kq-diem">' + r.diem + '<small> / ' + r.tong + '</small></div>'
       + (r.tre ? '<div class="bao loi">Nộp sau hạn</div>' : '')
-      + (mo ? '' : '<div class="bao tin">Lời giải sẽ mở sau hạn nộp' + (BAI.han ? ' (' + G.gioVN(BAI.han) + ')' : '') + '. Lúc ấy mở lại link này, gõ mã để xem.</div>')
+      + (mo ? '' : BAI.hien_dap_an === 'tay' ? '<div class="bao tin">Lời giải sẽ mở khi thầy/cô cho phép. Lúc ấy mở lại link này, gõ mã để xem.</div>' : '<div class="bao tin">Lời giải sẽ mở sau hạn nộp' + (BAI.han ? ' (' + G.gioVN(BAI.han) + ')' : '') + '. Lúc ấy mở lại link này, gõ mã để xem.</div>')
       + (tatCa && tatCa.length > 1 ? '<div class="dich" style="text-align:center">Các lần: ' + tatCa.map(function (l) { return l.diem + '/' + l.tong; }).join(' · ') + '</div>' : '')
-      + (BAI.dong || anDe ? '' : '<div class="hang">' + (soSai ? '<button class="chinh" id="lamLaiSai">Làm lại ' + soSai + ' câu sai</button>' : '')
+      + (BAI.dong || hetLuot((tatCa && tatCa.length) || r.lan || 1) || (BAI.loai === 'de' && BAI.so_lan_toi_da == null) ? '' : (toiDa() > 0 ? '<div class="dich" style="text-align:center">Em còn ' + (toiDa() - ((tatCa && tatCa.length) || r.lan || 1)) + ' lần nộp.</div>' : '') + '<div class="hang">'   /* VA-GVCONLAN-10-12: còn X lần */   /* VA-GVTUYCHINH-10-12 */
+      + '' + (soSai ? '<button class="chinh" id="lamLaiSai">Làm lại ' + soSai + ' câu sai</button>' : '')
         + '<button class="' + (soSai ? 'phu' : 'chinh') + '" id="lamLai">Làm lại cả bài</button></div>'
         + (soSai ? '<div class="dich" style="margin-top:8px">Làm lại câu sai: các câu đúng được giữ sẵn, em chỉ sửa ' + soSai + ' câu sai rồi nộp lại cả bài — máy chấm lại toàn bài, điểm lần đầu vẫn giữ.</div>' : '')) + '</div>'
       + (anDe ? '' : '<div class="the"><div class="loc"><button type="button" class="on" data-loc="tat" aria-pressed="true">Tất cả</button><button type="button" data-loc="sai" aria-pressed="false">Chỉ câu sai (' + (r.tong - r.diem) + ')</button></div>');
@@ -638,8 +709,8 @@ audio{width:100%;margin:6px 0 12px}
       if (g && !t.dung) {
         var dungChu = g.giai && g.giai.dung_chu;
         h += '<div class="giai">Đáp án: <b>' + G.htmlAnToan(dungChu) + '</b>'
-          + (g.giai.sai && t.chon && g.giai.sai[t.chon] ? '<br>Vì sao sai: ' + G.htmlAnToan(g.giai.sai[t.chon]) : '')
-          + (g.giai.buoc && g.giai.buoc.length ? '<ul>' + g.giai.buoc.map(function (s) { return '<li>' + G.htmlAnToan(s) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+          + (g.giai && g.giai.sai && t.chon && g.giai.sai[t.chon] ? '<br>Vì sao sai: ' + G.htmlAnToan(g.giai.sai[t.chon]) : '')
+          + (g.giai && g.giai.buoc && g.giai.buoc.length ? '<ul>' + g.giai.buoc.map(function (s) { return '<li>' + G.htmlAnToan(s) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
       }
       h += '</div>';
     });

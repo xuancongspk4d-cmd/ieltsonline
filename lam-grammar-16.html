@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="GIA16">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -226,7 +241,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="6" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 🔍 Spot the mistake · câu 1–6</div>
+<div class="phead"><span class="pso">Phần 2/5</span> · 🔍 Spot the mistake · câu —</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 💡 Rule · five place words</summary><div class="kick k-lav"><span class="dot"></span>💡 The rule · five place words</div>
   <h2>My bag is under the desk.</h2>
   <div class="vi">Câu hỏi để chọn: đồ vật ở BÊN TRONG, TRÊN MẶT, BÊN DƯỚI, BÊN CẠNH hay Ở GIỮA hai thứ?</div>
@@ -251,12 +266,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Look at the hint. Each sentence has ONE wrong word or is correct. Keep the things. Tap ONE wrong word, or tap ✓ No mistake. Each mistake is fixed by changing one word.</div>
   <div class="vi">Nhìn gợi ý. Mỗi câu có MỘT từ sai hoặc đúng sẵn. Giữ nguyên đồ vật. Chạm vào MỘT từ sai, hoặc bấm ✓ No mistake. Mỗi lỗi sửa bằng cách đổi một từ.</div>
   <div>
-    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">1</span> <i>(⬇ bên dưới)</i></div><span class="qopt inline" data-q="s1">The</span> <span class="qopt inline" data-q="s1">bag</span> <span class="qopt inline" data-q="s1">is</span> <span class="qopt inline" data-q="s1" data-ok="">in</span> <span class="qopt inline" data-q="s1">the</span> <span class="qopt inline" data-q="s1">desk.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
-    <div class="qitem" data-qn="23"><div class="qt"><span class="qno">2</span> <i>(⬆ trên)</i></div><span class="qopt inline" data-q="s2">The</span> <span class="qopt inline" data-q="s2">pen</span> <span class="qopt inline" data-q="s2">is</span> <span class="qopt inline" data-q="s2" data-ok="">under</span> <span class="qopt inline" data-q="s2">the</span> <span class="qopt inline" data-q="s2">book.</span> <span class="qopt inline" data-q="s2">✓ No mistake</span></div>
-    <div class="qitem" data-qn="24"><div class="qt"><span class="qno">3</span> <i>(🟫 ở giữa)</i></div><span class="qopt inline" data-q="s3">The</span> <span class="qopt inline" data-q="s3">lamp</span> <span class="qopt inline" data-q="s3">is</span> <span class="qopt inline" data-q="s3">between</span> <span class="qopt inline" data-q="s3">the</span> <span class="qopt inline" data-q="s3">bed</span> <span class="qopt inline" data-q="s3" data-ok="">or</span> <span class="qopt inline" data-q="s3">the</span> <span class="qopt inline" data-q="s3">desk.</span> <span class="qopt inline" data-q="s3">✓ No mistake</span></div>
-    <div class="qitem" data-qn="25"><div class="qt"><span class="qno">4</span> <i>(⬇ bên dưới)</i></div><span class="qopt inline" data-q="s4">My</span> <span class="qopt inline" data-q="s4">shoes</span> <span class="qopt inline" data-q="s4">are</span> <span class="qopt inline" data-q="s4">under</span> <span class="qopt inline" data-q="s4">the</span> <span class="qopt inline" data-q="s4">bed.</span> <span class="qopt inline" data-q="s4" data-ok="">✓ No mistake</span></div>
-    <div class="qitem" data-qn="26"><div class="qt"><span class="qno">5</span> <i>(↔ bên cạnh)</i></div><span class="qopt inline" data-q="s5">The</span> <span class="qopt inline" data-q="s5">cat</span> <span class="qopt inline" data-q="s5">is</span> <span class="qopt inline" data-q="s5">next</span> <span class="qopt inline" data-q="s5" data-ok="">of</span> <span class="qopt inline" data-q="s5">the</span> <span class="qopt inline" data-q="s5">door.</span> <span class="qopt inline" data-q="s5">✓ No mistake</span></div>
-    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">6</span> <i>(📦 bên trong)</i></div><span class="qopt inline" data-q="s6">The</span> <span class="qopt inline" data-q="s6">ruler</span> <span class="qopt inline" data-q="s6">is</span> <span class="qopt inline" data-q="s6" data-ok="">on</span> <span class="qopt inline" data-q="s6">my</span> <span class="qopt inline" data-q="s6">bag.</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
+    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">S1</span> <i>(⬇ bên dưới)</i></div><span class="qopt inline" data-q="s1">The</span> <span class="qopt inline" data-q="s1">bag</span> <span class="qopt inline" data-q="s1">is</span> <span class="qopt inline" data-q="s1" data-ok="">in</span> <span class="qopt inline" data-q="s1">the</span> <span class="qopt inline" data-q="s1">desk.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
+    <div class="qitem" data-qn="23"><div class="qt"><span class="qno">S2</span> <i>(⬆ trên)</i></div><span class="qopt inline" data-q="s2">The</span> <span class="qopt inline" data-q="s2">pen</span> <span class="qopt inline" data-q="s2">is</span> <span class="qopt inline" data-q="s2" data-ok="">under</span> <span class="qopt inline" data-q="s2">the</span> <span class="qopt inline" data-q="s2">book.</span> <span class="qopt inline" data-q="s2">✓ No mistake</span></div>
+    <div class="qitem" data-qn="24"><div class="qt"><span class="qno">S3</span> <i>(🟫 ở giữa)</i></div><span class="qopt inline" data-q="s3">The</span> <span class="qopt inline" data-q="s3">lamp</span> <span class="qopt inline" data-q="s3">is</span> <span class="qopt inline" data-q="s3">between</span> <span class="qopt inline" data-q="s3">the</span> <span class="qopt inline" data-q="s3">bed</span> <span class="qopt inline" data-q="s3" data-ok="">or</span> <span class="qopt inline" data-q="s3">the</span> <span class="qopt inline" data-q="s3">desk.</span> <span class="qopt inline" data-q="s3">✓ No mistake</span></div>
+    <div class="qitem" data-qn="25"><div class="qt"><span class="qno">S4</span> <i>(⬇ bên dưới)</i></div><span class="qopt inline" data-q="s4">My</span> <span class="qopt inline" data-q="s4">shoes</span> <span class="qopt inline" data-q="s4">are</span> <span class="qopt inline" data-q="s4">under</span> <span class="qopt inline" data-q="s4">the</span> <span class="qopt inline" data-q="s4">bed.</span> <span class="qopt inline" data-q="s4" data-ok="">✓ No mistake</span></div>
+    <div class="qitem" data-qn="26"><div class="qt"><span class="qno">S5</span> <i>(↔ bên cạnh)</i></div><span class="qopt inline" data-q="s5">The</span> <span class="qopt inline" data-q="s5">cat</span> <span class="qopt inline" data-q="s5">is</span> <span class="qopt inline" data-q="s5">next</span> <span class="qopt inline" data-q="s5" data-ok="">of</span> <span class="qopt inline" data-q="s5">the</span> <span class="qopt inline" data-q="s5">door.</span> <span class="qopt inline" data-q="s5">✓ No mistake</span></div>
+    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">S6</span> <i>(📦 bên trong)</i></div><span class="qopt inline" data-q="s6">The</span> <span class="qopt inline" data-q="s6">ruler</span> <span class="qopt inline" data-q="s6">is</span> <span class="qopt inline" data-q="s6" data-ok="">on</span> <span class="qopt inline" data-q="s6">my</span> <span class="qopt inline" data-q="s6">bag.</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -271,7 +286,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="grid twocol">
     <div class="qitem" data-qn="9"><div class="qt"><span class="qno">6</span>The ball is ___ the chair. <span class="vi">(⬇ bên dưới)</span></div><div class="qopt" data-q="p1">A · on</div><div class="qopt" data-q="p1" data-ok="">B · under</div><div class="qopt" data-q="p1">C · in</div></div>
     <div class="qitem" data-qn="10"><div class="qt"><span class="qno">7</span>My phone is ___ my bag. <span class="vi">(📦 bên trong)</span></div><div class="qopt" data-q="p2" data-ok="">A · in</div><div class="qopt" data-q="p2">B · on</div><div class="qopt" data-q="p2">C · between</div></div>
-    <div class="qitem" data-qn="11"><div class="qt"><span class="qno">8</span>The clock is ___ the wall. <span class="vi">(⬆ treo trên mặt tường)</span></div><div class="qopt" data-q="p3">A · in</div><div class="qopt" data-q="p3" data-ok="">B · on</div><div class="qopt" data-q="p3">C · under</div></div>
+    <div class="qitem" data-qn="11"><div class="qt"><span class="qno">8</span>The clock is ___ the wall. <span class="vi">(⬆ treo trên mặt tường)</span></div><div class="qopt" data-q="p3">A · in</div><div class="qopt" data-q="p3">B · under</div><div class="qopt" data-q="p3" data-ok="">C · on</div></div>
     <div class="qitem" data-qn="12"><div class="qt"><span class="qno">9</span>The lamp is ___ the bed and the desk. <span class="vi">(🟫 ở giữa)</span></div><div class="qopt" data-q="p4">A · next to</div><div class="qopt" data-q="p4" data-ok="">B · between</div><div class="qopt" data-q="p4">C · on</div></div>
     <div class="qitem" data-qn="13"><div class="qt"><span class="qno">10</span>The dog is ___ the sofa. <span class="vi">(↔ bên cạnh)</span></div><div class="qopt" data-q="p5" data-ok="">A · next to</div><div class="qopt" data-q="p5">B · in</div><div class="qopt" data-q="p5">C · between</div></div>
   </div></div>
@@ -286,11 +301,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Look at the hint. Type the word(s) from the brackets. Type up to 2 words in each gap.</div>
   <div class="vi">Nhìn gợi ý. Gõ từ chọn trong ngoặc.</div>
   <div class="grid">
-    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">11</span>The cat is <input class="gap" data-a="on" placeholder="one word"> the bed. <span class="goiY">(⬆ trên · choose: in / on / under)</span></div></div>
-    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">12</span>My bag is <input class="gap" data-a="under" placeholder="one word"> the table. <span class="goiY">(⬇ dưới · choose: in / on / under)</span></div></div>
-    <div class="qitem" data-qn="16"><div class="qline"><span class="qno">13</span>The school is <input class="gap" data-a="next to" placeholder="place word"> the park. <span class="goiY">(↔ bên cạnh · choose: next to / between)</span></div></div>
-    <div class="qitem" data-qn="17"><div class="qline"><span class="qno">14</span>The store is <input class="gap" data-a="between" placeholder="one word"> the café and the bank. <span class="goiY">(🟫 ở giữa · choose: next to / between)</span></div></div>
-    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">15</span>The books are <input class="gap" data-a="in" placeholder="one word"> the box. <span class="goiY">(📦 bên trong · choose: in / on / under)</span></div></div>
+    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">11</span>The cat is <input class="gap" data-a="on" placeholder="one word"> the bed. <span class="g5Ngoac">(⬆ trên · choose: in / on / under)</span></div></div>
+    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">12</span>My bag is <input class="gap" data-a="under" placeholder="one word"> the table. <span class="g5Ngoac">(⬇ dưới · choose: in / on / under)</span></div></div>
+    <div class="qitem" data-qn="16"><div class="qline"><span class="qno">13</span>The school is <input class="gap" data-a="next to" placeholder="place word"> the park. <span class="g5Ngoac">(↔ bên cạnh · choose: next to / between)</span></div></div>
+    <div class="qitem" data-qn="17"><div class="qline"><span class="qno">14</span>The store is <input class="gap" data-a="between" placeholder="one word"> the café and the bank. <span class="g5Ngoac">(🟫 ở giữa · choose: next to / between)</span></div></div>
+    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">15</span>The books are <input class="gap" data-a="in" placeholder="one word"> the box. <span class="g5Ngoac">(📦 bên trong · choose: in / on / under)</span></div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -992,7 +1007,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

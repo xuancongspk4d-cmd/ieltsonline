@@ -268,7 +268,10 @@ function song(){
       })['catch'](function(){});
   }
   hoi(); setInterval(hoi, 1000);
-  setInterval(function(){ var g = $('sGiay'); if (g && ST && ST !== 'CHO' && !ST.xem) g.textContent = conGiay(); }, 250);
+  setInterval(function(){ var g = $('sGiay'); if (g && ST && ST !== 'CHO' && !ST.xem) g.textContent = conGiay();
+    /* ==VA-CNTUNOP-13-12== hết giờ mà ô còn chữ chưa nộp → tự nộp (trước đây chữ ấy mất, màn báo «No answer») */
+    if (g && ST && ST !== 'CHO' && !ST.xem && !ST.dung && window.__cnTuNop){ var dtT = (Date.now() - ST.t) / 1000; if (dtT < -5 || dtT > GIAY + 30) dtT = (Date.now() - thayLuc) / 1000;
+      var conT = GIAY - dtT, oT = $('sTl'); if (conT <= 0.6 && conT > -1.5 && oT && oT.value.trim()) window.__cnTuNop(true); } }, 250);
 }
 /* VA-CNKHOA-22-11: trạng thái thầy còn «sống»? chờ (-1) / chưa có phiên → khoá · từ đang chạy: bắt đầu chưa quá 15 + 6 + 45 giây ·
    đang dừng / đã công bố: dòng trạng thái chưa quá 20 phút · hết lượt: chưa quá 10 phút. Ngoài các ô ấy → «Chờ thầy bấm Start». */
@@ -283,6 +286,7 @@ function choThay(){ var k = $('sKhung'); if (k) k.innerHTML = '<div style="text-
 W.__cnSongCon = songCon;   /* bài kiểm */
 function conGiay(){ if (ST.dung) return ST.con; var dt = (Date.now() - ST.t) / 1000; if (dt < -5 || dt > GIAY + 30) dt = (Date.now() - thayLuc) / 1000; return Math.max(0, Math.ceil(GIAY - dt)); }
 function ve(){
+  window.__cnTuNop = null;   /* ==VA-CNTUNOP-13-12== */
   if (SO.ph !== ST.p){ SO = { ph: ST.p, ds: CN.rut(CN.hatSong(ST.p), { so: ST.n }), tl: {} }; }
   var k = $('sKhung'), N = SO.ds.length; if (!k) return;
   var giu = ($('sTl') && ST.idx === idxCu && ST.p === phCu) ? $('sTl').value : '';
@@ -303,7 +307,7 @@ function ve(){
   if (giu) o.value = giu;
   if (!ST.dung) o.focus();
   if (window.ChonNut) window.ChonNut.gan(o, x, function(){ nop(); });   /* ==VA-CHONNUT-26-11== bài đáp án tập nhỏ → bấm nút (khoi-chonnut.js) */
-  function nop(){ if (!o.value.trim() || SO.tl[ST.idx] || conGiay() <= 0 || ST.dung) return; var a = o.value.trim(), ok = chuan(a) === x.d, i = ST.idx, ph = ST.p, ms = Date.now() - (ST.t || thayLuc);
+  function nop(tu){ if (!o.value.trim() || SO.tl[ST.idx] || (conGiay() <= 0 && tu !== true) || ST.dung) return;   /* VA-CNTUNOP: tu = hết giờ tự nộp */ var a = o.value.trim(), ok = chuan(a) === x.d, i = ST.idx, ph = ST.p, ms = Date.now() - (ST.t || thayLuc);
     var ghi = { a: a, ok: ok, gui: MA ? 'dang' : 'xong' }; SO.tl[i] = ghi; ve();
     if (!MA) return;
     rpc('mp_nop', { p_ma: MA, p_dong: { lesson: 'GIA29-CHIA-S' + ph.toUpperCase() + '-W' + i, right_cnt: ok ? 1 : 0, total_cnt: 1, blank_cnt: 0, source: 'chia',
@@ -318,7 +322,7 @@ function ve(){
         if (ST && ST.idx === i){ ve(); var o2 = $('sTl'); if (o2){ o2.value = a; if (!ST.dung) o2.focus(); } if ($('sLoi')) $('sLoi').textContent = '⚠ Mất mạng — bấm Submit lần nữa.'; }
       });
   }
-  o.addEventListener('keydown', function(e){ if (e.key === 'Enter') nop(); }); $('sNop').onclick = nop;
+  o.addEventListener('keydown', function(e){ if (e.key === 'Enter') nop(); }); $('sNop').onclick = function(){ nop(); }; window.__cnTuNop = nop;
 }
 
 /* ── TỰ CHƠI (ở nhà · lượt cũ ?lop=1) ─────────────────────────── */

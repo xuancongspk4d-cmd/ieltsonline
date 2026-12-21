@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A2LSC3L4">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -390,9 +405,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
   <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="125" data-dt-a="17.67" data-dt-b="22.16" data-tu="17.84:17.96,18.02:18.31,18.40:19.15,19.64:19.75,19.80:19.91,19.98:20.43,20.52:20.83,20.90:21.06,21.10:21.28,21.37:21.82"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/assess-test3_cham.mp3#t=17.67,22.16"></audio></span>They grew <input class="gap" data-a="vegetables" placeholder="1 word">, and the mother sold them in town.</div>
-    <div class="crow dictRow" data-qn="126" data-dt-a="48.42" data-dt-b="55.71" data-tu="48.58:48.81,48.88:49.03,49.08:49.26,49.35:49.80,49.89:50.22,50.79:50.90,51.01:51.33,51.42:52.00,52.13:52.38,52.43:52.65,52.74:53.01,53.08:53.24,53.37:53.64,53.73:54.36,54.43:54.67,54.79:55.37"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/assess-test3_cham.mp3#t=48.42,55.71"></audio></span>While she was walking home, an old man asked her why she looked <input class="gap" data-a="upset" placeholder="1 word"> and sad.</div>
-    <div class="crow dictRow" data-qn="127" data-dt-a="63.38" data-dt-b="68.34" data-tu="63.55:63.64,63.71:64.02,64.09:64.31,64.36:64.47,64.56:64.63,64.88:65.26,65.78:66.00,66.09:66.25,66.29:66.40,66.47:66.63,66.70:66.81,66.90:67.48,67.62:68.00"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/assess-test3_cham.mp3#t=63.38,68.34"></audio></span>The man gave her a stick and said it was a <input class="gap" data-a="magic" placeholder="1 word"> stick.</div>
+    <div class="crow dictRow" data-qn="125" data-dt-a="99.47" data-dt-b="104.08" data-tu="99.62:99.80,99.89:100.13,100.20:100.38,100.45:100.81,100.92:101.17,101.24:101.35,101.44:101.98,102.04:102.25,102.34:102.65,102.74:102.88,102.94:103.12,103.24:103.78"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/assess-test3_cham.mp3#t=99.47,104.08"></audio></span>She said she couldn’t start a <input class="gap" data-a="fire" placeholder="1 word"> to cook for her family.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="144.66" data-dt-b="146.73" data-tu="144.81:144.94,144.99:145.21,145.30:145.73,145.80:146.43"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/assess-test3_cham.mp3#t=144.66,146.73"></audio></span>She was very <input class="gap" data-a="thankful" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="96.12" data-dt-b="99.04" data-tu="96.27:96.38,96.52:96.79,96.83:97.10,97.19:97.53,97.60:97.78,97.84:98.02,98.09:98.74"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/assess-test3_cham.mp3#t=96.12,99.04"></audio></span>He asked her why she was <input class="gap" data-a="crying" placeholder="1 word">.</div>
     <div class="crow dictRow" data-qn="128" data-dt-a="113.16" data-dt-b="118.25" data-tu="113.33:113.44,113.53:113.84,113.93:114.04,114.11:114.40,114.94:115.03,115.10:115.42,115.48:115.71,115.75:115.89,115.96:116.02,116.18:116.74,116.83:117.12,117.21:117.39,117.46:117.91"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/assess-test3_cham.mp3#t=113.16,118.25"></audio></span>To thank the boy, the woman gave him a large <input class="gap" data-a="piece" placeholder="1 word"> of bread.</div>
     <div class="crow dictRow" data-qn="129" data-dt-a="166.37" data-dt-b="172.61" data-tu="166.54:166.63,166.70:167.10,167.19:167.78,167.84:168.04,168.13:168.38,168.47:168.74,168.85:169.33,169.39:169.53,169.57:169.69,169.75:170.56,170.65:170.81,170.88:171.21,171.28:171.39,171.46:171.73,171.80:172.27"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/assess-test3_cham.mp3#t=166.37,172.61"></audio></span>The family said they had no horse for the bridegroom to ride to his <input class="gap" data-a="wedding" placeholder="1 word">.</div>
   </div></div>
@@ -401,7 +416,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
   <h2>Bài tập về nhà 📚</h2>
-<div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại câu sai rồi nộp lại</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnDong">🎧 Dictation · Round 1 (5 câu)</div><div class="btvnDong">⭐ What did you learn? · more (2 câu)</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnNut">🎧 Jin &amp; Bo (3 câu)</div><div class="btvnNut">🎧 Dictation · Round 2</div><div class="btvnDong">📒 Ghi vào vở: từ vựng (chép tay)</div><div class="btvnDong">📚 Ôn từ vựng bài vừa học (thẻ từ + game)</div><div class="btvnDong">🃏 Học từ vựng bài mới</div></div>
+<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại câu sai rồi nộp lại</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎧 Dictation · Round 1 (5 câu)</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ What did you learn? · more (2 câu)</div><details class="tuChon"><summary>Tự chọn · Optional (5)</summary><div class="btvnNut nv nvTu">🎧 Jin &amp; Bo (3 câu)</div><div class="btvnNut nv nvTu">🎧 Dictation · Round 2</div><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">📚 Ôn từ vựng bài vừa học (thẻ từ + game)</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -993,7 +1008,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

@@ -185,15 +185,68 @@ button,.nut{ font:inherit; cursor:pointer; } .nut{ display:inline-block; backgro
 .cnNhacTo{ font-size:14px; opacity:.85; margin-top:6px; } .cnChiSua{ margin-top:8px; border-radius:10px; padding:9px 12px; background:rgba(90,209,138,.16); border:1px solid rgba(90,209,138,.45); font-size:16px; min-height:22px; }
 .cnChiSua .sai{ text-decoration:line-through; opacity:.75; } .cnChiSua .dung{ color:#5ad18a; font-weight:800; } .cnChiSua .ghi{ display:block; font-size:14px; opacity:.85; margin-top:3px; }
 .loi{ color:var(--do); } .dau{ color:#4b5f80; font-size:.7rem; text-align:center; margin-top:30px; }
+/* ==VA-BVNGON-17-12== gọn: nút EN|VI · khung bước một dòng · nút gập từ gợi ý · nút AI kiểm · chống chép */
+.deDau{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.ngu{ display:inline-flex; border:1px solid #3a5a8a; border-radius:999px; overflow:hidden; flex:none; }
+.ngu button{ font:inherit; font-size:.85rem; font-weight:800; padding:6px 14px; min-height:40px; border:0; background:transparent; color:var(--mo); cursor:pointer; }
+.ngu button.on{ background:var(--amber); color:#1b1b1b; }
+.dai{ display:inline-block; font-size:.85rem; font-weight:700; color:var(--amber); border:1px solid rgba(248,201,92,.55); border-radius:999px; padding:2px 10px; margin-top:8px; }
+/* ==VA-BVNGON2-17-12== agy D2: đề bôi đen được để tra từ — vẫn không chép ra được (chặn sự kiện copy) */
+.dau{ display:none; } .aiGhi{ margin:6px 0 0; font-size:.85rem; } .dem .hb{ display:block; font-size:.85rem; opacity:.85; }
+/* ==VA-BVNGON3-17-12== «Viết theo N bước» trông như nút bấm */
+.danY{ margin:0 0 12px; }
+.danY>summary{ display:flex; align-items:center; gap:10px; min-height:48px; padding:10px 12px; border-radius:12px; border:2px solid #2dd4bf; background:rgba(45,212,191,.10); color:var(--chu); cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent; }
+.danY>summary::-webkit-details-marker{ display:none; } .danY>summary::marker{ content:""; }
+.danY>summary .chu{ flex:1; min-width:0; line-height:1.3; } .danY>summary .chu b{ color:#c8fff3; } .danY>summary .chu small{ display:block; color:var(--mo); font-size:.82rem; font-weight:400; }
+.danY>summary::after{ content:"Mở ▾"; flex:none; font-weight:800; font-size:.85rem; padding:5px 12px; border-radius:999px; background:#2dd4bf; color:#062b27; }
+.danY[open]>summary::after{ content:"Đóng ▴"; background:#1c2f4d; color:#c8fff3; border:1px solid #2dd4bf; }
+.danY[open]>summary{ border-bottom-left-radius:4px; border-bottom-right-radius:4px; margin-bottom:6px; }
+.danY>summary:active{ transform:scale(.99); }
+@media (prefers-reduced-motion:no-preference){ .danY:not([open])>summary{ animation:danYsang 1.6s ease-in-out .6s 2; } }
+@keyframes danYsang{ 50%{ box-shadow:0 0 0 4px rgba(45,212,191,.35); } }
+.buoc{ display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; padding:6px 0; border-top:1px solid #23395a; }
+.buoc:first-of-type{ border-top:0; } .buoc .nhan{ color:var(--amber); font-weight:800; font-size:.92rem; margin-right:4px; }
+.buoc .chip{ margin:3px 4px 3px 0; }
+.gapTu{ margin-top:10px; } .gapTu>summary{ display:inline-block; padding:8px 14px; min-height:40px; border-radius:999px; border:1px solid #3a5a8a; color:var(--chu); font-weight:700; list-style:none; }
+.gapTu>summary::-webkit-details-marker{ display:none; } .gapTu[open]>summary{ background:#1c2f4d; }
+.hangNut{ display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; } .hangNut .nut{ margin:10px 0 0; }
+.nut.ai{ background:#123a36; color:#c8fff3; border:2px solid #2dd4bf; } .luot{ font-size:.82rem; font-weight:600; opacity:.85; }
+.aiHop{ margin-top:12px; padding:12px 14px; border-radius:14px; border:2px solid #52657A; background:#16263A; font-size:16px; line-height:1.5; }
+.aiHop .tieu{ display:inline-block; font-weight:800; padding:2px 10px; border-radius:999px; margin-bottom:8px; }
+.aiHop .do{ background:rgba(248,113,113,.16); color:#FCA5A5; border:1.5px solid rgba(248,113,113,.6); }
+.aiHop .xanh{ background:rgba(52,211,153,.14); color:#6EE7B7; border:1.5px solid rgba(52,211,153,.55); }
+.aiHop .doan{ padding:8px 10px; border-radius:10px; background:#1D2D40; border:1px solid #33475E; margin-bottom:8px; overflow-wrap:anywhere; }
+.aiHop .sai{ text-decoration:underline wavy #F87171; text-decoration-thickness:2px; text-underline-offset:4px; color:#FECACA; }
+.aiHop .chen{ color:#F87171; font-weight:900; }
+.aiHop .so{ display:inline-flex; align-items:center; justify-content:center; min-width:1.25em; height:1.25em; border-radius:999px; background:#EF4444; color:#fff; font-size:.62em; font-weight:800; vertical-align:super; margin-left:.15em; }
+.aiHop .muc{ display:flex; gap:8px; padding:7px 0; border-top:1px solid #33475E; } .aiHop .muc .so{ vertical-align:baseline; font-size:.8em; min-width:1.6em; height:1.6em; flex:none; margin:2px 0 0; }
+.aiHop .loai{ font-size:.78em; font-weight:700; color:#FACC15; border:1px solid rgba(250,204,21,.5); border-radius:6px; padding:0 .4em; margin-left:6px; }
+.aiHop .meo{ margin-top:8px; padding:8px 10px; border-radius:10px; border:1.5px solid rgba(125,211,252,.55); background:rgba(125,211,252,.10); color:#E0F2FE; }
+.aiHop .cuoi{ margin-top:8px; padding-top:8px; border-top:1px dashed #33475E; font-size:.9em; color:#B8C5D2; } .aiHop.cu>*{ opacity:.45; }
+.aiHop .bao{ color:#FBBF24; margin:0; }
+#doan{ min-height:34vh; }   /* bài 50–60 chữ: ô 46vh cũ đẩy mọi nút xuống quá xa trên điện thoại */
+/* ==VA-NOIGON-17-12== bài nói về nhà gọn: cỡ chữ px (CSS slide tính 1rem=10px, trang này 17px) · khung hướng dẫn EN|VI · gợi ý gập */
+#page .slide .nhXich, #page .slide .tnDan, #page .slide .nhGio, #page .slide > .kick{ display:none !important; }   /* VA-NOIGON2: .kick lặp tiêu đề trang */
+#page .slide h2{ font-size:1.15rem !important; } #page .slide .ytNoi{ font-size:17px !important; line-height:1.4; padding:8px 10px; margin-top:12px !important; }
+#page .slide .cauNoiMau{ font-size:16px !important; padding:8px 10px !important; } #page .slide .sub.goiY{ font-size:14px !important; }
+#page .slide .thuNoi{ font-size:15px; } #page .slide .tnThu,#page .slide .tnDung{ font-size:15px !important; min-height:44px; }
+.hdNoi{ background:#132235; border:1px solid #2c4670; border-radius:12px; padding:10px 12px; margin:8px 0 4px; font-size:15px; line-height:1.5; }
+.hdNoi .deDau{ margin-bottom:4px; } .hdNoi b{ color:var(--amber); }
+details.goiYNoi{ margin:6px 0 2px; } details.goiYNoi>summary{ display:inline-flex; align-items:center; min-height:40px; padding:4px 12px; border-radius:999px; border:1px solid #3a5a8a; color:#cfe0ff; font-size:14px; font-weight:700; list-style:none; }
+details.goiYNoi>summary::-webkit-details-marker{ display:none; } details.goiYNoi[open]>summary{ background:#1c2f4d; }
+details.goiYNoi .mauNoi{ margin-top:6px; padding:8px 10px; border-radius:10px; border:1px dashed rgba(255,255,255,.3); background:rgba(255,255,255,.04); font-size:16px; }
+details.goiYNoi>summary::before{ content:'▸'; margin-right:6px; } details.goiYNoi[open]>summary::before{ content:'▾'; } details.goiYNoi>summary{ cursor:pointer; }   /* VA-NOIGON2 */
+.hdNoi ol.hdBuoc{ margin:2px 0 0; padding-left:20px; } .hdNoi ol.hdBuoc li{ margin:3px 0; } #page .slide h2{ font-size:19px !important; }
+details.thuMicGap>summary{ cursor:pointer; color:var(--mo); font-weight:700; min-height:40px; display:flex; align-items:center; }
 </style>
 </head><body><main id="app"><p class="sub">Đang mở bài…</p></main>
-<p class="dau">VA-BAIVENHA-14-11 · VA-BAIVENHA2-14-11 · VA-HANBVN-15-11 · VA-VIETLAI-15-11 · VA-CHIPVIET-15-11 · VA-THUMIC-15-11</p>
+<p class="dau">VA-BAIVENHA-14-11 · VA-BAIVENHA2-14-11 · VA-HANBVN-15-11 · VA-VIETLAI-15-11 · VA-CHIPVIET-15-11 · VA-THUMIC-15-11 · VA-BVNGON-17-12 · VA-BVNGON2-17-12 · VA-BVNGON3-17-12 · VA-BVNXEM-17-12 · VA-NOIGON-17-12 · VA-NOIGON2-17-12</p>
 <script>
 (function(){
   'use strict';
   /* ==VA-BAIVENHA-14-11== */
   var SB = 'https://cshembjlifvknhsmucdz.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
-  var Q = new URLSearchParams(location.search), BAI = String(Q.get('bai') || '').trim().toUpperCase().replace(/-NHA$/, ''), MAXEM = (Q.get('ma') || '').trim(), NOI = null;
+  var Q = new URLSearchParams(location.search), XEM = Q.get('xem') === 'thay', BAI = String(Q.get('bai') || (Q.get('xem') === 'thay' ? 'A2RWC1L2' : '')).trim().toUpperCase().replace(/-NHA$/, ''),   /* ==VA-BVNXEM-17-12== */ MAXEM = (Q.get('ma') || '').trim(), NOI = null;
   var EM = null, DE = null, DS_NOP = [], $app = document.getElementById('app');
   function H(){ return { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }; }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -296,9 +349,17 @@ button,.nut{ font:inherit; cursor:pointer; } .nut{ display:inline-block; backgro
 
   function ve(cuNop, trenLop, cham){
     var link = DE.f + (MAXEM ? '?ma=' + encodeURIComponent(MAXEM) + '&nha=1' : '?nha=1');
-    var h = '<h1>✍️ Bài viết về nhà<span class="vi">' + esc(DE.ten) + ' · ' + esc(BAI) + '</span></h1>'
+    /* ==VA-BVNGON-17-12== đề: nút EN | VI (chỉ khi đề có cả hai thứ tiếng) · chip độ dài · khoá chép */
+    var VIET = /[ăâđêôơưàảãạáằẳẵặắầẩẫậấèẻẽẹéềểễệếìỉĩịíòỏõọóồổỗộốờởỡợớùủũụúừửữựứỳỷỹỵý]/i;
+    var coHai = !!(DE.vi && DE.de && !VIET.test(String(DE.de).replace(/<[^>]+>/g, '')));
+    var ngu = lay('bvn:ngu') === 'vi' ? 'vi' : 'en';
+    var h = '<h1>✍️ Bài viết về nhà<span class="vi">' + esc(DE.ten) + '</span></h1>'
       + (EM.name ? '<p class="sub">👩‍🎓 ' + esc(EM.name) + '</p>' : '')
-      + '<div class="the"><div class="de">' + DE.de + '</div>' + (DE.vi ? '<span class="vi" style="margin-top:8px">' + DE.vi + '</span>' : '') + (DE.tranh || '') + '</div>';   /* ==VA-TRANHKET2-19-11== đề thay thế theo 3 tranh (HTML do sinh_viet_nha.py bóc từ chính thẻ đề) */
+      + '<div class="the khoaChep" id="theDe">' + (coHai ? '<div class="deDau"><b style="color:var(--mo);font-size:.9rem">📝 Đề bài</b><span class="ngu" role="group" aria-label="Ngôn ngữ đề">'
+        + '<button type="button" data-ngu="en">EN</button><button type="button" data-ngu="vi">VI</button></span></div>' : '')
+      + '<div class="de" data-ban="en"' + (coHai && ngu === 'vi' ? ' hidden' : '') + '>' + DE.de + '</div>'
+      + (DE.vi ? (coHai ? '<div class="de" data-ban="vi"' + (ngu === 'vi' ? '' : ' hidden') + '>' + DE.vi + '</div>' : '<span class="vi" style="margin-top:8px">' + DE.vi + '</span>') : '')
+      + (DE.dai ? '<span class="dai" id="dai">' + esc(DE.dai) + '</span>' : '') + (DE.tranh || '') + '</div>';   /* ==VA-TRANHKET2-19-11== đề thay thế theo 3 tranh */
     if (trenLop){   /* câu em viết trên lớp (ô ✍ Write của bài học) — để viết tiếp */
       var it = (trenLop.items && trenLop.items[0]) || {}, ph = [];
       ['cau', 'doan', 'thich', 'khong'].forEach(function(k){ if (it[k]) ph.push(esc(it[k])); });
@@ -313,21 +374,24 @@ button,.nut{ font:inherit; cursor:pointer; } .nut{ display:inline-block; backgro
         + (c.diem != null ? '<div class="diem">' + esc(c.diem) + '/10</div>' : '') + (c.nx ? '<p class="nx">' + esc(c.nx) + '</p>' : '')
         + (banCham ? '<div id="toLoi"></div><button class="nut" id="vietLai" type="button">✏️ Viết lại bài này</button>' : '') + '</div>';
     }
-    h += '<div class="the"><textarea id="doan" placeholder="Write your paragraph here… · Viết đoạn văn của em ở đây"></textarea>'
+    /* ==VA-BVNGON-17-12== ô viết → đếm → nút (Nộp · AI kiểm) → khung bước (một dòng mỗi bước, nhãn theo EN|VI) → nút gập «Từ gợi ý» → lối đi */
+    function nhanBuoc(s){ var p = String(s).split(' · '); return p.length === 2 ? '<span data-ban="en"' + (ngu === 'vi' ? ' hidden' : '') + '>' + esc(p[0]) + '</span><span data-ban="vi"' + (ngu === 'vi' ? '' : ' hidden') + '>' + esc(p[1]) + '</span>' : esc(s); }
+    var tuGoi = [].concat((DE.dan && DE.dan.y) || [], DE.tu || []).filter(function(x, i, a){ return a.indexOf(x) === i; });
+    h += '<div class="the">'
+      + ((DE.dan && DE.dan.buoc) ? '<details class="danY khoaChep"><summary><span class="chu"><b>🧭 Cần gợi ý? Xem ' + DE.dan.buoc.length + ' bước viết</b><small>bấm cụm để chèn vào bài</small></span></summary>'
+        + (DE.dan.nhac ? '<p class="sub" data-ban="vi"' + (coHai && ngu !== 'vi' ? ' hidden' : '') + ' style="margin:6px 0;opacity:.85">' + esc(DE.dan.nhac) + '</p>' : '')
+        + DE.dan.buoc.map(function(b, i){ return '<div class="buoc"><span class="nhan">' + (i + 1) + '. ' + nhanBuoc(b[0]) + '</span>' + b[1].map(function(x){ return '<button type="button" class="chip" data-chen="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>'; }).join('')
+        + '</details>'
+        : ((DE.mau && DE.mau.length) ? '<p class="sub" style="margin:12px 0 2px"><b>💬 Sentence starters</b> · bấm để chèn</p><div>' + DE.mau.map(function(x){ return '<button type="button" class="chip" data-chen="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : ''))
+      + '<textarea id="doan" placeholder="Write your paragraph here… · Viết đoạn văn của em ở đây"></textarea>'
       + '<div class="dem" id="dem"></div>'
-      /* ==VA-DANYVIET-19-11== dàn ý + cụm ĐÚNG ĐỀ (dan_y_viet_a2.py) — mỗi bước một dòng, cụm bấm để chèn */
-      + ((DE.dan && DE.dan.buoc) ? '<details class="danY" open style="margin:10px 0 4px"><summary style="cursor:pointer"><b>🧭 Viết theo các bước</b> · bấm cụm để chèn</summary>'
-        + '<p class="sub" style="margin:6px 0;opacity:.85">' + esc(DE.dan.nhac || '') + '</p>'
-        + DE.dan.buoc.map(function(b, i){ return '<p class="sub" style="margin:8px 0 2px"><b>' + (i + 1) + '.</b> ' + esc(b[0]) + '</p><div>' + b[1].map(function(x){ return '<button type="button" class="chip" data-chen="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>'; }).join('')
-        + ((DE.dan.y && DE.dan.y.length) ? '<p class="sub" style="margin:8px 0 2px"><b>💡 Ý gợi ý</b></p><div>' + DE.dan.y.map(function(x){ return '<button type="button" class="chip tu" data-chen="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '')
-        + '</details>' : '')
-      /* ==VA-CHIPVIET-15-11== chip bấm-để-chèn (như Đề viết tuần): mẫu câu theo dạng đoạn + từ trên thẻ của chương — em vẫn tự viết phần còn lại */
-      + ((DE.mau && DE.mau.length) ? '<p class="sub" style="margin:10px 0 2px"><b>💬 Sentence starters</b> · bấm để chèn</p><div>' + DE.mau.map(function(x){ return '<button type="button" class="chip" data-chen="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '')
-      + ((DE.tu && DE.tu.length) ? '<p class="sub" style="margin:8px 0 2px"><b>🗂 Words from this chapter</b></p><div>' + DE.tu.map(function(x){ return '<button type="button" class="chip tu" data-chen="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '')
-      + '<button class="nut" id="nop" type="button">📤 Nộp bài</button>'
-      + '<a class="nut phu" href="' + esc(link) + '">📖 Mở bài học</a>'
-      + (MAXEM ? '<a class="nut phu" id="veTB" href="tien-bo.html?ma=' + encodeURIComponent(MAXEM) + '">← Trang tiến bộ</a>' : '')   /* ==VA-VETB-15-11== */
-      + '<span class="bao" id="bao"></span></div>';
+      + '<div class="hangNut"><button class="nut ai" id="aiNut" type="button">🔍 Nhờ AI kiểm <span class="luot" id="aiLuot"></span></button>'
+      + '<button class="nut" id="nop" type="button">📤 Nộp bài</button></div>'
+      + '<p class="sub aiGhi">🔍 AI chỉ chỉ lỗi ngữ pháp · chính tả · dấu câu, không chấm ý và không viết hộ — em tự sửa rồi nộp.</p>'
+      + '<span class="bao" id="bao"></span><div class="aiHop" id="aiHop" hidden aria-live="polite"></div>'
+      + (tuGoi.length ? '<details class="gapTu"><summary>💡 Ý & từ gợi ý (' + tuGoi.length + ')</summary><div style="margin-top:8px">' + tuGoi.map(function(x){ return '<button type="button" class="chip tu" data-chen="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div></details>' : '')
+      + '<div class="hangNut" style="margin-top:6px"><a class="nut phu" href="' + esc(link) + '">📖 Mở bài học</a>'
+      + (MAXEM ? '<a class="nut phu" id="veTB" href="tien-bo.html?ma=' + encodeURIComponent(MAXEM) + '">← Trang tiến bộ</a>' : '') + '</div></div>';   /* ==VA-VETB-15-11== */
     $app.innerHTML = h;
     var ta = document.getElementById('doan'), $dem = document.getElementById('dem'), bao = document.getElementById('bao');
     if (banCham && document.getElementById('toLoi')) { try { veBaiToLoi(banCham, (cham.items[0] || {}).nx, document.getElementById('toLoi')); } catch(e){} }
@@ -341,9 +405,13 @@ button,.nut{ font:inherit; cursor:pointer; } .nut{ display:inline-block; backgro
     ta.value = nhap || banNop;
     if (cuNop) { bao.className = 'bao ok'; bao.textContent = '✓ Em đã nộp lúc ' + gio(cuNop.created_at) + '. Sửa rồi bấm nộp lại cũng được — thầy chấm bản mới nhất.'; }
     else if (daNop) { bao.className = 'bao ok'; bao.textContent = '✓ Đã nộp lúc ' + daNop + ' (trên máy này).'; }
+    var MUC = (function(){ var t = String(DE.dai || ''), c = /(\d+)\s*[–-]\s*(\d+)\s*sentences?/.exec(t), w = /(\d+)\s*[–-]\s*(\d+)\s*words?/.exec(t);   /* VA-BVNGON2: đếm theo đề */
+      return { c: c ? [+c[1], +c[2]] : null, w: w ? [+w[1], +w[2]] : null }; })();
     function tinh(){ var d = dem(ta.value), du = d.chu >= 40;
-      $dem.className = 'dem' + (du ? ' ok' : '');
-      $dem.textContent = 'Khoảng ' + d.cau + ' câu · ' + d.chu + ' chữ' + (du ? ' ✓ đủ 40 chữ để được cộng học bổng' : ' · cần từ 40 chữ để được cộng học bổng'); }
+      var dat = (!MUC.c || d.cau >= MUC.c[0]) && (!MUC.w || d.chu >= MUC.w[0]);
+      $dem.className = 'dem' + ((MUC.c || MUC.w) ? (dat ? ' ok' : '') : (du ? ' ok' : ''));
+      $dem.textContent = (MUC.c ? d.cau + '/' + MUC.c[0] + '–' + MUC.c[1] + ' câu' : 'Khoảng ' + d.cau + ' câu') + ' · ' + (MUC.w ? d.chu + '/' + MUC.w[0] + '–' + MUC.w[1] + ' chữ' : d.chu + ' chữ') + (dat && (MUC.c || MUC.w) ? ' ✓' : '');
+      var hb = document.createElement('span'); hb.className = 'hb'; hb.textContent = du ? '✓ Đủ 40 chữ để được cộng học bổng' : 'Học bổng: cần từ 40 chữ'; $dem.appendChild(hb); }
     $app.addEventListener('click', function(ev){   /* ==VA-CHIPVIET-15-11== chèn chữ của chip vào chỗ con trỏ; «…» là chỗ em tự điền → chỉ chèn phần trước «…» */
       var b = ev.target.closest ? ev.target.closest('[data-chen]') : null; if (!b) return;
       var v = b.getAttribute('data-chen'), cat = v.split('…')[0].trim(); v = cat || v.replace(/…/g, ' ').replace(/\s+/g, ' ').trim();
@@ -354,14 +422,92 @@ button,.nut{ font:inherit; cursor:pointer; } .nut{ display:inline-block; backgro
     ta.addEventListener('input', function(){ ghi(kh(), ta.value); tinh();
       if (/^✓/.test(bao.textContent)) { bao.className = 'bao'; bao.textContent = '✎ Em đã sửa — bấm nộp lại để thầy chấm bản mới.'; } });
     tinh();
+    /* ==VA-BVNGON-17-12== nút EN | VI */
+    function datNgu(n){ ngu = n; ghi('bvn:ngu', n);
+      var dc = document.getElementById('dai'); if (dc && DE.dai) dc.textContent = n === 'vi' ? String(DE.dai).replace(/sentences?/, 'câu').replace(/words?/, 'chữ').replace(/steps?/, 'bước').replace(/objects?/, 'đồ vật').replace(/events?/, 'mốc').replace(/ or more/, ' trở lên')   /* VA-BVNNHAN-17-12 */ : DE.dai;   /* VA-BVNGON2 */
+      [].forEach.call($app.querySelectorAll('[data-ban]'), function(x){ x.hidden = x.getAttribute('data-ban') !== n; });
+      [].forEach.call($app.querySelectorAll('[data-ngu]'), function(b){ b.classList.toggle('on', b.getAttribute('data-ngu') === n); b.setAttribute('aria-pressed', b.getAttribute('data-ngu') === n); }); }
+    [].forEach.call($app.querySelectorAll('[data-ngu]'), function(b){ b.onclick = function(){ datNgu(b.getAttribute('data-ngu')); }; });
+    if (coHai) datNgu(ngu);
+    /* ==VA-BVNGON-17-12== chống chép đề · ô viết không nhận dán (chip vẫn chèn được) · đếm lần thử dán → gửi kèm bài */
+    function baoChan(s){ bao.className = 'bao loi'; bao.textContent = s; }
+    ['copy', 'cut'].forEach(function(ev){ $app.addEventListener(ev, function(e){ if (e.target !== ta) { e.preventDefault(); baoChan('🔒 Đề bài không chép ra được — em đọc đề rồi tự viết nhé.'); } }); });
+    $app.addEventListener('contextmenu', function(e){ if (e.target !== ta && e.target.closest && e.target.closest('.khoaChep')) e.preventDefault(); });
+    function demDan(){ var k = kh() + ':dan', n = (parseInt(lay(k), 10) || 0) + 1; ghi(k, String(n)); return n; }
+    ['copy', 'cut'].forEach(function(ev){ ta.addEventListener(ev, function(){ try { ta.__tuCat = ta.value.slice(ta.selectionStart, ta.selectionEnd); } catch(x){} }); });   /* VA-BVNGON2: chữ của chính em */
+    ta.addEventListener('paste', function(e){ var dan = ''; try { dan = (e.clipboardData || window.clipboardData).getData('text'); } catch(x){}
+      if (dan && ta.__tuCat && dan.replace(/\s+/g, ' ').trim() === ta.__tuCat.replace(/\s+/g, ' ').trim()) return;   /* dán lại đoạn em vừa cắt trong ô → cho, không đếm */
+      e.preventDefault(); demDan(); baoChan('✋ Ô viết không nhận dán — em tự gõ bài của mình nhé. (Bấm các cụm gợi ý ở dưới thì vẫn chèn được.)'); });
+    ta.addEventListener('drop', function(e){ e.preventDefault(); demDan(); baoChan('✋ Ô viết không nhận kéo-thả chữ — em tự gõ nhé.'); });
+    /* ==VA-BVNGON-17-12== nút «🔍 Nhờ AI kiểm» — cùng máy kiểm /kiemngu của nút trên lớp; 3 lượt / bài / em */
+    var AI_URL = 'https://nop-bai-noi.xuancongspk4d.workers.dev/kiemngu', AI_TRAN = 3, aiK = 'bvn:ai:' + BAI + ':' + EM.id;
+    var aiNut = document.getElementById('aiNut'), aiHop = document.getElementById('aiHop'), aiLuot = document.getElementById('aiLuot');
+    function aiDa(){ return parseInt(lay(aiK), 10) || 0; }
+    function aiVe(){ var con = Math.max(0, AI_TRAN - aiDa()); aiLuot.textContent = '· còn ' + con + '/' + AI_TRAN + ' lượt'; aiNut.disabled = con <= 0 && chuanA(ta.value) !== aiNut.__cau; }
+    function chuanA(s){ return String(s || '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim(); }
+    function catDoan(t){   /* cắt theo câu thành phần ≤ 380 ký tự (máy kiểm nhận ≤ 400) */
+      var cau = t.match(/[^.!?]+[.!?]*\s*/g) || [t], ra = [], cur = '';
+      cau.forEach(function(c){ c = c.trim(); if (!c) return; if (c.length > 380) { if (cur) ra.push(cur); cur = ''; var tu = c.split(' '), m = ''; tu.forEach(function(w){ if ((m + ' ' + w).trim().length > 380) { ra.push(m); m = w; } else m = (m + ' ' + w).trim(); }); cur = m; return; }   /* VA-BVNGON2 agy C2 */
+        if ((cur + ' ' + c).trim().length > 380) { ra.push(cur); cur = c; } else cur = (cur + ' ' + c).trim(); });
+      if (cur) ra.push(cur); return ra.slice(0, 4); }
+    var LOAI = { ngu_phap: 'Ngữ pháp', chinh_ta: 'Chính tả', viet_hoa: 'Viết hoa', dau_cau: 'Dấu câu' };
+    var BAO_AI = { HET_LUOT_EM: 'Hôm nay em đã dùng hết lượt kiểm của máy. Mai thử lại nhé.', HET_LUOT_LOP: 'Lớp đã dùng hết lượt kiểm hôm nay.', HET_LUOT_TONG: 'Máy kiểm đã hết lượt hôm nay.',
+      EM_KHONG_O_LOP: 'Máy chưa nhận ra em trong lớp — mở lại trang này từ trang tiến bộ nhé.', CAU_QUA_NGAN: 'Viết thêm vài câu tiếng Anh rồi kiểm nhé.', KHONG_PHAI_TRANG_NHA: 'Nút này chỉ chạy trên thaycong.com.' };
+    function veAi(phan){   /* phan: [{cau, loi[], meo}] — đánh số liên tục cả đoạn */
+      var so = 0, doan = '', ds = '', meo = '';
+      phan.forEach(function(p){
+        var loi = (p.loi || []).slice().sort(function(a, b){ return a.vt - b.vt; }), i = 0, h = '';
+        loi.forEach(function(x){ so++; x.__so = so; var cuoi = x.vt + String(x.trich).length; if (x.vt < i) return;
+          h += esc(p.cau.slice(i, x.thieu ? cuoi : x.vt)) + (x.thieu ? '<span class="chen">‸<b class="so">' + so + '</b></span>' : '<span class="sai">' + esc(p.cau.slice(x.vt, cuoi)) + '<b class="so">' + so + '</b></span>'); i = cuoi; });
+        doan += h + esc(p.cau.slice(i)) + ' ';
+        loi.forEach(function(x){ ds += '<div class="muc"><b class="so">' + x.__so + '</b><div><b style="color:#FCA5A5">' + (x.thieu ? 'Thiếu chữ/dấu sau «' + esc(x.trich) + '»' : '«' + esc(x.trich) + '»') + '</b>'
+          + '<span class="loai">' + (LOAI[x.loai] || 'Lỗi') + '</span><div>' + esc(x.goi_y || '') + '</div></div></div>'; });
+        if (!meo && p.meo) meo = p.meo;
+      });
+      aiHop.innerHTML = (so ? '<div class="tieu do">🔍 AI thấy ' + so + ' chỗ cần sửa</div>' : '<div class="tieu xanh">✓ AI không thấy lỗi ngữ pháp</div>')
+        + (so ? '<div class="doan">' + doan.trim() + '</div>' + ds : '') + (meo ? '<div class="meo"><b>💡 Writing tip</b> ' + esc(meo) + '</div>' : '')
+        + '<div class="cuoi">' + (so ? '✍ Em tự sửa trong ô viết (AI chỉ chỉ chỗ, không viết hộ), rồi nộp bài. ' : '') + 'AI có thể sót — thầy vẫn chấm bài của em.</div>';
+    }
+    aiNut.onclick = function(){
+      if (XEM) { aiHop.hidden = false; aiHop.innerHTML = '<p class="bao">Chế độ thầy xem thử — nút AI không gọi máy kiểm.</p>'; return; }   /* VA-BVNXEM-17-12 */
+      var t = chuanA(ta.value); aiHop.hidden = false; aiHop.classList.remove('cu');
+      if (t.split(' ').filter(function(w){ return /[A-Za-z]/.test(w); }).length < 15) { aiHop.innerHTML = '<p class="bao">Viết ít nhất 15 chữ rồi mới nhờ AI kiểm nhé (chưa trừ lượt).</p>'; return; }   /* VA-BVNGON2 agy C3 */
+      if (t === aiNut.__cau && aiNut.__kq) { veAi(aiNut.__kq); return; }   /* đoạn y như lần trước → xem lại, không tốn lượt */
+      if (aiDa() >= AI_TRAN) { aiHop.innerHTML = '<p class="bao">Em đã dùng hết ' + AI_TRAN + ' lượt AI kiểm cho bài này. Sửa theo gợi ý rồi nộp — thầy sẽ chấm.</p>'; return; }
+      var phan = catDoan(t), de = String(DE.de || '').replace(/<[^>]+>/g, '').slice(0, 300), kq = [], hong = '', moiTinh = false;
+      var khung = (DE.dan && DE.dan.buoc) ? DE.dan.buoc.map(function(b){ return String(b[0]).split(' · ')[0]; }).join(' → ').slice(0, 160) : '';
+      aiNut.disabled = true; aiHop.innerHTML = '<p style="margin:0;color:#B8C5D2">⏳ AI đang đọc bài của em…</p>';
+      (function mot(k){
+        if (k >= phan.length) {
+          aiNut.disabled = false;
+          if (hong) { aiHop.innerHTML = '<p class="bao">' + hong + '</p>'; aiVe(); return; }
+          if (chuanA(ta.value) !== t) { aiHop.innerHTML = '<p class="bao">Em đã sửa bài khi AI đang đọc — bấm kiểm lại nhé.</p>'; aiVe(); return; }
+          if (moiTinh) ghi(aiK, String(aiDa() + 1));
+          aiNut.__cau = t; aiNut.__kq = kq; veAi(kq); aiVe(); return;
+        }
+        var khac = phan.filter(function(_, j){ return j !== k; }).slice(0, 4);
+        var huy = window.AbortController ? new AbortController() : null, hen = setTimeout(function(){ try { huy && huy.abort(); } catch(e){} }, 25000);
+        fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: huy ? huy.signal : undefined,
+          body: JSON.stringify({ lop: EM.class_id, em: EM.id, cau: phan[k], chu_de: 'sentence writing', de: de, khung: khung, ngu_canh: khac }) })
+          .then(function(r){ return r.json().catch(function(){ return { ok: false, loi: 'HTTP_' + r.status }; }); })
+          .then(function(j){ clearTimeout(hen);
+            if (!j || !j.ok) { hong = BAO_AI[j && j.loi] || 'AI đang bận, chưa kiểm được. Em thử lại sau ít phút nhé (chưa trừ lượt).'; return mot(phan.length); }
+            if (!j.dem) moiTinh = true;
+            kq.push({ cau: j.cau || phan[k], loi: Array.isArray(j.loi) ? j.loi : [], meo: typeof j.meo === 'string' ? j.meo : '' }); mot(k + 1); })
+          .catch(function(){ clearTimeout(hen); hong = 'Chưa kết nối được với AI. Em thử lại sau nhé (chưa trừ lượt).'; mot(phan.length); });
+      })(0);
+    };
+    ta.addEventListener('input', function(){ if (!aiHop.hidden && aiNut.__cau) aiHop.classList.toggle('cu', chuanA(ta.value) !== aiNut.__cau); aiVe(); });
+    aiVe();
     document.getElementById('nop').addEventListener('click', function(){
+      if (XEM) { bao.className = 'bao'; bao.textContent = 'Chế độ thầy xem thử — không gửi bài.'; return; }   /* VA-BVNXEM-17-12 */
       var t = ta.value.trim(), n = this;
       if (!t) { bao.className = 'bao loi'; bao.textContent = '⚠ Viết đoạn văn trước đã nhé.'; return; }
       if (t.length > 3000) { bao.className = 'bao loi'; bao.textContent = '⚠ Bài dài quá 3000 ký tự — em rút gọn rồi nộp.'; return; }
       n.disabled = true; bao.className = 'bao'; bao.textContent = '⏳ Đang gửi…';
       fetch(SB + '/rest/v1/submissions', { method: 'POST', headers: Object.assign(H(), { Prefer: 'return=minimal' }),
         body: JSON.stringify({ student_id: EM.id, class_id: EM.class_id, lesson: 'BOARD-' + BAI + '-VIETNHA',
-                               right_cnt: 0, total_cnt: 0, blank_cnt: 0, items: [{ doan: t, q: 'viet', loai: 'nha' }], source: 'api' }) })
+                               right_cnt: 0, total_cnt: 0, blank_cnt: 0, items: [(function(){ var it = { doan: t, q: 'viet', loai: 'nha' }, nd = parseInt(lay(kh() + ':dan'), 10) || 0; if (nd) it.dan_thu = nd; return it; })()], source: 'api' })   /* VA-BVNGON-17-12: số lần thử dán */ })
       .then(function(r){
         n.disabled = false;
         if (r.ok) { var g = gio(); ghi(kh() + ':nop', g); var d = dem(t);
@@ -382,7 +528,9 @@ button,.nut{ font:inherit; cursor:pointer; } .nut{ display:inline-block; backgro
     DE = kq[0] && kq[0].bai && kq[0].bai[BAI]; NOI = kq[2] && kq[2].bai && kq[2].bai[BAI];
     if (!DE && !NOI) { loi('Bài ' + esc(BAI) + ' chưa có bài về nhà trên trang này.'); return; }
     EM = kq[1];
+    if (NOI && !DE && XEM) { EM = { id: 'xem-thu', class_id: '', name: '(thầy xem thử — đừng bấm nộp)' }; veNoi(); return; }   /* VA-NOIGON-17-12: ?xem=thay cho bài nói */
     if (NOI && !DE) { if (!EM || !EM.id || !EM.class_id) { loi('Chưa nhận ra em — mở trang này bằng nút «🎤 Thu bài nói» trong trang tiến bộ nhé.'); return; } veNoi(); return; }
+    if (XEM) { EM = { id: 'xem-thu', class_id: '', name: '(thầy xem thử — không nộp, không gọi AI)' }; ve(null, null, null); return; }   /* VA-BVNXEM-17-12 */
     if (!EM || !EM.id || !EM.class_id) { loi('Chưa nhận ra em — mở trang này bằng nút «✍️ Viết bài về nhà» trong trang tiến bộ nhé.'); return; }
     return Promise.all([docDs('BOARD-' + BAI + '-VIETNHA'), doc('BOARD-' + BAI + '-VIET'), doc('BOARD-' + BAI + '-VIETCHAM')])
       .then(function(r){ DS_NOP = r[0] || []; ve(DS_NOP[0] || null, r[1], r[2]); hanNop(); });
@@ -393,20 +541,60 @@ button,.nut{ font:inherit; cursor:pointer; } .nut{ display:inline-block; backgro
     try { sessionStorage.setItem('stu:id', EM.id); sessionStorage.setItem('stu:class', EM.class_id); if (EM.name) sessionStorage.setItem('stu:name', EM.name); } catch(e){}
     document.body.setAttribute('data-lesson', BAI); document.title = 'Bài nói về nhà · ' + BAI;
     var link = NOI.f + (MAXEM ? '?ma=' + encodeURIComponent(MAXEM) + '&nha=1' : '?nha=1');
-    $app.innerHTML = '<h1>🎤 Bài nói về nhà<span class="vi">' + esc(BAI) + '</span></h1>' + (EM.name ? '<p class="sub">👩‍🎓 ' + esc(EM.name) + '</p>' : '')
+    $app.innerHTML = '<h1>🎤 Bài nói về nhà<span class="vi">' + esc(String(NOI.ten || BAI).replace(/^🎤\s*Bài nói về nhà\s*·\s*/, '')) + '</span></h1>'   /* VA-NOIGON-17-12: tên bài, không mã */ + (EM.name ? '<p class="sub">👩‍🎓 ' + esc(EM.name) + '</p>' : '')
       /* ==VA-THUMIC-15-11== thử micro trước khi thu: vạch nhảy theo tiếng + báo nghe được chưa (bài thu im lặng hay do micro bị chặn / mở trong Zalo) */
-      + '<div class="the" id="thuMic"><b>🎙 Thử micro trước</b> <span class="vi" style="display:inline">· nói «hello» xem vạch có nhảy không</span>'
+      + '<details class="the thuMicGap" id="thuMic"><summary>🎙 Thử micro trước (nên làm ở lần đầu) — bấm để mở</summary><span class="vi" style="display:inline">Nói «hello» xem vạch có nhảy không</span>'   /* VA-NOIGON-17-12 gập sẵn */
       + (/Zalo/i.test(navigator.userAgent || '') ? '<p class="loi" style="margin:6px 0">⚠ Em đang mở trong Zalo — Zalo hay chặn micro. Bấm ⋯ → «Mở bằng trình duyệt» rồi thu.</p>' : '')
       + '<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><button class="nut phu" id="micNut" type="button" style="margin:0">▶ Thử micro</button>'
       + '<div style="flex:1;height:14px;border-radius:7px;background:#0e1828;border:1px solid #2c4670;overflow:hidden"><div id="micVach" style="height:100%;width:0;background:var(--xanh);transition:width .08s"></div></div></div>'
-      + '<p class="sub" id="micBao" style="margin:6px 0 0"></p></div>'
+      + '<p class="sub" id="micBao" style="margin:6px 0 0"></p></details>'
       + '<div id="page"><section class="slide on" data-label="🎤 Bài nói về nhà" data-btnoi="' + 'VA-BAIVENHA2-14-11' + '">' + NOI.html + '</section></div>'
       + '<a class="nut phu" href="' + esc(link) + '">📖 Mở bài học</a>'
       + (MAXEM ? '<a class="nut phu" id="veTB" href="tien-bo.html?ma=' + encodeURIComponent(MAXEM) + '">← Trang tiến bộ</a>' : '')   /* ==VA-VETB-15-11== */
       + '<p class="sub">Dấu ✅ trên trang tiến bộ hiện sau khi máy chủ cộng điểm (khoảng 15 phút). Nộp lại bao nhiêu lần cũng được — thầy lấy bản mới nhất.</p>';
     hanNop(); thuMic();
+    gonNoi();   /* VA-NOIGON-17-12 */
     var sc = document.createElement('script'); sc.src = 'bai-ve-nha-noi.js?v=127a8599'; document.body.appendChild(sc);
   }
+  /* ==VA-NOIGON-17-12== gọn phần nói: khung hướng dẫn EN|VI + gợi ý gập dưới mỗi câu (đợi máy thu dựng xong các khối .thuNoi) */
+  function gonNoi(){   /* ==VA-NOIGON2-17-12== */
+    var ngu = lay('bvn:ngu') === 'vi' ? 'vi' : 'en';
+    var HD = { en: '<ol class="hdBuoc"><li>🎙 Tap <b>«Bấm để thu»</b> (Record).</li><li>🔊 Play the question, then 🗣 answer in English — about 10–30 seconds (A1: 1–3 short sentences).</li><li>⏹ Stop, 🎧 listen again, then tap <b>📤 Nộp</b> for each question.</li><li>🔈 Use the phone speaker, not headphones, so the recording has the question. You can submit again — the latest one counts.</li></ol>',
+               vi: '<ol class="hdBuoc"><li>🎙 Bấm <b>«Bấm để thu»</b>.</li><li>🔊 Bấm nghe câu hỏi, rồi 🗣 trả lời bằng tiếng Anh — khoảng 10–30 giây (A1: 1–3 câu ngắn).</li><li>⏹ Dừng, 🎧 nghe lại, rồi bấm <b>📤 Nộp</b> cho từng câu.</li><li>🔈 Bật loa ngoài, đừng đeo tai nghe (để bản thu có cả câu hỏi). Nộp lại được — thầy lấy bản mới nhất.</li></ol>' };
+    var NHAC = /^B1/.test(BAI) ? 'Mẫu nói về chủ đề KHÁC — em nói về thẻ em chọn, dùng khung câu 🧩 giống mẫu.' : 'Đọc mẫu cho quen, rồi nói lại bằng ý của em — đổi ít nhất 1–2 chi tiết.';   /* VA-NOIGON3: B1 mẫu khác đề */
+    var datGio = function(sec0){ var tg = sec0 && /(more than|at least|about)?\s*(\d+\s*[–-]\s*\d+|\d+)\s*(seconds?|minutes?)/i.exec(sec0.textContent), dv = tg && /min/i.test(tg[3]) ? (tg[2] === '1' ? ['minute', 'phút'] : ['minutes', 'phút']) : ['seconds', 'giây'];   /* B1 «About 1 minute» */   /* VA-NOIB1MOI-17-12: thời lượng theo slide (B1 «About 45 seconds», A2 «more than 10 seconds») */
+    if (tg && tg[2] !== '10–30') { var tr = (tg[1] || 'about').toLowerCase(), trv = tr === 'about' ? 'khoảng' : 'hơn';
+      HD.en = HD.en.replace('about 10–30 seconds (A1: 1–3 short sentences)', tr + ' ' + tg[2] + ' ' + dv[0]); HD.vi = HD.vi.replace('khoảng 10–30 giây (A1: 1–3 câu ngắn)', trv + ' ' + tg[2] + ' ' + dv[1]); } };   /* VA-NOIGON3-17-12: gọi khi slide ĐÃ hiện (soi lần 2: đọc trước vòng chờ → slide tới trễ thì rơi về 10–30 giây) */
+    var mau2 = null; fetch('noi-goi-y.json?v=' + Math.floor(Date.now() / 36e5)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ mau2 = j && j.bai && j.bai[BAI] || []; }).catch(function(){ mau2 = []; });
+    var lan = 0, xongHd = false, t = setInterval(function(){
+      var sec = document.querySelector('#page section.slide'); lan++;
+      if (!sec) { if (lan > 60) clearInterval(t); return; }
+      if (!xongHd && sec.querySelector('.hdNoi')) xongHd = true;   /* VA-NOIGON3: gonNoi gọi lần 2 → không dựng khung thứ hai */
+      if (!xongHd) { xongHd = true; datGio(sec);   /* khung «Cách làm» dựng NGAY — không chờ máy thu, không chờ json */
+        var hd = el('div', 'hdNoi'); hd.innerHTML = '<div class="deDau"><b>Cách làm</b><span class="ngu"><button type="button" data-ngu="en">EN</button><button type="button" data-ngu="vi">VI</button></span></div><div class="hdNoiChu"></div>';
+        var h2 = sec.querySelector(':scope > h2'); if (h2) h2.insertAdjacentElement('afterend', hd); else sec.insertBefore(hd, sec.firstChild);
+        var dat = function(n){ ngu = n; ghi('bvn:ngu', n); hd.querySelector('.hdNoiChu').innerHTML = HD[n];
+          [].forEach.call(hd.querySelectorAll('[data-ngu]'), function(b){ b.classList.toggle('on', b.getAttribute('data-ngu') === n); }); };
+        [].forEach.call(hd.querySelectorAll('[data-ngu]'), function(b){ b.onclick = function(){ dat(b.getAttribute('data-ngu')); }; }); dat(ngu);
+        [].forEach.call(sec.querySelectorAll(':scope > .sub'), function(x){ var t = x.textContent; if (x.closest('.hdNoi')) return;
+          if (/⏱/.test(t)) x.style.display = 'none';   /* thời lượng đã vào khung Cách làm */
+          else if (/→/.test(t)) { if (/thẻ|card/i.test(t)) x.innerHTML = x.innerHTML.replace(/\s*Bấm[\s\S]*$/, '').replace(/\s*\((?:thông tin ở |xem )?slide \d+\)/g, ''); else x.style.display = 'none'; } });   /* B1: giữ «Chọn MỘT thẻ em CHƯA giải thích trên lớp», bỏ phần bấm nút trùng */   /* A1: dòng hướng dẫn cũ «Bấm 🎙 Thu → …» — đã có khung Cách làm */
+      }
+      if (lan < 12 && (!sec.querySelector('.thuNoi') || mau2 === null)) return;   /* chờ máy thu + json tối đa 3 giây */
+      clearInterval(t); if (mau2 === null) mau2 = []; if (sec.querySelector('details.goiYNoi')) return;
+      [].forEach.call(sec.querySelectorAll('.ytNoi'), function(q, i){
+        var g = el('details', 'goiYNoi'); g.appendChild(el('summary', null, '💬 Xem gợi ý · câu mẫu'));
+        var c1 = i === 0 ? sec.querySelector('.tnMauC1') : null;
+        if (!c1 && i === 0) { var lo = [].slice.call(sec.querySelectorAll('.sub.goiY, .cauNoiMau')); if (lo.length) { var dcu = lo[lo.length - 1].closest('details'); c1 = el('div'); lo.forEach(function(x){ c1.appendChild(x); }); if (dcu && !dcu.classList.contains('goiYNoi')) { var sm0 = dcu.querySelector('summary .vi'); if (sm0) c1.insertBefore(el('div', 'vi', sm0.textContent.replace(/^\s*—\s*/, '')), c1.firstChild); dcu.style.display = 'none'; } } }   /* B1: mẫu nằm trong <details> riêng của slide */
+        if (c1) { [].forEach.call(c1.querySelectorAll('.sub'), function(x){ x.style.display = 'none'; }); g.appendChild(c1); }   /* A1: lời dặn «chưa biết nói gì thì đọc câu này lên» là .sub thường */   /* lời dặn cũ của slide ẩn — dùng MỘT lời dặn chung */
+        else if (mau2[i - 1]) g.appendChild(el('div', 'mauNoi', '“' + mau2[i - 1] + '”'));
+        else return;
+        g.appendChild(el('div', 'vi', NHAC));
+        q.insertAdjacentElement('afterend', g);
+      });
+    }, 250);
+  }
+
   /* ==VA-THUMIC-15-11== thử micro: mở micro 8 giây, đo âm lượng (AnalyserNode), nghe được tiếng → «✓ Micro nghe được»; rồi tắt hẳn để ô thu dùng */
   function thuMic(){
     var nut = document.getElementById('micNut'), vach = document.getElementById('micVach'), bao = document.getElementById('micBao'); if (!nut) return;
@@ -452,7 +640,7 @@ button,.nut{ font:inherit; cursor:pointer; } .nut{ display:inline-block; backgro
 
 <!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
 <div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
-<script src="/bot-ph.js?v=62944d65" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><script data-va="VA-C1L2NOIMUC-02-12">/* VA-BVNMUC-02-12 */
+<script src="/bot-ph.js?v=e9881650" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><script data-va="VA-C1L2NOIMUC-02-12">/* VA-BVNMUC-02-12 */
 /* ==VA-C1L2NOIMUC-02-12== bài nói về nhà: một mức cho cả bài */
 (function () {
   if (window.__nmMuc) return; window.__nmMuc = 1;

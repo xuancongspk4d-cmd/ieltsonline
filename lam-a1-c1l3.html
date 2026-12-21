@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A1LSC1L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -369,7 +384,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="17" data-p="5">
-<div class="phead"><span class="pso">Phần 5/7</span> · 🎧 Dictation · Round 1 · câu 13–15</div>
+<div class="phead"><span class="pso">Phần 5/7</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
   <h2>Why are vertical gardens good? 🌿</h2>
   <div class="vi">Dùng ghi chú của em. Viết 2 câu, thầy gọi 2–3 em đọc — em khá đọc thêm câu ⭐.</div>
@@ -378,52 +393,54 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub goiY">💡 Use your notes from Listen 1 and Listen 2.</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">✍ Keep your two «Use what you heard» sentences. · 💡 Bonus: design your own vertical garden.</div><div class="btvnDong">🎧 Dictation Round 1 (3 câu, cuối bài)</div><a class="btvnNut" data-btvn="lai" href="#">🔁 Làm lại các câu em làm sai →</a><a class="btvnNut" data-btvn="extra" href="#">⭐ Làm phần Extra →</a><a class="btvnNut" data-va="VA-KDA1-24-11" href="https://ieltsonline.uk/khoi-dong-a1.html?nha=1&bai=A1LSC1L3" target="_blank" rel="noopener">🎯 Bài riêng của em: 5 câu →</a><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><a class="btvnNut" href="https://ieltsonline.uk/ghi-vo-a1.html?bai=A1LSC1L3" target="_blank" rel="noopener">📒 Ghi vào vở: từ vựng (chép tay) →</a><a class="btvnNut" data-btvn="tu" href="https://ieltsonline.uk/hoc-a1-c1l4.html?nha=1#5" target="_blank" rel="noopener">🃏 Xem trước từ vựng bài mới →</a></div>
+  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">✍ Keep your two «Use what you heard» sentences. · 💡 Bonus: design your own vertical garden.</div><div class="btvnDong">🎧 Dictation Round 1 (5 câu, cuối bài)</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 4 · Soft Skills &amp; Review</span></div></details>
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
-  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/3</span><span class="dictDem"></span></div>
-  <div class="dictGhi">📌 Bắt buộc ở nhà (3 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
     <div class="crow dictRow" data-qn="120" data-dt-a="6.57" data-dt-b="10.56"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=6.57,10.56"></audio></span>When you think of a big <input class="gap" data-a="city" placeholder="1 word">, what do you think of?</div>
     <div class="crow dictRow" data-qn="121" data-dt-a="91.50" data-dt-b="94.71"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=91.50,94.71"></audio></span>Look at this <input class="gap" data-a="picture" placeholder="1 word">. What do you see?</div>
     <div class="crow dictRow" data-qn="122" data-dt-a="137.02" data-dt-b="139.05"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=137.02,139.05"></audio></span>Look at these other <input class="gap" data-a="photos" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="20.47" data-dt-b="24.68"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=20.47,24.68"></audio></span>Yes, and buses, trucks, and <input class="gap" data-a="trains" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="103.32" data-dt-b="106.13"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=103.32,106.13"></audio></span>Vertical means up and <input class="gap" data-a="down" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="18" data-p="6" id="extra">
-<div class="phead"><span class="pso">Phần 6/7 · EXTRA</span> · 🗂 Vocabulary review · câu 16–23</div>
+<div class="phead"><span class="pso">Phần 6/7 · EXTRA</span> · 🗂 Vocabulary review · câu 18–22</div>
 
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>🗂 Vocabulary review · tap a word, then a blank</div>
   <h2>Complete the sentences </h2>
   <div class="vi">Bấm chọn từ, rồi bấm vào chỗ trống. Đặt đủ các từ rồi xem kết quả.</div>
-  <div id="chips"><span class="tuchip">air</span><span class="tuchip">beautiful</span><span class="tuchip">dirty</span><span class="tuchip">grow</span><span class="tuchip">plants</span><span class="tuchip">problem</span><span class="tuchip">side</span><span class="tuchip">space</span></div>
+  <div id="chips"><span class="tuchip">beautiful</span><span class="tuchip">grow</span><span class="tuchip">problem</span><span class="tuchip">side</span><span class="tuchip">space</span></div>
   <div class="grid" id="mrows">
-    <div class="sub"><span class="qno">16</span>Trees make oxygen. Oxygen is in the <select class="blank" data-qn="19" data-w="air"><option value="">— chọn —</option><option>air</option><option>beautiful</option><option>dirty</option><option>grow</option><option>plants</option><option>problem</option><option>side</option><option>space</option></select>.</div>
-    <div class="sub"><span class="qno">17</span>Cars and factories make the air <select class="blank" data-qn="20" data-w="dirty"><option value="">— chọn —</option><option>air</option><option>beautiful</option><option>dirty</option><option>grow</option><option>plants</option><option>problem</option><option>side</option><option>space</option></select> .</div>
-    <div class="sub"><span class="qno">18</span>Dirty air is a big <select class="blank" data-qn="21" data-w="problem"><option value="">— chọn —</option><option>air</option><option>beautiful</option><option>dirty</option><option>grow</option><option>plants</option><option>problem</option><option>side</option><option>space</option></select> for our health.</div>
-    <div class="sub"><span class="qno">19</span>Trees, flowers and other green <select class="blank" data-qn="22" data-w="plants"><option value="">— chọn —</option><option>air</option><option>beautiful</option><option>dirty</option><option>grow</option><option>plants</option><option>problem</option><option>side</option><option>space</option></select> clean the air.</div>
-    <div class="sub"><span class="qno">20</span>In a big city there is not much <select class="blank" data-qn="23" data-w="space"><option value="">— chọn —</option><option>air</option><option>beautiful</option><option>dirty</option><option>grow</option><option>plants</option><option>problem</option><option>side</option><option>space</option></select> for a garden.</div>
-    <div class="sub"><span class="qno">21</span>So people put a garden on the <select class="blank" data-qn="24" data-w="side"><option value="">— chọn —</option><option>air</option><option>beautiful</option><option>dirty</option><option>grow</option><option>plants</option><option>problem</option><option>side</option><option>space</option></select> of a building.</div>
-    <div class="sub"><span class="qno">22</span>The plants <select class="blank" data-qn="25" data-w="grow"><option value="">— chọn —</option><option>air</option><option>beautiful</option><option>dirty</option><option>grow</option><option>plants</option><option>problem</option><option>side</option><option>space</option></select> up the wall, not out.</div>
-    <div class="sub"><span class="qno">23</span>A vertical garden is useful and <select class="blank" data-qn="26" data-w="beautiful"><option value="">— chọn —</option><option>air</option><option>beautiful</option><option>dirty</option><option>grow</option><option>plants</option><option>problem</option><option>side</option><option>space</option></select> .</div>
+    <div class="sub"><span class="qno">18</span>Dirty air is a big <select class="blank" data-qn="21" data-w="problem"><option value="">— chọn —</option><option>beautiful</option><option>grow</option><option>problem</option><option>side</option><option>space</option></select> for our health.</div>
+    <div class="sub"><span class="qno">19</span>In a big city there is not much <select class="blank" data-qn="23" data-w="space"><option value="">— chọn —</option><option>beautiful</option><option>grow</option><option>problem</option><option>side</option><option>space</option></select> for a garden.</div>
+    <div class="sub"><span class="qno">20</span>So people put a garden on the <select class="blank" data-qn="24" data-w="side"><option value="">— chọn —</option><option>beautiful</option><option>grow</option><option>problem</option><option>side</option><option>space</option></select> of a building.</div>
+    <div class="sub"><span class="qno">21</span>The plants <select class="blank" data-qn="25" data-w="grow"><option value="">— chọn —</option><option>beautiful</option><option>grow</option><option>problem</option><option>side</option><option>space</option></select> up the wall, not out.</div>
+    <div class="sub"><span class="qno">22</span>A vertical garden is useful and <select class="blank" data-qn="26" data-w="beautiful"><option value="">— chọn —</option><option>beautiful</option><option>grow</option><option>problem</option><option>side</option><option>space</option></select> .</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="19" data-p="7">
-<div class="phead"><span class="pso">Phần 7/7</span> · 🎧 Dictation · Round 2 · câu 24–25</div>
+<div class="phead"><span class="pso">Phần 7/7</span> · 🎧 Dictation · Round 2 · câu 23–27</div>
 
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
-  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/2</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà (2 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="125" data-dt-a="2.43" data-dt-b="5.40"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=2.43,5.40"></audio></span>Please sit down. Let’s <input class="gap" data-a="begin" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="126" data-dt-a="122.54" data-dt-b="123.71"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=122.54,123.71"></audio></span>Yes, I <input class="gap" data-a="think" placeholder="1 word"> so, too.</div>
+    <div class="crow dictRow" data-qn="125" data-dt-a="2.43" data-dt-b="5.40"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=2.43,5.40"></audio></span>Please sit down. Let’s <input class="gap" data-a="begin" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="122.54" data-dt-b="123.71"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=122.54,123.71"></audio></span>Yes, I <input class="gap" data-a="think" placeholder="1 word"> so, too.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="38.35" data-dt-b="42.22"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=38.35,42.22"></audio></span>No, there are not many trees or <input class="gap" data-a="flowers" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="18.79" data-dt-b="20.32"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=18.79,20.32"></audio></span>A lot of <input class="gap" data-a="cars" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="10.79" data-dt-b="12.74"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_03a.mp3#t=10.79,12.74"></audio></span>Buildings and <input class="gap" data-a="people" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -1020,7 +1037,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

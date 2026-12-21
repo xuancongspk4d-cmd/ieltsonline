@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="GIA18">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -226,7 +241,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="6" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 🔍 Spot the mistake · câu 1–6</div>
+<div class="phead"><span class="pso">Phần 2/5</span> · 🔍 Spot the mistake · câu —</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 💡 Rule · Wh- + do / does</summary><div class="kick k-lav"><span class="dot"></span>💡 The rule · Wh- + do / does</div>
   <h2>Where do you live? · When does she play?</h2>
   <div class="vi">Câu hỏi để chọn: chủ ngữ là I / you / we / they hay he / she / it? Câu trả lời là nơi chốn, đồ vật hay thời gian?</div>
@@ -246,12 +261,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Each question has ONE wrong word or is correct. Keep the people and the activity. Tap ONE wrong word, or tap ✓ No mistake. Each mistake is fixed by changing one word.</div>
   <div class="vi">Mỗi câu hỏi có MỘT từ sai hoặc đúng sẵn. Giữ nguyên người và hoạt động. Chạm vào MỘT từ sai, hoặc bấm ✓ No mistake. Mỗi lỗi sửa bằng cách đổi một từ.</div>
   <div>
-    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">1</span></div><span class="qopt inline" data-q="s1">Where</span> <span class="qopt inline" data-q="s1" data-ok="">do</span> <span class="qopt inline" data-q="s1">your</span> <span class="qopt inline" data-q="s1">dad</span> <span class="qopt inline" data-q="s1">work?</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
-    <div class="qitem" data-qn="23"><div class="qt"><span class="qno">2</span></div><span class="qopt inline" data-q="s2">What</span> <span class="qopt inline" data-q="s2">does</span> <span class="qopt inline" data-q="s2">she</span> <span class="qopt inline" data-q="s2" data-ok="">wants</span> <span class="qopt inline" data-q="s2">for</span> <span class="qopt inline" data-q="s2">dinner?</span> <span class="qopt inline" data-q="s2">✓ No mistake</span></div>
-    <div class="qitem" data-qn="24"><div class="qt"><span class="qno">3</span></div><span class="qopt inline" data-q="s3">When</span> <span class="qopt inline" data-q="s3" data-ok="">does</span> <span class="qopt inline" data-q="s3">they</span> <span class="qopt inline" data-q="s3">go</span> <span class="qopt inline" data-q="s3">swimming?</span> <span class="qopt inline" data-q="s3">✓ No mistake</span></div>
-    <div class="qitem" data-qn="25"><div class="qt"><span class="qno">4</span></div><span class="qopt inline" data-q="s4">Where</span> <span class="qopt inline" data-q="s4">do</span> <span class="qopt inline" data-q="s4">you</span> <span class="qopt inline" data-q="s4">buy</span> <span class="qopt inline" data-q="s4">your</span> <span class="qopt inline" data-q="s4">books?</span> <span class="qopt inline" data-q="s4" data-ok="">✓ No mistake</span></div>
-    <div class="qitem" data-qn="26"><div class="qt"><span class="qno">5</span> <i>"She plays the piano after school." (⏰ hỏi về thời gian) —</i></div><span class="qopt inline" data-q="s5" data-ok="">Where</span> <span class="qopt inline" data-q="s5">does</span> <span class="qopt inline" data-q="s5">she</span> <span class="qopt inline" data-q="s5">play</span> <span class="qopt inline" data-q="s5">the</span> <span class="qopt inline" data-q="s5">piano?</span> <span class="qopt inline" data-q="s5">✓ No mistake</span></div>
-    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">6</span></div><span class="qopt inline" data-q="s6">What</span> <span class="qopt inline" data-q="s6" data-ok="">do</span> <span class="qopt inline" data-q="s6">Lan</span> <span class="qopt inline" data-q="s6">read</span> <span class="qopt inline" data-q="s6">at</span> <span class="qopt inline" data-q="s6">night?</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
+    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">S1</span></div><span class="qopt inline" data-q="s1">Where</span> <span class="qopt inline" data-q="s1" data-ok="">do</span> <span class="qopt inline" data-q="s1">your</span> <span class="qopt inline" data-q="s1">dad</span> <span class="qopt inline" data-q="s1">work?</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
+    <div class="qitem" data-qn="23"><div class="qt"><span class="qno">S2</span></div><span class="qopt inline" data-q="s2">What</span> <span class="qopt inline" data-q="s2">does</span> <span class="qopt inline" data-q="s2">she</span> <span class="qopt inline" data-q="s2" data-ok="">wants</span> <span class="qopt inline" data-q="s2">for</span> <span class="qopt inline" data-q="s2">dinner?</span> <span class="qopt inline" data-q="s2">✓ No mistake</span></div>
+    <div class="qitem" data-qn="24"><div class="qt"><span class="qno">S3</span></div><span class="qopt inline" data-q="s3">When</span> <span class="qopt inline" data-q="s3" data-ok="">does</span> <span class="qopt inline" data-q="s3">they</span> <span class="qopt inline" data-q="s3">go</span> <span class="qopt inline" data-q="s3">swimming?</span> <span class="qopt inline" data-q="s3">✓ No mistake</span></div>
+    <div class="qitem" data-qn="25"><div class="qt"><span class="qno">S4</span></div><span class="qopt inline" data-q="s4">Where</span> <span class="qopt inline" data-q="s4">do</span> <span class="qopt inline" data-q="s4">you</span> <span class="qopt inline" data-q="s4">buy</span> <span class="qopt inline" data-q="s4">your</span> <span class="qopt inline" data-q="s4">books?</span> <span class="qopt inline" data-q="s4" data-ok="">✓ No mistake</span></div>
+    <div class="qitem" data-qn="26"><div class="qt"><span class="qno">S5</span> <i>"She plays the piano after school." (⏰ hỏi về thời gian) —</i></div><span class="qopt inline" data-q="s5" data-ok="">Where</span> <span class="qopt inline" data-q="s5">does</span> <span class="qopt inline" data-q="s5">she</span> <span class="qopt inline" data-q="s5">play</span> <span class="qopt inline" data-q="s5">the</span> <span class="qopt inline" data-q="s5">piano?</span> <span class="qopt inline" data-q="s5">✓ No mistake</span></div>
+    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">S6</span></div><span class="qopt inline" data-q="s6">What</span> <span class="qopt inline" data-q="s6" data-ok="">do</span> <span class="qopt inline" data-q="s6">Lan</span> <span class="qopt inline" data-q="s6">read</span> <span class="qopt inline" data-q="s6">at</span> <span class="qopt inline" data-q="s6">night?</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -281,11 +296,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Type ONE word. Use the word in parentheses.</div>
   <div class="vi">Gõ MỘT từ, dùng từ trong ngoặc.</div>
   <div class="grid">
-    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">11</span>Where <input class="gap" data-a="does" placeholder="one word"> your best friend live? <span class="goiY">(do / does)</span></div></div>
-    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">12</span>When <input class="gap" data-a="do" placeholder="one word"> you do your homework? <span class="goiY">(do / does)</span></div></div>
-    <div class="qitem" data-qn="16"><div class="qline"><span class="qno">13</span>What does Tom <input class="gap" data-a="watch" placeholder="one word"> on TV? <span class="goiY">(watch)</span></div></div>
-    <div class="qitem" data-qn="17"><div class="qline"><span class="qno">14</span>Where do your parents <input class="gap" data-a="work" placeholder="one word">? <span class="goiY">(work)</span></div></div>
-    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">15</span>"<input class="gap" data-a="When" placeholder="one word"> does the movie start?" — "At 8 p.m." <span class="goiY">(Where / What / When)</span></div></div>
+    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">11</span>Where <input class="gap" data-a="does" placeholder="one word"> your best friend live? <span class="g5Ngoac">(do / does)</span></div></div>
+    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">12</span>When <input class="gap" data-a="do" placeholder="one word"> you do your homework? <span class="g5Ngoac">(do / does)</span></div></div>
+    <div class="qitem" data-qn="16"><div class="qline"><span class="qno">13</span>What does Tom <input class="gap" data-a="watch" placeholder="one word"> on TV? <span class="g5Ngoac">(watch)</span></div></div>
+    <div class="qitem" data-qn="17"><div class="qline"><span class="qno">14</span>Where do your parents <input class="gap" data-a="work" placeholder="one word">? <span class="g5Ngoac">(work)</span></div></div>
+    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">15</span>"<input class="gap" data-a="When" placeholder="one word"> does the movie start?" — "At 8 p.m." <span class="g5Ngoac">(Where / What / When)</span></div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -984,7 +999,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

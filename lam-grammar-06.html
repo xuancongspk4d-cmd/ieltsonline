@@ -176,6 +176,14 @@ section.phan{ background:#132634; border:1px solid rgba(255,255,255,.14); border
 .phead{ font-weight:800; color:var(--amber); margin-bottom:6px; } .pso{ color:var(--teal); }
 details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; padding:8px 12px; margin:8px 0; }
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
+/* ==VA-GIA03S5-19-12== khuôn luật «pc» (GIA 03 slide 5): trang nhẹ không có công tắc → dạng đầy đủ + bảng be luôn hiện */
+details.hoc .pcNgan, details.hoc .pcMui, details.hoc .pcSw{ display:none; }
+details.hoc .pcBe{ color:#E5C46F; } details.hoc .pcNot{ color:#E8B18F; } details.hoc .pcV{ color:#8ED5C6; } details.hoc .pcSai{ color:#ff8a80; } details.hoc .pcDung{ color:#6ee7b7; }
+details.hoc .pcCT{ display:inline-block; padding:2px 10px; border:2px solid rgba(229,196,111,.65); border-radius:10px; font-weight:800; }
+details.hoc .pcBe3{ display:inline-grid; grid-template-columns:auto auto auto; border:1px solid #5D7088; border-radius:8px; margin:6px 0 6px 8px; text-align:center; vertical-align:middle; } details.hoc .pcBe3>div{ padding:2px 8px; }
+details.hoc .pc3, details.hoc .pcHop{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin:6px 0; }
+details.hoc .qcNut{ display:none; } details.hoc .sgIng{ color:#E5C46F; } details.hoc .sgBo{ color:#E8B18F; } details.hoc .sgDb{ color:#8ED5C6; text-decoration:underline; } details.hoc .sg3{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; } details.hoc .sgVi{ font-size:.85em; color:#AEB9C8; }   /* VA-GIA03S6-19-12 */
+details.hoc .pcVi{ font-size:.85em; color:#AEB9C8; } details.hoc .pcO{ border:1px solid #5D7088; border-radius:8px; padding:4px 8px; } details.hoc .pcVach{ display:inline-block; width:14px; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
@@ -201,7 +209,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="GIA06">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -225,17 +248,23 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="6" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 🔍 Spot the mistake · câu 1–6</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 💡 Rule · past continuous</summary><div class="kick k-lav"><span class="dot"></span>💡 The rule · past continuous</div>
-  <h2>I was reading · they were playing</h2>
-  <div class="vi">Dùng cho việc ĐANG diễn ra tại một thời điểm trong quá khứ (at 8 p.m. last night · at this time yesterday).</div>
-  <div class="grid giaL1">
-    <div class="card"><div class="big">➕ Affirmative</div><div class="sub"><span class="giaCT" data-va="VA-GIACONGTHUC-22-11">S + was / were + V-ing</span><br><i>I / he / she / it <b>was</b> reading</i><br><i>you / we / they <b>were</b> reading</i></div></div>
-    <div class="card"><div class="big">➖ Negative</div><div class="sub"><span class="giaCT" data-va="VA-GIACONGTHUC-22-11">S + wasn't / weren't + V-ing</span><br><i>I / he / she / it <b>wasn't</b> reading</i><br><i>you / we / they <b>weren't</b> reading</i></div></div>
-    <div class="card"><div class="big">❓ Question</div><div class="sub"><span class="giaCT" data-va="VA-GIACONGTHUC-22-11">Was / Were + S + V-ing?</span><br><i><b>Was</b> I / he / she / it reading?</i><br><i><b>Were</b> you / we / they reading?</i></div></div>
+<div class="phead"><span class="pso">Phần 2/5</span> · 🔍 Spot the mistake · câu —</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 💡 Rule · past continuous</summary><div class="kick k-lav"><span class="dot"></span>💡 Past continuous · Quá khứ tiếp diễn</div>
+  <div class="pcDong">Việc <b>đang diễn ra</b> tại một thời điểm trong quá khứ.</div>
+  <div class="pcTren"><span class="pcCT giaCT" data-va="VA-GIACONGTHUC-22-11">S + <b class="pcBe">was / were</b> + <b class="pcV">V-ing</b></span>
+    <label class="pcMui"><input type="checkbox" class="pcMuiO"><span class="pcMuiN">➜</span></label>
+    <div class="pcBe3"><div class="pcS">I · He · She · It · Tom</div><div class="pcS">You · We · They · My friends</div><div class="pcBeO"><b class="pcBe">was</b></div><div class="pcBeO"><b class="pcBe">were</b></div></div></div>
+  <div class="pc3">
+    <div class="card"><div class="big"><span class="pcKy">+</span>Affirmative</div><div class="pcVi">Khẳng định</div><div class="pcCau">I <b class="pcBe">was</b> <b class="pcV">reading</b>.<br>She <b class="pcBe">was</b> <b class="pcV">cooking</b>.<br>They <b class="pcBe">were</b> <b class="pcV">playing</b>.</div></div>
+    <div class="card"><div class="big"><span class="pcKy">−</span>Negative</div><div class="pcVi">Phủ định · thêm <b class="pcNot">not</b> sau was / were</div><div class="pcCau">I <span class="pcDai"><b class="pcBe">was</b> <b class="pcNot">not</b></span><span class="pcNgan"><b class="pcBe">was</b><b class="pcNot">n't</b></span> <b class="pcV">reading</b>.<br>She <span class="pcDai"><b class="pcBe">was</b> <b class="pcNot">not</b></span><span class="pcNgan"><b class="pcBe">was</b><b class="pcNot">n't</b></span> <b class="pcV">cooking</b>.<br>They <span class="pcDai"><b class="pcBe">were</b> <b class="pcNot">not</b></span><span class="pcNgan"><b class="pcBe">were</b><b class="pcNot">n't</b></span> <b class="pcV">playing</b>.</div></div>
+    <div class="card"><div class="big"><span class="pcKy">?</span>Question</div><div class="pcVi">Câu hỏi · đưa <b class="pcBe">Was / Were</b> lên đầu</div><div class="pcCau"><b class="pcBe">Were</b> you <b class="pcV">reading</b>?<br><b class="pcBe">Was</b> she <b class="pcV">cooking</b>?<br><b class="pcBe">Were</b> they <b class="pcV">playing</b>?</div></div>
   </div>
-  <div class="sub">Use it for ⏰ an action in progress at a past time: <i>at 8 p.m. last night · at this time yesterday · at 7 this morning</i> <span class="vi">— I dùng was; you luôn dùng were, dù chỉ một người.</span></div>
-  <details class="gmGoi" data-gm="GIA06-S5"><summary class="gmNut">📖 More: short answers</summary><div class="card"><div class="sub">💬 <b>Short answers:</b> Yes, I / he / she / it <b>was</b>. · No, … wasn't. &nbsp;|&nbsp; Yes, you / we / they <b>were</b>. · No, … weren't. <span>(wasn't = was not · weren't = were not)</span><br>👤 one person / one thing → was · two or more → were · <b>you → were</b></div></div></details></details><details class="hoc"><summary>📘 Học trước khi làm · 💡 was or were + -ing + watch out</summary><div class="kick k-lav"><span class="dot"></span>💡 was or were + -ing recap + watch out</div>
+  <div class="pcGiu">💡 <b>you</b> luôn dùng <b class="pcBe">were</b>, dù chỉ một người<span class="pcVach"></span>🕒 <b>Time clues</b> · at 8 p.m. last night · at this time yesterday · at 7 this morning</div>
+  <div class="pcNut">
+  <label class="pcSw"><input type="checkbox" class="pcSwO" data-va="VA-GIALANPC"><span class="pcSwN">Short forms</span></label>
+  <details class="gmGoi" data-gm="GIA06-S5" name="pcMo"><summary class="gmNut">Short answers</summary><div class="pcHop"><div class="pcO"><i>Were you reading?</i><br>Yes, I <b class="pcBe">was</b>. · No, I <b class="pcBe">was</b><b class="pcNot">n't</b>.</div><div class="pcO"><i>Was she cooking?</i><br>Yes, she <b class="pcBe">was</b>. · No, she <b class="pcBe">was</b><b class="pcNot">n't</b>.</div><div class="pcO"><i>Were they playing?</i><br>Yes, they <b class="pcBe">were</b>. · No, they <b class="pcBe">were</b><b class="pcNot">n't</b>.</div></div></details>
+  <details class="gmGoi" data-gm="GIA06-S5c" name="pcMo"><summary class="gmNut">Watch out</summary><div class="pcHop"><div class="pcO"><span class="pcSai">✗ You was sleeping.</span><br><span class="pcDung">✓ You <b>were</b> sleeping.</span></div><div class="pcO"><span class="pcSai">✗ She wasn't cook.</span><br><span class="pcDung">✓ She wasn't <b>cooking</b>.</span></div><div class="pcO"><span class="pcSai">✗ Did you reading at 8?</span><br><span class="pcDung">✓ <b>Were</b> you reading at 8?</span></div></div></details>
+  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 💡 was or were + -ing + watch out</summary><div class="kick k-lav"><span class="dot"></span>💡 was or were + -ing recap + watch out</div>
   <h2>was or were? · -ing recap</h2>
   <div class="grid">
     <div class="card"><div class="big"><b>was</b></div><div class="sub"><i>I · he · she · it · my mom · the cat</i></div></div>
@@ -257,12 +286,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Each sentence has ONE mistake or is correct. Keep the subject and the past continuous. Tap the wrong word, or tap ✓ No mistake.</div>
   <div class="vi">Mỗi câu có MỘT lỗi hoặc đúng sẵn. Giữ nguyên chủ ngữ và thì quá khứ tiếp diễn: chạm vào từ sai, hoặc bấm ✓ No mistake.</div>
   <div>
-    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">1</span></div><span class="qopt inline" data-q="s1">At</span> <span class="qopt inline" data-q="s1">9</span> <span class="qopt inline" data-q="s1">p.m.</span> <span class="qopt inline" data-q="s1">last</span> <span class="qopt inline" data-q="s1">night,</span> <span class="qopt inline" data-q="s1">my</span> <span class="qopt inline" data-q="s1">brother</span> <span class="qopt inline" data-q="s1" data-ok="">were</span> <span class="qopt inline" data-q="s1">doing</span> <span class="qopt inline" data-q="s1">his</span> <span class="qopt inline" data-q="s1">homework.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
-    <div class="qitem" data-qn="23"><div class="qt"><span class="qno">2</span></div><span class="qopt inline" data-q="s2">We</span> <span class="qopt inline" data-q="s2">were</span> <span class="qopt inline" data-q="s2" data-ok="">play</span> <span class="qopt inline" data-q="s2">chess</span> <span class="qopt inline" data-q="s2">at</span> <span class="qopt inline" data-q="s2">4</span> <span class="qopt inline" data-q="s2">o'clock</span> <span class="qopt inline" data-q="s2">yesterday.</span> <span class="qopt inline" data-q="s2">✓ No mistake</span></div>
-    <div class="qitem" data-qn="24"><div class="qt"><span class="qno">3</span></div><span class="qopt inline" data-q="s3" data-ok="">Was</span> <span class="qopt inline" data-q="s3">you</span> <span class="qopt inline" data-q="s3">sleeping</span> <span class="qopt inline" data-q="s3">at</span> <span class="qopt inline" data-q="s3">midnight?</span> <span class="qopt inline" data-q="s3">✓ No mistake</span></div>
-    <div class="qitem" data-qn="25"><div class="qt"><span class="qno">4</span></div><span class="qopt inline" data-q="s4">At</span> <span class="qopt inline" data-q="s4">7</span> <span class="qopt inline" data-q="s4">this</span> <span class="qopt inline" data-q="s4">morning,</span> <span class="qopt inline" data-q="s4">my</span> <span class="qopt inline" data-q="s4">mom</span> <span class="qopt inline" data-q="s4">was</span> <span class="qopt inline" data-q="s4">making</span> <span class="qopt inline" data-q="s4">breakfast.</span> <span class="qopt inline" data-q="s4" data-ok="">✓ No mistake</span></div>
-    <div class="qitem" data-qn="26"><div class="qt"><span class="qno">5</span></div><span class="qopt inline" data-q="s5">They</span> <span class="qopt inline" data-q="s5" data-ok="">wasn't</span> <span class="qopt inline" data-q="s5">watching</span> <span class="qopt inline" data-q="s5">TV</span> <span class="qopt inline" data-q="s5">at</span> <span class="qopt inline" data-q="s5">that</span> <span class="qopt inline" data-q="s5">time.</span> <span class="qopt inline" data-q="s5">✓ No mistake</span></div>
-    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">6</span> <i>"Was it raining at 6 o'clock?" —</i></div><span class="qopt inline" data-q="s6">Yes,</span> <span class="qopt inline" data-q="s6">it</span> <span class="qopt inline" data-q="s6" data-ok="">did.</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
+    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">S1</span></div><span class="qopt inline" data-q="s1">At</span> <span class="qopt inline" data-q="s1">9</span> <span class="qopt inline" data-q="s1">p.m.</span> <span class="qopt inline" data-q="s1">last</span> <span class="qopt inline" data-q="s1">night,</span> <span class="qopt inline" data-q="s1">my</span> <span class="qopt inline" data-q="s1">brother</span> <span class="qopt inline" data-q="s1" data-ok="">were</span> <span class="qopt inline" data-q="s1">doing</span> <span class="qopt inline" data-q="s1">his</span> <span class="qopt inline" data-q="s1">homework.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
+    <div class="qitem" data-qn="23"><div class="qt"><span class="qno">S2</span></div><span class="qopt inline" data-q="s2">We</span> <span class="qopt inline" data-q="s2">were</span> <span class="qopt inline" data-q="s2" data-ok="">play</span> <span class="qopt inline" data-q="s2">chess</span> <span class="qopt inline" data-q="s2">at</span> <span class="qopt inline" data-q="s2">4</span> <span class="qopt inline" data-q="s2">o'clock</span> <span class="qopt inline" data-q="s2">yesterday.</span> <span class="qopt inline" data-q="s2">✓ No mistake</span></div>
+    <div class="qitem" data-qn="24"><div class="qt"><span class="qno">S3</span></div><span class="qopt inline" data-q="s3" data-ok="">Was</span> <span class="qopt inline" data-q="s3">you</span> <span class="qopt inline" data-q="s3">sleeping</span> <span class="qopt inline" data-q="s3">at</span> <span class="qopt inline" data-q="s3">midnight?</span> <span class="qopt inline" data-q="s3">✓ No mistake</span></div>
+    <div class="qitem" data-qn="25"><div class="qt"><span class="qno">S4</span></div><span class="qopt inline" data-q="s4">At</span> <span class="qopt inline" data-q="s4">7</span> <span class="qopt inline" data-q="s4">this</span> <span class="qopt inline" data-q="s4">morning,</span> <span class="qopt inline" data-q="s4">my</span> <span class="qopt inline" data-q="s4">mom</span> <span class="qopt inline" data-q="s4">was</span> <span class="qopt inline" data-q="s4">making</span> <span class="qopt inline" data-q="s4">breakfast.</span> <span class="qopt inline" data-q="s4" data-ok="">✓ No mistake</span></div>
+    <div class="qitem" data-qn="26"><div class="qt"><span class="qno">S5</span></div><span class="qopt inline" data-q="s5">They</span> <span class="qopt inline" data-q="s5" data-ok="">wasn't</span> <span class="qopt inline" data-q="s5">watching</span> <span class="qopt inline" data-q="s5">TV</span> <span class="qopt inline" data-q="s5">at</span> <span class="qopt inline" data-q="s5">that</span> <span class="qopt inline" data-q="s5">time.</span> <span class="qopt inline" data-q="s5">✓ No mistake</span></div>
+    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">S6</span> <i>"Was it raining at 6 o'clock?" —</i></div><span class="qopt inline" data-q="s6">Yes,</span> <span class="qopt inline" data-q="s6">it</span> <span class="qopt inline" data-q="s6" data-ok="">did.</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -274,10 +303,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Choose the correct form</h2>
   <div class="vi">Chọn dạng đúng.</div>
   <div class="grid twocol">
-    <div class="qitem" data-qn="9"><div class="qt"><span class="qno">6</span>At 10 a.m. yesterday, the students ___ a test.</div><div class="qopt" data-q="p1" data-ok="">A · were taking</div><div class="qopt" data-q="p1">B · was taking</div><div class="qopt" data-q="p1">C · are taking</div></div>
-    <div class="qitem" data-qn="10"><div class="qt"><span class="qno">7</span>At 8 p.m. last night, I ___ listening to music.</div><div class="qopt" data-q="p2" data-ok="">A · was</div><div class="qopt" data-q="p2">B · were</div><div class="qopt" data-q="p2">C · am</div></div>
+    <div class="qitem" data-qn="9"><div class="qt"><span class="qno">6</span>At 10 a.m. yesterday, the students ___ a test.</div><div class="qopt" data-q="p1">A · was taking</div><div class="qopt" data-q="p1" data-ok="">B · were taking</div><div class="qopt" data-q="p1">C · are taking</div></div>
+    <div class="qitem" data-qn="10"><div class="qt"><span class="qno">7</span>At 8 p.m. last night, I ___ listening to music.</div><div class="qopt" data-q="p2">A · am</div><div class="qopt" data-q="p2">B · were</div><div class="qopt" data-q="p2" data-ok="">C · was</div></div>
     <div class="qitem" data-qn="11"><div class="qt"><span class="qno">8</span>___ your parents working at 6 p.m. yesterday?</div><div class="qopt" data-q="p3">A · Was</div><div class="qopt" data-q="p3" data-ok="">B · Were</div><div class="qopt" data-q="p3">C · Did</div></div>
-    <div class="qitem" data-qn="12"><div class="qt"><span class="qno">9</span>"Was Lan cooking at 7?" — "No, she ___."</div><div class="qopt" data-q="p4" data-ok="">A · wasn't</div><div class="qopt" data-q="p4">B · weren't</div><div class="qopt" data-q="p4">C · didn't</div></div>
+    <div class="qitem" data-qn="12"><div class="qt"><span class="qno">9</span>"Was Lan cooking at 7?" — "No, she ___."</div><div class="qopt" data-q="p4">A · didn't</div><div class="qopt" data-q="p4">B · weren't</div><div class="qopt" data-q="p4" data-ok="">C · wasn't</div></div>
     <div class="qitem" data-qn="13"><div class="qt"><span class="qno">10</span>At this time yesterday, we were ___ in the sea.</div><div class="qopt" data-q="p5">A · swim</div><div class="qopt" data-q="p5">B · swiming</div><div class="qopt" data-q="p5" data-ok="">C · swimming</div></div>
   </div></div>
 <div class="ket"></div>
@@ -291,11 +320,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Use the past continuous and the words in parentheses. Type only the missing words. Type up to 3 words in each gap.</div>
   <div class="vi">Dùng thì quá khứ tiếp diễn với gợi ý trong ngoặc (câu 14: chọn 1 từ). Chỉ gõ phần còn thiếu.</div>
   <div class="grid">
-    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">11</span>At 8 o'clock last night, I <input class="gap" data-a="was reading" placeholder="verb"> a book. <span class="goiY">(read)</span></div></div>
-    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">12</span>My friends <input class="gap" data-a="were waiting" placeholder="verb"> for the bus at 7 a.m. yesterday. <span class="goiY">(wait)</span></div></div>
-    <div class="qitem" data-qn="16"><div class="qline"><span class="qno">13</span>She <input class="gap" data-a="was not sleeping|wasn't sleeping|wasn’t sleeping" placeholder="verb"> at 11 p.m. last night. <span class="goiY">(not / sleep)</span></div></div>
-    <div class="qitem" data-qn="17"><div class="qline"><span class="qno">14</span><input class="gap" data-a="Were" placeholder="Was / Were"> you playing games at 9 last night? <span class="goiY">(choose: Was / Were)</span></div></div>
-    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">15</span>At this time yesterday, we <input class="gap" data-a="were having" placeholder="verb"> dinner. <span class="goiY">(have)</span></div></div>
+    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">11</span>At 8 o'clock last night, I <input class="gap" data-a="was reading" placeholder="verb"> a book. <span class="g5Ngoac">(read)</span></div></div>
+    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">12</span>My friends <input class="gap" data-a="were waiting" placeholder="verb"> for the bus at 7 a.m. yesterday. <span class="g5Ngoac">(wait)</span></div></div>
+    <div class="qitem" data-qn="16"><div class="qline"><span class="qno">13</span>She <input class="gap" data-a="was not sleeping|wasn't sleeping|wasn’t sleeping" placeholder="verb"> at 11 p.m. last night. <span class="g5Ngoac">(not / sleep)</span></div></div>
+    <div class="qitem" data-qn="17"><div class="qline"><span class="qno">14</span><input class="gap" data-a="Were" placeholder="Was / Were"> you playing games at 9 last night? <span class="g5Ngoac">(choose: Was / Were)</span></div></div>
+    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">15</span>At this time yesterday, we <input class="gap" data-a="were having" placeholder="verb"> dinner. <span class="g5Ngoac">(have)</span></div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -992,7 +1021,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

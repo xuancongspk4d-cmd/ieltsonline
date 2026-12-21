@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="GIA20">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -220,13 +235,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="qitem" data-qn="2"><div class="qt"><span class="qno">2</span>My friend loves ___.</div><div class="qopt" data-q="w2" data-ok="">A · to read</div><div class="qopt" data-q="w2">B · read</div><div class="qopt" data-q="w2">C · to reads</div></div>
     <div class="qitem" data-qn="3"><div class="qt"><span class="qno">3</span>She ___ to dance.</div><div class="qopt" data-q="w3">A · like</div><div class="qopt" data-q="w3" data-ok="">B · likes</div><div class="qopt" data-q="w3">C · liking</div></div>
     <div class="qitem" data-qn="4"><div class="qt"><span class="qno">4</span>They love to ___ football.</div><div class="qopt" data-q="w4">A · playing</div><div class="qopt" data-q="w4" data-ok="">B · play</div><div class="qopt" data-q="w4">C · plays</div></div>
-    <div class="qitem" data-qn="5"><div class="qt"><span class="qno">5</span>Câu ôn: My sister ___ swim very well.</div><div class="qopt" data-q="w5">A · cans</div><div class="qopt" data-q="w5" data-ok="">B · can</div><div class="qopt" data-q="w5">C · is can</div></div>
+    <div class="qitem" data-qn="5"><div class="qt"><span class="qno">5</span>Câu ôn: My sister ___ swim very well.</div><div class="qopt" data-q="w5">A · cans</div><div class="qopt" data-q="w5">B · is can</div><div class="qopt" data-q="w5" data-ok="">C · can</div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="6" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 🔍 Spot the mistake · câu 1–6</div>
+<div class="phead"><span class="pso">Phần 2/5</span> · 🔍 Spot the mistake · câu —</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 💡 Rule · like / love + to + V</summary><div class="kick k-lav"><span class="dot"></span>💡 The rule · like / love + to + verb</div>
   <h2>I like to draw. My friend loves to read.</h2>
   <div class="vi">Sau like / love: to + động từ nguyên mẫu.</div>
@@ -245,12 +260,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Each sentence has ONE wrong word or is correct. Keep the people and the activity. Tap ONE wrong word, or tap ✓ No mistake. Each mistake is fixed by changing one word.</div>
   <div class="vi">Mỗi câu có MỘT từ sai hoặc đúng sẵn. Giữ nguyên người và hoạt động. Chạm vào MỘT từ sai, hoặc bấm ✓ No mistake. Mỗi lỗi sửa bằng cách đổi một từ.</div>
   <div>
-    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">1</span></div><span class="qopt inline" data-q="s1">My</span> <span class="qopt inline" data-q="s1">brother</span> <span class="qopt inline" data-q="s1">likes</span> <span class="qopt inline" data-q="s1">to</span> <span class="qopt inline" data-q="s1" data-ok="">cooking.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
-    <div class="qitem" data-qn="23"><div class="qt"><span class="qno">2</span></div><span class="qopt inline" data-q="s2">She</span> <span class="qopt inline" data-q="s2" data-ok="">love</span> <span class="qopt inline" data-q="s2">to</span> <span class="qopt inline" data-q="s2">watch</span> <span class="qopt inline" data-q="s2">cartoons.</span> <span class="qopt inline" data-q="s2">✓ No mistake</span></div>
-    <div class="qitem" data-qn="24"><div class="qt"><span class="qno">3</span></div><span class="qopt inline" data-q="s3">We</span> <span class="qopt inline" data-q="s3">love</span> <span class="qopt inline" data-q="s3">to</span> <span class="qopt inline" data-q="s3" data-ok="">dances.</span> <span class="qopt inline" data-q="s3">✓ No mistake</span></div>
-    <div class="qitem" data-qn="25"><div class="qt"><span class="qno">4</span></div><span class="qopt inline" data-q="s4">My</span> <span class="qopt inline" data-q="s4">dad</span> <span class="qopt inline" data-q="s4">likes</span> <span class="qopt inline" data-q="s4">to</span> <span class="qopt inline" data-q="s4">read</span> <span class="qopt inline" data-q="s4">the</span> <span class="qopt inline" data-q="s4">news.</span> <span class="qopt inline" data-q="s4" data-ok="">✓ No mistake</span></div>
-    <div class="qitem" data-qn="26"><div class="qt"><span class="qno">5</span></div><span class="qopt inline" data-q="s5">He</span> <span class="qopt inline" data-q="s5" data-ok="">don't</span> <span class="qopt inline" data-q="s5">like</span> <span class="qopt inline" data-q="s5">to</span> <span class="qopt inline" data-q="s5">run.</span> <span class="qopt inline" data-q="s5">✓ No mistake</span></div>
-    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">6</span></div><span class="qopt inline" data-q="s6">I</span> <span class="qopt inline" data-q="s6">like</span> <span class="qopt inline" data-q="s6">to</span> <span class="qopt inline" data-q="s6" data-ok="">plays</span> <span class="qopt inline" data-q="s6">games.</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
+    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">S1</span></div><span class="qopt inline" data-q="s1">My</span> <span class="qopt inline" data-q="s1">brother</span> <span class="qopt inline" data-q="s1">likes</span> <span class="qopt inline" data-q="s1">to</span> <span class="qopt inline" data-q="s1" data-ok="">cooking.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
+    <div class="qitem" data-qn="23"><div class="qt"><span class="qno">S2</span></div><span class="qopt inline" data-q="s2">She</span> <span class="qopt inline" data-q="s2" data-ok="">love</span> <span class="qopt inline" data-q="s2">to</span> <span class="qopt inline" data-q="s2">watch</span> <span class="qopt inline" data-q="s2">cartoons.</span> <span class="qopt inline" data-q="s2">✓ No mistake</span></div>
+    <div class="qitem" data-qn="24"><div class="qt"><span class="qno">S3</span></div><span class="qopt inline" data-q="s3">We</span> <span class="qopt inline" data-q="s3">love</span> <span class="qopt inline" data-q="s3">to</span> <span class="qopt inline" data-q="s3" data-ok="">dances.</span> <span class="qopt inline" data-q="s3">✓ No mistake</span></div>
+    <div class="qitem" data-qn="25"><div class="qt"><span class="qno">S4</span></div><span class="qopt inline" data-q="s4">My</span> <span class="qopt inline" data-q="s4">dad</span> <span class="qopt inline" data-q="s4">likes</span> <span class="qopt inline" data-q="s4">to</span> <span class="qopt inline" data-q="s4">read</span> <span class="qopt inline" data-q="s4">the</span> <span class="qopt inline" data-q="s4">news.</span> <span class="qopt inline" data-q="s4" data-ok="">✓ No mistake</span></div>
+    <div class="qitem" data-qn="26"><div class="qt"><span class="qno">S5</span></div><span class="qopt inline" data-q="s5">He</span> <span class="qopt inline" data-q="s5" data-ok="">don't</span> <span class="qopt inline" data-q="s5">like</span> <span class="qopt inline" data-q="s5">to</span> <span class="qopt inline" data-q="s5">run.</span> <span class="qopt inline" data-q="s5">✓ No mistake</span></div>
+    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">S6</span></div><span class="qopt inline" data-q="s6">I</span> <span class="qopt inline" data-q="s6">like</span> <span class="qopt inline" data-q="s6">to</span> <span class="qopt inline" data-q="s6" data-ok="">plays</span> <span class="qopt inline" data-q="s6">games.</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -280,11 +295,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Use like / love + to + the verb in parentheses. Type only the missing words (write like the pattern: to + verb). Type up to 2 words in each gap.</div>
   <div class="vi">Dùng to + động từ trong ngoặc. Chỉ gõ phần còn thiếu (viết theo mẫu: to + động từ).</div>
   <div class="grid">
-    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">11</span>I like <input class="gap" data-a="to swim|swimming" placeholder="to + verb"> in the sea. <span class="goiY">(swim)</span></div></div>
-    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">12</span>My mom loves <input class="gap" data-a="to cook|cooking" placeholder="to + verb"> for us. <span class="goiY">(cook)</span></div></div>
-    <div class="qitem" data-qn="16"><div class="qline"><span class="qno">13</span>We like <input class="gap" data-a="to play|playing" placeholder="to + verb"> badminton after school. <span class="goiY">(play)</span></div></div>
-    <div class="qitem" data-qn="17"><div class="qline"><span class="qno">14</span>She doesn’t like <input class="gap" data-a="to dance|dancing" placeholder="to + verb">. <span class="goiY">(dance)</span></div></div>
-    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">15</span>My friends love <input class="gap" data-a="to read|reading" placeholder="to + verb"> comics. <span class="goiY">(read)</span></div></div>
+    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">11</span>I like <input class="gap" data-a="to swim|swimming" placeholder="to + verb"> in the sea. <span class="g5Ngoac">(swim)</span></div></div>
+    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">12</span>My mom loves <input class="gap" data-a="to cook|cooking" placeholder="to + verb"> for us. <span class="g5Ngoac">(cook)</span></div></div>
+    <div class="qitem" data-qn="16"><div class="qline"><span class="qno">13</span>We like <input class="gap" data-a="to play|playing" placeholder="to + verb"> badminton after school. <span class="g5Ngoac">(play)</span></div></div>
+    <div class="qitem" data-qn="17"><div class="qline"><span class="qno">14</span>She doesn’t like <input class="gap" data-a="to dance|dancing" placeholder="to + verb">. <span class="g5Ngoac">(dance)</span></div></div>
+    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">15</span>My friends love <input class="gap" data-a="to read|reading" placeholder="to + verb"> comics. <span class="g5Ngoac">(read)</span></div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -980,7 +995,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

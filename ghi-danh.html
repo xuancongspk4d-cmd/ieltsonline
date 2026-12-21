@@ -123,7 +123,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
 
   <!-- VA-GHIDANH-17-08 · học phí công bố ngay, không giấu tới lúc gọi điện.
        Bậc lứa chỉ có sức nặng khi phụ huynh BIẾT rằng chậm là sang lứa đắt hơn. -->
-  <div class="giacard"><div style="font-weight:800;margin-bottom:6px">Học phí khoá Tổng Quát (A1 · A2 · B1)</div>
+  <div class="giacard"><div style="font-weight:800;margin-bottom:6px">Học phí khoá Tổng Quát (A1 · A2 · B1)</div><div style="margin:0 0 8px;font-size:.95em">Khoá <b>A0</b> (học lại từ gốc, tối đa 8 bạn): <b>1.200.000đ/8 buổi</b>, một mức cho mọi bạn — <a href="/khoa-a0" style="color:inherit;text-decoration:underline">xem khoá A0</a>.</div><!-- VA-A0GDNHAN-15-12 -->
     <!-- ==VA-PHITHANG-13-09== · Thầy 13/09: "sửa lại giúp tôi cho rõ nhé. Học phí này
          là cho 1 tháng (8 buổi)". Nhãn cũ chỉ nói NHỊP HỌC (tuần 2 buổi),
          không nói ba con số bên dưới là tiền của BAO LÂU — phụ huynh đọc
@@ -139,6 +139,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
     <div class="giarow"><span><b>20 suất</b> ở mức này</span><!-- ==VA-KA2SOI-26-09== thầy: học phí theo chu kỳ 8 buổi, khớp khoa-a2 --><b class="gianow">900.000đ<span class="giaky">/8 buổi</span></b></div>
     <div class="giarow"><span><b>30 suất</b> ở mức này</span><b>1.000.000đ<span class="giaky">/8 buổi</span></b></div>
     <div class="giarow"><span>Từ suất thứ <b>51</b></span><b>1.200.000đ<span class="giaky">/8 buổi</span></b></div>
+    <div class="giarow"><span>👥 <b>Lớp nhỏ</b> (tối đa 6 bạn · đủ 4 bạn mở lớp)</span><b>1.500.000đ<span class="giaky">/8 buổi</span></b></div>
+    <div class="giarow"><span>👥 <b>Nhóm</b> (tối đa 3 bạn · đủ 2 bạn mở · ghi lựa chọn ở ô 13)</span><!-- ==VA-BACSISO2-16-12== --><b>2.000.000đ<span class="giaky">/8 buổi</span></b></div><!-- ==VA-BACSISO-16-12== -->
     <div class="giasong" id="gdMucSong" style="display:none;margin:8px 0 4px;padding:9px 12px;border-radius:10px;background:rgba(255,215,122,.12);border-left:4px solid #ffd77a;line-height:1.5"></div>
     <script>/* ==VA-GDMUCSONG-04-12== số suất + mức học phí đang áp dụng — đếm sống, cùng nguồn trang khoá (rpc khoa_muc_hoc_phi); lỗi thì ẩn */
     (function(){ var U='https://cshembjlifvknhsmucdz.supabase.co', K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
@@ -179,8 +181,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
     <div class="card" data-for="khoa"><!-- ==VA-GDKHOA-26-10== -->
       <label class="q">Con muốn đăng ký khoá nào? <i>*</i></label>
       <div class="opts" data-group="khoa" data-single="1">
-        <label class="opt"><input type="radio" name="khoa" value="Tổng Quát (A1 · A2 · B1)"><span>Tiếng Anh Tổng Quát (A1 · A2 · B1) — thầy xếp lớp theo trình độ · lớp A2 mới đã khai giảng 30/11/2026 (tối Thứ Hai &amp; Thứ Tư) · lớp A1 mới đang nhận đăng ký quan tâm</span></label>
-        <label class="opt"><input type="radio" name="khoa" value="Kèm 1:1"><span>Học kèm 1:1 với thầy — Phát âm · IELTS Speaking · Tổng Quát A1–B1 (400.000đ/giờ · tối 18:45–19:45 hoặc sáng/chiều)</span></label><!-- ==VA-KEM11-09-11== -->
+        <label class="opt"><input type="radio" name="khoa" value="Tổng Quát (A1 · A2 · B1)"><span>Tiếng Anh Tổng Quát (A0 · A1 · A2 · B1) — thầy xếp lớp theo trình độ · lớp A2 mới khai giảng 30/11/2026 (tối Thứ Hai &amp; Thứ Tư) và vẫn nhận thêm học sinh · lớp A1 mới đang nhận đăng ký quan tâm · lớp A0 (học lại từ gốc, tối đa 8 bạn) đang nhận đăng ký quan tâm</span><!-- VA-A0GDNHAN-15-12: chỉ đổi chữ hiện, GIỮ value cũ (máy chủ/đơn cũ dùng value) --></label>
+        <label class="opt"><input type="radio" name="khoa" value="Kèm 1:1"><span>Học kèm 1:1 với thầy — Phát âm · IELTS Speaking · Tổng Quát A1–B1 (500.000đ/giờ · tối 18:45–19:45 hoặc sáng/chiều)</span></label><!-- ==VA-KEM11-09-11== -->
         <label class="opt"><input type="radio" name="khoa" value="IELTS Speaking"><span>IELTS Speaking — nhận thông tin khi mở lớp</span></label>
         <label class="opt"><input type="radio" name="khoa" value="Chưa chắc"><span>Chưa chắc — nhờ thầy tư vấn</span></label>
       </div>
@@ -315,6 +317,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
           các buổi con rảnh — càng nhiều thì càng dễ xếp lớp cho con ạ.</em></label>
       <div data-group="khung_gio">
         <div class="gd-nhom"><!-- ==VA-KEM11C-09-11== lớp nhóm: 20:00–21:00 (18:45–19:45 dành cho học kèm 1:1) -->
+        <div class="gio">🕖 19:00 – 20:00</div><!-- VA-GIO19-16-12 thầy 16/12 «làm theo đề nghị»: lịch dự kiến A1 19:00–20:00 (khoa-a1 · quy-dinh · llms) mà phiếu chỉ thu 20:00–21:00; giá trị khớp Apps Script 04 -->
+        <div class="opts luoi"><label class="opt"><input type="checkbox" value="T2 19:00–20:00"><span>Thứ 2</span></label><label class="opt"><input type="checkbox" value="T3 19:00–20:00"><span>Thứ 3</span></label><label class="opt"><input type="checkbox" value="T4 19:00–20:00"><span>Thứ 4</span></label><label class="opt"><input type="checkbox" value="T5 19:00–20:00"><span>Thứ 5</span></label><label class="opt"><input type="checkbox" value="T6 19:00–20:00"><span>Thứ 6</span></label><label class="opt"><input type="checkbox" value="T7 19:00–20:00"><span>Thứ 7</span></label><label class="opt rong"><input type="checkbox" value="CN 19:00–20:00"><span>Chủ nhật</span></label></div>
         <div class="gio">🕣 20:00 – 21:00</div>
         <div class="opts luoi"><label class="opt"><input type="checkbox" value="T2 20:00–21:00"><span>Thứ 2</span></label><label class="opt"><input type="checkbox" value="T3 20:00–21:00"><span>Thứ 3</span></label><label class="opt"><input type="checkbox" value="T4 20:00–21:00"><span>Thứ 4</span></label><label class="opt"><input type="checkbox" value="T5 20:00–21:00"><span>Thứ 5</span></label><label class="opt"><input type="checkbox" value="T6 20:00–21:00"><span>Thứ 6</span></label><label class="opt"><input type="checkbox" value="T7 20:00–21:00"><span>Thứ 7</span></label><label class="opt rong"><input type="checkbox" value="CN 20:00–21:00"><span>Chủ nhật</span></label></div>
         </div>
@@ -395,7 +399,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
     <br><br>
     <!-- ==VA-TCKHOA3-23-10== thay lời cũ (khai giảng 24/9 — lỗi thời): khớp trạng thái lớp trên trang chủ + trang khoá -->
     Thầy xếp lớp theo <b>trình độ</b>, học <b>trực tuyến qua Zoom</b>: lớp <b>A2</b> đang học tối Thứ Ba &amp; Thứ Bảy
-    (20:00–21:00); lớp <b>A2 mới</b> đã khai giảng <b>Thứ Hai 30/11/2026</b>, tối Thứ Hai &amp; Thứ Tư (20:00–21:00); lớp <b>A1 mới</b> đang nhận đăng ký quan tâm — dự kiến khai giảng cuối tháng 12/2026 hoặc đầu tháng 1/2027; đủ bạn thầy báo lịch cho từng gia đình.<!-- ==VA-GDMUCSONG-04-12== --> Muốn chắc chỗ thì <a href="/dat-coc">giữ chỗ bằng cọc 200.000đ</a> (trừ vào học phí kỳ 1). Thầy sẽ trao đổi với gia đình để chốt lớp và lịch phù hợp ạ.
+    (20:00–21:00); lớp <b>A2 mới</b> đã khai giảng <b>Thứ Hai 30/11/2026</b>, tối Thứ Hai &amp; Thứ Tư (20:00–21:00); lớp <b>A1 mới</b> chưa có lịch khai giảng, đang nhận đăng ký quan tâm; đủ bạn thầy báo lịch cho từng gia đình.<!-- ==VA-GDMUCSONG-04-12== --> Muốn chắc chỗ thì <a href="/dat-coc">giữ chỗ bằng cọc 200.000đ</a> (trừ vào học phí kỳ 1). Thầy sẽ trao đổi với gia đình để chốt lớp và lịch phù hợp ạ.
     <br><br>
     <b>Việc tiếp theo:</b> thầy sẽ gửi qua số
     <span class="sdtno" id="x_sdt"></span> link bài kiểm tra trình độ để con
@@ -855,14 +859,14 @@ function traTenBe(ma, fetchFn) {
     function dat(id, truoc, dam, sau) { var e = $(id); e.textContent = truoc; var b = document.createElement('b'); b.textContent = dam; e.appendChild(b);
       if (sau) e.appendChild(document.createTextNode(sau)); e.classList.add('on'); }
     if (!CO_BANG_MA) {
-      dat('maok', '✓ Đã điền mã ', m, ' vào đơn — thầy sẽ kiểm tra tính hợp lệ khi nhận đơn.');
+      dat('maok', '✓ Đã điền mã ', m, ' vào đơn — gia đình được giảm 200.000đ vào đợt đóng học phí đầu tiên (thầy kiểm tra mã khi nhận đơn).');   /* ==VA-GDDHTIN-12-12== */
       $('maok').classList.add('on');
       return;
     }
     traTenBe(m).then(function (ten) {
       if (chuanHoaMa($('i_ma').value) !== m) return;
       if (ten) {
-        dat('maok', '✓ Đã điền mã của bé ', ten, ' — thầy sẽ kiểm tra tính hợp lệ khi nhận đơn.');
+        dat('maok', '✓ Đã điền mã của bé ', ten, ' — gia đình được giảm 200.000đ vào đợt đóng học phí đầu tiên (thầy kiểm tra mã khi nhận đơn).');   /* ==VA-GDDHTIN-12-12== */
       } else {
         /* KHÔNG chặn nộp form — mất một người muốn đăng ký còn tệ hơn ghi nhận hụt */
         $('mawarn').innerHTML = 'Chưa tìm thấy mã này, thầy sẽ kiểm tra lại giúp anh/chị ạ. Anh/chị cứ gửi form bình thường nhé.';
@@ -1100,4 +1104,96 @@ function traTenBe(ma, fetchFn) {
 </script>
 <!-- ==VA-NGUON2-10-10== đếm lượt mở form ghi danh theo nguồn (?nguon=smartlink…) · trang này không mời cài app -->
 <script src="/pwa/cai-app.js" defer data-trang="ghi-danh"></script>
-<script src="/bot-ph.js?v=62944d65" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body></html>
+<script src="/bot-ph.js?v=e9881650" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><script>
+/* ==VA-A0GD-15-12== vào phiếu từ trang khoá A0 (?tu=khoa-a0 hoặc ?khoa=a0): hiện khung A0 (học phí 1.200.000đ/8 buổi, tối đa 8 bạn)
+   ngay đầu phiếu; bảng suất 900k… đổi nhãn «dành cho A1 · A2 · B1» và thu gọn; ô ghi chú điền sẵn «Quan tâm khoá A0».
+   Thầy 15/12 (bản soi trang A0): phụ huynh từ A0 thấy bảng 900k → hiểu A0 giá 900k. */
+(function(){
+  var q = new URLSearchParams(location.search);
+  if (!/^khoa-a0$/i.test(q.get('tu') || '') && !/^a0$/i.test(q.get('khoa') || '')) return;
+  var D = document;
+  var box = D.createElement('div');
+  box.className = 'tunguon';
+  box.style.cssText = 'border:2px solid #22c1b6;border-radius:14px;padding:12px 14px;margin:12px 0;line-height:1.55';
+  box.innerHTML = '📘 <b>Khoá A0 – Học lại từ gốc</b><br>Học phí <b>1.200.000đ / 8 buổi</b> (cả khoá 24 buổi: 3.600.000đ) · lớp tối đa <b>8 bạn</b>, mở khi đủ 4 bạn.<br>'
+    + 'Con được <b>kiểm tra trình độ miễn phí</b> để biết nên học A0 hay A1.<br>Đăng ký tư vấn <b>chưa cần đóng tiền</b>. '
+    + '<a href="/khoa-a0" style="color:inherit;text-decoration:underline">Xem lại trang khoá A0</a>';
+  var neo = D.querySelector('#man .intro');
+  if (neo && neo.parentNode) neo.parentNode.insertBefore(box, neo.nextSibling);
+  var gc = D.querySelector('.giacard');
+  if (gc) {
+    var tit = gc.firstElementChild;
+    if (tit) tit.innerHTML = 'Học phí các khoá A1 · A2 · B1 <span style="font-weight:400">(khoá A0: 1.200.000đ/8 buổi — xem khung trên)</span>';
+    var rest = [].slice.call(gc.children, 1);
+    var det = D.createElement('details'); var sm = D.createElement('summary');
+    sm.textContent = 'Xem học phí A1 · A2 · B1 (các khoá học tiếp sau A0)'; sm.style.cursor = 'pointer';
+    det.appendChild(sm); rest.forEach(function(x){ det.appendChild(x); }); gc.appendChild(det);
+  }
+  /* ==VA-A0SOI2-16-12== thầy 16/12 «bỏ lựa chọn CN trên phiếu khi vào từ trang A0»: lớp A0 không học Chủ nhật (giá trị ô KHÔNG đổi — t_ghidanh/Apps Script) */
+  [].forEach.call(D.querySelectorAll('[data-group="khung_gio"] input[value^="CN "]'), function (cn) { cn.checked = false; var lb = cn.closest('label'); if (lb) lb.style.display = 'none'; });   /* VA-GIO19-16-12: ẩn CN ở cả 2 khung */
+  var gcT = D.getElementById('i_gc');
+  if (gcT && !gcT.value) { gcT.value = 'Quan tâm khoá A0 (học lại từ gốc).'; try { gcT.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} }
+  /* ==VA-A0CAMON-15-12== màn cảm ơn khi đi từ A0 (soi ChatGPT B1/B2 · Gemini S4 15/12): nói A0, trỏ cọc lớp chờ A0 — không còn lịch A1/A2 + /dat-coc chung */
+  var tq = D.getElementById('x_tq');
+  if (tq) {
+    var w = D.createTreeWalker(tq, NodeFilter.SHOW_TEXT), n, dau = null;
+    while ((n = w.nextNode())) { if (/Thầy xếp lớp theo/.test(n.nodeValue)) { dau = n; break; } }
+    if (dau) {
+      var moi = D.createElement('span');
+      moi.innerHTML = 'Lớp <b>A0 – Học lại từ gốc</b> đang nhận đăng ký quan tâm: tối đa <b>8 bạn</b>, mở lớp khi đủ <b>4 bạn</b>, học trực tuyến qua Zoom; đủ bạn thầy báo lịch cho từng gia đình. '
+        + 'Học phí <b>1.200.000đ / 8 buổi</b>. <b>Bước tiếp theo:</b> con làm <a href="/test-dau-vao">bài kiểm tra trình độ miễn phí</a> và thầy trao đổi với gia đình để biết con nên học A0 hay A1 — <b>chưa cần đặt cọc</b>. '
+        + 'Khi đã chắc con học A0, gia đình giữ chỗ bằng <a href="/dat-coc?lop=A0-CHO">cọc 200.000đ vào danh sách chờ lớp A0</a> (trừ vào học phí đợt đầu; con học 2 buổi rồi mới quyết định; thầy thấy con hợp lớp khác thì hoàn 100% cọc) ạ.';   /* VA-A0SOI2-16-12 P3: kiểm tra trước, cọc sau */
+      var cuoi = dau; while (cuoi.nextSibling && !(cuoi.nextSibling.nodeName === 'BR')) cuoi = cuoi.nextSibling;
+      var r = D.createRange(); r.setStartBefore(dau); r.setEndAfter(cuoi); r.deleteContents(); r.insertNode(moi);
+    }
+  }
+  var xk = D.getElementById('x_khoa');
+  if (xk && window.MutationObserver) new MutationObserver(function () {
+    if (/Tổng Quát \(A1 · A2 · B1\)/.test(xk.textContent)) xk.textContent = 'Tiếng Anh Tổng Quát A0 (học lại từ gốc)';
+  }).observe(xk, { childList: true, characterData: true, subtree: true });
+})();
+</script>
+<style>/* ==VA-GDCHUAGUI-15-12== */
+#gdChuaGui{position:sticky;top:0;z-index:50;background:#ffd77a;color:#1a0a26;font-weight:700;padding:10px 14px;border-radius:0 0 12px 12px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#gdChuaGui button{margin-left:6px;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;background:#1a0a26;color:#ffd77a;cursor:pointer}
+#gdNutNoi{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;border:0;border-radius:999px;padding:14px;font:inherit;font-size:17px;font-weight:800;background:#f4c04f;color:#1a0a26;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+@media (min-width:700px){ #gdNutNoi{left:auto;right:24px;width:auto;padding:14px 26px} }
+</style>
+<script>
+/* ==VA-GDCHUAGUI-15-12== thầy 15/12: phụ huynh «đã điền đơn» mà thầy không thấy — SQL 520: 7 ngày không có đơn nào → điền mà CHƯA BẤM GỬI.
+   ① mở lại phiếu còn bản nháp (ghidanh:nhap:v1) có tên/SĐT → dải vàng «Đơn của anh/chị chưa được gửi» + nút nhảy tới «Gửi đăng ký»
+   ② đã điền mà rời trang → trình duyệt hỏi lại (beforeunload) · ③ đủ 3 ô chính (tên PH, SĐT, tên con) mà nút Gửi khuất → nút «📨 Gửi đăng ký» nổi.
+   Gửi xong (màn #xong hiện) → tắt cả ba. Không đổi gì phần gửi đơn. */
+(function(){
+  var D = document, $ = function(i){ return D.getElementById(i); };
+  var nut = $('send'), man = $('man'), xongEl = $('xong'); if (!nut || !man) return;
+  function daXong(){ return xongEl && getComputedStyle(xongEl).display !== 'none'; }
+  function v(i){ var e = $(i); return e ? String(e.value || '').trim() : ''; }
+  function coDien(){ return !!v('i_con'); }   /* chỉ tên con: sau «Đăng ký thêm bé» ô PH/SĐT còn sẵn mà đơn trước đã gửi */
+  function du3(){ return !!(v('i_ph') && v('i_sdt') && v('i_con')); }
+  function toiNut(){ try { nut.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { nut.scrollIntoView(); } try { nut.focus({ preventScroll: true }); } catch (e) {} }
+  var nhap = null; try { nhap = JSON.parse(localStorage.getItem('ghidanh:nhap:v1') || 'null'); } catch (e) {}
+  if (nhap && String(nhap.ten_con || '').trim()) {
+    var b = D.createElement('div'); b.id = 'gdChuaGui';
+    b.innerHTML = '⚠ Đơn của anh/chị <u>chưa được gửi</u>. Thông tin đã điền vẫn còn bên dưới — kéo xuống bấm <b>Gửi đăng ký</b> nhé ạ. <button type="button">Tới nút Gửi ↓</button>';
+    b.querySelector('button').onclick = toiNut;
+    man.insertBefore(b, man.firstChild);
+  }
+  var noi = D.createElement('button'); noi.type = 'button'; noi.id = 'gdNutNoi'; noi.textContent = '📨 Gửi đăng ký';
+  noi.onclick = function(){ toiNut(); setTimeout(function(){ nut.click(); }, 450); };
+  D.body.appendChild(noi);
+  var thay = false;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ thay = es[0].isIntersecting; ve(); }).observe(nut);
+  function ve(){
+    var x = daXong();
+    noi.style.display = (!x && du3() && !thay && man.style.display !== 'none') ? 'block' : 'none';
+    var b = $('gdChuaGui'); if (b && x) b.remove();
+  }
+  D.addEventListener('input', ve, true); D.addEventListener('change', ve, true); setInterval(ve, 1500); ve();
+  window.addEventListener('beforeunload', function(e){
+    if (daXong() || !coDien()) return;
+    e.preventDefault(); e.returnValue = 'Đơn chưa gửi — anh/chị có chắc muốn rời trang?'; return e.returnValue;
+  });
+})();
+</script>
+</body></html>

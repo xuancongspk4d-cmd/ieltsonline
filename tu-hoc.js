@@ -432,7 +432,8 @@
     return '<div class="the ok" id="thChang1">🎁 <b>Chặng 1 miễn phí</b> — ' + XH() + ' học trọn các buổi của Chặng 1, không giới hạn thời gian.</div>';
   }
   /* Chặng 1 = gth00–gth20 — CÙNG ranh với _gth_chang1 (SQL 454). Bài ngoài Chặng 1 cần quyền theo nguồn (Q.duoc_lam). */
-  function laChang1(ma) { var m = /^gth(\d{2})$/.exec(String(ma || '')); return !!m && +m[1] <= 20; }
+  /* ==VA-GOITUHOC-C2B13-18-12== thầy 18/12 chốt Chặng 2 bài 1–3 (gth21–23) MIỄN PHÍ như Chặng 1 — CÙNG ranh với _gth_chang1 (SQL nới tới 23) */
+  function laChang1(ma) { var m = /^gth(\d{2})$/.exec(String(ma || '')); return !!m && +m[1] <= 24; }   /* ==VA-GOITUHOC-C2B4-19-12== + gth24 (SQL 524) */
   function duocHoc(ma) { if (!Q || Q.loi || Q.__hong) return false; return laChang1(ma) || !!Q.duoc_lam; }
   function theHomNay() {
     var h = ['<div class="the hom" id="thHomNay"><h2>☀️ Hôm nay</h2>'];

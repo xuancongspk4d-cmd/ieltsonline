@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A1RWC2L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -209,7 +224,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
 <section class="phan" data-si="10" data-p="1">
-<div class="phead"><span class="pso">Phần 1/4</span> · Grammar B · Word order · câu 1–5</div>
+<div class="phead"><span class="pso">Phần 1/5</span> · Grammar B · Word order · câu 1–5</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Skill · Describing objects</summary><div class="kick"><span class="dot"></span>Writing skill</div>
   <h2>Describing objects 🪑</h2>
   <div class="sub">1 · <b>Location</b> — Where is it? &nbsp;2 · <b>Appearance</b> — what shape, color, material, and size?</div>
@@ -256,15 +271,28 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="2">
-<div class="phead"><span class="pso">Phần 2/4</span> · ☀️ Solar Panels · câu 6–9</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Grammar C · Mistake hunt</summary><div class="kick k-amber"><span class="dot"></span>Game 3 · 🕵️ mistake hunt — find all 5!</div>
-  <h2>Five adjectives in the wrong place… 😅</h2>
-  <div class="vi">Đoạn văn có 5 lỗi: tính từ đứng SAU danh từ. Tự tìm trong 1 phút, thầy gọi từng em sửa một lỗi = +1 cho đội.</div>
-  <div class="card">
-    <div class="sub">My room is nice. There is a desk white next to the window. There are two windows tall above the desk. I have a chair metal, too. On the wall there is a clock square. It is a room comfortable, and I love it.</div>
-  </div>
-  <div><details><summary>Reveal all 5</summary><div>1 a <b>white desk</b> · 2 two <b>tall windows</b> · 3 a <b>metal chair</b> · 4 a <b>square clock</b> · 5 a <b>comfortable room</b>. &nbsp;(“My room <b>is nice</b>” is correct — after <i>be</i>!)</div></details></div></details>
+<section class="phan" data-si="11" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · Grammar C · Mistake hunt · câu 6–11</div>
+
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>Game 3 · 🕵️ Mistake hunt</div>
+  <h2>Find the mistake!</h2>
+  <div class="mhHd">Tap the adjective in the wrong place, or choose ✓ No mistake.</div>
+  <div class="mhVi">Chạm vào tính từ đặt sai vị trí. Nếu câu đúng, chọn ✓ No mistake.</div>
+  <ol class="mhBuoc" aria-label="Steps"><li><b>1</b>Read</li><li class="mhMui">→</li><li><b>2</b>Tap · 60s</li><li class="mhMui">→</li><li><b>3</b>Say the correct sentence · +1</li><li class="mhMui">→</li><li><b>4</b>🔑 Check</li></ol>
+  <div class="mhDs">
+    <div class="qitem mhRow" data-qn="31"><div class="qt"><span class="qno">6</span></div><div class="mhCau"><span class="qopt inline" data-q="m1">My</span> <span class="qopt inline" data-q="m1">room</span> <span class="qopt inline" data-q="m1">is</span> <span class="qopt inline" data-q="m1">nice.</span></div><span class="qopt inline mhOk" data-q="m1" data-ok="">✓ No mistake</span></div>
+    <div class="qitem mhRow" data-qn="32"><div class="qt"><span class="qno">7</span></div><div class="mhCau"><span class="qopt inline" data-q="m2">There</span> <span class="qopt inline" data-q="m2">is</span> <span class="qopt inline" data-q="m2">a</span> <span class="qopt inline" data-q="m2">desk</span> <span class="qopt inline" data-q="m2" data-ok="">white</span> <span class="qopt inline" data-q="m2">next</span> <span class="qopt inline" data-q="m2">to</span> <span class="qopt inline" data-q="m2">the</span> <span class="qopt inline" data-q="m2">window.</span></div><span class="qopt inline mhOk" data-q="m2">✓ No mistake</span></div>
+    <div class="qitem mhRow" data-qn="33"><div class="qt"><span class="qno">8</span></div><div class="mhCau"><span class="qopt inline" data-q="m3">There</span> <span class="qopt inline" data-q="m3">are</span> <span class="qopt inline" data-q="m3">two</span> <span class="qopt inline" data-q="m3">tall</span> <span class="qopt inline" data-q="m3">windows</span> <span class="qopt inline" data-q="m3">above</span> <span class="qopt inline" data-q="m3">the</span> <span class="qopt inline" data-q="m3">desk.</span></div><span class="qopt inline mhOk" data-q="m3" data-ok="">✓ No mistake</span></div>
+    <div class="qitem mhRow" data-qn="34"><div class="qt"><span class="qno">9</span></div><div class="mhCau"><span class="qopt inline" data-q="m4">I</span> <span class="qopt inline" data-q="m4">have</span> <span class="qopt inline" data-q="m4">a</span> <span class="qopt inline" data-q="m4">chair</span> <span class="qopt inline" data-q="m4" data-ok="">small</span><span class="mhDau">,</span> <span class="qopt inline" data-q="m4">too.</span></div><span class="qopt inline mhOk" data-q="m4">✓ No mistake</span></div>
+    <div class="qitem mhRow" data-qn="35"><div class="qt"><span class="qno">10</span></div><div class="mhCau"><span class="qopt inline" data-q="m5">There</span> <span class="qopt inline" data-q="m5">is</span> <span class="qopt inline" data-q="m5">a</span> <span class="qopt inline" data-q="m5">clock</span> <span class="qopt inline" data-q="m5" data-ok="">square</span> <span class="qopt inline" data-q="m5">on</span> <span class="qopt inline" data-q="m5">the</span> <span class="qopt inline" data-q="m5">wall.</span></div><span class="qopt inline mhOk" data-q="m5">✓ No mistake</span></div>
+    <div class="qitem mhRow" data-qn="36"><div class="qt"><span class="qno">11</span></div><div class="mhCau"><span class="qopt inline" data-q="m6">It</span> <span class="qopt inline" data-q="m6">is</span> <span class="qopt inline" data-q="m6">a</span> <span class="qopt inline" data-q="m6">comfortable</span> <span class="qopt inline" data-q="m6">room</span><span class="mhDau">,</span> <span class="qopt inline" data-q="m6">and</span> <span class="qopt inline" data-q="m6">I</span> <span class="qopt inline" data-q="m6">love</span> <span class="qopt inline" data-q="m6">it.</span></div><span class="qopt inline mhOk" data-q="m6" data-ok="">✓ No mistake</span></div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="12" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · ☀️ Solar Panels · câu 12–15</div>
+
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">☀️ Solar Panels</div>
@@ -276,17 +304,17 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 6–9</div>
+      <div class="rhead">Questions 12–15</div>
       <div class="rqs">
       <div class="qgroup">
-        <div class="qhead">Questions 6–9 · Complete the sentences</div>
+        <div class="qhead">Questions 12–15 · Complete the sentences</div>
         <span class="qrule">Write <b>ONE WORD AND/OR A NUMBER</b> from the passage for each answer</span>
         <div class="qvi">Scan the text for the exact word. Copy it exactly.</div>
         <div class="qvi-vi">👉 Đọc quét tìm đúng chữ trong bài rồi chép lại.</div>
-        <div class="qitem" data-qn="41"><div class="qline"><span class="qno">6</span>Most solar panels are black or <input class="gap" data-a="blue" placeholder="ONE WORD">.</div></div>
-        <div class="qitem" data-qn="42"><div class="qline"><span class="qno">7</span>A module usually has ten rows of <input class="gap" data-a="six|6" placeholder="A NUMBER"> cells.</div></div>
-        <div class="qitem" data-qn="43"><div class="qline"><span class="qno">8</span>PV cells are small squares. They are <input class="gap" data-a="flat" placeholder="ONE WORD">, not round like a ball.</div></div>
-        <div class="qitem" data-qn="44"><div class="qline"><span class="qno">9</span>The main material in PV cells is <input class="gap" data-a="silicon" placeholder="ONE WORD">.</div></div>
+        <div class="qitem" data-qn="41"><div class="qline"><span class="qno">12</span>Most solar panels are black or <input class="gap" data-a="blue" placeholder="ONE WORD">.</div></div>
+        <div class="qitem" data-qn="42"><div class="qline"><span class="qno">13</span>A module usually has ten rows of <input class="gap" data-a="six|6" placeholder="A NUMBER"> cells.</div></div>
+        <div class="qitem" data-qn="43"><div class="qline"><span class="qno">14</span>PV cells are small squares. They are <input class="gap" data-a="flat" placeholder="ONE WORD">, not round like a ball.</div></div>
+        <div class="qitem" data-qn="44"><div class="qline"><span class="qno">15</span>The main material in PV cells is <input class="gap" data-a="silicon" placeholder="ONE WORD">.</div></div>
       </div>
       </div>
     </div>
@@ -294,8 +322,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="13" data-p="3">
-<div class="phead"><span class="pso">Phần 3/4</span> · 📖 Read again · Solar Panels · câu 10–15</div>
+<section class="phan" data-si="13" data-p="4">
+<div class="phead"><span class="pso">Phần 4/5</span> · 📖 Read again · Solar Panels · câu 16–21</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -308,20 +336,20 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 10–15</div>
+      <div class="rhead">Questions 16–21</div>
       <div class="rqs">
       <div class="qgroup">
-        <div class="qhead">Questions 10–15 · TRUE / FALSE</div>
+        <div class="qhead">Questions 16–21 · TRUE / FALSE</div>
         <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
         <div class="qvi">TRUE = the text agrees · FALSE = the text says the opposite. Answer on your own first.</div>
         <div class="qvi">Then correct the sentence if it is false.</div>
         <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu sai, viết lại câu cho đúng.</div>
-        <div class="qitem" data-qn="45"><div class="tfrow tfcheck" data-qn="45"><div class="qt"><span class="qno">10</span>Solar panels are always on the roofs of buildings.</div><div class="tfwrap"><div class="qopt" data-q="tf45">True</div><div class="qopt" data-q="tf45" data-ok="">False</div></div><span class="fix">✓ <b>Sometimes</b> they stand in fields or open spaces.</span></div></div>
-        <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">11</span>There are a lot of solar panels in some deserts.</div><div class="tfwrap"><div class="qopt" data-q="tf46" data-ok="">True</div><div class="qopt" data-q="tf46">False</div></div><span class="fix"></span></div></div>
-        <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">12</span>A module is one section of a solar panel.</div><div class="tfwrap"><div class="qopt" data-q="tf47" data-ok="">True</div><div class="qopt" data-q="tf47">False</div></div><span class="fix"></span></div></div>
-        <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">13</span>A module has only a few PV cells.</div><div class="tfwrap"><div class="qopt" data-q="tf48">True</div><div class="qopt" data-q="tf48" data-ok="">False</div></div><span class="fix">✓ A module has <b>many</b> PV cells.</span></div></div>
-        <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">14</span>The glass on top keeps the cell safe.</div><div class="tfwrap"><div class="qopt" data-q="tf49" data-ok="">True</div><div class="qopt" data-q="tf49">False</div></div><span class="fix"></span></div></div>
-        <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">15</span>A PV cell has only one layer of electrodes.</div><div class="tfwrap"><div class="qopt" data-q="tf50">True</div><div class="qopt" data-q="tf50" data-ok="">False</div></div><span class="fix">✓ It has <b>two</b> layers of electrodes.</span></div></div>
+        <div class="qitem" data-qn="45"><div class="tfrow tfcheck" data-qn="45"><div class="qt"><span class="qno">16</span>Solar panels are always on the roofs of buildings.</div><div class="tfwrap"><div class="qopt" data-q="tf45">True</div><div class="qopt" data-q="tf45" data-ok="">False</div></div><span class="fix">✓ <b>Sometimes</b> they stand in fields or open spaces.</span></div></div>
+        <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">17</span>There are a lot of solar panels in some deserts.</div><div class="tfwrap"><div class="qopt" data-q="tf46" data-ok="">True</div><div class="qopt" data-q="tf46">False</div></div><span class="fix"></span></div></div>
+        <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">18</span>A module is one section of a solar panel.</div><div class="tfwrap"><div class="qopt" data-q="tf47" data-ok="">True</div><div class="qopt" data-q="tf47">False</div></div><span class="fix"></span></div></div>
+        <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">19</span>A module has only a few PV cells.</div><div class="tfwrap"><div class="qopt" data-q="tf48">True</div><div class="qopt" data-q="tf48" data-ok="">False</div></div><span class="fix">✓ A module has <b>many</b> PV cells.</span></div></div>
+        <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">20</span>The glass on top keeps the cell safe.</div><div class="tfwrap"><div class="qopt" data-q="tf49" data-ok="">True</div><div class="qopt" data-q="tf49">False</div></div><span class="fix"></span></div></div>
+        <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">21</span>A PV cell has only one layer of electrodes.</div><div class="tfwrap"><div class="qopt" data-q="tf50">True</div><div class="qopt" data-q="tf50" data-ok="">False</div></div><span class="fix">✓ It has <b>two</b> layers of electrodes.</span></div></div>
       </div>
       </div>
     </div>
@@ -329,8 +357,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="21" data-p="4" id="extra">
-<div class="phead"><span class="pso">Phần 4/4 · EXTRA</span> · 🔁 Synonyms &amp; antonyms · practice · câu 16–20</div>
+<section class="phan" data-si="21" data-p="5" id="extra">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · 🔁 Synonyms &amp; antonyms · practice · câu 22–26</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 🎤 Speak · Guess my object</summary><div class="kick k-coral"><span class="dot"></span>🎤 Guessing game · three sentences each</div>
   <h2>Guess my object! 🔎</h2>
   <div class="vi">Chọn một đồ vật trong phòng, viết 3 câu có tính từ — nhưng KHÔNG nói tên đồ vật. Thầy gọi 2–3 em đọc, cả lớp đoán trong chat!</div>
@@ -343,7 +371,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra, viết bài về nhà. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><a class="btvnNut" data-btvn="lai" href="#">🔁 Làm lại các câu em làm sai →</a><a class="btvnNut" data-btvn="extra" href="#">⭐ Làm phần Extra →</a><a class="btvnNut" data-btvn="viet" href="#">✍️ Viết bài về nhà →</a><a class="btvnNut" data-va="VA-KDA1-24-11" href="https://ieltsonline.uk/khoi-dong-a1.html?nha=1&bai=A1RWC2L2" target="_blank" rel="noopener">🎯 Bài riêng của em: 5 câu →</a><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><a class="btvnNut" href="https://ieltsonline.uk/ghi-vo-a1.html?bai=A1RWC2L2" target="_blank" rel="noopener">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay) →</a><a class="btvnNut" data-btvn="tu" href="https://ieltsonline.uk/hoc-a1-rw-c2l3.html?nha=1#6" target="_blank" rel="noopener">🃏 Xem trước từ vựng bài mới →</a></div>
+  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">✍️ Viết bài về nhà</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
   <div class="grid btvnViet"><div class="card"><div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div><div class="sub">✍️ Choose <b>three objects</b> in your home. For each object, choose <b>2–3 details</b>: colour, size, shape, material or location. Write at least <b>40 words</b>.</div><div class="vi">Chọn 3 đồ vật trong nhà em; với mỗi đồ vật, chọn 2–3 đặc điểm để tả (màu, cỡ, hình dáng, chất liệu hoặc vị trí). Tối thiểu 40 từ.</div></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 3 · Apply Your Skills (Apple’s Modern Building)</span></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🔁 Synonyms &amp; antonyms</summary><div class="kick k-lav"><span class="dot"></span>⭐ Extra · Building vocabulary</div>
   <h2>Synonyms &amp; antonyms</h2>
@@ -367,11 +395,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <span class="tuchip">unique</span><span class="tuchip">well-known</span><span class="tuchip">tiny</span><span class="tuchip">gorgeous</span><span class="tuchip">recent</span>
   </div>
   <div class="grid">
-    <div class="sub">1 · The mountains are <span class="qno">16</span><select class="blank" data-qn="22" data-w="gorgeous"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select>. They are really <b>beautiful</b> at this time of year. <span>(= synonym)</span></div>
-    <div class="sub">2 · These chairs are <span class="qno">17</span><select class="blank" data-qn="23" data-w="tiny"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select>. How can anybody sit in them? They are the opposite of <b>big</b>! <span>(↔ antonym)</span></div>
-    <div class="sub">3 · New York is a <span class="qno">18</span><select class="blank" data-qn="24" data-w="well-known"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select> city — it is very <b>famous</b>. <span>(= synonym)</span></div>
-    <div class="sub">4 · Have you seen the author’s most <span class="qno">19</span><select class="blank" data-qn="25" data-w="recent"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select> book? It is new, not <b>old</b>. <span>(↔ antonym)</span></div>
-    <div class="sub">5 · Frank Gehry’s architecture is <span class="qno">20</span><select class="blank" data-qn="26" data-w="unique"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select> — very <b>special</b> and different. <span>(= synonym)</span></div>
+    <div class="sub">1 · The mountains are <span class="qno">22</span><select class="blank" data-qn="22" data-w="gorgeous"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select>. They are really <b>beautiful</b> at this time of year. <span>(= synonym)</span></div>
+    <div class="sub">2 · These chairs are <span class="qno">23</span><select class="blank" data-qn="23" data-w="tiny"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select>. How can anybody sit in them? They are the opposite of <b>big</b>! <span>(↔ antonym)</span></div>
+    <div class="sub">3 · New York is a <span class="qno">24</span><select class="blank" data-qn="24" data-w="well-known"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select> city — it is very <b>famous</b>. <span>(= synonym)</span></div>
+    <div class="sub">4 · Have you seen the author’s most <span class="qno">25</span><select class="blank" data-qn="25" data-w="recent"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select> book? It is new, not <b>old</b>. <span>(↔ antonym)</span></div>
+    <div class="sub">5 · Frank Gehry’s architecture is <span class="qno">26</span><select class="blank" data-qn="26" data-w="unique"><option value="">— chọn —</option><option>unique</option><option>well-known</option><option>tiny</option><option>gorgeous</option><option>recent</option></select> — very <b>special</b> and different. <span>(= synonym)</span></div>
   </div>
   <div>
   </div></div>
@@ -970,7 +998,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

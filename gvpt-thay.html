@@ -104,6 +104,7 @@ code{background:#ecf1f9;padding:2px 6px;border-radius:6px;word-break:break-all}
       var ds = [];
       Object.keys(m.lop || {}).forEach(function (l) {
         (m.lop[l].unit || []).forEach(function (u) { ds.push({ nguon: 'l' + l + '-u' + u.so, phien_ban: u.phien_ban }); });
+        (m.lop[l].on || []).forEach(function (o) { ds.push({ nguon: o.ma, phien_ban: o.phien_ban }); });   /* ==VA-GVPTONTHI-20-12== */
         (m.lop[l].de || []).forEach(function (d) { ds.push({ nguon: 'de-l' + l + '-' + d.ky, phien_ban: d.phien_ban }); });
       });
       return G.rpc('gp_thay_khoa_thieu', { p_ds: ds }).then(function (thieu) {

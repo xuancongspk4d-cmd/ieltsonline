@@ -31,7 +31,7 @@ footer{margin-top:24px;font-size:13px;opacity:.7;text-align:center}footer a{colo
 </head><body><div class="boc">
 <h1>📅 Lịch lớp Zoom Chủ Nhật</h1><!-- ==VA-SOIWEB1-11-11== -->
 <div class="phu">Học qua Zoom · <b>20:00 tối Chủ Nhật</b> hằng tuần · các buổi tiếng Anh miễn phí — phát âm hoặc ngữ pháp theo lịch. Xem nội dung từng ngày bên dưới.<!-- ==VA-DDHUONGDAN2-19-11== --></div><!-- ==VA-VONGMOI-07-11== -->
-<div class="vong"><span>📘 Phát âm / Ngữ pháp <span class="mp">MIỄN PHÍ</span></span><!-- ==VA-DDCHU2-19-11== --><span>xen kẽ mỗi Chủ Nhật</span></div>
+<div class="vong"><span>📘 Phát âm / Ngữ pháp <span class="mp">MIỄN PHÍ</span></span><!-- ==VA-DDCHU2-19-11== --><span>xen kẽ: một Chủ Nhật miễn phí · một Chủ Nhật lớp Tổng Quát (trả phí)</span></div>
 <section class="the" id="toi"><h2>⏭ Buổi tới</h2><div id="toiDong">Đang tải lịch…</div></section>
 <section class="the"><h2>🗓 Các buổi sắp tới</h2><div id="ds">Đang tải lịch…</div></section>
 <section class="the"><h2>👉 Vào lớp thế nào?</h2>
@@ -61,8 +61,10 @@ footer{margin-top:24px;font-size:13px;opacity:.7;text-align:center}footer a{colo
     buoi.forEach(function(b){ ngays.push(b.ngay); });
     function thuOT(n){ var c = 0; ngays.forEach(function(k){ if (k <= n && !PA[k]) c++; }); return Math.max(1, c); }
     /* ==VA-LICHMPTP-07-11== thầy 07/11: «trong lịch học phân biệt buổi nào miễn phí buổi nào không» → nhãn MIỄN PHÍ / TRẢ PHÍ trên từng buổi */
-    var MP = ' <span class="mp">MIỄN PHÍ</span>', TP = ' <span class="tp">lớp TQ · gói Ôn trường · gói app</span>';
-    function nhan(n){ var p = PA[n]; if (p && /^gia\d\d$/.test(p.bai)) return '📘 Ngữ pháp · ' + esc(p.ten || p.bai) + MP;   /* ==VA-LICHGIA-19-11== */
+    var MPG = ' <span class="mp">MIỄN PHÍ</span>', TP = ' <span class="tp">lớp TQ · gói Ôn trường · gói app</span>';
+function laRieng(n){ var t = Date.parse(String(n).slice(0, 10) + 'T00:00:00Z'), a = Date.parse('2026-12-13T00:00:00Z'); return t >= a && Math.round((t - a) / 864e5) % 14 === 0; }   /* ==VA-LICHRIENG-11-12== tuần riêng lớp TQ (khớp _dd_rieng_tq) */
+    var TQR = ' <span class="tp">lớp Tổng Quát (trả phí)</span>';
+    function nhan(n){ var p = PA[n], MP = laRieng(n) ? TQR : MPG; if (p && /^gia\d\d$/.test(p.bai)) return '📘 Ngữ pháp · ' + esc(p.ten || p.bai) + MP;   /* ==VA-LICHGIA-19-11== */
       if (p) return p.bai === 'ie-noi' ? ((p.ten && /Chủ đề/.test(p.ten)) ? esc(p.ten) /* ==VA-LICHAMP-16-11== thoát «&», không xoá */ : '🎤 Nói IELTS · ' + (p.ten && !/Nói IELTS/.test(p.ten) ? esc(p.ten) /* ==VA-LICHAMP-16-11== thoát «&», không xoá */ : 'nói theo câu mẫu Part 1')) /* VA-IELTSCHUDE-09-11 */ + TP /* VA-NOICHUDE */ : '🗣 Phát âm · ' + esc(p.ten || p.bai) + MP;
       return ''; }   /* ==VA-LICHBOOT-12-11== không còn buổi Ôn trường: buổi chưa xếp nội dung thì ẩn */
     var toi = tat.filter(function(b){ return new Date(b.luc).getTime() + 60 * 6e4 > bay && (b.kieu === 'nghi' || nhan(b.ngay)); });   /* VA-LICHBOOT-12-11 */
@@ -83,4 +85,4 @@ footer{margin-top:24px;font-size:13px;opacity:.7;text-align:center}footer a{colo
 
 <!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
 <div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · <a href="/" style="color:inherit;text-decoration:underline">thaycong.com</a></div><!-- VA-CHANLINK-07-11 thầy 07/11: bỏ chân trùng, giữ một dòng có link -->
-<script src="/bot-ph.js?v=62944d65" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body></html>
+<script src="/bot-ph.js?v=e9881650" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body></html>

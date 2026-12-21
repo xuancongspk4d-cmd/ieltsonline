@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A2LSC8L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -230,8 +245,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="vi">Chọn đáp án đúng. 🔑 chấm điểm.</div>
   <div class="grid">
     <div class="crow" data-qn="1"><span class="qno">1</span> “Rice needs water. Farmers bring water to every field. Without water, the plants die.” Which word is <b>repeated</b>?<span class="qopt inline" data-q="sk831">rice</span><span class="qopt inline" data-q="sk831" data-ok="">water</span><span class="qopt inline" data-q="sk831">farmers</span></div>
-    <div class="crow" data-qn="2"><span class="qno">2</span> What is the <b>main idea</b> of that talk?<span class="qopt inline" data-q="sk832">Farmers work in fields.</span><span class="qopt inline" data-q="sk832">Rice is a popular food.</span><span class="qopt inline" data-q="sk832" data-ok="">Water is very important for growing rice.</span></div>
-    <div class="crow" data-qn="3"><span class="qno">3</span> A speaker says the main idea <b>directly</b> when…<span class="qopt inline" data-q="sk833" data-ok="">the speaker says it in one clear sentence</span><span class="qopt inline" data-q="sk833">the speaker only repeats a word many times</span><span class="qopt inline" data-q="sk833">the speaker only gives examples</span></div>
+    <div class="crow" data-qn="2"><span class="qno">2</span> What is the <b>main idea</b> of that talk?<br class="lcDong"><span class="qopt inline" data-q="sk832">Farmers work in fields.</span><span class="qopt inline" data-q="sk832">Rice is a popular food.</span><span class="qopt inline" data-q="sk832" data-ok="">Water is very important for growing rice.</span></div>
+    <div class="crow" data-qn="3"><span class="qno">3</span> A speaker says the main idea <b>directly</b> when…<br class="lcDong"><span class="qopt inline" data-q="sk833" data-ok="">the speaker says it in one clear sentence</span><span class="qopt inline" data-q="sk833">the speaker only repeats a word many times</span><span class="qopt inline" data-q="sk833">the speaker only gives examples</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -331,21 +346,28 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="15" data-p="4" id="extra">
 <div class="phead"><span class="pso">Phần 4/6 · EXTRA</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
-  <h2>Farming in the Netherlands 🌷</h2>
-  <div class="vi">Dùng ghi chú của em. Nghĩ 1 phút rồi nói khi thầy gọi — em khá nói thêm câu ⭐.</div>
-  <div class="sub"><b>Complete the frame.</b> Think for 1 minute. Say it when your teacher calls on you.</div>
-  <div class="note"><div class="big">The Netherlands grows a lot of food because ___.</div><div class="big">For example, ___.</div><div class="sub">⭐ Viet Nam could ___ too.</div></div>
-  <div class="sub goiY">💡 Use your notes from Listen 1 and Listen 2.</div></details>
+  <div class="uwHang"><h2>Farming in the Netherlands 🌷</h2><div class="uwBuoc"><span data-b="1"><b>①</b>Think</span><span data-b="2"><b>②</b>Write</span><span data-b="3"><b>③</b>Listen</span><span data-b="4"><b>④</b>Speak</span></div></div>
+  <div class="uwThe">
+    <div>
+      <div class="uwHd">Complete the frame. Think for 1 minute. Say it when your teacher calls on you.</div>
+      <div class="uwMau"><div>The Netherlands grows a lot of food because ___.</div><div>For example, ___.</div></div>
+    </div>
+    <div class="uwPhai">
+      <div class="note uwMeo">Need ideas?</div>
+      <div class="goiY"><span class="uwY">💡 Use your notes from Listen 1 and Listen 2.</span><span class="uwRieng">You can use your own ideas, too.</span></div>
+    </div>
+  </div>
+  <div class="uwDuoi"><div class="uwThach">⭐ <b>Optional ·</b> Viet Nam could ___ too.</div><div class="uwNoiDong">🎤 <b>Try to say it in your own words!</b></div></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 End-of-lesson game · Dictation</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
   <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="120" data-dt-a="48.36" data-dt-b="50.81"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=48.36,50.81"></audio></span>And, that is <input class="gap" data-a="exactly" placeholder="1 word"> what they’ve done.</div>
+    <div class="crow dictRow" data-qn="120" data-dt-a="28.64" data-dt-b="32.39"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=28.64,32.39"></audio></span>Is it because they have food <input class="gap" data-a="factories" placeholder="1 word"> all over the country?</div>
     <div class="crow dictRow" data-qn="121" data-dt-a="104.29" data-dt-b="109.47"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=104.29,109.47"></audio></span>Some may be colder, some hotter, and others <input class="gap" data-a="humid" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="122" data-dt-a="109.35" data-dt-b="111.29"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=109.35,111.29"></audio></span>This has <input class="gap" data-a="allowed" placeholder="1 word"> the farmers to grow anything, and they do.</div>
-    <div class="crow dictRow" data-qn="123" data-dt-a="22.23" data-dt-b="27.12"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=22.23,27.12"></audio></span>So you may be wondering how they’ve been such a <input class="gap" data-a="leader" placeholder="1 word"> in food production.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="109.21" data-dt-b="114.38"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=109.21,114.38"></audio></span>This has <input class="gap" data-a="allowed" placeholder="1 word"> the farmers to grow anything, and they do.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="22.05" data-dt-b="27.94"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=22.05,27.94"></audio></span>So you may be wondering how they’ve been such a <input class="gap" data-a="leader" placeholder="1 word"> in food production.</div>
     <div class="crow dictRow" data-qn="124" data-dt-a="128.18" data-dt-b="131.18"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=128.18,131.18"></audio></span>But this didn’t happen <input class="gap" data-a="overnight" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
@@ -378,8 +400,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
   <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="125" data-dt-a="114.51" data-dt-b="120.04"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=114.51,120.04"></audio></span>They have grown fruits and vegetables that are not <input class="gap" data-a="normally" placeholder="1 word"> found in this part of the world.</div>
-    <div class="crow dictRow" data-qn="126" data-dt-a="185.68" data-dt-b="191.47"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=185.68,191.47"></audio></span>The Netherlands understands that our planet is getting more <input class="gap" data-a="crowded" placeholder="1 word"> by the day and we need to farm differently than we have farmed in the past to protect the land we have.</div>
+    <div class="crow dictRow" data-qn="125" data-dt-a="114.47" data-dt-b="121.70"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=114.47,121.70"></audio></span>They have grown fruits and vegetables that are not <input class="gap" data-a="normally" placeholder="1 word"> found in this part of the world.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="185.57" data-dt-b="198.76"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=185.57,198.76"></audio></span>The Netherlands understands that our planet is getting more <input class="gap" data-a="crowded" placeholder="1 word"> by the day and we need to farm differently than we have farmed in the past to protect the land we have.</div>
     <div class="crow dictRow" data-qn="127" data-dt-a="171.15" data-dt-b="175.21"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_SAG_CH8_04a_cham.mp3#t=171.15,175.21"></audio></span>One example is providing LED <input class="gap" data-a="lights" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
@@ -387,7 +409,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
-<div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🎧 Dictation Round 1 (5 câu, cuối bài) · 🗣 nói to hai câu của em</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng (chép tay)</div><div class="btvnDong">🃏 Học từ vựng bài mới</div></div>
+<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 1 (5 câu, cuối bài)</div><div class="btvnNut nv nvBat"><b class="nvSo">2</b>🗣 Nói to hai câu của em</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -979,7 +1001,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A2LSC2L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -263,7 +278,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=0,102.713"></audio>
-        <div><div>Questions 4–6 · the whole conversation</div><div class="lbl">0:00 – 1:42 · listen once, all the way</div></div>
+        <div><div>Questions 4–6 · the whole conversation</div><div class="lbl">0:00 – 1:42 · play it all the way through</div></div>
       </div>
       <div class="lws-player">
       </div>
@@ -344,21 +359,28 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="16" data-p="4" id="extra">
 <div class="phead"><span class="pso">Phần 4/6 · EXTRA</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
-  <h2>Paying at the café ☕</h2>
-  <div class="vi">Dùng ghi chú của em. Viết câu theo khung — em khá viết thêm câu 2.</div>
-  <div class="sub"><b>Use your notes. Complete sentence 1. If you have time, add sentence 2.</b></div>
-  <div class="note"><div class="big">At this café, you can pay in different ways. For example, you can pay with ___.</div><div class="big">Lan can use the app to check ___.</div></div>
-  <div class="sub goiY">💡 Sentence 1: a card · a phone app · Sentence 2: her spending · how much she spent</div></details>
+  <div class="uwHang"><h2>Paying at the café ☕</h2><div class="uwBuoc"><span data-b="1"><b>①</b>Think</span><span data-b="2"><b>②</b>Write</span><span data-b="3"><b>③</b>Listen</span><span data-b="4"><b>④</b>Speak</span></div></div>
+  <div class="uwThe">
+    <div>
+      <div class="uwHd">Use your notes. Complete sentence 1. If you have time, add sentence 2.</div>
+      <div class="uwMau"><div>At this café, you can pay in different ways. For example, you can pay with ___.</div><div>Lan can use the app to check ___.</div></div>
+    </div>
+    <div class="uwPhai">
+      <div class="note uwMeo">Need ideas?</div>
+      <div class="goiY"><span class="uwY">💡 Sentence 1: a card</span><span class="uwY">💡 a phone app</span><span class="uwY">💡 Sentence 2: her spending</span><span class="uwY">💡 how much she spent</span><span class="uwRieng">You can use your own ideas, too.</span></div>
+    </div>
+  </div>
+  <div class="uwDuoi uwMot"><div class="uwNoiDong">🎤 <b>Try to say it in your own words!</b></div></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 End-of-lesson game · Dictation</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
   <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="120" data-dt-a="1.33" data-dt-b="3.41"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=1.33,3.41"></audio></span>Can I have the bill, <input class="gap" data-a="please" placeholder="1 word">?</div>
+    <div class="crow dictRow" data-qn="120" data-dt-a="70.35" data-dt-b="74.38"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=70.35,74.38"></audio></span>And never <input class="gap" data-a="share" placeholder="1 word"> your password, even with friends.</div>
     <div class="crow dictRow" data-qn="121" data-dt-a="21.63" data-dt-b="23.33"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=21.63,23.33"></audio></span>It's <input class="gap" data-a="faster" placeholder="1 word"> for us.</div>
     <div class="crow dictRow" data-qn="122" data-dt-a="66.23" data-dt-b="70.17"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=66.23,70.17"></audio></span>Check the café name and the <input class="gap" data-a="amount" placeholder="1 word"> before you pay.</div>
-    <div class="crow dictRow" data-qn="123" data-dt-a="57.83" data-dt-b="60.31"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=57.83,60.31"></audio></span>Is it safe to pay this <input class="gap" data-a="way" placeholder="1 word">?</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="57.83" data-dt-b="60.36"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=57.83,60.36"></audio></span>Is it <input class="gap" data-a="safe" placeholder="1 word"> to pay this way?</div>
     <div class="crow dictRow" data-qn="124" data-dt-a="60.63" data-dt-b="63.77"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=60.63,63.77"></audio></span>I don't want other people to see my <input class="gap" data-a="information" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
@@ -376,8 +398,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="crow dictRow" data-qn="125" data-dt-a="9.35" data-dt-b="11.31"><span class="dictDau"><span class="qno">18</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=9.35,11.31"></audio></span>Here's fifty <input class="gap" data-a="thousand" placeholder="1 word">.</div>
     <div class="crow dictRow" data-qn="126" data-dt-a="43.43" data-dt-b="46.19"><span class="dictDau"><span class="qno">19</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=43.43,46.19"></audio></span>My mom set one up for me last <input class="gap" data-a="month" placeholder="1 word">.</div>
     <div class="crow dictRow" data-qn="127" data-dt-a="31.81" data-dt-b="34.55"><span class="dictDau"><span class="qno">20</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=31.81,34.55"></audio></span>Oh, I'm still in middle <input class="gap" data-a="school" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="128" data-dt-a="18.89" data-dt-b="21.09"><span class="dictDau"><span class="qno">21</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=18.89,21.09"></audio></span>Really? Why <input class="gap" data-a="not" placeholder="1 word">?</div>
-    <div class="crow dictRow" data-qn="129" data-dt-a="100.23" data-dt-b="102.65"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=100.23,102.65"></audio></span>Thanks, and see you next <input class="gap" data-a="time" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="15.41" data-dt-b="18.24"><span class="dictDau"><span class="qno">21</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=15.41,18.24"></audio></span>We only take cards and phone <input class="gap" data-a="apps" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="79.39" data-dt-b="82.50"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/a2/a2-c2l1-nghe.mp3#t=79.39,82.50"></audio></span>I can see all my <input class="gap" data-a="spending" placeholder="1 word"> in the app.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -404,7 +426,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Bài tập về nhà 📚</h2>
-<div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🎧 Dictation Round 1 (5 câu, cuối bài) · Round 2 tự chọn</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Học từ vựng bài mới</div></div>
+<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 1 (5 câu, cuối bài) · Round 2 tự chọn</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
   <div class="sub">👋 Next lesson: <span class="glow">taking turns and wh-questions</span></div>
 </section>
 </main>
@@ -997,7 +1019,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();

@@ -38,7 +38,7 @@
     <label for="lop">Mã lớp</label>
     <div class="hang">
       <select id="khoa" aria-label="Khoá">
-        <option value="A1-">A1-</option><option value="A2-" selected>A2-</option><option value="B1-">B1-</option>
+        <option value="A0-">A0-</option><!-- VA-A0VAOLOP-15-12 --><option value="A1-">A1-</option><option value="A2-" selected>A2-</option><option value="B1-">B1-</option>
       </select>
       <input id="lop" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="26092" required>
     </div>
@@ -69,7 +69,7 @@
   if (mLop) D.getElementById('lop').value = mLop[1];
   try {
     var cu = localStorage.getItem('stu:class') || '';
-    var mc = cu.match(/^(A1|A2|B1)-(\d{5})$/);
+    var mc = cu.match(/^(A0|A1|A2|B1)-(\d{5})$/);   /* VA-A0VAOLOP-15-12 */
     if (!mLop && mc && (!mk || mc[1] === mk[1].toUpperCase())) D.getElementById('lop').value = mc[2];
   } catch (e) {}
 

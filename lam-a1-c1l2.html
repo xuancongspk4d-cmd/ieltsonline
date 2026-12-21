@@ -201,7 +201,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .tfwrap .qopt{ display:inline-block; margin-right:8px; }
 /* ==VA-B1LS2CHE-27-11== lời che (B1 LS2 slide 6): chưa nộp phần ấy thì chỉ hiện vài chữ đầu; nộp xong (daCham) mới hiện lời đủ */
 .phan:not(.daCham) .ls2Du{ display:none; } .phan.daCham .ls2Ngan{ display:none; }
-.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}</style></head>
+.spO{display:inline-block;min-width:60px;border-bottom:2px solid currentColor;margin:0 4px;vertical-align:baseline;}
+/* ==VA-LAMBTVNMAU-17-12== thầy 17/12 (ảnh trang nhẹ): «Bài về nhà» chưa có kiểu — link xanh đậm trên nền tối, số dính chữ, khung bước lẫn chữ.
+   Kiểu riêng cho .phan (khuôn danh sách việc mới VA-BTVNNV + thẻ bài viết khuôn mới); chữ sáng, tương phản ≥ 7:1 trên nền #132634. */
+.phan a{ color:#9fe8d8; } .phan .btvnTieu{ font-weight:800; color:var(--amber); margin:10px 0 6px; }
+.phan .btvnDs{ display:flex; flex-direction:column; gap:8px; } .phan .btvnDong{ color:#eef5f8; }
+.phan .btvnDong.nv,.phan .btvnNut.nv{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; border-left:4px solid var(--amber); border-radius:8px; background:rgba(255,255,255,.05); color:#eef5f8; font-weight:700; }
+.phan .nvSo{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--amber); color:#1b1b1b; font-size:15px; }
+.phan .nvGhi{ flex-basis:100%; font-weight:400; color:#c9d6de; font-size:15px; padding-left:36px; }
+.phan details.tuChon>summary{ color:#c9d6de; font-weight:700; margin:4px 0; } .phan details.tuChon .nv{ border-left-color:#6b7a8a; font-weight:400; margin-top:6px; }
+.phan .btvnViet{ display:block; border-left:4px solid var(--amber); border-radius:12px; background:rgba(248,201,92,.07); padding:10px 12px; margin-top:12px; }
+.phan .vTen{ font-weight:800; color:#fff; } .phan .vTen span{ display:block; font-weight:600; color:var(--amber); font-size:15px; }
+.phan .quyTrinh{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; color:#9fb3c8; font-size:15px; }
+.phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
+.phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+.phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
 <body data-lesson="A1LSC1L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -301,7 +316,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="17" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · 🎧 Dictation · Round 1 · câu 13–16</div>
+<div class="phead"><span class="pso">Phần 3/5</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 1/3 · practice</summary><h2>Act it out — Alberto &amp; Ava</h2>
   <div class="spStep"><span class="st on"><b>1</b><i>practice</i></span><span class="ar">→</span><span class="st"><b>2</b><i>prepare</i></span><span class="ar">→</span><span class="st"><b>3</b><i>speak</i></span></div><div class="spStepTen">practice</div>
   <div class="dvHuong">Round 1: the teacher reads Alberto, the class reads Ava. Round 2: swap roles and press «Keywords».<span class="vi"> — Lượt 1 thầy đọc vai Alberto, cả lớp đọc vai Ava; lượt 2 đổi vai, bấm «Keywords»: chỉ còn gợi ý.</span></div>
@@ -319,52 +334,54 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="card"><div class="big">I live in <span class="spO"></span>. · I study at <span class="spO"></span> because it is <span class="spO"></span>.<br>Where do you <span class="spO"></span>? · What is your favourite <span class="spO"></span>?</div></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra, thu bài nói ở nhà. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🗣 Say your two answers and your question once more at home.</div><div class="btvnDong">🎧 Dictation Round 1 (4 câu, cuối bài)</div><div class="sub" data-noia1b1="nhac">🎤 <b>Thu 1 bài nói</b> · <i>Talk about your home.</i> — đề bài ở slide <b>🎤 Bài nói về nhà</b> (slide cuối).</div><a class="btvnNut" data-btvn="lai" href="#">🔁 Làm lại các câu em làm sai →</a><a class="btvnNut" data-btvn="extra" href="#">⭐ Làm phần Extra →</a><a class="btvnNut" data-va="VA-KDA1-24-11" href="https://ieltsonline.uk/khoi-dong-a1.html?nha=1&bai=A1LSC1L2" target="_blank" rel="noopener">🎯 Bài riêng của em: 5 câu →</a><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><a class="btvnNut" href="https://ieltsonline.uk/ghi-vo-a1.html?bai=A1LSC1L2" target="_blank" rel="noopener">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay) →</a><a class="btvnNut" data-btvn="tu" href="https://ieltsonline.uk/hoc-a1-c1l3.html?nha=1#6" target="_blank" rel="noopener">🃏 Xem trước từ vựng bài mới →</a></div>
+  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🗣 Say your two answers and your question once more at home.</div><div class="btvnDong">🎧 Dictation Round 1 (5 câu, cuối bài)</div><div class="sub" data-noia1b1="nhac">🎤 <b>Thu 1 bài nói</b> · <i>Talk about your home.</i> — đề bài ở slide <b>🎤 Bài nói về nhà</b> (slide cuối).</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 3 · Apply and Soft Skills</span></div></details>
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
-  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/4</span><span class="dictDem"></span></div>
-  <div class="dictGhi">📌 Bắt buộc ở nhà (4 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
     <div class="crow dictRow" data-qn="120" data-dt-a="16.79" data-dt-b="18.60"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=16.79,18.60"></audio></span>Nice to <input class="gap" data-a="see" placeholder="1 word"> you again.</div>
     <div class="crow dictRow" data-qn="121" data-dt-a="23.19" data-dt-b="25.14"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=23.19,25.14"></audio></span>It is <input class="gap" data-a="far" placeholder="1 word"> from our school.</div>
     <div class="crow dictRow" data-qn="122" data-dt-a="58.19" data-dt-b="60.48"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=58.19,60.48"></audio></span>My roommate is <input class="gap" data-a="loud" placeholder="1 word">, too.</div>
     <div class="crow dictRow" data-qn="123" data-dt-a="32.63" data-dt-b="34.14"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=32.63,34.14"></audio></span>I like it a <input class="gap" data-a="lot" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="43.61" data-dt-b="45.96"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=43.61,45.96"></audio></span>Do you like living with your <input class="gap" data-a="family" placeholder="1 word">?</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="18" data-p="4" id="extra">
-<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ⭐ Extra · Which question? · câu 17–22</div>
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ⭐ Extra · Which question? · câu 18–22</div>
 
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · which question?</div>
   <h2>Read B’s answer. Choose A’s question. 🎯</h2>
   <div class="sub">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>.</div>
   <div class="vi">Đọc câu trả lời của B rồi chọn câu hỏi của A. Bấm chọn — 🔑 mới hiện đáp án.</div>
   <div class="grid">
-    <div class="crow" data-qn="81"><span class="qno">17</span> B: I study at the coffee shop.<br><span class="qopt inline" data-q="x81" data-ok="">A · Where do you study?</span><span class="qopt inline" data-q="x81">B · When do you study?</span><span class="qopt inline" data-q="x81">C · Why do you study?</span></div>
-    <div class="crow" data-qn="82"><span class="qno">18</span> B: My birthday is in April.<br><span class="qopt inline" data-q="x82">A · How old are you?</span><span class="qopt inline" data-q="x82" data-ok="">B · When is your birthday?</span><span class="qopt inline" data-q="x82">C · Where is your birthday party?</span></div>
-    <div class="crow" data-qn="83"><span class="qno">19</span> B: Because I have a test tomorrow.<br><span class="qopt inline" data-q="x83">A · Where is the library?</span><span class="qopt inline" data-q="x83">B · When is your test?</span><span class="qopt inline" data-q="x83" data-ok="">C · Why are you at the library?</span></div>
-    <div class="crow" data-qn="84"><span class="qno">20</span> B: I have three brothers.<br><span class="qopt inline" data-q="x84" data-ok="">A · How many brothers do you have?</span><span class="qopt inline" data-q="x84">B · How old are your brothers?</span><span class="qopt inline" data-q="x84">C · Where do your brothers live?</span></div>
-    <div class="crow" data-qn="85"><span class="qno">21</span> B: Tourists come to the island because they like the beach.<br><span class="qopt inline" data-q="x85">A · When do tourists come to the island?</span><span class="qopt inline" data-q="x85" data-ok="">B · Why do tourists come to the island?</span><span class="qopt inline" data-q="x85">C · How many tourists come to the island?</span></div>
-    <div class="crow" data-qn="86"><span class="qno">22</span> B: The famous artificial island in Dubai is Palm Jumeirah.<br><span class="qopt inline" data-q="x86">A · Where is Dubai?</span><span class="qopt inline" data-q="x86">B · Why is the island famous?</span><span class="qopt inline" data-q="x86" data-ok="">C · What is the famous artificial island in Dubai?</span></div>
+    <div class="crow" data-qn="81"><span class="qno">18</span> B: I study at the coffee shop.<br><span class="qopt inline" data-q="x81" data-ok="">A · Where do you study?</span><span class="qopt inline" data-q="x81">B · When do you study?</span><span class="qopt inline" data-q="x81">C · Why do you study?</span></div>
+    <div class="crow" data-qn="82"><span class="qno">19</span> B: My birthday is in April.<br><span class="qopt inline" data-q="x82">A · How old are you?</span><span class="qopt inline" data-q="x82" data-ok="">B · When is your birthday?</span><span class="qopt inline" data-q="x82">C · Where is your birthday party?</span></div>
+    <div class="crow" data-qn="83"><span class="qno">20</span> B: Because I have a test tomorrow.<br><span class="qopt inline" data-q="x83">A · Where is the library?</span><span class="qopt inline" data-q="x83">B · When is your test?</span><span class="qopt inline" data-q="x83" data-ok="">C · Why are you at the library?</span></div>
+    <div class="crow" data-qn="84"><span class="qno">21</span> B: I have three brothers.<br><span class="qopt inline" data-q="x84" data-ok="">A · How many brothers do you have?</span><span class="qopt inline" data-q="x84">B · How old are your brothers?</span><span class="qopt inline" data-q="x84">C · Where do your brothers live?</span></div>
+    <div class="crow" data-qn="85"><span class="qno">22</span> B: Tourists come to the island because they like the beach.<br><span class="qopt inline" data-q="x85">A · When do tourists come to the island?</span><span class="qopt inline" data-q="x85" data-ok="">B · Why do tourists come to the island?</span><span class="qopt inline" data-q="x85">C · How many tourists come to the island?</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="19" data-p="5">
-<div class="phead"><span class="pso">Phần 5/5</span> · 🎧 Dictation · Round 2 · câu 23–25</div>
+<div class="phead"><span class="pso">Phần 5/5</span> · 🎧 Dictation · Round 2 · câu 23–27</div>
 
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
-  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/3</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà (3 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="13.37" data-dt-b="14.64"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=13.37,14.64"></audio></span>What is your <input class="gap" data-a="name" placeholder="1 word">?</div>
     <div class="crow dictRow" data-qn="126" data-dt-a="0.17" data-dt-b="3.28"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=0.17,3.28"></audio></span>Hello! I <input class="gap" data-a="know" placeholder="1 word"> you!</div>
     <div class="crow dictRow" data-qn="127" data-dt-a="56.21" data-dt-b="58.18"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=56.21,58.18"></audio></span>Oh, I <input class="gap" data-a="understand" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="46.33" data-dt-b="50.72"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=46.33,50.72"></audio></span>I like it, but sometimes it is <input class="gap" data-a="hard" placeholder="1 word"> to study.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="3.91" data-dt-b="5.74"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch1_02.mp3#t=3.91,5.74"></audio></span>You are in my <input class="gap" data-a="class" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -961,7 +978,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     if (!ta) return;   /* ==VA-BTVNMOI-26-09== trang không có ô viết (không phải RW L2) */
     var kh = 'viet:' + MA + ':nha:' + (em().id || 'chua');
     ta.value = lay(kh);
-    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (cần 6–10 câu)'; }
+    function tinh(){ var t = ta.value.trim(); var c = t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) || []).length : 0; dem.textContent = c + ' câu · ' + (t ? t.split(/\s+/).length : 0) + ' chữ (' + (dem.getAttribute('data-can') || 'từ 40 chữ được cộng học bổng') + ')'; }   /* VA-VIETCAN-17-12 */
     ta.addEventListener('input', function(){ ghi(kh, ta.value); tinh(); }); tinh();
     n.onclick = function(){
       var e = em(), t = ta.value.trim();
