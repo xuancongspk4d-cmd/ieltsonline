@@ -176,6 +176,7 @@ section.phan{ background:#132634; border:1px solid rgba(255,255,255,.14); border
 .phead{ font-weight:800; color:var(--amber); margin-bottom:6px; } .pso{ color:var(--teal); }
 details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; padding:8px 12px; margin:8px 0; }
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
+.giaTag{ display:inline-block; margin:0 8px 4px 0; padding:2px 10px; border-radius:12px; background:rgba(62,232,211,.14); color:#9ff5e8; font-size:14px; line-height:1.45; font-weight:700; }
 /* ==VA-GIA03S5-19-12== khuôn luật «pc» (GIA 03 slide 5): trang nhẹ không có công tắc → dạng đầy đủ + bảng be luôn hiện */
 details.hoc .pcNgan, details.hoc .pcMui, details.hoc .pcSw{ display:none; }
 details.hoc .pcBe{ color:#E5C46F; } details.hoc .pcNot{ color:#E8B18F; } details.hoc .pcV{ color:#8ED5C6; } details.hoc .pcSai{ color:#ff8a80; } details.hoc .pcDung{ color:#6ee7b7; }
@@ -186,8 +187,9 @@ details.hoc .qcNut{ display:none; } details.hoc .sgIng{ color:#E5C46F; } details
 details.hoc .pcVi{ font-size:.85em; color:#AEB9C8; } details.hoc .pcO{ border:1px solid #5D7088; border-radius:8px; padding:4px 8px; } details.hoc .pcVach{ display:inline-block; width:14px; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -202,7 +204,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -224,7 +226,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="GIA08">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -255,11 +258,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <label class="pcMui"><input type="checkbox" class="pcMuiO"><span class="pcMuiN">➜</span></label>
     <div class="pcBe3"><div class="pcS">I</div><div class="pcS">He · She · It · Tom</div><div class="pcS">You · We · They · My friends</div><div class="pcBeO">am</div><div class="pcBeO">is</div><div class="pcBeO">are</div></div></div>
   <div class="pc3">
-    <div class="card"><div class="big"><span class="pcKy">+</span>Affirmative</div><div class="pcVi">Khẳng định</div><div class="pcCau"><span class="pcDai">I <b class="pcBe">am</b></span><span class="pcNgan">I<b class="pcBe">'m</b></span> going to <b class="pcV">visit</b>.<br><span class="pcDai">She <b class="pcBe">is</b></span><span class="pcNgan">She<b class="pcBe">'s</b></span> going to <b class="pcV">play</b>.<br><span class="pcDai">They <b class="pcBe">are</b></span><span class="pcNgan">They<b class="pcBe">'re</b></span> going to <b class="pcV">watch a film</b>.</div></div>
-    <div class="card"><div class="big"><span class="pcKy">−</span>Negative</div><div class="pcVi">Phủ định · thêm <b class="pcNot">not</b> sau be</div><div class="pcCau"><span class="pcDai">I <b class="pcBe">am</b> <b class="pcNot">not</b></span><span class="pcNgan">I<b class="pcBe">'m</b> <b class="pcNot">not</b></span> going to <b class="pcV">visit</b>.<br><span class="pcDai">She <b class="pcBe">is</b> <b class="pcNot">not</b></span><span class="pcNgan">She <b class="pcBe">is</b><b class="pcNot">n't</b></span> going to <b class="pcV">play</b>.<br><span class="pcDai">They <b class="pcBe">are</b> <b class="pcNot">not</b></span><span class="pcNgan">They <b class="pcBe">are</b><b class="pcNot">n't</b></span> going to <b class="pcV">watch a film</b>.</div></div>
-    <div class="card"><div class="big"><span class="pcKy">?</span>Question</div><div class="pcVi">Câu hỏi · đưa <b class="pcBe">am / is / are</b> lên đầu câu</div><div class="pcCau"><b class="pcBe">Are</b> you going to <b class="pcV">visit</b>?<br><b class="pcBe">Is</b> she going to <b class="pcV">play</b>?<br><b class="pcBe">Are</b> they going to <b class="pcV">watch a film</b>?</div></div>
+    <div class="card"><div class="big"><span class="pcKy">+</span>Affirmative</div><div class="pcVi">Khẳng định</div><div class="pcCau"><span class="pcDai">I <b class="pcBe">am</b></span> / <span class="pcNgan">I<b class="pcBe">'m</b></span> going to <b class="pcV">visit</b>.<br><span class="pcDai">She <b class="pcBe">is</b></span> / <span class="pcNgan">She<b class="pcBe">'s</b></span> going to <b class="pcV">play</b>.<br><span class="pcDai">They <b class="pcBe">are</b></span> / <span class="pcNgan">They<b class="pcBe">'re</b></span> going to <b class="pcV">watch a movie</b>.</div></div>
+    <div class="card"><div class="big"><span class="pcKy">−</span>Negative</div><div class="pcVi">Phủ định · thêm <b class="pcNot">not</b> sau be</div><div class="pcCau"><span class="pcDai">I <b class="pcBe">am</b> <b class="pcNot">not</b></span> / <span class="pcNgan">I<b class="pcBe">'m</b> <b class="pcNot">not</b></span> going to <b class="pcV">visit</b>.<br><span class="pcDai">She <b class="pcBe">is</b> <b class="pcNot">not</b></span> / <span class="pcNgan">She <b class="pcBe">is</b><b class="pcNot">n't</b></span> going to <b class="pcV">play</b>.<br><span class="pcDai">They <b class="pcBe">are</b> <b class="pcNot">not</b></span> / <span class="pcNgan">They <b class="pcBe">are</b><b class="pcNot">n't</b></span> going to <b class="pcV">watch a movie</b>.</div></div>
+    <div class="card"><div class="big"><span class="pcKy">?</span>Question</div><div class="pcVi">Câu hỏi · đưa <b class="pcBe">am / is / are</b> lên đầu câu</div><div class="pcCau"><b class="pcBe">Are</b> you going to <b class="pcV">visit</b>?<br><b class="pcBe">Is</b> she going to <b class="pcV">play</b>?<br><b class="pcBe">Are</b> they going to <b class="pcV">watch a movie</b>?</div></div>
   </div>
-  <div class="pcGiu">💡 Sau <b>going to</b>: <b class="pcV">V</b> nguyên mẫu (không -s, không -ing).<span class="pcVach"></span>🕒 <b>Time clues</b> · tonight · tomorrow · this weekend · next week · on Sunday</div>
+  <div class="pcGiu">💡 Sau <b>going to</b>: <b class="pcV">V</b> nguyên mẫu (không -s, không -ing).<span class="pcVach"></span> 🕒 <b>Time clues</b> · tonight · tomorrow · this weekend · next week · on Sunday</div>
   <div class="pcNut">
   <label class="pcSw"><input type="checkbox" class="pcSwO" data-va="VA-GIA08S5"><span class="pcSwN">Short forms</span></label>
   <details class="gmGoi" data-gm="GIA08-S5" name="pcMo"><summary class="gmNut">Short answers</summary><div class="pcHop"><div class="pcO"><i>Are you going to visit?</i><br>Yes, I <b class="pcBe">am</b>. · No, I<b class="pcBe">'m</b> <b class="pcNot">not</b>.</div><div class="pcO"><i>Is she going to play?</i><br>Yes, she <b class="pcBe">is</b>. · No, she <b class="pcBe">is</b><b class="pcNot">n't</b>.</div><div class="pcO"><i>Are they going to watch?</i><br>Yes, they <b class="pcBe">are</b>. · No, they <b class="pcBe">are</b><b class="pcNot">n't</b>.</div></div></details>
@@ -271,7 +274,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="card"><div class="big">going to <b>visit</b></div><div class="sub"><i>We are going to visit Huế.</i></div></div>
     <div class="card"><div class="big">going to <b>clean</b></div><div class="sub"><i>I'm going to clean my room.</i></div></div>
   </div>
-  <div class="card"><b>After going to:</b> the base verb — no -s, no -ing. <div class="vi">Sau going to là động từ nguyên mẫu — KHÔNG thêm -s / -ing.</div></div>
+  <div class="card"><b>After going to:</b> the base verb — no ‑s, no ‑ing. <div class="vi">Sau going to là động từ nguyên mẫu — KHÔNG thêm -s / -ing.</div></div>
   <details class="gmGoi" data-gm="GIA08-S6"><summary class="gmNut">📖 More: watch out</summary><div class="card"><div class="big">⚠ Watch out</div><div class="grid">
     <div><span>✗ I going to play football.</span> → <span>✓ I<b>'m</b> going to play football.</span></div>
     <div><span>✗ She is going to <s>plays</s> tennis.</span> → <span>✓ She is going to <b>play</b> tennis.</span></div>
@@ -329,12 +332,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="12" data-p="5">
 <div class="phead"><span class="pso">Phần 5/5</span> · ✅ Exit ticket · 3 questions · câu 16–18</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 💡 Plan words</summary><div class="kick k-lav"><span class="dot"></span>💡 Plan words</div>
-  <h2>tonight · tomorrow · next week · on Sunday</h2>
-  <div class="vi">Trong các mẫu hôm nay: từ chỉ thời gian thường đứng cuối câu.</div>
-  <div class="grid giaL2">
-    <div class="card"><div class="big">tonight</div><div class="vi">tối nay</div></div><div class="card"><div class="big">tomorrow</div><div class="vi">ngày mai</div></div><div class="card"><div class="big">this weekend</div><div class="vi">cuối tuần này</div></div><div class="card"><div class="big">next week</div><div class="vi">tuần sau</div></div><div class="card"><div class="big">on Sunday</div><div class="vi">vào Chủ Nhật</div></div>
-  </div>
-  <div class="card"><div class="sub">I'm going to call my uncle <b>on Sunday</b>.<br>We aren't going to cook <b>tonight</b>.</div></div></details>
+  <h2>What is Nam going to do this weekend?</h2>
+  <div class="vi">Nhìn lịch cuối tuần của Nam: việc nào Nam SẼ làm, việc nào KHÔNG (gạch chéo đỏ)? Gõ hai câu vào chat.</div>
+  <div class="giaHinh"><div class="ghA"><svg viewBox='0 0 960 600' role='img' aria-label='Nam&#39;s weekend calendar with pictures'><rect width='960' height='600' rx='22' fill='#f6efe0'/><path d='M0 22Q0 0 22 0H938Q960 0 960 22V84H0Z' fill='#d94f4f'/><text x='480' y='58' font-size='42' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Nam’s weekend</text><rect x='200' y='-10' width='16' height='36' rx='8' fill='#22304f'/><rect x='744' y='-10' width='16' height='36' rx='8' fill='#22304f'/><text x='372' y='132' font-size='40' font-weight='800' fill='#22304f' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Saturday</text><text x='748' y='132' font-size='40' font-weight='800' fill='#22304f' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Sunday</text><text x='96' y='231' font-size='33' font-weight='700' fill='#5a4a3a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>morning</text><text x='96' y='381' font-size='33' font-weight='700' fill='#5a4a3a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>afternoon</text><text x='96' y='531' font-size='33' font-weight='700' fill='#5a4a3a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>evening</text><rect x='190' y='150' width='364' height='138' rx='14' fill='#fffaf0'/><rect x='566' y='150' width='364' height='138' rx='14' fill='#fffaf0'/><rect x='190' y='300' width='364' height='138' rx='14' fill='#fffaf0'/><rect x='566' y='300' width='364' height='138' rx='14' fill='#fffaf0'/><rect x='190' y='450' width='364' height='138' rx='14' fill='#e6e9f7'/><rect x='566' y='450' width='364' height='138' rx='14' fill='#e6e9f7'/><g transform='translate(372,219) scale(1.12)'><circle r='44' fill='#f7f7f2' stroke='#22304f' stroke-width='4'/><path d='M0-19 18-6 11 16-11 16-18-6Z' fill='#22304f'/><path d='M0-19V-43M18-6 40-14M11 16 25 36M-11 16-25 36M-18-6-40-14' stroke='#22304f' stroke-width='5' fill='none'/></g><g transform='translate(372,369)'><path d='M-58-22Q-54-38-34-38H34Q54-38 58-22L70 22Q72 44 54 42 42 40 34 22H-34Q-42 40-54 42-72 44-70 22Z' fill='#5b6bb0'/><path d='M-38-8h22M-27-19v22' stroke='#fff' stroke-width='8' stroke-linecap='round'/><circle cx='24' cy='-14' r='7' fill='#ffd166'/><circle cx='42' cy='0' r='7' fill='#ff8a8a'/></g><g stroke='#ff5a5a' stroke-width='11' stroke-linecap='round'><path d='M288 310.2L456 427.8'/><path d='M456 310.2L288 427.8'/></g><g transform='translate(372,519)'><rect x='-92' y='-56' width='184' height='96' rx='6' fill='#1c2440' stroke='#22304f' stroke-width='6'/><path d='M-20-32 24-8-20 16Z' fill='#ffd166'/><path d='M-74 62a15 15 0 0 1 30 0Z' fill='#22304f'/><circle cx='-59' cy='44' r='10' fill='#22304f'/><path d='M-16 62a15 15 0 0 1 30 0Z' fill='#22304f'/><circle cx='-1' cy='44' r='10' fill='#22304f'/><path d='M42 62a15 15 0 0 1 30 0Z' fill='#22304f'/><circle cx='57' cy='44' r='10' fill='#22304f'/></g><g transform='translate(708,224)'><path d='M-74-2 0-58 74-2Z' fill='#b3543f'/><rect x='-58' y='-2' width='116' height='58' fill='#ffe3b0'/><rect x='-12' y='16' width='26' height='40' fill='#7a4a22'/><rect x='-46' y='10' width='24' height='22' fill='#8fd0ff'/><rect x='26' y='10' width='24' height='22' fill='#8fd0ff'/></g><path d='M818 270q-6-52 22-58 28 6 24 58Z' fill='#c77ad1'/><circle cx='840' cy='164' r='11' fill='#e7e9f0'/><circle cx='840' cy='192' r='21' fill='#f3c9a0'/><path d='M818 190a22 22 0 0 1 44 0q-10.5-10-21-9T818 190Z' fill='#e7e9f0'/><circle cx='832' cy='196' r='2.8' fill='#2a2330'/><circle cx='848' cy='196' r='2.8' fill='#2a2330'/><path d='M834 204q6 6 12 0' stroke='#9a4b3c' stroke-width='2.6' fill='none' stroke-linecap='round'/><g transform='translate(-16,0)'><path d='M800 304 722 398' stroke='#8a5a2c' stroke-width='11' stroke-linecap='round'/><path d='M728 384l22 20-42 32q-24-8-28-28Z' fill='#e8b84a'/><path d='M704 432l24-34M690 420l30-30' stroke='#b98a2a' stroke-width='4'/><path d='M806 370h74l-10 58h-54Z' fill='#4aa3df'/><path d='M810 372q33-52 66 0' stroke='#22304f' stroke-width='5' fill='none'/><circle cx='826' cy='362' r='11' fill='#fff'/><circle cx='846' cy='355' r='14' fill='#fff'/><circle cx='866' cy='363' r='10' fill='#fff'/></g><g transform='translate(748,514)'><rect x='-72' y='-48' width='144' height='88' rx='8' fill='#1c2440' stroke='#22304f' stroke-width='6'/><rect x='-60' y='-37' width='120' height='66' fill='#7fc4ff'/><path d='M-26 56h52M0 40v16' stroke='#22304f' stroke-width='9' stroke-linecap='round'/><path d='M-20-48-38-68M20-48 38-68' stroke='#22304f' stroke-width='5'/></g><g stroke='#ff5a5a' stroke-width='11' stroke-linecap='round'><path d='M664 457.2L832 574.8'/><path d='M832 457.2L664 574.8'/></g></svg></div><div class="ghC"><div class="card"><div class="ghV">👀 Look at the calendar. <span class="ghNha">Write</span> <b>two</b> sentences.</div></div>
+    <div class="card"><div class="ghM">Nam <b>is going to</b> <span class="ghO">&nbsp;</span> on <span><span class="ghO">&nbsp;</span>.</span><br>He <b>isn’t going to</b> <span class="ghO">&nbsp;</span> on <span><span class="ghO">&nbsp;</span>.</span><div class="ghK ghT">🧩 <span>play football</span> · <span>play games</span> · <span>watch a movie</span> · <span>visit Grandma</span> · <span>clean the house</span> · <span>watch TV</span></div></div></div>
+    <div class="ghK">🧰 tonight · tomorrow · this weekend · next week · on Sunday</div>
+    <details class="gmGoi"><summary class="gmNut">🏠 Answers</summary><div class="card ghXem">Nam <b>is going to play</b> football on Saturday.<br>Nam <b>is going to watch</b> a movie on Saturday.<br>Nam <b>is going to visit</b> Grandma on Sunday.<br>Nam <b>is going to clean</b> the house on Sunday.<br>He <b>isn’t going to play</b> games on Saturday.<br>He <b>isn’t going to watch</b> TV on Sunday.</div></details></div></div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✅ Exit ticket · 3 minutes</div>
   <h2>Show what you learned</h2>
   <div class="vi">Ba câu cuối — xem em đã nắm bài đến đâu.</div>
@@ -362,7 +365,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'GIA08', PRE = 'GI-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"w1": {"buoc": ["Kế hoạch đã định. Chủ ngữ là <b>I</b>.", "I đi với <b>am</b> going to."], "vi_sao_sai": "<b>is</b> đi với he, she, it."}, "w2": {"buoc": ["Trước ô có <b>going to</b>.", "Sau going to động từ để nguyên → <b>play</b>."], "vi_sao_sai": "<b>playing</b> thừa -ing: sau going to là động từ nguyên mẫu."}, "w3": {"buoc": ["Chủ ngữ là <b>She</b>, và câu nói không định xem.", "She + is + not → <b>isn't</b> going to."], "vi_sao_sai": "<b>doesn't</b> không đi với going to."}, "w4": {"buoc": ["Hỏi <b>you</b>, sau đó là going to.", "You đi với <b>Are</b>."], "vi_sao_sai": "<b>Do</b> không đi với going to."}, "w5": {"buoc": ["Trước ô là <b>going</b>, chưa có to.", "going + to + động từ nguyên mẫu → <b>to make</b>."], "vi_sao_sai": "<b>make</b> thiếu to: phải đủ going to make."}, "s1": {"buoc": ["Chủ ngữ là <b>He</b>.", "He đi với <b>is</b> going to."], "vi_sao_sai": "<b>buy</b> đúng rồi: sau going to động từ để nguyên."}, "s2": {"buoc": ["Trước chữ ấy có <b>going to</b>.", "Sau going to động từ để nguyên → <b>visit</b>."], "vi_sao_sai": "<b>going</b> đúng rồi. Chỉ going mang -ing, động từ sau to thì không."}, "s3": {"buoc": ["Có <b>going to</b>: hỏi kế hoạch.", "You đi với <b>Are</b>: Are you going to…?"], "vi_sao_sai": "<b>play</b> đúng rồi: sau going to động từ để nguyên."}, "s4": {"buoc": ["<b>My sister</b> là she nên dùng is.", "is going to + <b>learn</b>. Câu này đúng."], "vi_sao_sai": "<b>learn</b> đúng rồi: sau going to không thêm s, dù My sister là she."}, "s5": {"buoc": ["Có <b>am … to watch</b> và tomorrow: kế hoạch.", "Phải đủ am <b>going</b> to + động từ."], "vi_sao_sai": "<b>watch</b> đúng rồi: sau to động từ để nguyên."}, "s6": {"buoc": ["Câu hỏi mở đầu bằng <b>Is she</b>.", "Trả lời ngắn lặp lại is → Yes, she <b>is</b>."], "vi_sao_sai": "<b>she</b> đúng rồi. Chữ sai là does: does trả lời cho câu hỏi Does she…?"}, "p1": {"buoc": ["<b>my aunt</b> là she.", "She đi với <b>is</b> going to."], "vi_sao_sai": "<b>are</b> đi với you, we, they. Chủ ngữ ở đây là my aunt, không phải us."}, "p2": {"buoc": ["Trước ô là <b>going</b>, chưa có to.", "going + to + động từ nguyên mẫu → <b>to clean</b>."], "vi_sao_sai": "<b>cleaning</b> thiếu to, lại thừa -ing: kế hoạch là going to clean."}, "p3": {"buoc": ["Hỏi về <b>Tom</b>, tức là he; sau đó là going to.", "He đi với <b>Is</b>."], "vi_sao_sai": "<b>Does</b> không đi với going to."}, "p4": {"buoc": ["Câu hỏi là Are you, người trả lời nói về mình.", "I đi với am → No, <b>I'm not</b>."], "vi_sao_sai": "<b>I don't</b> trả lời cho câu hỏi Do you…?"}, "p5": {"buoc": ["Trước ô có <b>going to</b>.", "Sau going to động từ để nguyên → <b>go</b> out."], "vi_sao_sai": "<b>going</b> đã có trong câu rồi. Sau to phải là go."}, "e1": {"buoc": ["<b>My brother</b> là he.", "He đi với <b>is</b> going to."], "vi_sao_sai": "<b>are</b> đi với you, we, they."}, "e2": {"buoc": ["Trước ô có <b>going to</b>.", "Sau going to động từ để nguyên → <b>watch</b>."], "vi_sao_sai": "<b>watching</b> thừa -ing: sau going to là động từ nguyên mẫu."}, "e3": {"buoc": ["Câu hỏi mở đầu bằng <b>Is Tom</b>.", "Trả lời ngắn: Yes, he <b>is</b>."], "vi_sao_sai": "<b>does</b> trả lời cho câu hỏi Does he…?"}, "#8.11": {"buoc": ["<b>this weekend</b>: kế hoạch. Chủ ngữ là I.", "I + am going to + read → <b>am going to read</b>."], "vi_sao_sai": "<b>going to read</b> thiếu am."}, "#8.12": {"buoc": ["<b>My parents</b> là they.", "are going to + visit → <b>are going to visit</b>."], "vi_sao_sai": "<b>is</b> đi với he, she, it. My parents là they."}, "#8.13": {"buoc": ["Trong ngoặc có <b>not</b>. Chủ ngữ là She.", "is not going to + play → <b>is not going to play</b>."], "vi_sao_sai": "<b>doesn't</b> không đi với going to. Phải là isn't going to."}, "#8.14": {"buoc": ["Hỏi <b>you</b>.", "You đi với <b>Are</b>."], "vi_sao_sai": "<b>Is</b> đi với he, she, it."}, "#8.15": {"buoc": ["<b>on Sunday</b>: kế hoạch. Chủ ngữ là We.", "are going to + have → <b>are going to have</b>."], "vi_sao_sai": "<b>are going have</b> thiếu to."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -593,9 +596,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -604,6 +607,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -626,17 +630,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

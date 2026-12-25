@@ -1,5 +1,163 @@
 /* ==VA-KHOICHUNG-23-11== site/khoi-chung-tq.js — KHỐI DÙNG CHUNG cho trang bài A1 · A2 · B1 · GIA (nếp 23/11: khối mới cho nhiều trang → file chung).
-   Sinh bằng _Chung/ma nguon (deck Tong Quat)/va_tratu_that.py từ: khoi_tratu.js, khoi_buoctoi.js, khoi_navgon.js, khoi_visaoa1.js, khoi_chilink.js, khoi_tudinha.js, khoi_lbmach.js, khoi_nopmot.js, khoi_ngheca2.js, khoi_onote.js, khoi_vietgio.js, khoi_vieto.js, khoi_dictation.js, khoi_goichu.js, khoi_giachoi.js, khoi_n4thu.js, khoi_t08.js, khoi_vongtoi.js, khoi_giokhoa.js, khoi_gapmo.js, khoi_imting.js, khoi_dtgon.js, khoi_dtkhuon.js, khoi_khoatscb.js, khoi_whcuon.js, khoi_ghinghe.js, khoi_theonutrong.js, khoi_dictghi.js, khoi_ttnav.js, khoi_giakhuon.js, khoi_spohien.js, khoi_dongphu.js, khoi_kiemcau.js, khoi_kiemngu.js, khoi_gialuoi.js, khoi_a2luoi.js, khoi_nghecau.js, khoi_lamwh.js, khoi_dictnghia.js, khoi_tfgon.js, khoi_dtnoigon.js, khoi_dvdt.js, khoi_chipbar.js, khoi_gianha.js, khoi_kdchat.js, khoi_annoi.js, khoi_sayvang.js, khoi_vuangay.js, khoi_dictcuon.js — đừng sửa tay file trong site/. */
+   Sinh bằng _Chung/ma nguon (deck Tong Quat)/va_tratu_that.py từ: khoi_tochu.js, khoi_hocnoi.js, khoi_tratu.js, khoi_buoctoi.js, khoi_navgon.js, khoi_visaoa1.js, khoi_chilink.js, khoi_tudinha.js, khoi_lbmach.js, khoi_nopmot.js, khoi_dangnop.js, khoi_mangem.js, khoi_giu402.js, khoi_ngheca2.js, khoi_onote.js, khoi_vietgio.js, khoi_vieto.js, khoi_dictation.js, khoi_nguonsai.js, khoi_goichu.js, khoi_giachoi.js, khoi_n4thu.js, khoi_t08.js, khoi_vongtoi.js, khoi_giokhoa.js, khoi_gapmo.js, khoi_imting.js, khoi_dtgon.js, khoi_dtkhuon.js, khoi_khoatscb.js, khoi_whcuon.js, khoi_ghinghe.js, khoi_theonutrong.js, khoi_dictghi.js, khoi_ttnav.js, khoi_giakhuon.js, khoi_spohien.js, khoi_nhamau.js, khoi_giuqn.js, khoi_dongphu.js, khoi_kiemcau.js, khoi_kiemngu.js, khoi_gialuoi.js, khoi_a2luoi.js, khoi_nghecau.js, khoi_nghedungcau.js, khoi_lamwh.js, khoi_dictnghia.js, khoi_tfgon.js, khoi_dtnoigon.js, khoi_dvdt.js, khoi_chipbar.js, khoi_gianha.js, khoi_kdchat.js, khoi_annoi.js, khoi_sayvang.js, khoi_vuangay.js, khoi_dictcuon.js, khoi_pollchu.js, khoi_bieudodu.js, khoi_phongto.js, khoi_nhanextra.js, khoi_extranha.js, khoi_laisai.js, khoi_extraso.js, khoi_nutnha.js, khoi_nhanghe.js, khoi_venha.js, khoi_nhacsotu.js, khoi_osoat.js, khoi_giaodienem.js, khoi_dapnha.js, khoi_soatbai.js, khoi_otich.js, khoi_manrong.js, khoi_docrong.js, khoi_luoirong.js, khoi_bialaptop.js, khoi_dienthoai.js, khoi_anhdoan.js, khoi_godungtu.js, khoi_onhaem.js, khoi_thanhbuocb1.js, khoi_phieuso.js, khoi_duetdt.js — đừng sửa tay file trong site/. */
+/* ── khoi_tochu.js ── */
+/* ==VA-TOCHU-22-12== hai việc cho ba slide nói (A2 LS L2), thầy 22/12:
+   ① «tô sáng từng chữ khi đọc»: khung [data-tc="<tên file mp3>"] có các chữ .tcW[data-w0][data-w1] (mốc căn âm thật) → chữ đang đọc sáng vàng, dù phát bằng nút nào.
+      Chỉ đọc currentTime (bọc HTMLMediaElement.play để biết máy nào đang phát), không điều khiển tiếng. Khung đang đọc mang lớp .tcDoc (câu mẫu đang ẩn thì tạm hiện).
+   ② «cho phép bấm learn / prepare / speak để chuyển slide»: gắn data-buoc-toi cho .spStep .st của slide «Speaking n/3» — khối VA-BUOCTOI lo phần chuyển.
+   Deck nhúng nguyên khối; trang em qua site/khoi-chung-tq.js. Chỉ bài A2LSC?L2. */
+(function () {
+  var D = document, W = window; if (W.__toChu) return; W.__toChu = 1;
+  var au = null, h = 0;
+  function ten(a) { return decodeURIComponent(String((a && (a.currentSrc || a.src)) || '').split(/[?#]/)[0].split('/').pop()); }
+  function sach() { [].forEach.call(D.querySelectorAll('.tcNay'), function (x) { x.classList.remove('tcNay'); }); [].forEach.call(D.querySelectorAll('.tcDoc'), function (x) { x.classList.remove('tcDoc'); }); }
+  function nhip() {
+    if (!au || au.paused || au.ended) { clearInterval(h); h = 0; sach(); return; }
+    var f = ten(au), t = au.currentTime;
+    [].forEach.call(D.querySelectorAll('[data-tc]'), function (k) {
+      var dung = k.getAttribute('data-tc') === f; if (k.classList.contains('tcDoc') !== dung) k.classList.toggle('tcDoc', dung);
+      if (!dung) return; var ws = k.querySelectorAll('.tcW'), chon = -1;
+      for (var i = 0; i < ws.length; i++) if (t + .04 >= +ws[i].getAttribute('data-w0')) chon = i;
+      if (chon >= 0 && t > +ws[chon].getAttribute('data-w1') + .35) chon = -1;
+      for (i = 0; i < ws.length; i++) if (ws[i].classList.contains('tcNay') !== (i === chon)) ws[i].classList.toggle('tcNay', i === chon);
+    });
+  }
+  var P = HTMLMediaElement.prototype, cu = P.play;
+  P.play = function () { try { if (D.querySelector('[data-tc="' + ten(this).replace(/["\\]/g, '') + '"]')) { au = this; if (!h) h = setInterval(nhip, 50); } } catch (e) {} return cu.apply(this, arguments); };
+  function gan() {
+    var b = D.body && D.body.getAttribute('data-lesson'); if (!/^A2LSC\dL2/i.test(String(b || ''))) return false;
+    var ss = [].slice.call(D.querySelectorAll('section.slide')), dich = {}; if (!ss.length) return false;
+    ss.forEach(function (s, i) { var m = /Speaking ([123])\/3/.exec(s.getAttribute('data-label') || ''); if (m) dich[m[1]] = i + 1; });
+    if (!dich[1] || !dich[2] || !dich[3]) return false;
+    ss.forEach(function (s) { if (!/Speaking [123]\/3/.test(s.getAttribute('data-label') || '')) return;
+      [].forEach.call(s.querySelectorAll('.spStep .st'), function (x, i) { if (i < 3) { x.setAttribute('data-buoc-toi', dich[i + 1]); x.setAttribute('role', 'button'); x.style.cursor = 'pointer'; x.title = 'Go to this step'; } }); });
+    if (!D.getElementById('VA-TOCHU-css')) { var st = D.createElement('style'); st.id = 'VA-TOCHU-css';
+      st.textContent = 'section.slide .tcW{border-radius:.18em;transition:none !important}section.slide .tcW.tcNay{background:#ffd77a !important;color:#132030 !important;box-shadow:0 0 0 .08em #ffd77a}section.slide .skHang.tcDoc{background:rgba(255,215,122,.14)}'
+        + 'section.slide .skHang.tcDoc .skChu{color:inherit !important;border-bottom:0 !important;line-height:inherit !important}section.slide .skHang.tcDoc .lkCho{display:none}section.slide .hgBang.tcDoc .hgVd{display:inline}section.slide .hgBang.tcDoc .hgKh{display:none}'
+        + 'section.slide .spStep .st[data-buoc-toi]:hover{filter:brightness(1.25)}'; (D.head || D.documentElement).appendChild(st); }
+    return true;
+  }
+  var n = 0, g = setInterval(function () { n++; if (gan() || n > 120) { clearInterval(g); setTimeout(gan, 1500); } }, 250);
+})();
+
+/* ── khoi_hocnoi.js ── */
+/* ==VA-HOCNOICHUNG-22-12== ba slide nói Learn → Prepare → Speak (khuôn chung, mẫu gốc A2 LS Ch4 L2 · VA-HOCNOI-22-12): em chọn chủ đề, chỉ gõ chỗ trống;
+   bài soạn ở slide «prepare» tự hiện ở slide «speak» theo 3 mức 📖 Full sentences · 💡 Keywords · 🎤 Speak freely.
+   Nội dung mỗi bài: <script type="application/json" class="hgCfg"> trong slide «prepare» (va_hocnoi_lan.py sinh). Bài soạn giữ ở sessionStorage, KHÔNG gửi đi, không chấm.
+   Trang em: nằm trong site/khoi-chung-tq.js (chạy TRƯỚC khi bundler dựng trang → chờ .hgCfg xuất hiện). Deck: nhúng nguyên khối. */
+(function () {
+  var D = document, W = window; if (W.__hocNoiChung) return; W.__hocNoiChung = 1;
+  var C = null, K = '', S = {}, MUC = 1;
+  function q(s) { return [].slice.call(D.querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function gon(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|[\s.!?,;]+$/g, ''); }
+  function thuong(s, truoc) { return truoc && !/[.?!]\s*$/.test(truoc) ? s.replace(/^(It|The|They|There|This|My|You|We|He|She|A|An|In|At|On|For)\b/, function (x) { return x.toLowerCase(); }) : s; }
+  function de() { return C.topics.filter(function (t) { return t.k === S._k; })[0] || null; }
+  function khung() { var t = de(); return C.frames[(t && t.frame) || 0]; }
+  function gt(seg) { var t = de(); return seg.co ? (t && t.fill && t.fill[seg.k]) || '' : gon(S[seg.k]); }
+  function can() { var r = []; khung().forEach(function (d) { d.seg.forEach(function (s) { if (s.k && !s.co) r.push(s.k); }); }); return r; }
+  function cau(d, html) {
+    var ra = '';
+    d.seg.forEach(function (s) { if (typeof s === 'string') { ra += html ? '<b>' + esc(s) + '</b>' : s; return; }
+      var v = thuong(gt(s), ra.replace(/<[^>]+>/g, '')); ra += v ? (html ? esc(v) : v) : (html ? '<span class="hgTrong">&nbsp;</span>' : '___'); });
+    return ra;
+  }
+  function ca() { return can().some(function (k) { return gon(S[k]); }) && de() ? khung().map(function (d) { return cau(d, 0); }).filter(function (x) { return x.indexOf('___') < 0; }).join(' ') : ''; }
+  function luu() { try { sessionStorage.setItem(K, JSON.stringify(S)); } catch (e) {}
+    /* ==VA-NOIBATBUOC2-22-12== bản sạch cho slide «Bài nói về nhà» (còn sau khi tắt máy), riêng từng em; khung phụ (Ch3 chuyện cổ) không cất */
+    try { var t = de(), o = {}; if (!t || t.frame || !can().some(function (k) { return gon(S[k]); })) return;
+      khung().forEach(function (d) { var ra = ''; d.seg.forEach(function (s) { if (typeof s === 'string') { ra += s; return; } var v = thuong(gt(s), ra); ra += v || '_'; if (v) o[s.k] = v; }); });
+      localStorage.setItem('hn:' + C.id + ':' + (sessionStorage.getItem('stu:id') || localStorage.getItem('stu:id') || 'x'), JSON.stringify(o)); } catch (e) {} }
+  function veKhung() {   /* dựng lại ô gõ khi đổi khung (chủ đề khác khung) */
+    var t = de(), f = String((t && t.frame) || 0);
+    q('.hgKhung').forEach(function (x) { if (x.__f === f + S._k) return; x.__f = f + S._k;
+      x.innerHTML = khung().map(function (d) { return '<div class="hgD">' + d.seg.map(function (s, i) {
+        if (typeof s === 'string') return '<b' + (s === '.' && i && !d.seg[i - 1].co ? ' class="hgCham"' : '') + '>' + esc(s) + '</b>';
+        if (s.co) return '<span class="hgCo">' + esc(gt(s) || '…') + '</span>';
+        return '<input class="hgO" data-hgo="' + s.k + '" data-khong-giu="1" maxlength="90" autocomplete="off" autocapitalize="none" style="flex-grow:' + (s.r || 3) + '" placeholder="' + esc((t && t.ph && t.ph[s.k]) || s.p || '…') + '">'; }).join('') + '</div>'; }).join(''); });
+  }
+  function xem() {
+    var h = '';
+    if (MUC === 1) h = khung().map(function (d) { return '<div>' + cau(d, 1) + '</div>'; }).join('');
+    else if (MUC === 2) h = khung().map(function (d) { var v = d.seg.filter(function (s) { return s.k; }).map(function (s) { return esc(gt(s)) || '<span class="hgTrong">&nbsp;</span>'; });
+      return '<div><b>' + esc(d.kw || d.nhan) + '</b>' + (v.length ? ' → ' + v.join(' · ') : '') + '</div>'; }).join('');
+    else h = '<div>' + ((de() || {}).ic || '💬') + ' ' + khung().map(function (d) { return esc(d.nhan); }).join(' → ') + '</div><small>It is OK to use different words.</small>';
+    q('.hgXem').forEach(function (x) { if (x.__h !== h) { x.__h = h; x.innerHTML = h; } });
+    q('.hgThe').forEach(function (x) { x.classList.toggle('hgOn', +x.getAttribute('data-v') === MUC); });
+  }
+  function goi() { q('.hgGoi').forEach(function (g) { if (g.hidden) return; var t = de(), h = !t ? '<span>Choose a topic first.</span>' : t.ideas.map(function (x) { return '<button type="button" data-hg="y"' + (x[0].split('|').some(function (k) { return gon(S[k]) === x[1]; }) ? ' class="hgOn"' : '') + ' data-k="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + (t.nhac ? '<span class="hgNhac">💡 ' + esc(t.nhac) + '</span>' : '');
+    if (g.__h !== h) { g.__h = h; g.innerHTML = h; } }); }
+  function ve(bo) {
+    if (!C) return; veKhung();
+    q('.hgNut').forEach(function (b) { b.classList.toggle('hgOn', b.getAttribute('data-v') === S._k); });
+    q('.hgO').forEach(function (o) { var v = S[o.getAttribute('data-hgo')] || ''; if (o !== bo && o.value !== v) o.value = v; });
+    var c = can(), n = c.filter(function (k) { return gon(S[k]); }).length, du = !!de() && n === c.length;
+    q('.hgDem').forEach(function (x) { x.textContent = du ? '✅ Ready to speak!' : n + '/' + c.length + ' done'; x.classList.toggle('hgDu', du); });
+    var v = ca(); q('.hgGiau textarea').forEach(function (t) { if (t.value !== v) { t.value = v; try { t.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} } });
+    goi(); xem(); luu();
+  }
+  function may(v) { try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(v); u.lang = 'en-US'; u.rate = .9; speechSynthesis.speak(u); } catch (e) {} }
+  D.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-hg]') : null; if (!b || !C) return; e.preventDefault(); e.stopPropagation();
+    var n = b.getAttribute('data-hg'), s = b.closest('section');
+    if (n === 'chu') {   /* hgBoChon: bấm lại là bỏ chọn; gợi ý của chủ đề cũ tự xoá, chữ em tự gõ giữ nguyên */
+      var cu = de(); S._k = S._k === b.getAttribute('data-v') ? '' : b.getAttribute('data-v');
+      if (cu && S._k) cu.ideas.forEach(function (x) { x[0].split('|').forEach(function (k) { if (gon(S[k]) === x[1]) S[k] = ''; }); }); }
+    else if (n === 'muc') MUC = +b.getAttribute('data-v');
+    else if (n === 'goi') { var g = s.querySelector('.hgGoi'); g.hidden = !g.hidden; }
+    else if (n === 'thu') { var t = s.querySelector('.hgThu'); t.hidden = !t.hidden; }
+    else if (n === 'mau') { var m = s.classList.toggle('hgMau'); b.textContent = m ? '👁 Hide example' : '👁 Show example'; }
+    else if (n === 'y') { var ks = b.getAttribute('data-k').split('|'), x = b.textContent; var da = ks.filter(function (z) { return gon(S[z]) === x; })[0]; if (da) { S[da] = ''; ve(); return; } var k = ks.filter(function (z) { return !gon(S[z]); })[0] || ks[ks.length - 1]; S[k] = x; }
+    else if (n === 'nghe') { var v = ca(); if (v) { if (W.__azDoc) W.__azDoc(v, b, function () { may(v); }); else may(v); } }
+    ve();
+  }, true);
+  D.addEventListener('input', function (e) { var o = e.target; if (!C || !o || !o.getAttribute || !o.getAttribute('data-hgo')) return; S[o.getAttribute('data-hgo')] = o.value; ve(o); }, true);
+  W.addEventListener('keydown', function (e) { if (e.target && e.target.getAttribute && e.target.getAttribute('data-hgo')) e.stopImmediatePropagation(); }, true);
+  var P = 'section.slide ', u = function (n) { return 'calc(' + n + '*var(--hgu))'; };
+  function css() {
+    if (D.getElementById('VA-HOCNOICHUNG-css')) return;
+    var deck = !!D.getElementById('deck'), r = [
+      ['.hgVi', 'font-size:' + u(26) + ';line-height:1.35;color:#EAF1F7;margin-top:' + u(8)],
+      ['.hgBang', 'margin-top:' + u(16) + ';border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.05);overflow:hidden'],
+      ['.hgHang', 'display:grid;grid-template-columns:' + (deck ? '300px' : u(200)) + ' minmax(0,1fr);align-items:center;gap:' + u(16) + ';padding:' + u(12) + ' ' + u(24) + ';border-top:1px solid rgba(255,255,255,.1)'], ['.hgHang:first-child', 'border-top:0'],
+      ['.hgNh', 'font-size:' + u(29) + ';font-weight:700;color:#EAF1F7'], ['.hgNh em', 'display:block;font-style:normal;font-weight:500;font-size:.8em;opacity:1;color:#D9E4EE'],
+      ['.hgCau', 'font-size:' + u(37) + ';line-height:1.35;font-weight:600;color:#F3F5F7'], ['.hgCau b', 'color:#ffd77a'], ['.hgVd', 'display:none'],
+      ['.hgTrong', 'display:inline-block;min-width:' + u(110) + ';border-bottom:3px solid #ffd77a;margin:0 .2em'],
+      ['.hgHangNut', 'display:flex;flex-wrap:wrap;align-items:center;gap:' + u(14) + ';margin-top:' + u(14)], ['.hgHangNut .tbtn', 'font-size:' + u(31) + ';padding:' + u(9) + ' ' + u(22)],
+      ['.hgChon', 'display:flex;flex-wrap:wrap;gap:' + u(12) + ';margin-top:' + u(14)],
+      ['.hgNut', 'cursor:pointer;font:inherit;font-size:' + u(30) + ';font-weight:700;color:#DCE5EE;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.24);border-radius:14px;padding:' + u(9) + ' ' + u(20)], ['.hgNut.hgOn', 'background:#ffd77a;border-color:#ffd77a;color:#132030'],
+      ['.hgKhung', 'margin-top:' + u(14) + ';padding:' + u(10) + ' ' + u(24) + ';border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#F8FAFC;font-size:' + u(34) + ';font-weight:600'],
+      ['.hgD', 'display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .3em;padding:' + u(5) + ' 0'], ['.hgD b', 'color:#ffd77a;font-weight:800;white-space:pre-wrap'], ['.hgCo', 'color:#F8FAFC;font-weight:700'],
+      ['.hgO', 'flex:1 1 5em;min-width:4.5em;max-width:100%;box-sizing:border-box;font:inherit;font-weight:600;color:#F8FAFC;background:#1D2D40;border:0;border-bottom:3px solid #ffd77a;border-radius:8px 8px 0 0;padding:.03em .35em;outline:none'],
+      ['.hgO::placeholder', 'color:#B9C8D8;font-weight:500;font-size:.78em;opacity:1'], ['.hgO:focus', 'background:#24384f'],
+      ['.hgDem', 'font-size:' + u(31) + ';font-weight:800;color:#EAF1F7'], ['.hgDem.hgDu', 'color:#9fe8b6'],
+      ['.hgGoi', 'display:flex;flex-wrap:wrap;align-items:center;gap:' + u(10) + ';margin-top:' + u(12)], ['.hgGoi button', 'cursor:pointer;font:inherit;font-size:' + u(30) + ';color:#F3F5F7;background:#34506B;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:' + u(5) + ' ' + u(18)], ['.hgGoi button.hgOn', 'background:#ffd77a;border-color:#ffd77a;color:#132030;font-weight:700'], ['.hgGoi span', 'font-size:' + u(29) + ';color:#ffd77a'],
+      ['.hgNhac', 'flex:1 1 100%'], ['.hgBa', 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:' + u(16) + ';margin-top:' + u(14)],
+      ['.hgThe', 'box-sizing:border-box;cursor:pointer;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.16);border-radius:14px;padding:' + u(10) + ' ' + u(20) + ';font-size:' + u(32) + ';font-weight:800;color:#ffd77a'], ['.hgThe small', 'display:block;font-size:.8em;font-weight:500;color:#DCE5EE'],
+      ['.hgThe2', 'color:#7dd3fc'], ['.hgThe3', 'color:#9fe8b6'], ['.hgThe.hgOn', 'border-color:currentColor;background:rgba(255,255,255,.13)'],
+      ['.hgXem', 'font-size:' + u(37) + ';font-weight:700;line-height:1.42;color:#F8FAFC;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:' + u(12) + ' ' + u(24) + ';margin-top:' + u(14)], ['.hgXem b', 'color:#ffd77a'], ['.hgXem small', 'display:block;font-size:.66em;font-weight:600;color:#EAF1F7'],
+      ['.hgTai', 'font-size:' + u(33) + ';font-weight:700;color:#d9c2ff;margin-top:' + u(14)], ['.hgTai b', 'color:#F8FAFC'],
+      ['.hgThu', 'border:2px solid rgba(255,215,122,.55);background:rgba(255,215,122,.09);border-radius:14px;padding:' + u(12) + ' ' + u(24) + ';margin-top:' + u(10) + ';font-size:' + u(35) + ';font-weight:700;color:#F8FAFC'], ['.hgThu i', 'display:block;font-style:normal;font-weight:600;color:#ffd77a']];
+    var s = ':root{--hgu:' + (deck ? '1px' : 'min(.0625rem,1px)') + '}' + r.map(function (x) { return P + x[0] + '{' + x[1] + '}'; }).join('')
+      + P + '[data-hg="thu"].tbtn{align-self:flex-start;width:auto;margin-top:' + u(14) + ';font-size:' + u(28) + ';padding:' + u(8) + ' ' + u(20) + '}'
+      + P + '.hgGoi[hidden],' + P + '.hgThu[hidden]{display:none !important}section.slide.hgMau .hgVd{display:inline}section.slide.hgMau .hgKh{display:none}section.slide:has(.hgThu:not([hidden])) .hgBa{display:none}';
+    var pp = function (a, b) { return a.map(function (x) { return '.paper ' + P + x; }).join(',') + '{' + b + '}'; };
+    s += pp(['.hgBang', '.hgKhung', '.hgXem', '.hgThe', '.hgThu'], 'background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.16)') + pp(['.hgCau', '.hgKhung', '.hgXem', '.hgThu', '.hgCo', '.hgTai b', '.hgThe small'], 'color:#1a1a1a') + pp(['.hgCau b', '.hgD b', '.hgXem b', '.hgThe1', '.hgThu i', '.hgGoi span'], 'color:#8a5a00')
+      + pp(['.hgNh', '.hgNh em', '.hgVi', '.hgDem'], 'color:#33475b') + pp(['.hgO'], 'background:#fff;color:#1a1a1a') + pp(['.hgNut', '.hgGoi button'], 'color:#1a1a1a;background:#eef1f4;border-color:rgba(0,0,0,.2)') + pp(['.hgNut.hgOn'], 'background:#ffd77a') + pp(['.hgThe2'], 'color:#075985') + pp(['.hgThe3', '.hgDem.hgDu'], 'color:#0d7a4a') + pp(['.hgTai'], 'color:#5b3aa6');
+    if (!deck) s += '@media (max-width:700px){' + [['.hgVi', 'font-size:1.7rem;margin:0 0 .3rem'], ['.hgHang', 'grid-template-columns:1fr;gap:.1rem;padding:.8rem 1.2rem'], ['.hgNh', 'font-size:1.6rem'], ['.hgNh em', 'display:inline;margin-left:.5rem'], ['.hgCau', 'font-size:2rem'], ['.hgHangNut .tbtn', 'font-size:1.8rem;padding:.5rem 1.1rem'], ['.hgChon', 'gap:.6rem'], ['.hgNut', 'font-size:1.7rem;padding:.55rem 1rem'],
+      ['.hgKhung', 'font-size:1.9rem;padding:.7rem 1.1rem'], ['.hgDem', 'font-size:1.8rem'], ['.hgGoi button', 'font-size:1.8rem;padding:.5rem 1.1rem'], ['.hgGoi span', 'font-size:1.7rem'], ['.hgBa', 'gap:.6rem'], ['.hgThe', 'font-size:1.6rem;line-height:1.25;padding:.7rem .8rem'], ['.hgThe small', 'display:none'], ['.hgIc', 'display:block'], ['.hgGiau', 'height:9rem;display:block !important;visibility:hidden;overflow:hidden'], ['.hgCham', 'display:none'], ['.hgXem', 'font-size:2rem;padding:.8rem 1.2rem'], ['.hgTai', 'font-size:1.8rem']]
+      .map(function (x) { return 'html body #page ' + P + x[0] + '{' + x[1] + '}'; }).join('') + '}';
+    var st = D.createElement('style'); st.id = 'VA-HOCNOICHUNG-css'; st.textContent = s; (D.head || D.documentElement).appendChild(st);
+  }
+  function mo() {
+    var c = D.querySelector('script.hgCfg'); if (!c) return false;
+    if (!C) { try { C = JSON.parse(c.textContent); } catch (e) { return false; } K = 'hg:' + C.id; try { S = JSON.parse(sessionStorage.getItem(K) || '{}') || {}; } catch (e) { S = {}; } }
+    css(); ve(); return true;
+  }
+  var n = 0, h = setInterval(function () { n++; if (mo() || n > 120) { clearInterval(h); setTimeout(function () { if (C) { css(); ve(); } }, 1500); } }, 250);
+  W.__hocNoiTest = { cau: function () { return ca(); }, dat: function (k, o) { S._k = k; for (var x in o) S[x] = o[x]; ve(); } };   /* cửa cho bài kiểm */
+})();
+
 /* ── khoi_tratu.js ── */
 /* ==VA-TRATU-23-11== 📖 TRA TỪ ngay trong trang bài (bản THỬ) — thầy 23/11: «nếu cho học sinh cài từ điển kiểu giống vậy … có nên làm không» → «làm thử nhé» (nhánh thử).
    Em bấm nút «📖 Tra từ» (bật) → chạm một từ trong bài: hiện ô nhỏ (từ · phiên âm · nghĩa Việt · 🔊). Bấm nút lần nữa = tắt, trang chạy y như cũ.
@@ -269,6 +427,8 @@
   /* ==VA-TRATUNT-02-12== thầy 02/12 (ảnh slide 6/21 «🔗 Nối từ với nghĩa», nút đè «▶ Bắt đầu»): «bỏ nút tra từ khỏi tất cả các slide game nối từ».
      Slide game nối từ = section đang mở có id ntSlide / data-nt-moi (khuôn game nối từ) → ẩn nút, tắt tra. */
   function slideGame(){ var s = D.querySelector('section.slide.on');
+    /* ==VA-WHVUA-23-12== thầy 23/12 (Word Hunt A2 RW Ch1 L4): «bỏ luôn từ điển khỏi phần game này nhé». Bản đầu chỉ bài ấy; thầy duyệt 23/12 21:03 → mọi bài. */
+    if (s && s.classList.contains('dictSlide') && s.getAttribute('data-dict-kieu') === 'tim') return true;
     return !!(s && (s.id === 'ntSlide' || s.hasAttribute('data-nt-moi'))); }
   function capNhat(){ if (!D.body) return; if (!D.getElementById('ttNut')) { nut(); ve(); }
     var n = D.getElementById('ttNut'), co = coVung() && !dangNhap() && !slideGame();   /* VA-TRATUOT-23-11: trang có vùng cho phép mà vùng ấy chưa mở → ẩn nút, tắt tra */
@@ -337,6 +497,8 @@
     'html body.student #nav#nav #theoNut[data-tt="tudi"]::after{content:"tự đi";}' +
     'html body.student #nav#nav #theoNut[data-tt="khoa"]::after{content:"thầy khoá";}' +
     '}' +
+    /* ==VA-NOPPHAN-22-12== ở nhà nút dài hơn: «📤 Nộp phần này» + dấu ✓ cạnh số trang → tràn 12–32px ở màn 360/375 (đo 22/12) → cho xuống hai dòng, trần 97px */
+    '@media (max-width:400px){html body.student #nav#nav #cSend{white-space:normal !important;max-width:97px !important;min-width:0 !important;line-height:1.15 !important;}}' +
     /* màn rất hẹp (≤ 345px, đo 23/11: 320px vẫn tràn 31px) → nút nộp chỉ còn «📤 Nộp», nút chế độ 46px */
     '@media (max-width:345px){html body.student #nav#nav{gap:2px !important;padding-left:4px !important;padding-right:4px !important;}' +
     'html body.student #nav#nav #theoNut{min-width:46px !important;width:46px !important;flex:0 0 46px !important;}' +
@@ -503,9 +665,10 @@
 
   function nhac(k) {
     if (oNha() && !ngheMo(k)) {
-      moHop('<div style="text-align:center;font-size:44px">🎧</div>'
-        + '<div style="text-align:center;font-size:22px;font-weight:800;margin-top:6px">Em nộp đủ các phần nghe đã nhé</div>'
-        + '<div style="text-align:center;color:#9fc4bd;margin-top:8px">Nộp hết các phần của bài nghe này rồi lời giải mới mở.</div>');
+      var laDoc = /RW/.test(maBai());   /* VA-NHACDOC-24-12: bài ĐỌC (B1 RW Midterm, Final) mà máy lại nhắc «phần nghe» (#389 ②, thầy duyệt 24/12) */
+      moHop('<div style="text-align:center;font-size:44px">' + (laDoc ? '📖' : '🎧') + '</div>'
+        + '<div style="text-align:center;font-size:22px;font-weight:800;margin-top:6px">Em nộp đủ các phần ' + (laDoc ? 'của bài đọc' : 'nghe') + ' đã nhé</div>'
+        + '<div style="text-align:center;color:#9fc4bd;margin-top:8px">Nộp hết các phần của bài ' + (laDoc ? 'đọc' : 'nghe') + ' này rồi lời giải mới mở.</div>');
       return;
     }
     var thieu = !xongSlide(k);
@@ -1101,20 +1264,27 @@
 })();
 
 /* ── khoi_lbmach.js ── */
-/* ==VA-LBMACH-25-11== HỘP MÁCH của chế độ luyện lại («🔁 Chế độ luyện lại · N câu. Chọn lại rồi bấm ✅…») bị BÓP thành cột 60 px trên điện thoại khi học Ở NHÀ.
+/* ==VA-LBMACH-25-11== ==VA-LBMACH2-25-12== HỘP MÁCH của chế độ luyện lại («🔁 Chế độ luyện lại · N câu. Chọn lại rồi bấm ✅…») bị BÓP thành cột 60 px trên điện thoại khi học Ở NHÀ.
    Thầy 25/11 (ảnh GIA 01 ?nha=1, khoanh hộp chữ dọc từng chữ một): «phần này đang bị lỗi».
    Đo: luật ⑤ của trang bài (@media ≤767px: «html.hsONha body [data-lb-tren]{ right:6px !important; bottom:calc(70px…) !important; width:60px; height:54px; font-size:12px … }»)
    viết cho NÚT phiếu nhưng bắt MỌI phần tử [data-lb-tren] — kể cả hộp mách (inline left:50% + translateX, không có width) → rộng 60 px, chữ 12 px, đè lên thanh luyện.
-   Sửa ở file chung (không vá 270 trang): chừa riêng hộp mách (nhận bằng inline «left:50%» — trình duyệt viết lại thành «left: 50%», nên bắt CẢ HAI; đo trên Chrome thật: hộp 60×54 → full ngang, nút phiếu vẫn 60×54) — full ngang, chữ 15 px, nằm TRÊN thanh luyện.
+   Sửa ở file chung (không vá 270 trang): chừa riêng hộp mách (nhận bằng inline «left:50%» — trình duyệt viết lại thành «left: 50%», nên bắt CẢ HAI) — full ngang, chữ 15 px, nằm TRÊN thanh luyện.
+   BẢN 2 (25/12): bản 1 chèn <style> MỘT lần lúc file chung chạy; ngay sau đó trang bài dựng lại cả cây DOM nên <style> ấy mất, hộp vẫn là cột 60 px ở MỌI trang A1, A2, B1, GIA (đo csmat.mjs 25/12:
+   trong 82–91 <style> file chung chèn, đúng một cái này mất). Nay soát lại mỗi giây rưỡi như các khối khác. Thanh nút của chế độ luyện (data-luyen-thanh) không đụng.
    Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_lbmach.js → site/khoi-chung-tq.js (va_tratu_that.py). */
 (function(){
-  var D = document; if (D.getElementById('lbMachCss')) return;
-  var st = D.createElement('style'); st.id = 'lbMachCss';
-  st.textContent = '@media (max-width:767px){html.hsONha body [data-lb-tren][style*="left:50%"],html.hsONha body [data-lb-tren][style*="left: 50%"]{left:10px!important;right:10px!important;transform:none!important;'
-    + 'width:auto!important;height:auto!important;max-width:none!important;padding:10px 8px 10px 14px!important;font-size:15px!important;line-height:1.45!important;'
-    + 'white-space:normal!important;border-radius:14px!important;bottom:calc(150px + env(safe-area-inset-bottom))!important}}';
-  (D.head || D.documentElement).appendChild(st);
-  window.__lbMach = 'VA-LBMACH-25-11';
+  var W = window, D = document;
+  if (W.__lbMach) return; W.__lbMach = 'VA-LBMACH2-25-12';
+  function gan(){
+    if (D.getElementById('lbMachCss')) return;
+    var st = D.createElement('style'), H = ':not([data-luyen-thanh])'; st.id = 'lbMachCss';
+    st.textContent = '@media (max-width:767px){html.hsONha body [data-lb-tren]' + H + '[style*="left:50%"],html.hsONha body [data-lb-tren]' + H + '[style*="left: 50%"]{left:10px!important;right:10px!important;transform:none!important;'
+      + 'width:auto!important;height:auto!important;max-width:none!important;padding:10px 8px 10px 14px!important;font-size:15px!important;line-height:1.45!important;'
+      + 'white-space:normal!important;border-radius:14px!important;bottom:calc(150px + env(safe-area-inset-bottom))!important}}';
+    (D.head || D.documentElement).appendChild(st);
+  }
+  gan(); setInterval(gan, 1500);
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', gan);
 })();
 
 /* ── khoi_nopmot.js ── */
@@ -1214,6 +1384,182 @@
   boc();
   var lan = 0, t = setInterval(function(){ lan++; boc(); if ((W.__ghiNop && W.__ghiNop.__nopMot) || lan > 30) clearInterval(t); }, 500);
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boc);
+})();
+
+/* ── khoi_dangnop.js ── */
+/* ==VA-DANGNOP-24-12== NÚT 📤 NỘP KHÔNG KẸT CHỮ, KHÔNG GỬI TRÙNG (việc 1, thấy lúc chạy thử nguyên buổi, đo bằng suco5.mjs trên trang thật)
+   Mã nộp trong trang làm: old = chữ trên nút lúc bấm → «⏳ Đang nộp…» → «✓ Đã nộp · 3/3 phần này» → 3,5 giây sau trả lại old. Hai chỗ hỏng:
+     ① em nộp slide này rồi sang ngay slide sau nộp tiếp: old đã là «✓ Đã nộp · 3/3 phần này», nên chữ ấy ĐỨNG MÃI. Tới slide chưa nộp nút vẫn ghi «Đã nộp», em bỏ qua, thầy thiếu bài.
+     ② mạng chậm, em sốt ruột bấm nữa: mỗi lần bấm là một dòng gửi thêm, và nút kẹt mãi ở «⏳ Đang nộp…», em tưởng nộp không được.
+   Nay: slide này đang gửi thì cú bấm sau không gửi thêm, hiện «Bài đang gửi…»; quá 15 giây chưa xong thì cho bấm lại; sang slide khác bấm Nộp thì vẫn gửi ngay · trước khi gửi, nút được trả về chữ gốc · sang slide khác thì chữ «Đã nộp» của slide trước không theo sang.
+   Không đụng mã nộp, hộp hỏi lại (VA-NOPXACNHAN), lọc câu theo slide (VA-NOPMOTSLIDE), luyện lại (VA-NOPLAMLAI: nút.click() vẫn đi qua như thường).
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_dangnop.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D, W) {
+  if (W.__dangNop) return; W.__dangNop = 1;
+  var HAN = 15000, luc = 0, goc = '', slide = null, daXem = null, tu = 0;
+  function chu(b) { return String(b.textContent || '').trim(); }
+  function trang(b) { return /Đang nộp|Đã nộp/.test(chu(b)); }
+  function on() { return D.querySelector('#page section.slide.on'); }
+  function bao(t) { var o = D.getElementById('toast'); if (!o) return; o.__luyen = 0; o.textContent = t; o.classList.add('on'); clearTimeout(o.__t); o.__t = setTimeout(function () { o.classList.remove('on'); }, 3000); }
+  W.addEventListener('click', function (e) {   /* chạy sau hộp hỏi lại, trước mã nộp của trang */
+    var b = e.target && e.target.closest && e.target.closest('.scSend'); if (!b) return;
+    if (/Đang nộp/.test(chu(b)) && on() === slide && Date.now() - luc < HAN) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); bao('⏳ Bài đang gửi, em đợi vài giây nhé.'); return; }
+    if (trang(b)) b.textContent = goc || '📤 Nộp bài'; else goc = b.textContent;
+    luc = Date.now(); slide = on();
+  }, true);
+  function gon(b) { var m = /^✓ Đã nộp · (\d+\/\d+) phần này$/.exec(chu(b)); if (m) b.textContent = '✓ Đã nộp · ' + m[1]; }   /* nút trên điện thoại rộng 97px: bốn chữ «3/3 phần này» xuống ba dòng, dòng cuối bị cắt */
+  setInterval(function () {
+    var b = D.getElementById('cSend'), n = Date.now(); if (!b) return;
+    if (b !== daXem && W.MutationObserver) { daXem = b; new MutationObserver(function () { gon(b); }).observe(b, { childList: true, characterData: true, subtree: true }); }
+    if (!trang(b)) { goc = b.textContent; tu = 0; return; }
+    if (!/^✓ Đã nộp/.test(chu(b))) { tu = 0; return; }
+    if (!tu) tu = n;
+    if (n - tu > 1200 && slide && on() !== slide && goc) { b.textContent = goc; tu = 0; }   /* đợi 1,2 giây: sổ «slide đã nộp» và luyện lại dò chữ «Đã nộp» trên nút mỗi 0,4 giây */
+  }, 400);
+})(document, window);
+
+/* ── khoi_mangem.js ── */
+/* ==VA-MANGEM-25-12== mạng của EM rớt hay chậm giữa buổi: máy em nói thật (việc 1, gói 100 · CHỜ THẦY DUYỆT) · khối chung trang em (lớp, nhà, trang làm, lớp Chủ Nhật)
+   Đo (suco_moi.py SC17–SC21, máy chủ giả): ① mất mạng thì em đứng yên ở slide cũ, không chữ nào báo ② bấm Nộp lúc ấy thì hộp «📤 Mã bài làm» đầy chữ mã che kín màn, trong khi hàng chờ
+   (VA-HANGCHONOP-09-12) đã giữ bài và sẽ tự gửi; có mạng lại hộp vẫn che ③ có mạng lại rồi bài chờ tới một phút mới đi ④ dòng «✓ Đã nộp» hiện 1,2 giây sau cú bấm, chưa cần biết bài đã tới chưa.
+   ⑤ lớp Chủ Nhật nộp bằng mã (mp_nop) thì hàng chờ không giữ: máy vừa ghi «Chưa gửi được» vừa ghi «✓ Đã nộp», có mạng lại không tự gửi, em tưởng xong rồi.
+   Sửa: ① ba lượt hỏi máy chủ liền nhau đều hỏng, từ 4 giây → viên «📶 Mất mạng, đang nối lại…» góc phải trên; có mạng thì «✅ Có mạng lại» 2,5 giây ② hàng chờ ĐÃ giữ bài thì giấu hộp mã
+   (máy chặn bộ nhớ, không giữ được bài → hộp mã vẫn hiện như cũ) ③ có mạng lại là gọi hàng chờ gửi ngay ④ còn đang gửi thì «⏳ Mạng chậm, bài đang gửi…», tới nơi mới «✓ Đã nộp», hỏng thì bỏ dòng ấy
+   ⑤ lớp Chủ Nhật: trang còn mở thì khối này giữ lượt nộp hỏng vì mạng, có mạng lại là gửi qua đúng đường cũ của trang.
+   ⑥ trang Phát Âm (hoc-<cặp âm>, mp-*): phiếu «📨 Phần A · đã nộp · bài đã đến tay thầy» mở TRƯỚC khi máy chủ nhận bài; rớt mạng thì phiếu ấy vẫn đứng che màn, em tin là xong.
+   Sửa: đang gửi thì phiếu ghi «đang gửi», hỏng thì «chưa gửi được · bài đã giữ trên máy, có mạng là tự gửi», bài tới nơi mới trở lại «đã nộp · bài đã đến tay thầy».
+   Chỉ nhìn lời gọi tới supabase, không đổi kết quả trả về cho ai, không đụng câu, khoá, điểm. */
+(function () {
+  var W = window, D = document, goc = W.fetch;
+  if (W.__mangEm || typeof goc !== 'function') return; W.__mangEm = 1;
+  var loi = 0, dau = 0, cuoi = 0, mat = false, vien = null, hen = 0, gui = 0, treo = [], cho = 0, cauCu = '', DANG = '⏳ Mạng chậm, bài đang gửi…';
+  function o(id) { return D.getElementById(id); }
+  function hang() { try { return W.__hangChoNopXem ? W.__hangChoNopXem().length : 0; } catch (e) { return 0; } }
+  function ve(chu, nen) {
+    if (!D.body) return;
+    if (!vien || !D.body.contains(vien)) {
+      var st = D.createElement('style'); st.textContent = '#stuCode.meGiu{display:none!important}'; D.body.appendChild(st);
+      vien = D.createElement('div'); vien.id = 'mangEm'; vien.setAttribute('role', 'status');
+      vien.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 9px);right:8px;z-index:2147481000;max-width:62vw;box-sizing:border-box;padding:7px 12px;border-radius:999px;font:700 14px/1.3 system-ui,sans-serif;color:#fff;text-align:center;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.35);display:none';
+      if (D.querySelector('deck-stage')) { vien.style.top = 'calc(env(safe-area-inset-top,0px) + 50px)'; vien.style.right = 'auto'; vien.style.left = '12px'; }   /* trang Phát Âm: góc phải trên là nút «Theo thầy» */
+      D.body.appendChild(vien);
+    }
+    if (!chu) { vien.style.display = 'none'; return; }
+    if (vien.textContent !== chu) vien.textContent = chu;
+    vien.style.background = nen; vien.style.display = 'block';
+  }
+  function hong() { cuoi = Date.now(); if (!loi) dau = cuoi; loi++; if (loi >= 3 && cuoi - dau >= 4000) vao(); }
+  function vao() { if (mat) return; mat = true; clearTimeout(hen); nhip(); }
+  function ra() {
+    loi = 0; if (!mat) return; mat = false;
+    ve('✅ Có mạng lại', '#1f6b3a'); clearTimeout(hen); hen = setTimeout(ve, 2500);
+    if (hang() && W.__hangChoNopGui) setTimeout(W.__hangChoNopGui, 300);
+    if (treo.length) setTimeout(guiTreo, 300);
+  }
+  function guiTreo() {   /* lớp Chủ Nhật: gửi lại từng lượt đã hỏng vì mạng, đúng thứ tự em nộp */
+    var x = treo.shift(); if (!x) return;
+    W.fetch(x.u, x.o).then(function (r) {
+      if (!r || !r.ok) return;   /* lại hỏng vì mạng thì lớp bọc dưới tự cất lại */
+      ve('✅ Đã gửi bài em nộp lúc mất mạng', '#1f6b3a'); clearTimeout(hen); hen = setTimeout(ve, 5000); setTimeout(guiTreo, 200);
+    }, function () {});
+  }
+  function nhip() {
+    if (cho && !hang() && /^✅/.test((o('hangChoNopBao') || {}).textContent || '')) phieuPA('xong');   /* hàng chờ báo đã gửi xong */
+    if (!mat) return;
+    if (Date.now() - cuoi > 15000 && navigator.onLine !== false) { mat = false; loi = 0; ve(); return; }   /* trang không hỏi máy chủ đều đặn (ở nhà): đừng để viên đứng mãi */
+    ve(hang() ? '📶 Mất mạng · đã giữ bài em' : treo.length ? '📶 Mất mạng · sẽ tự gửi bài' : '📶 Mất mạng, đang nối lại…', '#8a4b00');
+  }
+  function toast() { var t = o('toast'); return t && t.classList.contains('on') ? t : null; }
+  /* cú nộp hỏng: giấu hộp mã khi hàng chờ đã giữ bài (giữ lớp «on» 2,2 giây: các khối khác nhìn lớp ấy mà biết bài CHƯA đi), và bỏ dòng «✓ Đã nộp».
+     Dùng chuỗi setTimeout: trang em nâng mọi setInterval dưới 500 ms lên 900 ms (VA-NHIP-12-08). */
+  function nopHong() {
+    var het = Date.now() + 2200;
+    (function soi() {
+      var c = o('stuCode'), t = toast(); ve0();
+      if (c && c.classList.contains('on') && hang()) c.classList.add('meGiu');
+      if (t && /^(✓ Đã nộp|⏳ Mạng chậm)/.test(t.textContent)) t.classList.remove('on');
+      if (Date.now() < het) { setTimeout(soi, 60); return; }
+      if (c && c.classList.contains('meGiu')) { c.classList.remove('on'); c.classList.remove('meGiu'); try { localStorage.removeItem('hs3:MAU-HS:treo'); } catch (e) {} }   /* sổ treo đời cũ: nút «Nộp lại bài đã lưu» đã bỏ từ 13/08 mà dòng nhắc bấm nó vẫn hiện */
+    })();
+  }
+  /* ⑥ phiếu nộp của trang Phát Âm */
+  function phieuPA(k) {
+    var giu = k === 'hong' && hang() > 0; cho = giu ? 1 : 0;
+    [].forEach.call(D.querySelectorAll('[data-lb-tren="1"]'), function (p) {
+      var t = p.children[1], c = p.children[2]; if (!t || !c) return;
+      if (!c.__goc) { if (!/đến tay thầy/.test(c.textContent)) return; c.__goc = c.textContent; t.__goc = t.textContent; }
+      if (k === 'xong') { if (!c.__cho) return; c.__cho = 0; t.textContent = t.__goc; c.textContent = c.__goc; return; }
+      c.__cho = 1; t.textContent = t.__goc.replace('đã nộp', k === 'cho' ? 'đang gửi' : 'chưa gửi được');
+      c.textContent = k === 'cho' ? '⏳ đang gửi cho thầy…' : giu ? '📶 Mất mạng · bài đã giữ trên máy em, có mạng là tự gửi' : '📶 Mất mạng · có mạng thì em bấm Nộp lại nhé';
+    });
+    if (k === 'hong' && giu) [].forEach.call(D.querySelectorAll('div,span'), function (e) { if (!e.children.length && /^⚠ Mất mạng nên chưa gửi được/.test(e.textContent)) e.textContent = '📶 Mất mạng · có mạng là bài tự gửi'; });
+  }
+  function ve0() { if (!vien || !D.body.contains(vien)) ve(); }
+  /* đang gửi: dòng «✓ Đã nộp» hiện sớm thì đổi thành «đang gửi» cho tới khi bài tới nơi */
+  function dangGui() { if (!gui) return; var t = toast(); if (t && /^✓ Đã nộp/.test(t.textContent)) { cauCu = t.textContent; t.textContent = DANG; clearTimeout(t.__pt); } setTimeout(dangGui, 80); }
+  function guiXong(ok) {
+    gui = Math.max(0, gui - 1); if (gui) return;
+    var t = toast(); if (t && t.textContent === DANG) { if (ok) { t.textContent = cauCu; t.__pt = setTimeout(function () { t.classList.remove('on'); }, 4200); } else t.classList.remove('on'); }
+  }
+  W.fetch = function (u, op) {
+    var p = goc.apply(this, arguments), l = String((u && u.url) || u || '');
+    if (!/supabase\.co/.test(l)) return p;
+    var nop = op && /post/i.test(op.method || '') && /\/submissions(\?|$)/.test(l) && !/"lesson":"(BOARD|GAME)-/.test(String(op.body || ''));
+    if (nop) { phieuPA('cho'); if (!gui++) dangGui(); }
+    p.then(function (r) {
+      var g = W.__giaNopCuoi, dut = nop && r && !r.ok && g && g.loi === 'mang';   /* lớp Chủ Nhật: rớt mạng mà vẫn trả về một Response 503 */
+      if (dut) { hong(); if (!treo.some(function (x) { return x.o.body === op.body; })) treo.push({ u: u, o: op }); if (treo.length > 12) treo.shift(); } else ra();
+      if (nop) { guiXong(r && r.ok); if (r && r.ok) phieuPA('xong'); else nopHong(); }
+    }, function (e) { if (nop) { guiXong(false); nopHong(); setTimeout(function () { phieuPA('hong'); }, 60); } if (e && e.name === 'AbortError') return; hong(); });
+    return p;
+  };
+  for (var k in goc) try { W.fetch[k] = goc[k]; } catch (e) {}
+  W.addEventListener('offline', function () { cuoi = Date.now(); vao(); });
+  W.addEventListener('online', function () { setTimeout(ra, 1500); });
+  setInterval(nhip, 500);
+})();
+
+/* ── khoi_giu402.js ── */
+/* ==VA-GIU402-25-12== máy chủ chặn vì vượt gói (mã 402): giữ bài em trên máy, mở lại thì tự gửi (việc 1, gói L1 · CHỜ THẦY DUYỆT) · khối chung trang em
+   Đo (suco_moi.py SC25, dbg3): hàng chờ ở đầu trang (VA-HANGCHONOP-09-12) giữ bài khi mất mạng, 5xx, 408, 429 nhưng BỎ 402. Em bấm Nộp: hộp mã mở ra, không chữ nào nói vì sao; gói mở lại 45 giây sau vẫn 0 bài tới thầy.
+   Sửa: 402 thì cất vào sổ riêng «hangCho402» (hàng chờ đời cũ gặp 402 lúc gửi lại sẽ xoá bài, nên không cất vào đó ngay). Thấy máy chủ trả lời được thì chuyển sang hàng chờ cũ và gọi nó gửi.
+   Không đổi kết quả trả về cho ai, không đụng câu, khoá, điểm. */
+(function () {
+  var W = window, D = document, goc = W.fetch, SO = 'hangCho402', CU = 'hangChoNop';
+  if (W.__giu402 || typeof goc !== 'function') return; W.__giu402 = 1;
+  function doc(k) { try { var a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function luu(k, a) { try { if (a.length) localStorage.setItem(k, JSON.stringify(a)); else localStorage.removeItem(k); return true; } catch (e) { return false; } }
+  function dau(h) { var r = {}; try { if (h && typeof h.forEach === 'function' && !Array.isArray(h)) h.forEach(function (v, k) { r[k] = v; }); else if (Array.isArray(h)) h.forEach(function (p) { r[p[0]] = p[1]; }); else for (var k in h || {}) r[k] = h[k]; } catch (e) {} return r; }
+  function giuDuoc(b) { try { var g = JSON.parse(b), i = g && g.items; return !!g && !Array.isArray(g) && b.length < 300000 && !/^(BOARD|GAME)-/.test(String(g.lesson || '')) && !(Array.isArray(i) && i[0] && (i[0].q === 'poll' || i[0].q === 'here')); } catch (e) { return false; } }
+  var hop = null, hen = 0;
+  function bao(chu, nen) {
+    if (!D.body) return;
+    if (!hop) { hop = D.createElement('div'); hop.id = 'giu402'; hop.setAttribute('role', 'status'); hop.style.cssText = 'position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:2147482000;width:max-content;max-width:92vw;box-sizing:border-box;padding:12px 16px;border-radius:12px;font:600 15px/1.4 system-ui,sans-serif;color:#fff;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35)'; D.body.appendChild(hop); }
+    hop.style.background = nen; hop.textContent = chu; hop.style.display = 'block'; clearTimeout(hen); hen = setTimeout(function () { hop.style.display = 'none'; }, 9000);
+  }
+  function giu(u, o) {
+    var a = doc(SO); if (!a.some(function (x) { return x.b === o.body; })) { a.push({ luc: Date.now(), u: u, h: dau(o.headers), b: o.body, n: 0 }); if (a.length > 40) a.shift(); }
+    if (!luu(SO, a)) return;   /* máy chặn bộ nhớ: để hộp mã đời cũ hiện như trước */
+    bao('📥 Máy chủ đang nghỉ. Bài của em đã giữ trên máy này, máy chủ chạy lại thì tự gửi. Em cứ học tiếp nhé.', '#7a4b00');
+    var het = Date.now() + 2200; (function soi() { var c = D.getElementById('stuCode'); if (c && c.classList.contains('on')) c.classList.remove('on'); if (Date.now() < het) setTimeout(soi, 60); })();
+  }
+  function chuyen() {   /* máy chủ đã trả lời: đưa bài sang hàng chờ cũ, nó gửi lần lượt và báo «Đã gửi xong» */
+    var a = doc(SO); if (!a.length || !W.__hangChoNopGui) return;
+    var c = doc(CU); a.forEach(function (x) { if (!c.some(function (y) { return y.b === x.b; })) c.push(x); });
+    if (luu(CU, c)) { luu(SO, []); setTimeout(W.__hangChoNopGui, 300); }
+  }
+  W.fetch = function (u, op) {
+    var p = goc.apply(this, arguments), l = String((u && u.url) || u || '');
+    if (!/supabase\.co/.test(l)) return p;
+    p.then(function (r) {
+      if (!r) return;
+      if (r.status === 402) { if (op && typeof op.body === 'string' && /post/i.test(op.method || '') && /\/rest\/v1\/submissions(\?|$)/.test(l) && giuDuoc(op.body)) giu(l, op); }
+      else if (r.ok) chuyen();
+    }, function () {});
+    return p;
+  };
+  for (var k in goc) try { W.fetch[k] = goc[k]; } catch (e) {}
+  W.__giu402Xem = function () { return doc(SO); };
 })();
 
 /* ── khoi_ngheca2.js ── */
@@ -1465,18 +1811,20 @@
     (D.head || D.documentElement).appendChild(s);
   }
   if (D.readyState !== 'loading') lam(); else D.addEventListener('DOMContentLoaded', lam);
+  window.addEventListener('load', lam); setInterval(lam, 1500);   /* ==VA-ONOTE2-22-12== bundler thay cả <html> → style mất; soi lại, thiếu thì gắn */
 })();
 
 /* ── khoi_vietgio.js ── */
 /* ==VA-B1VIETGIO-27-11== Ô VIẾT HẸN GIỜ GIẤU ĐỀ — Bài tập về nhà B1 LS Midterm (thầy chốt 27/11, mục 6 · GHI CHU CHO PHIEN B1 Midterm mục 2).
    Tự kích hoạt khi trang có phần tử mốc  <div data-vietgio="b1-mid-ls" data-phut="25">…chữ dự phòng…</div>  (không có mốc → không làm gì).
-   · Trang KHÔNG chứa đề. Mở trang / F5 → rpc vgio_xem_em (không ghi giờ, không trả đề nếu chưa bắt đầu). Em bấm «Bắt đầu 25 phút» rồi
+   · Trang KHÔNG chứa đề. Mở trang / F5 → rpc vgio_xem_em (không ghi giờ, không trả đề nếu chưa bắt đầu). Em bấm «Bắt đầu <data-phut> phút» rồi
      «Bắt đầu ngay» → rpc vgio_bat_dau: máy chủ GHI giờ bắt đầu rồi mới trả đề (SQL 455, bảng vgio_de khoá RLS).
    · Đồng hồ tính theo han + bay_gio của MÁY CHỦ (lech = giờ máy chủ − giờ máy em lúc nhận) → F5 / đóng tab / chỉnh giờ máy không làm lại từ đầu.
    · Gõ → lưu nháp lên máy chủ (ngừng gõ 3 giây, và mỗi 30 giây) + bản dự phòng localStorage. 0:00 → khoá ô, tự nộp (p_het_gio).
      Máy chủ nhận thêm 90 giây; quá nữa nó tự khoá bản nháp cuối. Nộp rồi → chỉ đọc, không sửa.
    · Nhận em như trang bài: stu:id + stu:class (sessionStorage trước, localStorage sau) — đặt bởi link tiến bộ / vào lớp.
    · Ô gõ mang data-khong-giu (VA-GIUVIET không chép vào sổ riêng), không có class win/gap/qitem, không data-qn → nộp bài thường / khoá lộ không đụng.
+   ==VA-VIETGIOPHUT-24-12== em chưa đăng nhập cũng thấy đúng số phút của bài (trước ghi cứng 25; B2 Midterm 30, Final 40 — phiên B2 báo 23/12).
    Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_vietgio.js → site/khoi-chung-tq.js (va_tratu_that.py). Bài kiểm: Khoa A2/6 - Bai Kiem Node/t_vietgio.js */
 (function(){
   var W = window, D = document;
@@ -1536,7 +1884,7 @@
   function xem(st){
     var e = em();
     if (!e.id || !e.lop) {
-      ve(st, '<p><b>✍ Bài viết 25 phút</b></p><p>Em vào bài bằng <b>link tiến bộ</b> trước (ô ở đầu trang), rồi quay lại slide này.</p>'
+      ve(st, '<p><b>✍ Bài viết ' + st.phut + ' phút</b></p><p>Em vào bài bằng <b>link tiến bộ</b> trước (ô ở đầu trang), rồi quay lại slide này.</p>'
         + '<div class="vgThanh"><button type="button" class="vgLai">↻ Em đã vào rồi</button></div>');
       st.hop.querySelector('.vgLai').onclick = function(){ xem(st); };
       return;
@@ -1716,7 +2064,10 @@
       + 'html body .voDem{font-size:1.0625rem;opacity:.85;} html body .voBao{font-size:1.125rem;color:var(--amber,#f8c95c);}'
       + 'html body #voBaoNoi{position:fixed;left:50%;transform:translateX(-50%);bottom:5.5rem;z-index:9990;display:none;background:#0b241e;color:#e7f6f0;border:2px solid #3ee8d3;border-radius:999px;padding:.5rem .9rem;font-weight:700;font-size:1.0625rem;box-shadow:0 4px 14px rgba(0,0,0,.45);}'
       + 'html body #voBaoNoi button{margin-left:.5rem;cursor:pointer;border:none;border-radius:999px;padding:.25rem .7rem;font-weight:800;background:#3ee8d3;color:#06332c;}'
-      + 'html body #voBaoNoi button.x{background:transparent;color:#e7f6f0;border:1px solid rgba(255,255,255,.4);}';
+      + 'html body #voBaoNoi button.x{background:transparent;color:#e7f6f0;border:1px solid rgba(255,255,255,.4);}'
+      /* ==VA-VIETCO-21-12== thầy 21/12 «hơi nhỏ · đồng nhất với các slide A2 khác» (chữ thân slide đọc 19.5px): slide ô viết SẴN — ô viết 19.5px (thắng luật chung «body.student #page section.slide .note textarea{1.5rem!important}»), Quick checks 17px, Listen/Check grammar/Nộp 18px, đếm 15px. */
+      + 'html body #page section.slide[data-viet-luon] .note textarea.voCau,html body #page section.slide[data-viet-luon] .voHop textarea{font-size:1.95rem!important;line-height:1.45!important;}'
+      + 'html body #page section.slide[data-viet-luon] .kcTieu,html body #page section.slide[data-viet-luon] .tk{font-size:1.7rem!important;}html body #page section.slide[data-viet-luon] .kcNghe,html body #page section.slide[data-viet-luon] .kngNut,html body #page section.slide[data-viet-luon] .voNut{font-size:1.8rem!important;}html body #page section.slide[data-viet-luon] .voDem{font-size:1.5rem!important;}';
     (D.head || D.documentElement).appendChild(st);
   }
   function khEm(me){ return (me.lop || 'chua') + ':' + (me.id || 'chua'); }
@@ -1759,7 +2110,7 @@
     f.sc.appendChild(h);
     var ta = h.querySelector('textarea'), dm = h.querySelector('.voDem'), bao = h.querySelector('.voBao');
     var kd = kh(ma, me);
-    ta.value = lay(kd);
+    ta.value = layNhap(kd, '', ma);
     function demLai(){ dm.textContent = dem(ta.value) + ' từ'; }
     var da = lay(kd + ':nop');
     if (da) { var dn = dauNop(da); bao.textContent = dn.chu; if (dn.bai !== String(ta.value).trim()) h.setAttribute('data-sua', '1'); }
@@ -1833,15 +2184,18 @@
       var v = ds.map(function (c) { var o = c.__voCau; return o ? String(o.value || '').trim() : ''; }).filter(Boolean).join('\n');
       if (ta.value !== v) { ta.value = v; try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} }
     }
+    var dmC = h.querySelector('.voDem');   /* VA-VIETGON2-21-12 D: «0 từ» → «Đã viết n/N câu» */
+    function demCau(){ if (!dmC) return; var n = ds.filter(function (c) { return c.__voCau && String(c.__voCau.value || '').trim(); }).length, s = 'Đã viết ' + n + '/' + ds.length + ' câu'; if (dmC.textContent !== s) dmC.textContent = s; }
+    if (!ta.__demCau) { ta.__demCau = 1; ta.addEventListener('input', function () { demCau(); }); }
     var moi = 0;
     ds.forEach(function (c, i) {
       if (c.__voCau && c.__voCau.isConnected) return;
       var o = D.createElement('textarea'); o.className = 'voCau'; o.rows = 2; o.setAttribute('data-khong-giu', '1');
       var bg = c.querySelector('.big') || c, cau = '';
       [].forEach.call(bg.childNodes, function (n) { cau += (n.nodeType === 3) ? n.textContent : (n.classList && n.classList.contains('spO') ? ' … ' : (n.classList && (n.classList.contains('utSo')) ? '' : n.textContent)); });
-      o.placeholder = cau.replace(/^\s*Optional:\s*/, '').replace(/\s+/g, ' ').replace(/ \.\.\. | … /g, ' … ').trim();
+      o.placeholder = 'Write the whole sentence here…';   /* ==VA-VIETGON2-21-12== C (soi 21/12): câu khung đã in ngay trên ô → gợi ý không lặp lại câu */
       o.setAttribute('data-kiemcau', 'hoa,cham'); o.setAttribute('data-kiemngu', chu);
-      o.value = lay(k0 + ':c' + i);
+      o.value = layNhap(k0, ':c' + i, ma);
       ['pointerdown', 'mousedown', 'touchstart', 'keydown'].forEach(function (e) { o.addEventListener(e, function (ev) { ev.stopPropagation(); }); });
       o.addEventListener('input', function () { luu(k0 + ':c' + i, o.value); gop(); });
       if (c.classList.contains('utThem')) c.insertAdjacentElement('afterend', o); else c.appendChild(o);
@@ -1852,6 +2206,7 @@
       if (trong && String(ta.value || '').trim()) { ds[0].__voCau.value = ta.value; luu(k0 + ':c0', ta.value); }   /* nháp cũ (một ô) → ô câu 1 */
       else if (!trong) gop();
     }
+    demCau();
   }
   /* ==VA-VIETLUON9-14-12== (VA-USETEXTLAN) slide «✍ Use the text» khác (không data-viet-luon): «🔑 Sample answer» (.rev.utHelp) hiện trên trang em
      SAU khi em đã nộp bài (sổ hs:danop:<bài> có câu, hoặc ô ✍ của slide đã gửi) — trước đó ẩn, để em tự viết. */
@@ -1863,11 +2218,15 @@
       if (rv.classList.contains('on') !== da) rv.classList.toggle('on', da);
     });
   }
+  /* ==VA-VIETDOIEM-24-12== em mở trang rồi MỚI vào lớp: ô nộp được dựng lại theo em mới mà ô từng câu (.voCau) vẫn nối vào ô nộp cũ → gõ đủ câu mà 📤 báo «Viết bài trước đã nhé».
+     Gỡ ô từng câu để dựng lại; nháp gõ lúc chưa vào lớp chuyển sang em vừa vào (em ấy chưa có nháp ở ô này). Nháp của em khác vẫn không hiện, như VA-NOPVIET2 V4. */
+  function boCau(sc){ [].forEach.call(sc.querySelectorAll('textarea.voCau'), function (o) { var p = o.nextElementSibling; if (p && p.classList && p.classList.contains('kcDong')) p.remove(); o.remove(); }); [].forEach.call(sc.querySelectorAll('.utThe, .utThem'), function (c) { c.__voCau = null; }); }
+  function layNhap(k, duoi, ma){ var v = lay(k + duoi); if (v || !em().id) return v; var a = kh(ma, {}) + duoi; v = lay(a); if (v) { luu(k + duoi, v); luu(a, null); try { sessionStorage.removeItem(a); } catch (e) {} } return v; }
   function luon(){
     [].forEach.call(D.querySelectorAll('#page section.slide[data-viet-luon]'), function(sc){
       var ma = 'S' + (+sc.getAttribute('data-viet-luon') || 0); if (ma === 'S0') return;
       var h = sc.querySelector('.voHop[data-o="' + ma + '"]');
-      if (h && (h.getAttribute('data-em') || '') !== khEm(em())) { h.remove(); h = null; }
+      if (h && (h.getAttribute('data-em') || '') !== khEm(em())) { h.remove(); h = null; boCau(sc); }   /* VA-VIETDOIEM-24-12 */
       if (!h) { h = dung({ sc: sc, i: slides().indexOf(sc) }, ma, sc.getAttribute('data-label') || ''); h.setAttribute('data-luon', '1'); }
       else if (!h.hasAttribute('data-luon')) h.setAttribute('data-luon', '1');
       var dsC = [].slice.call(sc.querySelectorAll('.utThe, .utThem')), gon = dsC.length > 0;   /* VA-VIETLUON7: slide có thẻ câu → mỗi câu MỘT ô ngay dưới câu */
@@ -1885,7 +2244,7 @@
       var gn = h.querySelector('.ghNghe'), vn = h.querySelector('.voNut');
       if (gn && ta && ta.hasAttribute('data-kiemcau')) { gn.remove(); gn = null; }   /* VA-VIETLUON6: hàng Quick checks đã có 🔊 Listen riêng → bỏ nút trùng */
       if (gn && vn && vn.nextElementSibling !== gn) { vn.insertAdjacentElement('afterend', gn); gn.style.margin = '0 0 0 .6rem'; }
-      if (h.style.marginBottom !== '9rem') h.style.marginBottom = '9rem';
+      if (h.style.marginBottom !== '15rem') h.style.marginBottom = '15rem';   /* VA-VIETGON2-21-12 A: 9rem (90px) < nút 📖 nổi (đáy 78–112px) → hàng 📤 bị đè */
       /* ==VA-VIETLUON6-14-12== thầy 14/12 (ảnh S13 trang em): «cỡ chữ hơi nhỏ, nâng lên xíu · chưa thấy có nút chấm ngữ pháp».
          Đầu ô 1.375 → 2rem · ô viết gắn data-kiemcau (hàng Quick checks: Capital letter · Period · 🔊 Listen — khoi_kiemcau, chữ ô 2.3rem)
          + data-kiemngu (nút 🔍 Check grammar — khoi_kiemngu, chủ đề = data-kngchude của slide hoặc tiêu đề). */
@@ -1894,7 +2253,7 @@
       /* ==VA-VIETLUON8-14-12== thầy 14/12: câu trả lời mẫu (.rev.utHelp «🔑 Sample answer») không nằm trong 💡 gợi ý → trang em hiện SAU khi em đã nộp bài viết */
       var rv = sc.querySelector('.rev.utHelp'); if (rv) { var daNop = !!lay(kh(ma, em()) + ':nop'); if (rv.classList.contains('on') !== daNop) rv.classList.toggle('on', daNop); }
       if (ta && !gon && !ta.hasAttribute('data-kiemcau')) { ta.setAttribute('data-kiemcau', 'hoa,cham'); ta.setAttribute('data-kiemngu', sc.getAttribute('data-kngchude') || ((sc.querySelector('h2') || {}).textContent || sc.getAttribute('data-label') || '')); }
-      if (ta && !ta.__vl5) { ta.__vl5 = 1; ta.addEventListener('focus', function () { setTimeout(function () { try { var vd = h.querySelector('.voDuoi'); if (vd) vd.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 450); }); }   /* HS-01: bàn phím mở → nút nộp vẫn trong tầm */
+      if (ta && !ta.__vl5) { ta.__vl5 = 1; ta.addEventListener('focus', function () { setTimeout(function () { try { var vd = h.querySelector('.voDuoi'); if (vd) vd.scrollIntoView({ block: 'center' }); } catch (e) {} }, 450); }); }   /* HS-01: bàn phím mở → nút nộp vẫn trong tầm */
     });
   }
   /* ==VA-VIETLUON4-14-12== ChatGPT + Gemini soi 14/12: hai nút «📤 Nộp bài viết» (xanh, trong ô) và «📤 Nộp bài» (#cSend, vàng, thanh dưới) dễ nhầm;
@@ -1933,7 +2292,11 @@
       b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); goiy = goiy ? 0 : 1; if (oNha()) luu('goiy:nha:' + bai(), goiy ? '1' : null); veGoiY(); });
       var x = sc.querySelector('[data-ghi-xoa]'), n = sc.querySelector('.note'), uk = sc.querySelector('.uwKhung');
       /* VA-GOIYEM-20-12: slide «✍ Use what you heard» (.uwThe): cột «Need ideas?» ẩn cả khi gợi ý tắt → nút đặt cuối hàng «Choose:» để luôn bấm được */
-      if (uk) uk.appendChild(b); else if (x && x.parentNode) x.parentNode.insertBefore(b, x.nextSibling); else if (n) n.appendChild(b); else sc.insertBefore(b, sc.firstChild);
+      if (uk) uk.appendChild(b); else if (x && x.parentNode) x.parentNode.insertBefore(b, x.nextSibling); else if (n) n.appendChild(b);
+      else {   /* ==VA-GOIYCHO-24-12== không có khung ghi chú: nút đứng đúng chỗ gợi ý đang giấu (trước: nằm trên cả nhãn slide, em không biết nó thuộc về đâu) */
+        var g = sc.querySelector('.goiY'), h = sc.querySelector('h2'); b.style.margin = '.6rem 0 0'; b.style.alignSelf = 'flex-start';
+        if (g && g.parentNode === sc) sc.insertBefore(b, g); else if (h && h.parentNode === sc) sc.insertBefore(b, h.nextSibling); else sc.insertBefore(b, sc.firstChild);
+      }
     });
     veGoiY();
   }
@@ -1943,7 +2306,7 @@
   function cssPhong(){
     if (D.getElementById('paCss')) return;
     var st = D.createElement('style'); st.id = 'paCss';
-    st.textContent = 'section.coGhi img{cursor:zoom-in;}'
+    st.textContent = 'section.coGhi img{cursor:zoom-in;}@supports (-webkit-touch-callout:none){section.coGhi img{cursor:pointer;}}'   /* ==VA-IPHONECHAM-24-12== iPhone chỉ bắn click ở chỗ có cursor:pointer (người nghe nằm ở document) */
       + '#paPhu{position:fixed;inset:0;z-index:10050;background:rgba(5,12,20,.93);display:flex;align-items:center;justify-content:center;cursor:zoom-out;}'
       + '#paPhu img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.6);}'
       + '#paPhu button{position:fixed;top:16px;right:20px;font-size:26px;cursor:pointer;background:rgba(0,0,0,.4);color:#fff;border:2px solid #fff;border-radius:999px;padding:2px 14px;}';
@@ -2280,15 +2643,16 @@
   function toTim() {   /* câu đã mở đáp án → mọi chỗ có từ ấy trong bài sáng vàng · chữ em chạm sai đỏ */
     var ds = D.querySelectorAll('.dictSlide[data-dict-kieu="tim"]');
     for (var i = 0; i < ds.length; i++) {
-      var sl = ds[i], mo = {}, chon = {};
+      var sl = ds[i], mo = {}, chon = {}; if (!laThay() && !sl.classList.contains('on')) continue;   /* ==VA-WHNHE-24-12== slide đang đóng thì khỏi quét */
       [].forEach.call(sl.querySelectorAll('.dictRow'), function (r) {
         var a = String((r.querySelector('input.gap') || {}).getAttribute && r.querySelector('input.gap').getAttribute('data-a') || '').split('|')[0].toLowerCase();
         var hien = r.classList.contains('dictMo') && (!sl.classList.contains('dictMot') || r.classList.contains('dictDang'));
         if (hien && a) { mo[a] = 1; if (r._whChon) chon[r.getAttribute('data-qn')] = { w: r._whChon, a: a }; }
       });
       var dangQ = sl.classList.contains('dictMot') && sl.querySelector('.dictRow.dictDang') ? sl.querySelector('.dictRow.dictDang').getAttribute('data-qn') : null;
-      [].forEach.call(sl.querySelectorAll('.wh'), function (w) { var k = chuWh(w).toLowerCase(); w.classList.toggle('whDung', !!mo[k]); w.classList.remove('whSai'); if (dangQ && w._qn && w._qn !== dangQ) w.classList.remove('whChon'); });
-      Object.keys(chon).forEach(function (q) { var c = chon[q]; if (chuWh(c.w).toLowerCase() !== c.a) c.w.classList.add('whSai'); });
+      var sai = []; Object.keys(chon).forEach(function (q) { var c = chon[q]; if (chuWh(c.w).toLowerCase() !== c.a) sai.push(c.w); });   /* VA-WHNHE: chỉ ghi chữ nào thật sự đổi */
+      function dat(w, lop, co) { if (w.classList.contains(lop) !== co) w.classList.toggle(lop, co); }
+      [].forEach.call(sl.querySelectorAll('.wh'), function (w) { dat(w, 'whDung', !!mo[chuWh(w).toLowerCase()]); dat(w, 'whSai', sai.indexOf(w) >= 0); if (dangQ && w._qn && w._qn !== dangQ) dat(w, 'whChon', false); });
     }
   }
   setInterval(function () { try { toTim(); } catch (e) {} try { whVe(); } catch (e2) {} }, 400);
@@ -3151,6 +3515,40 @@
                giayCua: giayCua, guiCau: guiCau, tamDung: tamDung, buocChinh: buocChinh, veChinh: veChinh, tuDongDang: function () { return TUDO; }, tuCua: tuCua, toTu: toTu, whVe: whVe, hangTim: hangTim, nhanhNhat: nhanhNhat, msEm: msEm, chupWh: chupWh, WHMS: WHMS, flash: flash, laDoc: laDoc, laTim: laTim, toTim: toTim, giayChon: giayChon, hangGiay: hangGiay, SANG_SAU: SANG_SAU, MO_SAU: MO_SAU, coTam: function () { return TAM; }, HAN_GUI: HAN_GUI, kqEm: kqEm, soCau: soCau, veKq: veKq, vongXong: vongXong, veCongWh: veCongWh, phanHoi: phanHoi, chuanDA: chuanDA };   /* cửa cho bài kiểm node */
 })(window, document);
 
+/* ── khoi_nguonsai.js ── */
+/* ==VA-NGUONSAI-22-12== Thầy 22/12: slide Dictation hiện thanh nguồn «📖 🎤 Bài nói về nhà · Mở» — nguồn TỰ DÒ (VA-CUMNGUON) lấy nhầm slide liền trước.
+   Khối này gác ở cửa ra: hộp #cumHopNguon vừa mọc mà nguồn không phải slide DẠY (Skill · Grammar · Strategy…) hoặc slide đang xem là game nghe
+   → đánh dấu data-cumnguon="—" (neo tay không khớp nhãn nào = không có nguồn) rồi gỡ hộp, trước khi trình duyệt vẽ. Nguồn NEO TAY không bao giờ bị đụng.
+   Luật nguonTot() dùng chung với va_nguonsai.py (deck thầy) và t_nguonsai.js — sửa thì sửa ở đây, hai chỗ kia đọc từ file này. */
+(function () {
+  if (window.__nguonSai) return; window.__nguonSai = 1;
+  var D = document;
+  /*LUAT*/
+  function nguonTot(T, S) {   /* T = nhãn slide câu hỏi · S = nhãn slide nguồn máy tự dò */
+    T = String(T || ''); S = String(S || '').replace(/^(📖|🎧)\s+/, '');
+    if (/Dictation|Word Hunt/i.test(T)) return false;
+    if (/Mistake hunt/i.test(S)) return false;
+    if (/Useful language/.test(T) && /Grammar/.test(S)) return false;
+    if (/^\W*(Skill|Grammar|Strategy)\b/.test(S)) return true;
+    if (/-ed adjectives|strategy · flashcards/i.test(S)) return true;
+    if (/Buying online safely/.test(S) && /buying online/i.test(T)) return true;
+    if (/advice/i.test(S) && /should/i.test(T)) return true;
+    return false;
+  }
+  /*HETLUAT*/
+  function soat() {
+    var h = D.getElementById('cumHopNguon'); if (!h) return;
+    if (!/^(A1|A2|B1|B2)(LS|RW)C\d/.test((D.body && D.body.getAttribute('data-lesson')) || '')) return;   /* 180 trang B1 cũ (OC/RD/WR): để yên */
+    var s = h.closest('section'), n = h.querySelector('.cumNhan'); if (!s || !n || s.hasAttribute('data-cumnguon')) return;
+    var S = n.textContent.replace(/^(📖|🎧)\s+/, '').trim();
+    if ([].some.call(D.querySelectorAll('section[data-cumnguon]'), function (x) { var a = x.getAttribute('data-cumnguon'); return a !== '—' && S.indexOf(a) === 0; })) return;
+    if (nguonTot(s.getAttribute('data-label'), S)) return;
+    s.setAttribute('data-cumnguon', '—'); h.parentNode.removeChild(h);
+  }
+  new MutationObserver(soat).observe(document, { childList: true, subtree: true });
+  soat();
+})();
+
 /* ── khoi_goichu.js ── */
 /* ==VA-GOICHU-29-11== NÚT «🔤 GỢI Ý CHỮ» cho câu ĐIỀN TỪ (ô input.gap[data-a]) — thầy duyệt 29/11 («hợp lý nhé. làm theo gợi ý nhé»).
    Vì sao: báo cáo DO KHO A1-A2-B1 (29-11) — câu nghe điền từ A2 chỉ đúng 42.6% ngay lần đầu.
@@ -3169,7 +3567,7 @@
    Bài kiểm: Khoa A2/6 - Bai Kiem Node/t_goichu.js · bộ bẻ be_ma_goichu.py */
 (function (W, D) {
   if (W.__goiChu) return;
-  var KHOA_BAT = ['A2', 'A1', 'B1'];   /* khoá được bật — thầy 14/12 duyệt bật A1 + B1 */
+  var KHOA_BAT = ['A2', 'A1', 'B1', 'B2'];   /* khoá được bật — thầy 14/12 duyệt bật A1 + B1 */
   var HIEN_NGAY = false;          /* true = nút hiện ngay, không chờ lượt nghe đầu / 60 giây */
   var GIAY_DOC = 60, NGUONG_NGHE = 0.9, BAN = 'VA-GOICHU-29-11';
   var CHAM = ['sc-ok', 'sc-no', 'ok', 'bad', 'dung', 'sai'];
@@ -3177,7 +3575,7 @@
   function laThay() { var h = location.hostname || ''; return location.protocol === 'file:' || !/(^|\.)thaycong\.com$|\.pages\.dev$|(^|\.)ieltsonline\.uk$/.test(h) || !!(D.body && D.body.classList.contains('ans')); }
   function khoa() {
     var l = (D.body && D.body.getAttribute('data-lesson')) || '';
-    var m = /^(A1|A2|B1)/i.exec(l) || /^\s*(A1|A2|B1)\b/i.exec(D.title || '');
+    var m = /^(A1|A2|B1|B2)/i.exec(l) || /^\s*(A1|A2|B1|B2)\b/i.exec(D.title || '');
     return m ? m[1].toUpperCase() : '';
   }
   function bat() { return KHOA_BAT.indexOf(khoa()) >= 0; }
@@ -3762,6 +4160,11 @@
    · Luôn mở: máy thầy (body.ans) · bài không có slide nghe có câu · bảng lời thoại đang mở (để em bấm đóng).
    · Trang A2/B1 còn khối cũ VA-KHOATS-30-10 trong trang (khoá tới khi nộp, cả trên lớp): khối ấy chạy TRƯỚC; khối này chặn thêm
      điều kiện công bố. Trang A1 chưa có khối cũ → khối này lo cả hai.
+   ==VA-KHOATSNHA-24-12== (#365 ①) BÀI NGHE Ở NHÀ khoá theo chính nó. Trước đây slide nghe đứng SAU «Bài tập về nhà» không được tính, nên
+     lời thoại của nó mở sẵn từ đầu (A2 LS Ch2 L2, Ch4 L2, B2 LS Ch8 L3) hoặc mở ngay khi xong phần trên lớp (Ch2 L4, Ch3 L4, Ch4 L4, Ch5–Ch7 …).
+     · Dòng thoại của một tệp tiếng ẩn tới khi MỌI slide nghe ở nhà dùng tệp ấy có câu trong bài nộp (hoặc thầy đã công bố).
+     · Tệp dùng chung với slide nghe trên lớp: TRÊN LỚP vẫn mở theo công bố như cũ (thầy còn chữa bài); chỉ Ở NHÀ mới khoá lại.
+     · Em bấm số câu đã nộp thì dòng chứa đáp án câu ấy (p.cl-hl) vẫn hiện. Không thêm thẻ <p> nào: data-loi đếm theo thứ tự <p>.
    Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_khoatscb.js → site/khoi-chung-tq.js (va_tratu_that.py). Bài kiểm: Khoa A2/6 - Bai Kiem Node/t_khoatscb.js */
 (function(){
   var W = window, D = document;
@@ -3805,6 +4208,68 @@
     return ss.filter(function(sc){ return !daCongBo(sc); });
   }
   function moDuoc(){ return conKhoa().length === 0; }
+  /* ==VA-KHOATSNHA-24-12== */
+  function tenTep(x){ return String(x || '').split('/').pop().replace(/[_-]cham(?=\.)/, '').replace(/\.[a-z0-9]+(\?.*)?$/i, ''); }
+  function tepCua(sc){
+    var r = [];
+    [].forEach.call(sc.querySelectorAll('.aud[data-file]'), function(a){ var f = tenTep(a.getAttribute('data-file')); if (f && r.indexOf(f) < 0) r.push(f); });
+    return r;
+  }
+  function ngheNha(){
+    var out = [], nha = false;
+    [].forEach.call(D.querySelectorAll('section.slide'), function(sc){
+      if (/Bài tập về nhà/.test(sc.getAttribute('data-label') || '')) { nha = true; return; }
+      if (nha && (sc.classList.contains('lws') || sc.querySelector('.aud[data-script]')) && sc.querySelector('[data-qn]')) out.push(sc);
+    });
+    return out;
+  }
+  function xong(sc, ds){ return daNop(sc, ds) || (congBoCo() && daCongBo(sc)); }
+  /* {tệp: [slide nghe ở nhà chưa nộp]} — tệp nào có mặt ở đây thì dòng thoại của nó còn ẩn */
+  function khoaTep(){
+    var k = {}, nha = thay() ? [] : ngheNha(); if (!nha.length) return k;
+    var ds = dsNop(), lop = {};
+    if (!oNha()) slideNghe().forEach(function(sc){ tepCua(sc).forEach(function(f){ lop[f] = 1; }); });
+    nha.forEach(function(sc){
+      if (xong(sc, ds)) return;
+      tepCua(sc).forEach(function(f){ if (!lop[f]) (k[f] = k[f] || []).push(sc); });
+    });
+    return k;
+  }
+  function loiNha(ss){
+    var so = ss.map(soCau).filter(Boolean).join(', ');
+    return so ? '🔒 Làm và nộp câu ' + so + ' rồi mới xem lời thoại nhé. · Submit Questions ' + so + ' first to see the script.'
+              : '🔒 Nộp bài trước rồi mới xem lời thoại nhé. · Submit your answers first to see the script.';
+  }
+  var dauPhu = '';
+  function phu(){
+    var bang = D.getElementById('script'); if (!bang) return;
+    var k = khoaTep(), dau = Object.keys(k).map(function(f){ return f + ':' + k[f].map(soCau).join('+'); }).join('|');
+    if (dau === dauPhu) return;
+    dauPhu = dau;
+    [].forEach.call(bang.querySelectorAll('.tsKhoaBao'), function(b){ b.parentNode.removeChild(b); });
+    if (!D.getElementById('tsKhoaCss')) {
+      var c = D.createElement('style'); c.id = 'tsKhoaCss';
+      c.textContent = '#script p.tsKhoa:not(.cl-hl){display:none !important}'
+        + '#script .tsKhoaBao{margin:10px 0;padding:10px 14px;border-radius:10px;border:1px solid rgba(248,201,92,.6);background:#2a2105;color:#f8c95c;font-size:16px;line-height:1.4}';
+      (D.head || D.documentElement).appendChild(c);
+    }
+    var co = {};
+    [].forEach.call(bang.querySelectorAll('p[data-af]'), function(p){
+      var af = p.getAttribute('data-af'), f = tenTep(af), kh = !!k[f];
+      p.classList.toggle('tsKhoa', kh);
+      if (!kh || co[f]) return;
+      co[f] = 1;
+      var b = D.createElement('div'); b.className = 'tsKhoaBao'; b.setAttribute('data-af', af); b.textContent = loiNha(k[f]);
+      b.style.display = p.style.display;                       /* bảng đang lọc theo bản ghi khác (VA-LOCLOI) thì lời nhắc cũng ẩn theo */
+      p.parentNode.insertBefore(b, p);
+    });
+  }
+  /* slide nghe ở nhà mà nút này mở lời thoại; chưa nộp câu nào của slide ấy thì trả chính nó */
+  function nhaKhoa(nut){
+    if (thay()) return null;
+    var sc = nut.id === 'aTs' ? D.querySelector('#page > section.slide.on') : nut.closest('section.slide');
+    return sc && ngheNha().indexOf(sc) >= 0 && !xong(sc, dsNop()) ? sc : null;
+  }
   function dangMo(){ var sc = D.getElementById('script'); return !!(sc && !sc.hasAttribute('hidden')); }
   function loi(){
     var k = conKhoa(), so = k.map(soCau).filter(Boolean).join(', ');
@@ -3814,7 +4279,7 @@
     return '🔒 Lời thoại mở sau khi thầy công bố đáp án' + (so ? ' câu ' + so : '') + '. · The script opens after your teacher shows the answers.';
   }
   var hen = 0;
-  function bao(){
+  function bao(chu){
     var o = D.getElementById('khoaTsBao');
     if (!o) {
       o = D.createElement('div'); o.id = 'khoaTsBao';
@@ -3823,29 +4288,34 @@
         + 'padding:10px 16px;font-size:16px;line-height:1.4;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4)';
       D.body.appendChild(o);
     }
-    o.textContent = loi(); o.style.display = 'block';
+    o.textContent = chu || loi(); o.style.display = 'block';
     clearTimeout(hen); hen = setTimeout(function(){ o.style.display = 'none'; }, 2800);
   }
   function chan(e){
     var t = e.target && e.target.closest && e.target.closest('#aTs, .aud[data-script]');
     if (!t) return;
-    if (dangMo() || moDuoc()) return;
+    phu();
+    if (dangMo()) return;
+    var nk = nhaKhoa(t);                                       /* VA-KHOATSNHA-24-12 */
+    if (!nk && moDuoc()) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    if (e.type === 'click') bao();
+    if (e.type === 'click') bao(nk ? loiNha([nk]) : '');
   }
   W.addEventListener('click', chan, true);
   W.addEventListener('pointerdown', chan, true);
   /* nút đang khoá thì mờ đi + 🔒 trong title (nhìn là biết, khỏi bấm thử) */
   function ve(){
-    var khoa = !moDuoc();
+    var khoaLop = !moDuoc();
+    phu();
     [].forEach.call(D.querySelectorAll('#aTs, .aud[data-script]'), function(b){
+      var nk = nhaKhoa(b), khoa = khoaLop || !!nk;             /* VA-KHOATSNHA-24-12 */
       b.style.opacity = khoa ? '.55' : '';
-      if (khoa) b.setAttribute('title', '🔒 ' + loi()); else if ((b.getAttribute('title') || '').indexOf('🔒') === 0) b.removeAttribute('title');
+      if (khoa) b.setAttribute('title', '🔒 ' + (nk ? loiNha([nk]) : loi())); else if ((b.getAttribute('title') || '').indexOf('🔒') === 0) b.removeAttribute('title');
     });
   }
   setInterval(ve, 2000);
   if (D.readyState !== 'loading') setTimeout(ve, 300); else D.addEventListener('DOMContentLoaded', ve);
-  W.__khoaTsCB = { moDuoc: moDuoc, conKhoa: conKhoa, loi: loi, ban: 'VA-KHOATSCB-05-12' };
+  W.__khoaTsCB = { moDuoc: moDuoc, conKhoa: conKhoa, loi: loi, khoaTep: khoaTep, phu: phu, ban: 'VA-KHOATSNHA-24-12' };
 })();
 
 /* ── khoi_whcuon.js ── */
@@ -3868,6 +4338,11 @@
     + '.dictSlide[data-dict-kieu="tim"].dictMot:not(.dictThay) .dictEm.het{color:#ffb4a8 !important;}'
     + '.dictSlide[data-dict-kieu="tim"] .whDoan.whCuon{overflow-y:auto !important;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;}';
   (D.head || D.documentElement).appendChild(st);
+  /* ==VA-WHVUA-23-12== «đưa find Apple Pay đặt cùng hàng với số 17 để tiết kiệm không gian nữa nhé»: số câu và «Find: …» chung một hàng. Bản đầu chỉ A2 RW Ch1 L4; thầy duyệt 23/12 21:03 (VIEC #315 d) → mọi bài */
+  var st2 = D.createElement('style'); st2.id = 'VA-WHVUA-23-12';
+  st2.textContent = 'html body.student .dictSlide[data-dict-kieu="tim"]:not(.dictThay) .dictRow .dictDau{display:inline-flex !important;width:auto !important;flex:none !important;margin:0 .15em 0 0 !important;vertical-align:middle}'
+    + 'html body.student .dictSlide[data-dict-kieu="tim"].dictMot:not(.dictThay) .dictRow.dictDang{margin-top:4px !important;padding:6px 12px !important}'
+    + 'html body.student .dictSlide[data-dict-kieu="tim"].dictMot:not(.dictThay) .dictEm{font-size:17px !important;white-space:nowrap;overflow:hidden}';   /* dòng đồng hồ gọn một hàng */
   /* VA-WHCUON2 (ChatGPT soi 06/12): KHÔNG kéo trang mỗi 300ms nữa — chỉ căn khi câu đổi / màn đổi cỡ và không lúc em đang chạm;
      trả lại ĐÚNG giá trị max/min-height cũ; màn quá thấp (ngang, bàn phím) → bỏ khung cuộn, để trang cuộn bình thường. */
   /* VA-WHCUON3 (Gemini soi 06/12): căn lại khi đổi CÂU (kể cả cùng đoạn văn) · màn thấp đã thử rồi thì không kéo lại mỗi nhịp · timer chạm không chồng nhau */
@@ -3877,6 +4352,7 @@
   D.addEventListener('touchcancel', function () { clearTimeout(tCham); cham = false; }, { passive: true, capture: true });
   function traLai() { if (dangDat) { var s0 = dangDat.style; s0.removeProperty('max-height'); s0.removeProperty('min-height');
       if (cu) { if (cu.mx) s0.setProperty('max-height', cu.mx, cu.mxp); if (cu.mn) s0.setProperty('min-height', cu.mn, cu.mnp); }
+      s0.removeProperty('font-size'); s0.removeProperty('line-height');   /* VA-WHVUA */
       dangDat.classList.remove('whCuon'); dangDat = null; cu = null; } }
   function tren() {                                    /* mép dưới các thanh cố định trên cùng (thẻ tên em) */
     var m = 0;
@@ -3890,8 +4366,33 @@
     try { if (n && getComputedStyle(n).position === 'fixed') t = Math.min(t, n.getBoundingClientRect().top); } catch (e) {}
     return t - 34;
   }
+  /* ==VA-WHVUA-23-12== thầy 23/12 (ảnh điện thoại A2 RW Ch1 L4, câu «transaction limit»): «tận dụng cả khoảng trống dưới này nữa nhé. Cần tìm chữ transaction limit nhưng nếu
+     học sinh không cuộn sẽ không thấy vì nó bị che.» Đo trên máy thầy: dải đen trên cùng (body::before, 56px) không được tính → dòng đồng hồ trốn dưới dải ấy, và ô bài đọc hụt
+     khoảng 110px phía dưới. Nay: ① tính cả dải đen, căn lại tối đa 4 lần mỗi câu; ② mỗi nhịp kéo ô bài đọc xuống sát thanh dưới (không cuộn trang); ③ đoạn trích còn dài hơn ô thì
+     dãn dòng hẹp lại rồi giảm cỡ chữ từng nửa px (không dưới 15px) cho đến khi thấy ĐỦ CẢ ĐOẠN, khỏi cuộn. Thầy duyệt 23/12 21:03 → mọi bài. */
+  var vuaKhoa = '', vuaKeo = 0, vuaH = 0;
+  function trenThat() { var m = tren(); try { var g = getComputedStyle(D.body, '::before'), h = parseFloat(g.height) || 0; if (g.position === 'fixed' && (parseFloat(g.top) || 0) <= 0 && h < 160) m = Math.max(m, h); } catch (e) {} return m; }
+  function duoiThat() { var t = duoi(), n = D.getElementById('ttNut'); try { if (n && getComputedStyle(n).position === 'fixed') { var b = n.getBoundingClientRect(); if (b.height && b.top > W.innerHeight / 2 && b.left < W.innerWidth / 2) t = Math.min(t, b.top + 4); } } catch (e) {} return t; }
+  function vuaChu(d) {
+    var k = d.style, f = 0; k.removeProperty('font-size'); k.removeProperty('line-height'); f = parseFloat(getComputedStyle(d).fontSize) || 17;
+    function du() { return d.scrollHeight <= d.clientHeight + 1; }
+    if (du()) return; k.setProperty('line-height', '1.5', 'important'); if (du()) return; k.setProperty('line-height', '1.42', 'important');
+    while (!du() && f > 15) { f -= .5; k.setProperty('font-size', f + 'px', 'important'); }
+  }
+  function vua(s, d, khoa) {
+    if (khoa !== vuaKhoa) { vuaKhoa = khoa; vuaKeo = 0; vuaH = 0; }
+    if (cham) return;
+    var e = s.querySelector('.dictEm') || s.querySelector('.dictRow.dictDang'), lech = e ? e.getBoundingClientRect().top - (trenThat() + 6) : 0;
+    if (Math.abs(lech) > 3 && vuaKeo < 4) { vuaKeo++; var y0 = W.scrollY; W.scrollBy({ top: lech, left: 0, behavior: 'instant' }); if (Math.abs(W.scrollY - y0) > 1) vuaH = 0; else vuaKeo = 4; }   /* trang không kéo được nữa thì thôi, đừng thử lại mỗi nhịp */
+    var h = Math.floor(duoiThat() - d.getBoundingClientRect().top);
+    if (h < 160) { traLai(); daCan = khoa; return; }   /* đang chơi mà màn thấp đi (xoay ngang, bàn phím): trả khung, để trang cuộn bình thường */
+    if (Math.abs(h - vuaH) < 4) return;
+    vuaH = h; d.style.setProperty('min-height', '0px', 'important'); d.style.setProperty('max-height', h + 'px', 'important'); d.classList.add('whCuon'); vuaChu(d);
+  }
   function nhip() {
-    if (D.getElementById('deck') || /[?&]nha=1/.test(location.search)) return;
+    if (D.getElementById('deck')) return;
+    if (D.body) [st, st2].forEach(function (x) { if (!D.getElementById(x.id)) (D.head || D.documentElement).appendChild(x); });   /* trang gói dựng lại <head> sau khi khối chạy → thẻ style mất, phải gắn lại */
+    if (/[?&]nha=1/.test(location.search)) return;
     var s = D.querySelector('section.slide.on.dictSlide[data-dict-kieu="tim"].dictMot:not(.dictThay)');
     var d = s && s.querySelector('.whDoan.whHien');
     if (!d) { traLai(); daCan = ''; return; }
@@ -3899,6 +4400,7 @@
     var q = s.querySelector('.dictRow.dictDang'), vh = W.visualViewport ? Math.round(W.visualViewport.height) : W.innerHeight;
     if (!d.__whId) d.__whId = 'd' + Math.random().toString(36).slice(2);
     var khoa = d.__whId + '|' + (q ? q.getAttribute('data-qn') : '') + '|' + Math.round(vh / 40);
+    if (dangDat === d) { vua(s, d, khoa); return; }   /* VA-WHVUA: từ nhịp thứ hai của mỗi đoạn */
     if (khoa === daCan || cham) return;
     daCan = khoa;
     var e = s.querySelector('.dictEm') || s.querySelector('.dictRow.dictDang');
@@ -4136,12 +4638,116 @@
    Đo 06/12 (Playwright, hoc-a2-c3l2 / hoc-a2-c4l2): luật dọn ô rỗng của trang em
    `html body.student #page section.slide span:empty:not(.dot):not(.pn):not(.qno):not([style]){display:none}`
    nuốt luôn các vạch trống của khung câu (span.spO rỗng) → em thấy «Last , I was at / in .». 16 trang hoc-a2 (khuôn T12 VA-NOIT12) dính.
-   Sửa ở file chung: một luật mạnh hơn (thêm :not(.zz) cho đủ độ ưu tiên + !important) trả lại inline-block. Deck thầy không nạp file này (deck vốn hiện). */
+   Sửa ở file chung: một luật mạnh hơn (thêm :not(.zz) cho đủ độ ưu tiên + !important) trả lại inline-block. Deck thầy không nạp file này (deck vốn hiện).
+   ==VA-SPOHIEN2-22-12== gắn style MỘT lần → bundler thay cả <html> là mất, cờ window còn nên không gắn lại → 24 trang lại mất vạch (đo trang thật 22/12).
+   Nay soi lại mỗi 1,5 giây, thiếu thì gắn. */
 (function () {
   if (window.__spoHien) return; window.__spoHien = 1;
-  var st = document.createElement('style'); st.id = 'VA-SPOHIEN-06-12';
-  st.textContent = 'html body.student #page section.slide span.spO:empty:not(.dot):not(.pn):not(.qno):not(.zz1):not(.zz2){display:inline-block !important;}';
-  (document.head || document.documentElement).appendChild(st);
+  function gan() {
+    if (document.getElementById('VA-SPOHIEN-06-12')) return;
+    var st = document.createElement('style'); st.id = 'VA-SPOHIEN-06-12';
+    st.textContent = 'html body.student #page section.slide span.spO:empty:not(.dot):not(.pn):not(.qno):not(.zz1):not(.zz2){display:inline-block !important;}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  gan(); window.addEventListener('load', gan); setInterval(gan, 1500);
+})();
+
+/* ── khoi_nhamau.js ── */
+/* ==VA-NHAMAU-22-12== Ở NHÀ (?nha=1): slide KHUNG NÓI (nhãn «… 1/3 · …») có câu mẫu kèm nút ▶ Listen trong .goiY → hiện sẵn, không phải bấm 💡.
+   Thầy 22/12 «làm cả 2 nhé»: dòng «Listen and repeat» mà ở nhà không thấy mẫu nào để nghe. Trên lớp giữ nguyên (gợi ý tắt, theo thầy — VA-GOIYBAT).
+   Không đổi trạng thái 💡 chung; chỉ thêm lớp .nhaMau vào đúng slide ấy (nút 💡 trên slide ấy ẩn vì mẫu đã hiện). */
+(function () {
+  if (window.__nhaMau) return; window.__nhaMau = 1;
+  var D = document;
+  function oNha() { try { return !!window.__oNha || /[?&]nha=1/.test(location.search); } catch (e) { return false; } }
+  function lam() {
+    if (!D.body) return;
+    if (!D.getElementById('VA-NHAMAU-22-12')) {
+      var st = D.createElement('style'); st.id = 'VA-NHAMAU-22-12';
+      st.textContent = 'html body section.slide.nhaMau .goiY{display:block !important;}html body section.slide.nhaMau button.goiYNut{display:none !important;}';
+      (D.head || D.documentElement).appendChild(st);
+    }
+    var nha = oNha(), ds = D.querySelectorAll('#page section.slide'), i;
+    for (i = 0; i < ds.length; i++) {
+      var co = nha && / 1\/3 /.test(ds[i].getAttribute('data-label') || '') && !!ds[i].querySelector('.goiY .aud[data-file]');
+      if (ds[i].classList.contains('nhaMau') !== co) ds[i].classList.toggle('nhaMau', co);
+    }
+  }
+  lam(); window.addEventListener('load', lam); setInterval(lam, 1500);
+})();
+
+/* ── khoi_giuqn.js ── */
+/* ==VA-GIUQN-22-12== SỔ NHÁP NHỚ Ô CHỮ THEO SỐ CÂU, không theo thứ tự ô. Thầy 22/12 «Sửa nhé».
+   Lỗi (nộp thử 22/12): em chơi Dictation Round 1 trên lớp, về nhà mở ?nha=1 → chữ nhảy sang ô bên cạnh, ô «Vì sao em chọn» của poll hiện chữ của câu 1.
+   Vì sổ hs:bailam:<bài> (VA-GIUBAI-27-08, nằm trong từng trang) nhớ ô chữ theo SỐ THỨ TỰ; ở nhà slide Round 1 đứng sau poll nên thứ tự đổi mà tổng số ô
+   vẫn bằng → chốt đếm không bắt được.
+   Cách: sổ chính GIỮ NGUYÊN khuôn; khối này chỉ ghi kèm THỨ TỰ Ô lúc lưu (hs:bailamtt:<bài> = danh sách khoá «nhãn slide|data-qn|thứ mấy trong slide»).
+   Mở lại mà thứ tự khác → dịch sổ chính sang thứ tự hiện tại rồi trả chữ về đúng ô. Chỉ dịch khi hai danh sách CÙNG BỘ KHOÁ; khác bộ (trang đã sửa) → không đụng.
+   Sổ cũ chưa có danh sách: chỉ sửa khi chắc — gợi ý ô (p) lưu kèm cho thấy ô poll và nhóm Round 1 đã đổi chỗ. Ô em vừa gõ thì không ghi đè.
+   Bài kiểm: Khoa A2/6 - Bai Kiem Node/t_giuqn.js */
+(function () {
+  if (window.__giuQn) return;
+  var W = window, D = document, cham = [];
+  function bai() { try { return (D.body && D.body.getAttribute('data-lesson')) || 'bai'; } catch (e) { return 'bai'; } }
+  function K() { return 'hs:bailam:' + bai(); }
+  function KT() { return 'hs:bailamtt:' + bai(); }
+  function lay(k) { try { var x = W.localStorage.getItem(k); return x ? JSON.parse(x) : null; } catch (e) { return null; } }
+  function oChu() {   /* CÙNG bộ lọc với oChu() của VA-GIUBAI — đổi bên kia thì đổi ở đây */
+    return [].slice.call(D.querySelectorAll('#page input.gap, #page input.win, #page textarea, #page select.gap')).filter(function (e) {
+      return !(e.readOnly || e.hasAttribute('data-khong-giu') || (e.classList && e.classList.contains('btXinLy')) || (e.closest && e.closest('.vnNha')));
+    });
+  }
+  function khoa(ds) {
+    var dem = [], sl = [], thay = {};
+    return ds.map(function (e) {
+      var s = e.closest('section.slide'), i = sl.indexOf(s); if (i < 0) { sl.push(s); dem.push(0); i = sl.length - 1; }
+      var q = e.closest('[data-qn]'), k = ((s && s.getAttribute('data-label')) || '') + '|' + ((q && q.getAttribute('data-qn')) || '') + '|' + (dem[i]++);
+      thay[k] = (thay[k] || 0) + 1; return thay[k] > 1 ? k + '~' + thay[k] : k;
+    });
+  }
+  function giong(a, b) { return a.length === b.length && a.join('\n') === b.join('\n'); }
+  function dauO(e) { return String(e.getAttribute('placeholder') || e.className || e.tagName).slice(0, 40); }
+  function doanCu(s, ds, ks) {   /* sổ cũ không có danh sách: thử dời nhóm «Dictation · Round 1» qua bên kia ô chữ của poll */
+    var r = [], p = -1, i;
+    for (i = 0; i < ks.length; i++) { if (/Dictation.*Round 1/.test(ks[i])) r.push(i); else if (/^Poll/.test(ks[i]) && ds[i].tagName === 'TEXTAREA') p = i; }
+    if (!r.length || p < 0 || !s.p) return null;
+    var dau = dauO(ds[p]);
+    if (Math.abs(p - r[0]) !== 1 && Math.abs(p - r[r.length - 1]) !== 1) return null;   /* hai nhóm phải đứng sát nhau */
+    var khac = ks.filter(function (k, j) { return j !== p && r.indexOf(j) < 0; }), dauV = Math.min(p, r[0]);
+    var nhom = r.map(function (j) { return ks[j]; }), moi = p < r[0] ? nhom.concat([ks[p]]) : [ks[p]].concat(nhom);
+    var cu = khac.slice(0, dauV).concat(moi, khac.slice(dauV)), pc = cu.indexOf(ks[p]);
+    var lech = (s.p[p] != null && s.p[p] !== dau) || (s.p[pc] != null && s.p[pc] === dau);   /* chỗ poll bây giờ lại giữ chữ của ô khác */
+    var khop = s.p[pc] == null || s.p[pc] === dau;
+    return lech && khop ? cu : null;
+  }
+  function luuTT(ks) { try { W.localStorage.setItem(KT(), JSON.stringify(ks)); } catch (e) {} }
+  function chinh() {
+    if (!W.__giuBai || !D.body) return false;
+    var ds = oChu(); if (!ds.length) return false;
+    var s = lay(K()), ks = khoa(ds); if (!s || s.v !== 1 || !s.o) return true;
+    if (s.nc !== ds.length) return true;
+    var tt = lay(KT()), cu = (Array.isArray(tt) && tt.length === ks.length) ? tt : doanCu(s, ds, ks);
+    if (!cu || giong(cu, ks)) return true;
+    if (!giong(cu.slice().sort(), ks.slice().sort())) return true;
+    var m = {}, i, o = {}, p = {};
+    for (i in s.o) if (s.o.hasOwnProperty(i) && cu[i] != null) m[cu[i]] = s.o[i];
+    for (i = 0; i < ds.length; i++) {
+      var v = m[ks[i]] == null ? '' : m[ks[i]];
+      if (cham.indexOf(ds[i]) >= 0) v = ds[i].value; else if (ds[i].value !== v) ds[i].value = v;
+      if (v) { o[i] = v; p[i] = dauO(ds[i]); }
+    }
+    s.o = o; s.p = p;
+    try { W.localStorage.setItem(K(), JSON.stringify(s)); luuTT(ks); } catch (e) {}
+    return true;
+  }
+  function truoc(e) {   /* pha bắt, trước ghi() của trang: dịch sổ rồi mới để trang lưu; sau đó ghi thứ tự của lần lưu ấy */
+    var t = e && e.target;
+    if (t && e.type !== 'click' && cham.indexOf(t) < 0) cham.push(t);
+    try { if (chinh()) { var ds = oChu(); if (ds.length) setTimeout(function () { if (lay(K())) luuTT(khoa(oChu())); }, 0); } } catch (x) {}
+  }
+  W.__giuQn = { chinh: chinh, khoa: function () { return khoa(oChu()); }, ban: 'VA-GIUQN-22-12' };
+  ['click', 'input', 'change'].forEach(function (t) { W.addEventListener(t, truoc, true); });
+  var n = 0, hen = setInterval(function () { try { chinh(); } catch (e) {} if (++n > 60) clearInterval(hen); }, 100);   /* 6 giây đầu: trang dựng, xếp slide, trả chữ ở 1500 + 4000 ms */
 })();
 
 /* ── khoi_dongphu.js ── */
@@ -4319,6 +4925,13 @@
     + '.kcDong .tk{white-space:nowrap}.kcDong button{color:#bff5ef}'
     + '.kcDong .tk.sai{opacity:1;color:#ffab9b;font-weight:700}.paper .kcDong .tk.sai{color:#c0392b}'   /* VA-KCVIET-08-12 */
     + '[data-kcvao]{cursor:pointer}[data-kcvao]:active{transform:scale(.97)}'
+    /* ==VA-KCHAINUT-21-12== thầy 21/12 (mang cách trình bày «Plan + write» RW Ch1 L2 S12 sang ô viết khác) — C: 🔊 Listen + 🔍 Check grammar xuống MỘT hàng riêng, chia đôi đều, nút to viền rõ (trước: viên nhỏ dồn phải) · D: ô viết bấm vào thì viền sáng vàng (thẻ có màu riêng ghi đè). */
+    + 'html body .kcDong::before{content:"";flex-basis:100%;order:1;height:0}html body .kcDong>.kcNghe,html body .kcDong>.kngNut{order:2;flex:1 1 0;min-width:0;margin-left:0!important;text-align:center;padding:.45rem .6rem;border-radius:999px;font-size:1.55rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:2px solid rgba(127,243,228,.55);background:rgba(16,44,74,.6);color:#d8f6f1}'
+    /* ==VA-KNGDUCHU-24-12== điện thoại: chia đôi đều thì «🔍 Check grammar» bị cắt thành «Check gr…» ở MỌI máy ≤ 412 px (chữ cần 164 px, nửa hàng chỉ có 126–152) → máy hẹp thì mỗi nút rộng theo chữ, hàng vẫn đầy; máy rộng giữ hai nửa bằng nhau. !important vì các trang nghe có luật riêng «flex:1 1 40%» cho slide ✍ Use what you heard */
+    + '@media (max-width:479px){html body #page section.slide .kcDong>button.kcNghe,html body #page section.slide .kcDong>button.kngNut{flex:1 1 auto!important;padding-left:.45rem!important;padding-right:.45rem!important}}@media (max-width:359px){html body #page section.slide .kcDong>button.kcNghe,html body #page section.slide .kcDong>button.kngNut{padding-left:.2rem!important;padding-right:.2rem!important;font-size:.84em!important}}'
+    + 'html body .kcDong>.kngNut{border-color:rgba(45,212,191,.75)}.paper .kcDong>.kcNghe,.paper .kcDong>.kngNut{background:rgba(0,0,0,.03);color:inherit;border-color:rgba(0,0,0,.3)}'
+    + 'html body .kcDong>.kcTieu{display:none!important}'   /* ==VA-KCBOTIEU-21-12== thầy 21/12 «bỏ chữ Quick checks nhé» (mọi ô viết): ○ Capital letter ○ Period đứng một mình, gọn một hàng */
+    + 'section.slide textarea[data-kiemcau]:focus{border-color:#ffd77a!important;outline:none;box-shadow:0 0 0 .19rem rgba(255,215,122,.22)!important}'
     + '.kcYLai{display:block;margin:.4rem 0 0;font:inherit;font-size:1.6rem;cursor:pointer;padding:.2rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;opacity:.85}'
     + '[data-kcchon] .spIdea{cursor:pointer}[data-kcchon] .spIdea.kcYChon{outline:none;background:rgba(255,215,122,.10);border:2px solid #ffd77a;border-radius:12px;padding:6px 10px 8px;margin:4px 0 10px}'
     + '[data-kcdoc]{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.8rem 1rem;margin-top:12px;padding:16px 18px;border-radius:14px;background:#1D2D40;border:1px solid #52657A}'
@@ -4728,6 +5341,65 @@
   gan(); setInterval(gan, 1500);
 })();
 
+/* ── khoi_nghedungcau.js ── */
+/* ==VA-NGHEDUNGCAU-24-12== · chữa bài nghe: bấm số câu (hay 🎧 nghe lại) thì phát ĐÚNG CÂU có đáp án, ĐÚNG BÀI NGHE có câu ấy
+   ② Bài kể một mình thì một dòng lời thoại là cả đoạn 20–47 giây, khung theo dòng phát cả đoạn. Thầy 23/09: «phát từ đầu câu, ngừng ở cuối câu».
+   ③ Trang em chọn máy nghe theo SLIDE (máy đầu tiên của slide, không có thì máy của slide trước): 14 câu ở A2 phát nhầm bài nghe khác (đo trên trang thật 24/12).
+   Cách làm: phatDoan() của trang đặt data-a, data-b, data-cl-moc lên nút ▶ rồi tự bấm nút. Nghe cú bấm ấy ở window (trước mọi tay nghe khác) và sửa khung, đổi nút khi sai băng.
+   Chỉ đọc mốc từng chữ có sẵn trong lời thoại. Không tính được thì để nguyên khung cũ. Không đụng câu hỏi, khoá, chữ, tiếng. */
+(function () {
+  var W = window, D = document; if (W.__ngheDungCau) return;
+  var VT = /^(mr|mrs|ms|dr|st|vs|etc|prof|no|e\.g|i\.e|u\.s|a\.m|p\.m|[a-z])\.$/i, nho = null, luc = 0;
+  function ch(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function het(w) { w = String(w || '').trim(); return /[.?!…]["”’')]*$/.test(w) && !VT.test(w.replace(/^["“‘'(]+|["”’')]+$/g, '')); }
+  function ten(x) { x = String(x || '').split('?')[0].split('/').pop(); try { return decodeURIComponent(x); } catch (e) { return x; } }
+  function so(e, t) { return e ? parseFloat(e.getAttribute(t)) : NaN; }
+  function cacDong() { var d = D.querySelectorAll('#script .sgrp p'); return d.length ? d : D.querySelectorAll('#script p'); }
+  /* {a, b, tep}: a, b = NaN khi không có mốc từng chữ (giữ khung cũ, chỉ biết tệp) · null = không biết gì */
+  function khung(kh, dong) {
+    var o = kh.matches('[data-loi]') ? kh : kh.querySelector('[data-loi]'), k0 = o ? parseInt(o.getAttribute('data-loi'), 10) - 1 : NaN, tep = null, A = null, B = null;
+    if (dong[k0]) tep = ten(dong[k0].getAttribute('data-af'));
+    var zs = String(kh.getAttribute('data-cum') || '').split('|').filter(function (z) { return /^\d+:/.test(z); });
+    for (var n = 0; n < zs.length; n++) {
+      var k = parseInt(zs[n], 10) - 1, c = ch(zs[n].slice(zs[n].indexOf(':') + 1)), p = dong[k], af = p ? p.getAttribute('data-af') || '' : ''; if (!p || !c) { A = null; break; }
+      if (n && ten(af) !== tep) { A = null; break; } tep = ten(af);
+      var L = [].filter.call(p.querySelectorAll('.kwN[data-w0]'), function (w) { return !w.querySelector('.kwN'); }), s = '', po = L.map(function (w) { var x = s.length; s += ch(w.textContent); return x; }), j = s.indexOf(c);
+      if (j < 0) { A = null; break; }
+      var a = 0, b = 0; po.forEach(function (x, m) { if (x <= j) a = m; if (x <= j + c.length - 1) b = m; });
+      while (a > 0 && !het(L[a - 1].textContent)) a--;
+      while (b < L.length - 1 && !het(L[b].textContent)) b++;
+      var cung = function (x) { return x && (x.getAttribute('data-af') || '') === af ? x : null; };
+      var t0 = so(L[a], 'data-w0'), t1 = so(L[b], 'data-w1'), tr = a ? so(L[a - 1], 'data-w1') : so(cung(dong[k - 1]), 'data-den'), sa = b < L.length - 1 ? so(L[b + 1], 'data-w0') : so(cung(dong[k + 1]), 'data-t');
+      t0 -= isNaN(tr) ? 0.3 : Math.min(0.3, Math.max(0, (t0 - tr) / 2)); t1 += isNaN(sa) ? 0.6 : Math.min(0.6, Math.max(0, (sa - t1) / 2));
+      if (isNaN(t0) || isNaN(t1) || t1 <= t0) { A = null; break; }
+      A = A === null ? t0 : Math.min(A, t0); B = B === null ? t1 : Math.max(B, t1);
+    }
+    if (A === null && o) {   /* không có cụm đáp án hay mốc từng chữ: theo DÒNG, y như VA-KHUNGCAU-21-11 (trang nào thiếu khối ấy thì hết phát dư 2 giây mỗi đầu) */
+      var ks = o.getAttribute('data-loi').split(',').map(function (x) { return parseInt(x, 10) - 1; }).filter(function (x) { return dong[x]; }), p0 = dong[ks[0]], p1 = dong[ks[ks.length - 1]], u = so(p0, 'data-t'), v = so(p1, 'data-den');
+      if (!isNaN(u) && !isNaN(v) && v > u) {
+        var cg = function (x, y) { return x && (x.getAttribute('data-af') || '') === (y.getAttribute('data-af') || '') ? x : null; }, e0 = so(cg(dong[ks[0] - 1], p0), 'data-den'), e1 = so(cg(dong[ks[ks.length - 1] + 1], p1), 'data-t');
+        A = u - (isNaN(e0) ? 0.3 : Math.min(0.3, Math.max(0, (u - e0) / 2))); B = v + (isNaN(e1) ? 0.6 : Math.min(0.6, Math.max(0, (e1 - v) / 2)));
+      }
+    }
+    return tep ? { a: A === null ? NaN : Math.max(0, A), b: A === null ? NaN : B, tep: tep } : null;
+  }
+  W.addEventListener('click', function (ev) { try {
+    var t = ev.target; if (!t || !t.closest) return;
+    var n = t.closest('.aud[data-file]');
+    if (!n || n.getAttribute('data-cl-moc') !== '1') { if (!t.closest('.aud')) { nho = t.closest('.qitem, .crow, .tfrow'); luc = Date.now(); } return; }   /* nút ⏹ do phatDoan() tự bấm không phải em bấm */
+    if (!nho || Date.now() - luc > 1500) return;
+    var r = khung(nho, cacDong()); if (!r) return;
+    if (!isNaN(r.a)) { n.setAttribute('data-a', r.a.toFixed(2)); n.setAttribute('data-b', r.b.toFixed(2)); }
+    if (ten(n.getAttribute('data-file')) === r.tep) return;
+    var m = [].filter.call(D.querySelectorAll('.aud[data-file]'), function (x) { return ten(x.getAttribute('data-file')) === r.tep; })[0]; if (!m) return;   /* băng của câu này không có nút nào: để như cũ */
+    ev.stopImmediatePropagation(); ev.preventDefault();
+    ['data-a', 'data-b', 'data-cl-moc'].forEach(function (x) { m.setAttribute(x, n.getAttribute(x)); n.removeAttribute(x); });
+    var s1 = nho.closest('section.slide'); if (s1 && m.closest('section.slide') !== s1) s1.setAttribute('data-nghe-muon', '1');
+    m.click();
+  } catch (e) {} }, true);
+  W.__ngheDungCau = { khung: khung, cacDong: cacDong };
+})();
+
 /* ── khoi_lamwh.js ── */
 /* ==VA-LAMWH-08-12== Word Hunt trên TRANG DỰ PHÒNG lam-* chơi dạng game như trên lớp.
    Thầy 08/12 (ảnh điện thoại lam-a2-rw-c3l1): «phần extra này để học sinh chơi dạng game giống trên lớp tôi nghĩ tốt hơn. Hiện tại học sinh chạm vào
@@ -4735,7 +5407,10 @@
    → ô không gõ được, chạm chữ không điền. Khối này CHỈ nhận .whDoan KHÔNG nằm trong .dictSlide (trang hoc-* giữ bộ máy cũ, không đụng).
    Luật (như «ở nhà» của trang học + nhịp của lớp): bấm ▶ Bắt đầu → mỗi lần MỘT từ cần tìm + đoạn văn của nó, đếm ngược 10 giây (vòng 2: 15);
    chạm một chữ trong đoạn → chữ vào ô (một lần), tự sang từ kế; hết giờ → bỏ trống, sang từ kế. Hết lượt: hiện lại cả 5 dòng để em xem rồi bấm 📤 Nộp.
-   Không lộ đáp án (trang lam chấm + hiện đáp án khi nộp). Ghi ô bằng sự kiện 'input' (trang lam lưu nháp); KHÔNG bắn 'change' (lam tự cuộn sang câu kế). */
+   Không lộ đáp án (trang lam chấm + hiện đáp án khi nộp). Ghi ô bằng sự kiện 'input' (trang lam lưu nháp); KHÔNG bắn 'change' (lam tự cuộn sang câu kế).
+   ==VA-LAMWHSAI-25-12== (việc 10, gói 74) Em bấm «Làm lại câu sai» ở trang tiến bộ (?sai=…) thì từ đã đúng được điền sẵn và KHOÁ; bản cũ thấy một ô khoá là tưởng đã nộp
+   nên giấu luôn nút ▶ Bắt đầu: em không có cách nào làm lại từ sai (30 trang A2 Đọc Viết). Bấm «↺ Làm lại phần này» sau khi nộp cũng mất nút như vậy.
+   Nay «đã nộp» hỏi thẳng dấu daCham của phần; chỉ chơi những từ chưa khoá, từ đã đúng giữ nguyên. */
 (function (W, D) {
   if (W.__lamWh) return; W.__lamWh = 1;
   var GIAY = 10, GIAY2 = 15;
@@ -4774,21 +5449,24 @@
     var i = -1, han = 0, hen = 0, xong = false, moLuc = 0;
     function g(r) { return r.querySelector('input.gap'); }
     function doan(r) { return root.querySelector('.whDoan[data-qn="' + r.getAttribute('data-qn') + '"]'); }
-    function daNop() { return rows.some(function (r) { return g(r).disabled; }); }
+    var phan = root.closest('section.phan');
+    function daNop() { return phan ? phan.classList.contains('daCham') : rows.every(function (r) { return g(r).disabled; }); }   /* VA-LAMWHSAI: ô khoá ≠ đã nộp (câu đúng điền sẵn cũng khoá) */
+    function canLam() { return rows.filter(function (r) { return !g(r).disabled; }); }
     function datBao(t) { if (bao) bao.textContent = t; }
     function nghi() { if (hen) { clearInterval(hen); hen = 0; } }
     function ve() {
       rows.forEach(function (r, k) { var dang = !xong && k === i; r.classList.toggle('lwDang', dang); var d = doan(r); if (d) d.classList.toggle('lwDang', dang); });
       root.classList.toggle('lwXong', xong);
       if (cho) { cho.classList.toggle('lwCho', i < 0 && !xong); if (i < 0 && !xong) cho.textContent = '🔎 Bấm ▶ Bắt đầu: mỗi lần hiện 1 từ — chạm thật nhanh đúng từ ấy trong đoạn văn (' + gio + ' giây/từ).'; }
-      if (so) so.textContent = (i >= 0 && !xong) ? 'Từ ' + (i + 1) + '/' + rows.length : (xong ? 'Xong ' + rows.length + '/' + rows.length : 'Next: 1/' + rows.length);
+      var cl = canLam(), n = cl.length || rows.length;
+      if (so) so.textContent = (i >= 0 && !xong) ? 'Từ ' + (cl.indexOf(rows[i]) + 1 || i + 1) + '/' + n : (xong ? 'Xong ' + n + '/' + n : 'Next: 1/' + n);
       bat.style.display = daNop() ? 'none' : '';
       bat.textContent = xong ? '↺ Chơi lại' : (i < 0 ? '▶ Bắt đầu' : '⏭ Bỏ qua từ này');
       oDem.textContent = (i >= 0 && !xong) ? Math.max(0, Math.ceil((han - Date.now()) / 1000)) + 's' : '';
     }
     function sang() {
       nghi(); i++;
-      while (i < rows.length && g(rows[i]).value) i++;   /* nháp cũ đã có chữ → bỏ qua */
+      while (i < rows.length && g(rows[i]).value) i++;   /* nháp cũ đã có chữ, hoặc từ đã đúng điền sẵn → bỏ qua */
       if (i >= rows.length) { xong = true; datBao('🏁 Xong lượt — xem lại rồi kéo xuống bấm 📤 Nộp bài.'); ve(); return; }
       han = Date.now() + gio * 1000; moLuc = Date.now(); datBao(''); ve();
       var d = doan(rows[i]); if (d && d.scrollIntoView) { try { rows[i].scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (x) {} }
@@ -4800,7 +5478,7 @@
     }
     bat.addEventListener('click', function () {
       if (daNop()) return;
-      if (xong) { rows.forEach(function (r) { var o = g(r); if (o.value) { o.value = ''; dung(o); } }); [].forEach.call(root.querySelectorAll('.wh.lwChon'), function (w) { w.classList.remove('lwChon'); }); xong = false; i = -1; sang(); return; }
+      if (xong) { rows.forEach(function (r) { var o = g(r); if (o.value && !o.disabled) { o.value = ''; dung(o); } }); [].forEach.call(root.querySelectorAll('.wh.lwChon'), function (w) { w.classList.remove('lwChon'); }); xong = false; i = -1; sang(); return; }
       if (i < 0) { i = -1; sang(); return; }
       sang();   /* ⏭ bỏ qua từ đang chơi */
     });
@@ -4813,8 +5491,14 @@
       datBao('✋ Em chọn: ' + o.value + ' (⚡ ' + ((Date.now() - moLuc) / 1000).toFixed(1).replace('.', ',') + 's)');
       setTimeout(sang, 900);
     });
-    /* nộp xong (trang lam khoá ô) → hiện cả 5 dòng để xem đáp án */
-    var canh = setInterval(function () { if (!D.body.contains(root)) return clearInterval(canh); if (daNop() && !xong) { nghi(); xong = true; ve(); } }, 1000);
+    /* nộp xong → hiện cả 5 dòng để xem đáp án · bấm «↺ Làm lại phần này» → trả lại nút ↺ Chơi lại (VA-LAMWHSAI) · trang điền sẵn từ đã đúng SAU khi khối này gắn → vẽ lại số từ */
+    var cu = daNop(), so0 = canLam().length;
+    var canh = setInterval(function () {
+      if (!D.body.contains(root)) return clearInterval(canh);
+      var n = daNop(), c = canLam().length; if (n === cu && c === so0 && !(n && !xong)) return;
+      if (n || cu) { nghi(); xong = true; }
+      cu = n; so0 = c; ve();
+    }, 1000);
     if (rows.every(function (r) { return g(r).value; })) xong = true;
     ve();
   }
@@ -4824,7 +5508,7 @@
       var root = d.closest('.cham') || d.closest('section.phan'); if (root) gan(root);
     });
   }
-  W.__lamWhHam = { quet: quet, ban: 'VA-LAMWH-08-12' };
+  W.__lamWhHam = { quet: quet, ban: 'VA-LAMWHSAI-25-12' };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', quet); else quet();
   setTimeout(quet, 1500);   /* trang lam khôi phục nháp sau khi tải — quét lại cho chắc (gan() chỉ gắn một lần) */
 })(window, document);
@@ -4840,7 +5524,7 @@
   if (W.__dictNghia) return; W.__dictNghia = 1;
   var B = ["the", "of", "and", "to", "a", "in", "for", "on", "that", "by", "this", "with", "i", "you", "it", "not", "or", "be", "from", "at", "as", "your", "all", "have", "new", "more", "we", "will", "home", "can", "us", "about", "if", "page", "my", "search", "free", "but", "our", "one", "other", "do", "no", "information", "time", "they", "site", "he", "up", "may", "what", "which", "their", "news", "out", "use", "any", "there", "see", "only", "so", "his", "when", "contact", "here", "business", "who", "web", "also", "now", "help", "get", "view", "online", "first", "would", "how", "me", "some", "click", "its", "like", "service", "than", "find", "price", "date", "back", "top", "people", "list", "name", "just", "over", "state", "year", "day", "into", "email", "two", "health", "world", "next", "used", "go", "work", "last", "most", "music", "buy", "data", "make", "them", "should", "product", "system", "post", "her", "city", "add", "policy", "number", "such", "please", "available", "support", "message", "after", "best", "software", "then", "good", "video", "well", "where", "public", "high", "school", "through", "each", "she", "review", "order", "very", "privacy", "book", "company", "read", "group", "sex", "need", "many", "user", "set", "under", "general", "research", "university", "january", "mail", "full", "map", "program", "life", "know", "way", "management", "part", "could", "great", "united", "hotel", "real", "item", "international", "must", "store", "travel", "development", "report", "off", "member", "line", "before", "send", "right", "type", "because", "local", "office", "education", "national", "car", "design", "take", "internet", "address", "community", "within", "area", "want", "phone", "dvd", "subject", "between", "family", "long", "based", "code", "show", "even", "black", "check", "special", "website", "being", "much", "sign", "file", "link", "open", "today", "technology", "south", "case", "project", "same", "version", "section", "own", "found", "house", "related", "security", "both", "county", "photo", "game", "power", "while", "care", "network", "down", "computer", "three", "total", "place", "end", "following", "download", "him", "without", "per", "access", "think", "north", "current", "big", "media", "law", "control", "water", "history", "size", "art", "personal", "since", "including", "guide", "shop", "board", "location", "change", "white", "text", "small", "rate", "government", "during", "return", "shopping", "account", "level", "digital", "profile", "previous", "form", "love", "old", "main", "call", "image", "department", "title", "description", "insurance", "another", "why", "shall", "property", "class", "cd", "still", "money", "quality", "every", "content", "country", "private", "little", "visit", "save", "low", "reply", "customer", "december", "compare", "include", "college", "value", "article", "man", "card", "provide", "food", "source", "author", "different", "press", "learn", "sale", "around", "print", "course", "job", "process", "room", "stock", "training", "too", "credit", "point", "join", "science", "advanced", "west", "look", "left", "team", "estate", "box", "select", "week", "category", "note", "live", "large", "gallery", "table", "register", "however", "june", "october", "november", "market", "library", "really", "action", "start", "series", "model", "air", "industry", "plan", "human", "tv", "yes", "second", "hot", "cost", "movie", "march", "september", "better", "say", "july", "medical", "test", "friend", "come", "study", "application", "staff", "feedback", "again", "play", "april", "never", "complete", "street", "topic", "comment", "financial", "working", "against", "standard", "tax", "person", "below", "mobile", "less", "blog", "party", "payment", "equipment", "student", "let", "legal", "above", "recent", "park", "side", "act", "problem", "red", "give", "memory", "performance", "social", "august", "quote", "language", "story", "sell", "experience", "create", "key", "body", "young", "important", "field", "few", "east", "paper", "single", "age", "club", "example", "additional", "latest", "something", "road", "gift", "question", "night", "hard", "pay", "four", "status", "issue", "range", "building", "court", "february", "always", "result", "light", "write", "war", "offer", "blue", "easy", "event", "release", "analysis", "request", "picture", "possible", "might", "professional", "yet", "month", "major", "star", "future", "space", "committee", "hand", "sun", "meeting", "become", "interest", "child", "keep", "enter", "share", "similar", "garden", "million", "reference", "baby", "learning", "energy", "run", "delivery", "net", "popular", "term", "film", "put", "journal", "try", "welcome", "central", "president", "notice", "god", "original", "head", "radio", "until", "cell", "self", "council", "away", "track", "discussion", "once", "entertainment", "agreement", "least", "society", "safety", "sure", "trade", "edition", "marketing", "tell", "further", "association", "able", "fun", "already", "green", "close", "common", "drive", "specific", "several", "gold", "living", "collection", "short", "lot", "ask", "display", "limited", "means", "director", "daily", "beach", "past", "natural", "whether", "due", "five", "upon", "period", "planning", "official", "weather", "land", "average", "technical", "window", "region", "island", "record", "direct", "conference", "environment", "district", "style", "front", "statement", "update", "ever", "early", "sound", "resource", "present", "either", "ago", "document", "word", "material", "bill", "written", "talk", "final", "adult", "thing", "centre", "via", "cheap", "finance", "true", "else", "mark", "third", "rock", "reading", "bad", "individual", "plus", "cover", "usually", "edit", "together", "fast", "function", "fact", "unit", "global", "meet", "far", "economic", "player", "often", "submit", "amount", "watch", "included", "feel", "though", "bank", "risk", "thanks", "everything", "various", "production", "commercial", "weight", "town", "heart", "advertising", "choose", "treatment", "knowledge", "magazine", "error", "camera", "girl", "currently", "construction", "clear", "golf", "receive", "chapter", "protection", "loan", "wide", "beauty", "manager", "position", "sort", "half", "step", "engineering", "simple", "quick", "none", "friday", "lake", "whole", "annual", "later", "basic", "corporate", "church", "method", "purchase", "active", "response", "practice", "figure", "fire", "holiday", "chat", "enough", "along", "among", "death", "writing", "speed", "loss", "face", "brand", "discount", "remember", "oil", "bit", "yellow", "political", "increase", "advertise", "base", "near", "environmental", "thought", "stuff", "oh", "entry", "stay", "nature", "summary", "turn", "mean", "growth", "agency", "king", "monday", "activity", "copy", "although", "drug", "western", "income", "force", "cash", "employment", "overall", "river", "commission", "ad", "package", "engine", "port", "album", "regional", "stop", "administration", "bar", "institute", "double", "dog", "build", "screen", "exchange", "soon", "electronic", "continue", "across", "season", "apply", "someone", "anything", "printer", "condition", "effective", "believe", "organization", "effect", "mind", "sunday", "selection", "lost", "tour", "menu", "volume", "cross", "anyone", "hope", "silver", "wish", "inside", "solution", "role", "rather", "addition", "supply", "nothing", "certain", "executive", "running", "lower", "necessary", "union", "according", "clothing", "particular", "fine", "hour", "gas", "six", "bush", "advice", "career", "military", "decision", "leave", "huge", "woman", "kind", "middle", "move", "cable", "division", "tuesday", "object", "appropriate", "machine", "length", "actually", "nice", "score", "client", "ok", "capital", "follow", "sample", "investment", "saturday", "culture", "band", "flash", "lead", "choice", "thursday", "consumer", "hi", "airport", "foreign", "artist", "outside", "furniture", "channel", "letter", "wednesday", "structure", "fund", "summer", "allow", "degree", "contract", "button", "male", "matter", "custom", "almost", "located", "multiple", "distribution", "editor", "industrial", "cause", "potential", "song", "focus", "late", "fall", "idea", "female", "responsible", "win", "associated", "primary", "cancer", "reason", "tool", "spring", "answer", "voice", "friendly", "schedule", "communication", "purpose", "feature", "bed", "police", "everyone", "independent", "approach", "brown", "physical", "hill", "medicine", "deal", "hold", "glass", "happy", "thank", "safe", "unique", "survey", "telephone", "sport", "ready", "feed", "animal", "population", "regular", "secure", "therefore", "simply", "evidence", "station", "round", "understand", "option", "master", "valley", "recently", "probably", "sea", "blood", "cut", "worldwide", "improve", "connection", "hall", "earth", "impact", "transfer", "introduction", "kitchen", "strong", "wedding", "hospital", "ground", "ship", "accommodation", "disease", "excellent", "perfect", "hair", "opportunity", "classic", "basis", "command", "express", "award", "distance", "tree", "assessment", "ensure", "thus", "wall", "involved", "extra", "especially", "budget", "success", "maximum", "operation", "quite", "boy", "beautiful", "warning", "wine", "horse", "vote", "forward", "significant", "owner", "useful", "directly", "son", "rule", "housing", "bring", "mother", "authority", "traffic", "programme", "strategy", "agent", "bin", "modern", "senior", "teaching", "door", "grand", "trial", "charge", "instead", "cool", "normal", "entire", "educational", "leading", "metal", "positive", "fitness", "opinion", "football", "likely", "develop", "alternative", "responsibility"], BX = {}, B2 = {};
   var TH = {"A1": ["able to", "above", "absent", "access", "accident", "act", "active", "activities", "actually", "ads", "adult", "adults", "adventure", "advertisement", "affect", "afraid", "again and again", "ago", "agree", "air", "airport", "alike", "alone", "amount", "angry", "apartment", "apartment building", "appearance", "apply", "are located", "area", "at a time", "at least", "athletic", "attitude", "auburn", "author", "average", "avoid", "awful", "back at", "back up", "backpack", "bank", "bathroom", "beach", "beautiful", "become", "bedding", "bedroom", "bedtime", "begin", "believe", "below", "beside", "best", "better", "billions", "bit", "bitter", "body", "body part", "bored", "born", "boss", "box", "brain", "branch", "build", "bulletin board", "bus stop", "busy", "button", "by yourself", "calendar", "calorie", "camera", "campus", "cancel", "card", "career", "ceiling", "change", "chased", "cheap", "childhood", "choose", "circle", "classmate", "click", "clock", "coffee shop", "college", "color", "comfortable", "communication", "companies", "compared to", "compete", "computer", "concentrate", "confident", "connects", "consumer", "continue", "cook", "cool", "copy", "cord", "correct", "course", "cover", "creamy", "created", "criminals", "crunchy", "culture", "current", "cut", "cute", "daily", "dairy", "dangerous", "dark", "data", "decision", "delete", "departure", "deserts", "design", "details", "diagram", "dictionary", "different", "difficult", "dirty", "discuss", "dishes", "dormitory", "drawer", "drawing", "drop-down menu", "each other", "early", "easily", "easy to use", "electricity", "empty", "end", "energy", "enough", "enter", "environment", "especially", "evaluate", "exam", "example", "excellent", "exciting", "exercise", "expensive", "experience", "explain", "extra", "face-to-face", "fail", "fall asleep", "familiar", "famous", "far", "fear", "fees", "female", "finally", "finish", "fit", "fix", "flavor", "flight", "floor", "focus", "focus on", "follow", "foreign", "forget", "free", "fresh air", "fried", "front", "fruit", "fun", "fur", "furniture", "genetics", "get along", "get up", "glass", "go out", "go over", "go through", "go to bed", "goal", "good luck", "good-looking", "grandchildren", "grandparents", "great", "green spaces", "grilled", "grow", "grow up", "guess", "guide", "gym", "habit", "hack", "half", "handout", "handsome", "hang out", "hardworking", "hate", "healthy", "heavy", "height", "helpful", "history", "hobby", "hole", "homework", "honest", "hope", "hospital", "host", "hot", "human", "i see your point", "immediately", "in a hurry", "in all", "in fact", "in person", "in total", "in your head", "increase", "instead", "instructions", "instructor", "interesting", "interests", "international", "internship", "interview", "is made up of", "island", "it depends", "joke", "jungle", "junk food", "kilometers", "kitchen", "label", "land", "language", "laptop", "laugh", "lazy", "learning style", "lecture", "let", "library", "like", "list", "live on", "living space", "local", "lock", "log in", "look for", "looks like", "loud", "love", "lunch", "make eye contact", "meal", "mean", "medicine", "message", "messy", "metal", "million", "mind map", "miss the bus", "mistake", "modern", "month", "most", "move", "mustache", "nap", "natural light", "naturally", "nature", "nearly", "necessary", "need", "noise", "noodles", "noon", "normal", "normally", "notification", "noun", "nuts", "o'clock", "objects", "oceans", "office", "on sale", "on time", "on top of", "online", "opinion", "options", "organize", "out loud", "outside", "own", "owner", "pair", "party", "password", "pay", "percent", "perfect", "personal", "personality", "piano", "pick up", "picture", "pillow", "plan", "planets", "plants", "plastic", "pleased", "podcast", "police officer", "possible", "post office", "pour", "practice", "prefer", "prepare", "pretty", "price", "print", "probably", "problem", "products", "psychology", "put", "quarter", "quiet", "quite", "ran away", "ready", "real", "real life", "realize", "reason", "relationship", "relative", "relax", "rely on", "remember", "remind", "reply", "represent", "research", "rest", "reviews", "reward", "rice", "robot", "role", "roof", "roommate", "round", "rule", "sand", "save money", "save time", "schedule", "scientists", "score", "screen", "seafood", "serious", "service", "set up", "settings", "several", "shape", "shop", "shower", "shy", "sick", "side", "sides", "sign in", "sign out", "sign up", "similar", "simple", "sister", "situation", "size", "skills", "skip", "slowly", "smile", "snakes", "sneakers", "soap", "social", "solar panel", "soon", "sound", "space", "speaker", "special", "spend", "spicy", "sports", "square", "staff", "stay", "stay away from", "stay up", "steal", "steamed", "steps", "strange", "stranger", "stress", "stressed", "strong", "student housing", "successful", "suddenly", "suggest", "summer job", "surrounds", "sweet", "swimming pool", "swipe", "syllabus", "tablet", "take a break", "take notes", "taste", "technology", "terrible", "textbook", "the middle of", "thin", "thousand", "timekeeper", "timeline", "tiring", "to the left of", "to the right of", "too bad", "topic", "tourists", "train station", "training", "trait", "trillion", "trip", "trouble", "try", "turn off", "turn right", "type", "unhealthy", "university", "useful", "useless", "users", "vacation", "volleyball", "wait", "wake up", "warm", "wash", "waste", "watch", "waves", "way", "wear", "weather", "website", "weekday", "weekend", "while", "whisper", "whole", "wide", "wonderful", "wood", "workers", "works", "workshop", "worldwide", "worry", "young"], "A2": ["ability", "abroad", "academic misconduct", "accept", "account", "achievement", "across", "act out", "activity", "advantage", "advice", "agriculture", "airflow", "allergic", "allows", "announce", "antibiotic", "apologize", "app", "appear", "appointment", "approach road", "architect", "arrive", "artificial", "as long as", "assignment", "at first", "at first sight", "athlete", "attacked", "attractive", "audience", "balance", "bamboo", "base", "basic", "battery", "bay", "behavior", "belief", "bill", "bio-based materials", "biotechnology", "boring", "borrow", "break", "break down", "breathtaking", "bridegroom", "bright", "budget", "bugs", "business", "by myself", "cable car", "cafeteria", "calorie", "capacity", "carbon emissions", "care", "careful", "cargo", "carry cash", "carry coins", "cash", "cash on delivery", "cashier", "cashless", "cast", "castle", "century", "ceremony", "change", "character", "charge", "charity", "cheap", "check out", "chemicals", "circular", "citizens", "clear", "clearly", "climate", "climate change", "clinic", "close", "coast", "collar", "collect", "comments", "committee", "common", "communities", "community", "compare", "competition", "complaint", "complete", "concert", "concrete", "condition", "conditions", "control", "convenience", "convenient", "cost", "cousin", "create", "credit card", "crime", "criticize", "crop rotation", "crop yield", "crossing", "crowded", "crown", "cultural", "curtain", "custom", "customer", "cycle of poverty", "dairy farm", "damage", "deadly", "debatable", "decade", "deliver", "delivery", "demand", "depend on", "dependence", "designing", "destroy", "destroyed", "device", "diameter", "diet", "differences", "digital", "disagree", "disappeared", "discount", "discover", "display", "diverse", "documentary", "donate", "drought", "drum", "due date", "earthquake", "eastern", "ecologically", "economically", "economy", "educate", "effect", "efficiency", "efficient", "electronic", "emperor", "employ", "employees", "encyclopedia", "enemy", "engineer", "english channel", "enormous", "enough", "environmentally aware", "environmentally friendly", "event", "exactly", "exchange", "expand", "expensive", "expert", "explanation", "factory", "fall", "fall → fell", "fan", "farmer", "farming", "farmland", "fashion", "fast-growing", "favorite", "feature", "fee", "feedback", "fertilizer", "festival", "fields", "fill up", "filler", "financial", "fireworks", "fisherman", "fitness", "flashlight", "fog", "font", "foundation", "freeze", "fresh", "frighten", "funny", "gather", "genie", "get away", "giant", "give away", "global warming", "go ahead", "government", "grab something to eat", "grain", "greenhouse", "ground", "groundwater", "guest speaker", "handwriting", "harbour", "harmful", "heat", "herd", "hero", "high-speed", "hire", "honour", "humid", "illness", "improve", "impulse buy", "in season", "in the future", "in-app purchase", "include", "indoors", "industrial", "industrial process", "influence", "ingredients", "insects", "inspire", "install", "institution", "insulated", "integrate", "intonation", "invent", "investor", "involved", "issue", "item", "jewelry", "join", "judge", "keep track of your spending", "kill", "kiosk", "knowledge", "labor", "lamp", "landmark", "lane", "last", "lead", "lesson", "lettuce", "level", "librarian", "listener", "look forward to", "lose", "machines", "magic", "make sense", "mall", "man-made", "match", "material", "medal", "member", "method", "mic", "midway", "mind", "mining", "mist", "mobile device", "monster", "monthly", "moral", "movie theater", "myth", "narrative", "narrow", "natural", "natural resources", "nervous", "net", "nutrient", "nutrition", "observation deck", "occupation", "often", "one-time password", "one-time password (otp)", "online game", "online games", "open sea", "operated", "order", "organic", "organization", "owe", "owner", "paint", "papaya", "participate", "password", "path", "pay attention to", "pay by phone", "payment", "peers", "percentage", "performance", "performer", "permaculture", "permission", "pesticide", "pesticides", "pile", "pitch", "plagiarism", "pleasant", "policy", "polite", "pollution", "pond", "post", "predator", "predict", "preference", "presentation", "produce", "project", "promise", "pronunciation", "protect", "proud", "provide", "pump", "puppet", "purchase", "puzzle", "quality of life", "quick", "quote", "rail", "raise", "receipt", "receive", "recommendation", "record", "recycle", "reduce", "reflect", "refund", "release", "reliable", "religious", "remove", "rename", "renewable", "renewable energy", "rent", "repair", "report", "researcher", "researchers", "resort", "respect", "respond", "responsible", "restaurant chain", "result", "retractable", "return", "reuse", "revise", "ribbon", "ride", "rise", "risk", "routine", "row", "rude", "run", "run on", "rural", "safe", "sail", "salesperson", "salty", "sample", "save", "scan", "scan a code", "scared", "scary", "searched for", "season", "security", "seed", "seller", "semester", "separated", "series", "shade", "shadow", "share", "shell", "shelves", "ship", "shipping fee", "shop online", "shopping mall", "sidewalk", "sky bridge", "skyline", "skyscrapers", "slideshow", "small talk", "smart", "smell", "snack", "social media", "soil", "soil erosion", "solar", "solar energy", "solution", "solve", "span", "spectator", "spelling", "spend", "spending", "spire", "stadium", "star", "statue", "steel", "stick", "street vendor", "strict", "success", "suddenly", "suggestion", "supermarket", "support", "survey", "survive", "sustainable", "sway", "take part", "take turns", "talent", "telecom", "temperature", "text", "the environment", "the poor", "theme", "tile", "time management", "tip", "to sum up", "total", "track spending", "tractor", "traditional", "traffic jam", "transaction limit", "traveler", "treasure", "trends", "trick", "trick (play a trick on)", "tropical", "trustworthy", "truth", "try clothes on", "tunnel", "twin towers", "typhoon", "typical", "unstaffed", "unusual", "upset", "valley", "valuable", "variety", "vegetable", "vending machine", "vertical", "video", "view", "village", "virus", "visitor", "visual", "warranty", "water supply", "wealthy", "wearable", "wedding", "weed", "weight", "wheat", "widen", "wolf", "wooden", "wrong"], "B1": ["accurate", "achieve", "agree on", "alert", "alternative", "animated", "arrange", "ash", "available", "avalanche", "be covered in", "be famous for", "be good at", "be in danger of", "be known as", "be made from", "be used for", "belong to", "block", "body clock", "book a tour", "breed", "bury", "cage", "camouflage", "candle", "captivity", "care about", "claim", "clue", "coach", "coastline", "collide", "commit", "communicate with", "compromise", "conclusion", "conservation", "continent", "copper", "crow", "crust", "curious", "curse", "cut down on", "cyclist", "darkness", "date back to", "deadline", "deal with", "deep sleep", "definition", "density", "detect", "determined", "die out", "dig up", "dream", "drift", "emergency kit", "enclosure", "endangered", "entertainment", "equipment", "erosion", "erupt", "escape", "estimate", "evacuate", "evidence", "exhibition", "extinct", "eyewitness", "fake", "fiction", "filament", "find food", "find out", "finish line", "fit together", "float", "flood", "fluent", "fold", "forecast", "form", "forum", "fossil", "fragile", "fully booked", "genuine", "get ready for", "get used to", "give off", "give up", "go with", "gravity", "habitat", "hatchling", "headline", "heavy for its size", "hollow", "home country", "hook", "imaginary", "in my experience", "individual", "intelligent", "interpret", "jar", "journal", "keep a routine", "keep going", "keeper", "lack of sleep", "lantern", "lava", "layer", "lean forward", "learn from", "legend", "lend", "lid", "lifespan", "lightbulb", "limited", "look up", "loose", "map key", "mass", "measure", "melt", "memorise", "memory", "mimic", "misleading", "motivation", "mountain range", "nerve ending", "observe", "ocean floor", "octopus", "offensive", "optional", "ordinary", "original", "patient", "pebble", "per second", "perform", "personal information", "pharaoh", "planet", "plate", "poacher", "point of view", "port", "pottery", "preserve", "privacy", "progress", "prove", "public", "pull", "push up", "raise money for", "ranger", "reach", "rebuild", "recognise", "recommend", "rediscover", "register", "regular", "retell", "reveal", "review", "risky", "robber", "royal", "ruins", "rumble", "rumour", "sanctuary", "sand dune", "scam", "scientist", "screenshot", "seal", "sender", "sense", "session", "set a goal", "set off", "shake", "shelter", "sink", "sleepy", "slide", "slope", "slow down", "snowfall", "soldier", "solid", "solve a problem", "sort out", "source", "species", "speed up", "sponsor", "stage", "staircase", "stare", "starting line", "stay the same", "stay up late", "store", "strengthen", "struggle", "suitable for", "summary", "surface", "switch", "symbol", "take part in", "take up space", "teenager", "texture", "theory", "thief", "throw away", "timetable", "top speed", "trade", "transform", "translator", "trigger", "trunk", "tube", "turn into", "twig", "unit", "universe", "unkind", "use tools", "verify", "vibration", "viral", "volcano", "volunteer", "waterproof", "welfare", "whistle", "wire", "wooden horse", "world heritage site", "yawn"]};   /* ==VA-DICTNGHIA2-09-12== từ trên THẺ của CHÍNH khoá trang này (A1/A2/B1) — chép từ tu-vung-a1/tq/b1.json ngày 09/12 (đổi thẻ nhiều thì chép lại) */
-  var KH = (function () { var m = String((D.body && D.body.getAttribute('data-lesson')) || '').match(/^(A1|A2|B1)/); return m ? m[1] : ''; })(), THX = {};
+  var KH = (function () { var m = String((D.body && D.body.getAttribute('data-lesson')) || '').match(/^(A1|A2|B1|B2)/); return m ? m[1] : ''; })(), THX = {};
   (TH[KH] || []).forEach(function (w) { THX[w] = 1; });
   B.forEach(function (w, i) { BX[w] = 1; if (i < 200) B2[w] = 1; });
   function tt() { return W.__traTu && typeof W.__traTu === 'object' ? W.__traTu : null; }
@@ -5044,7 +5728,25 @@
       ghi(s17, 'At home: there is no Top 3. Check your wrong answers.', 'Ở nhà không có bảng Top 3 — sau khi nộp bài, bấm 📋 Phiếu tổng kết để xem lại câu sai.'); }
     return true;
   }
+  /* ==VA-GIANHA2-24-12== (#361 ①) Dòng tiếng Việt `.vi` nay ẩn trên trang em, nên link mở game nằm trong đó là em không thấy chỗ bấm.
+     Đưa link lên dòng tiếng Anh thành một nút; «Your correct answers» và slide cuối chỉ em bấm 📋 (ở nhà không có thầy đọc kết quả).
+     Chạy sau khi các dòng 🏠 đã có, cho cả GIA05 (bài ấy có khối riêng VA-GIA05NHA). Chỉ ?nha=1. */
+  function gon() {
+    var b = bai(); if (!b) return false; if (!/^GIA\d\d/.test(b)) return true;
+    var s10 = sl('⚡ Chia nhanh 20 từ'), s14 = sl('✅ Wrap-up'), s17 = sl('👑 Lesson champion');
+    var g17 = s17 && s17.querySelector('.g5nhaGhi .sub'); if (!g17) return false;
+    var l = s10 && s10.querySelector('.g5nhaGhi .vi a');
+    if (l) { var u = l.closest('.g5nhaGhi').querySelector('.sub'); u.textContent = '🏠 At home: play the game here.'; l.textContent = '▶ Play the game';
+      l.style.cssText = 'display:block;width:max-content;max-width:100%;box-sizing:border-box;margin:1rem auto .2rem;padding:1.4rem 2.6rem;border-radius:12px;background:#f8c95c;color:#10202f;font-weight:800;font-size:1.8rem;text-decoration:none'; u.appendChild(l); }
+    if (s14) [].forEach.call(s14.querySelectorAll('b'), function (x) { if (!/^\?\? \/ \d+$/.test(x.textContent.trim())) return; x.textContent = 'tap 📋 to see them';
+      var k = x.nextSibling; if (k && k.nodeType === 3 && /your teacher reads the results on screen/.test(k.nodeValue)) k.nodeValue = k.nodeValue.replace(/\s*[—–-]\s*your teacher reads the results on screen/, ''); });
+    g17.textContent = '🏠 At home: tap 📋 to check your wrong answers.';
+    var h = s17.querySelector('h2'), q = s17.querySelector('.kick'); if (h && /^Xem lại bài/.test(h.textContent)) h.textContent = 'Check your work 🔁';
+    if (q && /Hết buổi/i.test(q.textContent)) q.lastChild.nodeType === 3 ? q.lastChild.nodeValue = 'End of lesson' : 0;
+    return true;
+  }
   var n = 0, t = setInterval(function () { if (lam() || ++n > 60) clearInterval(t); }, 250);
+  var n2 = 0, t2 = setInterval(function () { if (gon() || ++n2 > 80) clearInterval(t2); }, 250);
 })();
 
 /* ── khoi_kdchat.js ── */
@@ -5229,9 +5931,20 @@
     })();
   }, true);
   /* ② hộp 🖍 ↶ 🧽 không đè thanh nghe */
-  var SEL = 'html body:has(#page section.slide.on.lws) #vaButHop' + (thuDoc ? ', html body:has(#page section.slide.on.rws) #vaButHop' : '');
+  var SEL = 'html body:has(#page section.slide.on.lws) #vaButHop';   /* bài NGHE: giữ dọc sát mép phải (thầy 21/12 «bài nghe để nguyên») */
   var CSS = '@media (max-width:767px){ ' + SEL + '{ top:auto !important; bottom:calc(150px + env(safe-area-inset-bottom)) !important;'
           + ' left:auto !important; right:6px !important; transform:none !important; flex-direction:column !important; } }';
+  /* ==VA-BUTDOCTREN-21-12== thầy 21/12 (ảnh điện thoại A2 RW Ch1 L3 slide 8): bài ĐỌC — hộp dọc mép phải che chữ câu hỏi → «cho lên hàng trên cho khỏi che chữ»:
+     điện thoại + slide đọc (.rws): hộp NGANG ở dải trên cùng, sát phải (chỗ trống bên phải chip lớp).
+     ==VA-NHANGHE-23-12== slide NGHE mang cả hai lớp «rws lws», luật này đứng sau nên thắng luôn ở đó → từ 21/12 hộp lại đè thanh nghe. Nay «.rws:not(.lws)».
+     Màn rộng (máy tính, điện thoại xoay ngang) hộp vẫn ở góc trên phải → thanh kéo của thanh nghe chừa chỗ, không chui xuống dưới hộp. */
+  if (thuDoc) CSS += ' @media (max-width:767px){ html body:has(#page section.slide.on.rws:not(.lws)) #vaButHop{ top:calc(8px + env(safe-area-inset-top)) !important; bottom:auto !important;'
+          + ' left:auto !important; right:8px !important; transform:none !important; flex-direction:row !important; } }';
+  CSS += ' @media (min-width:768px){ html body.student.vaButCo:has(#page section.slide.on.lws) #abar .ab1{ padding-right:154px !important; } }';
+  /* ==VA-KHUNGDOCTRONG-24-12== trên lớp: chip tên lớp / thanh nghe đã đứng trên, khung bài đọc và lời thoại khỏi chừa thêm 52 px cho lỗ camera (ở nhà đã hạ từ VA-HSDOT1); toàn màn thì vẫn chừa */
+  CSS += ' html:not(.hsONha) body.student:not(.coFSn) #page .slide.rws{ --capTop:8px !important; }';
+  /* hàng ⏹ Stop · 🐢 Slow · 📜 Transcript luôn ẩn trên trang em (thanh trên cùng đã có) → ẩn luôn cái khung rỗng của nó: 227 slide nghe ở 100 trang */
+  CSS += ' html body.student #page .lws-player:not(:has(> :not(.aud.sec))){ display:none !important; }';
   var st = D.createElement('style'); st.id = 'sayVangCss'; st.textContent = CSS;
   function gan(){ if (!st.isConnected) (D.head || D.documentElement).appendChild(st); }
   gan(); setInterval(gan, 1500);   /* bundler thay cả <html> → gắn lại */
@@ -5320,3 +6033,1114 @@
   if (W.visualViewport) W.visualViewport.addEventListener('resize', function(){ var a = D.activeElement; if (a && a.closest && a.closest('.dictRow')) lich(); });
   W.__dictCuonThu = { che: che, chinh: chinh };
 })();
+
+/* ── khoi_pollchu.js ── */
+/* ==VA-POLLCHU-22-12== Poll 5 sao cuối bài, TRANG EM trên điện thoại (≤700px): chữ 9–11px → 14–17px (đo A2 RW Ch1 L4 22/12: lời giải thích 10,3 · nghĩa sao 10,7 · số 9,1px
+   dù nửa màn trống). Thầy duyệt ảnh trước/sau 22/12, áp A1 · A2 · B1. Gồm cả ô lý do hiện ra sau khi chọn sao. Màn rộng giữ nguyên. Chỉ CSS.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_pollchu.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D) {
+  var S = 'html body #page section.slide [data-poll]:has(.saoHang) ', id = 'VA-POLLCHU-22-12';
+  var css = '@media (max-width:700px){'
+    + S + '.saoBao,' + S + '.saoBao + div:not(.saoHang){font-size:15px!important}'
+    + S + '.pollBtn.saoBtn{font-size:26px!important;min-height:58px!important;height:auto!important;line-height:1.05!important}'
+    + S + '.pollBtn.saoBtn small{font-size:16px!important;line-height:1.2!important}'
+    + S + '[data-poll-nop]{font-size:17px!important}'
+    + S + '[data-poll-kq]{font-size:15px!important}'
+    + S + '[data-lydo-tieu]{font-size:16px!important}'
+    + S + '[data-lydo-bo]{font-size:14px!important}'
+    + S + '.lyChip{font-size:15px!important}'
+    + S + 'textarea.lyGo{font-size:16px!important}}';
+  function ganLai() {   /* bundler thay <html> sau khi file chung chạy → gắn lại nếu mất */
+    if (D.getElementById(id)) return;
+    var st = D.createElement('style'); st.id = id; st.textContent = css; (D.head || D.documentElement).appendChild(st);
+  }
+  ganLai(); setInterval(ganLai, 1000);
+})(document);
+
+/* ── khoi_bieudodu.js ── */
+/* ==VA-BIEUDOCHUNG-22-12== TRANG EM: biểu đồ · bản đồ · sơ đồ · dòng thời gian hiện ĐỦ ảnh. Luật chung của trang ép ảnh trong slide thành dải thấp rồi cắt trên dưới
+   (object-fit:cover) → đo 22/12 màn rộng: bản đồ A2 RW Ch6 L3 mất 67%, Ch5 L3 62%, Ch7 L3 60%, story map LS Ch3 L2 47%, bản đồ Ch8 L1 37%. Ảnh minh hoạ thì vẫn như cũ.
+   Chỉ nhận theo alt (đầu câu «Map», «Bar chart»…) để không dính «a map on the wall». Thầy duyệt 22/12. Chỉ CSS.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_bieudodu.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D) {
+  var P = 'html body.student #page section.slide img', id = 'VA-BIEUDOCHUNG-22-12';
+  var A = ['[alt^="Map"]', '[alt^="A map"]', '[alt^="A world map"]', '[alt^="World map"]', '[alt*="pie chart"]', '[alt^="Bar chart"]', '[alt^="Bar graph"]', '[alt^="A bar chart"]',
+    '[alt^="Line graph"]', '[alt^="A line graph"]', '[alt^="Chart"]', '[alt^="Graph"]', '[alt^="Timeline"]', '[alt^="A timeline"]', '[alt*="diagram"]', '[alt^="Diagram"]', '[alt*="story map"]', '[alt^="A mind map"]'];
+  var S = A.map(function (a) { return P + a + a + a; }).join(',');   /* lặp để thắng luật id + lớp của trang */
+  var css = S + '{object-fit:contain!important}@media (min-width:701px){' + S + '{max-height:62vh!important}}';
+  function ganLai() { if (D.getElementById(id)) return; var st = D.createElement('style'); st.id = id; st.textContent = css; (D.head || D.documentElement).appendChild(st); }
+  ganLai(); setInterval(ganLai, 1000);
+})(document);
+
+/* ── khoi_phongto.js ── */
+/* ==VA-PHONGTO-23-12== ==VA-PHONGTO2-23-12== TRANG EM: chạm vào biểu đồ / ảnh có [data-phongto] → hiện kín màn, ĐỦ CẢ ẢNH; hai ngón phóng to thu nhỏ, một ngón kéo khi đã phóng.
+   Thầy 23/12: «chưa cho phép học sinh zoom ảnh nên chữ trong ảnh khá nhỏ», rồi xem trên điện thoại: «bỏ chữ phóng to nhé. Bấm vào ảnh là tự phóng to ở chế độ toàn màn hình.
+   Học sinh dùng 2 ngón có thể zoom ra. Còn không thì vẫn hiện đủ cả ảnh nhé.» → bỏ nút «🔍 Phóng to», bỏ nút − ＋, mở ra vừa khít màn (như xem ảnh trong Zalo).
+   Thầy thêm: «Có thể tự chuyển ngang khi xoay ngang điện thoại nữa càng tốt» → máy bật tự xoay: màn ngang thì ảnh vừa lại theo màn ngang. Máy KHOÁ xoay (Android): cảm biến thấy
+   máy nằm ngang thì tự xoay ảnh 90°, dựng máy dậy thì về như cũ (iPhone khoá xoay phải xin quyền cảm biến nên bỏ, mở khoá xoay là được).
+   Đóng: ✕ · chạm nền tối · phím Esc · nút Quay lại của điện thoại (không rời bài). Chạm đúp: phóng 2,5 lần / về vừa màn. Máy tính: lăn chuột để phóng, kéo chuột để dời.
+   Đổi slide (em bấm ‹ › hay «theo thầy») thì khung tự đóng. CHỈ chạy ở phần tử có [data-phongto]; trang không có thì khối này không làm gì.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_phongto.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D, W) {
+  if (W.__phongTo) return;
+  var id = 'VA-PHONGTO-23-12', hop = null, goc = null, noi = null, tile = 1.5, rong = 0, s = 1, x = 0, y = 0, nhip = 0, MAX = 6, quay = 0, choQ = 0;
+  var css = '[data-phongto]{cursor:zoom-in;touch-action:manipulation}@supports (-webkit-touch-callout:none){[data-phongto]{cursor:pointer}}' +   /* ==VA-IPHONECHAM-24-12== iPhone chỉ bắn click ở chỗ có cursor:pointer (người nghe nằm ở document) */
+    '#ptHop{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483640;background:#050d18;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}' +
+    '#ptAnh{flex:none;transform-origin:50% 50%;cursor:zoom-in}' +
+    '#ptAnh>*{display:block!important;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;margin:0!important;box-sizing:border-box;pointer-events:none;-webkit-user-drag:none}' +
+    '#ptDong{position:absolute;right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font:700 20px/1 system-ui,sans-serif;cursor:pointer;z-index:2}';
+  function ganLai() { if (D.getElementById(id)) return; var st = D.createElement('style'); st.id = id; st.textContent = css; (D.head || D.documentElement).appendChild(st); }
+  function ve() { if (noi) noi.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + quay + 'deg) scale(' + s + ')'; }
+  function kep() {   /* thu về 1 thì ảnh về giữa; phóng to thì không kéo ảnh ra khỏi màn */
+    s = Math.max(1, Math.min(MAX, s)); var ng = quay ? rong / tile : rong, ca = quay ? rong : rong / tile, mx = Math.max(0, (ng * s - W.innerWidth) / 2 + 16), my = Math.max(0, (ca * s - W.innerHeight) / 2 + 16);
+    if (s <= 1.01) { s = 1; x = y = 0; } else { x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); }
+  }
+  function vua() { if (!noi) return; var a = W.innerWidth - 12, b = W.innerHeight - 12; if (a > b) quay = 0; if (quay) { var t = a; a = b; b = t; } rong = Math.max(120, Math.min(a, b * tile)); noi.style.width = Math.round(rong) + 'px'; kep(); ve(); }   /* vừa khít màn, đủ cả ảnh — xoay máy cũng tính lại */
+  function phongTai(s1, px, py) {   /* phóng quanh điểm (px,py) trên màn */
+    s1 = Math.max(1, Math.min(MAX, s1)); var cx = px - W.innerWidth / 2, cy = py - W.innerHeight / 2; x = cx - (cx - x) * s1 / s; y = cy - (cy - y) * s1 / s; s = s1; kep(); ve();
+  }
+  /* máy khoá xoay: trọng lực nằm theo cạnh nào của máy (x = cạnh ngang, y = cạnh dọc) */
+  function camBien(e) {
+    var g = e.accelerationIncludingGravity; if (!hop || !g || g.x == null || g.y == null || W.innerWidth > W.innerHeight || tile < 1.15) return;
+    var m = Math.abs(g.x) > 6.5 && Math.abs(g.y) < 4.5 ? (g.x > 0 ? 90 : -90) : Math.abs(g.y) > 6.5 && Math.abs(g.x) < 4 ? 0 : quay;
+    if (m === quay) { clearTimeout(choQ); choQ = 0; return; } if (choQ) return;
+    choQ = setTimeout(function () { choQ = 0; if (!hop || W.innerWidth > W.innerHeight) return; quay = m; s = 1; x = y = 0; noi.style.transition = 'transform .25s'; vua(); setTimeout(function () { if (noi) noi.style.transition = ''; }, 300); }, 450);   /* chờ 0,45 giây: máy bật tự xoay thì màn đã tự ngang, khỏi xoay hai lần */
+  }
+  var IOS = /iP(hone|ad|od)/.test(W.navigator.userAgent) || (/Macintosh/.test(W.navigator.userAgent) && W.navigator.maxTouchPoints > 1);   /* iOS bật cảm biến là hiện hộp xin quyền → không dùng */
+  function nghe(b) { try { if (!W.DeviceMotionEvent || IOS) return; W[b ? 'addEventListener' : 'removeEventListener']('devicemotion', camBien); } catch (e) {} }
+  function dong(tuLichSu) {
+    if (!hop) return; clearInterval(nhip); clearTimeout(choQ); choQ = 0; nghe(false); hop.remove(); hop = noi = null;
+    try { if (!tuLichSu && W.history.state && W.history.state.ptHop) W.history.back(); } catch (e) {}   /* gỡ mốc «quay lại» của mình; đã sang slide khác (có mốc mới) thì thôi */
+    if (goc) { try { goc.focus({ preventScroll: true }); } catch (e) {} } goc = null;
+  }
+  function mo(el) {
+    dong(); ganLai(); goc = el; s = 1; x = y = quay = 0;
+    var r = el.getBoundingClientRect(), c = el.cloneNode(true); tile = el.tagName === 'IMG' && el.naturalHeight ? el.naturalWidth / el.naturalHeight : r.height ? r.width / r.height : 1.5;   /* VA-PHONGTO6: ảnh trên trang có thể bị chặn chiều cao, lấy tỉ lệ thật của ảnh */
+    ['data-phongto', 'id', 'tabindex', 'role', 'aria-label'].forEach(function (k) { c.removeAttribute(k); });
+    hop = D.createElement('div'); hop.id = 'ptHop'; hop.setAttribute('role', 'dialog'); hop.setAttribute('aria-modal', 'true'); hop.setAttribute('aria-label', 'Hình toàn màn');
+    hop.innerHTML = '<div id="ptAnh"></div><button type="button" id="ptDong" aria-label="Đóng">✕</button>';
+    D.body.appendChild(hop); noi = D.getElementById('ptAnh'); noi.appendChild(c); vua(); nghe(true);
+    try { W.history.pushState({ ptHop: 1 }, ''); } catch (e) {}
+    var T = null, cham = 0, chamX = 0, chamY = 0;
+    function kc(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1; }
+    function batDau(t) { T = t.length > 1 ? { hai: 1, d: kc(t), s: s, x: x, y: y, cx: (t[0].clientX + t[1].clientX) / 2, cy: (t[0].clientY + t[1].clientY) / 2 } : { hai: 0, x: x, y: y, px: t[0].clientX, py: t[0].clientY, di: 0, luc: Date.now(), nen: t[0].target === hop }; }
+    hop.addEventListener('touchstart', function (e) { e.stopPropagation(); if (e.target.id === 'ptDong') { T = null; return; } e.preventDefault(); batDau(e.touches); }, { passive: false });
+    hop.addEventListener('touchmove', function (e) {
+      e.stopPropagation(); e.preventDefault(); if (!T) return; var t = e.touches;
+      if (t.length > 1) {
+        if (!T.hai) batDau(t);
+        var s1 = Math.max(1, Math.min(MAX, T.s * kc(t) / T.d)), mx = (t[0].clientX + t[1].clientX) / 2, my = (t[0].clientY + t[1].clientY) / 2, cx = T.cx - W.innerWidth / 2, cy = T.cy - W.innerHeight / 2;
+        x = cx - (cx - T.x) * s1 / T.s + mx - T.cx; y = cy - (cy - T.y) * s1 / T.s + my - T.cy; s = s1; kep(); ve();
+      } else if (!T.hai) { var dx = t[0].clientX - T.px, dy = t[0].clientY - T.py; T.di = Math.max(T.di, Math.abs(dx) + Math.abs(dy)); if (s > 1) { x = T.x + dx; y = T.y + dy; kep(); ve(); } }
+    }, { passive: false });
+    hop.addEventListener('touchend', function (e) {
+      e.stopPropagation(); if (!T) return; e.preventDefault();
+      if (e.touches.length) { batDau(e.touches); T.di = 99; return; }   /* nhấc một trong hai ngón: ngón còn lại kéo tiếp, không tính là chạm */
+      if (!T.hai && T.di < 10 && Date.now() - T.luc < 350) {
+        if (T.nen) { dong(); return; }
+        if (Date.now() - cham < 330 && Math.abs(T.px - chamX) + Math.abs(T.py - chamY) < 40) { cham = 0; phongTai(s > 1 ? 1 : 2.5, T.px, T.py); } else { cham = Date.now(); chamX = T.px; chamY = T.py; }
+      }
+      T = null;
+    }, { passive: false });
+    hop.addEventListener('wheel', function (e) { e.stopPropagation(); e.preventDefault(); phongTai(s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, { passive: false });
+    var keo = null;
+    hop.addEventListener('mousedown', function (e) { e.stopPropagation(); if (s > 1 && e.target.id !== 'ptDong') { keo = { x: x, y: y, px: e.clientX, py: e.clientY }; e.preventDefault(); } });
+    hop.addEventListener('mousemove', function (e) { if (keo) { x = keo.x + e.clientX - keo.px; y = keo.y + e.clientY - keo.py; kep(); ve(); } });
+    hop.addEventListener('mouseup', function () { keo = null; });
+    hop.addEventListener('dblclick', function (e) { e.stopPropagation(); phongTai(s > 1 ? 1 : 2.5, e.clientX, e.clientY); });
+    hop.addEventListener('click', function (e) { e.stopPropagation(); if (e.target.id === 'ptDong' || (e.target === hop && s === 1)) dong(); });
+    ['pointerdown', 'pointermove', 'pointerup'].forEach(function (k) { hop.addEventListener(k, function (e) { e.stopPropagation(); }); });   /* chạm trong khung này không đổi slide */
+    var sec = el.closest('section.slide');
+    nhip = setInterval(function () { if (hop && (!D.body.contains(el) || (sec && !sec.classList.contains('on') && getComputedStyle(sec).display === 'none'))) dong(); }, 500);
+    try { D.getElementById('ptDong').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function chuan() {
+    if (!D.querySelector('[data-phongto]')) return; ganLai();
+    [].forEach.call(D.querySelectorAll('[data-phongto]'), function (el) { if (!el.hasAttribute('role')) { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Chạm để xem hình toàn màn'); } });
+  }
+  W.__phongTo = { mo: mo, dong: dong, dangMo: function () { return !!hop; }, tt: function () { return { s: s, x: x, y: y, rong: rong, tile: tile, quay: quay }; } };
+  D.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-phongto]') : null; if (!el || el.closest('#ptHop')) return;
+    e.preventDefault(); e.stopPropagation(); mo(el);
+  }, true);
+  W.addEventListener('resize', vua);
+  W.addEventListener('popstate', function () { if (hop) dong(true); });
+  W.addEventListener('keydown', function (e) {
+    if (!hop) { var a = D.activeElement; if ((e.key === 'Enter' || e.key === ' ') && a && a.hasAttribute && a.hasAttribute('data-phongto')) { e.preventDefault(); e.stopImmediatePropagation(); mo(a); } return; }
+    if (e.key === 'Escape') { dong(); e.preventDefault(); e.stopImmediatePropagation(); }
+    else if (/^(Arrow|Page|Home|End| )/.test(e.key)) e.stopImmediatePropagation();   /* phím mũi tên không đổi slide khi đang xem hình */
+  }, true);
+  var lan = 0, vong = setInterval(function () { chuan(); if (++lan > 30 && !D.querySelector('[data-phongto]')) clearInterval(vong); }, 1000);   /* trang không có hình phóng được → thôi dò sau 30 giây */
+  chuan();
+})(document, window);
+
+/* ── khoi_nhanextra.js ── */
+/* ==VA-NHANEXTRA-23-12== điện thoại: nhãn «EXTRA · luyện thêm» (.zflag neo góc phải) đè lên dòng nhãn của slide (trang A1, đo 412×860) → đứng thành một dòng riêng phía trên; màn rộng giữ nguyên.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_nhanextra.js → site/khoi-chung-tq.js (va_tratu_that.py) */
+(function () {
+  if (window.__nhanExtra) return; window.__nhanExtra = 1;
+  function css() {
+    if (document.getElementById('VA-NHANEXTRA-css')) return;
+    var c = document.createElement('style'); c.id = 'VA-NHANEXTRA-css';
+    c.textContent = '@media (max-width:820px){ #page section.slide > .zflag{ position:static !important; display:inline-flex; align-self:flex-start; margin:0 0 .5rem 0; } }';
+    (document.head || document.documentElement).appendChild(c);
+  }
+  css(); var lan = 0, vong = setInterval(function () { css(); if (++lan > 24) clearInterval(vong); }, 500);   /* trang tự bung bản nén thay cả <head> sau khi file này chạy → gắn lại trong 12 giây đầu */
+})();
+
+/* ── khoi_extranha.js ── */
+/* ==VA-EXTRANHA-24-12== trang em, slide «Bài tập về nhà»: nút ⭐ Extra mở đúng slide Extra, không mở game Round 1.
+   Đo 24/12 (bam_btvn.mjs, bấm thật từng nút, 68 trang A2): mở ở nhà (?nha=1) thì 59 trong 64 bài có nút ấy mở «🎧 Dictation · Round 1» hoặc «🔎 Word Hunt · Round 1», vì trên lớp
+   hai slide ấy được đưa lên trước Wrap-up (VA-DICTVITRI-28-11), còn ở nhà chúng vẫn nằm ngay sau bài nhà, mà nút thì mở «slide đầu tiên sau bài nhà». Thầy 22/12: «Round 1 khỏi cần đưa vào bài tập về nhà». Game có nút riêng (vòng 2).
+   Luật: ① nút ghi tên riêng («Vocabulary review», «Order the events»…) → slide trùng tên nhất ② còn lại → slide đầu tiên sau bài nhà mà không phải game, không phải bài nói.
+   Bắt ở window, pha capture, nên chạy trước khối cũ trong trang (VA-BTVNMOI). Không tìm ra slide nào thì để khối cũ lo như trước. */
+(function (W, D) {
+  if (W.__extraNha) return; W.__extraNha = 1;
+  var GAME = /Dictation\s*·\s*Round|Word Hunt\s*·\s*Round|Bài nói về nhà|Xong rồi/;
+  function nhan(s) { return s.getAttribute('data-label') || ''; }
+  var YEU = /^(the|and|for|you|did|are|was|what|listen|read|again|review|chapter|more|part)$/;   /* chữ có ở nhiều slide, không đủ để nhận ra slide nào */
+  function chu(t) { return String(t || '').toLowerCase().split(/[^a-z0-9’'-]+/).filter(function (w) { return w.length > 2 && !YEU.test(w); }); }
+  function dich(a) {
+    var s = [].slice.call(D.querySelectorAll('#page section.slide')), k = -1, i, ten = a.textContent || '', dau = -1, tot = -1, cao = 0;
+    for (i = 0; i < s.length; i++) if (/Bài tập về nhà/.test(nhan(s[i]))) k = i;
+    if (k < 0) return -1;
+    var tu = /extra/i.test(ten) ? [] : chu(ten.split('+')[0]);   /* «The nine rules + What did you learn» → mở phần đầu */
+    for (i = k + 1; i < s.length; i++) {
+      if (GAME.test(nhan(s[i]))) continue;
+      if (dau < 0) dau = i;
+      var co = chu(nhan(s[i])), n = tu.filter(function (w) { return co.indexOf(w) >= 0; }).length;
+      if (n > cao) { cao = n; tot = i; }
+    }
+    return tot >= 0 ? tot : dau;
+  }
+  W.__extraNhaDich = dich;
+  W.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest && ev.target.closest('a.btvnNut[data-btvn="extra"]');
+    if (!a) return;
+    var i = dich(a); if (i < 0) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    var h = '#' + (i + 1);
+    if (W.location.hash === h) { try { W.location.hash = '#0'; } catch (e) {} }
+    W.location.hash = h;
+  }, true);
+})(window, document);
+
+/* ── khoi_laisai.js ── */
+/* ==VA-LAISAI-24-12== trang em, slide «Bài tập về nhà»: nút «🔁 Làm lại các câu em làm sai» đưa ra ĐÚNG câu em làm sai, thêm câu của BUỔI HỌC em chưa làm.
+   Đo 24/12 (lamlai.mjs: làm bài trên lớp, về nhà bấm nút, máy chủ giả): sai 3 trong 12 câu mà nút bắt làm lại 17 tới 18 câu. Từ 25/08 nút gom cả câu CHƯA LÀM (VA-LUYENCHUA-25-08, thầy chốt);
+   về sau có thêm phần Extra và game, máy cũng tính là «chưa làm», trong khi hai phần ấy đã có nút riêng ngay trên slide này. Khối này bớt đúng phần ấy ra; câu Extra em ĐÃ làm mà sai thì vẫn gom.
+   Ngược lại, câu không nằm trong khung .qitem / .crow (Đúng/Sai ở slide kỹ năng mềm, «Think visually», vài dòng bấm từ) khối cũ không thấy: em sai mà máy không nhắc. Khối này thêm vào.
+   Cách làm: khối cũ chạy trước (kể cả hai cổng: bài lớp chưa học, phần nghe chưa nộp đủ), khối này đọc danh sách vừa dựng rồi sửa. Đúng sai hỏi __chamNhom của trang, không chép luật chấm.
+   Nút «Luyện tiếp N câu còn sai» ở phiếu cuối lượt luyện dựng lại danh sách y vậy, nên sửa y vậy. */
+(function (W, D) {
+  if (W.__laiSai) return; W.__laiSai = 1;
+  var KHUNG = '.qitem, .crow', O = '.blank[data-w]';
+  function S() { return [].slice.call(D.querySelectorAll('#page section.slide')); }
+  function nha(s) { for (var i = s.length - 1; i >= 0; i--) if (/Bài tập về nhà/.test(s[i].getAttribute('data-label') || '')) return i; return -1; }
+  function game(c) { return c.classList.contains('dictSlide'); }
+  function vuaDung() {                                              /* danh sách khối cũ VỪA dựng; nó dựng ra rỗng thì sổ trên máy còn danh sách cũ, đừng dùng */
+    if (!W.__dangLuyenLai() || !(W.__luyenConLai && W.__luyenConLai() > 0)) return [];
+    try { return JSON.parse(W.localStorage.getItem('luyen:tq:' + (D.body.getAttribute('data-lesson') || ''))).ds || []; } catch (e) { return []; }
+  }
+  function nhom(c, q) { return [].filter.call(c.querySelectorAll('.qopt[data-q]'), function (o) { return o.getAttribute('data-q') === q; }); }
+  function khung(c, m) {
+    var o = m.q && nhom(c, m.q)[0]; if (o) return o.closest(KHUNG) || o.parentElement;
+    return [].filter.call(c.querySelectorAll(KHUNG), function (x) { return !(x.parentElement && x.parentElement.closest(KHUNG)); })[m.k];
+  }
+  function daLam(h) {
+    if (!h) return false; if (h.querySelector('.qopt.sel, .tfbtn.sel')) return true;
+    return [].some.call(h.querySelectorAll('input, select, ' + O), function (x) { return /[^_\s]/.test(x.matches(O) ? x.textContent : x.value || ''); });
+  }
+  function sot(c, si, truocNha) {                                   /* câu chọn ngoài khung: khối cũ không thấy */
+    var ra = [], da = {}; if (game(c) || typeof W.__chamNhom !== 'function') return ra;
+    [].forEach.call(c.querySelectorAll('.qopt[data-q]'), function (o) {
+      var q = o.getAttribute('data-q'); if (da[q] || o.closest(KHUNG)) return; da[q] = 1;
+      var g = nhom(c, q); if (!g.some(function (x) { return x.hasAttribute('data-ok'); })) return;
+      var r = W.__chamNhom(g); if (r === 'sai' || (r === 'chua' && truocNha)) ra.push({ si: si, k: 0, q: q });
+    });
+    return ra;
+  }
+  function dongO(s) {                                               /* ô bấm từ đứng một mình trong dòng, ngoài khung: dòng ấy nhận lớp qitem (giữ nguyên lề) để khối cũ thấy */
+    s.forEach(function (c) {
+      if (!game(c)) [].forEach.call(c.querySelectorAll(O), function (x) {
+        var h = x.parentElement; if (x.closest(KHUNG) || h.querySelectorAll(O).length !== 1) return;
+        var g = W.getComputedStyle(h); ['margin-top', 'margin-bottom', 'padding-left', 'padding-right'].map(function (p) { return [p, g.getPropertyValue(p)]; }).forEach(function (v) { h.style.setProperty(v[0], v[1], 'important'); });
+        h.classList.add('qitem');
+      });
+    });
+  }
+  function sua() {
+    var s = S(), k = nha(s), cu = vuaDung(), con = []; if (k < 0) return -1;
+    s.forEach(function (c, si) {
+      cu.forEach(function (m) { if (m.si === si && ((si < k && !game(c)) || daLam(khung(c, m)))) con.push(m); });
+      con.push.apply(con, sot(c, si, si < k));
+    });
+    if (con.length) {
+      var v = W.__doc2 && W.__doc2.nav; if (v && v.hien && !s[k].classList.contains('on')) v.hien(k);   /* khối cũ vừa đưa em tới câu đầu; đứng ở slide nghe chưa nộp thì cổng nghe chặn lượt mở thứ hai, nên về slide bài nhà trước */
+      W.__moLuyenLai(con, 'sai');
+    } else if (W.__dangLuyenLai()) W.__thoatLuyenLai();
+    return con.length;
+  }
+  W.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest && ev.target.closest('a.btvnNut[data-btvn="lai"], [data-luyen-ket="tiep"]');
+    if (!t || typeof W.__moLuyenLai !== 'function' || typeof W.__dangLuyenLai !== 'function' || typeof W.__thoatLuyenLai !== 'function') return;
+    var cong = W.__ngheCa2; if (!t.matches('a') && cong && cong.moHet && !cong.moHet()) return;   /* phần nghe chưa nộp đủ mà đang luyện dở: để nguyên như cũ */
+    dongO(S());
+    setTimeout(function () {
+      var s = S(), k = nha(s), b = k >= 0 && s[k].querySelector('.btvnBao');
+      if (!W.__dangLuyenLai() && !(b && /Chưa có câu sai/.test(b.textContent))) return;     /* cổng cũ đã chặn và đã nói lý do */
+      if (sua() !== 0) return;
+      W.location.hash = '#' + (k + 1);
+      if (b) b.textContent = '🎉 Câu của buổi học em đúng hết rồi. Làm tiếp các việc bên dưới nhé.';
+    }, 0);
+  }, true);
+})(window, document);
+
+/* ── khoi_extraso.js ── */
+/* ==VA-EXTRASO-25-12== trang em, slide «Bài tập về nhà»: dòng «⭐ Làm phần Extra» ghi thêm số câu, vd «⭐ Làm phần Extra · câu 18–22» (Duet 25/12, mục C7).
+   Vì sao: em lật tay tới slide ấy thì trên slide không có chữ «Extra», không biết mình tới đúng chỗ chưa. RW Ch1 L3 đã ghi số câu kiểu này.
+   Số câu đọc từ chính các slide sau bài nhà (bỏ Dictation, Word Hunt, bài nói), nên đánh số lại bài thì dòng này tự đúng. Dòng nào đã ghi tên hay số riêng thì để yên. */
+(function (W, D) {
+  if (W.__extraSo) return; W.__extraSo = 1;
+  var GAME = /Dictation\s*·\s*Round|Word Hunt\s*·\s*Round|Bài nói về nhà|Xong rồi/;
+  function nhan(s) { return s.getAttribute('data-label') || ''; }
+  function so() {
+    var S = [].slice.call(D.querySelectorAll('#page section.slide')), k = -1, i, n = [];
+    for (i = 0; i < S.length; i++) if (/Bài tập về nhà/.test(nhan(S[i]))) k = i;
+    if (k < 0) return '';
+    for (i = k + 1; i < S.length; i++) if (!GAME.test(nhan(S[i]))) [].forEach.call(S[i].querySelectorAll('.qno'), function (q) { var x = parseInt(q.textContent, 10); if (x && n.indexOf(x) < 0) n.push(x); });
+    n.sort(function (a, b) { return a - b; });
+    if (!n.length) return '';
+    var ra = [], a = n[0], b = n[0];
+    for (i = 1; i <= n.length; i++) { if (n[i] === b + 1) { b = n[i]; continue; } ra.push(a === b ? '' + a : a + '–' + b); a = b = n[i]; }
+    return 'câu ' + ra.join(', ');
+  }
+  W.__extraSoCau = so;
+  function ghi() {
+    [].forEach.call(D.querySelectorAll('#page a.btvnNut[data-btvn="extra"]'), function (a) {
+      if (a.__so || !/⭐\s*Làm phần Extra\s*$/.test(a.textContent || '')) return;
+      var x = so(); if (!x) return; a.__so = 1; a.appendChild(D.createTextNode(' · ' + x));
+    });
+  }
+  ghi(); setInterval(ghi, 1500);
+})(window, document);
+
+/* ── khoi_nutnha.js ── */
+/* ==VA-NUTNHA-23-12== ô «✍️ Bài về nhà · viết đoạn văn» trên điện thoại: nút 📤 Nộp bài về nhà cao 27 px → 44 px (đủ một ngón tay), dòng đếm chữ và dòng báo «Đã nộp» → 15 px, chữ em gõ → 16 px (dưới 16 px thì iPhone tự phóng màn khi chạm vào ô) và cùng kiểu chữ của trang. Thầy duyệt 23/12 21:0x. Máy tính giữ nguyên cỡ, chỉ đổi kiểu chữ trong ô.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_nutnha.js → site/khoi-chung-tq.js (va_tratu_that.py). Trang có data-lay-doan (B1 RW Ch1 L2) tự đặt cỡ chữ gõ riêng. */
+(function () {
+  if (window.__nutNha) return; window.__nutNha = 1;
+  function css() {
+    if (document.getElementById('VA-NUTNHA-css')) return;
+    var c = document.createElement('style'); c.id = 'VA-NUTNHA-css';
+    c.textContent = 'html body #page .vnNha textarea{ font-family:inherit !important; }'
+      + '@media (max-width:820px), (max-height:500px){'
+      + ' html body #page .vnNha .vnNut{ min-height:44px; font-size:17px; padding:7px 20px; }'
+      + ' html body #page .vnNha .vnDem{ font-size:15px !important; margin:4px 0 8px; }'
+      + ' html body #page .vnNha .vnBao{ font-size:15px; }'
+      + ' html body #page section:not([data-lay-doan]) .vnNha textarea{ font-size:16px !important; }'
+      + '}';
+    (document.head || document.documentElement).appendChild(c);
+  }
+  css(); var lan = 0, vong = setInterval(function () { css(); if (++lan > 24) clearInterval(vong); }, 500);   /* trang tự bung bản nén thay cả <head> sau khi file này chạy → gắn lại trong 12 giây đầu */
+})();
+
+/* ── khoi_nhanghe.js ── */
+/* ==VA-NHANGHE-23-12== học Ở NHÀ (?nha=1), slide có thanh nghe: ba lớp ở đỉnh trang chồng nhau (đo 23/12, điện thoại 412 px, A1 · A2 · B1):
+   dải «🏠 Ở nhà · 📊 Tiến bộ» (#daiONha, fixed, z 99999, cao 42–51 px) phủ hàng thanh kéo của thanh nghe (#abar, fixed, top 0) — em không kéo tua được;
+   thanh nghe lại phủ dòng đầu của slide («Audio · Question 1», nhãn «Listening skill») vì khối VA-DAIGON đặt thẳng padding-top lên #page, luật body.coBar không chừa nổi.
+   Thầy duyệt 23/12 (VIEC #320 b). Nay: ở đỉnh trang thanh nghe đứng ngay dưới dải, #page chừa đủ tới đáy thanh; em kéo xuống thì dải trôi đi, chỉ còn thanh nghe dính đỉnh như trên lớp.
+   top của #abar và padding-top của #page đã có ba khối khác ghi theo nhịp, nên khối này KHÔNG tranh: chỉ cộng margin-top cho #abar và border-top trong suốt cho #page.
+   Chỗ chừa chỉ đo lúc ở đỉnh trang; em đang kéo thì giữ số cũ để chữ không nhảy. Tên em đã nằm trong thanh nghe (bản sao chip, VA-CHIPBAR) thì dải thôi lặp tên. Trên lớp và slide không có thanh nghe: không đụng gì. */
+(function (W, D) {
+  if (W.__nhaNghe) return;
+  var slide = null;
+  function css() {
+    if (D.getElementById('VA-NHANGHE-css')) return;
+    var st = D.createElement('style'); st.id = 'VA-NHANGHE-css';
+    st.textContent = 'html.nhaNghe body #abar{ margin-top:calc(var(--nnDai, 0px) - var(--nnTroi, 0px)) !important; }'
+      + 'html.nhaNghe body #daiONha{ transform:translateY(calc(0px - var(--nnTroi, 0px))) !important; }'
+      + 'html.nhaNghe body #page{ border-top:var(--nnChua, 0px) solid transparent !important; }'
+      + 'html.nhaNghe body:has(#abar #nutVaoLop2) #tenONha{ display:none !important; }';
+    (D.head || D.documentElement).appendChild(st);
+  }
+  function bien(k, n) { var g = D.documentElement; if (g.style.getPropertyValue(k) !== n + 'px') g.style.setProperty(k, n + 'px'); }
+  function keo() { return Math.max(0, W.pageYOffset || 0, D.body ? D.body.scrollTop : 0); }
+  function nhip() {
+    var g = D.documentElement, pg = D.getElementById('page'), ab = D.getElementById('abar'), dai = D.getElementById('daiONha');
+    if (!g || !pg || !ab) return;
+    if (!W.__oNha || !dai || ab.classList.contains('tat') || W.getComputedStyle(ab).display === 'none') { if (g.classList.contains('nhaNghe')) g.classList.remove('nhaNghe'); slide = null; return; }
+    css(); if (!g.classList.contains('nhaNghe')) g.classList.add('nhaNghe');
+    var s = D.querySelector('#page section.slide.on'), y = keo(), dinhBar = parseFloat(ab.style.top) || 0, them = Math.max(0, dai.offsetHeight - dinhBar);
+    bien('--nnDai', them); bien('--nnTroi', Math.min(them, Math.round(y)));
+    if (s === slide && y > 4) return;
+    slide = s;
+    var dinh = pg.getBoundingClientRect().top + y, dem = parseFloat(W.getComputedStyle(pg).paddingTop) || 0;
+    bien('--nnChua', Math.max(0, Math.round(dinhBar + them + ab.offsetHeight + 8 - dinh - dem)));
+  }
+  function thu() { try { nhip(); } catch (e) {} }
+  W.__nhaNghe = { nhip: nhip };
+  setInterval(thu, 500); W.addEventListener('resize', thu);
+  W.addEventListener('scroll', function () { var g = D.documentElement; if (g && g.classList.contains('nhaNghe')) bien('--nnTroi', Math.min(parseFloat(g.style.getPropertyValue('--nnDai')) || 0, Math.round(keo()))); }, { passive: true, capture: true });
+  /* đổi slide / thanh nghe hiện-ẩn: làm ngay trong cùng khung hình (sau VA-VUANGAY, cùng cách quan sát document) để không thấy nhảy */
+  try { new MutationObserver(function (ds) { for (var i = 0; i < ds.length; i++) { var e = ds[i].target; if (e.id === 'abar' || (e.classList && e.classList.contains('slide'))) { thu(); return; } } }).observe(D, { subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+  if (D.readyState !== 'loading') thu(); else D.addEventListener('DOMContentLoaded', thu);
+})(window, document);
+
+/* ── khoi_venha.js ── */
+/* ==VA-VENHA-24-12== Trang em mở bằng LINK LỚP (không ?nha=1): Dictation · Word Hunt đứng SAU slide «Bài tập về nhà» là việc ở nhà, nhưng hai trò chỉ tự chơi khi ở nhà →
+   Dictation dặn «Bấm ▶ ×2» mà không có nút, Word Hunt đứng mãi ở «Chờ thầy bắt đầu». Em học xong mở lại đúng trang trên lớp là kẹt (phiên B2 gặp 23/12, báo cáo NOP THU + DIEN THOAI - B2; đo lại ở A2 LS Ch4 L1, RW Ch1 L1).
+   Thêm một ô kèm nút «Mở bản ở nhà»: cùng trang, cùng slide, thêm ?nha=1. Vòng chơi TRÊN LỚP (đứng trước slide Bài tập về nhà) không đụng; thầy cho chơi tại lớp (dictMot / dictXong) thì ô tự ẩn.
+   A1 · A2 · B1. B2 có khối riêng (VENHA_JS trong dung_b2_chung.py, .veNhaO) nên bỏ qua. Nguồn: khoi_venha.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function(){
+  var W = window, D = document; if (W.__veNhaTQ) return; W.__veNhaTQ = 1;
+  var nha = false; try { nha = W.__oNha === true || new URLSearchParams(location.search).get('nha') === '1'; } catch (e) {}
+  if (nha || !/^hoc-(a1|a2|b1)-/.test((location.pathname.split('/').pop() || '')) && !W.__veNhaThu) return;
+  var CSS = '.vnO{ margin:14px 0; padding:14px 16px; border:2px dashed #f8c95c; border-radius:14px; background:rgba(248,201,92,.12); color:#fde9b4; font-size:18px; line-height:1.45; font-weight:700; text-align:left; }'
+    + '.vnO button{ display:block; width:100%; margin-top:10px; min-height:50px; padding:8px 18px; border:0; border-radius:999px; background:#f8c95c; color:#10243c; font:inherit; font-size:18px; font-weight:800; cursor:pointer; }'
+    + 'section.slide.dictMot .vnO, section.slide.dictXong .vnO{ display:none !important; }'
+    + 'html body #page section.slide.vnCo:not(.dictMot):not(.dictXong) .whCho{ display:none !important; }';
+  function gan(){
+    var S = [].slice.call(D.querySelectorAll('#page section.slide')); if (!S.length) return;
+    if (!D.getElementById('vnCss')) { var st = D.createElement('style'); st.id = 'vnCss'; st.textContent = CSS; (D.head || D.documentElement).appendChild(st); }
+    var moc = -1; S.forEach(function(s, i){ if (moc < 0 && /Bài tập về nhà/.test(s.getAttribute('data-label') || '')) moc = i; }); if (moc < 0) return;
+    S.forEach(function(s, i){
+      if (i <= moc || !s.classList.contains('dictSlide') || s.querySelector('.vnO,.veNhaO')) return;
+      var cho = s.querySelector('.whCho,.dictRow'); if (!cho) return; while (cho.parentNode !== s && cho.parentNode.querySelectorAll('.dictRow,.whCho').length > 1 && !cho.previousElementSibling) cho = cho.parentNode;
+      var o = D.createElement('div'), b = D.createElement('button'); o.className = 'vnO'; b.type = 'button';
+      o.textContent = '🏠 Phần này em làm ở nhà. Bấm nút dưới để mở bản ở nhà, vào là làm được ngay.'; b.textContent = '🏠 Mở bản ở nhà';
+      b.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); var u = new URL(location.href); u.searchParams.set('nha', '1'); u.hash = '#' + (i + 1); location.href = u.toString(); });
+      o.appendChild(b); cho.parentNode.insertBefore(o, cho); s.classList.add('vnCo');
+    });
+  }
+  gan(); D.addEventListener('DOMContentLoaded', gan); W.addEventListener('load', gan); var lan = 0, t = setInterval(function(){ gan(); if (++lan > 12) clearInterval(t); }, 700);   /* bundler dựng cây muộn */
+})();
+
+/* ── khoi_nhacsotu.js ── */
+/* ==VA-NHACSOTU-24-12== em gõ QUÁ SỐ TỪ đề cho → dòng «⚠ ONE WORD ONLY» in sẵn cạnh ô hiện ra. Chỉ nhắc: không chặn, không đổi cách chấm, không nói đúng sai.
+   Dòng ấy và luật CSS có sẵn từ đầu ở trang em, mã bật nó thì chỉ deck thầy có (việc 16, T1). Đủ mọi trang có ô .gap[data-max] + .gapwarn.
+   Số viết bằng chữ («three hundred», «twenty-six») và số có dấu cách («10 000») tính là MỘT. Thầy duyệt sáng 24/12 (#338 a). Nguồn: khoi_nhacsotu.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function () {
+  if (window.__nhacSoTu) return; window.__nhacSoTu = 1;
+  var SO = /^(?:\d[\d.,]*|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty(?:-(?:one|two|three|four|five|six|seven|eight|nine))?|hundred|thousand|million|billion)$/i;
+  function dem(s) {
+    var t = String(s || '').replace(/[.,!?;:]+(?=\s|$)/g, '').trim(), ds = t ? t.split(/\s+/) : [], n = 0, truocSo = false;
+    ds.forEach(function (w, i) { var so = SO.test(w), noi = truocSo && /^and$/i.test(w) && SO.test(ds[i + 1] || ''); if (!(truocSo && (so || noi))) n++; truocSo = so || noi; });
+    return n;
+  }
+  function dong(g) { var e = g.nextElementSibling; if (e && e.classList.contains('gapkey')) e = e.nextElementSibling; return e && e.classList.contains('gapwarn') ? e : null; }
+  document.addEventListener('input', function (ev) {
+    var g = ev.target; if (!g || !g.classList || !g.classList.contains('gap')) return;
+    var toi = parseInt(g.getAttribute('data-max') || '0', 10), e = toi && dong(g); if (!e) return;
+    var qua = dem(g.value) > toi; g.classList.toggle('toolong', qua); e.style.display = qua ? 'inline' : '';
+  }, true);
+  window.__nhacSoTuDem = dem;
+})();
+
+/* ── khoi_osoat.js ── */
+/* ==VA-OSOAT-24-12== trang em trên ĐIỆN THOẠI: các ô tự soát «☐ … ☐ … ☐ …» viết nối nhau một hàng → mỗi ô MỘT dòng, chữ xuống dòng thụt vào sau ô.
+   Trước: ô ☐ rơi cuối dòng, chữ của nó nằm dòng dưới (44 trang: 40 A1, 4 A2; đo 24/12). Chỉ gói thẻ span, không đổi chữ. Máy tính, xoay ngang, deck: y như cũ. Khối nào đã xuống dòng bằng <br> thì thôi.
+   Kèm: dòng bấm «👀 Open after you try» cao 20–23 px (luật chung [style*="height:"] của trang em làm mất min-height:48px viết trong thẻ) → 44 px, vừa ngón tay.
+   (d) Nút 💡 «Vì sao?» ở nhà (A1, B1) và nút «💡 Gợi ý» cao 22 px: nới VÙNG CHẠM bằng lớp ::after trong suốt (chạm được 32–33 px), nhìn y như cũ (phiên B1 đo 24/12). 💡 của A2 đã có vùng chạm 45 px sẵn, không đụng. Phía trên chỉ nới 2–4 px vì ô chọn nằm sát.
+   Thầy duyệt sáng 24/12 (#338 b, c). Nguồn: khoi_osoat.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function () {
+  if (window.__oSoat) return; window.__oSoat = 1;
+  var O = '☐', d = document;
+  function mot(e) {
+    var h = e.innerHTML, ds = h.split(O); if (ds.length < 3) return;
+    if ([].some.call(e.querySelectorAll('*'), function (x) { return !/^(B|I|EM|STRONG|BR|U|SMALL)$/.test(x.tagName); })) return;       /* có nút, ô gõ, thẻ lạ → để yên */
+    if (ds.slice(1, -1).every(function (p) { return /<br[^>]*>\s*$/i.test(p); })) return;                                              /* đã mỗi ô một dòng sẵn */
+    var ra = ds[0], n = 0, hong = false;
+    ds.slice(1).forEach(function (p) {
+      var m = /<br\b|🔇|✏️|👂/.exec(p), a = m ? p.slice(0, m.index) : p, sau = m ? p.slice(m.index) : '';
+      if ((a.match(/<(b|i|em|strong|u|small)\b/gi) || []).length !== (a.match(/<\/(b|i|em|strong|u|small)>/gi) || []).length) hong = true;
+      ra += '<span class="oSoat">' + O + a.replace(/(?:&nbsp;|\s)+$/, '') + '</span>' + (m && /^<br/i.test(sau) ? sau.replace(/^<br[^>]*>/i, '<br class="oSoatBr">') : ' ' + sau); n++;   /* máy tính vẫn xuống dòng ở đúng chỗ cũ */
+    });
+    if (!hong && n > 1) { e.innerHTML = ra; e.setAttribute('data-osoat', n); }
+  }
+  var CSS = '@media (max-width:700px) and (orientation:portrait){.oSoat{display:block;padding-left:1.45em;text-indent:-1.45em;margin:.12em 0}.oSoatBr{display:none}}'
+    + '@media (max-width:950px){#page#page section.slide details.tuMo>summary{min-height:44px !important}'
+    + '#page button[data-visao-a1],#page button.goiYNut{position:relative}'
+    + '#page button[data-visao-a1]::after,#page button.goiYNut::after{content:"";position:absolute;left:-4px;right:-4px;top:-2px;bottom:-11px;border-radius:12px}'
+    + '#page button.goiYNut::after{top:-4px;bottom:-8px}}';
+  function chay() {
+    var S = d.querySelectorAll('#page section.slide'); if (!S.length) return;
+    if (!d.getElementById('cssOSoat')) { var s = d.createElement('style'); s.id = 'cssOSoat'; s.textContent = CSS; (d.head || d.documentElement).appendChild(s); }
+    [].forEach.call(d.querySelectorAll('#page section.slide .sub, #page section.slide .spRow, #page section.slide .step'), function (e) { if (!e.hasAttribute('data-osoat') && e.textContent.indexOf(O) >= 0) mot(e); });
+  }
+  chay(); d.addEventListener('DOMContentLoaded', chay); window.addEventListener('load', chay);
+  var lan = 0, t = setInterval(function () { chay(); if (++lan > 12) clearInterval(t); }, 700);   /* bundler dựng cây muộn, thay cả <head> */
+})();
+
+/* ── khoi_giaodienem.js ── */
+/* ==VA-GIAODIENEM-24-12== trang em, các chỗ nhỏ gặp ở nhiều khoá (soi deck 24/12, VIEC #361 ②, #367 ②, #371 K3 K8, GIA mục G3 thầy duyệt 11:49):
+   ① hai lựa chọn A | B nằm cùng hàng dính sát nhau · ② khung vàng của câu đang làm đè dòng «Questions 4–5 · Choose A, B or C»
+   ③ GIA slide 5 trên điện thoại: bày sẵn bảng, bỏ nút ➜ và chỗ trống sau nó · ④ nút 💡 Gợi ý cao 23 px, chữ game Nối từ 11 px
+   ⑤ «🔑 checks your answers», «🔑 chấm điểm»: máy em không có nút 🔑 → bấm 📤 · ⑥ bài về nhà: dòng «🎧 Dictation Round 2», «Use what you heard» chỉ là chữ (27 bài A2) → bấm là tới slide ấy.
+   ==VA-GIAODIENEM2-24-12== (13:4x) ⑦ nút nghe CÓ CHỮ (🔊 Model · ▶ Situation …) mất chữ sau lần bấm đầu vì mã chung đặt lại thành «▶» (#379: A1 32 nút, A2 36, B1 278) → nhớ chữ gốc, trả lại
+   ⑧ khung vàng đè ô dặn «Choose the correct letter» (.qrule + .qitem), mọi bề ngang · ⑨ điện thoại: ảnh đầu khung đọc cao hơn 130 px thì nép phải, chữ bắt đầu ngay dòng đầu (#371 K4)
+   ⑩ điện thoại: bảng ngữ pháp ba cột đổ thành một cột, ba ô tiêu đề thành ba thanh chồng → bỏ ba thanh, mỗi hàng cách nhau một vạch (A2 LS Ch5, Ch7 L4) · ⑪ máy tính: thẻ «EXTRA · luyện thêm» đè tiêu đề → đứng riêng một dòng
+   ⑫ các câu «rồi 🔑», «🔑 hiện đáp án», «Press 🔑 to see the correction» → 📤 · ⑬ nút «🃏 Học từ vựng bài mới» luôn tới đúng slide từ vựng dù bài kế thêm bớt slide · ④ chữ nhãn Nối từ 11 → 13 px
+   ⑭ (L1, thầy duyệt 24/12) ở nhà: đáp án mẫu của câu không chấm hiện sau khi em nộp câu chấm của đúng slide ấy. ==VA-GIAODIENEM3-24-12== ⑮ điện thoại: nút True / False / Not Given vừa chữ (A2 RW Ch5–Ch8 L3 lòi 4–5 px) · ⑯ viên chữ từ ba dòng thôi thành hình bầu dục · ⑰ bài về nhà: «🗣 Nói…», «📖 Đọc lại…» bấm là tới slide
+   Nguồn: khoi_giaodienem.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function(){
+  var W = window, D = document; if (W.__gdEm) return; W.__gdEm = 1;
+  var CSS = 'html body.student #page section.slide .qopt:not(.inline){ margin-right:8px !important; }'
+    + '@media (max-width:420px){html body.student #page section[data-label="✍ Use what you heard"] .uwBuoc{font-size:.68em!important;gap:.24em!important}html body.student #page section[data-label="✍ Use what you heard"] .uwBuoc span{padding:.25em .5em!important}}'   /* VA-UW360-24-12 */
+    + 'html body.student #page section.slide .qrule + .qitem, html body.student #page section.slide .qrule + .qvi-vi + .qitem, html body.student #page section.slide .qhead + .qvi-vi + .qitem{ margin-top:12px !important; }'   /* slide nghe có dòng Việt ẩn (.qvi-vi) chen giữa nên «+» không bắt được (A2 LS Ch4 L3 slide 10, 11) */
+    + '@media (min-width:701px){ html body.student #page section.slide:not(.rws) > .zflag.extra{ position:static !important; width:max-content; margin:0 0 8px !important; } }'
+    + 'html body #page .btvnNut[data-gd-toi]{ cursor:pointer; position:relative; } html body #page .btvnNut[data-gd-toi]::after{ content:"→"; position:absolute; right:.9rem; top:50%; transform:translateY(-50%); opacity:.7; }'
+    + '@media (min-width:761px){html body.student #page section.slide [data-gd3][style]{grid-template-columns:auto 1fr 1.6fr!important}}'   /* VA-BANGRONG-24-12 */
+    + 'html body.student #page section.slide .qopt.inline{ border-radius:24px !important; }'   /* VA-BOGOCLC-24-12 */
+    + '@media (max-width:760px){'
+    + 'html body.student #page section.slide .qhead + .qitem{ margin-top:12px !important; }'
+    + 'html body.student #page section.slide .tfwrap > .qopt{ margin-right:0 !important; padding-left:9px !important; padding-right:9px !important; min-width:min-content !important; }'
+    + 'html body.student #page section.slide .pill{ border-radius:18px !important; }'
+    + 'html body.student #page section.slide .kick .kickChu{ font-size:13px !important; } html body.student #page #ntSlide .ntBao, html body.student #page #ntSlide .ntTuGui{ font-size:13px !important; }'
+    + 'html body.student #page section.slide.rws .rtext > .gdHinhNep{ float:right; display:block !important; width:34% !important; max-width:150px !important; height:auto !important; margin:2px 0 8px 12px !important; }'
+    + 'html body.student #page section.slide.rws .rtext > .gdHinhNep img, html body.student #page section.slide.rws .rtext > img.gdHinhNep{ width:100% !important; max-width:100% !important; height:auto !important; max-height:none !important; aspect-ratio:1/1; object-fit:cover; }'
+    + 'html body.student #page section.slide.rws .rtext > .gdHinhNep + .rp{ display:block !important; }'   /* .rp là flow-root nên chữ không vòng xuống dưới ảnh, bên phải trống cả đoạn (thầy bắt 13:50 24/12) */
+    + 'html body.student #page .gdTd{ display:none !important; } html body.student #page .gdHang{ border-top:4px solid #5fd3bc !important; }'
+    + 'html body #page section.slide .pcTren > .pcMui{ display:none !important; }'
+    + 'html body #page section.slide .pcTren > .pcMui + .pcBe3{ visibility:visible !important; width:100%; margin-top:.5rem; }'
+    + 'html body #page section.slide .pcTren > .pcMui + .pcBe3[style*="auto auto"]:not([style*="auto auto auto"]){ grid-template-columns:1fr 1fr !important; }'
+    + 'html body #page section.slide .pcTren > .pcMui + .pcBe3[style*="auto auto auto"], html body #page section.slide .pcTren > .pcMui + .pcBe3:not([style*="auto"]){ grid-template-columns:repeat(3,1fr) !important; }'
+    + '}';
+  function css(){ if (D.getElementById('gdEmCss') || !D.head) return; var s = D.createElement('style'); s.id = 'gdEmCss'; s.textContent = CSS; D.head.appendChild(s); }
+  var NOP = function(m, tr){ tr = (tr || '').replace(/,?\s+rồi nộp\s*\.?\s*$/, '').replace(/(^|[.?!]\s*)Chọn$/, '$1Chọn đáp án');   /* ==VA-DUETV4-25-12== «Chọn rồi nộp. Xong bấm 📤 để nộp.» dặn nộp hai lần */
+    return (tr && !/[.!?:…]\s*$/.test(tr) ? tr.replace(/\s+$/, '') + '.' : (tr || '').replace(/\s+$/, '')) + ' Xong bấm 📤 để nộp.'; };
+  var MAU = [[/\s*🔑\s*checks your answers?\.?/, ' Then tap 📤 to submit.'], [/Press 🔑 to see/, 'Tap 📤 to see'], [/Tap 🔑 when/, 'Tap 📤 when'], [/the moment you tap 🔑/, 'the moment you tap 📤'], [/rồi thầy mới bấm 🔑/, 'rồi bấm 📤 để nộp'],
+    [/^((?:[^🔑])*?)\s*(?:[→—–·]\s*)?(?:(?:rồi\s+)?bấm\s+)?🔑\s*(?:chấm điểm(?: cả slide)?|chấm|mới hiện đáp án|hiện đáp án|để xem đáp án)\s*\.?/u, NOP], [/^((?:[^🔑])*?),?\s+rồi (?:bấm )?🔑\s*\.?\s*$/u, NOP]];
+  function chu(){
+    [].forEach.call(D.querySelectorAll('#page section.slide'), function(s){ if (s.__gd) return; s.__gd = 1; if ((s.textContent || '').indexOf('🔑') < 0) return;
+      var w = D.createTreeWalker(s, 4), t, L = []; while ((t = w.nextNode())) if (t.nodeValue.indexOf('🔑') >= 0 && !/^(SCRIPT|STYLE)$/.test(t.parentNode.tagName) && !(t.parentNode.closest && t.parentNode.closest('button'))) L.push(t);
+      L.forEach(function(t){ MAU.forEach(function(m){ if (m[0].test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(m[0], m[1]); }); }); });
+  }
+  function veSlide(){
+    var S = [].slice.call(D.querySelectorAll('#page section.slide')), nh = function(re){ var r = S.filter(function(s){ return re.test(s.getAttribute('data-label') || ''); }); return r.length ? r[r.length - 1].getAttribute('data-label') : ''; },
+      dau = function(re){ var r = S.filter(function(s){ return re.test(s.getAttribute('data-label') || ''); }); return r.length ? r[0].getAttribute('data-label') : ''; };
+    [].forEach.call(D.querySelectorAll('#page section.slide[data-label*="Bài tập về nhà"] div.btvnNut.nvBat:not([data-toi-nhan])'), function(b){ var x = b.textContent || '',
+      n = /Dictation/.test(x) ? nh(/^🎧 Dictation/) : /Word Hunt/.test(x) ? nh(/Word Hunt/) : /Use what you heard/.test(x) ? nh(/Use what you heard/)
+        : /🗣/u.test(x) ? (nh(/Use what you heard/) || nh(/Speak(?:ing)? 3\/3/) || nh(/Your ideas/)) : /📖\s*Đọc lại/u.test(x) ? dau(/^📖 (?:Read|Chapter review)/u) : ''; if (!n) return;
+      b.setAttribute('data-toi-nhan', n); b.setAttribute('data-gd-toi', '1'); b.setAttribute('role', 'button'); b.tabIndex = 0; });
+  }
+  /* ⑦ chữ trên nút nghe: page đặt textContent = '▶' / '⏸' cho MỌI nút .aud mỗi lần phát hay dừng */
+  function nutNghe(){
+    [].forEach.call(D.querySelectorAll('#page .aud[data-file]'), function(b){ if (b.__gdChu) return; var x = (b.textContent || '').trim(), goc = b.innerHTML, chuTron = x.replace(/^[^A-Za-zÀ-ỹ0-9]+/, '');
+      if (!chuTron || !W.MutationObserver) return; b.__gdChu = goc;
+      new MutationObserver(function(){ var t = (b.textContent || '').replace(/\uFE0F/g, '').trim(); if (t === '▶') b.innerHTML = goc; else if (t === '⏸') b.textContent = '⏸ ' + chuTron; }).observe(b, { childList:true, characterData:true, subtree:true }); });
+  }
+  /* ⑨ ảnh đầu khung đọc trên điện thoại */
+  function hinhDau(){
+    if (W.innerWidth > 760) return; var s = D.querySelector('#page section.slide.rws.on'); if (!s || s.__gdHinh) return; var r = s.querySelector('.rtext'), e = r && r.firstElementChild; if (!e) return;
+    var im = e.tagName === 'IMG' ? e : ((e.textContent || '').trim().length < 160 ? e.querySelector('img') : null); if (!im) { s.__gdHinh = 1; return; }
+    if (!im.complete || !im.naturalHeight) return; s.__gdHinh = 1; if (im.closest('[data-phong],[data-pt]') || e.querySelector('svg')) return; if (e.getBoundingClientRect().height > 130) e.classList.add('gdHinhNep');
+  }
+  /* ⑬ nút từ vựng bài kế: đi theo NHÃN slide, không theo số ghi cứng trong link */
+  D.addEventListener('click', function(ev){ var a = ev.target && ev.target.closest && ev.target.closest('a[data-btvn="tu"]'); if (a && /\?nha=1/.test(a.href) && !/[?&]tv=1/.test(a.href)) a.href = a.href.replace('?nha=1', '?nha=1&tv=1'); }, true);
+  function toiTu(){
+    if (W.__gdTv || !/[?&]tv=1/.test(location.search)) return; var S = D.querySelectorAll('#page section.slide'); if (!S.length) return; W.__gdTv = 1;
+    for (var i = 0; i < S.length; i++) if (/^Vocabulary preview/.test(S[i].getAttribute('data-label') || '')) { if (location.hash !== '#' + (i + 1)) location.hash = '#' + (i + 1); return; }
+  }
+  /* ⑩ bảng ngữ pháp «auto 1fr 1.6fr»: ô tiêu đề đậm 800, thân ba ô một hàng */
+  function bang3(){ [].forEach.call(D.querySelectorAll('#page [style*="grid-template-columns:auto 1fr 1.6fr"]:not([data-gd3])'), function(g){ g.setAttribute('data-gd3', '1'); var C = [].slice.call(g.children), dau = C.filter(function(c){ return /font-weight:\s*800/.test(c.getAttribute('style') || ''); });
+    if (!dau.length) return; dau.forEach(function(c){ c.classList.add('gdTd'); }); C.filter(function(c){ return dau.indexOf(c) < 0; }).forEach(function(c, i){ if (i % 3 === 0) c.classList.add('gdHang'); }); }); }
+  /* ⑭ mục L1 thầy duyệt 24/12: câu KHÔNG chấm có đáp án mẫu (nút Reveal chỉ có trên deck) thì ở nhà em không bao giờ thấy → hiện sau khi em nộp câu chấm của ĐÚNG slide ấy */
+  function mauNha(){
+    if (!/[?&]nha=1/.test(location.search)) return; var b = String((D.body && D.body.getAttribute('data-lesson')) || '').trim().toUpperCase().replace(/-NHA$/, ''), ds = [];
+    try { ds = (JSON.parse(localStorage.getItem('hs:danop:' + b) || '[]') || []).map(String); } catch (e) { return; }
+    [].forEach.call(D.querySelectorAll('#page section.slide'), function(s){ if (!s.querySelector('.rev-btn')) return; var q = [].map.call(s.querySelectorAll('[data-qn]'), function(k){ return String(k.getAttribute('data-qn')); }); if (!q.length) return;
+      var da = q.some(function(x){ return ds.indexOf(x) >= 0; });
+      [].forEach.call(s.querySelectorAll('.rev:not(.utHelp)'), function(r){ if (r.closest('[data-qn],.qitem,.crow,.tfrow')) return; if (da !== r.classList.contains('gdMau')) { r.classList.toggle('gdMau', da); r.classList.toggle('on', da); } }); });
+  }
+  setInterval(function(){ hinhDau(); mauNha(); }, 1500);
+  function lam(){ css(); veSlide(); nutNghe(); bang3(); hinhDau(); mauNha(); toiTu(); if (D.body && D.body.classList.contains('student')) chu(); }
+  lam(); D.addEventListener('DOMContentLoaded', lam); W.addEventListener('load', lam); var n = 0, h = setInterval(function(){ lam(); if (++n > 12) clearInterval(h); }, 700);   /* bundler dựng cây muộn */
+})();
+
+/* ── khoi_dapnha.js ── */
+/* ── khoi_dapnha.js ── */
+/* ==VA-DAPNHA-24-12== Ở NHÀ, slide có câu hỏi mà KHÔNG có câu chấm: em mở được đáp án ngay dưới câu hỏi (gói 88, nối mục L1 thầy duyệt 24/12).
+   Đo 23:35 24/12: nút mở đáp án (.rev-btn) luôn ẩn trên trang em. Trên lớp thì đúng, thầy mở trên deck; ở nhà thì em trả lời xong không bao giờ biết đúng hay sai: A2 15 slide, A1 18 slide.
+   Slide CÓ câu chấm đã có mauNha() trong khoi_giaodienem.js (đáp án hiện sau khi nộp) → không đụng. Slide «Bài tập về nhà» vẫn ẩn: đoạn mẫu ở đó đúng là bài em phải viết.
+   Trên lớp không đổi gì. Tắt: ?dapnha=0 */
+(function(){
+  var W = window, D = document; if (W.__dapNha || !/[?&]nha=1/.test(location.search) || /[?&]dapnha=0/.test(location.search)) return; W.__dapNha = 1;
+  var CHU = '👀 Open after you try';
+  /* cùng kiểu với «👀 Open after you try» đã có ở nhà trên 61 slide A1 (details.tuMo): chữ xanh, không phải viên xanh đặc, khỏi giục em mở sớm */
+  var KIEU = 'background:transparent !important; color:var(--teal) !important; border:0 !important; box-shadow:none !important; border-radius:8px !important; padding:.2em 0 !important; margin:0 !important; font-size:1.9rem !important; font-weight:800 !important; line-height:1.3 !important; min-height:44px !important; text-align:left !important;';
+  var CSS = 'html body.student #page section.slide[data-dapnha] .rev-btn, html.hsONha body.student #page section.slide .h6To .rev-btn{ display:block !important; ' + KIEU + ' }'
+    + 'html body.student #page section.slide[data-dapnha] .crow .rev-btn{ display:inline-block !important; min-width:52px !important; text-align:center !important; margin-left:.4em !important; line-height:40px !important; padding:0 !important; vertical-align:middle; }'
+    + 'html body.student #page section.slide[data-dapnha] .rev{ margin-top:0 !important; }';
+  function css(){ if (D.getElementById('dapNhaCss') || !D.head) return; var s = D.createElement('style'); s.id = 'dapNhaCss'; s.textContent = CSS; D.head.appendChild(s); }
+  function dapCua(b){ var v = b.nextElementSibling; if (v && v.classList.contains('rev')) return v; return b.parentElement ? b.parentElement.querySelector('.rev') : null; }
+  function lam(){ css();
+    [].forEach.call(D.querySelectorAll('#page section.slide'), function(s){
+      var B = s.querySelectorAll('.rev-btn'); if (!B.length) return;
+      var mo = !s.querySelector('[data-qn]') && !s.querySelector('.h6To') && !/Bài tập về nhà/.test(s.getAttribute('data-label') || '');
+      if (mo) { if (!s.hasAttribute('data-dapnha')) s.setAttribute('data-dapnha', '1'); } else if (s.hasAttribute('data-dapnha')) s.removeAttribute('data-dapnha');
+      if (mo || s.querySelector('.h6To')) [].forEach.call(B, function(b){ var x = (b.textContent || '').trim(); if (x === 'Reveal') b.textContent = CHU; else if (x === '🔑') { b.textContent = '👀'; b.setAttribute('role', 'button'); b.setAttribute('aria-label', 'Open after you try'); } }); }); }
+  D.addEventListener('click', function(ev){ var b = ev.target && ev.target.closest && ev.target.closest('section.slide[data-dapnha] .rev-btn'); if (!b) return; var v = dapCua(b); if (v) v.classList.toggle('on'); });
+  lam(); D.addEventListener('DOMContentLoaded', lam); W.addEventListener('load', lam); var n = 0, h = setInterval(function(){ lam(); if (++n > 12) clearInterval(h); }, 700);   /* bundler dựng cây muộn */
+})();
+
+/* ── khoi_soatbai.js ── */
+/* ==VA-SOATBAI-24-12== D1 thầy duyệt 24/12 («tính cả các phiên»): slide «✍ Read – correct – rewrite» trên trang em có ô chép sẵn câu em vừa viết ở slide trước để sửa ngay tại đây.
+   Trước: A1 RW Ch1–Ch8 L2 không có ô, em phải lùi lại một slide; A2 RW Ch5–Ch8 L2 có ô «My corrected sentences» nhưng để trống. A2 RW Ch1–Ch4 L2 («Read your … aloud») đã hiện sẵn câu của em nên để yên.
+   Chép ĐÚNG LÚC em tới slide (không theo nhịp: chép sớm là lấy câu gõ dở). Em đã sửa thì không chép đè. Slide trước chỉ có MỘT ô thì sửa ở đây cũng cập nhật ô ấy, khỏi có hai bản khác nhau.
+   Không chấm, không vào bài nộp (data-khong-giu, không class win: thêm ô .win là lệch thứ tự ô đã lưu trên máy em). Nguồn: khoi_soatbai.js → site/khoi-chung-tq.js (va_tratu_that.py) · kiểm: Khoa A2/6 - Bai Kiem Node/t_soatbai.js */
+(function(){
+  var W = window, D = document; if (W.__soatBai) return; W.__soatBai = 1;
+  var NH = /^✍ Read – correct – rewrite/;
+  function S(){ return [].slice.call(D.querySelectorAll('#page section.slide')); }
+  function nh(s){ return s.getAttribute('data-label') || ''; }
+  function nguon(L, i){ for (var j = i - 1; j >= 0 && j >= i - 3; j--) { var B = L[j].querySelectorAll('textarea.wbox'), T = [].filter.call(B.length ? B : L[j].querySelectorAll('textarea.win'), function(t){ return !t.readOnly; }); if (T.length) return T; }   /* có ô viết bài (.wbox) thì lấy ô ấy, bỏ các ô ghi ý */ return []; }
+  function chu(T){ return T.length === 1 ? String(T[0].value || '') : T.map(function(t){ return String(t.value || '').trim(); }).filter(Boolean).join(' '); }
+  function bao(t, tu){ var e = new W.Event('input', { bubbles: true }); if (tu) e.__kcTu = 1; t.dispatchEvent(e); }
+  function css(){ if (D.getElementById('soatCss') || !D.head) return; var c = D.createElement('style'); c.id = 'soatCss'; c.textContent = 'html body #page textarea.gdSoat{ display:block; width:100%; max-width:112rem; box-sizing:border-box; margin-top:1rem; min-height:4.2rem; resize:vertical; }'; D.head.appendChild(c); }
+  function dung(L, i){
+    var s = L[i]; if (s.__soat) return s.__soat; var h = s.querySelector('h2'), T = nguon(L, i); if (!h || /aloud/i.test(h.textContent) || !T.length) return (s.__soat = { bo: 1 });
+    var ta = [].filter.call(s.querySelectorAll('textarea'), function(t){ return /corrected/i.test(t.placeholder || ''); })[0];
+    if (!ta) { css(); ta = D.createElement('textarea'); ta.className = 'gdSoat'; ta.rows = 3; ta.setAttribute('data-khong-giu', '1'); ta.setAttribute('data-kiemcau', 'hoa,cach,cham'); ta.setAttribute('aria-label', 'My sentences'); ta.placeholder = 'Write your sentences on the slide before this one first.';
+      var v = s.querySelector('.vi'); (v && v.parentNode === h.parentNode ? v : h).insertAdjacentElement('afterend', ta); }
+    if (T.length === 1) ta.addEventListener('input', function(e){ if (e.__kcTu || T[0].value === ta.value) return; T[0].value = ta.value; ta.__chep = ta.value; bao(T[0]); });
+    return (s.__soat = { ta: ta, T: T });
+  }
+  function vao(){
+    var L = S(), i = -1; for (var k = 0; k < L.length; k++) { if (NH.test(nh(L[k]))) dung(L, k); if (L[k].classList.contains('on')) i = k; }
+    if (i < 0 || !NH.test(nh(L[i]))) { W.__soatO = -1; return; } if (W.__soatO === i) return; W.__soatO = i;
+    var o = dung(L, i); if (o.bo) return; var v = chu(o.T), ta = o.ta; if (!v.trim()) return;
+    if (!ta.value.trim() || ta.value === ta.__chep) { ta.__chep = v; if (ta.value !== v) { ta.value = v; bao(ta, 1); } }
+  }
+  W.__soatVao = vao; vao(); D.addEventListener('DOMContentLoaded', vao); setInterval(vao, 700);
+})();
+
+/* ── khoi_otich.js ── */
+/* ==VA-OTICH-24-12== trang em: dòng có ô ☐ để em tự đánh dấu (.crow.chk) hiện ô và bấm được, y như deck thầy. Trước: năm trang A1 Đọc Viết (Ch1 L3, L4 · Ch6 L3 · Ch7 L3 · Ch8 L3) đọc ra như dòng chữ thường,
+   lời dặn bảo «bấm chọn» mà bấm không ăn, vì CSS và tay nghe của .crow.chk chỉ có trong deck. Không chấm, không gửi, không lưu: tải lại trang là ô trống như trên deck.
+   Nguồn: khoi_otich.js → site/khoi-chung-tq.js (va_tratu_that.py). #394 ②. */
+(function () {
+  if (window.__oTich) return; window.__oTich = 1;
+  var d = document, CSS = '#page section.slide .crow.chk{position:relative;cursor:pointer;-webkit-user-select:none;user-select:none;padding-left:2.4em !important;min-height:44px;box-sizing:border-box}'
+    + '#page section.slide .crow.chk::before{content:"☐";position:absolute;left:.75em;top:50%;transform:translateY(-50%);font-weight:800;opacity:.8}'
+    + '#page section.slide .crow.chk.on{background:rgba(62,232,211,.16) !important;border-color:var(--teal,#3ee8d3) !important}'
+    + '#page section.slide .crow.chk.on::before{content:"☑";color:var(--teal,#3ee8d3);opacity:1}';
+  function chay() {
+    var ds = d.querySelectorAll('#page section.slide .crow.chk'); if (!ds.length) return;
+    if (!d.getElementById('cssOTich')) { var s = d.createElement('style'); s.id = 'cssOTich'; s.textContent = CSS; (d.head || d.documentElement).appendChild(s); }
+    [].forEach.call(ds, function (e) { if (!e.hasAttribute('role')) { e.setAttribute('role', 'checkbox'); e.setAttribute('aria-checked', 'false'); e.tabIndex = 0; } });
+  }
+  function doi(e) { var k = e.classList.toggle('on'); e.setAttribute('aria-checked', k ? 'true' : 'false'); }
+  d.addEventListener('click', function (ev) { var e = ev.target && ev.target.closest && ev.target.closest('#page section.slide .crow.chk'); if (e) doi(e); });
+  d.addEventListener('keydown', function (ev) { var e = ev.target; if ((ev.key === ' ' || ev.key === 'Enter') && e && e.matches && e.matches('.crow.chk')) { ev.preventDefault(); doi(e); } });
+  chay(); d.addEventListener('DOMContentLoaded', chay); window.addEventListener('load', chay);
+  var lan = 0, t = setInterval(function () { chay(); if (++lan > 12) clearInterval(t); }, 700);   /* bundler dựng cây muộn, thay cả <head> */
+})();
+
+/* ── khoi_manrong.js ── */
+/* ==VA-MANRONG-24-12== TRANG EM trên LAPTOP: slide «✍ Use what you heard» (15 bài A2 và 16 bài A1 Nghe Nói, L1 và L3) dùng cỡ chữ của deck thầy.
+   Trang em có sẵn khuôn riêng cho điện thoại (≤ 700px); màn rộng thì không, nên trong cột 828px: tên slide 68px, chữ 38–40px, thẻ «④ Speak» lòi khỏi cột 48px,
+   em gõ câu xong thì ô viết và dòng khung câu lòi khỏi thẻ, bật 💡 thì gợi ý chạy ra ngoài thẻ, và ô viết nằm dưới màn đầu (đo 1366 × 700, 24/12).
+   Sửa: thu cả slide còn 62%, giữ riêng câu mẫu, ô viết, hàng kiểm cho đủ lớn (19–22px). Máy tính bảng dựng đứng và điện thoại: không đổi. Bản 2 (24/12 16:4x) thêm 16 bài A1: ô viết từ 652–857px lên 444–515px, tức là lên màn đầu; đo đủ 16 bài, 0 chỗ tràn. Chỉ CSS, không đụng chữ, ô, nút, mã nộp.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_manrong.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D) {
+  var S = 'section.slide[data-label="✍ Use what you heard"]', P = 'html body.student[data-lesson^="A"] #page ' + S, id = 'VA-MANRONG-24-12';
+  var css = '@media (min-width:1000px){'
+    + P + '{zoom:.62;padding-top:3.5rem!important}'
+    + P + ' .uwVd{font-size:2rem!important;line-height:1.35!important;margin:.25rem 0 .75rem!important}'
+    + P + ' textarea.win.winTu{font-size:2.25rem!important;height:11.5rem!important;min-height:11.5rem!important;max-height:none!important}'
+    + ['[data-lesson^="A1"]', '[data-lesson="A2LSC1L3"]'].map(function (x) { return 'html body.student' + x + ' #page ' + S + ' .goiYNut{font-size:1.9rem!important;padding:.35rem 1rem!important}'; }).join('')   /* A2 LS Ch1 L3 cùng khuôn A1: nút 💡 đang 12px */
+    + P + ' .kcDong{font-size:1.95rem!important}'
+    + P + ' .kcDong button{font-size:1.9rem!important;padding-left:.75rem!important;padding-right:.75rem!important}'
+    + 'html body.student.goiYBat[data-lesson^="A2"] #page ' + S + ' .annoiThanh button{font-size:1.9rem!important;padding:.4rem 1rem!important}}';
+  function ganLai() {   /* bundler thay <html> sau khi file chung chạy → gắn lại nếu mất */
+    if (D.getElementById(id)) return;
+    var st = D.createElement('style'); st.id = id; st.textContent = css; (D.head || D.documentElement).appendChild(st);
+  }
+  ganLai(); setInterval(ganLai, 1000);
+})(document);
+
+/* ── khoi_docrong.js ── */
+/* ==VA-DOCRONG-24-12== TRANG EM: ① laptop: slide ĐỌC và slide NGHE chia hai cột, em thấy bài và câu hỏi cùng lúc · ② ô TRUE / FALSE / NOT GIVEN đứng cạnh nhau.
+   ① Trước đây trang em xếp chồng ở mọi cỡ màn (khuôn điện thoại VA-DOCB-11-08) với chữ 32px: trên laptop 1366 × 650 em thấy 2 dòng bài đọc và chưa thấy câu hỏi nào;
+     slide nghe thì bấm ▶ xong phải cuộn mới gặp câu 1 (đo 24/12 bằng do_ngang.mjs). Nay màn rộng từ 1000px và nằm ngang thì bài bên trái, câu hỏi bên phải (kéo vạch giữa để chia lại),
+     chữ 21–26px; slide nghe: ô ▶ và lời nhắc bên trái, câu hỏi bên phải. Điện thoại, máy tính bảng dựng đứng: không đổi.
+   ② Thầy 09/12: «nút true false đang quá dài … xem chỗ nào bị tương tự sửa luôn». VA-TFGON-09-12 chưa ăn ở câu mà ba ô nằm thẳng trong .tfrow (B1, B2 Đọc Viết): trang em có luật
+     «html body.student #page .tfrow{flex-direction:column}» mạnh hơn, nên mỗi ô vẫn dài hết hàng, năm câu phải cuộn hai màn điện thoại. Nay các ô xếp cạnh nhau ở mọi cỡ màn.
+   ③ Các slide còn lại trên laptop thấp (cao dưới 860px): chữ thân bài 32px → 24px (khuôn trang em đặt cỡ cho điện thoại rồi phóng theo bề ngang, không nhìn bề cao). Thầy 09/12: «cỡ chữ … bị tăng to quá
+     nên nếu không cuộn xuống sẽ đọc được rất ít» · «hạn chế bắt học sinh cuộn nhé». Game nối từ vừa trọn một màn cùng nút Start. Chỉ trang A1, A2, B1, B2; GIA và A0 giữ nguyên.
+   ④ Nút «🔍 Check grammar» dưới ô viết hiện đủ chữ trên laptop, máy tính bảng (trước đây «🔍 Chec…»).
+   Chỉ cách bày, không đụng chữ, câu, nút, mã nộp. Nút A−/A+ của em vẫn dùng được. Trình duyệt cũ không có :has() thì phần ① giữ như cũ.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_docrong.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D) {
+  if (!D || !D.documentElement || window.__docRong) return; window.__docRong = 1;
+  var id = 'VA-DOCRONG-24-12', MAN = '(min-width:1000px) and (min-aspect-ratio:5/4)';
+  var P = 'html:root body.student #page', S = P + ' > section.slide.rws', DOC = S + ':not(.lws)', NGHE = S + '.lws', TF = P + ' .tfrow.tfcheck';
+  var css = TF + '{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important}'
+    + TF + ' > .qt,' + TF + ' > .fix{flex:1 0 100%!important}'
+    + TF + ' > .qopt{flex:0 0 auto!important;width:auto!important;min-width:5.6em!important;margin:0!important}'
+    + TF + ' > div:has(> .qopt){align-items:center!important;flex-wrap:wrap!important}'
+    + '@supports selector(:has(a)){@media ' + MAN + '{'
+    + 'html:root:has(body.student #page > section.slide.rws.on){--base:10.5px}'
+    + P + ':has(> section.slide.rws.on){max-width:min(1360px,calc(100vw - 112px))!important}'
+    + S + '{--capTop:8px!important}'   /* toàn màn: khỏi chừa 52px cho lỗ camera của điện thoại */
+    /* đọc: bài trái, câu phải, mỗi bên cuộn riêng, vừa đúng một màn */
+    + P + ':has(> section.slide.rws:not(.lws).on){padding-bottom:0!important}'
+    + DOC + '.on{margin-top:var(--drKeo,0px)!important;height:calc(var(--visH,100svh) - var(--navh,60px) - 59px)!important;max-height:calc(var(--visH,100svh) - var(--navh,60px) - 59px)!important}'
+    + 'html:root body.student.coFSn.barAn #page > section.slide.rws:not(.lws).on{height:calc(var(--visH,100svh) - 57px)!important;max-height:calc(var(--visH,100svh) - 57px)!important}'
+    + DOC + ' .rws-body{flex-direction:row!important;gap:0!important;padding-bottom:0!important}'
+    + DOC + ':not(.only-text):not(.only-q) .rws-body > .rws-left{flex:0 0 calc(var(--chiaN,51)*1%)!important}'
+    + DOC + ' .rws-body > .rws-left{width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;border-radius:12px 0 0 12px!important}'
+    + DOC + ' .rws-body > .rws-right{flex:1 1 0!important;min-width:0!important;min-height:0!important;border-radius:0 12px 12px 0!important}'
+    + DOC + ' .rws-body > .rws-right > .rqs{padding-bottom:56px!important}'
+    + DOC + ' > [data-visao-a1-phieu]{align-self:flex-end!important;margin:5px 0 0!important;padding:3px 16px!important;font-size:15px!important}'
+    + DOC + ' .rws-body > .rws-grip{flex:0 0 14px!important;width:14px!important;height:auto!important;cursor:col-resize!important}'
+    + DOC + ' .rws-body > .rws-grip::before{width:4px!important;height:52px!important}'
+    + DOC + ' .rws-body > .rws-grip::after{top:0!important;bottom:0!important;left:-6px!important;right:-6px!important}'
+    /* nghe: ô ▶ + lời nhắc đứng yên bên trái, câu hỏi bên phải */
+    + NGHE + '.on{margin-top:var(--drHa,0px)!important}'   /* toàn màn: thanh nghe từng đè mất đầu slide */
+    + NGHE + ' .rws-body{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:14px!important}'
+    + NGHE + ' .rws-body > .rws-left{flex:0 0 33%!important;position:sticky!important;top:var(--drNghe,110px)!important}'
+    + NGHE + '.drDai .rws-body > .rws-left{flex-basis:50%!important;position:static!important}'   /* cột trái là một bài đọc dài: chia đôi, cuộn theo trang */
+    + NGHE + ' .rws-body > .rws-right{flex:1 1 0!important;min-width:0!important}'
+    /* mở 📜 lời thoại: nằm gọn nửa trái, câu hỏi vẫn thấy ở nửa phải (trước đây tấm lời thoại che cả câu hỏi) */
+    + 'html:root:has(#script:not([hidden])) body.student #page > section.slide.rws.lws .rws-body > .rws-left{flex-basis:48%!important}'
+    + 'html:root:has(#page > section.slide.rws.lws.on) body.student #script:not([hidden]){left:calc(50vw - min(1360px,100vw - 112px)/2)!important;right:auto!important;width:calc(min(1360px,100vw - 112px)*.485)!important;max-width:none!important;border-radius:0 0 12px 12px!important}'
+    + 'html:root:has(#page > section.slide.rws.lws.on) body.student #script:not([hidden]) p{font-size:1.75rem!important}'
+    + 'html:root body.student.vaButCo:has(#page section.slide.on.lws) #abar .ab1{padding-right:var(--drBut,154px)!important}'
+    + '}@media ' + MAN + ' and (min-width:1440px){html:root:has(body.student #page > section.slide.rws.on){--base:11.5px}}'
+    + '@media ' + MAN + ' and (min-width:1800px){html:root:has(body.student #page > section.slide.rws.on){--base:13px}}}';
+  /* ③ mọi slide khác: chữ vừa màn laptop. Trừ slide «✍ Use what you heard» (đã có khoi_manrong.js lo riêng) */
+  if (!/hoc-(grammar|a0)/.test(location.pathname)) css += '@supports selector(:has(a)){@media (min-width:1000px) and (max-height:860px){html:root:not(:has(section.slide.on[data-label="✍ Use what you heard"])){--base:12px}'
+    + P + ' #ntSlide .ntThe,' + P + ' section#ntSlide .ntThe{min-height:62px!important}'
+    + P + ' > section.slide .luoiTu{gap:10px 14px!important}' + P + ' > section.slide .luoiTu > .vcard{padding-top:14px!important;padding-bottom:11px!important}' + P + ' > section.slide .luoiTu > .vcard .big{font-size:30px!important}}}';
+  /* ④ hàng «🔊 Listen | 🔍 Check grammar» dưới ô viết: hai nút chia đều nên thẻ hẹp cắt mất chữ («🔍 Chec…»: laptop cần 289px, nút rộng 173px). Nay nút rộng theo chữ, thiếu chỗ thì xuống hàng */
+  var NUT = P + ' .slide .kcDong > button.kcNghe,' + P + ' .slide .kcDong > button.kngNut';
+  css += '@media (min-width:480px){' + NUT + '{flex:1 1 auto!important;padding-left:.45rem!important;padding-right:.45rem!important}}@media (min-width:700px) and (max-height:860px){' + NUT.replace(/\.slide/g, 'section.slide[data-viet-luon]') + '{font-size:22px!important}}';
+  function rong() { try { return matchMedia(MAN).matches && CSS.supports('selector(:has(a))'); } catch (e) { return false; } }
+  function dat(k, v) { var R = D.documentElement; if (R && R.style.getPropertyValue(k) !== v) R.style.setProperty(k, v); }   /* đọc lại documentElement mỗi lần: bundler thay thẻ <html> sau khi file chung chạy */
+  function dinh() {   /* hàng nút trên cùng cao 46px: slide đọc bắt đầu ngay dưới nó; ô ▶ của slide nghe dính ngay dưới thanh nghe */
+    var p = D.getElementById('page'), a = D.getElementById('abar'); if (!p || !rong()) return;
+    var t = p.offsetTop + (parseFloat(getComputedStyle(p).paddingTop) || 0); dat('--drKeo', Math.round(53 - t) + 'px');
+    var b = a ? a.getBoundingClientRect() : null; if (b && b.height > 20) { dat('--drNghe', Math.round(b.bottom + 8) + 'px'); dat('--drHa', Math.max(0, Math.round(b.bottom + 8 - t)) + 'px'); }
+    if (!dinh.xong && (dinh.lan = (dinh.lan || 0) + 1) > 6) dinh.xong = 1; if (!dinh.xong) [].forEach.call(D.querySelectorAll('#page > section.slide.rws.lws .rws-left .rtext'), function (x) { if (x.textContent.length > 500) x.closest('.slide').classList.add('drDai'); });
+    var h = D.getElementById('vaButHop'), k = h ? h.getBoundingClientRect() : null; if (k && k.width) dat('--drBut', Math.round(innerWidth - k.left + 12) + 'px');   /* trên lớp ba nút 🖍 ↶ 🧽 dời sang trái, đè mất số phút của bài nghe */
+  }
+  function ganLai() {   /* bundler thay <html> sau khi file chung chạy → gắn lại nếu mất */
+    if (!D.getElementById(id)) { var st = D.createElement('style'); st.id = id; st.textContent = css; (D.head || D.documentElement).appendChild(st); }
+    var p = D.getElementById('page'); if (p && p !== daXem && window.MutationObserver) { daXem = p; var mo = new MutationObserver(dinh); [].forEach.call(p.children, function (x) { if (x.classList && x.classList.contains('rws')) mo.observe(x, { attributes: true, attributeFilter: ['class'] }); }); }   /* đổi slide là đo lại ngay, khỏi nhảy */
+    dinh();
+  }
+  var daXem = null;
+  ganLai(); setInterval(ganLai, 700); addEventListener('resize', dinh);
+  /* kéo vạch giữa sang trái / phải (màn hẹp: để nguyên cách kéo lên xuống sẵn có) */
+  var keo = null;
+  D.addEventListener('pointerdown', function (e) { var g = e.target && e.target.closest && e.target.closest('.slide.rws:not(.lws) .rws-grip'); if (!g || !rong()) return; keo = g; try { g.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  D.addEventListener('pointermove', function (e) { if (!keo) return; var r = keo.parentElement.getBoundingClientRect(); if (r.width) dat('--chiaN', Math.max(30, Math.min(70, (e.clientX - r.left) / r.width * 100)).toFixed(1)); e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  ['pointerup', 'pointercancel'].forEach(function (k) { D.addEventListener(k, function () { keo = null; }, true); });
+})(document);
+
+/* ── khoi_luoirong.js ── */
+/* ==VA-LUOIRONG-24-12== TRANG EM trên laptop: slide thường đứng đủ cột như deck của thầy, thay vì một cột dài kiểu điện thoại.
+   Vì sao có lỗi: VA-COT1-12-08 xếp mọi lưới nhiều cột về một cột cho điện thoại 412px nhưng không giới hạn bề ngang màn, nên laptop cũng bị. Slide «Predict» ảnh một dải, câu hỏi nằm dưới màn;
+     slide nói bốn bước chiếm nửa màn chỉ để ghi tên bước.
+   Nay màn nằm ngang từ 1000px: ① khung bài rộng 1240px (cùng lề trái với slide đọc, slide nghe) ② lưới nào deck đặt nhiều cột thì trở lại đúng số cột ấy; lưới đang chỉ hiện một thẻ (thẻ kia chờ em bấm 💡 Gợi ý) thì giữ một cột, thẻ kia hiện ra mới chia; ô chật tới mức chữ lòi ra ngoài thì lưới ấy cũng trở lại một cột
+     ④ khung rộng làm hình cao quá màn thì khung tự hẹp lại cho cả hình lẫn việc của em nằm trong một màn; đủ cột thì tràn mà một cột lại vừa một màn thì giữ một cột
+     ③ ảnh trong lưới cao tới 56% màn, khỏi bị cắt; ảnh đứng chung hàng với chữ về đúng bề rộng deck đặt.
+   Đi cùng khoi_docrong.js (mục ③ của khối ấy đặt cỡ chữ cho màn laptop). Chạy ở A1, A2, B1, B2, GIA, A0. Không đụng điện thoại, máy tính bảng dựng đứng; không đổi chữ, câu, nút, mã nộp; không sửa thuộc tính style của thẻ (nhiều luật cũ dò theo nguyên văn style).
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_luoirong.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D) {
+  if (!D || window.__luoiRong) return; window.__luoiRong = 1; var LE = /hoc-(grammar|a0)/.test(location.pathname);
+  var id = 'VA-LUOIRONG-24-12', MAN = '(min-width:1000px) and (min-aspect-ratio:5/4)', P = 'html:root body.student #page', S = P + ' > section.slide:not(.rws)', T = '#page > section.slide:not(.rws)', COT = [], ANH = [], HEP = [1120, 1000, 860], daXem = null;
+  function css() {
+    return (LE ? '@media (min-width:1000px) and (max-height:860px){html:root{--base:12px}}' : '')   /* GIA, A0: cỡ chữ cho màn laptop; A1, A2, B1, B2 đã có ở khoi_docrong.js mục ③ */
+      + '@supports selector(:has(a)){@media ' + MAN + '{' + P + ':has(> section.slide.on:not(.rws)){max-width:min(1240px,calc(100vw - 112px))!important}'
+      + HEP.map(function (w) { return P + '[data-lrw="' + w + '"]:has(> section.slide.on:not(.rws)){max-width:' + w + 'px!important}'; }).join('')
+      + COT.map(function (c, k) { return S + ' [data-cotk][data-cotg="' + (k + 1) + '"]{grid-template-columns:' + c + '!important}'; }).join('') + S + ' [data-cotg]:not([data-cotg="0"]) img{max-height:56vh!important}'
+      + ANH.map(function (w, k) { return S + ' [data-cota="' + (k + 1) + '"]{width:' + w + '!important;max-width:34%!important;flex:none!important}'; }).join('')
+      + S + ' .grid#vocab.luoiTu{grid-template-columns:repeat(var(--cotTu2,var(--cotTu,4)),minmax(0,1fr))!important}'   /* VA-TUBONCOT-24-12: tám thẻ từ bốn cột như deck, đủ một màn 1366×657 (trước: hai cột, hàng cuối chìm dưới thanh) */
+      + S + ' .grid#vocab.luoiTu .vcard .big{position:relative!important;padding-left:46px!important;font-size:var(--coTu,clamp(20px,2.1vw,30px))!important;word-break:normal!important}' + S + ' .grid#vocab.luoiTu .vcard .big > button.say{position:absolute!important;left:-6px!important;top:calc(.62em - 17px)!important;margin:0!important}' + S + ' .grid#vocab.luoiTu .vcard .vdef{font-size:19px!important;line-height:1.35!important}' + S + ' .grid#vocab.luoiTu .vcard .vdef .ipa{font-size:17px!important}' + S + ' .grid#vocab.luoiTu .vcard .vdef .viNghia{font-size:19px!important}'   /* loa một cột riêng: từ dài không rớt xuống dưới loa, từ hai chữ thẳng hàng với nhau */
+      + S + ' .kdTam.grid#vocab{grid-template-columns:repeat(4,minmax(0,1fr))!important}' + S + ' .kdTam.grid#vocab .vcard{padding-top:12px!important;padding-bottom:10px!important}' + S + ' .kdTam.grid#vocab.luoiTu .vcard .big{padding-left:0!important}' + S + ' .kdTam.grid#vocab .vcard .big .em{height:72px!important;font-size:60px!important}' + S + ' .kdTam.grid#vocab .vcard .big .em svg{width:70px!important;height:70px!important}' + S + ' .kdTam.grid#vocab.luoiTu .vcard .big > button.say{top:-4px!important}'   /* A0: tám thẻ từ có hình, bốn cột như deck; loa ở góc thẻ, hai hàng vừa một màn (trước: hàng dưới chìm sau thanh nút) */
+      + S + ' > .cumHop.gap{display:block!important;width:fit-content!important}}}';   /* viên 📖 «… · Mở» đứng riêng một hàng: chữ laptop nhỏ đi thì nó chen lên cùng hàng với nhãn, lệch 15px (Nghiệm Thu 17:26) */
+  }
+  function moi(L, v) { var k = L.indexOf(v); return String(k < 0 ? L.push(v) : k + 1); }
+  function loi(o) {   /* có chữ nào ra khỏi mép phải của ô không */
+    var r = o.getBoundingClientRect(), w = D.createTreeWalker(o, 4), R = D.createRange(), n, q; if (!r.width) return false;
+    while ((n = w.nextNode())) { if (!n.data.trim()) continue; R.selectNodeContents(n); q = R.getBoundingClientRect(); if (q.width && q.right > r.right + 3) return true; } return false;
+  }
+  function hien(e) { return [].filter.call(e.children, function (c) { return getComputedStyle(c).display !== 'none'; }); }
+  function dau(e, v) { if (e.getAttribute('data-cotg') !== v) e.setAttribute('data-cotg', v); }
+  function chia(L) {   /* L: các lưới của slide, lưới trong đứng trước lưới ngoài. Trả hết về đủ cột rồi mới soát, vì lưới ngoài đổi thì bề rộng lưới trong đổi theo */
+    L.forEach(function (e) { dau(e, hien(e).length < 2 ? '0' : e.getAttribute('data-cotk')); });   /* đang hiện từ hai thẻ trở lên mới chia cột */
+    L.forEach(function (e) { if (e.getAttribute('data-cotg') !== '0' && hien(e).some(loi)) dau(e, '0'); });   /* ô chật quá, chữ lòi ra ngoài (iPad nằm ngang) thì lưới ấy trở lại một cột */
+  }
+  function day(s) {   /* đáy của slide, tính từ đầu trang */
+    var b = 0; [].forEach.call(s.children, function (c) { var y = getComputedStyle(c), r; if (y.display === 'none' || /fixed|absolute/.test(y.position)) return; r = c.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); }); return b + (window.pageYOffset || 0);
+  }
+  function tu(s) {   /* ==VA-TUVUA-24-12== thẻ từ: từ dài nhất phải nằm trọn một dòng. Năm cột mà chữ phải nhỏ hơn 25px thì về bốn cột rồi mới thu chữ (LS Ch7 L3 «environmentally» từng gãy đôi, mười bài A2 có từ rớt xuống dưới nút loa) */
+    var g = s.querySelector('.grid#vocab.luoiTu:not(.kdTam)'), R = D.documentElement.style; if (!g) return; var V = hien(g).filter(function (v) { return v.querySelector('.big'); }), y = getComputedStyle(g), rong = g.clientWidth; if (!V.length || !rong) return;
+    var khoa = [rong, innerWidth, V.length].join(); if (g.__tu === khoa) return; g.__tu = khoa;
+    var o = getComputedStyle(V[0].querySelector('.big')), v0 = getComputedStyle(V[0]), k = D.createElement('canvas').getContext('2d'), M = 0, c0 = Math.ceil(V.length / 2), max = Math.min(30, innerWidth * .021), hut = parseFloat(y.columnGap) || 14, le = parseFloat(v0.paddingLeft) + parseFloat(v0.paddingRight) + 54, gian = (parseFloat(o.letterSpacing) || 0) / parseFloat(o.fontSize) * 100, c, co;
+    k.font = o.fontWeight + ' 100px ' + o.fontFamily;
+    V.forEach(function (v) { [].forEach.call(v.querySelector('.big').childNodes, function (n) { if (n.nodeType !== 3 && (n.tagName === 'BUTTON' || getComputedStyle(n).display === 'none')) return; String(n.textContent).split(/\s+/).forEach(function (w) { M = Math.max(M, k.measureText(w).width + gian * w.length); }); }); });
+    if (!M) return; for (c = c0; ; c--) { co = Math.min(max, ((rong - hut * (c - 1)) / c - le) / M * 100); if (co >= 25 || co >= max || c <= Math.min(c0, 4)) break; }
+    R.setProperty('--cotTu2', c); R.setProperty('--coTu', Math.max(18, Math.floor(co * 10) / 10) + 'px');
+  }
+  function xep() {   /* slide đang mở: đủ cột ở khung rộng nhất mà slide vừa một màn (hình co giãn theo khung: khung rộng quá thì hình cao quá màn, em phải cuộn mới thấy hết). Không cỡ nào vừa mà một cột lại vừa thì để một cột; vẫn không vừa thì giữ đủ cột như deck, lấy khung cho slide thấp nhất */
+    var p = D.getElementById('page'), s = p && D.querySelector(T + '.on'); if (!s) return; if (s.getAttribute('data-label') === 'Title') return p.removeAttribute('data-lrw');
+    tu(s);
+    var L = [].slice.call(s.querySelectorAll('[data-cotk]:not([data-cotk="0"])')).reverse(), R = D.documentElement.style, khoa = [innerWidth, innerHeight, R.getPropertyValue('--tz'), R.getPropertyValue('--nguoi')].concat(L.map(function (e) { return hien(e).length; })).join();
+    function dat(w) { if (w) p.setAttribute('data-lrw', w); else p.removeAttribute('data-lrw'); }
+    if (s.__lr && s.__lr[0] === khoa) { if ((p.getAttribute('data-lrw') || '') !== s.__lr[1]) dat(s.__lr[1]); return; }
+    if (s.__lr && /^(INPUT|TEXTAREA|SELECT)$/.test((D.activeElement || {}).tagName)) return;   /* em đang gõ, bàn phím ảo làm màn thấp đi: đừng xếp lại */
+    R.removeProperty('--thu');   /* cỡ thu của slide trước còn sót; VA-VUA đặt lại trong 0,2 giây */
+    var nav = D.getElementById('nav'), cao = innerHeight - (nav ? nav.getBoundingClientRect().height : 60) - 4, max = Math.min(1240, innerWidth - 112), K = [''].concat(HEP.filter(function (w) { return w < max; })), H = [], i, k = 0, nho;
+    function thu(k) { dat(k === 'mot' ? '' : k); if (k === 'mot') L.forEach(function (e) { dau(e, '0'); }); else chia(L); return day(s); }
+    for (i = 0; i < K.length; i++) { H[i] = thu(K[i]); if (H[i] <= cao) break; }
+    if (i < K.length) k = i; else if (L.length && thu('mot') <= cao) k = -1; else { nho = Math.min.apply(null, H) * 1.025; while (H[k] > nho) k++; thu(K[k]); }
+    s.__lr = [khoa, k < 0 ? '' : String(K[k])];
+  }
+  function canh() {   /* đổi slide là xếp ngay trước khi vẽ, khỏi nhảy */
+    var p = D.getElementById('page'); if (!p || p === daXem || !window.MutationObserver) return; daXem = p;
+    var mo = new MutationObserver(function () { try { if (matchMedia(MAN).matches) xep(); } catch (e) {} }); [].forEach.call(p.children, function (x) { if (x.tagName === 'SECTION') mo.observe(x, { attributes: true, attributeFilter: ['class'] }); });
+  }
+  function gan() {
+    try { if (!matchMedia(MAN).matches) return; } catch (e) { return; }
+    var n = COT.length + ANH.length, st = D.getElementById(id);
+    [].forEach.call(D.querySelectorAll(T + ' [style*="grid-template-columns"]:not([data-cotk]):not([data-gd3]),' + T + ' .grid.twocol:not([data-cotk]):not(#vocab):not(.luoiTu):not(.wuThe)'), function (e) {
+      var c = e.style.gridTemplateColumns || (e.querySelector('.vcard') ? '' : '1fr 1fr'), k = !c || c === '1fr' || e.children.length < 2 ? '0' : moi(COT, c); e.setAttribute('data-cotk', k); e.setAttribute('data-cotg', k); });
+    [].forEach.call(D.querySelectorAll(T + ' [data-cotk]:not([data-cotk="0"]) img:not([data-cota]):not(:only-child)'), function (m) {   /* ảnh chung hàng với chữ: luật điện thoại ép ảnh rộng 100% nên đẩy chữ ra ngoài thẻ */
+      var c = m.parentNode, y = getComputedStyle(c); if (/flex/.test(y.display) && !/col/.test(y.flexDirection) && c.textContent.trim()) m.setAttribute('data-cota', moi(ANH, m.style.width || 'auto')); });
+    if (!st) { st = D.createElement('style'); st.id = id; (D.head || D.documentElement).appendChild(st); n = -1; } if (n !== COT.length + ANH.length) st.textContent = css();
+    canh(); xep();
+  }
+  function som() { setTimeout(gan, 40); }
+  D.addEventListener('load', function (e) { var m = e.target, s = m && m.tagName === 'IMG' && m.closest && m.closest('section.slide'); if (s && s.__lr) { s.__lr = null; som(); } }, true);   /* ảnh nạp xong thì đo lại */
+  gan(); setInterval(gan, 900); addEventListener('resize', gan); addEventListener('hashchange', som); addEventListener('click', som, true);   /* bundler thay <html> sau khi file chung chạy → đánh dấu lại */
+})(document);
+
+/* ── khoi_bialaptop.js ── */
+/* ==VA-BIALAPTOP-24-12== TRANG EM trên laptop: slide BÌA chia hai cột, tên bài bên trái, ảnh bìa hiện trọn bên phải.
+   Trước đây ảnh bìa bị ép thành dải thấp dưới các dòng chữ rồi cắt trên dưới: 101 bài A1, A2 mất đầu người trong ảnh (trung vị còn thấy 35% ảnh ở 1366 × 650, đo 24/12 bằng do_lap.mjs).
+   Deck của thầy vẫn để ảnh bên phải; nay trang em trên laptop giống vậy. Chỉ CSS, chỉ màn nằm ngang từ 1000px; điện thoại, máy tính bảng dựng đứng không đổi. Bìa không có ảnh thì để yên.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_bialaptop.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D) {
+  if (!D || window.__biaLaptop) return; window.__biaLaptop = 1;
+  var id = 'VA-BIALAPTOP-24-12', P = 'html:root body.student #page', B = P + ' > section.slide.on[data-label="Title"]:has(img)', A = B + ' > img,' + B + ' > :has(img)', HAI = B + ' > :has(> img ~ img)';
+  var G = 'html:root:has(body.student #page > section.slide.on[data-label="Title"] img)';
+  var css = '@supports selector(:has(a)){@media (min-width:1000px) and (min-aspect-ratio:5/4) and (max-height:1000px){' + G + '{--base:14px}}@media (min-width:1000px) and (min-aspect-ratio:5/4) and (max-height:860px){' + G + '{--base:12px}}@media (min-width:1000px) and (min-aspect-ratio:5/4){'
+    + P + ':has(> section.slide.on[data-label="Title"] img){max-width:min(1240px,calc(100vw - 112px))!important}'
+    + B + '{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,46%)!important;grid-template-rows:1fr repeat(10,auto) 1fr!important;gap:0 44px!important;justify-items:start!important;min-height:calc(var(--visH,100svh) - var(--navh,60px) - 130px)!important}'
+    + B + '::before{content:"";grid-column:1;grid-row:1}'   /* hàng đầu và hàng cuối giãn đều: khối chữ đứng giữa theo chiều cao ảnh */
+    + B + ' > *{grid-column:1!important;min-width:0!important}'
+    + A + '{grid-column:2!important;grid-row:1 / -1!important;align-self:center!important;position:static!important;transform:none!important;animation:none!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;margin:0!important;box-sizing:border-box!important}'
+    + B + ' img{width:100%!important;height:auto!important;max-height:calc(var(--visH,100svh) - var(--navh,60px) - 130px)!important;object-fit:cover!important}'
+    /* bìa có hai ảnh (14 bài A1): hai ảnh cạnh nhau, chữ đi kèm xuống hàng dưới */
+    + HAI + '{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important;align-items:center!important}' + HAI + ' > :not(img){grid-column:1 / -1!important}' + HAI + ' .pill{margin-bottom:8px!important}'
+    + '}}';
+  function gan() { if (D.getElementById(id)) return; var st = D.createElement('style'); st.id = id; st.textContent = css; (D.head || D.documentElement).appendChild(st); }
+  gan(); setInterval(gan, 900);   /* bundler thay <html> sau khi file chung chạy → gắn lại nếu mất */
+})(document);
+
+/* ── khoi_dienthoai.js ── */
+/* ==VA-DIENTHOAI-24-12== TRANG EM trên điện thoại (riêng việc ① làm cho cả laptop, máy tính bảng). Đo 24/12 trên 324 trang ở 390 × 800:
+   ① Đáy trang trống hơn 300px: slide đã vừa một màn vẫn cuộn được, cuộn tới cuối thì nửa màn trống. Vì bốn bản vá cùng chừa chỗ cho nút nổi (VA-VUA body 116px · VA-TUONGPHAN 19/10 #page 110px · VA-DTGON 04/12 slide 150px · VA-DTGEM2 05/12 #page 157px).
+      Cũng vì vậy bộ «vừa đúng một màn» VA-VUA (thầy chốt 08/08) đo sai: slide ngắn bị thu chữ vô cớ, slide hơi dài thì không thu nữa. Nay chừa MỘT lần, vừa đủ để dòng cuối lên khỏi nút nổi.
+   ② Nút em phải chạm quá nhỏ (chỉ màn hẹp tới 700px): 📤 Send to teacher cao 26px, 💡 Gợi ý 23px, 🔊 từng câu thoại 20px; ngón tay cần khoảng 40px. Nút nằm chung dòng với chữ (🔊 câu thoại, ⓘ, «Mở») giữ nguyên hình, chỉ nới vùng chạm quanh nó.
+   ③ Nghĩa của từ gạch chấm trong lời thoại 📜 chỉ còn 9,6px trên điện thoại (việc 7 đo 21:3x) → ít nhất 13px, mọi màn.
+   ④ Slide nghe (chỉ màn hẹp): câu đầu tiên nằm dưới mép màn (ảnh trang trí cao 219px, dòng số câu lặp hai lần) → ảnh còn một dải, dòng lặp ẩn đi (Nghiệm Thu đo 21:0x).
+   Chỉ CSS và một dấu data-dt-thua; không đổi chữ, câu, khoá, thứ tự. Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_dienthoai.js → site/khoi-chung-tq.js (va_tratu_that.py). Bài kiểm: do_man_chromium/t_dienthoai.mjs · đo: do_cuon.mjs, do_dt.mjs, do_caudau.mjs */
+(function (D) {
+  if (!D || window.__dienThoai) return; window.__dienThoai = 1;
+  var id = 'VA-DIENTHOAI-24-12', P = 'html:root body.student #page#page section.slide ';
+  var DAY = 112;   /* mép trên nút nổi 📋 Phiếu cách đáy màn 107px (thanh nút 61px, nút 📖 99px); mở ở nhà thì nút ấy cao hơn 21px */
+  function ap(ds, luat) { return ds.split(',').map(function (x) { return P + x; }).join(',') + '{' + luat + '}'; }
+  /* ① cho màn rộng: laptop từ 1000px chừa đúng thanh nút 61px (nút 📖 nằm ngoài cột chữ; slide có nút 📋 Phiếu thì chừa thêm 72px như cũ), máy tính bảng chừa cả nút nổi */
+  var RONG = '@media (min-width:701px){html:root body.student:not(.kbMo){padding-bottom:132px!important}html:root body.student:not(.kbMo) #page#page{padding-bottom:0!important}html:root body.student #page#page section.slide{padding-bottom:0!important}html:root body.student.tnDang.tnDang:not(.kbMo){padding-bottom:calc(var(--tnDay,84px) + 100px)!important}}'
+    + '@media (min-width:1000px){html:root body.student:not(.kbMo){padding-bottom:62px!important}html.coPhieuNoi:root body.student #page#page section.slide.on:not(.rws){padding-bottom:72px!important}}';
+  var css = '@media (max-width:700px){'
+    /* ① đáy trang chừa chỗ MỘT lần cho thanh nút và hai nút nổi. Bốn bản vá cùng chừa nên slide nào cũng cuộn thêm được hơn 300px trống; slide đang có thanh 🎙 dính đáy (tnDang) thì chừa thêm cho thanh ấy */
+    + 'html:root body.student:not(.kbMo){padding-bottom:' + DAY + 'px!important}html.hsONha:root body.student:not(.kbMo){padding-bottom:' + (DAY + 21) + 'px!important}html:root body.student.tnDang.tnDang:not(.kbMo){padding-bottom:calc(var(--tnDay,84px) + 100px)!important}html:root body.student:not(.kbMo) #page#page{padding-bottom:0!important}html:root body.student #page#page section.slide{padding-bottom:0!important}'
+    + ap('button.gnSend,button.voNut', 'min-height:44px!important;padding:6px 18px!important;margin-right:12px!important')
+    + ap('button.ghNghe,button.kcNghe,button.kngNut,button.kcDocNghe,button.tbtn,button.tkNghe,button.spCauAn,button.spCauNghe,button.s14b,button.ncTatNut,button.ncChonNut,button.ncDungNut,input.hgO,input.hnO,input.win', 'min-height:40px!important')
+    + ap('button.goiYNut,button.ghiXoa', 'min-height:36px!important;padding:4px 14px!important')
+    + ap('button.dvNghe,button.kickHoi,button.cumGap', 'position:relative!important;overflow:visible!important')
+    + ap('button.dvNghe::after,button.kickHoi::after,button.cumGap::after', 'content:"";position:absolute;inset:-10px -9px')
+    /* ④ slide nghe, slide đọc: câu đầu tiên lên gần hơn. Ảnh trang trí của bài nghe còn một dải (ảnh phải đọc mới làm được bài để object-fit:contain thì giữ nguyên), dòng số câu lặp lại ngay dưới thì ẩn */
+    + ap('.rws-right > .rhead[data-dt-thua]', 'display:none!important')
+    + ap('.rqs', 'padding-top:3px!important') + ap('.qrule', 'padding:4px 10px!important;margin:3px 0 2px!important') + ap('.qvi', 'padding:3px 10px!important;margin:2px 0!important')
+    + 'html:root body.student #page section.slide.lws .rws-left .card > img:not([style*="contain"]){aspect-ratio:auto!important;height:96px!important;max-height:96px!important;object-fit:cover!important}'
+    + 'html:root body.student #page section.slide.lws .rws-left .rtext{font-size:1.6rem!important;padding-bottom:4px!important}html:root body.student #page section.slide.lws .rws-left .rtext .rp{line-height:1.45!important;margin-bottom:4px!important}'
+    + '}html body #script .rw .rm{font-size:max(13px,.82em)!important}' + RONG;
+  function gan() {
+    if (D.getElementById(id)) return;
+    var st = D.createElement('style'); st.id = id; st.textContent = css; (D.head || D.documentElement).appendChild(st);
+    if (window.__vuaThu) try { window.dispatchEvent(new Event('resize')); } catch (e) {}   /* VA-VUA đã chọn cỡ chữ lúc đáy trang còn chừa ba lần → báo nó đo lại */
+  }
+  function thua() {   /* «Questions 7–12» rồi ngay dưới lại «Questions 7–12 · Note completion»: đánh dấu dòng trên */
+    [].forEach.call(D.querySelectorAll('.rws-right:not([data-dt-xem])'), function (k) {
+      k.setAttribute('data-dt-xem', '1'); var a = k.querySelector(':scope > .rhead'), b = k.querySelector('.qhead'); if (!a || !b || a.querySelector('button,a,.aud')) return;
+      var x = /Questions?\s+(\d+)/i.exec(a.textContent), y = /Questions?\s+(\d+)/i.exec(b.textContent); if (x && y && x[1] === y[1]) a.setAttribute('data-dt-thua', '1');
+    });
+  }
+  gan(); setInterval(function () { gan(); thua(); }, 900);   /* bundler thay cả <html> sau khi file chung chạy → gắn lại */
+  try { new MutationObserver(gan).observe(D, { childList: true }); } catch (e) {}   /* gắn lại ngay lúc thay, trước khi slide đầu được đo */
+})(document);
+
+/* ── khoi_anhdoan.js ── */
+/* ==VA-ANHDOAN-24-12== TRANG EM trên màn rộng (laptop, máy tính bảng): ảnh mà em PHẢI NHÌN để làm việc của slide thì hiện trọn trong đúng khung cũ.
+   Luật chung của trang ép ảnh vào dải thấp (max-height 30–34vh) rồi cắt trên dưới (object-fit:cover). Đo 24/12 ở 1366×700:
+   · slide «Predict …»: 27 slide mất 27–78% ảnh (8 bài A2 Đọc Viết, 19 bài A1): mất mặt người, mất chữ trên bảng;
+   · A1 RW Ch3 L1 (slide 10, 12): sơ đồ mất chữ «Cell», «Gene» · A1 RW Ch1 L2 (slide 7): căn phòng mẫu mất tấm thảm · A1 RW Ch2 L3 (slide 10): toà nhà cao mất ngọn.
+   Chỉ CSS, chỉ màn ≥ 701px, chiều cao slide không đổi. Ảnh đã có object-position / aspect-ratio / transform riêng (cắt có chủ ý) thì để yên. Bìa và ảnh minh hoạ khác giữ như cũ.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_anhdoan.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D) {
+  var id = 'VA-ANHDOAN-24-12', P = 'html body.student #page section.slide', K = ':not([style*="object-position"]):not([style*="aspect-ratio"]):not([style*="transform"])';
+  var N = ['Predict', '4 buildings', 'Describing a room'].map(function (n) { return P + '[data-label*="' + n + '"][data-label] img[alt]' + K; });
+  N.push(P + '[data-label][data-label] img[alt^="Cell, chromosome"]' + K);
+  var css = '@media (min-width:701px){' + N.join(',') + '{object-fit:contain!important;background:transparent!important}}';
+  function ganLai() { if (D.getElementById(id)) return; var st = D.createElement('style'); st.id = id; st.textContent = css; (D.head || D.documentElement).appendChild(st); }
+  ganLai(); setInterval(ganLai, 1000);
+})(document);
+
+/* ── khoi_godungtu.js ── */
+/* ==VA-GODUNGTU-24-12== TRANG EM, câu ĐIỀN ở slide NGHE: dòng lệnh nói rõ phải gõ từ có TRONG BÀI NGHE («from the recording»), như B2 và đề IELTS.
+   Vì sao: 24/12 cho AI làm hết câu chấm mà không đưa đáp án. Ở câu điền bài nghe, từ gần nghĩa vừa chỗ trống cũng đúng ngữ pháp mà máy vẫn báo sai, còn dòng lệnh chỉ dặn số chữ.
+   Bài đọc đã ghi «from the passage», 31/39 slide nghe B2 đã ghi «from the recording»; A1, A2, B1 thì chưa.
+   Chỉ thêm chữ vào dòng lệnh lúc trang chạy. Câu hỏi, khoá, cách chấm, mã nộp: giữ nguyên.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_godungtu.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D) {
+  if (!D || window.__goDungTu) return; window.__goDungTu = 1;
+  var DA = /recording|you hear/i, LOAI = /\(1\s*[–-]\s*\d\)|each event|work it out|how many tests/i;   /* câu xếp thứ tự, câu phải tính hoặc đếm: đáp án không có nguyên chữ trong bài nghe (đo 323 ô bằng kt_khoa_trongbai.py) */
+  function cuoi(x, t) {   /* thêm trước dấu chấm cuối dòng lệnh */
+    var n = x; while (n.lastChild) n = n.lastChild; while (n && !(n.nodeType === 3 && n.data.trim())) { n = n.previousSibling || n.parentNode; if (n === x || !n) return x.insertAdjacentText('beforeend', t); while (n.lastChild) n = n.lastChild; }
+    n.data = /\.\s*$/.test(n.data) ? n.data.replace(/\s*\.\s*$/, t + '.') : n.data.replace(/\s*$/, t);
+  }
+  function them(g) {
+    if (g.__goDungTu || !g.querySelector('input.gap')) return; g.__goDungTu = 1;
+    var r = g.querySelector('.qrule'), h = g.querySelector('.qhead'), d = r || h; if (!d) return;
+    var chu = [].filter.call(g.children, function (x) { return !x.matches('.qitem,.crow,.qvi-vi'); }).map(function (x) { return x.textContent; }).join(' ');
+    if (DA.test(chu) || LOAI.test(g.textContent)) return;   /* đã dặn «from the recording», «the exact word you hear» thì thôi */
+    var b = [].filter.call(d.querySelectorAll('b'), function (x) { return /WORD|NUMBER/.test(x.textContent); }).pop();
+    if (b) b.insertAdjacentText('afterend', ' from the recording');
+    else if (/(WORDS?|NUMBER|ONLY)\s*\.?\s*$/.test(d.textContent)) cuoi(d, ' from the recording');
+    else if (/complete the [\w-]* ?notes\s*\.?\s*$/i.test(d.textContent)) cuoi(d, ' with words from the recording');
+    else return;
+    var v = g.querySelector('.qvi-vi'); if (v && !/nghe được|A, B/.test(v.textContent)) v.insertAdjacentText('beforeend', ' Gõ đúng chữ' + (/NUMBER/.test(d.textContent) ? ', số' : '') + ' trong bài nghe.');
+  }
+  function chay() {
+    [].forEach.call(D.querySelectorAll('#page section.slide.lws .qgroup'), them);
+    [].forEach.call(D.querySelectorAll('section.phan .rws-body'), function (x) { if (x.querySelector('.lws-player')) [].forEach.call(x.querySelectorAll('.qgroup'), them); });   /* trang làm lam-* */
+  }
+  chay(); var lan = 0, hen = setInterval(function () { chay(); if (++lan > 40) clearInterval(hen); }, 600);   /* bundler thay cả trang sau khi file chung chạy */
+})(document);
+
+/* ── khoi_onhaem.js ── */
+/* ==VA-ONHAEM-24-12== · bản 2 ==VA-ONHAEM2-24-12== (thêm một câu cho slide có dòng «👂 Listen: …»)  Trang em A1 · A2 · B1 mở Ở NHÀ (?nha=1): em vắng, em học lại một mình gặp các slide chỉ làm được khi có lớp. Trên lớp không đổi gì.
+   Đo 24/12 trên 204 trang: slide 2 bảo «Type ready in the Zoom chat · Raise your hand» (204 trang) · slide 👑 bày bảng Lions – Dolphins trống trơn «Điểm hiện lên khi thầy bật chiếu» (200 trang)
+   · exit ticket bảo gửi vào chat · slide nói «3 students», «Listen and give feedback» không nói một mình thì làm gì (B1 Nghe Nói gần như bài nào cũng có).
+   Cùng việc thầy đã duyệt cho lớp Chủ Nhật 13/12 (khoi_gianha.js). Slide nào đã có dòng 🏠 soạn tay thì để yên. Không đụng câu chấm, khoá, nút nộp, tiếng.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_onhaem.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function () {
+  var W = window, D = document; if (W.__onhaEm) return;
+  var nha = false; try { nha = W.__oNha === true || new URLSearchParams(location.search).get('nha') === '1'; } catch (e) {}
+  if (!nha) return; W.__onhaEm = 1;
+  var CSS = 'html body #page section.slide.onhaThay > *:not(.onhaO){ display:none !important; }'
+    + 'html body #page section.slide .onhaO .card{ margin-top:14px; }'
+    + 'html body #page section.slide > .card.onhaO{ margin-top:14px; margin-bottom:12px; border:2px dashed rgba(62,232,211,.65); background:rgba(62,232,211,.08); }';
+  function el(s, lop, h) { var d = D.createElement('div'); d.className = 'onhaO' + lop; d.innerHTML = h; return d; }
+  function the(ds) { return ds.map(function (x) { return '<div class="card"><div class="big">' + x + '</div></div>'; }).join(''); }
+  function thay(s, kick, h2, ds) { s.appendChild(el(s, '', '<div class="kick k-amber"><span class="dot"></span>' + kick + '</div><h2>' + h2 + '</h2>' + the(ds))); s.classList.add('onhaThay'); }
+  function dong(s, chu) {   /* một dòng 🏠, đứng ngay trên phần thẻ để em thấy trước khi đọc hết slide */
+    var o = el(s, ' card', '<div class="sub" style="max-width:none">🏠 <b>On your own?</b> ' + chu + '</div>'), h = s.querySelector('h2'), k = s.children, g = null;
+    for (var i = 0; i < k.length && !g; i++) if (/\b(grid|card|dvDau|onGhi|onHai|hgBa)\b/.test(k[i].className) && h && (h.compareDocumentPosition(k[i]) & 4)) g = k[i];
+    s.insertBefore(o, g); }
+  function doiChu(s, ds) { var w = D.createTreeWalker(s, 4), n; while ((n = w.nextNode())) { var v = n.nodeValue; ds.forEach(function (x) { v = v.replace(x[0], x[1]); }); if (v !== n.nodeValue) n.nodeValue = v; } }
+  var CHAT = [[/Exit ticket \(chat\)/, 'Exit ticket (on paper)'], [/\bSend your (corrected prediction|best sentence) in the chat/, 'Write your $1 on paper'], [/\btype in the chat:/, 'write on paper:'], [/\bin the chat\b/, 'on paper'],   /* ==VA-ONHAEM3-24-12== viết lên giấy thì là Write, không phải Type */
+    [/\bType (?=$|(?:it|them|your|one|two|three|a|an|the|that)\b)/, 'Write '], [/\btype (?=$|(?:it|them|your|one|two|three|a|an|the|that)\b)/, 'write '], [/\bType(?=:)/, 'Write']];
+  function nhin(s) { var c = s.cloneNode(true); [].forEach.call(c.querySelectorAll('.vi,script,style'), function (x) { x.parentNode.removeChild(x); }); return c.textContent; }   /* chữ em nhìn thấy: dòng tiếng Việt .vi đang ẩn */
+  /* câu cho em học một mình: [điều kiện (nhãn slide, chữ nhìn thấy), câu]; lấy dòng đầu tiên khớp */
+  var VIEC = [
+    [function (l, t) { return /^🗣 Speak(ing)? \d\/\d/.test(l) && /Play all/.test(t) && /teacher|call your name/i.test(t); }, 'Tap ▶ Play all. Say your lines with the recording.'],
+    [function (l, t) { return /Your teacher reads a post/.test(t); }, 'Read each situation yourself. Then reply out loud.'],
+    [function (l, t) { return /Listen to your teacher\. Prepare/.test(t); }, 'Choose a number, a word and an idea from today’s listening. Write one question about each.'],
+    [function (l, t) { return /^(Nghe bạn|🗣 Speaking \d\/\d · feedback|🙋 Listen & feedback)/.test(l) && /_{3}/.test(t); }, 'Play your recording. Finish the sentences about your own talk.'],
+    [function (l) { return /^(🗣 Speaking|🎤 Presentations) \d\/\d · feedback/.test(l); }, 'Play your recording. Choose one thing to do better, then say that part again.'],
+    [function (l) { return /^🗣 Speaking \d\/\d · (ask a question|check)$/.test(l); }, 'Ask yourself one question from this slide. Then answer it out loud.'],
+    [function (l) { return /four speakers$/.test(l); }, 'Get your own talk ready. You will record it on the next slide.'],
+    [function (l) { return /^✍ Writing check/.test(l); }, 'Ask yourself the questions. Answer each one out loud.'],
+    [function (l, t) { return /^✍ Read – correct – rewrite/.test(l) && /your teacher’s feedback/.test(t); }, 'Read it out loud two times. Fix one thing you hear.'],
+    [function (l, t, k) { return /Read your sentences|Your timeline|plan \+ reply/.test(l); }, 'Read your work out loud. Fix one thing, then read it again.'],
+    [function (l) { return /^🗣 Riddle/.test(l); }, 'Read your riddle to someone at home. Can they guess it?'],
+    [function (l) { return /^🗣 Speaking \d\/\d · discuss$/.test(l); }, 'Be all three students. Say one line for each.'],
+    [function (l, t) { return /^🗣 Speak(ing)? \d\/\d/.test(l) && /Full sentences/.test(t) && /Speak freely/.test(t); }, 'Say it three times: 📖 first, then 💡, then 🎤.'],
+    [function (l, t, k) { return /\b[34] students\b|speaking round|class discussion|\b3 speak\b/i.test(k + ' ' + l) || /^🗣 Speak(ing)? \d\/\d · (speak|tell|explain|compare)/.test(l) || /^🗣 .*three students$/.test(l); }, 'Say it out loud. Then record it on your phone and listen.'],
+    [function (l, t) { return /when your teacher (calls on you|opens the recorder)/i.test(t); }, 'Say your sentences out loud three times.'],
+    [function (l, t) { return /Your class listens and types/.test(t); }, 'Say it out loud. Then look again: does it fit only <b>one</b> picture?'],
+    [function (l, t) { return /on your teacher’s screen/.test(t); }, 'No teacher’s screen here. Look back at the listening slides for the facts.'],   /* VA-ONHAEM3-24-12: năm loại lệnh còn cần lớp */
+    [function (l, t) { return /Friends guess the picture/.test(t); }, 'Say one sentence for each picture out loud.'],
+    [function (l, t) { return /Raise your hand for/.test(t); }, 'Choose now. Check your answer after you read.'],
+    [function (l, t) { return /then tell the class|teacher will call \d/.test(t); }, 'Say your answer out loud.'],
+    [function (l, t) { return /👂 (Listen|While you listen|Class):/.test(t); }, 'Record yourself on your phone. Play it. Can <b>you</b> answer the 👂 question?']   /* VA-ONHAEM2-24-12: trên lớp cả lớp nghe bạn nói rồi gõ; ở nhà em tự thu, tự nghe, tự trả lời câu ấy */
+  ];
+  function lam(s) {
+    var l = s.getAttribute('data-label') || '', t = nhin(s), k = s.querySelector('.kick');
+    if (/^Round 0/.test(l)) return thay(s, 'At home', 'Study at home 🏠', ['📤 Finish a slide, then tap <b>📤</b> at the bottom.', '💡 Wrong answer? Tap <b>💡</b> to see why.', '🗣 A speaking slide? Say it out loud three times.']);
+    if (/^👑/.test(l)) return thay(s, 'At home', 'Check your work 🔁', ['📋 Tap <b>Phiếu</b> to see your wrong answers.', '🔁 Do them again, then tap <b>📤</b>.', '📚 Next: your homework.']);
+    if (/^✅ Wrap-up/.test(l)) return doiChu(s, CHAT);
+    if (/🏠|At home|On your own/.test(t)) return;
+    for (var i = 0; i < VIEC.length; i++) if (VIEC[i][0](l, t, k ? k.textContent : '')) { if (/on your teacher’s screen/.test(t)) doiChu(s, CHAT); return dong(s, VIEC[i][1]); }
+    if (/\bin the chat\b/.test(t) && !/In class|Listening\?/.test(t)) doiChu(s, CHAT);
+  }
+  var lan = 0, h = setInterval(function () {
+    var ds = D.querySelectorAll('section.slide'), b = D.body && D.body.getAttribute('data-lesson') || '';
+    if (ds.length < 5 || !b) { if (++lan > 80) clearInterval(h); return; } clearInterval(h);
+    if (!/^(A1|A2|B1)(LS|RW)/.test(b)) return;
+    var c = D.createElement('style'); c.id = 'VA-ONHAEM-css'; c.textContent = CSS; (D.head || D.documentElement).appendChild(c);
+    [].forEach.call(ds, function (s) { try { lam(s); } catch (e) {} });
+  }, 250);
+})();
+
+/* ── khoi_thanhbuocb1.js ── */
+/* ==VA-THANHBUOCB1-24-12== TRANG EM B1: thanh bước «1 · frame ✓ | 2 · prepare | 3 · explain · 3 students | 4 · check» nằm gọn MỘT hàng.
+   Đo 24/12: 275 slide ở 74 trang B1 (nói, viết, nhận xét) mở ra là gặp bốn dòng bước xếp chồng, cao khoảng 175 px trên điện thoại, 125 px trên laptop;
+   hình và việc của em bị đẩy xuống dưới màn đầu. Trên deck thầy bốn ô ấy vốn nằm một hàng; trang em có luật chung «điện thoại thì mọi lưới về một cột» nên chúng bị xếp chồng.
+   Sửa: một hàng. Điện thoại chỉ bước đang làm hiện đủ chữ, bước khác còn số và dấu ✓ (nhãn «Step 2 of 4 · prepare» ngay dưới vẫn nói đủ). A1, A2 đã có thanh bước gọn riêng nên không đụng.
+   Chỉ cách hiện; không đụng chữ, câu, khoá, nút nộp, deck thầy.
+   Nguồn: _Chung/ma nguon (deck Tong Quat)/khoi_thanhbuocb1.js → site/khoi-chung-tq.js (va_tratu_that.py). */
+(function (D) {
+  var id = 'VA-THANHBUOCB1-24-12', P = 'html body.student[data-lesson^="B1"] #page ', css =
+      P + '.tbB1{display:flex!important;gap:6px!important;margin:0 0 .75rem!important}'
+    + P + '.tbB1>div{flex:1 1 0;min-width:0;display:flex!important;align-items:center;justify-content:center;text-align:center;font-size:16px!important;line-height:1.25!important;padding:5px 8px!important;border-width:1.5px!important;border-radius:10px!important}'
+    + '@media (max-width:700px){'
+    + P + '.tbB1>div{flex:0 0 auto!important;min-width:42px!important;min-height:32px;font-size:15px!important}'
+    + P + '.tbB1>div.tbNay{flex:1 1 auto!important}'
+    + P + '.tbB1>div:not(.tbNay) .tbChu{display:none}}';
+  function gan() {   /* bundler thay <html> sau khi file chung chạy → gắn lại nếu mất */
+    if (!D.body || !/^B1/.test(D.body.getAttribute('data-lesson') || '')) return;
+    if (!D.getElementById(id)) { var st = D.createElement('style'); st.id = id; st.textContent = css; (D.head || D.documentElement).appendChild(st); }
+    [].forEach.call(D.querySelectorAll('#page section.slide > .grid[style*="margin-bottom:0.25rem"]:not(.tbB1)'), function (g) {
+      var o = [].slice.call(g.children), khop = o.map(function (x) { return x.children.length ? null : /^\s*(\d)\s*·\s*([\s\S]*?)\s*(✓?)\s*$/.exec(x.textContent); });
+      if (o.length < 2 || khop.some(function (k, i) { return !k || +k[1] !== i + 1; })) return;   /* không đúng khuôn «1 · … 2 · …» thì để yên */
+      o.forEach(function (x, i) {
+        var k = khop[i], b = D.createElement('span'), c = D.createElement('span'); if (x.style.fontWeight === '800') x.classList.add('tbNay');
+        b.textContent = k[1]; c.className = 'tbChu'; c.textContent = '\u00a0· ' + k[2]; x.textContent = ''; x.appendChild(b); x.appendChild(c);
+        if (k[3]) { var v = D.createElement('span'); v.textContent = '\u00a0✓'; x.appendChild(v); }
+      });
+      g.classList.add('tbB1');
+    });
+  }
+  gan(); setInterval(gan, 1000);
+})(document);
+
+/* ── khoi_phieuso.js ── */
+/* ==VA-PHIEUSO-25-12== trang em: «📋 Phiếu tổng kết» và dòng «✓ Câu N em đã chắc rồi» gọi câu bằng số em THẤY trên slide, kèm số slide để em mở lại.
+   Đo 25/12 (sothay.mjs): phiếu in MÃ CÂU trong máy (data-qn), nên bài LS Ch4 L3 ghi «Câu 21, Câu 13» trong khi trên slide là câu 1 và câu 4; em không tìm ra câu nào để làm lại. Mã câu phải giữ (bài nộp, khoá chấm, trang tiến bộ dùng),
+   chỉ đổi chữ in ra. Số lấy từ huy hiệu .qno đứng ngay trước câu ấy trên slide; câu không có huy hiệu thì chỉ ghi slide. */
+(function (W, D) {
+  if (W.__phieuSo) return; W.__phieuSo = 1;
+  var than = null;
+  function ban() {                                                  /* mã câu → [số em thấy, slide] */
+    var R = {};
+    [].forEach.call(D.querySelectorAll('#page section.slide'), function (s, i) {
+      var so = '';
+      [].forEach.call(s.querySelectorAll('.qno, .qopt[data-q], .gap[data-a], .blank[data-w], .tfrow[data-ans]'), function (e) {
+        if (e.matches('.qno')) { so = (e.textContent || '').trim(); return; }
+        var k = e.closest('[data-qn]'), q = k && k.getAttribute('data-qn'); if (q && !R[q]) R[q] = [so, i + 1];
+      });
+    });
+    return R;
+  }
+  function chu(goc, ngan) {
+    var R = null, w = D.createTreeWalker(goc, 4), n, m;
+    while ((n = w.nextNode())) {
+      m = /^(\s*(?:\u2713\s*)?)Câu (\d+)(?= (?:— em chọn|· |em đã chắc))/.exec(n.nodeValue || ''); if (!m) continue;
+      R = R || ban(); var v = R[m[2]]; if (!v) continue;
+      n.nodeValue = m[1] + (v[0] ? 'Câu ' + v[0] + (ngan ? '' : ' (slide ' + v[1] + ')') : 'Câu ở slide ' + v[1]) + n.nodeValue.slice(m[0].length);
+    }
+  }
+  var O = new MutationObserver(function (ds) {
+    ds.forEach(function (d) { [].forEach.call(d.addedNodes, function (e) {
+      if (e.nodeType !== 1) return;
+      if (e.id === 'hetNoDai') chu(e, true); else if (e.querySelector('[data-p-chep]')) chu(e, false);
+    }); });
+  });
+  function gan() { if (than === D.body || !D.body) return; than = D.body; O.disconnect(); O.observe(than, { childList: true }); }   /* trang bài dựng lại cả cây sau khi tệp này chạy, nên soát lại theo nhịp */
+  gan(); setInterval(gan, 1200);
+})(window, document);
+
+/* ── khoi_duetdt.js ── */
+/* ==VA-DUETDT-25-12== TRANG EM · năm chỗ Duet soi 25/12 (C1 C2 C3 C4 C6), chủ yếu trên điện thoại. Mỗi mục đứng riêng giữa hai dấu «mục», bỏ lẻ được (va_duet_viec3.py --chi).
+   Chỉ đổi cách bày: không đổi chữ của bài, câu, khoá, điểm, thứ tự slide. Bundler thay cả <html> sau khi file chung chạy → kiểu chữ gắn lại theo nhịp.
+   Nguồn: khoi_duetdt.js → site/khoi-chung-tq.js (va_tratu_that.py) · bài kiểm: do_man_chromium/t_duetdt.mjs */
+(function (W, D) {
+  if (!D || W.__duetDt) return; W.__duetDt = 1;
+  var CSS = '', NHIP = [], P = 'html:root body.student #page#page ', HEP = '@media (max-width:767px)';
+  function laEm() { return !!(D.body && D.body.classList.contains('student')); }
+  function thay(e) { if (!e) return false; var s = W.getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && e.getClientRects().length > 0; }
+
+  /* mục C1: Dictation, Word Hunt vòng 1 (vòng chơi trên lớp) mở bằng link lớp: lời dặn bảo bấm ▶ ×2 mà nút ấy chỉ có ở bản ở nhà → thêm một dòng nhỏ kèm nút cho em nghỉ học. Thầy đã cho chơi (dictMot / dictXong) thì dòng ấy ẩn. */
+  CSS += '.ddVang{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 12px;padding:8px 12px;border:1px dashed rgba(248,201,92,.75);border-radius:12px;color:#fde9b4;font-size:16px;line-height:1.35;font-weight:600;text-align:left}'
+    + '.ddVang button{min-height:44px;padding:4px 16px;border:2px solid #f8c95c;border-radius:999px;background:transparent;color:#f8c95c;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}'
+    + 'section.slide.dictMot .ddVang,section.slide.dictXong .ddVang{display:none!important}';
+  NHIP.push(function () {
+    var nha = false; try { nha = W.__oNha === true || new URLSearchParams(location.search).get('nha') === '1'; } catch (e) {}
+    if (nha || !(/^hoc-(a1|a2|b1)-/.test(location.pathname.split('/').pop() || '') || W.__veNhaThu)) return;
+    var S = [].slice.call(D.querySelectorAll('#page section.slide')), moc = -1;
+    S.forEach(function (s, i) { if (moc < 0 && /Bài tập về nhà/.test(s.getAttribute('data-label') || '')) moc = i; });
+    S.forEach(function (s, i) {
+      if (i >= moc || !s.classList.contains('dictSlide') || s.querySelector('.ddVang')) return;
+      var r = s.querySelector('.dictRow'); if (!r) return; var k = r.parentNode;
+      var o = D.createElement('div'), t = D.createElement('span'), b = D.createElement('button');
+      o.className = 'ddVang'; t.textContent = 'Em nghỉ buổi này? Mở bản ở nhà để tự làm.'; b.type = 'button'; b.textContent = '🏠 Mở bản ở nhà';
+      b.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var u = new URL(location.href); u.searchParams.set('nha', '1'); u.hash = '#' + (i + 1); location.href = u.toString(); });
+      o.appendChild(t); o.appendChild(b); k.parentNode.insertBefore(o, k);
+    });
+  });
+  /* hết mục C1 */
+
+  /* mục C2: slide nghe, ba nút 🖍 ↶ 🧽 vào hàng nút của thanh nghe, bên trái chip tên, hết đè chữ. Điện thoại: bình thường chỉ hiện 🖍; bật bút thì chip tên nhường chỗ cho đủ ba nút, tắt bút thì chip về lại. */
+  CSS += 'html body.btHang #vaButHop#vaButHop#vaButHop{top:var(--btTop)!important;right:var(--btPhai)!important;bottom:auto!important;left:auto!important;transform:none!important;flex-direction:row!important;gap:6px!important}'
+    + 'html body.btHang #vaButHop#vaButHop button{width:38px;height:38px}'
+    + '@media (max-width:380px){html body.btHang #vaButHop#vaButHop#vaButHop{gap:3px!important}html body.btHang #vaButHop#vaButHop button{width:34px;height:34px}}'
+    + 'html:root body.student.btHang.vaButCo #abar#abar#abar .ab1{padding-right:0!important}'
+    + HEP + '{html body.btHang:not(.vaButOn) #vaButHop#vaButHop button:not([data-vato="but"]){display:none}'
+    + 'html body.btHang.vaButOn #abar#abar #nutVaoLop2{visibility:hidden}html body.btHang #abar#abar .ab2 #nutVaoLop2{max-width:var(--btChip,46vw)}}';
+  function but() {
+    var B = D.body; if (!laEm()) return;
+    var h = D.getElementById('vaButHop'), a = D.getElementById('abar'), c = D.getElementById('nutVaoLop2'), hg = a && a.querySelector('.ab2');
+    var co = !!(h && hg && c && B.classList.contains('vaButCo') && thay(a) && c.getClientRects().length && D.querySelector('#page > section.slide.on.lws'));
+    if (B.classList.contains('btHang') !== co) B.classList.toggle('btHang', co); if (!co) return;
+    function dat(k, v) { if (B.style.getPropertyValue(k) !== v) B.style.setProperty(k, v); }
+    var r = hg.getBoundingClientRect(), hep = W.innerWidth < 768, tu = r.left;
+    [].forEach.call(hg.children, function (x) { if (x !== c && thay(x)) tu = Math.max(tu, x.getBoundingClientRect().right); });
+    if (hep) dat('--btChip', Math.max(60, Math.floor(r.right - tu - 38 - 16)) + 'px');
+    var q = c.getBoundingClientRect(), mo = hep && B.classList.contains('vaButOn');
+    dat('--btTop', Math.round((r.top + r.bottom) / 2 - 19) + 'px');
+    dat('--btPhai', Math.round(D.documentElement.clientWidth - (mo ? r.right : q.left - 8)) + 'px');
+  }
+  NHIP.push(but); D.addEventListener('slidedoi', function () { setTimeout(but, 60); }); W.addEventListener('resize', but);
+  D.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#vaButHop')) setTimeout(but, 0); });
+  /* hết mục C2 */
+
+  /* mục C3: thanh nghe in sẵn «2:49» khi tiếng chưa nạp (con số nằm cứng trong khung trang, bài nào cũng vậy) → «--:--» tới khi biết độ dài thật; máy nghe tự ghi số đúng khi phát. */
+  NHIP.push(function () { var a = D.getElementById('au'), d = D.getElementById('adur'); if (a && d && !(a.duration > 0) && d.textContent !== '--:--') d.textContent = '--:--'; });
+  /* hết mục C3 */
+
+  /* mục C4: chữ em gõ và chữ quanh ô điền nằm sát vạch của ô (trước cách vạch 14px, dấu chấm sau ô như treo lơ lửng) · ô bấm từ còn một vạch. Chiều cao ô giữ nguyên. */
+  CSS += P + 'input.gap{padding-top:.62em;line-height:1.25}'
+    + P + '.blank{align-items:flex-end;line-height:1.3;padding-bottom:.1em}' + P + '.blank:not(.filled):not(.ok):not(.bad){color:transparent}';
+  /* hết mục C4 */
+
+  /* mục C6: khi máy thu chữ cho slide vừa màn, lời dặn và nút co theo tới 8,8px → không nhỏ hơn 12px (chỉ màn hẹp). Lời dặn chữa bài nghe là chỗ nhỏ nhất: 13px. */
+  CSS += HEP + '{' + P + '.clChiDan{font-size:max(13px,1.0625rem)}' + P + 'button.goiYNut{font-size:max(13px,1.25rem)}'
+    + P + 'section.slide[data-label="✍ Use what you heard"] button.goiYNut{font-size:max(13px,.7em)!important}' + P + 'section.slide[data-label="✍ Use what you heard"] .uwBuoc{font-size:max(12px,.68em)!important}'
+    + P + 'section.slide .kcDong button{font-size:max(12px,1.3rem)!important}}';
+  /* hết mục C6 */
+
+  function kieu() { if (!CSS || !laEm()) return; var st = D.getElementById('VA-DUETDT-css'); if (!st) { st = D.createElement('style'); st.id = 'VA-DUETDT-css'; st.textContent = CSS; (D.head || D.documentElement).appendChild(st); } }
+  function nhip() { kieu(); NHIP.forEach(function (f) { try { f(); } catch (e) {} }); }
+  nhip(); D.addEventListener('DOMContentLoaded', nhip); setInterval(nhip, 500);
+})(window, document);

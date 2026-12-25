@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C2L3 · Apple&#x27;s Modern Building · làm bài</title>
+<title>A1 RW Ch2 L3 · Apple&#x27;s Modern Building · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,15 +217,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC2L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C2L3 · Apple&#x27;s Modern Building</h1>
+<h1>A1 RW Ch2 L3 · Apple&#x27;s Modern Building</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="10" data-p="1">
-<div class="phead"><span class="pso">Phần 1/3</span> · ✍ Read again · Workspace · câu 1–12</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · 🏷 Main ideas · Apple Park · câu 1–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict — use your Lesson 1 skill!</div>
   <h2>“Apple’s Modern Building”</h2>
   <div class="vi">Xem tiêu đề + ảnh rồi đoán: bài đọc nói về điều gì? Đồng ý hay không?</div>
@@ -232,28 +234,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="crow">This text will be about a building where people sell apples. &nbsp; <b>Yes / No?</b></div>
     <div class="crow">This text will describe a modern building. &nbsp; <b>Yes / No?</b></div>
   </div>
-  <div class="sub">💡 Vote first — we come back to this slide <b>after reading</b> to check.</div>
-  <div class="vi">Không tính điểm — giơ tay bầu Yes / No; đọc xong quay lại xem em đoán đúng không.</div>
-  <div class="pill amber">🔗 Closer to home · your <b>school building</b> — what one thing would you change if you could?</div>
-  <div class="vi">Ngôi trường của em — nếu được đổi một thứ, em đổi gì?</div></details><details class="hoc"><summary>📘 Học trước khi làm · 📖 Read · Paragraphs 1–2</summary><div class="kick k-sky"><span class="dot"></span>📖 Read · paragraphs 1–2</div>
-  <h2>An office… or a spaceship? 🛸</h2>
-  <div></div>
-  <div class="grid">
-    <div class="bigq">🔎 1. How many people work at Apple Park? <span class="rev">about <b>12,000</b></span></div>
-    <div class="card"><div class="sub"><b>1</b> &nbsp;Apple Park is the home of Apple Inc., the famous company for computer <b>technology</b>. It <b>is located</b> near San Francisco, California. It is in Silicon Valley (the world’s center for computer technology). Apple Park is close to other big tech companies, such as Facebook and Alphabet, the parent company of Google. About 12,000 people work in this modern building.</div></div>
-    <div class="bigq">🔎 2. How tall are the windows of Apple Park? <span class="rev"><b>45 feet</b> tall</span></div>
-    <div class="card"><div class="sub"><b>2</b> &nbsp;Apple Park sits on 175 acres (71 hectares) of land in the city of Cupertino. The building is a circle. It is 1 mile across. It has 2.8 million square feet of space inside — more than 50 soccer fields. It has four floors above ground and more below ground. The <b>sides</b> of the building are made of 45-foot tall windows.</div></div>
-  </div>
-  <div class="pill amber">🔮 Check your predictions — 1 No, 2 Yes?</div></details><details class="hoc"><summary>📘 Học trước khi làm · 📖 Read · Paragraphs 3–4</summary><div class="kick k-sky"><span class="dot"></span>📖 Read · paragraphs 3–4</div>
-  <h2>7,000 trees… and a solar roof! 🌳</h2>
-  <div></div>
-  <div class="grid">
-    <div class="bigq">🔎 3. How many trees does Apple Park have in its green spaces? <span class="rev">more than <b>7,000</b></span></div>
-    <div class="card"><div class="sub"><b>3</b> &nbsp;Green space <b>surrounds</b> the building. There is also a <b>green space</b> inside the circle. It is a park with trees, gardens, walkways, and places to <b>rest</b>. <b>In total</b>, there are more than 7,000 trees in Apple Park.</div></div>
-    <div class="bigq">🔎 4. How does the building get most of its energy? <span class="rev">from the <b>solar panels</b> on the roof</span></div>
-    <div class="card"><div class="sub"><b>4</b> &nbsp;From above, Apple Park <b>looks like</b> a spaceship. That is because of two things: its shape and the solar panels that cover the roof. The roof looks like it is metal. The panels can make 75 percent of the energy the building needs.</div></div>
-  </div>
-  <div class="card"><div class="sub"><b>🌍 Culture note:</b> Many countries measure land in <b>acres</b>. An acre is often a square with sides of 208.71 feet (63.61 meters). A <b>hectare</b> has four sides of 100 meters.</div></div></details>
+  <div class="sub">💡 Raise your hand for <b>Yes</b> or <b>No</b>. We check after reading.</div>
+  <div class="vi">Không tính điểm — giơ tay bầu Yes / No; đọc xong quay lại xem em đoán đúng không.</div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Apple Park reading</div>
@@ -265,35 +247,20 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 1–12</div>
+      <div class="rhead">Questions 1–4</div>
       <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Questions 1–3 · Complete the sentences</div>
-          <span class="qrule">Write <b>ONE WORD AND/OR A NUMBER</b> from the text for each answer</span>
-          <div class="qvi-vi">👉 Đọc bài rồi điền MỘT từ hoặc một số vào mỗi chỗ trống.</div>
-          <div class="qitem" data-qn="41"><div class="qline"><span class="qno">1</span>Apple Park is in the city of <input class="gap" data-a="Cupertino" placeholder="ONE WORD">.</div></div>
-          <div class="qitem" data-qn="42"><div class="qline"><span class="qno">2</span>The building has <input class="gap" data-a="four|4" placeholder="A NUMBER"> floors above ground.</div></div>
-          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">3</span>The roof looks like it is made of <input class="gap" data-a="metal" placeholder="ONE WORD">.</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Questions 4–8 · True / False</div>
-          <span class="qrule">Choose <b>TRUE</b> if the sentence agrees with the text, <b>FALSE</b> if it disagrees.</span>
-          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại.</div>
-          <div class="qitem" data-qn="44"><div class="tfrow tfcheck"><div class="qt"><span class="qno">4</span>Apple Park is far from other big tech companies.</div><div class="tfwrap"><div class="qopt" data-q="tf44">True</div><div class="qopt" data-q="tf44" data-ok="">False</div></div><span class="fix">✓ Apple Park is <b>close to</b> other big tech companies.</span></div></div>
-          <div class="qitem" data-qn="45"><div class="tfrow tfcheck"><div class="qt"><span class="qno">5</span>The Apple Park building is round.</div><div class="tfwrap"><div class="qopt" data-q="tf45" data-ok="">True</div><div class="qopt" data-q="tf45">False</div></div><span class="fix">✓ The building is a <b>circle</b>.</span></div></div>
-          <div class="qitem" data-qn="46"><div class="tfrow tfcheck"><div class="qt"><span class="qno">6</span>There is a park inside the circle of the building.</div><div class="tfwrap"><div class="qopt" data-q="tf46" data-ok="">True</div><div class="qopt" data-q="tf46">False</div></div><span class="fix">✓ There is a green space inside the circle. It is a <b>park</b>.</span></div></div>
-          <div class="qitem" data-qn="47"><div class="tfrow tfcheck"><div class="qt"><span class="qno">7</span>There is not much space inside the building.</div><div class="tfwrap"><div class="qopt" data-q="tf47">True</div><div class="qopt" data-q="tf47" data-ok="">False</div></div><span class="fix">✓ It has <b>2.8 million square feet</b> of space inside.</span></div></div>
-          <div class="qitem" data-qn="48"><div class="tfrow tfcheck"><div class="qt"><span class="qno">8</span>There is no green space around the outside of the building.</div><div class="tfwrap"><div class="qopt" data-q="tf48">True</div><div class="qopt" data-q="tf48" data-ok="">False</div></div><span class="fix">✓ Green space <b>surrounds</b> the building.</span></div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Questions 9–12 · Matching headings</div>
-          <span class="qrule">Choose the correct heading for each paragraph. Write the correct letter <b>A–F</b>. There are more headings than paragraphs.</span>
-          <div class="qvi-vi">👉 Chọn tiêu đề đúng cho mỗi đoạn — có 2 tiêu đề thừa.</div>
-          <div class="qvi"><b>A</b> · Trees and a park<br><b>B</b> · Why it looks like a spaceship<br><b>C</b> · The history of Apple Inc.<br><b>D</b> · Where Apple Park is<br><b>E</b> · Food for the workers<br><b>F</b> · The size and shape of the building</div>
-          <div class="qitem" data-qn="49"><div class="qline"><span class="qno">9</span>Paragraph <b>1</b> … <input class="gap" data-a="D" placeholder="A–F"></div></div>
-          <div class="qitem" data-qn="50"><div class="qline"><span class="qno">10</span>Paragraph <b>2</b> … <input class="gap" data-a="F" placeholder="A–F"></div></div>
-          <div class="qitem" data-qn="51"><div class="qline"><span class="qno">11</span>Paragraph <b>3</b> … <input class="gap" data-a="A" placeholder="A–F"></div></div>
-          <div class="qitem" data-qn="52"><div class="qline"><span class="qno">12</span>Paragraph <b>4</b> … <input class="gap" data-a="B" placeholder="A–F"></div></div>
+        <div class="qgroup" data-va="VA-LON10-24-12">
+          <div class="qhead">Questions 1–4 · Main ideas</div>
+          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Cả đoạn chủ yếu nói về điều gì? Chọn một đáp án.</div>
+          <div class="qitem" data-qn="49"><div class="qt"><span class="qno">1</span>What is paragraph <b>1</b> mainly about?</div>
+            <div class="qopt" data-q="mh49">A · the history of Apple Inc.</div><div class="qopt" data-q="mh49" data-ok="">B · where Apple Park is</div><div class="qopt" data-q="mh49">C · what Facebook does</div></div>
+          <div class="qitem" data-qn="50"><div class="qt"><span class="qno">2</span>What is paragraph <b>2</b> mainly about?</div>
+            <div class="qopt" data-q="mh50" data-ok="">A · the size and shape of the building</div><div class="qopt" data-q="mh50">B · a soccer game at Apple Park</div><div class="qopt" data-q="mh50">C · how to clean the windows</div></div>
+          <div class="qitem" data-qn="51"><div class="qt"><span class="qno">3</span>What is paragraph <b>3</b> mainly about?</div>
+            <div class="qopt" data-q="mh51">A · food for the workers</div><div class="qopt" data-q="mh51">B · why people plant trees</div><div class="qopt" data-q="mh51" data-ok="">C · the park and its trees</div></div>
+          <div class="qitem" data-qn="52"><div class="qt"><span class="qno">4</span>What is paragraph <b>4</b> mainly about?</div>
+            <div class="qopt" data-q="mh52">A · what it is like to travel in a spaceship</div><div class="qopt" data-q="mh52" data-ok="">B · why the building looks like a spaceship</div><div class="qopt" data-q="mh52">C · how workers made the big metal roof</div></div>
         </div>
       </div>
     </div>
@@ -301,35 +268,89 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="17" data-p="2" id="extra">
-<div class="phead"><span class="pso">Phần 2/3 · EXTRA</span> · ✍ Vocabulary review · câu 13–20</div>
+<section class="phan" data-si="8" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Apple Park · details + TRUE / FALSE · câu 5–10</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">Apple Park reading</div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Apple Park is the home of Apple Inc., the famous company for computer <b class="rw" data-nghia="công nghệ">technology</b>.</span> <span class="rs">It <b class="rw" data-nghia="toạ lạc ở">is located</b> near San Francisco, California.</span> <span class="rs">It is in Silicon Valley (the world’s center for computer technology).</span> <span class="rs">Apple Park is close to other big tech companies, such as Facebook and Alphabet, the parent company of Google.</span> <span class="rs">About 12,000 people work in this modern building.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Apple Park sits on 175 acres (71 hectares) of land in the city of Cupertino.</span> <span class="rs">The building is a circle.</span> <span class="rs">It is 1 mile across.</span> <span class="rs">It has 2.8 million square feet of space inside — more than 50 soccer fields.</span> <span class="rs">It has four floors above ground and more below ground.</span> <span class="rs">The <b class="rw" data-nghia="các mặt bên">sides</b> of the building are made of 45-foot tall windows.</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Green space <b class="rw" data-nghia="bao quanh">surrounds</b> the building.</span> <span class="rs">There is also a <b class="rw" data-nghia="không gian xanh">green space</b> inside the circle.</span> <span class="rs">It is a park with trees, gardens, walkways, and places to <b class="rw" data-nghia="nghỉ ngơi">rest</b>.</span> <span class="rs"><b class="rw" data-nghia="tổng cộng">In total</b>, there are more than 7,000 trees in Apple Park.</span></span></p>
+        <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">From above, Apple Park <b class="rw" data-nghia="trông giống như">looks like</b> a spaceship.</span> <span class="rs">That is because of two things: its shape and the solar panels that cover the roof.</span> <span class="rs">The roof looks like it is metal.</span> <span class="rs">The panels can make 75 percent of the energy the building needs.</span></span></p>
+      </div>
+    </div>
+    <div class="rws-right">
+      <div class="rhead">Questions 5–10</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Questions 5–7 · Complete the sentences</div>
+          <span class="qrule">Write <b>ONE WORD AND/OR A NUMBER</b> from the text for each answer</span>
+          <div class="qvi-vi">👉 Đọc bài rồi điền MỘT từ hoặc một số vào mỗi chỗ trống.</div>
+          <div class="qitem" data-qn="41"><div class="qline"><span class="qno">5</span>Apple Park is in the city of <input class="gap" data-a="Cupertino" placeholder="ONE WORD">.</div></div>
+          <div class="qitem" data-qn="42"><div class="qline"><span class="qno">6</span>The building has <input class="gap" data-a="four|4" placeholder="A NUMBER"> floors above ground.</div></div>
+          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">7</span>The roof looks like it is made of <input class="gap" data-a="metal" placeholder="ONE WORD">.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 8–10 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> if the sentence agrees with the text, <b>FALSE</b> if it disagrees.</span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại.</div>
+          <div class="qitem" data-qn="44"><div class="tfrow tfcheck"><div class="qt"><span class="qno">8</span>Apple Park is far from other big tech companies.</div><div class="tfwrap"><div class="qopt" data-q="tf44">True</div><div class="qopt" data-q="tf44" data-ok="">False</div></div><span class="fix">✓ Apple Park is <b>close to</b> other big tech companies.</span></div></div>
+          <div class="qitem" data-qn="45"><div class="tfrow tfcheck"><div class="qt"><span class="qno">9</span>The Apple Park building is round.</div><div class="tfwrap"><div class="qopt" data-q="tf45" data-ok="">True</div><div class="qopt" data-q="tf45">False</div></div><span class="fix">✓ The building is a <b>circle</b>.</span></div></div>
+          <div class="qitem" data-qn="47"><div class="tfrow tfcheck"><div class="qt"><span class="qno">10</span>There is not much space inside the building.</div><div class="tfwrap"><div class="qopt" data-q="tf47">True</div><div class="qopt" data-q="tf47" data-ok="">False</div></div><span class="fix">✓ It has <b>2.8 million square feet</b> of space inside.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 🧩 Grammar · adjectives · câu 11–12</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 🏙 Think visually · 4 buildings</summary><div class="kick k-sky"><span class="dot"></span>🏙 Think visually · describe the buildings</div>
-  <h2>Think for 30 seconds — the teacher will call 2–3 students. 🗣</h2>
+  <h2>Describe one building. 🗣</h2>
+  <div class="sub">Think for 30 seconds. Then say two sentences.</div>
   <div class="vi">Tự nghĩ 30 giây, thầy gọi 2–3 em, mỗi em tả MỘT công trình: vị trí, kích cỡ, tuổi, màu sắc, mái, cửa sổ…</div>
   <div>
-    <div><div class="sub">A · Big Ben</div></div>
-    <div><div class="sub">B · Hall of Supreme Harmony</div></div>
-    <div><div class="sub">C · The Taj Mahal</div></div>
-    <div><div class="sub">D · One World Trade Center</div></div>
+    <div class="toaNha"><figure><figcaption class="sub">A · Big Ben</figcaption></figure> <figure><figcaption class="sub">B · Hall of Supreme Harmony</figcaption></figure> <figure><figcaption class="sub">C · The Taj Mahal</figcaption></figure> <figure><figcaption class="sub">D · One World Trade Center</figcaption></figure></div>
     <div class="card">
       <div class="big">🗣 Talk about:</div>
       <div class="sub">• <b>location</b> — Where is it?<br>• <b>size</b> — huge? tiny?<br>• <b>age</b> — ancient? modern? recent?<br>• <b>colors</b> · <b>shape</b> · <b>material</b><br>• <b>other</b> — roof, windows, doors</div>
-      <details><summary>Sample sentences</summary><div>Big Ben <b>is located</b> in London. It is a tall, ancient clock tower. It is gold and gray. · One World Trade Center is a <b>huge</b>, modern building in New York. It is made of glass and metal.</div></details>
+      <details class="tuMo"><summary>👀 Open after you try</summary><div>Big Ben <b>is located</b> in London. It is a tall, old clock tower. It is gold and gray. · One World Trade Center is a <b>huge</b>, modern building in New York. It is made of glass and metal.</div></details>
     </div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 🧩 Grammar · Mistake hunt</summary><div class="kick k-lav"><span class="dot"></span>🧩 Grammar check · 🕵️ find all 5 mistakes</div>
-  <h2>Michael’s house — 5 adjective mistakes! 😅</h2>
-  <div class="vi">Đoạn văn có 5 lỗi tính từ. Tự tìm trong 1 phút — thầy gọi 2–3 em, mỗi em một lỗi.</div>
-  <div class="card">
-    <div class="sub">Michael lives in a city small. His house is blue, white. It has a roof black. Inside, there is a kitchen nice. The chairs are white black. He loves this room because he likes to cook.</div>
-  </div>
-  <div><details><summary>Reveal all 5</summary><div>1 It is a <b>small city</b> · 2 It is <b>blue and white</b> · 3 it has a <b>black roof</b> · 4 there is a <b>nice kitchen</b> · 5 The chairs are <b>white and black</b>.</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
+  </div></details>
+<div class="cham"><div class="kick k-lav"><span class="dot"></span>🧩 Grammar check · adjectives</div>
+  <h2>Choose the best answer 🧩</h2>
+  <div class="vi">Chọn cụm từ đúng cho mỗi chỗ trống.</div>
+  <div class="grid">
+    <div class="qitem" data-qn="62"><div class="qt"><span class="qno">11</span>The flag of Vietnam is _____.</div>
+        <div class="qopt" data-q="x62">A · red, yellow</div><div class="qopt" data-q="x62" data-ok="">B · red and yellow</div><div class="qopt" data-q="x62">C · reds and yellows</div>
+      </div>
+    <div class="qitem" data-qn="63"><div class="qt"><span class="qno">12</span>My school has _____.</div>
+        <div class="qopt" data-q="x63">A · a roof red</div><div class="qopt" data-q="x63">B · red a roof</div><div class="qopt" data-q="x63" data-ok="">C · a red roof</div>
+      </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="16" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ✍ Vocabulary review · câu 13–20</div>
+<details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>Guess my building 🕵️</h2>
+  <div class="vi">Chọn một công trình hoặc một toà nhà gần nhà em. Viết ba câu, KHÔNG viết tên. Bạn nghe và đoán.</div>
+  <div class="hgB"><span>① 🤫 Choose a building. Don’t say its name.</span><br><span>② ✍ Write three clues.</span><br><span class="hgNha">③ 🏠 Read it aloud.</span><br><span class="hgNha">④ 🏠 Is the answer easy to guess? Add one clue.</span></div>
+  <div class="hgG"><div class="card hgC"><div class="hgA">📍</div><b>Where is it?</b> <span class="hgN">It <b class="hgR">is located in</b> ___.</span></div><div class="card hgC"><div class="hgA">🏢</div><b>What is it like?</b> <span class="hgN">It is a ___, ___ building.</span></div><div class="card hgC"><div class="hgA">👀</div><b>What shape is it?</b> <span class="hgN">It <b class="hgR">looks like</b> ___.</span></div></div>
+  <div class="sub hgE"><b>Guess this one:</b> <i>It is located in Paris. It is a tall, old tower. It looks like a big letter A.</i></div>
+  <div class="sub hgS"><span>☐ is located in + a place</span> <span>☐ two adjectives + building</span> <span>☐ looks like + a thing</span> <span>✏️ Fix one thing.</span></div>
+  <div class="sub goiY hgS">⭐ I would / wouldn’t like to work there because ___.<br>💡 Landmark 81 · Ben Thanh Market · the One Pillar Pagoda · my school — tall · old · huge · modern — a box · a flower · a boat</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 4 · Soft Skills &amp; Review</span></div></details>
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · Vocabulary review · 8 questions</div>
   <h2>Complete the sentences </h2>
-  <div class="vi">Bấm chọn từ, rồi bấm vào chỗ trống. 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ.</div>
   <div id="chips">
     <span class="tuchip">green spaces</span><span class="tuchip">looks like</span><span class="tuchip">technology</span><span class="tuchip">surround</span><span class="tuchip">is located</span><span class="tuchip">rest</span><span class="tuchip">in total</span><span class="tuchip">side</span>
   </div>
@@ -346,21 +367,15 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="3">
-<div class="phead"><span class="pso">Phần 3/3 · EXTRA</span> · ⭐ Extra · adjectives · câu 21–23</div>
+<section class="phan" data-si="17" data-p="5">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ⭐ Extra · adjectives · câu 21</div>
 
-<div class="cham"><div class="kick k-lav"><span class="dot"></span>⭐ Extra · adjectives · 3 questions</div>
+<div class="cham"><div class="kick k-lav"><span class="dot"></span>⭐ Extra · adjectives</div>
   <h2>Choose the best answer 🧩</h2>
-  <div class="vi">Chọn câu đúng: tính từ đứng TRƯỚC danh từ · hai tính từ nối bằng <b>and</b>. 🔑 chấm điểm.</div>
+  <div class="vi">Chọn cụm từ đúng.</div>
   <div class="grid">
       <div class="qitem" data-qn="61"><div class="qt"><span class="qno">21</span>Hanoi is _____.</div>
         <div class="qopt" data-q="x61">A · a city big</div><div class="qopt" data-q="x61" data-ok="">B · a big city</div><div class="qopt" data-q="x61">C · big a city</div>
-      </div>
-      <div class="qitem" data-qn="62"><div class="qt"><span class="qno">22</span>The flag of Vietnam is _____.</div>
-        <div class="qopt" data-q="x62">A · red, yellow</div><div class="qopt" data-q="x62" data-ok="">B · red and yellow</div><div class="qopt" data-q="x62">C · reds and yellows</div>
-      </div>
-      <div class="qitem" data-qn="63"><div class="qt"><span class="qno">23</span>My school has _____.</div>
-        <div class="qopt" data-q="x63">A · a roof red</div><div class="qopt" data-q="x63">B · red a roof</div><div class="qopt" data-q="x63" data-ok="">C · a red roof</div>
       </div>
   </div></div>
 <div class="ket"></div>
@@ -380,7 +395,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC2L3', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"x62": {"buoc": ["Hai màu đứng sau <b>is</b> thì nối bằng <b>and</b>: <b>red and yellow</b> (đỏ và vàng)."], "vi_sao_sai": "Chỉ có dấu phẩy mà thiếu <b>and</b> thì hai màu chưa được nối với nhau."}, "x63": {"buoc": ["Tính từ <b>red</b> đứng giữa <b>a</b> và danh từ <b>roof</b>: <b>a red roof</b> (một mái nhà đỏ)."], "vi_sao_sai": "«a roof red» theo thứ tự tiếng Việt «mái nhà đỏ»; tiếng Anh đặt màu trước danh từ."}, "x61": {"buoc": ["Tính từ <b>big</b> đứng giữa <b>a</b> và danh từ <b>city</b>: <b>a big city</b> (một thành phố lớn)."], "vi_sao_sai": "«a city big» đặt tính từ sau danh từ như tiếng Việt, nên sai trật tự."}, "tf44": {"buoc": ["Bài nói <b>close to</b> (gần), câu hỏi nói <b>far from</b> (xa), hai ý ngược nhau nên là <b>False</b>."], "vi_sao_sai": "Cụm <b>other big tech companies</b> chép y trong bài nên câu trông đúng; em phải so cả từ chỉ khoảng cách."}, "tf45": {"buoc": ["<b>A circle</b> là một hình tròn, <b>round</b> là tròn, hai câu cùng ý nên là <b>True</b>."], "vi_sao_sai": "Bài không viết chữ <b>round</b> nên em dễ tưởng bài không nói, nhưng <b>a circle</b> chính là ý đó."}, "tf47": {"buoc": ["Bên trong rộng hơn 50 sân bóng đá, tức là rất nhiều chỗ, nên câu nói <b>not much space</b> là <b>False</b>."], "vi_sao_sai": "Chữ <b>not</b> rất dễ bị đọc lướt qua; bỏ sót nó là hiểu ngược cả câu."}, "mh49": {"buoc": ["Đoạn 1 cho biết Apple Park ở gần đâu, trong vùng nào, cạnh những công ty nào, nên chọn B."], "vi_sao_sai": "Đoạn 1 nhắc công ty Apple, nhưng không kể lịch sử (<b>history</b>) của công ty."}, "mh50": {"buoc": ["Đoạn 2 toàn là hình dáng và con số: hình tròn, rộng một dặm, bốn tầng, nên chọn A."], "vi_sao_sai": "Sân bóng (<b>soccer fields</b>) chỉ để em hình dung toà nhà rộng cỡ nào, không có trận bóng nào."}, "mh51": {"buoc": ["Đoạn 3 kể khoảng xanh quanh toà nhà và công viên (<b>park</b>) nằm bên trong vòng tròn, có hơn 7.000 cây, nên chọn C."], "vi_sao_sai": "Đoạn 3 cho biết có bao nhiêu cây, không nói vì sao (<b>why</b>) người ta trồng cây."}, "mh52": {"buoc": ["Đoạn 4 mở đầu bằng ý toà nhà giống tàu vũ trụ (<b>spaceship</b>) rồi nêu hai lý do, nên chọn B."], "vi_sao_sai": "Mái nhà TRÔNG giống kim loại, đoạn văn không dạy cách làm mái."}, "#8.5": {"buoc": ["Câu hỏi có cụm <b>in the city of</b>; trong bài, ngay sau cụm ấy là <b>Cupertino</b>."], "vi_sao_sai": "Bài nói Apple Park ở GẦN (<b>near</b>) San Francisco, không phải ở trong thành phố ấy."}, "#8.6": {"buoc": ["<b>Above ground</b> = trên mặt đất: toà nhà có <b>four</b> (4) tầng như vậy."], "vi_sao_sai": "<b>45</b> là chiều cao cửa sổ (<b>45-foot tall windows</b>), không phải số tầng."}, "#8.7": {"buoc": ["<b>Looks like it is metal</b> = trông như làm bằng kim loại, nên điền <b>metal</b>."], "vi_sao_sai": "Mái được phủ pin mặt trời (<b>solar panels</b>), nhưng câu hỏi hỏi mái TRÔNG giống chất liệu gì."}, "#16.13": {"buoc": ["Cộng tất cả người làm việc ở đó lại thì được 12.000, nên dùng <b>in total</b> (tổng cộng)."], "vi_sao_sai": "<b>Is located</b> nói một nơi nằm ở đâu, mà câu này đã có <b>There are</b> làm động từ rồi."}, "#16.14": {"buoc": ["Làm việc mệt thì muốn <b>have a rest</b> (nghỉ ngơi một lúc)."], "vi_sao_sai": "<b>Side</b> là mặt bên của một vật, không phải việc em làm khi mệt."}, "#16.15": {"buoc": ["Nhìn cửa sổ nào cũng chỉ thấy màu xanh, tức là cây <b>surround</b> (bao quanh) cả ngôi nhà."], "vi_sao_sai": "<b>Looks like</b> (trông giống) có -s nên không đi với <b>trees</b>, và cây thì không giống ngôi nhà."}, "#16.16": {"buoc": ["Câu cho biết toà nhà ở đâu (<b>in Dubai</b>), nên dùng <b>is located</b> (nằm ở)."], "vi_sao_sai": "<b>Surround</b> (bao quanh) cần tên một vật đi ngay sau nó, không đi với <b>in Dubai</b>."}, "#16.17": {"buoc": ["Hai người có mắt và mũi giống nhau, nên em trai <b>looks like</b> (trông giống) bố."], "vi_sao_sai": "<b>Is located</b> chỉ chỗ của một nơi, không nói được hai người giống nhau."}, "#16.18": {"buoc": ["Điện thoại chụp ảnh đẹp là nhờ <b>new technology</b> (công nghệ mới)."], "vi_sao_sai": "<b>Side</b> là mặt bên; mặt bên mới thì không làm ảnh đẹp hơn."}, "#16.19": {"buoc": ["<b>On the left side of</b> = ở phía bên trái của ngôi nhà, nên điền <b>side</b>."], "vi_sao_sai": "<b>Rest</b> là nghỉ ngơi, không chỉ được vị trí của cái cửa."}, "#16.20": {"buoc": ["Công viên và vườn là những <b>green spaces</b> (không gian xanh) trong thành phố."], "vi_sao_sai": "<b>Technology</b> là công nghệ, máy móc; công viên và vườn thì toàn cây cối."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -533,9 +548,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -544,6 +559,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -566,17 +582,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

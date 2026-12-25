@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-C4L2 · How We Learn · làm bài</title>
+<title>A1 LS Ch4 L2 · How We Learn · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,31 +217,25 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1LSC4L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-C4L2 · How We Learn</h1>
+<h1>A1 LS Ch4 L2 · How We Learn</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="9" data-p="1">
-<div class="phead"><span class="pso">Phần 1/4</span> · Grammar A · like + to · câu 1–4</div>
+<section class="phan" data-si="8" data-p="1">
+<div class="phead"><span class="pso">Phần 1/7</span> · ✍ Grammar A · like + to · câu 1–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Skill · Talking about likes</summary><div class="kick"><span class="dot"></span>Speaking skill</div>
   <h2>Talking about <span class="glow">likes</span> 💗</h2>
-  <div class="sub">Say how much you like or don't like an activity. Use <b>to + verb</b> after them — but <b>don't mind</b> + verb<b>-ing</b>.</div>
-  <div class="vi">Nói mức độ thích/không thích, theo sau là <b>to + động từ</b>; riêng <b>don't mind</b> + động từ <b>-ing</b>.</div>
-  <div class="grid">
-    <div class="card"><div class="big">😍 love to</div><div class="sub">I love to read.</div></div>
-    <div class="card"><div class="big">🙂 like to</div><div class="sub">I like to study alone.</div></div>
-    <div class="card"><div class="big">😐 don't like to / don't mind</div><div class="sub">I don't like to study late.</div></div>
-    <div class="card"><div class="big">😣 can't stand / hate to</div><div class="sub">I can't stand noise.</div></div>
-  </div>
-  <div class="pill amber">⭐ love / like / don't like / can't stand / hate &nbsp;+&nbsp; <b>to + verb</b> &nbsp;·&nbsp; don't mind + <b>verb-ing</b></div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · like + to + verb</summary><div class="kick k-lav"><span class="dot"></span>Grammar for speaking</div>
+  <div class="vi">Bốn mức: rất thích · thích · không thích · không chịu được.</div>
+  <div class="grid"><div class="card"><div class="big">😍 I <b>love to</b> read.</div></div><div class="card"><div class="big">🙂 I <b>like to</b> study at home.</div></div><div class="card"><div class="big">😐 I <b>don’t like to</b> study late.</div></div><div class="card"><div class="big">😣 I <b>can’t stand</b> noise.</div></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · like + to + verb</summary><div class="kick k-lav"><span class="dot"></span>Grammar for speaking</div>
   <h2>like + <span class="glow">to</span> + verb 🧩</h2>
   <div class="vi">Trong bài: like / love + to + động từ; can’t stand + danh từ (không chịu được điều gì).</div>
   <div class="gt">
     <div class="gc">✔ I / you / we / they — <i>I love to read. · I don’t like to study late.</i></div>
-    <div class="gc">✔ he / she / it (+ -s) — <i>He likes to listen to music. · She doesn’t like to read.</i></div>
+    <div class="gc">✔ he / she / it (+ -s) — <i>He likes to listen to music. · She hates to study alone. · She doesn’t like to read.</i></div>
   <div class="gc">✔ can’t stand + noun — <i>I can’t stand noise.</i></div>
   </div>
   <div class="sub">💡 Put -s on the feeling verb (likes), not on the verb after to.</div>
@@ -248,104 +243,39 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="cham"><h2>Choose the correct form 🧩</h2>
   <div class="vi">Chọn dạng đúng của động từ cảm xúc.</div>
   <div class="grid twocol">
-    <div class="crow" data-qn="1"><span class="qno">1</span> My brother … listen to loud music. (🙂 he)<span class="qopt inline" data-q="ga1">like to</span><span class="qopt inline" data-q="ga1">love to</span><span class="qopt inline" data-q="ga1" data-ok="">likes to</span></div>
-    <div class="crow" data-qn="2"><span class="qno">2</span> I … read before class. (😍 I)<span class="qopt inline" data-q="ga2" data-ok="">love to</span><span class="qopt inline" data-q="ga2">loves to</span><span class="qopt inline" data-q="ga2">likes to</span></div>
-    <div class="crow" data-qn="3"><span class="qno">3</span> She … study late at night. (😐 she, neg)<span class="qopt inline" data-q="ga3">don't like to</span><span class="qopt inline" data-q="ga3" data-ok="">doesn't like to</span><span class="qopt inline" data-q="ga3">likes to</span></div>
-    <div class="crow" data-qn="4"><span class="qno">4</span> I … noise when I study. (😣 I)<span class="qopt inline" data-q="ga4">loves to</span><span class="qopt inline" data-q="ga4" data-ok="">can't stand</span><span class="qopt inline" data-q="ga4">likes to</span></div>
+    <div class="crow" data-qn="1"><span class="qno">1</span> My brother … listen to loud music. (🙂 he)<br><span class="qopt inline" data-q="ga1">like to</span><span class="qopt inline" data-q="ga1">love to</span><span class="qopt inline" data-q="ga1" data-ok="">likes to</span></div>
+    <div class="crow" data-qn="2"><span class="qno">2</span> I … read before class. (😍 I)<br><span class="qopt inline" data-q="ga2" data-ok="">love to</span><span class="qopt inline" data-q="ga2">loves to</span><span class="qopt inline" data-q="ga2">likes to</span></div>
+    <div class="crow" data-qn="3"><span class="qno">3</span> She … study late at night. (😐 she, neg)<br><span class="qopt inline" data-q="ga3">don't like to</span><span class="qopt inline" data-q="ga3" data-ok="">doesn't like to</span><span class="qopt inline" data-q="ga3">likes to</span></div>
+    <div class="crow" data-qn="4"><span class="qno">4</span> I … noise when I study. (😣 I)<br><span class="qopt inline" data-q="ga4">loves to</span><span class="qopt inline" data-q="ga4" data-ok="">can't stand</span><span class="qopt inline" data-q="ga4">likes to</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="10" data-p="2">
-<div class="phead"><span class="pso">Phần 2/4</span> · Grammar B · circle it · câu 5–8</div>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/7</span> · 🎧 Listen 1 · Anika · câu 5–6</div>
 
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>Grammar B · choose the correct word</div>
-  <h2>Choose the correct word</h2>
-  <div class="vi">Bấm chọn dạng đúng — 🔑 mới hiện đáp án.</div>
-  <div class="grid twocol">
-    <div class="crow" data-qn="10"><span class="qno">5</span> He … to work with his hands.<span class="qopt inline" data-q="gb2">like</span><span class="qopt inline" data-q="gb2">liking</span><span class="qopt inline" data-q="gb2" data-ok="">likes</span></div>
-    <div class="crow" data-qn="11"><span class="qno">6</span> They love … to lectures.<span class="qopt inline" data-q="gb3">listen</span><span class="qopt inline" data-q="gb3" data-ok="">to listen</span><span class="qopt inline" data-q="gb3">listens</span></div>
-    <div class="crow" data-qn="12"><span class="qno">7</span> She … like to read.<span class="qopt inline" data-q="gb4" data-ok="">doesn't</span><span class="qopt inline" data-q="gb4">don't</span><span class="qopt inline" data-q="gb4">isn't</span></div>
-    <div class="crow" data-qn="14"><span class="qno">8</span> My classmates … to discuss ideas.<span class="qopt inline" data-q="gb6">loves</span><span class="qopt inline" data-q="gb6" data-ok="">love</span><span class="qopt inline" data-q="gb6">loving</span></div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="12" data-p="3">
-<div class="phead"><span class="pso">Phần 3/4</span> · 🎧 Listen · Campus Talk · Q9–15 · câu 9–15</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🎭 Campus Talk · Predict</summary><div class="kick k-lav"><span class="dot"></span>🎭 Campus Talk · predict</div>
-  <h2>Who are these three students? 🔮</h2>
-  <div class="vi">Em tự nghĩ 30 giây: ai nói, chuyện gì, từ nào sẽ nghe?</div>
-  <div class="grid twocol">
-    <div class="card"><div class="big">🎤 Speakers</div></div>
-    <div class="card"><div class="big">📍 Situation</div></div>
-    <div class="card"><div class="big">💡 Topic</div></div>
-    <div class="card"><div class="big">🔤 Words &amp; phrases</div></div>
-  </div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 9–15</div>
+      <div class="rhead">Audio · Questions 5–6</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_05.mp3"></audio>
-        <div><div>▶ Interview 1 · Anika</div><div class="lbl">1:10</div></div>
-      </div>
-      <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_06.mp3"></audio>
-        <div><div>▶ Interview 2 · Tomas</div><div class="lbl">0:56</div></div>
-      </div>
-      <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_07.mp3"></audio>
-        <div><div>▶ Interview 3 · Brendan</div><div class="lbl">1:09</div></div>
+        <div><div>▶ Interview 1 · 1:10</div><div class="lbl">Anika, from India</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to Campus Talk — three interviews.</span> <span class="rs">Then answer the questions.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Campus Talk is a radio show. Listen twice.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 9–15</div>
-            <div class="rqs">
+      <div class="rhead">Questions 5–6</div>
+      <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 9 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe cả ba đoạn: ba bạn khác nhau ở điểm nào?</div>
-          <div class="qitem" data-qn="41" data-loi="2" id="q41"><div class="qt"><span class="qno">9</span>How are the three students different?</div>
-            <div class="qopt" data-q="CT41">A · They all like to study alone.</div><div class="qopt" data-q="CT41" data-ok="">B · They like to study in different ways.</div><div class="qopt" data-q="CT41">C · They all like to study in the library.</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 10 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Interview 1 · Anika — nghe rồi điền MỘT từ, viết đúng chính tả.</div>
-          <div class="qitem" data-qn="42" data-loi="13" id="q42"><div class="qline"><span class="qno">10</span>Anika’s dormitory has a study <input class="gap" data-a="lounge" placeholder="ONE WORD"> on every floor.</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Questions 11–12 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Interview 2 · Tomas — chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="43" data-loi="17" id="q43"><div class="qt"><span class="qno">11</span>Who is from Ecuador?</div>
-            <div class="qopt" data-q="CT43">A · Anika</div><div class="qopt" data-q="CT43">B · Brendan</div><div class="qopt" data-q="CT43" data-ok="">C · Tomas</div></div>
-          <div class="qitem" data-qn="44" data-loi="22" id="q44"><div class="qt"><span class="qno">12</span>Where does Tomas need to study?</div>
-            <div class="qopt" data-q="CT44">A · in a quiet room</div><div class="qopt" data-q="CT44" data-ok="">B · in a busy place</div><div class="qopt" data-q="CT44">C · in his dormitory</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 13 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Interview 3 · Brendan — điền MỘT từ.</div>
-          <div class="qitem" data-qn="45" data-loi="32" id="q45"><div class="qline"><span class="qno">13</span>Brendan says: “I am a <input class="gap" data-a="visual" placeholder="ONE WORD"> learner.”</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 14 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="46" data-loi="34" id="q46"><div class="qt"><span class="qno">14</span>Who hates tests?</div>
-            <div class="qopt" data-q="CT46">A · Anika</div><div class="qopt" data-q="CT46">B · Tomas</div><div class="qopt" data-q="CT46" data-ok="">C · Brendan</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 15 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Điền MỘT từ.</div>
-          <div class="qitem" data-qn="47" data-loi="36" id="q47"><div class="qline"><span class="qno">15</span>Brendan loves to draw. It helps him <input class="gap" data-a="remember" placeholder="ONE WORD"> information.</div></div>
+          <div class="qhead">Questions 5–6 · Complete the notes</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
+          <div class="qitem" data-loi="9" data-qn="60" id="q60" data-cum="9:a shy person" data-cum-t="27.89-30.85"><div class="qline"><span class="qno">5</span>Anika is a <input class="gap" data-a="shy" placeholder="ONE WORD"> person.</div></div>
+          <div class="qitem" data-qn="42" data-loi="16" id="q42" data-cum="16:dormitory has a study lounge on every floor" data-cum-t="53.71-59.01"><div class="qline"><span class="qno">6</span>Anika’s dormitory has a study <input class="gap" data-a="lounge" placeholder="ONE WORD"> on every floor.</div></div>
         </div>
       </div>
     </div>
@@ -353,49 +283,173 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="20" data-p="4" id="extra">
-<div class="phead"><span class="pso">Phần 4/4 · EXTRA</span> · ⭐ Extra · like + to · câu 16–21</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🎭 Which student are you?</summary><div class="kick k-coral"><span class="dot"></span>🎭 Step 2 · which one are you?</div>
-  <h2>Which student are you like? 🤔</h2>
-  <div class="vi">Em giống bạn nào nhất? Nói lý do dùng like/love/can't stand + to.</div>
-  <div class="grid twocol">
-    <div class="card"><div class="big">🗣️ Use these frames</div>
-      <div class="sub">I am like … <br>I like to … <br>I can't stand to …</div></div>
-    <div class="card"><div class="big">💡 Ideas</div>
-      <div class="sub">study alone / with friends · quiet / busy place · write notes · draw · listen · discuss</div>
-      <div class="sub">🧠 Visual (see) · Aural (hear) · Reading &amp; Writing · Kinesthetic (do)</div>
-      <div class="vi">Em tự nghĩ 30 giây: chọn bạn giống em và giải thích 2–3 câu.</div></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 🎭 Present your style</summary><div class="kick k-green"><span class="dot"></span>🎭 Step 3 · present your learning style</div>
-  <h2>How do YOU like to learn? 🎤</h2>
-  <div class="vi">Em tự lên ý rồi thuyết trình ngắn: tả cách em thích học (~5 câu).</div>
-  <div class="grid twocol">
-    <div class="card"><div class="big">📝 Plan (2 minutes)</div>
-      <div class="sub">Where do you like to study? · Alone or with people? · What do you love / can't stand to do? · How do you remember things?</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/7</span> · 🎧 Listen 2 · Tomas · câu 7–8</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">Audio · Questions 7–8</div>
+      <div class="lws-player">
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_06.mp3"></audio>
+        <div><div>▶ Interview 2 · 0:56</div><div class="lbl">Tomas, from Ecuador</div></div>
       </div>
-    <div class="card"><div class="big">🎤 Speaking tips</div>
-      <div class="sub">👀 Look up and smile<br>🗣️ Use love / like / can't stand + <b>to</b><br>💡 Give one example (for example, …)</div>
-      <div class="vi">Nhìn lên, mỉm cười · dùng like + to · cho một ví dụ.</div></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 💬 Thảo luận · How I learn</summary><div class="kick k-green"><span class="dot"></span>💬 Discussion · three questions · not graded</div>
-  <h2>How I learn 💬</h2>
-  <div class="vi">Mỗi câu: em tự nghĩ 30 giây, rồi thầy gọi 2–3 em. Không ghi chú, không thu âm, không chấm điểm.</div>
-  <div class="grid">
-    <div class="card"><div class="num">1</div><div class="big">Do you like to learn with pictures or with words?</div><div class="sub">I like to learn with <b>…</b>, because…</div></div>
-    <div class="card"><div class="num">2</div><div class="big">Your friend can't remember three new English words. Tell her two things she can do.</div><div class="sub"><b>Write</b> the words down. <b>Draw</b> a picture for each word. <b>Say</b> the words every day.</div></div>
-    <div class="card"><div class="num">3</div><div class="big">Do you like studying English alone or with a classmate? Why?</div><div class="sub">I like studying <b>alone / with a classmate</b> because <b>it is quiet / we can help each other</b>.</div></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
+      <div class="lws-player">
+      </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen twice.</span></span></p>
+      </div>
+    </div>
+    <div class="rws-right">
+      <div class="rhead">Questions 7–8</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 7 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="44" data-loi="29" id="q44" data-cum="29:a busy place" data-cum-t="25.94-28.78"><div class="qt"><span class="qno">7</span>Where does Tomas need to study?</div>
+            <div class="qopt" data-q="CT44">A · in a quiet room</div><div class="qopt" data-q="CT44" data-ok="">B · in a busy place</div><div class="qopt" data-q="CT44">C · in his dormitory</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 8 · Complete the note</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
+          <div class="qitem" data-loi="32" data-qn="61" id="q61" data-cum="32:I go with my classmates" data-cum-t="38.44-40.34"><div class="qline"><span class="qno">8</span>Tomas goes to the campus coffee shop with his <input class="gap" data-a="classmates" placeholder="ONE WORD">.</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="11" data-p="4">
+<div class="phead"><span class="pso">Phần 4/7</span> · 🎧 Listen 3 · Brendan + all three · câu 9–12</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">Audio · Questions 9–12</div>
+      <div class="lws-player">
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_07.mp3"></audio>
+        <div><div>▶ Interview 3 · 1:09</div><div class="lbl">Brendan, from Canada</div></div>
+      </div>
+      <div class="lws-player">
+      </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen twice. Then think about all three students.</span></span></p>
+      </div>
+    </div>
+    <div class="rws-right">
+      <div class="rhead">Questions 9–12</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 9 · Complete the note</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
+          <div class="qitem" data-qn="45" data-loi="42" id="q45" data-cum="42:i am a visual learner" data-cum-t="13.59-15.82"><div class="qline"><span class="qno">9</span>Brendan says: “I am a <input class="gap" data-a="visual" placeholder="ONE WORD"> learner.”</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 10 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-loi="44" data-qn="62" data-cum="44:tests" data-cum-t="22.61-27.64"><div class="qt"><span class="qno">10</span>What does Brendan hate?</div><div class="qopt" data-q="CT62">A · charts</div><div class="qopt" data-q="CT62" data-ok="">B · tests</div><div class="qopt" data-q="CT62">C · lectures</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 11 · Complete the note</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
+          <div class="qitem" data-qn="47" data-loi="47" id="q47" data-cum="47:remember information" data-cum-t="36.33-39.0"><div class="qline"><span class="qno">11</span>Brendan loves to draw. It helps him <input class="gap" data-a="remember" placeholder="ONE WORD"> information.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Think about all three students</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài nghe rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="41" data-loi="52" id="q41" data-cum="52:they like to|53:like to" data-cum-t="55.05-63.72"><div class="qt"><span class="qno">12</span>What is true about the three students?</div>
+            <div class="qopt" data-q="CT41">A · They like to study alone.</div><div class="qopt" data-q="CT41" data-ok="">B · They like to study in different ways.</div><div class="qopt" data-q="CT41">C · They like to study in the library.</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="20" data-p="5">
+<div class="phead"><span class="pso">Phần 5/7</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 1/3 · frame</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <h2>How do you like to study? 📚</h2>
+  <div class="spStep"><span class="st on"><b>1</b> <i>frame</i></span> <span class="ar">→</span> <span class="st"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">frame</div>
+  <div class="vi">Khung bài nói ngắn — nghe mẫu rồi đọc theo.</div>
+  <div class="sub oNha">🏠 At home: tap 🔊 Model. Listen, then say it.</div>
+  <div class="card"><div class="big">I like to study <span class="spO"></span>. (where? alone?)<br>I love to <span class="spO"></span>. · I can’t stand <span class="spO"></span>.<br>It helps me <span class="spO"></span>.</div></div>
+  <div class="sub goiY">💡 <audio controls preload="none" src="audio/A1_LS_C4L2_mau_v4.mp3"></audio> <i>I like to study at my desk, alone. I love to write notes. I can’t stand loud music. It helps me think better when my room is quiet.</i></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 2/3 · prepare</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <h2>Make notes about you. ⏱ 2 min</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>frame</i></span> <span class="ar">→</span> <span class="st on"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">prepare</div>
+  <div class="vi">Ghi vài từ — ô chỉ để em nhìn khi nói, không gửi.</div>
+  <div class="grid"><div class="card"><div class="big">📍 Where? With who?</div><div class="sub">at home · in the library · alone · with friends</div></div> <div class="card"><div class="big">💗 What do you love / can’t stand?</div><div class="sub">write notes · draw · listen to music · noise · long lectures</div></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 3/3 · speak</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <div>  </div>
+  <h2 class="a1lenh">🎤 Tell us how you like to study. Listen to one correction. Say that sentence again.</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>frame</i></span> <span class="ar">→</span> <span class="st xong"><b>✓</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st on"><b>3</b> <i>speak</i></span></div><div class="spStepTen">speak</div>
+  <div class="vi">① kể cách em thích học, sửa một lỗi, nói lại câu ấy · ② hỏi thầy một câu với Do you like to…? · ③ bạn em không nhớ được từ mới, cho bạn hai lời khuyên · Trong lúc nghe bạn, em gõ một câu vào ô 👂.</div>
+  <div class="sub oNha">🏠 At home: say it, check one sentence, say it again.</div>
+  <div class="card"><div class="big">I like to study <span class="spO"></span>. (where? alone?)<br>I love to <span class="spO"></span>. · I can’t stand <span class="spO"></span>.<br>It helps me <span class="spO"></span>.</div></div>
+  <div class="sub">👂 <b>While you listen:</b> type one sentence: <b>Me too! I like to ___. / I’m different. I like to ___.</b></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra, thu bài nói ở nhà. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="sub" data-noia1b1="nhac">🎤 <b>Thu 1 bài nói</b> · <i>Talk about a subject you like.</i> — đề bài ở slide <b>🎤 Bài nói về nhà</b> (slide cuối).</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
-  <div class="sub">👋 Next: <span class="glow">Lesson 3 · Genetics &amp; Language Learning</span></div></details>
-<div class="cham"><h2>⭐ Extra · like + to — more practice 🧩</h2>
-  <div class="vi">Chọn dạng đúng của động từ cảm xúc — bấm 🔑 mới hiện đáp án.</div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎤 <b>Thu 1 bài nói</b> · <i>Talk about how you like to study.</i> <span class="nvGhi">(đề bài ở slide kế tiếp)</span></div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="sub">👋 Next: <span class="glow">Lesson 3 · Genetics &amp; Language Learning</span></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🎤 Bài nói về nhà</summary><div class="kick k-amber"><span class="dot"></span>🎤 Bài nói về nhà · How I study</div>
+  <h2>Speaking homework: say how you study 🎤</h2>
+  <div class="card ytBatBuoc" data-khung="hn:A1LSC4L2" data-bb="Say how you like to study: I like to study …, I love to …, I can’t stand …, It helps me ….">
+    <div class="bbDau"><span class="bbNhan">Required · Bài bắt buộc</span> <span class="bbTt">Chưa nộp</span></div>
+    <div class="bbViec">Talk about how you like to study. Make <b>one</b> recording.</div>
+    <ol class="bbKhung"><li><b>I like to study </b><u data-kh="a">&nbsp;</u>.</li><li><b>I love to </b><u data-kh="b">&nbsp;</u>.</li><li><b>I can’t stand </b><u data-kh="c">&nbsp;</u>.</li><li><b>It helps me </b><u data-kh="d">&nbsp;</u>.</li></ol>
+    <div class="bbVi">Nói cả 4 câu trong MỘT bản thu (10–30 giây). Chỗ trống: em tự nghĩ ý.</div>
+    <div class="bbKiem"><b>Đủ chưa?</b> <span>☐ Học ở đâu</span> · <span>☐ Rất thích gì</span> · <span>☐ Không chịu được gì</span></div>
+    <div class="bbBuoc">🎙 Thu → ▶ Nghe lại → 📤 Nộp</div>
+  </div>
+  <div id="oThuNoi"></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="120" data-dt-a="34.45" data-dt-b="36.57"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_05.mp3#t=34.45,36.57"></audio></span>I like to study <input class="gap" data-a="alone" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="36.60" data-dt-b="41.21"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_05.mp3#t=36.60,41.21"></audio></span>I love to <input class="gap" data-a="write" placeholder="1 word">, so I take a lot of notes in class.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="59.13" data-dt-b="62.03"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_05.mp3#t=59.13,62.03"></audio></span>I also love to go to the <input class="gap" data-a="library" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="62.05" data-dt-b="65.37"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_05.mp3#t=62.05,65.37"></audio></span>It has <input class="gap" data-a="quiet" placeholder="1 word"> rooms in the back of the building.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="65.61" data-dt-b="67.15"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_05.mp3#t=65.61,67.15"></audio></span>Great <input class="gap" data-a="advice" placeholder="1 word">.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="21" data-p="6" id="extra">
+<div class="phead"><span class="pso">Phần 6/7 · EXTRA</span> · ⭐ Extra · like + to · câu 18–22</div>
+
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · like + to</div>
+  <h2>More practice 🧩</h2>
+  <div class="vi">Chọn dạng đúng của động từ cảm xúc — nộp xong mới hiện đáp án.</div>
   <div class="grid twocol">
-    <div class="crow" data-qn="5"><span class="qno">16</span> My friends … study in the coffee shop. (🙂 they)<span class="qopt inline" data-q="ga5">likes to</span><span class="qopt inline" data-q="ga5">loves to</span><span class="qopt inline" data-q="ga5" data-ok="">like to</span></div>
-    <div class="crow" data-qn="6"><span class="qno">17</span> Brendan … draw diagrams. (😍 he)<span class="qopt inline" data-q="ga6" data-ok="">loves to</span><span class="qopt inline" data-q="ga6">love to</span><span class="qopt inline" data-q="ga6">like to</span></div>
-    <div class="crow" data-qn="7"><span class="qno">18</span> I … take tests. (😣 I)<span class="qopt inline" data-q="ga7">hates to</span><span class="qopt inline" data-q="ga7" data-ok="">hate to</span><span class="qopt inline" data-q="ga7">likes to</span></div>
-    <div class="crow" data-qn="8"><span class="qno">19</span> We … sit in a quiet room. (😐 we, neg)<span class="qopt inline" data-q="ga8">doesn't like to</span><span class="qopt inline" data-q="ga8">likes to</span><span class="qopt inline" data-q="ga8" data-ok="">don't like to</span></div>
-    <div class="crow" data-qn="9"><span class="qno">20</span> I like … alone.<span class="qopt inline" data-q="gb1">study</span><span class="qopt inline" data-q="gb1" data-ok="">to study</span><span class="qopt inline" data-q="gb1">studies</span></div>
-    <div class="crow" data-qn="13"><span class="qno">21</span> I love … pictures.<span class="qopt inline" data-q="gb5" data-ok="">to draw</span><span class="qopt inline" data-q="gb5">draw</span><span class="qopt inline" data-q="gb5">draws</span></div>
+    <div class="crow" data-qn="5"><span class="qno">18</span> My friends … study in the coffee shop. (🙂 they)<br><span class="qopt inline" data-q="ga5">likes to</span><span class="qopt inline" data-q="ga5">loves to</span><span class="qopt inline" data-q="ga5" data-ok="">like to</span></div>
+    <div class="crow" data-qn="6"><span class="qno">19</span> Brendan … draw diagrams. (😍 he)<br><span class="qopt inline" data-q="ga6" data-ok="">loves to</span><span class="qopt inline" data-q="ga6">love to</span><span class="qopt inline" data-q="ga6">like to</span></div>
+    <div class="crow" data-qn="7"><span class="qno">20</span> I … take tests. (😣 I)<br><span class="qopt inline" data-q="ga7">hates to</span><span class="qopt inline" data-q="ga7" data-ok="">hate to</span><span class="qopt inline" data-q="ga7">likes to</span></div>
+    <div class="crow" data-qn="9"><span class="qno">21</span> I like … with friends.<br><span class="qopt inline" data-q="gb1">study</span><span class="qopt inline" data-q="gb1" data-ok="">to study</span><span class="qopt inline" data-q="gb1">studies</span></div>
+    <div class="crow" data-qn="13"><span class="qno">22</span> I love … pictures.<br><span class="qopt inline" data-q="gb5" data-ok="">to draw</span><span class="qopt inline" data-q="gb5">draw</span><span class="qopt inline" data-q="gb5">draws</span></div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="22" data-p="7">
+<div class="phead"><span class="pso">Phần 7/7</span> · 🎧 Dictation · Round 2 · câu 23–27</div>
+
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="125" data-dt-a="15.90" data-dt-b="19.65"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_06.mp3#t=15.90,19.65"></audio></span>Well, I am a very <input class="gap" data-a="social" placeholder="1 word"> person.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="41.76" data-dt-b="43.59"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_06.mp3#t=41.76,43.59"></audio></span>We review our <input class="gap" data-a="notes" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="44.07" data-dt-b="47.33"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_06.mp3#t=44.07,47.33"></audio></span>Then we love to discuss our <input class="gap" data-a="ideas" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="47.77" data-dt-b="50.89"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_06.mp3#t=47.77,50.89"></audio></span>Sometimes we stay there until very <input class="gap" data-a="late" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="51.11" data-dt-b="53.26"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_GEN_Ch4_06.mp3#t=51.11,53.26"></audio></span>That’s a <input class="gap" data-a="fun" placeholder="1 word"> way to study.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -414,7 +468,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1LSC4L2', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"ga1": {"buoc": ["<b>My brother</b> là một người (he), nên động từ có thêm -s: <b>likes to</b>."], "vi_sao_sai": "<b>Like to</b> đi với <b>I, you, we, they</b>, không đi với <b>he</b>."}, "ga2": {"buoc": ["😍 là rất thích nên dùng <b>love</b>, và với <b>I</b> thì không thêm -s: <b>love to</b>."], "vi_sao_sai": "<b>Loves to</b> có -s, đi với <b>he, she, it</b>, không đi với <b>I</b>."}, "ga3": {"buoc": ["😐 là không thích, và với <b>she</b> thì dùng <b>doesn’t</b>: <b>doesn’t like to</b>."], "vi_sao_sai": "<b>Don’t</b> đi với <b>I, you, we, they</b>, không đi với <b>she</b>."}, "ga4": {"buoc": ["😣 là không chịu được, và sau chỗ trống là danh từ <b>noise</b> (tiếng ồn), nên dùng <b>can’t stand</b>."], "vi_sao_sai": "<b>Likes to</b> nghĩa là thích, ngược với 😣, lại cần một động từ đi sau."}, "ga5": {"buoc": ["<b>My friends</b> là nhiều người (they), và 🙂 là thích, nên dùng <b>like to</b>, không thêm -s."], "vi_sao_sai": "<b>Likes to</b> đi với một người (<b>he, she</b>), mà ở đây là các bạn của mình."}, "ga6": {"buoc": ["😍 là rất thích, và <b>Brendan</b> là một người (he), nên dùng <b>loves to</b>."], "vi_sao_sai": "<b>Love to</b> đi với <b>I, you, we, they</b>; với <b>he</b> thì thêm -s."}, "ga7": {"buoc": ["😣 là rất ghét, và với <b>I</b> thì động từ không thêm -s: <b>hate to</b>."], "vi_sao_sai": "<b>Hates to</b> có -s, đi với <b>he, she, it</b>, không đi với <b>I</b>."}, "gb1": {"buoc": ["Theo mẫu của bài, sau <b>like</b> là <b>to</b> + động từ, nên chọn <b>to study</b>."], "vi_sao_sai": "<b>I like study</b> là đặt hai động từ liền nhau mà thiếu chữ <b>to</b>."}, "gb5": {"buoc": ["Theo mẫu của bài, sau <b>love</b> là <b>to</b> + động từ, nên chọn <b>to draw</b>."], "vi_sao_sai": "<b>I love draw</b> là đặt hai động từ liền nhau mà thiếu chữ <b>to</b>."}, "CT44": {"buoc": ["<b>A busy place</b> = chỗ đông người, đúng điều Tomas cần, nên chọn B."], "vi_sao_sai": "Tomas không thích chỗ yên tĩnh; người thích phòng yên tĩnh là Anika."}, "CT62": {"buoc": ["<b>I hate tests</b> = mình ghét bài kiểm tra, vì bạn ấy không thích đọc và viết, nên chọn B."], "vi_sao_sai": "Biểu đồ (<b>charts</b>) là thứ Brendan THÍCH xem, vì bạn ấy học bằng hình."}, "CT41": {"buoc": ["Người dẫn tóm lại: ba bạn có ba cách học khác nhau, nên chọn B."], "vi_sao_sai": "Chỉ Anika thích học một mình; Tomas thì học cùng bạn ở quán cà phê."}, "#9.5": {"buoc": ["Anika tự nói mình là người <b>shy</b> (nhút nhát), nên bạn ấy thích học một mình."], "vi_sao_sai": "<b>Social</b> (thích giao tiếp) là lời Tomas nói về mình, ngược hẳn với Anika."}, "#9.6": {"buoc": ["<b>Study lounge</b> = phòng tự học chung; ký túc xá của Anika tầng nào cũng có."], "vi_sao_sai": "<b>Study room</b> nghe cũng hợp nghĩa, nhưng đề yêu cầu điền đúng từ em nghe được là <b>lounge</b>."}, "#10.8": {"buoc": ["Nghe ngay sau tên quán: Tomas nói anh đi với ai. <b>Classmates</b> = các bạn cùng lớp."], "vi_sao_sai": "Anh đi với nhiều bạn (câu sau nói “we”), nên phải có -s."}, "#11.9": {"buoc": ["<b>Visual learner</b> = người học bằng mắt, nên bạn ấy thích xem tranh và biểu đồ."], "vi_sao_sai": "<b>Social</b> là từ Tomas dùng để tả mình ở bài nghe trước, không phải Brendan."}, "#11.11": {"buoc": ["Vẽ ra giấy giúp bạn ấy <b>remember</b> (nhớ) thông tin."], "vi_sao_sai": "Sau <b>helps him</b>, động từ giữ nguyên dạng, nên viết <b>remember</b>, không thêm -s."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -567,9 +621,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -578,6 +632,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -600,17 +655,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

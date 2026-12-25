@@ -1174,17 +1174,20 @@ body.gon .dinh h1{ font-size:17px; }
         + '<div id="otgIelts" style="margin-top:10px;padding:10px;border:1px solid #e3c87a;border-radius:12px;background:#fffaf0"><b>🎤 Học cùng thầy Công qua Zoom</b> <span class="otgNho">· lịch báo trước</span>'
         + '<div id="otgIeltsDs" class="otgNho">Đang tải lịch…</div></div>'   /* ==VA-OTGIELTS-08-11== đăng ký ngay trong hộp gói (thầy 08/11) */
         + '<a class="otgNut phu" href="' + MUA + '">Gia hạn gói</a><p class="otgNho"><a href="#" id="otgRa">Đổi tài khoản / Đăng xuất</a></p>';
-      if (g.dung_app) return dong + '<p>✅ Đang dùng thử đến <b>' + esc(gio(g.thu_den)) + '</b> — máy chấm phát âm, bài đọc 2, bài nghe 2 và đề vào 10 đã mở.</p>'
+      if (g.dung_app) return dong + '<p>✅ Đang dùng thử đến <b>' + esc(gio(g.thu_den)) + '</b> — máy chấm phát âm, bài đọc 2, bài nghe 2, đề 2 giữa kì, cuối kì và đề vào 10 đã mở.</p>'
         + '<a class="otgNut" href="' + MUA + '">💳 Mua gói (100.000đ/tháng hoặc đổi điểm học bổng)</a><p class="otgNho"><a href="#" id="otgRa">Đăng xuất</a></p>';
       return dong + '<p>' + (g.thu_den ? 'Đã hết dùng thử (' + esc(gio(g.thu_den)) + ').' : 'Email này đã dùng thử trước đây.') + '</p>'
         + '<a class="otgNut" href="' + MUA + '">💳 Mua gói (100.000đ/tháng hoặc đổi điểm học bổng)</a><p class="otgNho"><a href="#" id="otgRa">Đăng xuất</a></p>'; }
     if (p) return '<p class="otgNho">Đang kiểm tra tài khoản…</p>';
-    if (DN.buoc === 'ma') return '<p class="otgNho">Mã 6 số đã gửi tới <b>' + esc(DN.email) + '</b> (dùng được 10 phút; xem cả mục Thư rác).</p>'
-      + '<input id="otgOtp" class="otgO" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Mã 6 số">'
-      + '<button type="button" class="otgNut" id="otgXn">Đăng nhập</button><p class="otgNho"><a href="#" id="otgDoi">Đổi email</a></p>';
+    if (DN.buoc === 'ma') return '<p style="margin:4px 0 8px">📩 Đã gửi mã 6 chữ số đến <b>' + esc(DN.email) + '</b> (dùng được 10 phút).</p>'   /* VA-DNSOI-21-12 B4 B9 B10 B11 B14 B15 */
+      + '<label for="otgOtp" style="font-weight:700;font-size:15px">Nhập mã 6 chữ số</label><input id="otgOtp" class="otgO" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 chữ số">'
+      + '<button type="button" class="otgNut" id="otgXn">Xác nhận và đăng nhập →</button>'
+      + '<p class="otgNho">Chưa nhận được mã? Kiểm tra mục Thư rác hoặc Quảng cáo. Bấm «Gửi lại mã» thì chỉ mã trong thư <b>mới nhất</b> dùng được.</p>'
+      + '<div class="otgHang"><button type="button" class="otgNut phu" id="otgLai">Gửi lại mã</button><button type="button" class="otgNut phu" id="otgDoi">Đổi email</button></div>';
     return '<p><b>Dùng thử 7 ngày miễn phí</b> — không cần chuyển khoản. Nhập email của con hoặc bố mẹ:</p>'
       + '<input id="otgEmail" class="otgO" type="email" autocomplete="email" placeholder="ten@gmail.com">'
-      + '<button type="button" class="otgNut" id="otgGui">Gửi mã đăng nhập</button>'
+      + '<button type="button" class="otgNut" id="otgGui">Gửi mã xác nhận →</button>'
+      + '<p class="otgNho"><a href="#" id="otgCoMa">Đã có mã? Nhập mã</a></p>'   /* ==VA-OTPLAI-21-12== */
       + '<p class="otgNho">Đã có tài khoản app Luyện nói IELTS? Dùng đúng email ấy.</p>'; }
   function baoTk(s){ var b = D.getElementById('otgBao'); if (b) b.textContent = s || ''; }
   /* ==VA-OTGIELTS-08-11== lịch + đăng ký buổi Nói IELTS ngay trong hộp ⭐ (người đã MUA gói — _buoi_gia SQL 290 trả giá 0, dd_chon_ielts quyền 'ot').
@@ -1192,6 +1195,14 @@ body.gon .dinh h1{ font-size:17px; }
   var THU = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
   function ngayVN(x){ var d = new Date(new Date(x).getTime() + 7 * 36e5); return THU[d.getUTCDay()] + ' ' + ('0' + d.getUTCDate()).slice(-2) + '/' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + ' · ' + ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
   function may(){ var m = doc('dd:may'); if (!/^[A-Za-z0-9_-]{16,64}$/.test(m)){ m = 'm'; for (var i = 0; i < 24; i++) m += 'abcdefghijkmnpqrstuvwxyz23456789'.charAt(Math.floor(Math.random() * 32)); ghi('dd:may', m); } return m; }
+  /* ==VA-OTCHOT12-23-12== GIỜ CHỐT CỦA TỪNG BUỔI, đừng gõ cứng một giờ: tuần riêng lớp Tổng Quát (cách 14 ngày) chốt 12:00 (SQL 447), tuần khác chốt trước giờ học 2 tiếng.
+     Buổi gần nhất: lấy đúng han_chot máy chủ trả. Buổi xa hơn: đếm tuần từ buổi gần nhất (máy chủ nói buổi ấy có phải tuần riêng); mất mạng thì đếm từ 29/11/2026. */
+  var CHOT = {};
+  function chotCua(b, toi){ var n = String(b.ngay).slice(0, 10), t = toi && toi.co_buoi ? String(toi.ngay).slice(0, 10) : '';
+    if (t && t === n && toi.han_chot) return CHOT[n] = Date.parse(toi.han_chot);
+    var goc = t ? Date.parse(t + 'T00:00:00Z') + (toi.rieng_tq ? 0 : 6048e5) : Date.parse('2026-11-29T00:00:00Z');
+    return CHOT[n] = Date.parse(b.luc) - (Math.round((Date.parse(n + 'T00:00:00Z') - goc) / 6048e5) % 2 === 0 ? 8 : 2) * 36e5; }
+  function gioChot(ngay){ var t = CHOT[String(ngay).slice(0, 10)]; if (!t) return ''; var d = new Date(t + 7 * 36e5); return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
   function veIelts(){
     var o = D.getElementById('otgIeltsDs'); if (!o) return;
     tk().then(function(t){ if (!t){ o.textContent = 'Đăng nhập lại để xem lịch.'; return; }
@@ -1206,17 +1217,18 @@ body.gon .dinh h1{ font-size:17px; }
         var canTen = false, h = ds.map(function(b){
           var dau = '<div style="padding:6px 0;border-top:1px solid #f0e2b6"><b>📅 ' + esc(ngayVN(b.luc)) + '</b> ';
           if (b.nghi) return dau + '· 🚫 nghỉ</div>';
-          var moB = toi.co_buoi && toi.loai === 'ielts' && String(toi.ngay) === String(b.ngay) && Date.now() < Date.parse(toi.han_chot);
+          var chot = chotCua(b, toi);   /* VA-OTCHOT12-23-12 */
+          var moB = toi.co_buoi && (toi.loai === 'ielts' || !!toi.rieng_tq /* ==VA-OTTUANRIENG-11-12== tuần riêng */) && String(toi.ngay) === String(b.ngay) && Date.now() < Date.parse(toi.han_chot);
           if (b.mua || b.dang_ky) return dau + '· ✅ <b>đã đăng ký</b><br>' + (zm[String(b.ngay).slice(0, 10)]   /* ==VA-OTZOOM-11-11== thầy 11/11: «cho vào từ trang ôn trường luôn, ít nhất là với những bạn có gói» */
               ? '<a class="otgNut" href="' + esc(zm[String(b.ngay).slice(0, 10)]) + '" target="_blank" rel="noopener">🎥 Vào lớp Zoom</a>'
                 + '<a class="otgNut phu" href="/luyen-noi-ielts?lop=99999" target="_blank" rel="noopener">🎤 Mở bài trong buổi</a>'
-              : '<span class="otgNho">Nút vào lớp Zoom hiện ngay tại đây sau 12:00 Chủ Nhật nếu lớp đủ người.</span>')
-            + (b.dang_ky && !b.mua && moB ? '<button type="button" class="otgNut phu" data-otghuy="' + esc(b.ngay) + '">Huỷ đăng ký</button><span class="otgNho">Không đi được thì huỷ trước 12:00 Chủ Nhật — buổi miễn phí được trả lại.</span>' : '') + '</div>';   /* ==VA-HUYDK-08-11== */
-          var L = Date.parse(b.luc), mo = toi.co_buoi && toi.loai === 'ielts' && String(toi.ngay) === String(b.ngay) && Date.now() < Date.parse(toi.han_chot);
+              : '<span class="otgNho">Nút vào lớp Zoom hiện ngay tại đây sau ' + gioChot(b.ngay) + ' Chủ Nhật nếu lớp đủ người.</span>')
+            + (b.dang_ky && !b.mua && moB ? '<button type="button" class="otgNut phu" data-otghuy="' + esc(b.ngay) + '">Huỷ đăng ký</button><span class="otgNho">Không đi được thì huỷ trước ' + gioChot(b.ngay) + ' Chủ Nhật — buổi miễn phí được trả lại.</span>' : '') + '</div>';   /* ==VA-HUYDK-08-11== */
+          var L = Date.parse(b.luc), mo = toi.co_buoi && (toi.loai === 'ielts' || !!toi.rieng_tq /* VA-OTTUANRIENG-11-12 */) && String(toi.ngay) === String(b.ngay) && Date.now() < Date.parse(toi.han_chot);
           if (b.gia > 0) return dau + '<br><span class="otgNho">Tháng này bạn đã dùng buổi miễn phí.</span>'   /* thầy 18/11: mỗi tháng tặng 1 buổi, buổi thêm mua 75k */
             + '<button type="button" class="otgNut phu" data-otgmua="' + esc(b.ngay) + '">💳 Mua buổi này · ' + Number(b.gia).toLocaleString('vi-VN').replace(/,/g, '.') + 'đ</button></div>';
           if (mo && b.gia === 0){ canTen = true; return dau + '<button type="button" class="otgNut" data-otgdk="' + esc(b.ngay) + '">✋ Đăng ký buổi này (miễn phí)</button><span class="otgNho">Hạn: ' + esc(ngayVN(toi.han_chot)) + '</span></div>'; }
-          return dau + '<button type="button" class="otgNut" aria-disabled="true" style="opacity:.45;cursor:not-allowed" data-otgchuamo="' + esc(ngayVN(new Date(L - 7 * 864e5 + 36e5))) + '|' + esc(ngayVN(new Date(L - 8 * 36e5))) + '">✋ Đăng ký buổi này (miễn phí)</button></div>'; }).join('');   /* ==VA-OTGNUT-08-11== nút mờ trước hạn, bấm → báo khung giờ */
+          return dau + '<button type="button" class="otgNut" aria-disabled="true" style="opacity:.45;cursor:not-allowed" data-otgchuamo="' + esc(ngayVN(new Date(L - 7 * 864e5 + 36e5))) + '|' + esc(ngayVN(new Date(chot /* VA-OTCHOT12-23-12 */))) + '">✋ Đăng ký buổi này (miễn phí)</button></div>'; }).join('');   /* ==VA-OTGNUT-08-11== nút mờ trước hạn, bấm → báo khung giờ */
         o2.innerHTML = (canTen ? '<input id="otgTen" class="otgO" maxlength="40" placeholder="Họ và tên người học" value="' + esc(doc('dd:ten')) + '">' : '') + h + '<div id="otgIeltsQR"></div><div id="otgIeltsBao" class="otgNho"></div>';
         [].forEach.call(o2.querySelectorAll('[data-otgmua]'), function(n){ n.onclick = function(){ muaIelts(n.getAttribute('data-otgmua')); }; });
         [].forEach.call(o2.querySelectorAll('[data-otgdk]'), function(n){ n.onclick = function(){ dangKyIelts(n.getAttribute('data-otgdk')); }; });
@@ -1258,18 +1270,18 @@ body.gon .dinh h1{ font-size:17px; }
     if (ten.length < 2){ bao('✍ Nhập họ và tên người học trước nhé.'); if (o) o.focus(); return; }
     ghi('dd:ten', ten); bao('Đang lưu…');
     tk().then(function(t){ return api('/rest/v1/rpc/dd_chon_ielts', { p_ngay:ngay, p_ten:ten, p_chon:'co', p_may:may(), p_ma:null }, t); }).then(function(j){
-      var k = j && (j.v !== undefined ? j.v : j), LOI = { da_chot:'Đã qua giờ chốt (12:00 Chủ Nhật).', het_han:'Buổi đã đổi — mở lại hộp này.', khong_quyen:'Cần đăng nhập email đã mua gói.', can_mua:'Tháng này bạn đã dùng buổi miễn phí — buổi này mua 75.000đ.' };
+      var k = j && (j.v !== undefined ? j.v : j), LOI = { da_chot:'Đã qua giờ chốt' + (gioChot(ngay) ? ' (' + gioChot(ngay) + ' Chủ Nhật)' : '') + '.', het_han:'Buổi đã đổi — mở lại hộp này.', khong_quyen:'Cần đăng nhập email đã mua gói.', can_mua:'Tháng này bạn đã dùng buổi miễn phí — buổi này mua 75.000đ.' };
       if (k === 'can_mua') veIelts();
       if (k === 'ok'){ veIelts(); setTimeout(function(){ var b2 = D.getElementById('otgIeltsBao'); if (b2) b2.textContent = '✓ Đã đăng ký buổi ' + ngay.slice(8, 10) + '/' + ngay.slice(5, 7) + '.'; }, 400); }
       else bao('⚠ ' + (LOI[k] || 'Chưa đăng ký được — thử lại nhé.')); }).catch(function(){ bao('⚠ Mạng chập — bấm lại nhé.'); }); }
-  function veTk(){ var o = D.getElementById('otgTk'); if (!o) return; o.innerHTML = phanTk() + '<div id="otgBao" class="otgNho" style="min-height:1.2em"></div>'; ganTk(); veIelts(); }
+  function veTk(){ var o = D.getElementById('otgTk'); if (!o) return; o.innerHTML = phanTk() + '<div id="otgBao" class="otgNho" style="min-height:1.2em"></div>'; var _k = o.closest && o.closest('.otgK'); if (_k) _k.classList.toggle('otgMa', DN.buoc === 'ma' && !phien());   /* VA-DNSOI-21-12 B4 */ ganTk(); veIelts(); }
   function ganTk(){
     var g = D.getElementById('otgGui'); if (g) g.onclick = function(){ var em = String((D.getElementById('otgEmail') || {}).value || '').trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ baoTk('Email chưa đúng dạng (ví dụ: ten@gmail.com).'); return; } baoTk('Đang gửi mã…');
       api('/auth/v1/otp', { email:em, create_user:true }).then(function(j){
         if (j.__st === 429) baoTk('Hệ thống đang gửi nhiều thư, thử lại sau ít phút. Hộp thư đã có mã thì cứ nhập.');
         else if (j.__st >= 400){ baoTk('Chưa gửi được mã — thử lại nhé.'); return; }
-        DN.buoc = 'ma'; DN.email = em; veTk(); }).catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
+        DN.buoc = 'ma'; DN.email = em; DN.lai = Date.now() + 60000; veTk(); }).catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
     var x = D.getElementById('otgXn'); if (x) x.onclick = function(){ var m = String((D.getElementById('otgOtp') || {}).value || '').replace(/\D/g, '');
       if (m.length < 6){ baoTk('Nhập đủ 6 số trong thư nhé.'); return; } baoTk('Đang đăng nhập…');
       api('/auth/v1/verify', { type:'email', email:DN.email, token:m }).then(function(j){ var n = nhan(j, DN.email);
@@ -1280,6 +1292,12 @@ body.gon .dinh h1{ font-size:17px; }
     [['otgEmail', g], ['otgOtp', x]].forEach(function(c){ var o = D.getElementById(c[0]); if (o && c[1]) o.onkeydown = function(e){   /* ==VA-OTGENTER-08-11== gõ xong bấm Enter = bấm nút */
       if (e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); c[1].click(); } }; });
     var d = D.getElementById('otgDoi'); if (d) d.onclick = function(e){ e.preventDefault(); DN.buoc = ''; veTk(); };
+    /* ==VA-OTPLAI-21-12== «Gửi lại mã» (đếm ngược 60 s, khoá theo thư vừa gửi) · «Đã có mã trong thư?» (sang ô nhập mã, khỏi gửi thư mới) — khuôn Góc giáo viên 21/12 */
+    var la = D.getElementById('otgLai'); if (la) la.onclick = function(e){ e.preventDefault(); var c = Math.ceil(((DN.lai || 0) - Date.now()) / 1000); if (c > 0){ baoTk('Chờ ' + c + ' giây rồi gửi lại nhé (xem cả mục Thư rác).'); return; }
+      baoTk('Đang gửi lại mã…'); api('/auth/v1/otp', { email:DN.email, create_user:true }).then(function(j){ if (j.__st === 429){ baoTk('Hệ thống đang gửi nhiều thư, thử lại sau ít phút.'); return; } if (j.__st >= 400){ baoTk('Chưa gửi được mã — thử lại nhé.'); return; } DN.lai = Date.now() + 60000; baoTk('Đã gửi mã mới — dùng mã trong thư MỚI NHẤT.'); }).catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
+    var cm = D.getElementById('otgCoMa'); if (cm) cm.onclick = function(e){ e.preventDefault(); var em = String((D.getElementById('otgEmail') || {}).value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ baoTk('Nhập email đã nhận thư trước, rồi bấm lại «Đã có mã? Nhập mã».'); return; } DN.buoc = 'ma'; DN.email = em; veTk(); };
+    if (!DN.henLai) DN.henLai = setInterval(function(){ var a = D.getElementById('otgLai'); if (!a) return; var c = Math.ceil(((DN.lai || 0) - Date.now()) / 1000); var t = c > 0 ? 'Gửi lại mã sau ' + c + ' giây' : 'Gửi lại mã'; if (a.textContent !== t) a.textContent = t; }, 1000);
     var r = D.getElementById('otgRa'); if (r) r.onclick = function(e){ e.preventDefault(); var p = phien(); ghi(K_PH, ''); ghi(K_GOI, '');
       if (p) api('/auth/v1/logout', {}, p.at).catch(function(){}); veTk(); veChip(); }; }
   function dong(){ var o = D.getElementById('otgHop'); if (o) o.style.display = 'none'; }
@@ -1291,13 +1309,15 @@ body.gon .dinh h1{ font-size:17px; }
         + '#otgHop .otgNho{font-size:13px;color:#5a6274;margin:6px 0}#otgHop a{color:#1f6f5c}'
         + '#otgHop .otgO{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:2px solid #cfd6e2;font-size:17px;margin-top:4px}'
         + '#otgHop .otgNut{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:11px 14px;border-radius:12px;border:0;background:#1f6f5c;color:#fff !important;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}'
-        + '#otgHop .otgNut.phu{background:#e8f2ee;color:#1f6f5c !important}';
+        + '#otgHop .otgNut.phu{background:#e8f2ee;color:#1f6f5c !important}'
+        + '#otgHop .otgHang{display:flex;gap:8px}#otgHop .otgHang .otgNut{flex:1 1 0;margin-top:4px;padding:10px 6px;font-size:14px;font-weight:600}'
+        + '#otgHop .otgK.otgMa ul,#otgHop .otgK.otgMa .otgGia,#otgHop .otgK.otgMa hr{display:none}';   /* VA-DNSOI-21-12 B4: bước nhập mã thu gọn quyền lợi + giá */
       D.head.appendChild(st); }
     o = D.createElement('div'); o.id = 'otgHop';
     o.innerHTML = '<div class="otgK"><h3>⭐ Gói Ôn trường</h3>'
-      + '<ul><li>🎯 Máy <b>chấm phát âm từng từ</b> khi luyện nói</li><li>✍️ <b>Viết đoạn văn, AI chấm ngay</b> (3 bài/ngày)</li><li>📖 Mở <b>bài đọc 2 · bài nghe 2</b> mỗi Unit và <b>đề thi vào 10</b></li>'
+      + '<ul><li>🎯 Máy <b>chấm phát âm từng từ</b> khi luyện nói</li><li>✍️ <b>Viết đoạn văn, AI chấm ngay</b> (3 bài/ngày)</li><li>📖 Mở <b>bài đọc 2 · bài nghe 2</b> mỗi Unit, <b>đề 2</b> giữa kì, cuối kì và <b>đề thi vào 10</b></li>'
       + '<li>🎤 Học cùng thầy Công qua Zoom (lịch báo trước)</li></ul>'
-      + '<p class="otgNho">100.000đ/tháng · 270.000đ/3 tháng · 900.000đ/năm — hoặc đổi điểm học bổng (1 điểm = 100đ). '
+      + '<p class="otgNho otgGia">100.000đ/tháng · 270.000đ/3 tháng · 900.000đ/năm — hoặc đổi điểm học bổng (1 điểm = 100đ). '
       + '<a href="' + MUA + '">Xem chi tiết</a></p><hr style="border:0;border-top:1px dashed #cfd6e2;margin:10px 0">'
       + '<div id="otgTk"></div><p class="otgNho" style="text-align:center;margin-top:12px"><a href="https://zalo.me/0982830711" target="_blank" rel="noopener">Nhắn Zalo thầy Công</a> · <a href="#" id="otgDong">Để sau</a></p></div>';
     D.body.appendChild(o); veTk(); if (phien()) nap().then(veTk);
@@ -1450,7 +1470,7 @@ body.gon .dinh h1{ font-size:17px; }
     thoại</b>, và không có cách nào biết đó là con.</span></div>
   <div id="duongra">
     <a href="phat-am-test.html">🔊 Luyện phát âm miễn phí</a>
-    <a href="https://zalo.me/g/vfdcbj8eced4iqxyizb2" target="_blank" rel="noopener">💬 Nhóm Zalo lớp học phát âm miễn phí</a>
+    <a href="https://zalo.me/g/vfdcbj8eced4iqxyizb2" target="_blank" rel="noopener">💬 Nhóm Zalo phụ huynh</a>
     <!-- VA-FB-09-09 · một thẻ <a> thường. KHÔNG nhúng SDK / hộp Like của
          Facebook: mã người khác chạy trên trang trẻ con dùng, theo dõi,
          làm chậm trang 3,5 MB, và đá nhau với sw-ontruong.js. -->
@@ -1600,7 +1620,7 @@ body.gon .dinh h1{ font-size:17px; }
      (tien_bo_cua_con, cùng hàm trang tiến bộ gọi, anon) để chip vẫn nói «của <tên>». Hỏng thì chip nói «của con». */
   /* ==VA-KHOABAI2B-01-10== · cùng lời hỏi ấy cho biết LỚP của mã → học viên Tổng Quát A1·A2·B1 mở được bài đọc/nghe 2 (khoaBai2).
      Hỏi lại khi chưa biết lớp hoặc đã hơn 24 giờ. Mã sai → EM.tp = '' (khoá lại); lỗi mạng → giữ lần đo trước. */
-  window.__traPhi = function(){ return !!(EM && EM.ma && /^(A1|A2|B1)-/i.test(String(EM.tp || ''))); };
+  window.__traPhi = function(){ return !!(EM && EM.ma && /^(A0|A1|A2|B1)-(?!CHO)/i.test(String(EM.tp || ''))); };   /* A0 đủ quyền lợi (thầy 15/12) · VA-CONGKHAI337-24-12 */
   (function hoiTen(){
     if (!EM || !EM.ma) return;
     if (EM.ten && EM.tpLuc && (Date.now() - EM.tpLuc) < 86400000) return;
@@ -2433,7 +2453,7 @@ body.gon .dinh h1{ font-size:17px; }
 
       nKiem.addEventListener('click', function(){
         if (kho.length) return;
-        var dung = chon.join(' ') === goc.join(' ');
+        var dung = [goc.join(' ')].concat(x.khac || []).indexOf(chon.join(' ')) >= 0;   /* ==VA-KHACVIET-24-12== nhận cả trật tự khai ở x.khac */
         if (dung) DUNG++;
         XONG.push(dung);
         try { ghiDocNghe(l, b, maCau(I), dung); } catch (e) {}
@@ -2466,7 +2486,7 @@ body.gon .dinh h1{ font-size:17px; }
         }
         oBao.className = 'xepbao ' + (dung ? 'dung' : 'sai');
         oBao.innerHTML = dung
-          ? '✓ Đúng rồi.'
+          ? '✓ Đúng rồi.' + (chon.join(' ') !== goc.join(' ') ? '<br><span class="nho">Câu mẫu: ' + esc(x.cau) + '</span>' : '')
           : '✗ Chưa đúng. Câu đúng là:<br><b>' + esc(x.cau) + '</b>'
             + (lech >= 0 ? '<br><span class="nho">Chỗ lệch đầu tiên là từ thứ '
                            + (lech + 1) + '.</span>' : '');
@@ -4381,9 +4401,9 @@ body.gon .dinh h1{ font-size:17px; }
     var k = document.createElement('div'); k.id = 'moiBai2';
     k.innerHTML = '<div class="mb2"><div class="mb2t">\ud83d\udd12 B\u00e0i \u0111\u1ecdc 2 \u00b7 b\u00e0i nghe 2 d\u00e0nh cho g\u00f3i \u00d4n tr\u01b0\u1eddng</div>'   /* ==VA-GOIOT-07-11== */
       + '<p>D\u00f9ng th\u1eed <b>7 ng\u00e0y mi\u1ec5n ph\u00ed</b>, sau \u0111\u00f3 100.000\u0111/th\u00e1ng \u2014 ho\u1eb7c \u0111\u1ed5i b\u1eb1ng \u0111i\u1ec3m h\u1ecdc b\u1ed5ng c\u1ee7a con (1 \u0111i\u1ec3m = 100\u0111).</p>'
-      + '<p>G\u00f3i c\u00f2n m\u1edf m\u00e1y ch\u1ea5m ph\u00e1t \u00e2m t\u1eebng t\u1eeb, \u0111\u1ec1 thi v\u00e0o 10 v\u00e0 bu\u1ed5i N\u00f3i IELTS v\u1edbi th\u1ea7y.</p>'
+      + '<p>G\u00f3i c\u00f2n m\u1edf m\u00e1y ch\u1ea5m ph\u00e1t \u00e2m t\u1eebng t\u1eeb, đề 2 của đề ôn giữa kì và cuối kì, đề thi vào 10, và mỗi tháng một buổi Chủ Nhật tuần riêng cùng lớp trả phí.</p>'
       + '<a class="mb2z mb2g" href="/goi-on-truong" style="background:#1f8a4c">\u2b50 D\u00f9ng th\u1eed 7 ng\u00e0y / mua g\u00f3i</a>'
-      + '<p>\u1f3a4 Bu\u1ed5i N\u00f3i IELTS t\u1ed1i Ch\u1ee7 Nh\u1eadt: \u0111\u0103ng k\u00fd tr\u01b0\u1edbc 12:00 Ch\u1ee7 Nh\u1eadt \u1edf <a href="/diem-danh">trang \u0110\u0103ng k\u00fd</a> \u2014 link Zoom hi\u1ec7n \u1edf \u0111\u00f3 khi l\u1edbp \u0111\u1ee7 ng\u01b0\u1eddi.</p>'   /* ==VA-OTLOPCN-11-11== */   /* ==VA-OTLOP-01-10== lượt 12: mã lớp */
+      + '<p>📅 Buổi Chủ Nhật tuần riêng: đăng ký trước 12:00 Chủ Nhật trong hộp ⭐ ở trang này; link Zoom hiện khi lớp đủ người. Các tuần khác lớp miễn phí, đăng ký ở <a href="/lich-lop-mien-phi">trang Lịch lớp</a>.</p>'   /* ==VA-OTLOPCN-11-11== */   /* ==VA-OTLOP-01-10== lượt 12: mã lớp */
       + '<p class="mb2tp">H\u1ecdc vi\u00ean l\u1edbp T\u1ed5ng Qu\u00e1t A1 \u00b7 A2 \u00b7 B1: m\u1edf trang n\u00e0y t\u1eeb <b>link ti\u1ebfn b\u1ed9</b> c\u1ee7a em (n\u00fat \ud83d\udcd7 \u00d4n b\u00e0i \u1edf tr\u01b0\u1eddng) \u0111\u1ec3 l\u00e0m \u0111\u1ee7 b\u00e0i.</p>'   /* ==VA-KHOABAI2B-01-10== */
       + '<button type="button" class="mb2d">\u0110\u1ec3 sau</button></div>';
     k.addEventListener('click', function(e){ if (e.target === k || (e.target.className || '') === 'mb2d') k.parentNode.removeChild(k);
@@ -5811,7 +5831,7 @@ body.gon .dinh h1{ font-size:17px; }
      hẳn. Và không ai tự mời chính mình. */
   (function(){
     try {
-      var m = (String(location.search || '').match(/[?&]moi=(m[0-9a-z]{21})/) || [])[1];
+      var m = (String(location.search || '').match(/[?&]moi=([mk][0-9a-z]{21})/) || [])[1];   /* ==VA-VICHO7-23-12== k… = mã mời mới · m… = link cũ, vẫn nhận */
       if (m && !hbDoc(HB_MOI) && m !== hbDoc(HB_MM)) hbGhi(HB_MOI, m);
     } catch (e) {}
   })();
@@ -6015,7 +6035,7 @@ body.gon .dinh h1{ font-size:17px; }
        ⚠ Vẫn ẩn khi `!d` (máy chủ chưa trả lời): "chưa biết" khác hẳn
          "biết rồi, và bằng 0". Hiện 0 lúc chưa biết là nói dối. */
     if (!d) { c.hidden = true; return; }
-    c.textContent = '\ud83c\udf93 ' + (+d.so_du || 0) + ' \u0111i\u1ec3m';
+    c.textContent = '\ud83c\udf93 ' + (+d.so_du || 0) + ' \u0111i\u1ec3m' + (d.cho_noi && d.cho_noi.ngay ? ' \u23f3' : '');   /* VA-VICHO7-23-12 */
     c.title = 'H\u1ecdc b\u1ed5ng chuy\u00ean c\u1ea7n \u2014 ch\u1ea1m \u0111\u1ec3 xem';
     c.hidden = false;
     if (!c.__nghe) {
@@ -6058,7 +6078,10 @@ body.gon .dinh h1{ font-size:17px; }
     var goc = (/^https?:$/.test(String(location.protocol)) && location.origin)
       ? location.origin + location.pathname
       : 'https://ieltsonline.uk/on-truong.html';
-    return goc + '?moi=' + hbMa();
+    /* ==VA-VICHO7-23-12== mã MỜI riêng do máy chủ trả (SQL 534), không phải mã ví: ai có link cũng không cầm được ví của con.
+       Máy chủ chưa có SQL 534 (không trả ma_moi) thì link vẫn như cũ. */
+    var km = String((HB_D && HB_D.ma_moi) || '');
+    return goc + '?moi=' + (/^k[0-9a-f]{21}$/.test(km) ? km : hbMa());
   }
   /* ⚠ Con số ở đây phải khớp SQL 78 (`hb_diem`), và đó là TỔNG tích luỹ:
      bạn học 3 ngày → con được 10 điểm, 10 ngày → 25, 20 ngày → 50.
@@ -6216,6 +6239,7 @@ body.gon .dinh h1{ font-size:17px; }
           + 'Gõ lại đúng số ấy thì điểm cũ về đây. Chưa từng gắn thì bấm '
           + 'vào đây để giữ điểm từ hôm nay.</span>');
     }
+    h += hbCho(d);                   /* VA-VICHO7-23-12 */
     h += '<button type="button" id="hbmoi">👋 Mời bạn học cùng</button>';
     /* ==VA-HBLOI-19-09== · viết lại cho người CHƯA BIẾT GÌ. Bản cũ nói
        "vào lớp của thầy" — em chưa từng nghe tới ai thì "thầy" là ai, "lớp"
@@ -6272,7 +6296,7 @@ body.gon .dinh h1{ font-size:17px; }
        /* ==VA-HBKHOASAU-26-09== thầy 26/09: điểm có TRƯỚC khi đăng ký dùng cho khoá ĐẦU TIÊN */
        + 'điểm con có trước lúc đăng ký được trừ vào học phí khoá đầu tiên con học: '
        + '1 điểm = 100đ — mỗi đợt đóng giảm tối đa 10%, '
-       + 'không cộng gộp với ưu đãi khác. Con không học lớp nào thì cũng '
+       + 'cộng được với ưu đãi giới thiệu «Gia đình đồng hành» (tổng tối đa 30%). Con không học lớp nào thì cũng '
        + 'không sao cả, trang này vẫn miễn phí.</span>'
     /* ==VA-HBRODIEM-18-09== · thầy 18/09 khoanh đỏ câu này: "sửa lại chỗ này
        cho rõ hơn nhé. Ở đây đang nói về ĐIỂM."
@@ -6283,8 +6307,8 @@ body.gon .dinh h1{ font-size:17px; }
        ⚠ Tách thành câu RIÊNG và NÓI THẲNG CHỦ NGỮ. Câu cụt chủ ngữ nằm nối
          đuôi một câu khác thì nó mượn chủ ngữ của câu ấy — đó là cách tiếng
          Việt hoạt động, không phải lỗi của người đọc. */
-       + '<span class="hbcanh">Điểm này chỉ dùng để trừ học phí lớp của thầy '
-       + 'Công. Điểm không đổi được ra tiền mặt, và không chuyển sang cho bạn '
+       + '<span class="hbcanh">Điểm này để trừ học phí lớp của thầy '
+       + 'Công, hoặc đổi lấy gói Ôn trường. Điểm không đổi được ra tiền mặt, và không chuyển sang cho bạn '
        + 'khác được.</span>'
        + '<a class="hbxem" href="khoa-a2.html">\ud83d\udc40 Xem l\u1edbp '
        + 'ti\u1ebfng Anh c\u1ee7a th\u1ea7y C\u00f4ng</a>';
@@ -6292,7 +6316,9 @@ body.gon .dinh h1{ font-size:17px; }
     o.innerHTML = h;
     /* ==VA-HBGOC-19-09== · tấm chi tiết chỉ mở khi em chạm vào chip.
        Giao diện cũ của trang trở lại nguyên vẹn. */
+    hbChoMoMot(d);                   /* VA-VICHO7-23-12 */
     o.hidden = !HB_MO;
+    hbGanCho();
     var b = document.getElementById('hbgiu');
     if (b) b.addEventListener('click', hbMoOGiu);
     var bm = document.getElementById('hbmoi');
@@ -6300,12 +6326,67 @@ body.gon .dinh h1{ font-size:17px; }
     hbGanAn(o);                      /* VA-HBAN-19-09 */
     return true;
   }
+  /* ==VA-VICHO7-23-12== · VÍ ĐANG CHỜ NỐI VÀO HỒ SƠ MỘT EM (SQL 534). ==VA-LINKTHANG-23-12==
+     Ví chưa có chủ mà có người xin thì chờ 7 ngày, để máy đang giữ ví kịp nói «không phải của em ấy». Luật nằm ở máy chủ; ở đây chỉ nói NGÀY,
+     nói điểm còn đủ, nói hồ sơ nào (lớp + chữ cái đầu tên, máy chủ không trả tên) và cho hai cái nút.
+     ⚠ LINK THẮNG SỐ ZALO: máy này từng mở link tiến bộ của một em (ontruong.em) thì có nút nối vào em ấy. KHÔNG tự gọi: máy có khi là máy mượn,
+       link nhớ từ hôm trước chưa chắc là của người đang ngồi đây, mà nối rồi không tự gỡ được.
+     ⚠ Máy đã xin bằng link (ontruong.hbgan mang mã ví này) chính là máy đi xin → không hiện nút phản đối. */
+  function hbEmLink(){             /* em của link tiến bộ gần nhất mở trên máy này, mà ví này chưa xin về */
+    var e = null, ma = '';
+    try { e = JSON.parse(hbDoc('ontruong.em') || 'null'); ma = String((e && e.ma) || ''); } catch (x) {}
+    return /^[A-Za-z0-9_-]{16,80}$/.test(ma) && hbDoc('ontruong.hbgan') !== hbMa() + '|' + ma ? { ma: ma, ten: String((e && e.ten) || '').slice(0, 30) } : null;
+  }
+  function hbCho(d){
+    var c = d && d.cho_noi, hs, toi, h, e;
+    if (!c || !c.ngay) return '';
+    toi = hbDoc('ontruong.hbgan').indexOf(hbMa() + '|') === 0;
+    hs = 'hồ sơ học sinh' + (c.lop ? ' lớp ' + hbEsc(c.lop) : '') + (c.ten ? ', tên viết tắt ' + hbEsc(c.ten).replace(/\.$/, '') : '');
+    if (c.phan_doi) h = 'Đã báo thầy Công. Điểm vẫn nằm nguyên ở máy này, thầy xem xong rồi mới nối.';
+    else if (c.da_noi) h = 'Điểm trên máy này đang tính cho ' + hs + ', vì trùng số Zalo. Thầy Công sẽ xem rồi chuyển cho đúng em. Con học tiếp như thường.';
+    else h = (c.hai_em ? 'Có hai hồ sơ học sinh cùng xin điểm trên máy này. Thầy Công sẽ xem rồi nối cho đúng em.'
+        : c.thay ? 'Điểm trên máy này đang chờ thầy Công xem rồi nối vào ' + hs + '.'
+        : (c.nguon === 'zalo' && !toi ? 'Số Zalo của máy này trùng với ' + hs + '. Đúng là con thì con cứ học tiếp: từ ngày ' + hbEsc(c.ngay) + ', điểm ở đây nối vào hồ sơ ấy.'
+          : 'Điểm trên máy này sẽ nối vào ' + hs + ', từ ngày ' + hbEsc(c.ngay) + '.'))
+      + ' Trong lúc chờ, điểm vẫn còn đủ' + (c.hai_em || c.thay ? '' : ', con nhớ làm ít nhất một bài trên máy này') + '.';
+    h = '<span class="hbcanh' + (c.phan_doi ? '' : ' hbxong') + '" id="hbcho">⏳ ' + h + '</span>';
+    e = c.da_noi ? null : hbEmLink();
+    if (e) h += '<button type="button" id="hblt">' + (e.ten ? 'Con là ' + hbEsc(e.ten) + ': nối' : 'Máy này đã mở link tiến bộ của con: nối') + ' vào hồ sơ của con</button>';
+    if (!c.phan_doi && !c.da_noi && !c.hai_em && !toi) h += '<button type="button" id="hbkp">Điểm này không phải của em ấy? Báo thầy</button>';
+    return h;
+  }
+  function hbChoMoMot(d){            /* một lần cho mỗi đợt chờ: chủ máy phải thấy thì mới kịp phản đối */
+    var c = d && d.cho_noi, k = c && c.ngay ? hbMa() + '|' + c.ngay : '';
+    if (!k || hbDoc('ontruong.hbchobao') === k) return false;
+    hbGhi('ontruong.hbchobao', k); HB_MO = true; return true;
+  }
+  function hbHaiCu(b, hoiLai, dang, ham, than, xong){   /* nút hai cú bấm: cú đầu hỏi lại, cú hai mới gửi; mạng chập thì nút sống lại */
+    var hoi = 0;
+    if (!b) return;
+    b.addEventListener('click', function(){
+      if (!hoi) { hoi = 1; b.textContent = hoiLai; return; }
+      b.disabled = true; b.textContent = dang;
+      fetch(SB_URL + '/rest/v1/rpc/' + ham, { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json' }, body: JSON.stringify(than) })
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(k){ if (xong) xong(k); hbHoiDiem(true); })
+        ['catch'](function(){ b.disabled = false; b.textContent = 'Mạng chập, bấm lại giúp thầy nhé'; });
+    });
+  }
+  function hbGanCho(){
+    var e = hbEmLink();
+    hbHaiCu(document.getElementById('hbkp'), 'Bấm lần nữa để chắc: điểm máy này KHÔNG phải của em ấy', 'Đang báo thầy…', 'hb_vi_khong_phai', { p_mm: hbMa() });
+    if (e) hbHaiCu(document.getElementById('hblt'), 'Bấm lần nữa để chắc: nối điểm máy này vào hồ sơ' + (e.ten ? ' của ' + e.ten : ' của con') + '. Nối rồi không tự gỡ được', 'Đang nối…',
+      'hb_gan_em', { p_mm: hbMa(), p_ma: e.ma }, function(k){ if (k && k.ok === true) hbGhi('ontruong.hbgan', hbMa() + '|' + e.ma); });
+  }
+  /* /VA-VICHO7 */
   /* ⚠ Ô NHẬP TRONG THẺ, không `prompt()`: prompt trên điện thoại là hộp
      trần trụi của trình duyệt, nhiều máy chặn, và không đo được. */
   function hbMoOGiu(){
     var o = hbThe();
     if (!o) return;
     HB_MO = true; o.hidden = false;   /* VA-HBGOC-19-09 */
+    /* ==VA-LINKTHANG-23-12== SQL 534 bản 2: số Zalo tự gõ không nối ngay được (hai anh em hay dùng chung số của mẹ) → chữ dưới đây thôi hứa «về đây ngay» */
     o.innerHTML = '<span class="hbto">🔒 Giữ điểm của con</span>'
       /* ==VA-HBLOI-19-09== · nói rõ AI giữ và giữ ĐỂ LÀM GÌ. Xin số điện
          thoại mà không nói ra hai điều ấy thì người lạ không có cách nào
@@ -6314,7 +6395,7 @@ body.gon .dinh h1{ font-size:17px; }
          từ nay; gõ đúng số CŨ là để kéo điểm cũ về. Cùng một ô nhập, cùng
          một hàm — khác nhau ở chỗ em đã từng gắn số ấy chưa. */
       + '<span class="hbnho">Gõ đúng số Zalo con đã dùng ở máy cũ thì điểm '
-      + 'cũ về đây ngay.</span>'
+      + 'cũ về đây, có khi phải chờ vài ngày.</span>'
       + '<span class="hbnho">Điểm đang nằm trong máy này. Cho thầy Công số '
       + 'Zalo của bố mẹ thì đổi máy con vẫn lấy lại được điểm — thầy dùng số '
       + 'ấy để tìm lại điểm cho con.</span>'
@@ -7949,7 +8030,7 @@ p.otSaoNhac{ margin:6px 0 0; font-size:14px; color:#f5d67b; }
  window.__podOT.dsLop=dsLop; window.__podOT.tat=tat; window.__podOT.batDau=batDau;
 })();
 /* /VA-PODOT */</script>
-<script src="/bot-ph.js?v=e9881650" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><style id="VA-ONBOT-24-10">/* ==VA-ONBOT-24-10== thầy 24/10: thay nút nổi Game từ vựng bằng nút hỏi (bot-ph.js). Game vẫn vào từ nút trong từng Unit. */
+<script src="/bot-ph.js?v=c381eed2" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><style id="VA-ONBOT-24-10">/* ==VA-ONBOT-24-10== thầy 24/10: thay nút nổi Game từ vựng bằng nút hỏi (bot-ph.js). Game vẫn vào từ nút trong từng Unit. */
 #nutGameTu{ right:auto !important; left:14px; }   /* ==VA-OTGAMETRAI-07-11== thầy 07/11: hiện lại nút game, sang góc TRÁI (góc phải là nút bot) */
 #otTheo{ display:none !important; }   /* ==VA-OTGAMETRAI-07-11== bỏ nút «🔗 Theo thầy» (lớp Ôn trường Chủ Nhật đã dừng) */
 #otNut{ display:none !important; }   /* ==VA-OTBOCN-07-11== bỏ nút «🏫 Vào lớp với thầy» (lớp Chủ Nhật dừng) */</style>
@@ -9235,7 +9316,7 @@ p.otSaoNhac{ margin:6px 0 0; font-size:14px; color:#f5d67b; }
       o.value = (o.value.trim() ? o.value.replace(/\s*$/, ' ') : '') + m + ' '; ghi(kN, o.value); demLai(); o.focus(); }; });
     try { var cu = JSON.parse(doc(kK) || 'null'); if (cu && cu.kq) { veKetQua(raO, cu); } } catch(e){}
     nop.onclick = function(){
-      var bai = o.value.trim(); if (demTu(bai) < (+l <= 5 ? Math.max(8, Math.round(de.tu[0] * 0.5)) : Math.max(20, Math.round(de.tu[0] * 0.4)))) { bao.textContent = LOI.BAI_QUA_NGAN; return; }
+      var bai = o.value.trim(); if (demTu(bai) < (+l <= 2 ? Math.max(4, Math.round(de.tu[0] * 0.6)) /* ==VA-KHACVIET-24-12== cùng nguongTu của Worker */ : +l <= 5 ? Math.max(8, Math.round(de.tu[0] * 0.5)) : Math.max(20, Math.round(de.tu[0] * 0.4)))) { bao.textContent = LOI.BAI_QUA_NGAN; return; }
       quyen().then(function(q){
         if (!q) { bao.innerHTML = '🔒 AI chấm bài Viết có trong <a href="/goi-on-truong" class="otvGoi">⭐ gói Ôn trường</a> (dùng thử 7 ngày miễn phí) và cho học sinh lớp Tổng Quát. Bài của con vẫn được lưu trên máy.';
           var a = bao.querySelector('.otvGoi'); if (a) a.onclick = function(e){ if (window.__otGoi){ e.preventDefault(); window.__otGoi.moi(); } }; return; }

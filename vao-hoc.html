@@ -98,7 +98,7 @@ function ve(r){
   else h += '<div class="tt" style="color:var(--vang)">Em chưa đăng ký buổi này. <a href="/diem-danh" style="color:var(--vang)">Đăng ký ở đây</a> (hoặc nhắn thầy).</div>';
   if (b.trang_thai !== 'nghi'){
     if (r.zoom && r.zoom.link) h += '<a class="nut z" href="' + esc(r.zoom.link) + '" target="_blank" rel="noopener">🎥 Vào Zoom</a><div class="zinfo">ID ' + esc(r.zoom.id || '') + ' · mật khẩu ' + esc(r.zoom.mk || '') + '</div>';
-    else if (r.co_cho) h += '<div class="nut tat">🎥 Nút Zoom hiện sau giờ chốt (18:00 Chủ Nhật)</div>';
+    else if (r.co_cho) h += '<div class="nut tat">🎥 Nút Zoom hiện sau giờ chốt (' + (b.han_chot ? gio(b.han_chot) : '18:00') + ' Chủ Nhật)</div>';   /* ==VA-CHOT18CN-23-12== giờ chốt thật: tuần riêng 12:00, tuần chung 18:00 */
     var moBai = Date.now() >= Date.parse(b.luc) - 15 * 6e4, lk = linkBai(b, r);
     if (r.co_cho){   /* chỉ bạn CÓ CHỖ mới có nút vào bài — đang chờ thì đợi lên chỗ */
       if (!moBai) h += '<div class="nut tat">▶ Nút vào bài mở lúc ' + gio(new Date(Date.parse(b.luc) - 15 * 6e4).toISOString()) + '</div>';

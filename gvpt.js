@@ -8,7 +8,7 @@
   var CAU_HINH = {
     URL: 'https://vkfdbrlskamlbvthritm.supabase.co',   /* dự án thaycong-gvpt (Tokyo) — 08/12 */
     KEY: 'sb_publishable_GNJjWeOWuVN33l7PVVbC0w_PbFmvAYO',   /* publishable — công khai được */
-    MA_SO: false   /* ==VA-GVPTMASO-08-12== true = cho nhập mã 6 số trong thư (cần máy gửi thư riêng + mẫu thư có {{ .Token }}) */
+    MA_SO: true    /* ==VA-GVMASOBAT-21-12== BẬT 21/12 (Claude sửa 2 mẫu thư Supabase thaycong-gvpt qua Chrome, thầy duyệt; cô giáo kẹt link hết hạn) · ==VA-GVPTMASO-08-12== true = cho nhập mã 6 số trong thư (cần máy gửi thư riêng + mẫu thư có {{ .Token }}) */
   };
   var KHOA_PHIEN = 'gvpt_auth';
 
@@ -59,15 +59,15 @@
   function veNutGui() {
     var c = conGiay();
     [].forEach.call(document.querySelectorAll('button'), function (b) {
-      if (!b.hasAttribute('data-gl')) { if (!/Gửi link/.test(b.textContent)) return; b.setAttribute('data-gl', b.textContent); }
-      if (c > 0) { b.disabled = true; b.textContent = 'Gửi lại sau ' + c + 's'; b.setAttribute('data-gldem', '1'); }
+      if (!b.hasAttribute('data-gl')) { if (!/Gửi link|Gửi mã|Gửi lại mã/.test(b.textContent)) return;   /* VA-GVDN2BUOC-21-12: nút mới «Gửi mã xác nhận» · «Gửi lại mã» cũng đếm ngược */ b.setAttribute('data-gl', b.textContent); }
+      if (c > 0) { b.disabled = true; b.textContent = 'Gửi lại mã sau ' + c + ' giây';   /* VA-DNSOI-21-12 B12 */ b.setAttribute('data-gldem', '1'); }
       else if (b.hasAttribute('data-gldem')) { b.removeAttribute('data-gldem'); b.disabled = false; b.textContent = b.getAttribute('data-gl'); }
     });
   }
   setInterval(veNutGui, 250);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', veNutGui); else veNutGui();
   function guiLink(email, ve) {
-    if (conGiay() > 0) return Promise.reject(new Error('Vừa gửi link — chờ ' + conGiay() + ' giây rồi bấm lại (xem cả hộp thư Spam).'));
+    if (conGiay() > 0) return Promise.reject(new Error('Vừa gửi mã — chờ ' + conGiay() + ' giây rồi bấm lại (xem cả mục Thư rác / Quảng cáo).'));
     return fetch(CAU_HINH.URL + '/auth/v1/otp?redirect_to=' + encodeURIComponent(ve || (location.origin + location.pathname)), {
       method: 'POST', headers: { apikey: CAU_HINH.KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, create_user: true })
@@ -117,6 +117,12 @@
     CHAM_MOC_EM: 'Lớp đã đủ số học sinh tối đa. Liên hệ thầy Công nếu cần thêm.',
     DANH_SACH_RONG: 'Danh sách tên đang trống.',
     DE_PHAI_CO_HAN: 'Đề kiểm tra phải có hạn nộp.',
+    PHUT_KHONG_HOP_LE: 'Giới hạn thời gian làm chưa hợp lệ — chọn lại trong danh sách.',   /* VA-GVSOIBUOC-21-12 ⑩ */
+    SO_LAN_KHONG_HOP_LE: 'Số lần được nộp chưa hợp lệ — chọn lại trong danh sách.',
+    HIEN_DAP_AN_KHONG_HOP_LE: 'Lựa chọn «Học sinh xem đáp án khi nào» chưa hợp lệ — chọn lại.',
+    HIEN_SAU_HAN_CAN_HAN: 'Bạn chọn «xem đáp án sau hạn» — hãy đặt hạn nộp, hoặc đổi lựa chọn xem đáp án.',
+    KHONG_PHAI_CHE_DO_TU_MO: 'Bài này không ở chế độ «khi tôi bấm Mở đáp án» — đáp án tự mở theo lựa chọn lúc giao.',
+    DS_KHONG_HOP_LE: 'Danh sách câu chưa hợp lệ — tải lại trang rồi chọn bài lại.',
     HAN_DA_QUA: 'Hạn nộp phải ở sau thời điểm hiện tại.',
     SO_CAU_KHONG_HOP_LE: 'Chưa chọn câu nào (hoặc quá 200 câu).',
     CAU_KHONG_CO_TRONG_KHOA: 'Bài này chưa sẵn sàng trên máy chủ — báo thầy Công nạp khoá đáp án.',
@@ -186,7 +192,9 @@
       if (!m || /___/.test(m[2]) || !/^(chọn|điền|câu trả lời|câu nào|trả lời|sắp xếp|nối|tìm|gạch|từ nào|đáp án)/i.test(m[2].trim())) return c;
       var d = {}; for (var k in c) d[k] = c[k]; d.cau = m[1]; d.hd = m[2].trim(); return d;
     }
-    function them(c, nhom, ctx) { ra.push({ c: tachHD(c), nhom: nhom, ctx: ctx || null }); }
+    /* ==VA-AAN-24-12== câu từ vựng: «an ___» hiện «a/an ___», mạo từ không chỉ ra đáp án (chép nông như tachHD, không sửa kho) */
+    function aan(c, nhom) { var x = nhom === 'tv' && typeof c.cau === 'string' ? c.cau.replace(/(^|[\s("'“‘])([Aa])n? (?=_{2,})/g, '$1$2/$2n ') : c.cau; if (x === c.cau) return c; var d = {}; for (var k in c) d[k] = c[k]; d.cau = x; return d; }
+    function them(c, nhom, ctx) { ra.push({ c: aan(tachHD(c), nhom), nhom: nhom, ctx: ctx || null }); }
     if (nd.ky) {               /* đề */
       (p.I || []).forEach(function (c) { them(c, 'I'); });
       (p.II || []).forEach(function (c) { them(c, 'II'); });

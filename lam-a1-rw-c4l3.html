@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C4L3 · The Mere-Exposure Effect · làm bài</title>
+<title>A1 RW Ch4 L3 · The Mere-Exposure Effect · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,16 +217,17 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC4L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C4L3 · The Mere-Exposure Effect</h1>
+<h1>A1 RW Ch4 L3 · The Mere-Exposure Effect</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="10" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Read again · Workspace · câu 1–6</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict — use your Lesson 1 skill!</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · 🏷 Main ideas · liking new foods · câu 1–4</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · look at the title and the photos</div>
   <h2>“Not All Preferences Are Genetic”</h2>
   <div class="vi">Xem tiêu đề + ảnh rồi đoán: bài đọc nói về điều gì?</div>
   <div>
@@ -235,44 +237,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="card">a · things people like and dislike 🍽</div>
     <div class="card">b · making foods in different countries 🍳</div>
   </div>
-  <div class="sub">💡 Vote first — we come back to this slide <b>after reading</b> to check.</div>
-  <div class="vi">Không tính điểm — giơ tay bầu a / b; đọc xong quay lại xem em đoán đúng không.</div></details><details class="hoc"><summary>📘 Học trước khi làm · 📖 Read · Paragraphs 1–2</summary><div class="kick k-sky"><span class="dot"></span>📖 Read · paragraphs 1–2</div>
-  <h2>Paragraphs 1–2 🌶</h2>
-  <div></div>
-  <div class="grid">
-    <div class="card"><div class="sub"><b>1</b> &nbsp;Do you like spicy food? Can you eat hot cuisines, <b>like</b> Korean food, Mexican food, or Senegalese food? If you are from one of these countries, then the answer is <b>probably</b> <i>yes</i>. But if your country’s cuisine is not very spicy, then maybe your answer is <i>no</i>. Is it because of your genes? Probably not. Scientists do not think there are genes for liking spicy foods. So what <i>is</i> the <b>reason</b>?</div></div>
-    <div class="card"><div class="sub"><b>2</b> &nbsp;One reason is the mere-exposure effect: You like people and things because they are <b>familiar</b>. <b>For example</b>, you try a new food, but you do not really like it at first. Then you eat it a second time, and a third and a fourth time. <b>Finally</b>, you start enjoying it. You like it because you have eaten it many times, and people prefer the foods they know well. That is the mere-exposure effect.</div></div>
-  </div>
-  <div class="pill amber">🔮 Check your prediction — a? &nbsp;·&nbsp; 🔎 Find the <b>signal words</b>: <i>like</i> · <i>for example</i></div></details><details class="hoc"><summary>📘 Học trước khi làm · 📖 Read · Paragraphs 3–4</summary><div class="kick k-sky"><span class="dot"></span>📖 Read · paragraphs 3–4</div>
-  <h2>Paragraphs 3–4 🥦</h2>
-  <div></div>
-  <div class="grid">
-    <div class="card"><div class="sub"><b>3</b> &nbsp;Scientists believe that the mere-exposure effect can help families be healthy. Parents want their children to eat healthy foods, and they feed their children vegetables. But many children do not like vegetables. So parents often try to give their children <b>rewards</b> for eating them. <b>For example</b>, parents say things <b>like</b>, “You can eat ice cream after you eat your vegetables.” But ice cream is not healthy, and children do not usually learn to like vegetables because of a reward. So scientists tell parents to use the mere-exposure effect: Give children a small <b>amount</b> of a vegetable <b>again and again</b>. At first, the children may eat very little of it. But after many meals, they will start to like it.</div></div>
-    <div class="card"><div class="sub"><b>4</b> &nbsp;Maybe the mere-exposure effect can work for you, too. <b>For example</b>, maybe you want to eat more vegetables. Do some vegetables, <b>like</b> broccoli, kale, or spinach, taste too bitter? Maybe you do not like them because of your genes. Or maybe they are just not <b>familiar</b>. Try eating a little bit of the vegetables every day. Then you might start to enjoy them.</div></div>
-  </div></details>
+  <div class="sub">💡 Raise your hand for <b>a</b> or <b>b</b>. We check after reading.</div>
+  <div class="vi">Không tính điểm — giơ tay bầu a / b; đọc xong quay lại xem em đoán đúng không.</div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">The Mere-Exposure Effect</div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Do you like spicy food?</span> <span class="rs">Can you eat hot cuisines, like Korean food, Mexican food, or Senegalese food?</span> <span class="rs">If you are from one of these countries, then the answer is <b class="rw" data-nghia="có lẽ, chắc là">probably</b> <i>yes</i>.</span> <span class="rs">But if your country’s cuisine is not very spicy, then maybe your answer is <i>no</i>.</span> <span class="rs">Is it because of your genes?</span> <span class="rs">Probably not.</span> <span class="rs">Scientists do not think there are genes for liking spicy foods.</span> <span class="rs">So what <i>is</i> the <b class="rw" data-nghia="lý do">reason</b>?</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Do you like spicy food?</span> <span class="rs">Can you eat hot cuisines, like Korean food, Mexican food, or Senegalese food?</span> <span class="rs">If you are from one of these countries, then the answer is <b class="rw" data-nghia="có lẽ">probably</b> <i>yes</i>.</span> <span class="rs">But if your country’s cuisine is not very spicy, then maybe your answer is <i>no</i>.</span> <span class="rs">Is it because of your genes?</span> <span class="rs">Probably not.</span> <span class="rs">Scientists do not think there are genes for liking spicy foods.</span> <span class="rs">So what <i>is</i> the <b class="rw" data-nghia="lý do">reason</b>?</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">One reason is the mere-exposure effect: You like people and things because they are <b class="rw" data-nghia="quen thuộc">familiar</b>.</span> <span class="rs">For example, you try a new food, but you do not really like it at first.</span> <span class="rs">Then you eat it a second time, and a third and a fourth time.</span> <span class="rs"><b class="rw" data-nghia="cuối cùng">Finally</b>, you start enjoying it.</span> <span class="rs">You like it because you have eaten it many times, and people prefer the foods they know well.</span> <span class="rs">That is the mere-exposure effect.</span></span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Scientists believe that the mere-exposure effect can help families be healthy.</span> <span class="rs">Parents want their children to eat healthy foods, and they feed their children vegetables.</span> <span class="rs">But many children do not like vegetables.</span> <span class="rs">So parents often try to give their children <b class="rw" data-nghia="phần thưởng">rewards</b> for eating them.</span> <span class="rs">For example, parents say things like, “You can eat ice cream after you eat your vegetables.”</span> <span class="rs">But ice cream is not healthy, and children do not usually learn to like vegetables because of a reward.</span> <span class="rs">So scientists tell parents to use the mere-exposure effect: Give children a small <b class="rw" data-nghia="lượng">amount</b> of a vegetable <b class="rw" data-nghia="lặp đi lặp lại">again and again</b>.</span> <span class="rs">At first, the children may eat very little of it.</span> <span class="rs">But after many meals, they will start to like it.</span></span></p>
         <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Maybe the mere-exposure effect can work for you, too.</span> <span class="rs">For example, maybe you want to eat more vegetables.</span> <span class="rs">Do some vegetables, like broccoli, kale, or spinach, taste too bitter?</span> <span class="rs">Maybe you do not like them because of your genes.</span> <span class="rs">Or maybe they are just not familiar.</span> <span class="rs">Try eating a little bit of the vegetables every day.</span> <span class="rs">Then you might start to enjoy them.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 1–6</div>
+      <div class="rhead">Questions 1–4</div>
       <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Questions 1–6 · True or False</div>
-          <span class="qrule">Write <b>T</b> if the statement agrees with the text, <b>F</b> if it does not</span>
-          <div class="qvi-vi">👉 T = bài nói đúng như vậy · F = bài nói ngược lại. Nếu F, em tự sửa lại câu cho đúng.</div>
-          <div class="qitem" data-qn="41"><div class="tfrow tfcheck" data-qn="41"><div class="qt"><span class="qno">1</span>Liking spicy food is probably not because of your genes.</div><div class="tfwrap"><div class="qopt" data-q="tf41" data-ok="">True</div><div class="qopt" data-q="tf41">False</div></div><span class="fix"></span></div></div>
-          <div class="qitem" data-qn="3"><div class="tfrow tfcheck" data-qn="3"><div class="qt"><span class="qno">2</span>An example of the mere-exposure effect is trying something once and liking it a lot.</div><div class="tfwrap"><div class="qopt" data-q="tf3">True</div><div class="qopt" data-q="tf3" data-ok="">False</div></div><span class="fix">✓ You try it <b>many times</b>, and finally you start enjoying it.</span></div></div>
-          <div class="qitem" data-qn="43"><div class="tfrow tfcheck" data-qn="43"><div class="qt"><span class="qno">3</span>Many children do not like vegetables.</div><div class="tfwrap"><div class="qopt" data-q="tf43" data-ok="">True</div><div class="qopt" data-q="tf43">False</div></div><span class="fix"></span></div></div>
-          <div class="qitem" data-qn="5"><div class="tfrow tfcheck" data-qn="5"><div class="qt"><span class="qno">4</span>Rewards help children to like vegetables.</div><div class="tfwrap"><div class="qopt" data-q="tf5">True</div><div class="qopt" data-q="tf5" data-ok="">False</div></div><span class="fix">✓ Children do <b>not</b> usually learn to like vegetables because of a reward.</span></div></div>
-          <div class="qitem" data-qn="6"><div class="tfrow tfcheck" data-qn="6"><div class="qt"><span class="qno">5</span>Scientists tell parents to give their children large amounts of vegetables at first.</div><div class="tfwrap"><div class="qopt" data-q="tf6">True</div><div class="qopt" data-q="tf6" data-ok="">False</div></div><span class="fix">✓ Give a <b>small amount</b> again and again.</span></div></div>
-          <div class="qitem" data-qn="7"><div class="tfrow tfcheck" data-qn="7"><div class="qt"><span class="qno">6</span>If you want to learn to like a food, eat a little bit of it every day.</div><div class="tfwrap"><div class="qopt" data-q="tf7" data-ok="">True</div><div class="qopt" data-q="tf7">False</div></div><span class="fix"></span></div></div>
+        <div class="qgroup" data-va="VA-LON10-24-12">
+          <div class="qhead">Questions 1–4 · Main ideas</div>
+          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Cả đoạn chủ yếu nói về điều gì? Chọn một đáp án.</div>
+          <div class="qitem" data-qn="47"><div class="qt"><span class="qno">1</span>What is paragraph <b>1</b> mainly about?</div>
+            <div class="qopt" data-q="mh47">A · how to cook spicy Korean food</div><div class="qopt" data-q="mh47">B · the best food in Mexico</div><div class="qopt" data-q="mh47" data-ok="">C · a question about spicy food</div></div>
+          <div class="qitem" data-qn="48"><div class="qt"><span class="qno">2</span>What is paragraph <b>2</b> mainly about?</div>
+            <div class="qopt" data-q="mh48" data-ok="">A · why we like food we know well</div><div class="qopt" data-q="mh48">B · why new food is bad for us</div><div class="qopt" data-q="mh48">C · when people eat dinner</div></div>
+          <div class="qitem" data-qn="49"><div class="qt"><span class="qno">3</span>What is paragraph <b>3</b> mainly about?</div>
+            <div class="qopt" data-q="mh49">A · why ice cream is healthy for children</div><div class="qopt" data-q="mh49" data-ok="">B · how to help children like vegetables</div><div class="qopt" data-q="mh49">C · how to grow vegetables at home</div></div>
+          <div class="qitem" data-qn="50"><div class="qt"><span class="qno">4</span>What is paragraph <b>4</b> mainly about?</div>
+            <div class="qopt" data-q="mh50">A · how to cook broccoli and spinach well</div><div class="qopt" data-q="mh50">B · where to buy cheap, fresh vegetables</div><div class="qopt" data-q="mh50" data-ok="">C · how you can learn to like vegetables</div></div>
         </div>
       </div>
     </div>
@@ -280,35 +271,31 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 🧩 Match the paragraphs · câu 7–10</div>
+<section class="phan" data-si="8" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Liking new foods · TRUE / FALSE · câu 5–9</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">The Mere-Exposure Effect</div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Do you like spicy food?</span> <span class="rs">Can you eat hot cuisines, like Korean food, Mexican food, or Senegalese food?</span> <span class="rs">If you are from one of these countries, then the answer is <b class="rw" data-nghia="có lẽ, chắc là">probably</b> <i>yes</i>.</span> <span class="rs">But if your country’s cuisine is not very spicy, then maybe your answer is <i>no</i>.</span> <span class="rs">Is it because of your genes?</span> <span class="rs">Probably not.</span> <span class="rs">Scientists do not think there are genes for liking spicy foods.</span> <span class="rs">So what <i>is</i> the <b class="rw" data-nghia="lý do">reason</b>?</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Do you like spicy food?</span> <span class="rs">Can you eat hot cuisines, like Korean food, Mexican food, or Senegalese food?</span> <span class="rs">If you are from one of these countries, then the answer is <b class="rw" data-nghia="có lẽ">probably</b> <i>yes</i>.</span> <span class="rs">But if your country’s cuisine is not very spicy, then maybe your answer is <i>no</i>.</span> <span class="rs">Is it because of your genes?</span> <span class="rs">Probably not.</span> <span class="rs">Scientists do not think there are genes for liking spicy foods.</span> <span class="rs">So what <i>is</i> the <b class="rw" data-nghia="lý do">reason</b>?</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">One reason is the mere-exposure effect: You like people and things because they are <b class="rw" data-nghia="quen thuộc">familiar</b>.</span> <span class="rs">For example, you try a new food, but you do not really like it at first.</span> <span class="rs">Then you eat it a second time, and a third and a fourth time.</span> <span class="rs"><b class="rw" data-nghia="cuối cùng">Finally</b>, you start enjoying it.</span> <span class="rs">You like it because you have eaten it many times, and people prefer the foods they know well.</span> <span class="rs">That is the mere-exposure effect.</span></span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Scientists believe that the mere-exposure effect can help families be healthy.</span> <span class="rs">Parents want their children to eat healthy foods, and they feed their children vegetables.</span> <span class="rs">But many children do not like vegetables.</span> <span class="rs">So parents often try to give their children <b class="rw" data-nghia="phần thưởng">rewards</b> for eating them.</span> <span class="rs">For example, parents say things like, “You can eat ice cream after you eat your vegetables.”</span> <span class="rs">But ice cream is not healthy, and children do not usually learn to like vegetables because of a reward.</span> <span class="rs">So scientists tell parents to use the mere-exposure effect: Give children a small <b class="rw" data-nghia="lượng">amount</b> of a vegetable <b class="rw" data-nghia="lặp đi lặp lại">again and again</b>.</span> <span class="rs">At first, the children may eat very little of it.</span> <span class="rs">But after many meals, they will start to like it.</span></span></p>
         <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Maybe the mere-exposure effect can work for you, too.</span> <span class="rs">For example, maybe you want to eat more vegetables.</span> <span class="rs">Do some vegetables, like broccoli, kale, or spinach, taste too bitter?</span> <span class="rs">Maybe you do not like them because of your genes.</span> <span class="rs">Or maybe they are just not familiar.</span> <span class="rs">Try eating a little bit of the vegetables every day.</span> <span class="rs">Then you might start to enjoy them.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 7–10</div>
+      <div class="rhead">Questions 5–9</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 7–10 · Matching headings</div>
-          <span class="qrule">Choose ONE heading for each paragraph, <b>A–F</b>. Some headings are extra. Do not use the same heading twice.</span>
-          <div class="qvi-vi">👉 Chọn tiêu đề đúng cho mỗi đoạn — có 2 tiêu đề thừa.</div>
-          <div class="qlegend">A · Helping children like vegetables<br>B · Why ice cream is a good reward<br>C · A question about spicy food<br>D · It can work for you, too<br>E · The best spicy food in the world<br>F · One answer: the mere-exposure effect</div>
-          <div class="qitem qmatch" data-qn="47"><div class="qt"><span class="qno">7</span>Paragraph 1</div>
-            <input class="gap letter" data-a="C" maxlength="1" placeholder="?"></div>
-          <div class="qitem qmatch" data-qn="48"><div class="qt"><span class="qno">8</span>Paragraph 2</div>
-            <input class="gap letter" data-a="F" maxlength="1" placeholder="?"></div>
-          <div class="qitem qmatch" data-qn="49"><div class="qt"><span class="qno">9</span>Paragraph 3</div>
-            <input class="gap letter" data-a="A" maxlength="1" placeholder="?"></div>
-          <div class="qitem qmatch" data-qn="50"><div class="qt"><span class="qno">10</span>Paragraph 4</div>
-            <input class="gap letter" data-a="D" maxlength="1" placeholder="?"></div>
+          <div class="qhead">Questions 5–9 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> if the statement agrees with the text, <b>FALSE</b> if it does not</span>
+          <div class="qvi-vi">👉 T = bài nói đúng như vậy · F = bài nói ngược lại. Nếu F, em tự sửa lại câu cho đúng.</div>
+          <div class="qitem" data-qn="41"><div class="tfrow tfcheck" data-qn="41"><div class="qt"><span class="qno">5</span>Liking spicy food is probably not because of your genes.</div><div class="tfwrap"><div class="qopt" data-q="tf41" data-ok="">True</div><div class="qopt" data-q="tf41">False</div></div><span class="fix"></span></div></div>
+          <div class="qitem" data-qn="3"><div class="tfrow tfcheck" data-qn="3"><div class="qt"><span class="qno">6</span>An example of the mere-exposure effect is trying something once and liking it a lot.</div><div class="tfwrap"><div class="qopt" data-q="tf3">True</div><div class="qopt" data-q="tf3" data-ok="">False</div></div><span class="fix">✓ You try it <b>many times</b>, and finally you start enjoying it.</span></div></div>
+          <div class="qitem" data-qn="43"><div class="tfrow tfcheck" data-qn="43"><div class="qt"><span class="qno">7</span>Many children do not like vegetables.</div><div class="tfwrap"><div class="qopt" data-q="tf43" data-ok="">True</div><div class="qopt" data-q="tf43">False</div></div><span class="fix"></span></div></div>
+          <div class="qitem" data-qn="5"><div class="tfrow tfcheck" data-qn="5"><div class="qt"><span class="qno">8</span>Rewards help children to like vegetables.</div><div class="tfwrap"><div class="qopt" data-q="tf5">True</div><div class="qopt" data-q="tf5" data-ok="">False</div></div><span class="fix">✓ Children do <b>not</b> usually learn to like vegetables because of a reward.</span></div></div>
+          <div class="qitem" data-qn="6"><div class="tfrow tfcheck" data-qn="6"><div class="qt"><span class="qno">9</span>Scientists tell parents to give their children large amounts of vegetables at first.</div><div class="tfwrap"><div class="qopt" data-q="tf6">True</div><div class="qopt" data-q="tf6" data-ok="">False</div></div><span class="fix">✓ Give a <b>small amount</b> again and again.</span></div></div>
         </div>
       </div>
     </div>
@@ -316,57 +303,48 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="13" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · 🧩 Grammar · count &amp; noncount · câu 11–16</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 🧩 Grammar · count &amp; noncount · câu 10–12</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 📊 Think visually · Food survey</summary><div class="kick k-sky"><span class="dot"></span>📊 Think visually · read the graph</div>
   <h2>Food Preferences of Students at a US University</h2>
   <div class="vi">Xem đồ thị rồi tả lại: sinh viên thích món nào nhất? Ít thích nhất?</div>
   <div>
     <div class="card">
-      <div>
-        <div><span>90%</span><span>60%</span><span>30%</span><span>0</span></div>
-        <div>
-          <div><div></div><div></div></div>
-          <div><div></div><div></div></div>
-          <div><div></div><div></div></div>
-          <div><div></div><div></div></div>
-        </div>
-        <div><span><span></span> Like</span><span><span></span> Don’t like</span></div>
-      </div>
-      <div>
-        <span>Red meat</span><span>Poultry</span><span>Seafood</span><span>Dairy foods</span>
-      </div>
+      <svg class="bdCot" viewBox="0 0 340 262" role="img" aria-label="Bar chart, like and don’t like: red meat 44% and 56%, poultry 68% and 33%, seafood 31% and 69%, dairy foods 79% and 21%" width="100%" fill="currentColor"><line x1="46" y1="188.0" x2="338" y2="188.0" stroke="rgba(255,255,255,.45)" stroke-width="1"/><text x="39" y="193.0" text-anchor="end" font-size="15">0</text><line x1="46" y1="129.3" x2="338" y2="129.3" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="39" y="134.3" text-anchor="end" font-size="15">30%</text><line x1="46" y1="70.7" x2="338" y2="70.7" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="39" y="75.7" text-anchor="end" font-size="15">60%</text><line x1="46" y1="12.0" x2="338" y2="12.0" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="39" y="17.0" text-anchor="end" font-size="15">90%</text><line x1="46" y1="12" x2="46" y2="188" stroke="rgba(255,255,255,.45)" stroke-width="1"/><rect x="56.0" y="102.0" width="25.0" height="86.0" rx="3" fill="#7cb342"/><rect x="84.0" y="78.5" width="25.0" height="109.5" rx="3" fill="#5f93d6"/><text x="82.5" y="208.0" text-anchor="middle" font-size="15">Red</text><text x="82.5" y="225.0" text-anchor="middle" font-size="15">meat</text><rect x="129.0" y="55.0" width="25.0" height="133.0" rx="3" fill="#7cb342"/><rect x="157.0" y="123.5" width="25.0" height="64.5" rx="3" fill="#5f93d6"/><text x="155.5" y="208.0" text-anchor="middle" font-size="15">Poultry</text><rect x="202.0" y="127.4" width="25.0" height="60.6" rx="3" fill="#7cb342"/><rect x="230.0" y="53.1" width="25.0" height="134.9" rx="3" fill="#5f93d6"/><text x="228.5" y="208.0" text-anchor="middle" font-size="15">Seafood</text><rect x="275.0" y="33.5" width="25.0" height="154.5" rx="3" fill="#7cb342"/><rect x="303.0" y="146.9" width="25.0" height="41.1" rx="3" fill="#5f93d6"/><text x="301.5" y="208.0" text-anchor="middle" font-size="15">Dairy</text><text x="301.5" y="225.0" text-anchor="middle" font-size="15">foods</text><rect x="90" y="242" width="13" height="13" rx="2" fill="#7cb342"/><text x="109" y="254" font-size="16">Like</text><rect x="168" y="242" width="13" height="13" rx="2" fill="#5f93d6"/><text x="187" y="254" font-size="16">Don’t like</text></svg>
     </div>
     <div class="card">
       <div class="big">💬 Think for 30 seconds — the teacher will call 2–3 students.</div>
       <div class="sub"><b>1</b> · Describe the graph. What foods do students like <b>most</b>? What do they like <b>least</b>? Does anything surprise you?<br><br><b>2</b> · Think about students in <b>your country</b>. How are their food preferences the same? How are they different?</div>
-      <details><summary>Show the answer</summary><div>✅ They like <b>dairy foods</b> most (about 79%) and <b>seafood</b> least (only about 31% like it). More than half don’t like red meat.</div></details>
+      <details class="tuMo"><summary>👀 Open after you try</summary><div>✅ They like <b>dairy foods</b> most (about 79%) and <b>seafood</b> least (only about 31% like it). More than half don’t like red meat.</div></details>
     </div>
   </div></details>
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>🧩 Grammar check · count &amp; noncount nouns</div>
-  <h2>Circle the correct words</h2>
-  <div class="vi">Chọn từ đúng rồi bấm 🔑.</div>
+  <h2>Choose the correct words</h2>
+  <div class="vi">Chọn từ đúng rồi bấm nộp.</div>
   <div class="grid">
-    <div class="crow"><span class="qno">11</span>Hari loves <span class="qopt inline" data-qn="19" data-q="g1" data-ok="">chicken</span><span class="qopt inline" data-q="g1">chickens</span>. He eats it for lunch every day.</div>
-    <div class="crow"><span class="qno">12</span>My parents really like <span class="qopt inline" data-qn="20" data-q="g2">vegetable</span><span class="qopt inline" data-q="g2" data-ok="">vegetables</span>, like broccoli and kale.</div>
-    <div class="crow"><span class="qno">13</span>Kara and Steve don’t like <span class="qopt inline" data-qn="21" data-q="g3" data-ok="">coffee</span><span class="qopt inline" data-q="g3">coffees</span>. It’s too bitter for them.</div>
-    <div class="crow"><span class="qno">14</span>I’m going to the store because I need <span class="qopt inline" data-qn="22" data-q="g4">egg</span><span class="qopt inline" data-q="g4" data-ok="">eggs</span> for breakfast tomorrow.</div>
-    <div class="crow"><span class="qno">15</span>I’d like a small piece of fried <span class="qopt inline" data-qn="23" data-q="g5" data-ok="">fish</span><span class="qopt inline" data-q="g5">fishes</span>.</div>
-    <div class="crow"><span class="qno">16</span>Jin Young always drinks <span class="qopt inline" data-qn="24" data-q="g6" data-ok="">water</span><span class="qopt inline" data-q="g6">waters</span> after she exercises.</div>
+    <div class="crow"><span class="qno">10</span>My parents really like <span class="qopt inline" data-qn="20" data-q="g2">vegetable</span><span class="qopt inline" data-q="g2" data-ok="">vegetables</span>, like broccoli and kale.</div>
+    <div class="crow"><span class="qno">11</span>Kara and Steve don’t like <span class="qopt inline" data-qn="21" data-q="g3" data-ok="">coffee</span><span class="qopt inline" data-q="g3">coffees</span>. It’s too bitter for them.</div>
+    <div class="crow"><span class="qno">12</span>I’m going to the store because I need <span class="qopt inline" data-qn="22" data-q="g4">egg</span><span class="qopt inline" data-q="g4" data-ok="">eggs</span> for breakfast tomorrow.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="4" id="extra">
-<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ✍ Vocabulary review · câu 17–23</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
+<section class="phan" data-si="16" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ✍ Vocabulary review · câu 13–19</div>
+<details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>Can you learn to like a food? 🥦</h2>
+  <div class="vi">Viết 2 câu, rồi tự soát 3 ô. Em khá đọc thêm câu ⭐.</div>
+  <div class="sub"><b>Use the text and your own life.</b></div>
+  <div class="note"><div class="big">People start to like a food <b>because</b> ___.</div><div class="big">At first, I <b>didn’t like</b> ___. Now I <b>like</b> it.</div><div class="sub"><b>Example:</b> <i>People start to like a sport because they play it with friends. At first, I didn’t like running. Now I like it.</i></div><div class="sub">⭐ I want to try ___ again because ___.</div></div>
+  <div class="sub">☐ <b>because</b> + a full sentence &nbsp;☐ <b>didn’t like</b> + a food &nbsp;☐ capital letter + full stop &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 vegetables · seafood · spicy food · cheese</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 4 · Soft Skills &amp; Review</span></div></details>
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · Vocabulary review · 7 questions</div>
   <h2>Complete the sentences </h2>
-  <div class="vi">Bấm chọn từ, rồi bấm vào chỗ trống. 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ.</div>
   <div id="chips">
     <span class="tuchip">again and again</span><span class="tuchip">amount</span>
     <span class="tuchip">familiar</span><span class="tuchip">finally</span>
@@ -374,31 +352,31 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <span class="tuchip">rewards</span>
   </div>
   <div class="grid" id="mrows">
-    <div class="sub"><span class="qno">17</span>I don’t feel well. I <select class="blank" data-qn="12" data-w="probably"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> won’t go out to eat with you tonight.</div>
-    <div class="sub"><span class="qno">18</span>If you don’t like a food, try eating it <select class="blank" data-qn="13" data-w="again and again"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> . Then maybe you’ll like it.</div>
-    <div class="sub"><span class="qno">19</span>Children like to get <select class="blank" data-qn="14" data-w="rewards"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> for doing something that their parents want.</div>
-    <div class="sub"><span class="qno">20</span>There is a small <select class="blank" data-qn="15" data-w="amount"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> of sugar in the coffee. It tastes a little sweet.</div>
-    <div class="sub"><span class="qno">21</span>Breakfast is the first <select class="blank" data-qn="16" data-w="meal"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> of the day.</div>
-    <div class="sub"><span class="qno">22</span>I tried sushi many times, and last month I <select class="blank" data-qn="54" data-w="finally"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> started to enjoy it!</div>
-    <div class="sub"><span class="qno">23</span>The shop had 30 kinds of ice cream. Some were <select class="blank" data-qn="18" data-w="familiar"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> flavors, like chocolate and coffee, but others were new to me.</div>
+    <div class="sub"><span class="qno">13</span>I don’t feel well. I <select class="blank" data-qn="12" data-w="probably"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> won’t go out to eat with you tonight.</div>
+    <div class="sub"><span class="qno">14</span>If you don’t like a food, try eating it <select class="blank" data-qn="13" data-w="again and again"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> . Then maybe you’ll like it.</div>
+    <div class="sub"><span class="qno">15</span>Children like to get <select class="blank" data-qn="14" data-w="rewards"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> for doing something that their parents want.</div>
+    <div class="sub"><span class="qno">16</span>There is a small <select class="blank" data-qn="15" data-w="amount"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> of sugar in the coffee. It tastes a little sweet.</div>
+    <div class="sub"><span class="qno">17</span>Breakfast is the first <select class="blank" data-qn="16" data-w="meal"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> of the day.</div>
+    <div class="sub"><span class="qno">18</span>I tried sushi many times, and last month I <select class="blank" data-qn="54" data-w="finally"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> started to enjoy it!</div>
+    <div class="sub"><span class="qno">19</span>The shop had 30 kinds of ice cream. Some were <select class="blank" data-qn="18" data-w="familiar"><option value="">— chọn —</option><option>again and again</option><option>amount</option><option>familiar</option><option>finally</option><option>probably</option><option>meal</option><option>rewards</option></select> flavors, like chocolate and coffee, but others were new to me.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="19" data-p="5">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ⭐ Extra · count &amp; noncount · câu 24–26</div>
+<section class="phan" data-si="17" data-p="5">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ⭐ Extra · count &amp; noncount · câu 20–22</div>
 
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>⭐ Extra · count &amp; noncount · 3 questions</div>
   <h2>Choose the correct word 🧩</h2>
-  <div class="vi">Chọn từ đúng — danh từ không đếm được không thêm “s”. 🔑 chấm điểm.</div>
+  <div class="vi">Chọn từ đúng.</div>
   <div class="grid">
-      <div class="qitem" data-qn="51"><div class="qt"><span class="qno">24</span>There are five ______ on the table.</div>
+      <div class="qitem" data-qn="51"><div class="qt"><span class="qno">20</span>There are five ______ on the table.</div>
         <div class="qopt" data-q="x51">A · banana</div><div class="qopt" data-q="x51" data-ok="">B · bananas</div>
       </div>
-      <div class="qitem" data-qn="52"><div class="qt"><span class="qno">25</span>My father puts a little ______ on his rice.</div>
+      <div class="qitem" data-qn="52"><div class="qt"><span class="qno">21</span>My father puts a little ______ on his rice.</div>
         <div class="qopt" data-q="x52" data-ok="">A · salt</div><div class="qopt" data-q="x52">B · salts</div>
       </div>
-      <div class="qitem" data-qn="53"><div class="qt"><span class="qno">26</span>I drink a glass of ______ every morning.</div>
+      <div class="qitem" data-qn="53"><div class="qt"><span class="qno">22</span>I drink a glass of ______ every morning.</div>
         <div class="qopt" data-q="x53" data-ok="">A · milk</div><div class="qopt" data-q="x53">B · milks</div>
       </div>
   </div></div>
@@ -419,7 +397,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC4L3', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"g2": {"buoc": ["<b>Vegetable</b> (rau) đếm được, và câu kể ra hai loại rau, nên dùng số nhiều: <b>vegetables</b>."], "vi_sao_sai": "<b>Vegetable</b> số ít không đứng trơ một mình, phải có từ như <b>a</b> ở trước."}, "g3": {"buoc": ["Nói cà phê nói chung thì <b>coffee</b> không đếm được, và câu sau gọi lại là <b>It</b>."], "vi_sao_sai": "Nếu là <b>coffees</b> thì câu sau phải dùng <b>They’re</b>, không phải <b>It’s</b>."}, "g4": {"buoc": ["<b>Egg</b> (trứng) đếm được; không nói rõ mấy quả thì dùng số nhiều: <b>eggs</b>."], "vi_sao_sai": "<b>Egg</b> số ít không đứng trơ một mình, phải viết <b>an egg</b>."}, "x51": {"buoc": ["Có số <b>five</b> (năm) nên dùng số nhiều: <b>bananas</b>."], "vi_sao_sai": "<b>Banana</b> là một quả chuối, còn câu này nói có năm quả."}, "x52": {"buoc": ["<b>Salt</b> (muối) là danh từ không đếm được, nên đi với <b>a little</b> (một ít) và không thêm -s."], "vi_sao_sai": "<b>Salts</b> thêm -s là sai ở câu này, vì ta không đếm muối như đếm quả trứng."}, "x53": {"buoc": ["<b>Milk</b> (sữa) là danh từ không đếm được; muốn đếm thì đếm ly: <b>a glass of milk</b>."], "vi_sao_sai": "Từ đếm được ở đây là <b>glass</b> (ly), còn <b>milk</b> thì không thêm -s."}, "tf41": {"buoc": ["Các nhà khoa học không nghĩ có gen làm ta thích đồ cay, khớp với câu hỏi, nên là <b>True</b>."], "vi_sao_sai": "Câu hỏi có chữ <b>not</b> nên em dễ chọn False, nhưng bài cũng trả lời là <b>Probably not</b> (có lẽ là không)."}, "tf3": {"buoc": ["Bài nói phải ăn nhiều lần rồi mới thích, còn câu hỏi nói chỉ thử MỘT lần (<b>once</b>), nên là <b>False</b>."], "vi_sao_sai": "Thử một món mới đúng là ví dụ trong bài nên em dễ chọn True; hãy để ý số lần."}, "tf43": {"buoc": ["Câu hỏi giống câu trong bài: nhiều trẻ em không thích rau, nên là <b>True</b>."], "vi_sao_sai": "Cuối đoạn nói các em sẽ dần thích (<b>will start to like</b>), nhưng đó là chuyện sau nhiều bữa ăn."}, "tf5": {"buoc": ["Bài nói phần thưởng thường KHÔNG làm trẻ em thích rau, ngược với câu hỏi, nên là <b>False</b>."], "vi_sao_sai": "Bố mẹ trong bài hay thưởng kem nên em dễ nghĩ cách ấy có ích, nhưng câu sau nói ngược lại."}, "tf6": {"buoc": ["Bài nói <b>a small amount</b> (một lượng nhỏ), câu hỏi nói <b>large amounts</b> (lượng lớn), nên là <b>False</b>."], "vi_sao_sai": "Bài có bảo cho ăn nhiều LẦN (<b>again and again</b>), nhưng mỗi lần chỉ một ít."}, "mh47": {"buoc": ["Đoạn 1 hỏi em có thích đồ cay (<b>spicy food</b>) không, rồi hỏi tiếp lý do là gì, nên chọn C."], "vi_sao_sai": "Món Hàn (<b>Korean food</b>) là một ví dụ về đồ cay; bài không dạy nấu."}, "mh48": {"buoc": ["Đoạn 2 trả lời câu hỏi của đoạn 1: ta thích món mình đã ăn nhiều lần, thấy quen (<b>familiar</b>), nên chọn A."], "vi_sao_sai": "Lần đầu ăn món mới có thể chưa thích, nhưng bài không nói món mới là xấu."}, "mh49": {"buoc": ["Đoạn 3 chỉ cách để trẻ em dần thích rau: mỗi lần ăn một ít, ăn nhiều lần, nên chọn B."], "vi_sao_sai": "Bài nói ngược lại: <b>ice cream is not healthy</b>."}, "mh50": {"buoc": ["Đoạn 4 nói với chính em (<b>you</b>): mỗi ngày ăn thử một ít rau thì có thể sẽ thích, nên chọn C."], "vi_sao_sai": "<b>Broccoli</b> là ví dụ một loại rau đắng; bài không dạy nấu món ấy."}, "#16.13": {"buoc": ["Bạn ấy không khoẻ nên có lẽ tối nay không đi ăn được: <b>probably</b> = có lẽ."], "vi_sao_sai": "<b>Finally</b> (cuối cùng) nói về chuyện xảy ra sau khi chờ lâu, còn đây là lời đoán về tối nay."}, "#16.14": {"buoc": ["Bài đọc khuyên thử một món <b>again and again</b> (lặp đi lặp lại), rồi có thể em sẽ thích."], "vi_sao_sai": "<b>Finally</b> nói về kết quả sau nhiều lần thử, còn chỗ này cần nói phải thử mấy lần."}, "#16.15": {"buoc": ["Làm được việc bố mẹ mong thì trẻ em thích được thưởng: <b>rewards</b> = phần thưởng."], "vi_sao_sai": "<b>Meal</b> (bữa ăn) là số ít nên phải có <b>a</b> ở trước, và bữa ăn thì ngày nào cũng có."}, "#16.16": {"buoc": ["<b>A small amount of sugar</b> = một lượng đường nhỏ, nên cà phê chỉ hơi ngọt."], "vi_sao_sai": "<b>Meal</b> là bữa ăn, không đi với <b>of sugar</b>."}, "#16.17": {"buoc": ["Bữa sáng là <b>meal</b> (bữa ăn) đầu tiên trong ngày."], "vi_sao_sai": "<b>Amount</b> là «lượng», dùng khi nói nhiều hay ít, không dùng để gọi bữa sáng."}, "#16.18": {"buoc": ["Thử nhiều lần rồi mới bắt đầu thích, nên dùng <b>finally</b> (cuối cùng)."], "vi_sao_sai": "<b>Probably</b> (có lẽ) là lời đoán, còn bạn ấy kể chuyện của chính mình nên đã biết chắc."}, "#16.19": {"buoc": ["Vế sau nói các vị khác thì mới lạ (<b>new to me</b>), nên vế trước là các vị <b>familiar</b> (quen thuộc)."], "vi_sao_sai": "<b>Probably</b> (có lẽ) không tả được <b>flavors</b> (các vị), mà chỗ này cần một tính từ."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -572,9 +550,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -583,6 +561,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -605,17 +584,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

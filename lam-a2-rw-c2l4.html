@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2RWC2L4">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -228,10 +230,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>📊 Think visually · read the data</div>
   <h2>People living in extreme poverty</h2><div class="sub">Less than $1.25 a day · Textbook data</div>
-<div class="vi">Đọc thông tin trong bảng, biểu đồ hay sơ đồ — không phải chữ.</div>
+<div class="vi">Đọc thông tin trên biểu đồ: tên vùng, tên nước và con số.</div>
   <div>
     <div class="card">
-      <div class="tvDL2"><div class="tvH">🌍 Regions <small>% of people</small></div><div class="tvBar"><span>Europe &amp; Central Asia</span><span class="tvRay"><i></i></span><b>0.5%</b></div><div class="tvBar"><span>Middle East &amp; North Africa</span><span class="tvRay"><i></i></span><b>1.7%</b></div><div class="tvBar"><span>Latin America &amp; the Caribbean</span><span class="tvRay"><i></i></span><b>4.6%</b></div><div class="tvBar"><span>East Asia &amp; the Pacific</span><span class="tvRay"><i></i></span><b>7.9%</b></div><div class="tvBar"><span>South Asia</span><span class="tvRay"><i></i></span><b>24.5%</b></div><div class="tvBar"><span>Sub-Saharan Africa</span><span class="tvRay"><i></i></span><b>46.8%</b></div><div class="tvTruc"><span></span><span><i>0%</i><i>25%</i><i>50%</i></span><span></span></div><div class="tvH">🏳️ Countries <small>% of people</small></div><div class="tvNuoc"><div><span>China</span><b>11%</b></div><div><span>Russia</span><b>13%</b></div><div><span>India</span><b>22%</b></div><div><span>DR Congo</span><b>86%</b></div></div></div>
+      <div class="tvDL2"><div class="tvH">🌍 Regions <small>% of people</small></div><div class="tvBar"><span>Europe &amp; Central Asia</span> <span class="tvRay"><i></i></span><b>0.5%</b></div><div class="tvBar"><span>Middle East &amp; North Africa</span> <span class="tvRay"><i></i></span><b>1.7%</b></div><div class="tvBar"><span>Latin America &amp; the Caribbean</span> <span class="tvRay"><i></i></span><b>4.6%</b></div><div class="tvBar"><span>East Asia &amp; the Pacific</span> <span class="tvRay"><i></i></span><b>7.9%</b></div><div class="tvBar"><span>South Asia</span> <span class="tvRay"><i></i></span><b>24.5%</b></div><div class="tvBar"><span>Sub-Saharan Africa</span> <span class="tvRay"><i></i></span><b>46.8%</b></div><div class="tvTruc"><span></span><span><i>0%</i> · <i>25%</i> · <i>50%</i></span><span></span></div><div class="tvH">🏳️ Countries <small>% of people</small></div><div class="tvNuoc"><div><span>China</span> <b>11%</b></div><div><span>India</span> <b>22%</b></div><div><span>DR Congo</span> <b>86%</b></div></div></div>
     </div>
     <div>
       <div class="qitem" data-qn="101"><div class="qt"><span class="qno">1</span>India’s rate is …</div><div class="qopt" data-q="tv1" data-ok="">A · close to South Asia’s</div><div class="qopt" data-q="tv1">B · lower than China’s</div><div class="qopt" data-q="tv1">C · about the same as Europe &amp; Central Asia’s</div></div>
@@ -258,7 +260,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="rhead">Chapter review · Questions 3–7</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 3–7 · Multiple choice</div>
+          <div class="qhead">Questions 3–6 · Multiple choice</div>
           <span class="qrule"><b>Read the text. Answer the questions.</b> Choose the best answer.</span>
           <div class="qvi-vi">👉 Chọn đáp án đúng nhất.</div>
           <div class="qitem" data-qn="5"><div class="qt"><span class="qno">3</span>What is the main idea of the article?</div>
@@ -267,13 +269,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="cr1">c · M-Pesa is a successful mobile payment system.</div>
             <div class="qopt" data-q="cr1" data-ok="">d · Mobile money could help the poor.</div>
           </div>
-          <div class="qitem" data-qn="6"><div class="qt"><span class="qno">4</span>According to paragraph 1, what is hard for poor people who pay with cash?</div>
-            <div class="qopt" data-q="cr2">a · pay for clothes</div>
+          <div class="qitem" data-qn="6"><div class="qt"><span class="qno">4</span>According to paragraph 1, poor people who pay with cash find it hard to ___.</div>
+            <div class="qopt" data-q="cr2">a · get a job in the city</div>
             <div class="qopt" data-q="cr2" data-ok="">b · send money to others</div>
-            <div class="qopt" data-q="cr2">c · buy food</div>
-            <div class="qopt" data-q="cr2">d · buy airline tickets</div>
+            <div class="qopt" data-q="cr2">c · change their old notes</div>
+            <div class="qopt" data-q="cr2">d · buy a basic phone</div>
           </div>
-          <div class="qitem" data-qn="9"><div class="qt"><span class="qno">5</span>What can people use for M-Pesa without buying a smartphone?</div>
+          <div class="qitem" data-qn="9"><div class="qt"><span class="qno">5</span>What can people use for M-Pesa <b>without buying a smartphone</b>?</div>
             <div class="qopt" data-q="cr5">a · a bank account</div>
             <div class="qopt" data-q="cr5">b · a credit card</div>
             <div class="qopt" data-q="cr5">c · a laptop</div>
@@ -301,10 +303,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>Chapter review · grammar</div>
   <h2>Write the correct form ⌨️</h2><div class="sub"><b>Use the present perfect. Type only the missing words.</b><br>Full forms and contractions are accepted.</div>
-  <div class="vi">Dùng thì hiện tại hoàn thành đơn. Chỉ gõ phần còn thiếu, không lặp lại chủ ngữ đã có. 🔑 chấm điểm.</div>
+  <div class="vi">Dùng thì hiện tại hoàn thành đơn. Chỉ gõ phần còn thiếu, không lặp lại chủ ngữ đã có.</div>
   <div class="grid">
-    <div class="qitem" data-qn="13"><div class="qline"><span class="qno">8</span>We <input class="gap" data-a="have had|'ve had" placeholder="verb"> an M-Pesa account since 2009. <span class="goiY">(have)</span></div></div>
-    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">9</span><input class="gap" data-a="Have you ever used" placeholder="verb"> a mobile payment system? <span class="goiY">(you / ever / use — type “you” too)</span></div></div>
+    <div class="qitem" data-qn="13"><div class="qline"><span class="qno">8</span>We <input class="gap" data-a="have had|'ve had" placeholder="verb"> an M-Pesa account since 2009. <span class="dongTu">(have)</span></div></div>
+    <div class="qitem" data-qn="15"><div class="qline"><span class="qno">9</span><input class="gap" data-a="Have you ever used" placeholder="verb"> a mobile payment system? <span class="dongTu">(you / ever / use — type “you” too)</span></div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -322,8 +324,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 10–12 · True / False</div>
-      <div class="vi">Đọc bài bên trái, chọn True hoặc False. 🔑 chấm điểm.</div><div class="rqs">
+      <div class="rhead">🛡️ Stay safe · True / False</div>
+      <div class="vi">Đọc bài ở trên, chọn True hoặc False.</div><div class="rqs">
       <div class="qgroup">
         <div class="qhead">Questions 10–12 · True / False</div>
         <span class="qrule"><b>Read the text. Choose True or False.</b><br><b>True</b>: The text agrees. <b>False</b>: The text says the opposite.</span>
@@ -331,9 +333,6 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="tfrow tfcheck" data-qn="4"><div class="qt"><span class="qno">11</span>All fake messages offer a free gift.</div><div class="tfwrap"><div class="qopt" data-q="tf4">True</div><div class="qopt" data-q="tf4" data-ok="">False</div></div><span class="fix">✎ Some say, “Log in today or you’ll lose your account.” That is not a gift.</span></div>
       <div class="tfrow tfcheck" data-qn="2"><div class="qt"><span class="qno">12</span>If you get a surprise message about your account, you should use its link to log in.</div><div class="tfwrap"><div class="qopt" data-q="tf2">True</div><div class="qopt" data-q="tf2" data-ok="">False</div></div><span class="fix">✎ The text says, “Don’t use the link. Open the app yourself.”</span></div>
       </div>
-      <div class="card">
-      <div class="sub">What do you do to keep your accounts safe?<br>Think for 30 seconds. The teacher will call 2–3 students.</div>
-      <textarea class="win" placeholder="One idea — e.g. I use a long password and keep it secret."></textarea></div>
       </div>
     </div>
   </div></div>
@@ -342,13 +341,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" data-si="15" data-p="5" id="extra">
 <div class="phead"><span class="pso">Phần 5/8 · EXTRA</span> · 🔎 Word Hunt · Round 1 · câu 13–17</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 💬 Your ideas · keep your account safe</summary><div class="kick k-green"><span class="dot"></span>💬 Your ideas · speaking · not graded</div>
-  <h2>Keep your account safe 🛡️</h2>
-  <div class="sub"><b>Choose one tip for each sentence. Think for 30 seconds. Say both sentences when your teacher calls on you.</b></div>
-  <div class="vi">Chọn một ý cho mỗi câu. Nghĩ 30 giây. Thầy gọi tên thì nói cả hai câu.</div>
-  <div class="card"><div>1 · One way to keep my account safe is to <span>___</span>.</div><div><span class="chip">use a long password</span><span class="chip">keep my password secret</span></div></div>
-  <div class="card"><div>2 · If I get a strange message about my account, I won’t use the link. I’ll <span>___</span>.</div><div><span class="chip">open the app myself</span><span class="chip">tell a parent or teacher</span><span class="chip">report the message</span></div></div>
-  <div class="note">💡 Hints</div><div class="goiY">💡 One way to keep my account safe is to use a long password. If I get a strange message about my account, I won’t use the link. I’ll tell a parent.</div></details>
+<details class="hoc"><summary>📘 Học trước khi làm · 💬 Your ideas · keep your account safe</summary><div class="kick k-amber"><span class="dot"></span>💬 Your ideas · not graded</div>
+  <h2>Help Nam stay safe</h2>
+  <div class="vi">Mở một tin nhắn lạ giúp Nam. Rồi tự viết lời khuyên cho một tin mới.</div>
+  <div class="big"><span>①</span> Open a message and help Nam.</div>
+  <div data-sangtao="tinlua" data-o="S18"></div>
+  <div class="card hg3tai">👂 Listen: <b>Which message is it? Type 1, 2 or 3.</b></div>
+  <div class="big"><span>②</span> Now you write. 📦 <i>“Pay 20,000 dong for your package.”</i></div>
+  <div class="card hgK">This message isn’t safe <b>because</b> ___. <b>Don’t</b> ___. You <b>can</b> ___.</div>
+  <div class="sub hgSoat"><span>☐ because + a reason</span> <span>☐ Don’t + verb</span> <span>☐ one safe idea</span></div>
+  <div class="sub goiY">💡 you haven’t bought anything &nbsp;|&nbsp; pay · tap the link &nbsp;|&nbsp; ask your parents · delete it</div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Word Hunt · Round 1</div><div class="vgHang"></div>
   <h2>Find it fast 🔎</h2>
 <div class="vi">👀 Từ / cụm từ hiện ở khung vàng → chạm đúng chỗ ấy trong đoạn văn. Nhanh + đúng = nhiều điểm ⏱</div>
@@ -358,7 +360,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="grid">
     <div class="crow dictRow" data-qn="120" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">13</span></span>Find: <b class="whDich">telecom</b> <input class="gap" data-a="telecom" readonly></div>
     <div class="crow dictRow" data-qn="121" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">14</span></span>Find: <b class="whDich">cash</b> <input class="gap" data-a="cash" readonly></div>
-    <div class="crow dictRow" data-qn="122" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">15</span></span>Find: <b class="whDich">Bill</b> <input class="gap" data-a="Bill" readonly></div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">15</span></span>Find: <b class="whDich">rural</b> <input class="gap" data-a="rural" readonly></div>
     <div class="crow dictRow" data-qn="123" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">16</span></span>Find: <b class="whDich">Bill and Melinda Gates Foundation</b> <input class="gap" data-a="Bill and Melinda Gates Foundation" readonly></div>
     <div class="crow dictRow" data-qn="124" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">17</span></span>Find: <b class="whDich">Vodafone</b> <input class="gap" data-a="Vodafone" readonly></div>
   </div>
@@ -376,12 +378,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>Chapter review · grammar</div>
   <h2>Write the correct form ⌨️</h2><div class="sub"><b>Use the present perfect. Type only the missing words.</b><br>Full forms and contractions are accepted.</div>
-  <div class="vi">Dùng thì hiện tại hoàn thành đơn. Chỉ gõ phần còn thiếu, không lặp lại chủ ngữ đã có. Tự chọn ở nhà.</div>
+  <div class="vi">Dùng thì hiện tại hoàn thành đơn. Chỉ gõ phần còn thiếu, không lặp lại chủ ngữ đã có. Bắt buộc ở nhà.</div>
   <div class="grid">
-    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">18</span>I <input class="gap" data-a="haven’t seen|haven't seen|have not seen|'ve not seen" placeholder="verb"> him for 12 years. <span class="goiY">(not see)</span></div></div>
-<div class="qitem" data-qn="17"><div class="qline"><span class="qno">19</span>Safaricom shops <input class="gap" data-a="have become|'ve become" placeholder="verb"> very popular in Kenya. <span class="goiY">(become)</span></div></div>
-    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">20</span>Tony <input class="gap" data-a="has brought|'s brought" placeholder="verb"> you some flowers. <span class="goiY">(bring)</span></div></div>
-    <div class="qitem" data-qn="19"><div class="qline"><span class="qno">21</span>Your mother <input class="gap" data-a="has called|'s called" placeholder="verb"> to tell you about a big sale at the electronics store. <span class="goiY">(call)</span></div></div>
+    <div class="qitem" data-qn="14"><div class="qline"><span class="qno">18</span>I <input class="gap" data-a="haven’t seen|haven't seen|have not seen|'ve not seen" placeholder="verb"> him for 12 years. <span class="dongTu">(not see)</span></div></div>
+<div class="qitem" data-qn="17"><div class="qline"><span class="qno">19</span>Safaricom shops <input class="gap" data-a="have become|'ve become" placeholder="verb"> very popular in Kenya. <span class="dongTu">(become)</span></div></div>
+    <div class="qitem" data-qn="18"><div class="qline"><span class="qno">20</span>Tony <input class="gap" data-a="has brought|'s brought" placeholder="verb"> you some flowers. <span class="dongTu">(bring)</span></div></div>
+    <div class="qitem" data-qn="19"><div class="qline"><span class="qno">21</span>Your mother <input class="gap" data-a="has called|'s called" placeholder="verb"> to tell you about a big sale at the electronics store. <span class="dongTu">(call)</span></div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -391,8 +393,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>Chapter review · vocabulary</div>
   <h2>Complete the sentences 🗂</h2>
-  <div><span class="tuchip">seller</span><span class="tuchip">crime</span><span class="tuchip">deposit</span><span class="tuchip">employs</span><span class="tuchip">focus on</span><span class="tuchip">include</span><span class="tuchip">makes sense</span><span class="tuchip">order (v)</span></div>
-  <div class="vi">Bấm một thẻ rồi bấm vào chỗ trống — mỗi thẻ dùng một lần, có 2 thẻ thừa. 🔑 chấm điểm.</div>
+  <div class="sub">Choose a card in each gap. There are two extra cards.</div>
+  <div><span class="tuchip">seller</span> <span class="tuchip">crime</span> <span class="tuchip">deposit</span> <span class="tuchip">employs</span> <span class="tuchip">focus on</span> <span class="tuchip">include</span> <span class="tuchip">makes sense</span> <span class="tuchip">order (v)</span></div>
+  <div class="vi">Bấm vào chỗ trống, chọn thẻ — mỗi thẻ dùng một lần, có 2 thẻ thừa.</div>
   <div class="grid">
     <div class="qitem" data-qn="21"><div class="qline"><span class="qno">22</span>When you read a test question, <select class="blank" data-w="focus on"><option value="">— chọn —</option><option>seller</option><option>crime</option><option>deposit</option><option>employs</option><option>focus on</option><option>include</option><option>makes sense</option><option>order</option></select> the key words first.</div></div>
     <div class="qitem" data-qn="22"><div class="qline"><span class="qno">23</span>A low-cost phone <select class="blank" data-w="makes sense"><option value="">— chọn —</option><option>seller</option><option>crime</option><option>deposit</option><option>employs</option><option>focus on</option><option>include</option><option>makes sense</option><option>order</option></select> for families with very little money.</div></div>
@@ -411,7 +414,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Find it fast 🔎</h2>
 <div class="vi">👀 Đọc nghĩa tiếng Anh → chạm đúng từ / cụm từ có nghĩa ấy trong đoạn văn (đúng dạng chữ: có thể có -s, -ed…) ⏱</div>
   <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
+  <div class="dictGhi">⭐ Bắt buộc ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
   <div class="whCho"></div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">28</span></span>Find the word that means: <i class="whDich">simple</i> <input class="gap" data-a="basic" readonly></div>
@@ -431,8 +434,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
   <h2>Trước buổi học sau…</h2>
-  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Extra: grammar (4) + vocabulary (6)</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
-  <div class="sub">👋 Hẹn gặp em ở <span class="glow">Chương 3</span>! ✍️</div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Extra: grammar (4) + vocabulary (6)</div><div class="btvnNut nv nvBat"><b class="nvSo">4</b>🔎 Word Hunt vòng 2</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
+  <div class="sub">👋 Hẹn gặp em ở <span class="glow">Chương 3 — Storytelling</span>! ✍️</div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -446,7 +449,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2RWC2L4', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"cr1": {"buoc": ["Ý chính phải bao cả bài, không dừng ở một ví dụ.", "Bài kể M-Pesa để chứng minh một điều lớn hơn.", "Điều lớn hơn ấy là: tiền di động có thể giúp người nghèo."], "vi_sao_sai": "Nhiều em chọn <b>c · M-Pesa is successful</b> vì M-Pesa chiếm phần lớn bài. Nhưng nó là VÍ DỤ; ý chính là bài học rút ra từ ví dụ ấy. Hỏi thử: \"bài kể chuyện này để làm gì?\""}, "cr2": {"buoc": ["Quét đoạn 1, tìm chữ <b>hard</b>: trả bằng tiền mặt thì khó ở việc gì?", "«it can be hard for them to receive money from employers, pay bills, and send money to others»", "Bài kể ba việc khó, một trong ba là gửi tiền cho người khác → b."], "vi_sao_sai": "Nhiều em chọn <b>a</b> vì thấy «Many live in rural areas». Nhưng bài không nói họ khó tìm việc. <b>c</b> là chuyện tiền cũ ở bài đọc trước. <b>d</b> ngược bài: điện thoại thường rẻ hơn nhiều so với smartphone."}, "cr3": {"buoc": ["Đọc lại nguyên câu: «Then they can use their phone to make payments and transfer money.»", "transfer money đi cùng make payments — đều là đưa tiền đi chỗ khác.", "Nghĩa là <b>gửi, chuyển (tiền)</b> = send."], "vi_sao_sai": "Nhiều em chọn <b>b · save</b> vì đoạn 3 có «save and transfer money». Nhưng save (tiết kiệm) và transfer đứng cạnh nhau là HAI việc khác nhau; transfer = send."}, "cr5": {"buoc": ["Quét tìm chỗ nói về thiết bị dùng M-Pesa (đoạn 2).", "Bài viết: It works on a <b>basic mobile phone</b>, which is a lot cheaper than a smartphone.", "Chỉ cần điện thoại thường — đó chính là lý do nó giúp được người nghèo."], "vi_sao_sai": "Nhiều em chọn <b>a · a bank account</b> vì đoạn 1 nói nhiều người nghèo không có tài khoản ngân hàng. Nhưng câu hỏi hỏi em DÙNG GÌ để chạy M-Pesa — bài trả lời: a basic mobile phone."}, "tf1": {"buoc": ["Tìm đoạn 1: chuyện của Nam.", "«Nam clicks the link.» rồi «…so he types his username and password.»", "Bấm link TRƯỚC, gõ mật khẩu SAU → câu đúng với bài: <b>True</b>."], "vi_sao_sai": "Nhiều em chọn <b>False</b> vì nghĩ Nam gõ mật khẩu ngay trong tin nhắn. Bài nói Nam bấm link, sang trang giống trang game rồi mới gõ — vẫn là gõ SAU khi bấm link."}, "tf4": {"buoc": ["Tìm đoạn 2: tin nhắn giả trông thế nào.", "Bài kể: «Some say, “Log in today or you’ll lose your account.”»", "Có tin nhắn dọa mất tài khoản, không tặng quà → «All» sai: <b>False</b>."], "vi_sao_sai": "Nhiều em chọn <b>True</b> vì nhớ chuyện «free skins» của Nam. Nhưng đó chỉ là MỘT tin; bài nói có tin dọa khoá tài khoản — không phải tin nào cũng tặng quà."}, "tf2": {"buoc": ["Tìm đoạn 3: cách tự bảo vệ.", "Bài nói: «Don’t use the link. Open the app yourself and check there.»", "Câu hỏi bảo dùng link — ngược với bài: <b>False</b>."], "vi_sao_sai": "Nhiều em chọn <b>True</b> vì tin nhắn bảo «log in now». Nhưng bài dặn ngược lại: đừng dùng link, tự mở app để kiểm."}, "tv1": {"buoc": ["Tìm India trong phần Countries: <b>22%</b>.", "So với từng lựa chọn: South Asia 24.5%, China 11%, Europe & Central Asia 0.5%.", "22 gần 24.5 nhất → A."], "vi_sao_sai": "Nhiều em chọn <b>B</b> vì lẫn lower (thấp hơn) với higher (cao hơn). India 22%, China 11%: India CAO hơn China. <b>C</b>: 22% với 0.5% cách nhau rất xa, không phải gần bằng."}, "tv2": {"buoc": ["<b>highest</b> = cao nhất, <b>region</b> = vùng → chỉ nhìn phần Regions.", "Đọc số: Sub-Saharan Africa 46.8%, South Asia 24.5%, Latin America & the Caribbean 4.6%.", "46.8% lớn nhất, thanh cũng dài nhất → B."], "vi_sao_sai": "Nhiều em chọn <b>A</b> vì South Asia cũng cao. Nhưng 24.5% chỉ bằng khoảng một nửa 46.8%. Số to nhất trên cả hình là DR Congo 86%, mà đó là một nước (country), không phải vùng."}, "#7.7": {"buoc": ["Bao nhiêu tỉ người không có tài khoản ngân hàng?", "Tìm chữ <b>billion</b> trong đoạn: <b>2</b> billion → điền 2."], "vi_sao_sai": "<b>2009</b> là một năm. Đề hỏi bao nhiêu <b>tỉ</b> người, nên tìm số đứng trước billion."}, "#8.8": {"buoc": ["Có <b>since 2009</b>: từ hồi đó tới giờ.", "Chủ ngữ We: have + V3 của have là had → điền have had."], "vi_sao_sai": "<b>had</b> một mình là quá khứ đơn. Có since 2009 thì dùng have had."}, "#8.9": {"buoc": ["Hỏi từ trước tới giờ, có chữ <b>ever</b>.", "Have + you + ever + V3 của use → điền Have you ever used."], "vi_sao_sai": "Đề yêu cầu hiện tại hoàn thành: <b>Have</b> you ever + V3, nên không mở đầu bằng Did."}, "#16.18": {"buoc": ["Đề yêu cầu hiện tại hoàn thành; <b>for 12 years</b> là suốt 12 năm tới giờ.", "have + not + V3 của see là seen → điền haven’t seen."], "vi_sao_sai": "<b>don’t see</b> là chuyện thường ngày. Kéo dài 12 năm tới giờ thì dùng haven’t + V3."}, "#16.19": {"buoc": ["Đề yêu cầu hiện tại hoàn thành. Chủ ngữ là <b>shops</b>, số nhiều, nên dùng have.", "have + V3 của become, vẫn là become → điền have become."], "vi_sao_sai": "<b>became</b> là quá khứ đơn, còn đề yêu cầu have + V3."}, "#16.20": {"buoc": ["Đề yêu cầu hiện tại hoàn thành. Chủ ngữ là <b>Tony</b>, một người, nên dùng has.", "has + V3 của bring là brought → điền has brought."], "vi_sao_sai": "Tiếng Anh không có chữ «bringed». Học thuộc: bring, brought, brought."}, "#16.21": {"buoc": ["Đề yêu cầu hiện tại hoàn thành. Chủ ngữ là <b>Your mother</b>, một người.", "has + V3 của call → điền has called."], "vi_sao_sai": "<b>have</b> đi với I, you, we, they. Your mother là she nên dùng has."}, "#17.22": {"buoc": ["Đọc câu hỏi thi thì nhìn chữ nào trước?", "Chú ý vào là <b>focus on</b> → điền focus on."], "vi_sao_sai": "<b>order</b> là ra lệnh hoặc đặt món."}, "#17.23": {"buoc": ["Nhà ít tiền thì mua điện thoại rẻ là hợp lý.", "Hợp lý là <b>make sense</b>, chủ ngữ số ít → điền makes sense."], "vi_sao_sai": "<b>include</b> là gồm có. Ít tiền mà mua máy rẻ là hợp lý: makes sense."}, "#17.24": {"buoc": ["Vé nên <b>gồm cả</b> bữa ăn và nước uống.", "Gồm có là <b>include</b> → điền include."], "vi_sao_sai": "<b>employs</b> là thuê người. Sau should động từ cũng không có s."}, "#17.25": {"buoc": ["Câu sau: mình không thích bị bảo phải làm gì.", "Ra lệnh cho ai là <b>order</b> sb around → điền order."], "vi_sao_sai": "<b>focus on</b> là chú ý vào. Bắt người khác làm theo ý mình là order me around."}, "#17.26": {"buoc": ["Người mua trả tiền, còn ai đưa hàng?", "Người bán là <b>seller</b> → điền seller."], "vi_sao_sai": "<b>deposit</b> là tiền gửi, không phải một người."}, "#17.27": {"buoc": ["Công ty có rất nhiều người làm.", "Thuê là <b>employ</b>, chủ ngữ số ít → điền employs."], "vi_sao_sai": "<b>include</b> là gồm có. Công ty thì thuê người, và Safaricom là một công ty nên động từ có s."}, "#18.28": {"buoc": ["Cần tính từ nghĩa là <b>đơn giản</b>.", "«a <b>basic</b> mobile phone» → điền basic."], "vi_sao_sai": "<b>cheaper</b> là rẻ hơn, nằm ở phần sau câu."}, "#18.29": {"buoc": ["Cần động từ nghĩa là <b>chấm dứt</b>.", "«help <b>break</b> the cycle of poverty» → điền break."], "vi_sao_sai": "<b>help</b> là giúp, đứng ngay trước chữ cần tìm."}, "#18.30": {"buoc": ["Cần cả cụm nghĩa là <b>nghèo truyền từ đời này sang đời khác</b>.", "«the <b>cycle of poverty</b>» → điền cycle of poverty."], "vi_sao_sai": "<b>difficulties</b> là khó khăn, là nguyên nhân làm nó tiếp diễn."}, "#18.31": {"buoc": ["Cần tính từ nghĩa là <b>về tiền bạc</b>.", "«mobile <b>financial</b> systems» → điền financial."], "vi_sao_sai": "<b>mobile</b> là di động, đứng ngay trước nó."}, "#18.32": {"buoc": ["Cần tính từ nghĩa là <b>lúc nào cần cũng chạy</b>.", "«<b>reliable</b> electricity» → điền reliable."], "vi_sao_sai": "<b>rural</b> là vùng quê, tả nơi chốn."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -599,9 +602,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -610,6 +613,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -632,17 +636,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

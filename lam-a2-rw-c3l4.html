@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2RWC3L4">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -315,17 +317,17 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="cr2">c · a story written over centuries by different authors</div>
             <div class="qopt" data-q="cr2" data-ok="">d · a story told by one of the characters in another story</div>
           </div>
-          <div class="qitem" data-qn="7"><div class="qt"><span class="qno">5</span>How does Shahrazad protect herself?</div>
-            <div class="qopt" data-q="cr3">a · by giving the king a drink that makes him fall asleep every night</div>
-            <div class="qopt" data-q="cr3">b · by staying close to the king and his soldiers</div>
-            <div class="qopt" data-q="cr3">c · by finding a magical oil lamp in the sea with a genie inside of it</div>
-            <div class="qopt" data-q="cr3" data-ok="">d · by telling the king an entertaining and incomplete story every night</div>
-          </div>
-          <div class="qitem" data-qn="9"><div class="qt"><span class="qno">6</span>What does “connects” mean in Paragraph 2?</div>
+          <div class="qitem" data-qn="9"><div class="qt"><span class="qno">5</span>What does “connects” mean in Paragraph 2?</div>
             <div class="qopt" data-q="cr5">a · to separate</div>
             <div class="qopt" data-q="cr5" data-ok="">b · to bring together</div>
             <div class="qopt" data-q="cr5">c · to describe in detail</div>
             <div class="qopt" data-q="cr5">d · to share with others</div>
+          </div>
+          <div class="qitem" data-qn="7"><div class="qt"><span class="qno">6</span>How does Shahrazad protect herself?</div>
+            <div class="qopt" data-q="cr3">a · by giving the king a drink that makes him fall asleep every night</div>
+            <div class="qopt" data-q="cr3">b · by staying close to the king and his soldiers</div>
+            <div class="qopt" data-q="cr3">c · by finding a magical oil lamp in the sea with a genie inside of it</div>
+            <div class="qopt" data-q="cr3" data-ok="">d · by telling the king an entertaining and incomplete story every night</div>
           </div>
           <div class="qitem" data-qn="12"><div class="qt"><span class="qno">7</span>How does The Fisherman and the Genie begin?</div>
             <div class="qopt" data-q="cr8">a · A fisherman pulled an oil lamp out of the sea.</div>
@@ -359,7 +361,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Understanding feedback</h2>
 <div class="vi">Kỹ năng sống: đọc nhận xét (của thầy cô, của AI) rồi tự sửa bài.</div>
   <div class="s10 s10G">
-  <ol class="s10Buoc"><li class="nay"><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b><span>Make <b>changes</b></span></li><li><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+  <ol class="s10Buoc"><li class="nay"><b class="s10So">1</b> <span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b> <span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b> <span>Make <b>changes</b></span></li><li><b class="s10So">4</b> <span>Hand in your <b>revised</b> draft</span></li></ol>
     <div class="s10Khung">
       <div class="s10Nho">📄 Lan’s draft</div>
       <div class="s10Nhap">Yesterday I go to the park with my frend.</div>
@@ -372,13 +374,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div></details><details class="hoc"><summary>📘 Học trước khi làm · 📝 Feedback ② · Read the feedback</summary><div class="kick k-amber"><span class="dot"></span>💡 Soft skills</div>
   <h2>Understanding feedback</h2>
   <div class="s10 s10G">
-  <ol class="s10Buoc"><li><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li class="nay"><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b><span>Make <b>changes</b></span></li><li><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+  <ol class="s10Buoc"><li><b class="s10So">1</b> <span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li class="nay"><b class="s10So">2</b> <span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b> <span>Make <b>changes</b></span></li><li><b class="s10So">4</b> <span>Hand in your <b>revised</b> draft</span></li></ol>
     <div class="s10Khung">
       <div class="s10Nho">🔍 Check grammar → AI feedback</div>
       <span class="s10Pill">🔍 2 chỗ cần sửa</span>
-      <div class="s10Cau">Yesterday I <span class="nw"><span class="s10Sai">go</span><b class="s10Sup">1</b></span> to the park with my <span class="nw"><span class="s10Sai">frend</span><b class="s10Sup">2</b>.</span></div>
-      <div class="s10Goi"><b class="s10So">1</b><span><b class="w">go</b><span class="loai">Ngữ pháp</span><span class="g">Có <i>yesterday</i> → dạng quá khứ của <i>go</i> là gì?</span></span></div>
-      <div class="s10Goi"><b class="s10So">2</b><span><b class="w">frend</b><span class="loai">Chính tả</span><span class="g">Thiếu một chữ giữa <b>r</b> và <b>e</b>.</span></span></div>
+      <div class="s10Cau">Yesterday I <span class="nw"><span class="s10Sai">go</span> <b class="s10Sup">1</b></span> to the park with my <span class="nw"><span class="s10Sai">frend</span> <b class="s10Sup">2</b>.</span></div>
+      <div class="s10Goi"><b class="s10So">1</b> <span><b class="w">go</b><span class="loai">Ngữ pháp</span> <span class="g">Có <i>yesterday</i> → dạng quá khứ của <i>go</i> là gì?</span></span></div>
+      <div class="s10Goi"><b class="s10So">2</b> <span><b class="w">frend</b><span class="loai">Chính tả</span> <span class="g">Thiếu một chữ giữa <b>r</b> và <b>e</b>.</span></span></div>
     </div>
     <div class="s10Lam2">
       <div class="s10Lenh">🔴 Read the hint for each red number. AI gives hints, not answers.<span class="vi">Số đỏ → đọc thẻ cùng số. AI chỉ gợi ý, không cho đáp án.</span></div>
@@ -386,7 +388,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div></details><details class="hoc"><summary>📘 Học trước khi làm · 📝 Soft skill · Teacher feedback</summary><div class="kick k-amber"><span class="dot"></span>💡 Soft skills</div>
   <h2>Understanding feedback</h2>
   <div class="s10 s10G">
-  <ol class="s10Buoc"><li><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li class="nay"><b class="s10So">3</b><span>Make <b>changes</b></span></li><li><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+  <ol class="s10Buoc"><li><b class="s10So">1</b> <span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b> <span>Read the <b>feedback</b></span></li><li class="nay"><b class="s10So">3</b> <span>Make <b>changes</b></span></li><li><b class="s10So">4</b> <span>Hand in your <b>revised</b> draft</span></li></ol>
     <div class="s10Lam2">
       <div class="s10Lenh">✏️ Fix both mistakes. Tap 🔍 Check grammar. Red box? Fix and tap again.<span class="vi">Còn hộp đỏ thì sửa, bấm lại — tới khi hộp xanh ✓.</span></div>
       <div class="s10GoiDong">Hints: <b>1</b> go → past tense · <b>2</b> frend → spelling (r_e)</div>
@@ -394,7 +396,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div></details><details class="hoc"><summary>📘 Học trước khi làm · 📝 Feedback ④ · Hand in</summary><div class="kick k-amber"><span class="dot"></span>💡 Soft skills</div>
   <h2>Understanding feedback</h2>
   <div class="s10 s10G">
-  <ol class="s10Buoc"><li><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b><span>Make <b>changes</b></span></li><li class="nay"><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+  <ol class="s10Buoc"><li><b class="s10So">1</b> <span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b> <span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b> <span>Make <b>changes</b></span></li><li class="nay"><b class="s10So">4</b> <span>Hand in your <b>revised</b> draft</span></li></ol>
     <div class="s10Lam2">
       <div class="s10Lenh">✅ Green box ✓? Read it once more, then hand it in.<span class="vi">Hộp xanh ✓ → đọc lại câu một lần rồi nộp.</span></div>
     </div>
@@ -406,7 +408,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✔ True / False</div>
   <h2>True or false? 📝</h2>
-<div class="vi">Xem lại 4 bước ở slide 10–13, chọn True hoặc False.</div>
+<div class="vi">Xem lại 4 bước ở các slide trước, chọn True hoặc False.</div>
   <div class="grid twocol">
     <div>
       <span class="qrule">1 minute: is each statement <b>TRUE</b> or <b>FALSE</b>? Then submit.</span>
@@ -422,7 +424,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="phead"><span class="pso">Phần 6/10 · EXTRA</span> · 🔎 Word Hunt · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 💬 Your ideas · using feedback</summary><div class="kick k-green"><span class="dot"></span>✍ Your ideas · write · not graded</div>
   <h2>Using feedback 📝</h2>
-  <div class="s10 s10G">  <ol class="s10Buoc"><li><b class="s10So">1</b><span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b><span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b><span>Make <b>changes</b></span></li><li><b class="s10So">4</b><span>Hand in your <b>revised</b> draft</span></li></ol>
+  <div class="s10 s10G">  <ol class="s10Buoc"><li><b class="s10So">1</b> <span>Write your <b class="rw" data-nghia="a version of your writing that you can still change">draft</b></span></li><li><b class="s10So">2</b> <span>Read the <b>feedback</b></span></li><li><b class="s10So">3</b> <span>Make <b>changes</b></span></li><li><b class="s10So">4</b> <span>Hand in your <b>revised</b> draft</span></li></ol>
   </div>
   <div class="sub"><b>✍ Do steps 1–4 with your own 2 sentences.</b></div>
   <div class="vi">Viết 2 câu → xem Quick checks → bấm 🔍 Check grammar → sửa tới khi ✓ xanh → 📤 Nộp.</div>
@@ -430,10 +432,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="utHai">
       <div class="utThe">
         <div class="big"><span class="utSo">1</span>If the AI puts a red line under a word, I’ll <span class="spO">&#8203;</span>.</div>
-        <div class="utChip goiY"><span>read the hint</span><span>fix it and check again</span></div></div>
+        <div class="utChip goiY"><span>read the hint</span> · <span>fix it and check again</span></div></div>
       <div class="utThe">
         <div class="big"><span class="utSo">2</span>If I don’t understand the feedback, I’ll <span class="spO">&#8203;</span>.</div>
-        <div class="utChip goiY"><span>ask a friend first</span><span>ask my teacher</span></div></div>
+        <div class="utChip goiY"><span>ask a friend first</span> · <span>ask my teacher</span></div></div>
     </div>
     <div class="sub rev utHelp">🔑 Sample answer: If the AI puts a red line under a word, I’ll read the hint and fix it. If I don’t understand the feedback, I’ll ask my teacher.</div>
   </div></details>
@@ -480,9 +482,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           <div class="qvi-vi">👉 Chọn đáp án đúng nhất.</div>
           <div class="qitem" data-qn="8"><div class="qt"><span class="qno">18</span>Who wrote the stories in One Thousand and One Nights?</div>
             <div class="qopt" data-q="cr4" data-ok="">a · probably authors from different cultures</div>
-            <div class="qopt" data-q="cr4">b · probably King Shahryar</div>
-            <div class="qopt" data-q="cr4">c · probably Shahrazad</div>
-            <div class="qopt" data-q="cr4">d · probably Geoffrey Chaucer</div>
+            <div class="qopt" data-q="cr4">b · probably King Shahryar and his wife</div>
+            <div class="qopt" data-q="cr4">c · probably Shahrazad, the storyteller</div>
+            <div class="qopt" data-q="cr4">d · probably a writer named Geoffrey Chaucer</div>
           </div>
           <div class="qitem" data-qn="11"><div class="qt"><span class="qno">19</span>What is the story of The Fisherman and the Genie about?</div>
             <div class="qopt" data-q="cr7">a · a genie with a loud voice who becomes friends with a fisherman</div>
@@ -500,7 +502,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="22" data-p="8">
 <div class="phead"><span class="pso">Phần 8/10 · EXTRA</span> · ✍ Chapter review · can / could (more) · câu 20–21</div>
 
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>Extra · chapter review · grammar</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>Chapter review · grammar</div>
   <h2>Which sentence is correct? 🧩</h2>
   <div class="vi">Bắt buộc, làm ở nhà: chọn câu đúng. Có tính điểm.</div>
   <div class="grid">
@@ -515,8 +517,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>Chapter review · vocabulary</div>
   <h2>Complete the sentences 🗂</h2>
-  <div><span class="tuchip">cultures</span><span class="tuchip">customs</span><span class="tuchip">ending</span><span class="tuchip">handwriting</span><span class="tuchip">return</span><span class="tuchip">revise</span><span class="tuchip">share</span><span class="tuchip">spelling</span></div>
-  <div class="vi">Bấm một thẻ rồi bấm vào chỗ trống — mỗi thẻ dùng một lần, có 2 thẻ thừa. Có tính điểm.</div>
+  <div class="sub">Choose a card in each gap. There are two extra cards.</div>
+  <div><span class="tuchip">cultures</span> <span class="tuchip">customs</span> <span class="tuchip">ending</span> <span class="tuchip">handwriting</span> <span class="tuchip">return</span> <span class="tuchip">revise</span> <span class="tuchip">share</span> <span class="tuchip">spelling</span></div>
+  <div class="vi">Bấm vào chỗ trống, chọn thẻ — mỗi thẻ dùng một lần, có 2 thẻ thừa. Có tính điểm.</div>
   <div class="grid">
     <div class="qitem" data-qn="21"><div class="qline"><span class="qno">22</span>After getting feedback, I will <select class="blank" data-w="revise"><option value="">— chọn —</option><option>cultures</option><option>customs</option><option>ending</option><option>handwriting</option><option>return</option><option>revise</option><option>share</option><option>spelling</option></select> my draft to make it clearer.</div></div>
     <div class="qitem" data-qn="23"><div class="qline"><span class="qno">23</span>Bowing to say hello is one of the traditional <select class="blank" data-w="customs"><option value="">— chọn —</option><option>cultures</option><option>customs</option><option>ending</option><option>handwriting</option><option>return</option><option>revise</option><option>share</option><option>spelling</option></select> in this country.</div></div>
@@ -536,7 +539,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Find it fast 🔎</h2>
 <div class="vi">👀 Đọc nghĩa tiếng Anh → chạm đúng từ / cụm từ có nghĩa ấy trong đoạn văn (đúng dạng chữ: có thể có -s, -ed…) ⏱</div>
   <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
+  <div class="dictGhi">⭐ Bắt buộc ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
   <div class="whCho"></div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">28</span></span>Find the word that means: <i class="whDich">to bring things together from different places or times</i> <input class="gap" data-a="collected" readonly></div>
@@ -557,8 +560,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
   <h2>Trước buổi học sau…</h2>
 <div class="vi">Nộp trước hạn: cộng điểm thi đua buổi sau; nộp trễ chỉ được một nửa điểm.</div>
-  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Extra: read (2) + can / could (2) + vocabulary (6)</div><div class="btvnNut nv nvBat"><b class="nvSo">4</b>🔎 Word Hunt vòng 1 <span class="nvGhi">(nếu chưa nộp trên lớp)</span></div><details class="tuChon"><summary>Tự chọn · Optional (3)</summary><div class="btvnNut nv nvTu">🔎 Word Hunt vòng 2</div><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
-  <div class="sub">👋 Hẹn gặp em ở <span class="glow">Chương 4</span>! ✍️</div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Extra: read (2) + can / could (2) + vocabulary (6)</div><div class="btvnNut nv nvBat"><b class="nvSo">4</b>🔎 Word Hunt vòng 2</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
+  <div class="sub">👋 Hẹn gặp em ở <span class="glow">Chương 4 — Digital Narratives</span>! ✍️</div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -572,7 +575,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2RWC3L4', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {"cg10": {"cau": "Which sentence is correct? (Tie-ming can (to) speak four languages.)", "dung": "Tie-ming can speak four languages.", "nhieu": "Tie-ming can to speak four languages.", "buoc": ["Modal: <b>can</b>.", "can + nguyên mẫu trần.", "→ can speak."], "vi_sao_sai": "<b>can to speak</b>: cùng lỗi với câu trước. Bốn câu của phần này chỉ kiểm MỘT điều — có \"to\" sau can/could hay không. Câu trả lời luôn là: không."}, "cg12": {"cau": "Which sentence is correct? (She can’t (to) go to the movies with us.)", "dung": "She can’t go to the movies with us.", "nhieu": "She can’t to go to the movies with us.", "buoc": ["Modal phủ định: <b>can’t</b>.", "Phủ định không đổi luật: can’t + nguyên mẫu trần.", "→ can’t go."], "vi_sao_sai": "<b>can’t to go</b>: có thể em nhớ \"don’t want to go\" rồi ghép sang. Nhưng can’t là modal, don’t want là động từ thường + to. Khác họ."}, "cg16": {"cau": "Which sentence is correct? (He couldn’t (to) walk until he was two years old.)", "dung": "He couldn’t walk until he was two years old.", "nhieu": "He couldn’t to walk until he was two years old.", "buoc": ["Modal: couldn’t.", "+ nguyên mẫu trần.", "→ couldn’t walk."], "vi_sao_sai": "<b>couldn’t to walk</b> — cùng lỗi. Tổng kết cả phần: can · can’t · could · couldn’t, khẳng định hay câu hỏi, đều + động từ trần. Không có ngoại lệ."}, "cg9": {"cau": "Which sentence is correct? (I can / could play the piano when I was young.)", "dung": "I could play the piano when I was young.", "nhieu": "I can play the piano when I was young.", "buoc": ["Tìm mốc thời gian: <b>when I was young</b> — chuyện đã qua.", "Quá khứ → <b>could</b>; bây giờ → <b>can</b>.", "→ I could play the piano when I was young."], "vi_sao_sai": "<b>can</b> nói khả năng BÂY GIỜ, mà câu có <b>when I was young</b> (hồi nhỏ). Chuyện hồi nhỏ thì dùng could."}};
+  var LG = {"cg10": {"buoc": ["<b>can</b> = có thể, biết làm.", "Sau can là động từ nguyên mẫu, không có to.", "→ can speak."], "vi_sao_sai": "<b>can to speak</b>: sau can / could không bao giờ có \"to\" — giống câu «She can’t go to the movies with us.»"}, "cg12": {"buoc": ["<b>can’t</b> = không thể.", "Sau can’t cũng là động từ nguyên mẫu, không có to.", "→ can’t go."], "vi_sao_sai": "<b>can’t to go</b>: có thể em nhớ «want to go» rồi ghép sang. Sau want thì có to, còn sau can và can’t thì không."}, "cg16": {"buoc": ["Nhìn mốc thời gian: «until he was two years old» — chuyện QUÁ KHỨ.", "Quá khứ của can’t là <b>couldn’t</b>.", "couldn’t + động từ nguyên mẫu → He couldn’t walk."], "vi_sao_sai": "<b>can’t</b> nói về hiện tại, không đi với «until he was two». Đọc hết câu trước khi chọn: thấy was / were hay một mốc quá khứ thì can → could, can’t → couldn’t."}, "cg9": {"buoc": ["Tìm mốc thời gian: <b>when I was young</b> — chuyện đã qua.", "Quá khứ → <b>could</b>; bây giờ → <b>can</b>.", "→ I could play the piano when I was young."], "vi_sao_sai": "<b>can</b> nói khả năng BÂY GIỜ, mà câu có <b>when I was young</b> (hồi nhỏ). Chuyện hồi nhỏ thì dùng could."}, "cr1": {"buoc": ["Ý chính phải bao cả bài: định nghĩa truyện khung · Shahrazad · các truyện lồng bên trong.", "Hỏi: bài dùng tác phẩm ấy để minh hoạ điều gì?", "Nó là một trong những ví dụ nổi tiếng nhất của <b>frame story</b>."], "vi_sao_sai": "Nhiều em chọn <b>c · do nhiều tác giả viết</b> vì đó cũng là một dữ kiện trong bài. Nhưng nó là một chi tiết về xuất xứ; cả bài thì dạy khái niệm truyện khung."}, "cr2": {"buoc": ["Câu hỏi tìm ĐỊNH NGHĨA — quét tìm câu có dạng \"A frame story is…\".", "Điểm mấu chốt: một truyện nằm BÊN TRONG một truyện khác.", "Và người kể truyện bên trong là nhân vật của truyện ngoài."], "vi_sao_sai": "Nhiều em chọn <b>b · vừa giải trí vừa dạy bài học</b> vì đó đúng với hầu hết truyện. Nhưng đúng với mọi truyện thì không phân biệt được truyện khung — định nghĩa phải nêu điểm RIÊNG."}, "cr3": {"buoc": ["Quét tìm chỗ kể mưu của Shahrazad.", "Nàng kể một truyện hay mỗi đêm nhưng cố tình bỏ dở.", "Vua muốn nghe tiếp nên phải để nàng sống thêm một ngày."], "vi_sao_sai": "Nhiều em chọn <b>b · ở gần vua và lính</b> vì nghe như một cách tự vệ. Nhưng bài kể một mưu mẹo bằng lời — chính chỗ \"bỏ dở\" mới là mấu chốt, và cũng là lý do có một nghìn lẻ một đêm."}, "cr4": {"buoc": ["Quét tìm chỗ bài nói về tác giả.", "Bài dùng chữ dè dặt (\"probably\") và nhắc nhiều nền văn hoá.", "Vậy: nhiều tác giả từ các nền văn hoá khác nhau."], "vi_sao_sai": "Nhiều em chọn <b>c · probably Shahrazad</b> vì nàng là người KỂ trong truyện. Nhưng nàng là nhân vật hư cấu — người kể trong truyện khác với người viết ra sách."}, "cr5": {"buoc": ["Đọc lại nguyên câu chứa từ ấy.", "Câu nguồn: «The main story that ties or connects all the stories in the book together» — connects đứng cạnh ties, đi với together.", "Nghĩa: <b>gắn lại với nhau</b>."], "vi_sao_sai": "Nhiều em chọn <b>a · to separate</b> vì đoán ngược khi không chắc. Mẹo: tác giả thường đặt một từ đồng nghĩa ngay cạnh — tìm nó trước, đừng đoán."}, "cr7": {"buoc": ["Quét tìm đoạn tóm tắt truyện lồng ấy.", "Ông chài quăng lưới, vớt lên chiếc đèn dầu có thần bên trong.", "Thần không hiền — ông phải tìm cách thoát."], "vi_sao_sai": "Nhiều em chọn <b>d · nhờ thần bắt cá</b> vì mô-típ \"thần đèn cho điều ước\" quá quen. Nhưng truyện này ngược lại: thần là mối nguy. Mô-típ quen là bẫy, không phải căn cứ."}, "cr8": {"buoc": ["Câu hỏi tìm việc MỞ ĐẦU truyện.", "Ông chài quăng lưới trước; thần chỉ xuất hiện sau khi đèn được vớt lên.", "Nên câu mở là việc quăng lưới."], "vi_sao_sai": "Nhiều em chọn <b>c · thần chui ra khỏi chiếc đèn</b> vì đó là cảnh đáng nhớ nhất. Nhưng đáng nhớ khác với ĐẦU TIÊN: phải quăng lưới đã, rồi mới vớt được đèn, rồi thần mới hiện ra. Với câu hỏi thứ tự, hãy hỏi \"việc này xảy ra được trước việc kia không\"."}, "tf1": {"buoc": ["Nhìn thanh 4 bước ở các slide trước: 1 Write your draft · 2 Read the feedback · 3 Make changes · 4 Hand in your revised draft.", "«Make changes» là bước 3, «Hand in your revised draft» là bước 4.", "Sửa trước, nộp sau — đúng như câu đề → TRUE."], "vi_sao_sai": "Nhiều em chọn <b>False</b> vì nhớ là viết xong thì nộp ngay. Nhưng câu đề nói tới <b>revised draft</b> (bản ĐÃ SỬA): phải sửa xong mới có bản ấy để nộp."}, "tf2": {"buoc": ["Xem lại hai thẻ gợi ý ở bước 2, <b>Read the feedback</b>.", "Thẻ chỉ ghi «dạng quá khứ của go là gì?» và «Thiếu một chữ giữa r và e» — không thẻ nào viết ra went hay friend.", "Slide nói rõ: «AI gives hints, not answers.» → FALSE."], "vi_sao_sai": "Nhiều em chọn <b>True</b> vì quen thấy máy tự sửa luôn. Nhưng ở đây máy chỉ GỢI Ý chỗ sai; từ đúng thì em phải tự tìm."}, "tf3": {"buoc": ["Xem lại slide bước 3, <b>Make changes</b>.", "Slide ghi: «Red box? Fix and tap again.» — còn hộp đỏ thì sửa rồi bấm lại.", "Bấm lại tới khi hộp xanh ✓ → TRUE."], "vi_sao_sai": "Nhiều em chọn <b>False</b> vì nghĩ sửa xong là xong. Nhưng phải bấm kiểm tra lại mới biết mình sửa đúng chưa — hộp xanh ✓ rồi mới nộp."}, "st1": {"buoc": ["<b>total</b> = tổng → nhìn cột TOTAL ở ngoài cùng bên phải.", "China 479, US 444, Saudi Arabia 433 (phút mỗi ngày).", "479 lớn nhất cột → <b>China</b>."], "vi_sao_sai": "Nhiều em chọn <b>US</b> vì US đứng đầu cột TV (147). Câu hỏi hỏi TỔNG của cả bốn loại màn hình. <b>Saudi Arabia</b> đứng đầu cột Phone (189), cũng chỉ là một cột."}, "st2": {"buoc": ["<b>row</b> = hàng ngang. Hàng TOTAL nằm cuối bảng.", "TV 1,133 · Computer 1,110 · Tablet 426 · Phone 1,430.", "1,430 lớn nhất → <b>Phone</b>."], "vi_sao_sai": "Nhiều em chọn <b>TV</b> vì số đầu tiên trong hàng đã hơn một nghìn. So đủ các số rồi mới chọn. Dấu phẩy trong 1,430 là dấu ngăn hàng nghìn: một nghìn bốn trăm ba mươi."}, "#23.22": {"buoc": ["Nhận góp ý xong thì làm gì với bài nháp?", "Sửa bài là <b>revise</b> → điền revise."], "vi_sao_sai": "<b>share</b> là chia sẻ, chưa làm bài rõ hơn."}, "#23.23": {"buoc": ["Cúi đầu chào là một … truyền thống.", "Phong tục là <b>customs</b> → điền customs."], "vi_sao_sai": "<b>cultures</b> là cả một nền văn hoá, lớn hơn một việc làm."}, "#23.24": {"buoc": ["Quên làm gì với sách của thư viện?", "Trả sách là <b>return</b> the book → điền return."], "vi_sao_sai": "<b>revise</b> là sửa bài viết, không có nghĩa là trả lại."}, "#23.25": {"buoc": ["Người từ nhiều … khác nhau sống cùng nhau.", "Nền văn hoá là <b>cultures</b> → điền cultures."], "vi_sao_sai": "<b>customs</b> là phong tục, một việc người ta làm. Người ta đến từ những nền văn hoá: cultures."}, "#23.26": {"buoc": ["Cách em viết từng chữ bằng tay.", "Chữ viết tay là <b>handwriting</b> → điền handwriting."], "vi_sao_sai": "<b>spelling</b> là chính tả: viết đúng chữ cái nào."}, "#23.27": {"buoc": ["Mời bạn kể chuyện tuổi thơ.", "Kể cho nhau là <b>share</b> … with us → điền share."], "vi_sao_sai": "<b>revise</b> là sửa bài viết. Kể cho mình nghe với là share … with us."}, "#24.28": {"buoc": ["Cần động từ nghĩa là <b>gom lại từ nhiều nơi</b>.", "«have been <b>collected</b> over centuries» → điền collected, giữ đuôi -ed như trong bài."], "vi_sao_sai": "<b>stories</b> là thứ được gom, không phải việc gom."}, "#24.29": {"buoc": ["Cần động từ nghĩa là <b>làm cho sợ</b>.", "«This <b>frightened</b> the fisherman» → điền frightened, giữ đuôi -ed như trong bài."], "vi_sao_sai": "<b>eat</b> là ăn. Làm cho ai sợ là frighten."}, "#24.30": {"buoc": ["Cần cụm nghĩa là <b>trốn khỏi</b>.", "«a way to <b>get away</b> from the genie» → điền get away."], "vi_sao_sai": "<b>think of</b> là nghĩ ra, đứng ngay trước trong câu."}, "#24.31": {"buoc": ["Cần động từ nghĩa là <b>đối xử không công bằng</b> với ai.", "«his wife has <b>wronged</b> him» → điền wronged, giữ đuôi -ed như trong bài."], "vi_sao_sai": "<b>killed</b> là giết, là chuyện xảy ra sau đó."}, "#24.32": {"buoc": ["Cần động từ nghĩa là <b>hứa sẽ làm</b>.", "«She then <b>promises</b> to finish the story» → điền promises, giữ đuôi -s như trong bài."], "vi_sao_sai": "<b>finish</b> là kể cho xong, là việc cô hứa."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -725,9 +728,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -736,6 +739,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -758,17 +762,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

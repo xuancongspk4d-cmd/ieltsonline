@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B1-C1L2 · Explaining everyday science · làm bài</title>
+<title>B1 LS Ch1 L2 · Explaining everyday science · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,11 +217,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="B1LSC1L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>B1-C1L2 · Explaining everyday science</h1>
+<h1>B1 LS Ch1 L2 · Explaining everyday science</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
 <section class="phan" data-si="5" data-p="1">
@@ -273,16 +275,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="ls2Ngan"><b>①</b> <b>Lan:</b> Have you ever noticed…</span><span class="ls2Du"><b>①</b> <b>Lan:</b> Have you ever noticed that you see lightning before you hear thunder?</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">💡</span><span><span class="ls2Ngan"><b>②</b> <b>Lan:</b> This happens…</span><span class="ls2Du"><b>②</b> <b>Lan:</b> This happens because light travels much faster than sound.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">💡</span><span><span class="ls2Ngan"><b>③</b> <b>Lan:</b> For example, if…</span><span class="ls2Du"><b>③</b> <b>Lan:</b> For example, if lightning strikes about one kilometre away, you hear the thunder about three seconds later.</span></span></p>
-        <p class="rp" data-p="4"><span class="pn">💡</span><span><span class="ls2Ngan"><b>④</b> <b>Tuấn:</b> Sorry, do you…</span><span class="ls2Du"><b>④</b> <b>Tuấn:</b> Sorry, do you mean the flash and the thunder are not connected?</span></span></p>
-        <p class="rp" data-p="5"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑤</b> <b>Lan:</b> No. Lightning produces…</span><span class="ls2Du"><b>⑤</b> <b>Lan:</b> No. Lightning produces thunder. We see the flash first because light travels much faster than sound. The sound starts at the same moment, but it needs more time to reach us.</span></span></p>
-        <p class="rp" data-p="6"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑥</b> <b>Tuấn:</b> Here’s another one…</span><span class="ls2Du"><b>⑥</b> <b>Tuấn:</b> Here’s another one. On a cold morning, you can see your breath in the air.</span></span></p>
-        <p class="rp" data-p="7"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑦</b> <b>Tuấn:</b> This happens because…</span><span class="ls2Du"><b>⑦</b> <b>Tuấn:</b> This happens because the air from your body is warm and wet, so when it meets the cold air, the water in it turns into tiny drops.</span></span></p>
-        <p class="rp" data-p="8"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑧</b> <b>Lan:</b> Could you give…</span><span class="ls2Du"><b>⑧</b> <b>Lan:</b> Could you give another example?</span></span></p>
-        <p class="rp" data-p="9"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑨</b> <b>Tuấn:</b> Sure. For example…</span><span class="ls2Du"><b>⑨</b> <b>Tuấn:</b> Sure. For example, on a hot day, a glass of iced water gets wet on the outside. The water doesn’t come from inside the glass. It comes from the warm air around it.</span></span></p>
-        <p class="rp" data-p="10"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑩</b> <b>Lan:</b> Oh, I see…</span><span class="ls2Du"><b>⑩</b> <b>Lan:</b> Oh, I see. Thanks, that example really helps.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="ls2Ngan"><b>①</b> <b>Lan:</b> Have you ever noticed…</span><br><span class="ls2Du"><b>①</b> <b>Lan:</b> Have you ever noticed that you see lightning before you hear thunder?</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">💡</span><span><span class="ls2Ngan"><b>②</b> <b>Lan:</b> This happens…</span><br><span class="ls2Du"><b>②</b> <b>Lan:</b> This happens because light travels much faster than sound.</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">💡</span><span><span class="ls2Ngan"><b>③</b> <b>Lan:</b> For example, if…</span><br><span class="ls2Du"><b>③</b> <b>Lan:</b> For example, if lightning strikes about one kilometre away, you hear the thunder about three seconds later.</span></span></p>
+        <p class="rp" data-p="4"><span class="pn">💡</span><span><span class="ls2Ngan"><b>④</b> <b>Tuấn:</b> Sorry, do you…</span><br><span class="ls2Du"><b>④</b> <b>Tuấn:</b> Sorry, do you mean the flash and the thunder are not connected?</span></span></p>
+        <p class="rp" data-p="5"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑤</b> <b>Lan:</b> No. Lightning produces…</span><br><span class="ls2Du"><b>⑤</b> <b>Lan:</b> No. Lightning produces thunder. We see the flash first because light travels much faster than sound. The sound starts at the same moment, but it needs more time to reach us.</span></span></p>
+        <p class="rp" data-p="6"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑥</b> <b>Tuấn:</b> Here’s another one…</span><br><span class="ls2Du"><b>⑥</b> <b>Tuấn:</b> Here’s another one. On a cold morning, you can see your breath in the air.</span></span></p>
+        <p class="rp" data-p="7"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑦</b> <b>Tuấn:</b> This happens because…</span><br><span class="ls2Du"><b>⑦</b> <b>Tuấn:</b> This happens because the air from your body is warm and wet, so when it meets the cold air, the water in it turns into tiny drops.</span></span></p>
+        <p class="rp" data-p="8"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑧</b> <b>Lan:</b> Could you give…</span><br><span class="ls2Du"><b>⑧</b> <b>Lan:</b> Could you give another example?</span></span></p>
+        <p class="rp" data-p="9"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑨</b> <b>Tuấn:</b> Sure. For example…</span><br><span class="ls2Du"><b>⑨</b> <b>Tuấn:</b> Sure. For example, on a hot day, a glass of iced water gets wet on the outside. The water doesn’t come from inside the glass. It comes from the warm air around it.</span></span></p>
+        <p class="rp" data-p="10"><span class="pn">💡</span><span><span class="ls2Ngan"><b>⑩</b> <b>Lan:</b> Oh, I see…</span><br><span class="ls2Du"><b>⑩</b> <b>Lan:</b> Oh, I see. Thanks, that example really helps.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
@@ -343,7 +345,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="rtext">
         <p class="rp" data-p="1"><span class="pn">💡</span><span><b>① ⚡ Lightning before thunder</b><br>Light: very fast.<br>Sound: about 1 km in 3 seconds.</span></p>
         <p class="rp" data-p="2"><span class="pn">💡</span><span><b>② 🥄 A metal spoon in hot tea gets hot</b><br>Metal carries heat quickly.<br>Wood and plastic carry it slowly.</span></p>
-        <p class="rp" data-p="3"><span class="pn">💡</span><span><b>③ 🧊 Ice floats in water</b><br>Ice is a little less dense<br>than liquid water.</span></p>
+        <p class="rp" data-p="3"><span class="pn">💡</span><span><b>③ 🧊 Ice floats in water</b><br>Ice is a little less dense than liquid water.</span></p>
       </div>
     </div>
     <div class="rws-right">
@@ -354,7 +356,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           <span class="qrule">Read the situation. Choose the best question, <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Đọc tình huống. Nên hỏi câu nào nhất? Chọn A, B hoặc C.</div>
           <div class="qitem" data-qn="8" id="rq8"><div class="qt"><span class="qno">8</span>A classmate says a spoon becomes hot in tea because metal carries heat quickly. You are unsure what <i>carries</i> means here.</div>
-            <div class="qopt" data-q="q8">A · Could you give another example?</div>
+            <div class="qopt" data-q="q8">A · Could you give another example of hot metal?</div>
             <div class="qopt" data-q="q8" data-ok="">B · Do you mean heat moves through the metal quickly?</div>
             <div class="qopt" data-q="q8">C · Do you mean the tea is made of metal?</div>
           </div>
@@ -365,13 +367,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           </div>
           <div class="qitem" data-qn="10" id="rq10" data-loi="2" data-loi-tay="1" data-cum="2:Sorry, do you mean the flash and the thunder are not connected?" data-cum-t="14.73-18.55"><div class="qt"><span class="qno">10</span>After Lan’s explanation, you wonder if the sound and the flash might come from separate events. Which question checks this?</div>
             <div class="qopt" data-q="q10" data-ok="">A · Do you mean the flash and the thunder are not connected?</div>
-            <div class="qopt" data-q="q10">B · Could you give another example?</div>
-            <div class="qopt" data-q="q10">C · Have you ever noticed lightning?</div>
+            <div class="qopt" data-q="q10">B · Could you give another example of light and sound?</div>
+            <div class="qopt" data-q="q10">C · Have you ever noticed lightning before a big storm?</div>
           </div>
           <div class="qitem" data-qn="11" id="rq11" data-loi="1" data-loi-tay="1" data-cum="1:you hear the thunder about three seconds later" data-cum-t="0.0-14.62"><div class="qt"><span class="qno">11</span>Lan’s example is about a storm one kilometre away. You think she means that a gap of three seconds between flash and sound shows the storm is about 1 km away. You want to check.</div>
-            <div class="qopt" data-q="q11">A · Do you mean light needs three seconds to reach us?</div>
+            <div class="qopt" data-q="q11">A · Do you mean the light from the storm needs three seconds to reach us?</div>
             <div class="qopt" data-q="q11" data-ok="">B · Do you mean a three-second gap shows the lightning is about one kilometre away?</div>
-            <div class="qopt" data-q="q11">C · Do you mean sound is faster than light?</div>
+            <div class="qopt" data-q="q11">C · Do you mean sound travels three times faster than light in a storm?</div>
           </div>
         </div>
       </div>
@@ -385,12 +387,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Useful language · 4 questions</div>
   <h2>Complete the frame ✍</h2>
-  <div class="vi">Chọn từ/cụm từ hoàn thành đúng câu (A, B hoặc C). 🔑 chấm điểm.</div>
+  <div class="sub">Which word or phrase completes the sentence? Choose <b>A</b>, <b>B</b> or <b>C</b>.</div>
+  <div class="vi">Chọn từ/cụm từ hoàn thành đúng câu (A, B hoặc C).</div>
   <div class="grid">
-    <div class="crow" data-qn="12"><span class="qno">12</span> Ice floats <b>____</b> it is slightly less dense than water in liquid form.<span class="qopt inline" data-q="k12">A · so</span><span class="qopt inline" data-q="k12" data-ok="">B · because</span><span class="qopt inline" data-q="k12">C · for example</span></div>
-    <div class="crow" data-qn="13"><span class="qno">13</span> Metal carries heat quickly, <b>____</b> a spoon made of metal soon gets hot in tea.<span class="qopt inline" data-q="k13" data-ok="">A · so</span><span class="qopt inline" data-q="k13">B · because</span><span class="qopt inline" data-q="k13">C · Do you mean</span></div>
-    <div class="crow" data-qn="14"><span class="qno">14</span> Light moves far more quickly than sound. <b>____</b> if a storm is about 1 km away, the thunder arrives around three seconds after the flash.<span class="qopt inline" data-q="k14">A · Do you mean</span><span class="qopt inline" data-q="k14" data-ok="">B · For example,</span><span class="qopt inline" data-q="k14">C · This happens because,</span></div>
-    <div class="crow" data-qn="15"><span class="qno">15</span> <b>____</b> one lightning strike produces both the sound and the flash?<span class="qopt inline" data-q="k15">A · For example</span><span class="qopt inline" data-q="k15">B · Because</span><span class="qopt inline" data-q="k15" data-ok="">C · Do you mean</span></div>
+    <div class="crow" data-qn="12"><span class="qno">12</span> Ice floats <b>____</b> it is slightly less dense than water in liquid form.<br><span class="qopt inline" data-q="k12">A · but</span><span class="qopt inline" data-q="k12" data-ok="">B · because</span><span class="qopt inline" data-q="k12">C · for example</span></div>
+    <div class="crow" data-qn="13"><span class="qno">13</span> Metal carries heat quickly, <b>____</b> a spoon made of metal soon gets hot in tea.<br><span class="qopt inline" data-q="k13" data-ok="">A · so</span><span class="qopt inline" data-q="k13">B · but</span><span class="qopt inline" data-q="k13">C · Do you mean</span></div>
+    <div class="crow" data-qn="14"><span class="qno">14</span> Light moves far more quickly than sound. <b>____</b> if a storm is about 1 km away, the thunder arrives around three seconds after the flash.<br><span class="qopt inline" data-q="k14">A · Do you mean</span><span class="qopt inline" data-q="k14" data-ok="">B · For example,</span><span class="qopt inline" data-q="k14">C · This happens because,</span></div>
+    <div class="crow" data-qn="15"><span class="qno">15</span> <b>____</b> one lightning strike produces both the sound and the flash?<br><span class="qopt inline" data-q="k15">A · For example</span><span class="qopt inline" data-q="k15">B · Because</span><span class="qopt inline" data-q="k15" data-ok="">C · Do you mean</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -425,7 +428,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="grid">
     <div class="card"><div class="big">① ⚡ Lightning before thunder</div><div class="sub">Light: very fast.<br>Sound: about 1 km in 3 seconds.</div></div>
     <div class="card"><div class="big">② 🥄 A metal spoon in hot tea gets hot</div><div class="sub">Metal carries heat quickly.<br>Wood and plastic carry it slowly.</div></div>
-    <div class="card"><div class="big">③ 🧊 Ice floats in water</div><div class="sub">Ice is a little less dense<br>than liquid water.</div></div>
+    <div class="card"><div class="big">③ 🧊 Ice floats in water</div><div class="sub">Ice is a little less dense than liquid water.</div></div>
   </div>
   <div class="bigq">⏱ <b>Keywords only</b> · then practise quietly (30–45 seconds).</div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 3/4 · explain</summary><div class="grid">
     <div>1 · frame ✓</div>
@@ -433,15 +436,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div>3 · explain · 3 students</div>
     <div>4 · check</div>
   </div>
-  <div class="kick k-amber"><span class="dot"></span>⚡ Speaking round · 3 students</div>
-  <h2>Explain your card 🗣</h2>
+  <div class="kick k-amber"><span class="dot"></span>🎤 Speaking · your teacher calls 3 students</div>
+  <h2>Explain the card you chose 🗣</h2>
   <div class="sub">Explain your card and give one example. Then answer a classmate’s question.</div>
   <div class="vi">Thầy gọi 3 em. Mỗi em giải thích và cho một ví dụ trong khoảng 45 giây, rồi trả lời một câu hỏi của bạn.</div>
   <div class="grid">
     <div class="card"><div class="big">🔎 Explain</div><div class="sub">This happens because …</div></div>
     <div class="card"><div class="big">💡 Example</div><div class="sub">For example, if …</div></div>
   </div>
-  <div class="bigq">⏱ <b>About 45 seconds</b> · look at your keywords, not a full script.</div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 4/4 · check</summary><div class="grid">
+  <div class="bigq">⏱ <b>About 45 seconds</b> · look at your keywords, not a full script.</div>
+  <div class="sub">👂 <b>While you listen:</b> write one question about the talk. Start with “Do you mean …?”</div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 4/4 · check</summary><div class="grid">
     <div>1 · frame ✓</div>
     <div>2 · prepare ✓</div>
     <div>3 · explain · 3 students ✓</div>
@@ -462,7 +466,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
     <div class="crow dictRow" data-qn="120" data-dt-a="4.15" data-dt-b="7.84"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/b1/b1-c1-ls2-mau.mp3#t=4.15,7.84"></audio></span>This happens because light <input class="gap" data-a="travels" placeholder="1 word"> much faster than sound.</div>
-    <div class="crow dictRow" data-qn="121" data-dt-a="25.91" data-dt-b="30.12"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/b1/b1-c1-ls2-mau.mp3#t=25.91,30.12"></audio></span>The sound starts at the same <input class="gap" data-a="moment" placeholder="1 word">, but it needs more time to reach us.</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="14.73" data-dt-b="18.64"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/b1/b1-c1-ls2-mau.mp3#t=14.73,18.64"></audio></span>Sorry, do you mean the flash and the thunder are not <input class="gap" data-a="connected" placeholder="1 word">?</div>
     <div class="crow dictRow" data-qn="122" data-dt-a="31.39" data-dt-b="34.72"><span class="dictDau"><span class="qno">18</span><audio controls preload="none" src="audio/b1/b1-c1-ls2-mau.mp3#t=31.39,34.72"></audio></span>On a cold morning, you can see your <input class="gap" data-a="breath" placeholder="1 word"> in the air.</div>
     <div class="crow dictRow" data-qn="123" data-dt-a="50.99" data-dt-b="53.62"><span class="dictDau"><span class="qno">19</span><audio controls preload="none" src="audio/b1/b1-c1-ls2-mau.mp3#t=50.99,53.62"></audio></span>The water doesn’t come from inside the <input class="gap" data-a="glass" placeholder="1 word">.</div>
     <div class="crow dictRow" data-qn="124" data-dt-a="53.61" data-dt-b="56.08"><span class="dictDau"><span class="qno">20</span><audio controls preload="none" src="audio/b1/b1-c1-ls2-mau.mp3#t=53.61,56.08"></audio></span>It comes from the <input class="gap" data-a="warm" placeholder="1 word"> air around it.</div>
@@ -475,7 +479,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-green"><span class="dot"></span>🔗 Match · 6 sentences</div>
   <h2>Match cause &amp; effect 🔗</h2>
-<div class="vi">Nối mỗi nửa câu đầu (16–21) với nửa câu cuối hợp nhất (A–G). Có một nửa câu thừa. Chọn chữ cái. 🔑 chấm điểm.</div>
+  <div class="sub">Match each sentence with the best ending, <b>A</b> to <b>G</b>. One ending is extra.</div>
+  <div class="vi">Nối mỗi nửa câu đầu (21–26) với nửa câu cuối hợp nhất (A–G). Có một nửa câu thừa. Chọn chữ cái.</div>
   <div class="card"><div class="sub">
     <b>A.</b> light moves far more quickly than sound.<br>
     <b>B.</b> the thunder from lightning 1 km away arrives about three seconds after the flash.<br>
@@ -497,8 +502,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Bài tập về nhà 📚</h2>
-<div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎤 Thu bài nói về nhà (45 giây)</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnNut">📒 Ghi vào vở: khung câu + kỹ năng (chép tay)</div></div>
-  <div class="sub">💬 <b>Exit ticket (chat):</b> one thing you will do <i>before</i> your next class. 👋 Next: <span class="glow">LS3 · The physics of speed</span></div>
+<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎤 Thu bài nói về nhà (45 giây)</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎧 Làm Dictation (5 câu)</div><details class="tuChon"><summary>Tự chọn · Optional (1)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: khung câu + kỹ năng</div></details></div>
+  <div class="sub">👋 Next: <span class="glow">LS3 · The physics of speed</span></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -512,7 +517,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'B1LSC1L2', PRE = 'B1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {"k12": {"cau": "Ice floats ____ it is slightly less dense than water in liquid form.", "dung": "B · because", "nhieu": "A · so", "bang_chung": "", "buoc": ["Vế sau «it is slightly less dense than water» là <b>lý do</b> làm đá nổi.", "Nối kết quả với nguyên nhân phía sau bằng <b>because</b> (vì) → chọn B."], "vi_sao_sai": "<b>so</b> (nên) đảo ngược quan hệ: thành «đá nổi nên nó nhẹ hơn nước» — sai logic. <b>for example</b> không nối hai vế nhân quả."}, "k13": {"cau": "Metal carries heat quickly, ____ a spoon made of metal soon gets hot in tea.", "dung": "A · so", "nhieu": "B · because", "bang_chung": "", "buoc": ["Vế đầu (kim loại dẫn nhiệt nhanh) là nguyên nhân; vế sau (thìa nóng nhanh) là <b>kết quả</b>.", "Nối nguyên nhân → kết quả bằng <b>so</b> (nên) → chọn A."], "vi_sao_sai": "<b>because</b> sẽ biến «thìa nóng» thành lý do khiến kim loại dẫn nhiệt — đảo nhân quả. «Do you mean» là câu hỏi, không nối hai vế."}, "k14": {"cau": "Light moves far more quickly than sound. ____ if a storm is about 1 km away, the thunder arrives around three seconds after the flash.", "dung": "B · For example,", "nhieu": "C · This happens because,", "bang_chung": "", "buoc": ["Câu trước nêu ý chung; câu này đưa một trường hợp cụ thể có số liệu (cơn bão cách 1 km, 3 giây).", "Mở một trường hợp cụ thể bằng <b>For example,</b> → chọn B."], "vi_sao_sai": "C sai logic: phần sau không phải lý do của câu trước mà là minh hoạ. A «Do you mean» tạo câu hỏi, nhưng câu kết bằng dấu chấm."}, "k15": {"cau": "____ one lightning strike produces both the sound and the flash?", "dung": "C · Do you mean", "nhieu": "B · Because", "bang_chung": "", "buoc": ["Câu kết thúc bằng <b>dấu hỏi</b> — người nói đang kiểm lại ý mình hiểu.", "Câu hỏi làm rõ mở bằng <b>Do you mean…?</b> → chọn C."], "vi_sao_sai": "«Because» và «For example» mở câu kể, không tạo thành câu hỏi; câu này lại kết bằng dấu hỏi."}, "q1": {"cau": "Line ② · Lan: “This happens because…”", "dung": "A · Explanation", "nhieu": "B · Example", "bang_chung": "This happens because light travels much faster than sound.", "buoc": ["Dòng ② mở bằng <b>This happens because…</b> (chuyện này xảy ra vì…).", "Lan nói LÝ DO: ánh sáng đi nhanh hơn âm thanh nhiều → đây là lời giải thích → chọn A."], "vi_sao_sai": "Ví dụ (B) phải là một trường hợp cụ thể, thường mở bằng <b>For example</b>. Dòng này chỉ nêu nguyên nhân chung, chưa có trường hợp cụ thể nào."}, "q2": {"cau": "Line ③ · Lan: “For example, if…”", "dung": "B · Example", "nhieu": "A · Explanation", "bang_chung": "For example, if lightning strikes about one kilometre away, you hear the thunder about three seconds later.", "buoc": ["Dòng ③ mở bằng <b>For example, if…</b> (ví dụ, nếu…).", "Lan đưa một trường hợp cụ thể: sét cách khoảng 1 km thì khoảng 3 giây sau mới nghe sấm → chọn B."], "vi_sao_sai": "Lời giải thích (A) đã nằm ở dòng ② trước đó. Dòng ③ không nêu lý do mới mà minh hoạ bằng con số cụ thể."}, "q3": {"cau": "Line ④ · Tuấn: “Sorry, do you mean…”", "dung": "C · Clarifying question", "nhieu": "A · Explanation", "bang_chung": "Sorry, do you mean the flash and the thunder are not connected?", "buoc": ["Tuấn mở bằng <b>Sorry, do you mean…?</b> (xin lỗi, ý bạn là…?) và kết bằng dấu hỏi.", "Tuấn kiểm lại xem mình hiểu đúng ý Lan chưa → câu hỏi làm rõ → chọn C."], "vi_sao_sai": "Tuấn không giải thích (A) hay đưa ví dụ (B) gì cả — cậu đang HỎI để chắc mình hiểu đúng."}, "q4": {"cau": "Line ⑤ · Lan’s reply: “No. Lightning produces…”", "dung": "A · Explanation", "nhieu": "B · Example", "bang_chung": "No. Lightning produces thunder. We see the flash first because light travels much faster than sound.", "buoc": ["Lan trả lời Tuấn: «Lightning produces thunder» (sét tạo ra sấm) rồi nói tiếp «because…».", "Cô nêu lại nguyên nhân chung, không có trường hợp cụ thể, không phải câu hỏi → chọn A."], "vi_sao_sai": "Dòng này không có con số hay tình huống cụ thể nào như một ví dụ (B); nó chỉ giải thích lại vì sao thấy chớp trước khi nghe sấm."}, "q5": {"cau": "Line ⑦ · Tuấn: “This happens because…”", "dung": "A · Explanation", "nhieu": "B · Example", "bang_chung": "This happens because the air from your body is warm and wet", "buoc": ["Dòng ⑦ lại mở bằng <b>This happens because…</b>.", "Tuấn nêu LÝ DO thấy hơi thở trong buổi sáng lạnh: hơi từ người ấm và ẩm, gặp khí lạnh thì thành giọt nhỏ → chọn A."], "vi_sao_sai": "Buổi sáng lạnh là hiện tượng đã nêu ở dòng ⑥. Dòng ⑦ không thêm trường hợp mới mà giải thích hiện tượng ấy, nên không phải ví dụ (B)."}, "q6": {"cau": "Line ⑧ · Lan: “Could you give…”", "dung": "C · Clarifying question", "nhieu": "B · Example", "bang_chung": "Could you give another example?", "buoc": ["Lan nói <b>Could you give another example?</b> (bạn cho thêm một ví dụ được không?).", "Đây là câu hỏi người nghe dùng để hiểu rõ hơn → câu hỏi làm rõ → chọn C."], "vi_sao_sai": "Câu có chữ <b>example</b> nên dễ chọn B, nhưng Lan đang XIN ví dụ chứ không đưa ra ví dụ."}, "q7": {"cau": "Line ⑨ · Tuấn: “Sure. For example…” — classify only the cold-glass example", "dung": "B · Example", "nhieu": "A · Explanation", "bang_chung": "Sure. For example, on a hot day, a glass of iced water gets wet on the outside.", "buoc": ["Tuấn mở bằng <b>For example</b> và kể một tình huống cụ thể: ngày nóng, cốc nước đá bị ướt mặt ngoài.", "Đề chỉ xét phần cốc lạnh bị ướt — một trường hợp cụ thể → chọn B."], "vi_sao_sai": "Phần sau («The water doesn't come from inside the glass…») có ý giải thích, nhưng đề dặn chỉ xét ví dụ cốc lạnh, nên không chọn A."}, "q8": {"cau": "A classmate says a spoon becomes hot in tea because metal carries heat quickly. You are unsure what carries means here.", "dung": "B · Do you mean heat moves through the metal quickly?", "nhieu": "A · Could you give another example?", "bang_chung": "", "buoc": ["Tình huống: em <b>chưa hiểu nghĩa</b> chữ «carries» → cần kiểm nghĩa bằng <b>Do you mean…?</b>", "B nói lại ý bằng lời của em: nhiệt đi qua kim loại nhanh → chọn B."], "vi_sao_sai": "A chỉ xin thêm ví dụ, không giúp em kiểm nghĩa chữ «carries». C có «Do you mean» nhưng nội dung vô lý: trà không làm bằng kim loại."}, "q9": {"cau": "A classmate explains card ③: ice floats because it is slightly less dense than water in liquid form. You understand the idea, but you want to hear one more case.", "dung": "C · Could you give another example?", "nhieu": "A · Do you mean ice is heavier than water?", "bang_chung": "", "buoc": ["Tình huống: em <b>đã hiểu</b> rồi, chỉ muốn nghe <b>thêm một trường hợp</b>.", "Muốn thêm ví dụ thì hỏi <b>Could you give another example?</b> → chọn C."], "vi_sao_sai": "A và B kiểm một ý mà em không hề nghi, lại hiểu sai thẻ ③: đá nhẹ hơn nước so với kích thước (đá nổi trên nước, không phải nước nổi trên đá)."}, "q10": {"cau": "After Lan’s explanation, you wonder if the sound and the flash might come from separate events. Which question checks this?", "dung": "A · Do you mean the flash and the thunder are not connected?", "nhieu": "B · Could you give another example?", "bang_chung": "Sorry, do you mean the flash and the thunder are not connected?", "buoc": ["Điều em nghi: tiếng sấm và tia chớp có phải từ hai chuyện khác nhau không.", "A kiểm đúng điều đó — cũng chính là câu Tuấn hỏi Lan → chọn A."], "vi_sao_sai": "B xin thêm ví dụ, không kiểm điều em đang nghi. C («Have you ever noticed…?») là câu mở chuyện, không phải câu hỏi làm rõ."}, "q11": {"cau": "Lan’s example is about a storm one kilometre away. You think she means that a gap of three seconds between flash and sound shows the storm is about 1 km away. You want to check.", "dung": "B · Do you mean a three-second gap shows the lightning is about one kilometre away?", "nhieu": "A · Do you mean light needs three seconds to reach us?", "bang_chung": "if lightning strikes about one kilometre away, you hear the thunder about three seconds later", "buoc": ["Em muốn kiểm ý: <b>khoảng thời gian ba giây</b> giữa lúc thấy chớp và lúc nghe sấm cho biết sét cách khoảng <b>1 km</b>.", "B nói lại đúng ý ấy bằng «Do you mean…?» → chọn B."], "vi_sao_sai": "A sai: 3 giây là thời gian <b>tiếng sấm</b> đi, ánh sáng tới gần như ngay lập tức (thẻ ①: very fast). C trái lời Lan: ánh sáng nhanh hơn âm thanh nhiều."}, "c16": {"cau": "We see lightning before we hear thunder because … ____", "dung": "A", "nhieu": "B", "bang_chung": "", "buoc": ["Sau <b>because</b> cần một NGUYÊN NHÂN.", "Vì sao thấy chớp trước khi nghe sấm? Vì ánh sáng đi nhanh hơn âm thanh nhiều → điền <b>A</b>."], "vi_sao_sai": "B nói về chuyện sấm tới sau 3 giây — đó là KẾT QUẢ (đi sau «so»), không trả lời câu hỏi «vì sao»."}, "c17": {"cau": "A spoon made of metal becomes hot in tea because … ____", "dung": "E", "nhieu": "F", "bang_chung": "", "buoc": ["Sau <b>because</b> cần NGUYÊN NHÂN khiến thìa kim loại nóng.", "Kim loại dẫn nhiệt nhanh (thẻ ②) → điền <b>E</b>."], "vi_sao_sai": "F nói thìa gỗ hoặc nhựa nóng chậm hơn thìa kim loại. Ý đó không giải thích trực tiếp vì sao thìa kim loại nóng trong trà."}, "c18": {"cau": "Ice floats in water because … ____", "dung": "C", "nhieu": "G", "bang_chung": "", "buoc": ["Sau <b>because</b> cần nguyên nhân khiến đá nổi.", "Thẻ ③: đá nhẹ hơn nước lỏng một chút so với kích thước → điền <b>C</b>."], "vi_sao_sai": "G là nửa câu thừa: nói về cái thìa bị nước đẩy lên — không có trong đoạn mẫu hay thẻ nào, và câu đang nói về đá."}, "c19": {"cau": "Sound travels about one kilometre in three seconds, so … ____", "dung": "B", "nhieu": "A", "bang_chung": "", "buoc": ["Sau <b>so</b> cần một KẾT QUẢ.", "Âm thanh đi khoảng 1 km mất 3 giây → nên sấm từ chỗ sét cách 1 km tới sau chớp khoảng 3 giây → điền <b>B</b>."], "vi_sao_sai": "A nêu một nguyên nhân về tốc độ ánh sáng, không nêu kết quả của việc âm thanh đi khoảng 1 km trong ba giây."}, "c20": {"cau": "Wood and plastic carry heat slowly, so … ____", "dung": "F", "nhieu": "E", "bang_chung": "", "buoc": ["Sau <b>so</b> cần KẾT QUẢ của việc gỗ và nhựa dẫn nhiệt chậm.", "Kết quả: thìa gỗ hay nhựa nóng chậm hơn thìa kim loại → điền <b>F</b>."], "vi_sao_sai": "E (kim loại dẫn nhiệt nhanh) là nguyên nhân, lại nói về kim loại chứ không phải gỗ hay nhựa."}, "c21": {"cau": "Tuấn was unsure if the sound and the flash had the same cause, so … ____", "dung": "D", "nhieu": "A", "bang_chung": "", "buoc": ["Tuấn chưa chắc tiếng và chớp có cùng nguyên nhân không, <b>so</b> → việc cậu làm tiếp theo.", "Cậu đặt câu hỏi để kiểm ý Lan («do you mean…?») → điền <b>D</b>."], "vi_sao_sai": "A là kiến thức về ánh sáng, không phải việc Tuấn làm khi chưa chắc. Sau «so» ở đây cần hành động của Tuấn."}};
+  var LG = {"k12": {"buoc": ["Vế sau «it is slightly less dense than water» là <b>lý do</b> làm đá nổi.", "Nối kết quả với nguyên nhân phía sau bằng <b>because</b> (vì) → chọn B."], "vi_sao_sai": "<b>but</b> (nhưng) nối hai ý trái nhau; nhẹ hơn nước không trái với việc nổi, nó là lý do. <b>for example</b> không nối hai vế nhân quả."}, "k13": {"buoc": ["Vế đầu (kim loại dẫn nhiệt nhanh) là nguyên nhân; vế sau (thìa nóng nhanh) là <b>kết quả</b>.", "Nối nguyên nhân → kết quả bằng <b>so</b> (nên) → chọn A."], "vi_sao_sai": "<b>but</b> (nhưng) nối hai ý trái nhau; thìa nóng nhanh không trái với việc kim loại dẫn nhiệt nhanh, nó là kết quả. «Do you mean» là câu hỏi, không nối hai vế."}, "k14": {"buoc": ["Câu trước nêu ý chung; câu này đưa một trường hợp cụ thể có số liệu (cơn bão cách 1 km, 3 giây).", "Mở một trường hợp cụ thể bằng <b>For example,</b> → chọn B."], "vi_sao_sai": "C sai logic: phần sau không phải lý do của câu trước mà là minh hoạ. A «Do you mean» tạo câu hỏi, nhưng câu kết bằng dấu chấm."}, "k15": {"buoc": ["Câu kết thúc bằng <b>dấu hỏi</b> — người nói đang kiểm lại ý mình hiểu.", "Câu hỏi làm rõ mở bằng <b>Do you mean…?</b> → chọn C."], "vi_sao_sai": "«Because» và «For example» mở câu kể, không tạo thành câu hỏi; câu này lại kết bằng dấu hỏi."}, "q1": {"buoc": ["Dòng ② mở bằng <b>This happens because…</b> (chuyện này xảy ra vì…).", "Lan nói LÝ DO: ánh sáng đi nhanh hơn âm thanh nhiều → đây là lời giải thích → chọn A."], "vi_sao_sai": "Ví dụ (B) phải là một trường hợp cụ thể, thường mở bằng <b>For example</b>. Dòng này chỉ nêu nguyên nhân chung, chưa có trường hợp cụ thể nào."}, "q2": {"buoc": ["Dòng ③ mở bằng <b>For example, if…</b> (ví dụ, nếu…).", "Lan đưa một trường hợp cụ thể: sét cách khoảng 1 km thì khoảng 3 giây sau mới nghe sấm → chọn B."], "vi_sao_sai": "Lời giải thích (A) đã nằm ở dòng ② trước đó. Dòng ③ không nêu lý do mới mà minh hoạ bằng con số cụ thể."}, "q3": {"buoc": ["Tuấn mở bằng <b>Sorry, do you mean…?</b> (xin lỗi, ý bạn là…?) và kết bằng dấu hỏi.", "Tuấn kiểm lại xem mình hiểu đúng ý Lan chưa → câu hỏi làm rõ → chọn C."], "vi_sao_sai": "Tuấn không giải thích (A) hay đưa ví dụ (B) gì cả — cậu đang HỎI để chắc mình hiểu đúng."}, "q4": {"buoc": ["Lan trả lời Tuấn: «Lightning produces thunder» (sét tạo ra sấm) rồi nói tiếp «because…».", "Cô nêu lại nguyên nhân chung, không có trường hợp cụ thể, không phải câu hỏi → chọn A."], "vi_sao_sai": "Dòng này không có con số hay tình huống cụ thể nào như một ví dụ (B); nó chỉ giải thích lại vì sao thấy chớp trước khi nghe sấm."}, "q5": {"buoc": ["Dòng ⑦ lại mở bằng <b>This happens because…</b>.", "Tuấn nêu LÝ DO thấy hơi thở trong buổi sáng lạnh: hơi từ người ấm và ẩm, gặp khí lạnh thì thành giọt nhỏ → chọn A."], "vi_sao_sai": "Buổi sáng lạnh là hiện tượng đã nêu ở dòng ⑥. Dòng ⑦ không thêm trường hợp mới mà giải thích hiện tượng ấy, nên không phải ví dụ (B)."}, "q6": {"buoc": ["Lan nói <b>Could you give another example?</b> (bạn cho thêm một ví dụ được không?).", "Đây là câu hỏi người nghe dùng để hiểu rõ hơn → câu hỏi làm rõ → chọn C."], "vi_sao_sai": "Câu có chữ <b>example</b> nên dễ chọn B, nhưng Lan đang XIN ví dụ chứ không đưa ra ví dụ."}, "q7": {"buoc": ["Tuấn mở bằng <b>For example</b> và kể một tình huống cụ thể: ngày nóng, cốc nước đá bị ướt mặt ngoài.", "Đề chỉ xét phần cốc lạnh bị ướt — một trường hợp cụ thể → chọn B."], "vi_sao_sai": "Phần sau («The water doesn't come from inside the glass…») có ý giải thích, nhưng đề dặn chỉ xét ví dụ cốc lạnh, nên không chọn A."}, "q8": {"buoc": ["Tình huống: em <b>chưa hiểu nghĩa</b> chữ «carries» → cần kiểm nghĩa bằng <b>Do you mean…?</b>", "B nói lại ý bằng lời của em: nhiệt đi qua kim loại nhanh → chọn B."], "vi_sao_sai": "A chỉ xin thêm ví dụ, không giúp em kiểm nghĩa chữ «carries». C có «Do you mean» nhưng nội dung vô lý: trà không làm bằng kim loại."}, "q9": {"buoc": ["Tình huống: em <b>đã hiểu</b> rồi, chỉ muốn nghe <b>thêm một trường hợp</b>.", "Muốn thêm ví dụ thì hỏi <b>Could you give another example?</b> → chọn C."], "vi_sao_sai": "A và B kiểm một ý mà em không hề nghi, lại hiểu sai thẻ ③: đá nhẹ hơn nước so với kích thước (đá nổi trên nước, không phải nước nổi trên đá)."}, "q10": {"buoc": ["Điều em nghi: tiếng sấm và tia chớp có phải từ hai chuyện khác nhau không.", "A kiểm đúng điều đó — cũng chính là câu Tuấn hỏi Lan → chọn A."], "vi_sao_sai": "B xin thêm ví dụ, không kiểm điều em đang nghi. C («Have you ever noticed…?») là câu mở chuyện, không phải câu hỏi làm rõ."}, "q11": {"buoc": ["Em muốn kiểm ý: <b>khoảng thời gian ba giây</b> giữa lúc thấy chớp và lúc nghe sấm cho biết sét cách khoảng <b>1 km</b>.", "B nói lại đúng ý ấy bằng «Do you mean…?» → chọn B."], "vi_sao_sai": "A sai: 3 giây là thời gian <b>tiếng sấm</b> đi, còn ánh sáng tới gần như ngay lập tức (thẻ ①: very fast). C trái lời Lan: ánh sáng mới là thứ nhanh hơn, và nhanh hơn rất nhiều."}, "#17.21": {"buoc": ["Sau <b>because</b> cần một NGUYÊN NHÂN.", "Vì sao thấy chớp trước khi nghe sấm? Vì ánh sáng đi nhanh hơn âm thanh nhiều → điền <b>A</b>."], "vi_sao_sai": "B nói về chuyện sấm tới sau 3 giây — đó là KẾT QUẢ (đi sau «so»), không trả lời câu hỏi «vì sao»."}, "#17.22": {"buoc": ["Sau <b>because</b> cần NGUYÊN NHÂN khiến thìa kim loại nóng.", "Kim loại dẫn nhiệt nhanh (thẻ ②) → điền <b>E</b>."], "vi_sao_sai": "F so thìa gỗ, thìa nhựa với thìa kim loại. Câu hỏi là <b>vì sao</b> thìa kim loại nóng: vì nó dẫn nhiệt nhanh."}, "#17.23": {"buoc": ["Sau <b>because</b> cần nguyên nhân khiến đá nổi.", "Thẻ ③: đá nhẹ hơn nước lỏng một chút so với kích thước → điền <b>C</b>."], "vi_sao_sai": "G là nửa câu thừa: nói về cái thìa bị nước đẩy lên — không có trong đoạn mẫu hay thẻ nào, và câu đang nói về đá."}, "#17.24": {"buoc": ["Sau <b>so</b> cần một KẾT QUẢ.", "Âm thanh đi khoảng 1 km mất 3 giây → nên sấm từ chỗ sét cách 1 km tới sau chớp khoảng 3 giây → điền <b>B</b>."], "vi_sao_sai": "A nêu một nguyên nhân về tốc độ ánh sáng, không nêu kết quả của việc âm thanh đi khoảng 1 km trong ba giây."}, "#17.25": {"buoc": ["Sau <b>so</b> cần KẾT QUẢ của việc gỗ và nhựa dẫn nhiệt chậm.", "Kết quả: thìa gỗ hay nhựa nóng chậm hơn thìa kim loại → điền <b>F</b>."], "vi_sao_sai": "E (kim loại dẫn nhiệt nhanh) là nguyên nhân, lại nói về kim loại chứ không phải gỗ hay nhựa."}, "#17.26": {"buoc": ["Tuấn chưa chắc tiếng và chớp có cùng nguyên nhân không, <b>so</b> → việc cậu làm tiếp theo.", "Cậu đặt câu hỏi để kiểm ý Lan («do you mean…?») → điền <b>D</b>."], "vi_sao_sai": "A là kiến thức về ánh sáng, không phải việc Tuấn làm khi chưa chắc. Sau «so» ở đây cần hành động của Tuấn."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -665,9 +670,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -676,6 +681,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -698,17 +704,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

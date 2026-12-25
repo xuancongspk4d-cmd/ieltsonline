@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C7L3 · A Pilot’s Life · làm bài</title>
+<title>A1 RW Ch7 L3 · A Pilot’s Life · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,18 +217,40 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC7L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C7L3 · A Pilot’s Life</h1>
+<h1>A1 RW Ch7 L3 · A Pilot’s Life</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="8" data-p="1">
-<div class="phead"><span class="pso">Phần 1/7</span> · 📖 Read · Paragraphs 1–2 · câu 1–4</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Skill check · the good and the bad · câu 1–4</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · but, also, so</summary><div class="kick"><span class="dot"></span>Reading skill</div>
+  <h2>After <span class="glow">but</span>, the story turns ↩️</h2>
+  <div class="vi">but báo hai ý trái nhau: gặp but thì đọc kỹ phần ĐỨNG SAU rồi xem ý ấy tốt hay chưa tốt. also = thêm một ý · so = kết quả.</div>
+  <div class="card"><div class="sub">This hotel is beautiful and cheap, <b>but</b> the rooms are very small. <b>Also,</b> the beds are old. <b>So</b> we want a different hotel.</div></div>
+  <div class="grid"><div class="card"><div class="big">👍 good</div><div class="sub">beautiful · cheap</div></div> <div class="card"><div class="big">👎 after <b>but</b>, <b>also</b></div><div class="sub">small rooms · old beds</div></div> <div class="card"><div class="big">➡️ after <b>so</b> = result</div><div class="sub">a different hotel</div></div></div>
+  <div class="sub">↔️ The rooms are small, <b>but</b> they are clean. (👎 → 👍)</div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · the good and the bad</div>
+  <h2>Two sides, one more, or the result? ⏱ 3 minutes</h2>
+  <div class="vi">Câu 1: tìm chữ but, đọc kỹ phần đứng sau. Câu 2–4: đổi hướng = but · thêm một ý = also · kết quả = so.</div>
+  <div class="qitem" data-qn="70"><div class="qt"><span class="qno">1</span><span>My aunt is a nurse. She loves her job, but she often works at night. She is always tired on Sundays.</span><br><b>What is the bad side of her job?</b></div><div class="qopt" data-q="bt70">A · She doesn’t like it.</div><div class="qopt" data-q="bt70">B · She works on Sundays.</div><div class="qopt" data-q="bt70" data-ok="">C · She often works at night.</div></div>
+  <div class="sub"><b>Choose the best word.</b> Three sentences about a school bus.</div>
+  <div class="grid">
+    <div class="crow" data-qn="75"><span class="qno">2</span>The bus is old, <span class="qopt inline" data-q="bt75" data-ok="">but</span><span class="qopt inline" data-q="bt75">also</span><span class="qopt inline" data-q="bt75">so</span> it is very clean.</div>
+    <div class="crow" data-qn="76"><span class="qno">3</span>I like two things about the bus. It is clean. <span class="qopt inline" data-q="bt76">But</span><span class="qopt inline" data-q="bt76">So</span><span class="qopt inline" data-q="bt76" data-ok="">Also,</span> it is always on time.</div>
+    <div class="crow" data-qn="77"><span class="qno">4</span>The bus is clean and always on time. <span class="qopt inline" data-q="bt77">But</span><span class="qopt inline" data-q="bt77" data-ok="">So</span><span class="qopt inline" data-q="bt77">Because</span> I take it every day.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read 1 · paragraphs 1–2 · câu 5–7</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-amber"><span class="dot"></span>🔮 Predict before you read</div>
-  <h2>“Tim's Travel Blog, Post #24”</h2>
-  <div class="sub">Tick ☐ the ideas you think the text will talk about.</div>
+  <h2>Tim writes a travel blog ✈️</h2>
+  <div class="sub">Today he writes about pilots. What will he talk about? Choose two or three ideas.</div>
   <div class="grid">
     <div class="crow chk">how pilots train for the job</div>
     <div class="crow chk">what pilots do during a flight</div>
@@ -236,97 +259,68 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="crow chk">the price of a plane ticket</div>
     <div class="crow chk">how many hours pilots work</div>
   </div>
-  <div><details><summary>💡 Show ideas</summary><div>✅ The text talks about <b>1 · 2 · 4 · 6</b> — not about cooking or ticket prices.</div></details></div>
-  <div class="sub">💡 Vote first — we come back to this slide <b>after reading</b> to check.</div>
-  <div class="vi">Cả lớp bầu trước; đọc xong quay lại slide này xem đoán đúng mấy ý.</div>
-  <div class="pill amber">🔗 Closer to home · your own week — which day is the <b>busiest</b>? What time do you go to bed on that day?</div>
-  <div class="vi">Tuần của em — ngày nào bận nhất? Ngày đó em ngủ lúc mấy giờ?</div></details>
+  <div class="sub">💡 Keep your ideas. We will check them after reading!</div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Tim's Travel Blog, Post #24</div>
       <div class="rtext">
-        <div class="rbanner"><div>Pilots in an airplane’s cockpit</div></div>
-<p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">I live in New York, and when I have free time, I love to travel.</span> <span class="rs">I've traveled all over Europe, East Asia, and the Middle East.</span> <span class="rs">The flight from New York to Rome is 7+ hours.</span> <span class="rs">The flight from New York to Shanghai is 15 hours!</span> <span class="rs">That's a really long flight, and it's hard to do.</span> <span class="rs">I had <b>jet lag</b> for almost a week.</span> <span class="rs">But when I fly, I usually just get on the plane, watch a movie, and then <b>fall asleep</b>.</span> <span class="rs">How do the pilots do it? Is it <b>tiring</b>? Do they get jet lag, too?</span></span></p>
-<p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs"><b>The Job.</b></span> <span class="rs">Because I spend a lot of time in airports, I meet a lot of pilots.</span> <span class="rs">The most interesting people are <b>long-haul</b> pilots: pilots who fly very long distances (6+ hours!).</span> <span class="rs">They need a lot of <b>training</b>.</span> <span class="rs">First, they go to flight school for 1.5 to 2 years.</span> <span class="rs">After that, they spend a few years working as a first officer.</span> <span class="rs">Then, to become a long-haul pilot, they need to fly for 5,000+ hours.</span> <span class="rs">In total, that takes at least six years.</span> <span class="rs">Long-haul pilots cannot fly more than 100 hours per month, and they normally fly much less.</span></span></p>
-<p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs"><b>The Flight Routine.</b></span> <span class="rs">Long-haul pilots always get to the airport early and <b>immediately</b> go through security, just like you and me.</span> <span class="rs">But while you shop or have something to eat, pilots meet with their <b>crew</b> — the other pilots and the flight attendants.</span> <span class="rs">Then it's time for <b>departure</b>.</span> <span class="rs">This is the really busy part of the flight.</span> <span class="rs">But after <b>takeoff</b>, the work is easier: the pilots put on the autopilot and check that everything is safe.</span> <span class="rs">Finally, it's time to <b>land</b> the plane.</span> <span class="rs">Planning and doing the landing usually takes an hour.</span> <span class="rs">After they land, they go home or to a hotel.</span></span></p>
-<p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs"><b>The Good and the Bad.</b></span> <span class="rs">There are definitely a lot of good things about becoming a long-haul pilot: the <b>pay</b> is good, and you can travel all around the world.</span> <span class="rs">But there's the jet lag.</span> <span class="rs">Some pilots have good routines for jet lag: they exercise immediately after they land and then take a short nap.</span> <span class="rs">These pilots may not have much jet lag, but others feel the pain of always traveling.</span> <span class="rs">Also, pilots with families spend a lot of time away from home.</span> <span class="rs">So, for me, I think I'll keep my job as a writer.</span></span></p>
+<p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">I live in New York, and when I have free time, I love to travel.</span> <span class="rs">I've traveled all over Europe, East Asia, and the Middle East.</span> <span class="rs">The flight from New York to Rome is 7+ hours.</span> <span class="rs">The flight from New York to Shanghai is 15 hours!</span> <span class="rs">That's a really long flight, and it's hard to do.</span> <span class="rs">I had <b class="rw" data-nghia="feeling tired after a long flight to a country far away">jet lag</b> for almost a week.</span> <span class="rs">But when I fly, I usually just get on the plane, watch a movie, and then <b>fall asleep</b>.</span> <span class="rs">How do the pilots do it? Is it <b>tiring</b>? Do they get jet lag, too?</span></span></p>
+<p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs"><b>The Job.</b></span> <span class="rs">Because I spend a lot of time in airports, I meet a lot of pilots.</span> <span class="rs">The most interesting people are <b>long-haul</b> pilots: pilots who fly very long distances (6+ hours!).</span> <span class="rs">They need a lot of <b>training</b>.</span> <span class="rs">First, they go to flight school for 1.5 to 2 years.</span> <span class="rs">After that, they spend a few years working as a <b class="rw" data-nghia="the second pilot on a plane">first officer</b>.</span> <span class="rs">Then, to become a long-haul pilot, they need to fly for 5,000+ hours.</span> <span class="rs">In total, that takes at least six years.</span> <span class="rs">Long-haul pilots cannot fly more than 100 hours per month, and they normally fly much less.</span></span></p>
       </div>    </div>
     <div class="rws-right">
-      <div class="rhead">Questions 1–4</div>
+      <div class="rhead">Questions 5–7</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 1–2 · Choose the correct letter, A, B or C</div>
-          <div class="qitem" data-qn="41"><div class="qt"><span class="qno">1</span>How long is the flight from New York to Shanghai?</div><div class="qopt" data-q="p41">A · 5 hours</div><div class="qopt" data-q="p41" data-ok="">B · 15 hours</div><div class="qopt" data-q="p41">C · 7 hours</div></div>
-          <div class="qitem" data-qn="42"><div class="qt"><span class="qno">2</span>What does Tim usually do on a plane?</div><div class="qopt" data-q="p42">A · He works on his blog.</div><div class="qopt" data-q="p42" data-ok="">B · He watches a movie and then sleeps.</div><div class="qopt" data-q="p42">C · He talks to the pilots.</div></div>
+          <div class="qhead">Question 5 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b> from the text</span>
+          <div class="qvi-vi">👉 Chép đúng MỘT từ trong bài.</div>
+          <div class="qitem" data-qn="3"><div class="qline"><span class="qno">5</span>Pilots study for 1.5 to 2 years at a flight <input class="gap" data-a="school" placeholder="ONE WORD">.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Questions 3–4 · Write ONE WORD from the text</div>
-          <span class="qrule">Write only <b>ONE WORD</b> for each gap</span>
-          <div class="qitem" data-qn="3"><div class="qline"><span class="qno">3</span>First, long-haul pilots go to flight <input class="gap" data-a="school" placeholder="ONE WORD">.</div></div>
-          <div class="qitem" data-qn="44"><div class="qline"><span class="qno">4</span>Next, they work for a few years as a first <input class="gap" data-a="officer" placeholder="ONE WORD">.</div></div>
+          <div class="qhead">Questions 6–7 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">6</span>Tim had jet lag for only one day.</div><div class="tfwrap"><div class="qopt" data-q="tf50">True</div><div class="qopt" data-q="tf50" data-ok="">False</div></div><span class="fix">✓ He had jet lag for <b>almost a week</b>.</span></div></div>
+          <div class="qitem" data-qn="52"><div class="tfrow tfcheck" data-qn="52"><div class="qt"><span class="qno">7</span>Long-haul pilots usually fly less than 100 hours a month.</div><div class="tfwrap"><div class="qopt" data-q="tf52" data-ok="">True</div><div class="qopt" data-q="tf52">False</div></div><span class="fix"></span></div></div>
         </div>
       </div>
     </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="9" data-p="2">
-<div class="phead"><span class="pso">Phần 2/7</span> · 📖 Read · Paragraphs 3–4 · câu 5–8</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Tim's Travel Blog, Post #24</div>
-      <div class="rtext">
-<p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">I live in New York, and when I have free time, I love to travel.</span> <span class="rs">I've traveled all over Europe, East Asia, and the Middle East.</span> <span class="rs">The flight from New York to Rome is 7+ hours.</span> <span class="rs">The flight from New York to Shanghai is 15 hours!</span> <span class="rs">That's a really long flight, and it's hard to do.</span> <span class="rs">I had <b>jet lag</b> for almost a week.</span> <span class="rs">But when I fly, I usually just get on the plane, watch a movie, and then <b>fall asleep</b>.</span> <span class="rs">How do the pilots do it? Is it <b>tiring</b>? Do they get jet lag, too?</span></span></p>
-<p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs"><b>The Job.</b></span> <span class="rs">Because I spend a lot of time in airports, I meet a lot of pilots.</span> <span class="rs">The most interesting people are <b>long-haul</b> pilots: pilots who fly very long distances (6+ hours!).</span> <span class="rs">They need a lot of <b>training</b>.</span> <span class="rs">First, they go to flight school for 1.5 to 2 years.</span> <span class="rs">After that, they spend a few years working as a first officer.</span> <span class="rs">Then, to become a long-haul pilot, they need to fly for 5,000+ hours.</span> <span class="rs">In total, that takes at least six years.</span> <span class="rs">Long-haul pilots cannot fly more than 100 hours per month, and they normally fly much less.</span></span></p>
-<p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs"><b>The Flight Routine.</b></span> <span class="rs">Long-haul pilots always get to the airport early and <b>immediately</b> go through security, just like you and me.</span> <span class="rs">But while you shop or have something to eat, pilots meet with their <b>crew</b> — the other pilots and the flight attendants.</span> <span class="rs">Then it's time for <b>departure</b>.</span> <span class="rs">This is the really busy part of the flight.</span> <span class="rs">But after <b>takeoff</b>, the work is easier: the pilots put on the autopilot and check that everything is safe.</span> <span class="rs">Finally, it's time to <b>land</b> the plane.</span> <span class="rs">Planning and doing the landing usually takes an hour.</span> <span class="rs">After they land, they go home or to a hotel.</span></span></p>
-<p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs"><b>The Good and the Bad.</b></span> <span class="rs">There are definitely a lot of good things about becoming a long-haul pilot: the <b>pay</b> is good, and you can travel all around the world.</span> <span class="rs">But there's the jet lag.</span> <span class="rs">Some pilots have good routines for jet lag: they exercise immediately after they land and then take a short nap.</span> <span class="rs">These pilots may not have much jet lag, but others feel the pain of always traveling.</span> <span class="rs">Also, pilots with families spend a lot of time away from home.</span> <span class="rs">So, for me, I think I'll keep my job as a writer.</span></span></p>
-      </div>    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 5–8</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Questions 5–7 · Write ONE WORD from the text</div>
-          <span class="qrule">Write only <b>ONE WORD</b> for each gap</span>
-          <div class="qitem" data-qn="5"><div class="qline"><span class="qno">5</span>Pilots get to the airport early and go through <input class="gap" data-a="security" placeholder="ONE WORD">.</div></div>
-          <div class="qitem" data-qn="6"><div class="qline"><span class="qno">6</span>After takeoff, the pilots put on the <input class="gap" data-a="autopilot" placeholder="ONE WORD">.</div></div>
-          <div class="qitem" data-qn="7"><div class="qline"><span class="qno">7</span>It takes about an <input class="gap" data-a="hour" placeholder="ONE WORD"> to plan and do a landing.</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 8 · Choose the correct letter, A, B or C</div>
-          <div class="qitem" data-qn="48"><div class="qt"><span class="qno">8</span>What do some pilots do to help with jet lag?</div><div class="qopt" data-q="p48">A · They drink a lot of coffee.</div><div class="qopt" data-q="p48" data-ok="">B · They exercise right after they land and then take a short nap.</div><div class="qopt" data-q="p48">C · They sleep for a long time on the plane.</div></div>
-      </div>
-    </div>
-  </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="10" data-p="3">
-<div class="phead"><span class="pso">Phần 3/7</span> · ✍ Read again · Workspace · câu 9–12</div>
+<div class="phead"><span class="pso">Phần 3/5</span> · 📖 Read 2 · paragraphs 3–4 + the main idea · câu 8–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Tim's Travel Blog, Post #24</div>
       <div class="rtext">
-<p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">I live in New York, and when I have free time, I love to travel.</span> <span class="rs">I've traveled all over Europe, East Asia, and the Middle East.</span> <span class="rs">The flight from New York to Rome is 7+ hours.</span> <span class="rs">The flight from New York to Shanghai is 15 hours!</span> <span class="rs">That's a really long flight, and it's hard to do.</span> <span class="rs">I had <b>jet lag</b> for almost a week.</span> <span class="rs">But when I fly, I usually just get on the plane, watch a movie, and then <b>fall asleep</b>.</span> <span class="rs">How do the pilots do it? Is it <b>tiring</b>? Do they get jet lag, too?</span></span></p>
-<p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs"><b>The Job.</b></span> <span class="rs">Because I spend a lot of time in airports, I meet a lot of pilots.</span> <span class="rs">The most interesting people are <b>long-haul</b> pilots: pilots who fly very long distances (6+ hours!).</span> <span class="rs">They need a lot of <b>training</b>.</span> <span class="rs">First, they go to flight school for 1.5 to 2 years.</span> <span class="rs">After that, they spend a few years working as a first officer.</span> <span class="rs">Then, to become a long-haul pilot, they need to fly for 5,000+ hours.</span> <span class="rs">In total, that takes at least six years.</span> <span class="rs">Long-haul pilots cannot fly more than 100 hours per month, and they normally fly much less.</span></span></p>
-<p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs"><b>The Flight Routine.</b></span> <span class="rs">Long-haul pilots always get to the airport early and <b>immediately</b> go through security, just like you and me.</span> <span class="rs">But while you shop or have something to eat, pilots meet with their <b>crew</b> — the other pilots and the flight attendants.</span> <span class="rs">Then it's time for <b>departure</b>.</span> <span class="rs">This is the really busy part of the flight.</span> <span class="rs">But after <b>takeoff</b>, the work is easier: the pilots put on the autopilot and check that everything is safe.</span> <span class="rs">Finally, it's time to <b>land</b> the plane.</span> <span class="rs">Planning and doing the landing usually takes an hour.</span> <span class="rs">After they land, they go home or to a hotel.</span></span></p>
+<p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs"><b>The Flight Routine.</b></span> <span class="rs">Long-haul pilots always get to the airport early and <b>immediately</b> go through <b class="rw" data-nghia="the place where they check your bags">security</b>, just like you and me.</span> <span class="rs">But while you shop or have something to eat, pilots meet with their <b>crew</b> — the other pilots and the <b class="rw" data-nghia="people who help you on a plane">flight attendants</b>.</span> <span class="rs">Then it's time for <b>departure</b>.</span> <span class="rs">This is the really busy part of the flight.</span> <span class="rs">But after <b class="rw" data-nghia="when the plane leaves the ground">takeoff</b>, the work is easier: the pilots put on the <b class="rw" data-nghia="a computer that flies the plane">autopilot</b> and check that everything is safe.</span> <span class="rs">Finally, it's time to <b>land</b> the plane.</span> <span class="rs">Planning and doing the landing usually takes an hour.</span> <span class="rs">After they land, they go home or to a hotel.</span></span></p>
 <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs"><b>The Good and the Bad.</b></span> <span class="rs">There are definitely a lot of good things about becoming a long-haul pilot: the <b>pay</b> is good, and you can travel all around the world.</span> <span class="rs">But there's the jet lag.</span> <span class="rs">Some pilots have good routines for jet lag: they exercise immediately after they land and then take a short nap.</span> <span class="rs">These pilots may not have much jet lag, but others feel the pain of always traveling.</span> <span class="rs">Also, pilots with families spend a lot of time away from home.</span> <span class="rs">So, for me, I think I'll keep my job as a writer.</span></span></p>
       </div>    </div>
     <div class="rws-right">
-      <div class="rhead">Questions 9–12</div>
+      <div class="rhead">Questions 8–12</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 9–12 · True or False</div>
-          <span class="qrule">Write <b>T</b> if the statement agrees with the text, <b>F</b> if it does not</span>
-          <div class="qvi">If it is false, correct the sentence.</div>
-          <div class="qvi-vi">👉 T = bài nói đúng như vậy · F = bài nói ngược lại. Nếu F, em tự sửa lại câu cho đúng.</div>
-          <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">9</span>Tim had jet lag for only one day.</div><div class="tfwrap"><div class="qopt" data-q="tf50">True</div><div class="qopt" data-q="tf50" data-ok="">False</div></div><span class="fix">✓ He had jet lag for <b>almost a week</b>.</span></div></div>
-          <div class="qitem" data-qn="52"><div class="tfrow tfcheck" data-qn="52"><div class="qt"><span class="qno">10</span>Long-haul pilots usually fly less than 100 hours a month.</div><div class="tfwrap"><div class="qopt" data-q="tf52" data-ok="">True</div><div class="qopt" data-q="tf52">False</div></div><span class="fix"></span></div></div>
-          <div class="qitem" data-qn="53"><div class="tfrow tfcheck" data-qn="53"><div class="qt"><span class="qno">11</span>Pilots are not very busy at departure.</div><div class="tfwrap"><div class="qopt" data-q="tf53">True</div><div class="qopt" data-q="tf53" data-ok="">False</div></div><span class="fix">✓ Departure is <b>the really busy part</b> of the flight.</span></div></div>
-          <div class="qitem" data-qn="54"><div class="tfrow tfcheck" data-qn="54"><div class="qt"><span class="qno">12</span>Pilots with families spend a lot of time away from home.</div><div class="tfwrap"><div class="qopt" data-q="tf54" data-ok="">True</div><div class="qopt" data-q="tf54">False</div></div><span class="fix"></span></div></div>
+          <div class="qhead">Question 8 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="53"><div class="tfrow tfcheck" data-qn="53"><div class="qt"><span class="qno">8</span>Pilots are not very busy at departure.</div><div class="tfwrap"><div class="qopt" data-q="tf53">True</div><div class="qopt" data-q="tf53" data-ok="">False</div></div><span class="fix">✓ Departure is <b>the really busy part</b> of the flight.</span></div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 9–11 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="72" data-khoanh="the work is easier"><div class="qt"><span class="qno">9</span>When is the work easier for pilots?</div><div class="qopt" data-q="pl72">A · when they meet the crew for the flight</div><div class="qopt" data-q="pl72" data-ok="">B · after the plane leaves the ground</div><div class="qopt" data-q="pl72">C · when they land the plane</div></div>
+          <div class="qitem" data-qn="48"><div class="qt"><span class="qno">10</span>What do some pilots do to help with jet lag?</div><div class="qopt" data-q="p48">A · They drink a lot of coffee.</div><div class="qopt" data-q="p48">B · They sleep for a long time on the plane.</div><div class="qopt" data-q="p48" data-ok="">C · They exercise and then take a short nap.</div></div>
+          <div class="qitem" data-qn="73" data-khoanh="keep my job as a writer"><div class="qt"><span class="qno">11</span>What does Tim think at the end?</div><div class="qopt" data-q="pl73" data-ok="">A · He doesn’t want to change jobs.</div><div class="qopt" data-q="pl73">B · He wants to be a pilot.</div><div class="qopt" data-q="pl73">C · He wants to travel less.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Main idea</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="74" data-khoanh="They need a lot of|This is the really busy part of the flight|a lot of good things|the pain of always traveling"><div class="qt"><span class="qno">12</span>What is the main idea of the text?</div><div class="qopt" data-q="pl74">A · Pilots study for years, but then the pay is good.</div><div class="qopt" data-q="pl74" data-ok="">B · Long-haul pilots have a good job, but it is not easy.</div><div class="qopt" data-q="pl74">C · Some pilots have jet lag after a long flight.</div></div>
         </div>
       </div>
     </div>
@@ -334,113 +328,56 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="4">
-<div class="phead"><span class="pso">Phần 4/7</span> · 🧩 Matching headings · câu 13–16</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Tim's Travel Blog, Post #24</div>
-      <div class="rtext">
-<p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">I live in New York, and when I have free time, I love to travel.</span> <span class="rs">I've traveled all over Europe, East Asia, and the Middle East.</span> <span class="rs">The flight from New York to Rome is 7+ hours.</span> <span class="rs">The flight from New York to Shanghai is 15 hours!</span> <span class="rs">That's a really long flight, and it's hard to do.</span> <span class="rs">I had <b>jet lag</b> for almost a week.</span> <span class="rs">But when I fly, I usually just get on the plane, watch a movie, and then <b>fall asleep</b>.</span> <span class="rs">How do the pilots do it? Is it <b>tiring</b>? Do they get jet lag, too?</span></span></p>
-<p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs"><b>The Job.</b></span> <span class="rs">Because I spend a lot of time in airports, I meet a lot of pilots.</span> <span class="rs">The most interesting people are <b>long-haul</b> pilots: pilots who fly very long distances (6+ hours!).</span> <span class="rs">They need a lot of <b>training</b>.</span> <span class="rs">First, they go to flight school for 1.5 to 2 years.</span> <span class="rs">After that, they spend a few years working as a first officer.</span> <span class="rs">Then, to become a long-haul pilot, they need to fly for 5,000+ hours.</span> <span class="rs">In total, that takes at least six years.</span> <span class="rs">Long-haul pilots cannot fly more than 100 hours per month, and they normally fly much less.</span></span></p>
-<p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs"><b>The Flight Routine.</b></span> <span class="rs">Long-haul pilots always get to the airport early and <b>immediately</b> go through security, just like you and me.</span> <span class="rs">But while you shop or have something to eat, pilots meet with their <b>crew</b> — the other pilots and the flight attendants.</span> <span class="rs">Then it's time for <b>departure</b>.</span> <span class="rs">This is the really busy part of the flight.</span> <span class="rs">But after <b>takeoff</b>, the work is easier: the pilots put on the autopilot and check that everything is safe.</span> <span class="rs">Finally, it's time to <b>land</b> the plane.</span> <span class="rs">Planning and doing the landing usually takes an hour.</span> <span class="rs">After they land, they go home or to a hotel.</span></span></p>
-<p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs"><b>The Good and the Bad.</b></span> <span class="rs">There are definitely a lot of good things about becoming a long-haul pilot: the <b>pay</b> is good, and you can travel all around the world.</span> <span class="rs">But there's the jet lag.</span> <span class="rs">Some pilots have good routines for jet lag: they exercise immediately after they land and then take a short nap.</span> <span class="rs">These pilots may not have much jet lag, but others feel the pain of always traveling.</span> <span class="rs">Also, pilots with families spend a lot of time away from home.</span> <span class="rs">So, for me, I think I'll keep my job as a writer.</span></span></p>
-      </div>    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 13–16</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Questions 13–16 · Matching headings</div>
-          <span class="qrule">Choose ONE heading for each paragraph, <b>A–F</b>. Some headings are extra. Do not use the same heading twice.</span>
-          <div class="qvi-vi">👉 Chọn tiêu đề đúng cho mỗi đoạn — có 2 tiêu đề thừa.</div>
-          <div class="crow"><b>A</b> · What is nice and not so nice about being a pilot<br><b>B</b> · How Tim became a pilot<br><b>C</b> · A pilot’s day, from the airport to the hotel<br><b>D</b> · A writer who flies a lot has some questions about pilots<br><b>E</b> · Why long-haul pilots never get jet lag<br><b>F</b> · Many years of study and flying before the long trips</div>
-          <div class="qitem" data-qn="61"><div class="qmatch"><span class="qno">13</span><span class="qmlbl">Paragraph 1</span><span class="qopt letter" data-q="m61">A</span><span class="qopt letter" data-q="m61">B</span><span class="qopt letter" data-q="m61">C</span><span class="qopt letter" data-q="m61" data-ok="">D</span><span class="qopt letter" data-q="m61">E</span><span class="qopt letter" data-q="m61">F</span></div></div>
-          <div class="qitem" data-qn="62"><div class="qmatch"><span class="qno">14</span><span class="qmlbl">Paragraph 2</span><span class="qopt letter" data-q="m62">A</span><span class="qopt letter" data-q="m62">B</span><span class="qopt letter" data-q="m62">C</span><span class="qopt letter" data-q="m62">D</span><span class="qopt letter" data-q="m62">E</span><span class="qopt letter" data-q="m62" data-ok="">F</span></div></div>
-          <div class="qitem" data-qn="63"><div class="qmatch"><span class="qno">15</span><span class="qmlbl">Paragraph 3</span><span class="qopt letter" data-q="m63">A</span><span class="qopt letter" data-q="m63">B</span><span class="qopt letter" data-q="m63" data-ok="">C</span><span class="qopt letter" data-q="m63">D</span><span class="qopt letter" data-q="m63">E</span><span class="qopt letter" data-q="m63">F</span></div></div>
-          <div class="qitem" data-qn="64"><div class="qmatch"><span class="qno">16</span><span class="qmlbl">Paragraph 4</span><span class="qopt letter" data-q="m64" data-ok="">A</span><span class="qopt letter" data-q="m64">B</span><span class="qopt letter" data-q="m64">C</span><span class="qopt letter" data-q="m64">D</span><span class="qopt letter" data-q="m64">E</span><span class="qopt letter" data-q="m64">F</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="17" data-p="5" id="extra">
-<div class="phead"><span class="pso">Phần 5/7 · EXTRA</span> · ⭐ Extra · Read again T/F · câu 17–18</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 📊 Think visually · A pilot&#x27;s hours</summary><div class="kick k-sky"><span class="dot"></span>📊 Think visually · the numbers</div>
-  <h2>How long does it take?</h2>
-  <div class="grid">
-    <div class="card"><div>1.5–2</div><div class="sub">years at flight school</div></div>
-    <div class="card"><div>5,000+</div><div class="sub">flight hours needed</div></div>
-    <div class="card"><div>6+</div><div class="sub">years in total</div></div>
-    <div class="card"><div>100</div><div class="sub">max hours per month</div></div>
-  </div>
-  <div class="sub">💬 Which number surprises you most? Would you like this job? </div>
-  <div class="rev">✅ All four numbers are in <b>Paragraph 2</b> — "The Job".</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
+<section class="phan" data-si="17" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ✍ Vocabulary review · câu 13–19</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 👍👎 Good and bad · my notes</summary><div class="kick k-amber"><span class="dot"></span>👍👎 Good and bad · not graded</div>
+  <h2>A pilot’s job: two sides ⏱ 4 min</h2><div class="sub" data-va="VA-VIANA1-24-12">Read paragraph 4 again. Type 3–6 words in each box.</div>
+  <div class="vi">Lần này không có lựa chọn. Đọc lại đoạn 4: ghi thêm một điểm tốt, rồi tìm câu mở đầu bằng But there’s, câu có Also, câu có So và ghi ý đứng sau. Dòng đầu là mẫu. Mỗi dòng 3–6 từ.</div>
+  <div class="card"><div class="grid"><div class="big">👍 good side 1</div> <div class="sub">The pay is good.</div></div></div>
+  <div class="card"><div class="grid"><div class="big">👍 good side 2</div> <input class="win" placeholder="travel …"></div></div>
+  <div class="card"><div class="grid"><div class="big">👎 after <b>But there’s</b></div> <input class="win" placeholder="…"></div></div>
+  <div class="card"><div class="grid"><div class="big">👎 after <b>Also</b></div> <input class="win" placeholder="…"></div></div>
+  <div class="card"><div class="grid"><div class="big">➡️ after <b>So</b>: Tim …</div> <input class="win" placeholder="…"></div></div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div>👍 travel all around the world &nbsp;·&nbsp; 👎 But: pilots have jet lag &nbsp;·&nbsp; 👎 Also: often away from home &nbsp;·&nbsp; ➡️ So: Tim wants to stay a writer</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>A pilot’s job: for me or not? ✈️</h2>
+  <div class="vi">Viết 3 câu nối nhau bằng but · Also · So, lấy ý ở slide vừa ghi. Em thích nghề này thì viết mặt chưa tốt trước, mặt tốt sau but. Rồi tự soát 3 ô.</div>
+  <div class="sub"><b>🗣 Say it first: Pilots can travel all around the world, <b>but</b> … / Pilots have jet lag, <b>but</b> …</b></div>
+  <div class="note"><div class="big">Pilots ___, <b>but</b> they ___.</div><div class="big"><b>Also,</b> they ___.</div><div class="big"><b>So</b> I want / don’t want to be a pilot.</div><div class="sub"><b>Example:</b> <i>Chefs make good food, but they work every weekend. Also, the kitchen is very hot. So I don’t want to be a chef!</i></div><div class="sub">⭐ I want to be a ___ because ___.</div></div>
+  <div class="sub">🔧 <b>Now fix this</b> (3 mistakes): <i>Nurses are help people, but they are work at night. So I don’t want be a nurse.</i> <details class="tuMo"><summary>👀 Open after you try</summary><div>✅ Nurses <b>help</b> people, but they <b>work</b> at night. So I don’t want <b>to be</b> a nurse.</div></details></div>
+  <div class="sub">☐ <b>but</b> + the other side &nbsp;☐ <b>Also</b> + one more thing on the SAME side (👍👍 or 👎👎) &nbsp;☐ <b>So</b> + what I decide &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 👍 make good money · see many countries · meet people from many places &nbsp;—&nbsp; 👎 have jet lag · need years of training · are often away from home</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 4 · Soft Skills &amp; Review</span></div></details>
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Tim's Travel Blog, Post #24</div>
-      <div class="rtext">
-<p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">I live in New York, and when I have free time, I love to travel.</span> <span class="rs">I've traveled all over Europe, East Asia, and the Middle East.</span> <span class="rs">The flight from New York to Rome is 7+ hours.</span> <span class="rs">The flight from New York to Shanghai is 15 hours!</span> <span class="rs">That's a really long flight, and it's hard to do.</span> <span class="rs">I had <b>jet lag</b> for almost a week.</span> <span class="rs">But when I fly, I usually just get on the plane, watch a movie, and then <b>fall asleep</b>.</span> <span class="rs">How do the pilots do it? Is it <b>tiring</b>? Do they get jet lag, too?</span></span></p>
-<p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs"><b>The Job.</b></span> <span class="rs">Because I spend a lot of time in airports, I meet a lot of pilots.</span> <span class="rs">The most interesting people are <b>long-haul</b> pilots: pilots who fly very long distances (6+ hours!).</span> <span class="rs">They need a lot of <b>training</b>.</span> <span class="rs">First, they go to flight school for 1.5 to 2 years.</span> <span class="rs">After that, they spend a few years working as a first officer.</span> <span class="rs">Then, to become a long-haul pilot, they need to fly for 5,000+ hours.</span> <span class="rs">In total, that takes at least six years.</span> <span class="rs">Long-haul pilots cannot fly more than 100 hours per month, and they normally fly much less.</span></span></p>
-<p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs"><b>The Flight Routine.</b></span> <span class="rs">Long-haul pilots always get to the airport early and <b>immediately</b> go through security, just like you and me.</span> <span class="rs">But while you shop or have something to eat, pilots meet with their <b>crew</b> — the other pilots and the flight attendants.</span> <span class="rs">Then it's time for <b>departure</b>.</span> <span class="rs">This is the really busy part of the flight.</span> <span class="rs">But after <b>takeoff</b>, the work is easier: the pilots put on the autopilot and check that everything is safe.</span> <span class="rs">Finally, it's time to <b>land</b> the plane.</span> <span class="rs">Planning and doing the landing usually takes an hour.</span> <span class="rs">After they land, they go home or to a hotel.</span></span></p>
-<p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs"><b>The Good and the Bad.</b></span> <span class="rs">There are definitely a lot of good things about becoming a long-haul pilot: the <b>pay</b> is good, and you can travel all around the world.</span> <span class="rs">But there's the jet lag.</span> <span class="rs">Some pilots have good routines for jet lag: they exercise immediately after they land and then take a short nap.</span> <span class="rs">These pilots may not have much jet lag, but others feel the pain of always traveling.</span> <span class="rs">Also, pilots with families spend a lot of time away from home.</span> <span class="rs">So, for me, I think I'll keep my job as a writer.</span></span></p>
-      </div>    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 17–18</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Questions 17–18 · True or False</div>
-          <span class="qrule">Write <b>T</b> if the statement agrees with the text, <b>F</b> if it does not</span>
-          <div class="qvi">If it is false, correct the sentence.</div>
-          <div class="qvi-vi">👉 T = bài nói đúng như vậy · F = bài nói ngược lại. Nếu F, em tự sửa lại câu cho đúng.</div>
-          <div class="qitem" data-qn="9"><div class="tfrow tfcheck" data-qn="9"><div class="qt"><span class="qno">17</span>A flight from New York to Rome is less than seven hours.</div><div class="tfwrap"><div class="qopt" data-q="tf9">True</div><div class="qopt" data-q="tf9" data-ok="">False</div></div><span class="fix">✓ It is 7+ hours.</span></div></div>
-          <div class="qitem" data-qn="51"><div class="tfrow tfcheck" data-qn="51"><div class="qt"><span class="qno">18</span>To become a long-haul pilot, you need to fly for more than 5,000 hours.</div><div class="tfwrap"><div class="qopt" data-q="tf51" data-ok="">True</div><div class="qopt" data-q="tf51">False</div></div><span class="fix"></span></div></div>
-        </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="18" data-p="6">
-<div class="phead"><span class="pso">Phần 6/7 · EXTRA</span> · ✍ Vocabulary review · câu 19–25</div>
-
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · Vocabulary review · 7 questions</div>
   <h2>7 words about a pilot’s life</h2>
-  <div class="vi">Bấm chip rồi bấm chỗ trống. 🔑 chấm điểm.</div>
+  <div class="vi">Mỗi từ dùng một lần. Bấm vào chỗ trống, chọn từ. Xong bấm 📤 để nộp.</div>
   <div id="chips2">
     <span class="tuchip">training</span> <span class="tuchip">airport</span> <span class="tuchip">immediately</span> <span class="tuchip">departure</span> <span class="tuchip">flight</span> <span class="tuchip">tiring</span> <span class="tuchip">pay</span>
   </div>
   <div class="grid">
-    <div class="crow" data-qn="65"><span class="qno">19</span> The <select class="blank" data-w="departure"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select> time is 9:30 A.M., and the arrival time is 3 P.M.</div>
-    <div class="crow" data-qn="66"><span class="qno">20</span> Pilots get good <select class="blank" data-w="pay"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select>: they make a lot of money.</div>
-    <div class="crow" data-qn="21"><span class="qno">21</span> Pilots need years of <select class="blank" data-w="training"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select> before they fly.</div>
-    <div class="crow" data-qn="22"><span class="qno">22</span> The <select class="blank" data-w="flight"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select> to Shanghai takes 15 hours.</div>
-    <div class="crow" data-qn="23"><span class="qno">23</span> Long-haul flights are very <select class="blank" data-w="tiring"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select>.</div>
-    <div class="crow" data-qn="24"><span class="qno">24</span> After landing, they go to the hotel <select class="blank" data-w="immediately"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select>.</div>
-    <div class="crow" data-qn="25"><span class="qno">25</span> We need to be at the <select class="blank" data-w="airport"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select> two hours before our flight.</div>
+    <div class="crow" data-qn="65"><span class="qno">13</span> The <select class="blank" data-w="departure"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select> time is 9:30 A.M., and the arrival time is 3 P.M.</div>
+    <div class="crow" data-qn="66"><span class="qno">14</span> Pilots get good <select class="blank" data-w="pay"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select>: they make a lot of money.</div>
+    <div class="crow" data-qn="21"><span class="qno">15</span> Pilots need years of <select class="blank" data-w="training"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select> before they fly.</div>
+    <div class="crow" data-qn="22"><span class="qno">16</span> The <select class="blank" data-w="flight"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select> to Shanghai takes 15 hours.</div>
+    <div class="crow" data-qn="23"><span class="qno">17</span> Long-haul flights are very <select class="blank" data-w="tiring"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select>.</div>
+    <div class="crow" data-qn="24"><span class="qno">18</span> After landing, they go to the hotel <select class="blank" data-w="immediately"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select>.</div>
+    <div class="crow" data-qn="25"><span class="qno">19</span> We need to be at the <select class="blank" data-w="airport"><option value="">— chọn —</option><option>training</option><option>airport</option><option>immediately</option><option>departure</option><option>flight</option><option>tiring</option><option>pay</option></select> two hours before our flight.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="19" data-p="7">
-<div class="phead"><span class="pso">Phần 7/7 · EXTRA</span> · 🧩 Grammar · adverbs of frequency · câu 26–31</div>
+<section class="phan" data-si="18" data-p="5">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · 🧩 Grammar · adverbs of frequency · câu 20–22</div>
 
-<div class="cham"><div class="kick k-lav"><span class="dot"></span>⭐ Extra · Grammar · frequency</div>
-  <h2>Choose the correct word</h2>
-  <div class="vi">Bấm chọn từ đúng — 🔑 mới hiện đáp án.</div>
+<div class="cham"><div class="kick k-lav"><span class="dot"></span>⭐ Extra · how often?</div>
+  <h2>Choose the correct words</h2>
+  <div class="vi">Đọc cả câu rồi mới chọn. Nhớ chỗ đứng của always, often.</div>
   <div class="grid">
-    <div class="crow"><span class="qno">26</span>Doctors say adults <span class="qopt inline" data-qn="26" data-q="g1" data-ok="">always</span><span class="qopt inline" data-q="g1">never</span> need rest.</div>
-    <div class="crow"><span class="qno">27</span>Teenagers <span class="qopt inline" data-qn="27" data-q="g2">rarely</span><span class="qopt inline" data-q="g2" data-ok="">usually</span> need 8–10 hours.</div>
-    <div class="crow"><span class="qno">28</span>Long-haul pilots <span class="qopt inline" data-qn="68" data-q="g7" data-ok="">always</span><span class="qopt inline" data-q="g7">never</span> get to the airport early.</div>
-    <div class="crow"><span class="qno">29</span>I <span class="qopt inline" data-qn="69" data-q="g8" data-ok="">am often</span><span class="qopt inline" data-q="g8">often is</span> tired in the morning.</div>
-    <div class="crow"><span class="qno">30</span><span class="qopt inline" data-qn="30" data-q="g5" data-ok="">Sometimes</span><span class="qopt inline" data-q="g5">Always</span> I take a short nap.</div>
-    <div class="crow"><span class="qno">31</span>She goes to bed at 10 P.M. <span class="qopt inline" data-qn="31" data-q="g6" data-ok="">every</span><span class="qopt inline" data-q="g6">all</span> night.</div>
+    <div class="crow" data-qn="68"><span class="qno">20</span>Long-haul pilots <span class="qopt inline" data-q="g7">get always</span><span class="qopt inline" data-q="g7" data-ok="">always get</span><span class="qopt inline" data-q="g7">never get</span> to the airport early. They do this before every flight.</div>
+    <div class="crow" data-qn="69"><span class="qno">21</span>I <span class="qopt inline" data-q="g8">often</span><span class="qopt inline" data-q="g8">be often</span><span class="qopt inline" data-q="g8" data-ok="">am often</span> late for school.</div>
+    <div class="crow" data-qn="31"><span class="qno">22</span>She goes to bed at 10 p.m. <span class="qopt inline" data-q="g6" data-ok="">every</span><span class="qopt inline" data-q="g6">always</span><span class="qopt inline" data-q="g6">often</span> night.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -459,7 +396,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC7L3', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"g7": {"buoc": ["<b>always</b> đứng trước động từ thường: <b>always get to the airport early</b>."], "vi_sao_sai": "Với động từ thường như <b>get</b>, từ <b>always</b> không đứng ở phía sau."}, "g8": {"buoc": ["<b>late</b> là tính từ nên câu cần có <b>am</b>, và <b>often</b> đứng sau <b>am</b>."], "vi_sao_sai": "<b>I often late</b> còn thiếu động từ <b>am</b>."}, "g6": {"buoc": ["<b>every</b> đi với từ chỉ thời gian: <b>every night</b> là mỗi tối."], "vi_sao_sai": "<b>always</b> không ghép với <b>night</b>, nó đứng trước động từ: <b>She always goes to bed at 10</b>."}, "tf50": {"buoc": ["<b>almost a week</b> là gần một tuần, dài hơn nhiều so với <b>only one day</b>."], "vi_sao_sai": "Đúng là Tim có bị <b>jet lag</b>, nhưng số ngày trong câu hỏi thì sai."}, "tf52": {"buoc": ["<b>normally fly much less</b> là thường bay ít hơn nhiều, nên câu hỏi đúng với bài."], "vi_sao_sai": "100 giờ là mức cao nhất được phép bay, không phải số giờ họ thường bay."}, "tf53": {"buoc": ["Bài nói lúc khởi hành (<b>departure</b>) là <b>the really busy part</b>, lúc phi công rất bận, ngược với <b>not very busy</b>."], "vi_sao_sai": "Lúc nhẹ việc hơn là sau khi máy bay đã cất cánh, không phải lúc khởi hành."}, "pl72": {"buoc": ["<b>takeoff</b> là lúc cất cánh, tức là khi máy bay đã rời mặt đất, đúng với câu B."], "vi_sao_sai": "Hạ cánh thường mất cả giờ để chuẩn bị và làm, nên không phải lúc nhẹ việc."}, "p48": {"buoc": ["Bài kể cách họ chống <b>jet lag</b>: tập thể dục ngay sau khi hạ cánh rồi ngủ một giấc ngắn."], "vi_sao_sai": "Bài nói họ ngủ ngắn sau khi hạ cánh, không phải ngủ lâu trên máy bay."}, "pl73": {"buoc": ["<b>keep my job</b> là giữ công việc đang làm, tức là Tim không muốn đổi nghề."], "vi_sao_sai": "Tim có khen nghề phi công, nhưng câu cuối anh ấy vẫn chọn nghề viết."}, "pl74": {"buoc": ["Bài kể cả mặt tốt (lương cao, đi nhiều nơi) lẫn mặt khó (lệch giờ, xa nhà), đúng với câu B."], "vi_sao_sai": "Câu A đúng với vài chi tiết, nhưng bỏ mất những điều khó của nghề này."}, "bt70": {"buoc": ["Sau <b>but</b> là mặt chưa tốt của công việc: cô ấy thường phải làm ban đêm."], "vi_sao_sai": "Bài nói Chủ nhật cô ấy mệt (<b>tired</b>), không nói Chủ nhật cô ấy đi làm."}, "bt75": {"buoc": ["Xe cũ là điều chưa tốt, còn sạch là điều tốt, ý đổi hướng nên dùng <b>but</b>."], "vi_sao_sai": "<b>so</b> nối với kết quả, mà xe cũ không phải lý do làm cho xe sạch."}, "bt76": {"buoc": ["Người nói thích hai điều, và <b>Also</b> thêm điều thứ hai cùng chiều với điều thứ nhất."], "vi_sao_sai": "<b>But</b> báo ý trái ngược, mà sạch và đúng giờ đều là điều tốt."}, "bt77": {"buoc": ["Xe sạch và đúng giờ là lý do, đi xe mỗi ngày là kết quả, nên dùng <b>So</b>."], "vi_sao_sai": "<b>Because</b> đứng trước lý do, còn <b>I take it every day</b> là kết quả."}, "#9.5": {"buoc": ["Câu hỏi và bài cùng có <b>1.5 to 2 years</b>, và sau <b>flight</b> là <b>school</b> (trường dạy lái máy bay)."], "vi_sao_sai": "Số giờ bay (<b>5,000+ hours</b>) là chuyện ở bước sau, khi muốn thành phi công bay đường dài."}, "#17.13": {"buoc": ["Câu này đã có giờ đến (<b>arrival time</b>), nên giờ còn lại là <b>departure time</b> (giờ khởi hành)."], "vi_sao_sai": "<b>flight</b> là chuyến bay, còn giờ đi ngược với <b>arrival time</b> thì gọi là <b>departure time</b>."}, "#17.14": {"buoc": ["Kiếm được nhiều tiền tức là có <b>good pay</b> (lương cao)."], "vi_sao_sai": "<b>training</b> là đào tạo, không nói tới tiền kiếm được."}, "#17.15": {"buoc": ["Trước khi được lái máy bay, phi công phải học nhiều năm, đó là <b>training</b> (đào tạo)."], "vi_sao_sai": "<b>pay</b> là tiền lương, đi làm rồi mới có, không phải thứ phi công cần trước khi bay."}, "#17.16": {"buoc": ["Thứ kéo dài 15 giờ để tới Thượng Hải là <b>flight</b> (chuyến bay)."], "vi_sao_sai": "<b>airport</b> là sân bay, một nơi chốn, không kéo dài 15 giờ."}, "#17.17": {"buoc": ["Bay đường rất dài làm người ta mệt, nên chuyến bay ấy <b>very tiring</b> (gây mệt)."], "vi_sao_sai": "<b>immediately</b> là ngay lập tức, không tả một chuyến bay như thế nào."}, "#17.18": {"buoc": ["Hạ cánh xong là về khách sạn <b>immediately</b> (ngay lập tức)."], "vi_sao_sai": "<b>tiring</b> tả một việc gây mệt, không nói việc xảy ra nhanh hay chậm."}, "#17.19": {"buoc": ["Nơi phải có mặt trước giờ bay hai tiếng là <b>airport</b> (sân bay)."], "vi_sao_sai": "Sau <b>at the</b> ở đây cần một nơi chốn, còn <b>departure</b> là lúc máy bay đi."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -612,9 +549,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -623,6 +560,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -645,17 +583,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

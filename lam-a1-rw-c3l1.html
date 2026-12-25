@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C3L1 · All in the Family 🧬👨‍👩‍👧 · làm bài</title>
+<title>A1 RW Ch3 L1 · All in the Family 🧬👨‍👩‍👧 · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,34 +217,34 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC3L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C3L1 · All in the Family 🧬👨‍👩‍👧</h1>
+<h1>A1 RW Ch3 L1 · All in the Family 🧬👨‍👩‍👧</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="10" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · 📖 Read · Paragraphs 1–2 · câu 1–4</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Three big questions</summary><div class="kick k-lav"><span class="dot"></span>This chapter — genes and how we look</div>
-  <h2>Three big questions</h2>
-  <div class="grid">
-    <div class="bigq">👨‍👧 Why do children often look <b>like their parents</b>?</div>
-    <div class="bigq">🧬 What are <b>genes</b>, and where are they in our bodies?</div>
-    <div class="bigq">🍅 Which living things have <b>the most genes</b> — people, or plants?</div>
-  </div>
-  <div class="sub">You will <b>read</b> about genes and appearance… and <b>write</b> a description of a person. ✍️</div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Topic &amp; main idea</summary><div class="kick"><span class="dot"></span>Reading skill</div>
-  <h2>Topic &amp; main idea 💡</h2>
-  <div class="sub">The <b>topic</b> is the person, place, or thing the writer talks about. The <b>main idea</b> is the writer's most important idea about the topic — often the <b>first sentence</b>.</div>
-  <div class="vi">Topic = đề tài (bài nói về ai/cái gì). Main idea = ý chính — thường ở câu đầu tiên.</div>
-  <div class="card">
-    <div class="sub">We are often very similar to our parents. Short parents usually have short children. Tall parents usually have tall children. This is because we get our genes from our parents.</div>
-    <div class="big">💬 Which sentence is the main idea? Think, then tell the class. </div>
-    <div class="rev">✅ «We are often very similar to our parents.» — the <b>first sentence</b>. The other sentences are <b>details</b> that support it.</div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think on your own</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Skill check · main idea · câu 1</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Topic &amp; main idea</summary><div class="kick"><span class="dot"></span>Reading skill</div>
+  <h2>Topic &amp; <span class="glow">main idea</span> 💡</h2>
+  <div class="vi">Topic = bài nói về ai / cái gì. Main idea = điều quan trọng nhất người viết muốn nói.</div>
+  <div class="grid"><div class="card"><div class="big"><span class="sub">🏷 <b>Topic</b> → Who or what is the text about?</span></div></div><div class="card"><div class="big"><span class="sub">💡 <b>Main idea</b> → What is the most important thing the writer says?</span></div></div><div class="card"><div class="big"><span class="sub">🔎 Which idea fits the whole text? The other sentences give details.</span></div></div></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · main idea</div>
+  <h2>Read. What is the writer’s big idea? ⏱ 1 minute</h2>
+  <div class="vi">Đọc cả đoạn, rồi chọn câu nói đúng ý của CẢ đoạn.</div>
+  <div class="card"><div class="sub">Rosa and Ana are sisters, but they are not the same at all. Rosa has long, dark hair. Ana has short, red hair. Rosa is quiet. Ana likes to talk.</div></div>
+  <div class="qitem" data-qn="60"><div class="qt"><span class="qno">1</span>What is the main idea?</div><div class="qopt" data-q="sk60">A · Rosa is the sister with long, dark hair.</div><div class="qopt" data-q="sk60" data-ok="">B · The two sisters are very different.</div><div class="qopt" data-q="sk60">C · Ana is the sister who likes to talk.</div></div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read · Paragraphs 1–2 · câu 2–4</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think on your own</div>
   <h2>"Why Do We Look Like Our Parents?"</h2>
-  <div class="vi">Xem tiêu đề và tranh, rồi đoán: bài đọc sẽ nói về những ý nào?</div>
-  <div class="sub">🔮 Look at the title and the pictures. What will the text talk about? Think on your own:</div>
+  <div class="vi">Xem tiêu đề rồi đoán: bài đọc sẽ nói về những ý nào?</div>
+  <div class="sub">🔮 Look at the title. What will the text talk about? Think on your own:</div>
   <div class="grid">
     <div class="card">1 · what people <b>look like</b> 👀</div>
     <div class="card">2 · the different <b>foods</b> people like 🍽</div>
@@ -254,22 +255,21 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="rws-left">
       <div class="rhead">Why Do We Look Like Our Parents?</div>
       <div class="rtext">
-        <div class="rbanner"><div><div>Cell → chromosome → DNA → gene</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">My father and I look alike.</span> <span class="rs">He's tall, and I'm tall.</span> <span class="rs">His hair is brown, and my hair is brown.</span> <span class="rs">We both have blue eyes.</span> <span class="rs">It is not unusual for a father and child to look alike.</span> <span class="rs">Billions of people around the world look just like their parents.</span> <span class="rs">Why?</span> <span class="rs">It is because of our genes, the pieces of DNA found in our cells.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes have all the information that makes us look the way we do.</span> <span class="rs">This information is like a long list of instructions.</span> <span class="rs">It tells our bodies how to make our eyes, ears, arms, legs, and all the other parts of our bodies.</span> <span class="rs">Our genes come in pairs: one gene in each pair comes from our mother, and the other gene comes from our father.</span> <span class="rs">So I have a lot of the same information, from the same genes, as my father.</span> <span class="rs">And that information makes my eyes and hair look like his.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">All living things have genes.</span> <span class="rs">People have about 20,000 genes.</span> <span class="rs">Cats and dogs have about the same number as we do.</span> <span class="rs">Some plants have many more.</span> <span class="rs">For example, a tomato has nearly 32,000 genes, and rice has more than 50,000.</span> <span class="rs">Plants and animals also get their genes from their parents.</span> <span class="rs">So they, too, will be similar in appearance to their parents.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">My father and I look <b class="rw" data-nghia="giống nhau">alike</b>.</span> <span class="rs">He's tall, and I'm tall.</span> <span class="rs">His hair is brown, and my hair is brown.</span> <span class="rs">We both have blue eyes.</span> <span class="rs">It is not unusual for a father and child to look alike.</span> <span class="rs">Billions of people around the world look just like their parents.</span> <span class="rs">Why?</span> <span class="rs">It is because of our genes, the pieces of DNA found in our cells.</span></span></p>
+        <div class="rbanner anhDoc"><div></div></div>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes have all the information that makes us look the way we do.</span> <span class="rs">This information is like a long list of instructions.</span> <span class="rs">It tells our bodies how to make our eyes, ears, arms, legs, and all the other parts of our bodies.</span> <span class="rs">Our genes come in <b class="rw" data-nghia="cặp">pairs</b>: one gene in each pair comes from our mother, and the other gene comes from our father.</span> <span class="rs">So I have a lot of the same information, from the same genes, as my father.</span> <span class="rs">And that information makes my eyes and hair look like his.</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">All living things have genes.</span> <span class="rs">People have about 20,000 genes.</span> <span class="rs">Cats and dogs have about the same number as we do.</span> <span class="rs">Some plants have many more.</span> <span class="rs">For example, a tomato has nearly 32,000 genes, and <b class="rw" data-nghia="gạo">rice</b> has more than 50,000.</span> <span class="rs">Plants and animals also get their genes from their parents.</span> <span class="rs">So they, too, will be <b class="rw" data-nghia="tương tự">similar</b> in <b class="rw" data-nghia="ngoại hình">appearance</b> to their parents.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Read · paragraphs 1–2</div>
+      <div class="rhead">Questions 2–4</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 1–4 · Complete the sentences</div>
+          <div class="qhead">Questions 2–4 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraphs 1–2, then write one word in each gap.</div>          <div class="qvi-vi">👉 Đọc đoạn 1–2 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
-          <div class="qitem" data-qn="41"><div class="qline"><span class="qno">1</span>The writer and the father both have <input class="gap" data-a="blue" placeholder="ONE WORD"> eyes.</div></div>
-          <div class="qitem" data-qn="42"><div class="qline"><span class="qno">2</span>Genes have all the <input class="gap" data-a="information" placeholder="ONE WORD"> that makes us look the way we do.</div></div>
-          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">3</span>Genes tell our bodies how to make our eyes, ears, arms and <input class="gap" data-a="legs|leg" placeholder="ONE WORD">.</div></div>
+          <div class="qvi">Read paragraphs 1–2, then fill in each gap.</div>          <div class="qvi-vi">👉 Đọc đoạn 1–2 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
+          <div class="qitem" data-qn="41"><div class="qline"><span class="qno">2</span>The writer and the father both have <input class="gap" data-a="blue" placeholder="ONE WORD"> eyes.</div></div>
+          <div class="qitem" data-qn="42"><div class="qline"><span class="qno">3</span>Genes have all the <input class="gap" data-a="information" placeholder="ONE WORD"> that makes us look the way we do.</div></div>
           <div class="qitem" data-qn="44"><div class="qline"><span class="qno">4</span>We get one gene in each pair from our <input class="gap" data-a="mother" placeholder="ONE WORD"> and the other gene from our father.</div></div>
         </div>
       </div>
@@ -278,30 +278,30 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read · Paragraph 3 · câu 5–7</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 📖 Read · Paragraph 3 · câu 5–7</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Why Do We Look Like Our Parents?</div>
       <div class="rtext">
-        <div class="rbanner"><div><div>Tomatoes</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">My father and I look alike.</span> <span class="rs">He's tall, and I'm tall.</span> <span class="rs">His hair is brown, and my hair is brown.</span> <span class="rs">We both have blue eyes.</span> <span class="rs">It is not unusual for a father and child to look alike.</span> <span class="rs">Billions of people around the world look just like their parents.</span> <span class="rs">Why?</span> <span class="rs">It is because of our genes, the pieces of DNA found in our cells.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes have all the information that makes us look the way we do.</span> <span class="rs">This information is like a long list of instructions.</span> <span class="rs">It tells our bodies how to make our eyes, ears, arms, legs, and all the other parts of our bodies.</span> <span class="rs">Our genes come in pairs: one gene in each pair comes from our mother, and the other gene comes from our father.</span> <span class="rs">So I have a lot of the same information, from the same genes, as my father.</span> <span class="rs">And that information makes my eyes and hair look like his.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">All living things have genes.</span> <span class="rs">People have about 20,000 genes.</span> <span class="rs">Cats and dogs have about the same number as we do.</span> <span class="rs">Some plants have many more.</span> <span class="rs">For example, a tomato has nearly 32,000 genes, and rice has more than 50,000.</span> <span class="rs">Plants and animals also get their genes from their parents.</span> <span class="rs">So they, too, will be similar in appearance to their parents.</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">All living things have genes.</span> <span class="rs">People have about 20,000 genes.</span> <span class="rs">Cats and dogs have about the same number as we do.</span> <span class="rs">Some plants have many more.</span> <span class="rs">For example, a tomato has nearly 32,000 genes, and <b class="rw" data-nghia="gạo">rice</b> has more than 50,000.</span> <span class="rs">Plants and animals also get their genes from their parents.</span> <span class="rs">So they, too, will be <b class="rw" data-nghia="tương tự">similar</b> in <b class="rw" data-nghia="ngoại hình">appearance</b> to their parents.</span></span></p>
+        <details class="gmGoi" data-gm="A1RWCH3L1-DOAN12"><summary class="gmNut">📖 Paragraphs 1–2: read again</summary><p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">My father and I look <b class="rw" data-nghia="giống nhau">alike</b>.</span> <span class="rs">He's tall, and I'm tall.</span> <span class="rs">His hair is brown, and my hair is brown.</span> <span class="rs">We both have blue eyes.</span> <span class="rs">It is not unusual for a father and child to look alike.</span> <span class="rs">Billions of people around the world look just like their parents.</span> <span class="rs">Why?</span> <span class="rs">It is because of our genes, the pieces of DNA found in our cells.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes have all the information that makes us look the way we do.</span> <span class="rs">This information is like a long list of instructions.</span> <span class="rs">It tells our bodies how to make our eyes, ears, arms, legs, and all the other parts of our bodies.</span> <span class="rs">Our genes come in <b class="rw" data-nghia="cặp">pairs</b>: one gene in each pair comes from our mother, and the other gene comes from our father.</span> <span class="rs">So I have a lot of the same information, from the same genes, as my father.</span> <span class="rs">And that information makes my eyes and hair look like his.</span></span></p></details>
+        <div class="rbanner anhDoc"><div><div>Tomatoes</div></div></div>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Read · paragraph 3</div>
+      <div class="rhead">Questions 5–7</div>
       <div class="rqs">
         <div class="qgroup">
           <div class="qhead">Questions 5–7 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD AND/OR A NUMBER</b> from the passage for each answer</span>
           <div class="qvi">Read paragraph 3, then fill each gap.</div>
           <div class="qvi-vi">👉 Đọc đoạn 3 rồi điền mỗi chỗ trống một từ và/hoặc một số.</div>
-          <div class="qitem" data-qn="45"><div class="qline"><span class="qno">5</span>A person has about <input class="gap" data-a="20,000|20000" placeholder="A NUMBER"> genes.</div></div>
-          <div class="qitem" data-qn="46"><div class="qline"><span class="qno">6</span>A tomato has almost <input class="gap" data-a="32,000|32000" placeholder="A NUMBER"> genes.</div></div>
-          <div class="qitem" data-qn="47"><div class="qline"><span class="qno">7</span>Cats and dogs have about the same <input class="gap" data-a="number" placeholder="ONE WORD"> of genes as people.</div></div>
+          <div class="qitem" data-qn="45"><div class="qline"><span class="qno">5</span>A person has about <input class="gap" data-a="20,000|20000|20.000" placeholder="A NUMBER"> genes.</div></div>
+          <div class="qitem" data-qn="47"><div class="qline"><span class="qno">6</span>Cats and dogs have about the same <input class="gap" data-a="number" placeholder="ONE WORD"> of genes as people.</div></div>
+          <div class="qitem" data-qn="46"><div class="qline"><span class="qno">7</span>A tomato has almost <input class="gap" data-a="32,000|32000|32.000" placeholder="A NUMBER"> genes.</div></div>
         </div>
       </div>
     </div>
@@ -309,70 +309,39 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · ✔ True or False · câu 8–13</div>
+<section class="phan" data-si="11" data-p="4">
+<div class="phead"><span class="pso">Phần 4/5</span> · ✔ True or False + main idea · câu 8–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Why Do We Look Like Our Parents?</div>
       <div class="rtext">
-        <div class="rbanner"><div><div>Cell → chromosome → DNA → gene</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">My father and I look alike.</span> <span class="rs">He's tall, and I'm tall.</span> <span class="rs">His hair is brown, and my hair is brown.</span> <span class="rs">We both have blue eyes.</span> <span class="rs">It is not unusual for a father and child to look alike.</span> <span class="rs">Billions of people around the world look just like their parents.</span> <span class="rs">Why?</span> <span class="rs">It is because of our genes, the pieces of DNA found in our cells.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes have all the information that makes us look the way we do.</span> <span class="rs">This information is like a long list of instructions.</span> <span class="rs">It tells our bodies how to make our eyes, ears, arms, legs, and all the other parts of our bodies.</span> <span class="rs">Our genes come in pairs: one gene in each pair comes from our mother, and the other gene comes from our father.</span> <span class="rs">So I have a lot of the same information, from the same genes, as my father.</span> <span class="rs">And that information makes my eyes and hair look like his.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">All living things have genes.</span> <span class="rs">People have about 20,000 genes.</span> <span class="rs">Cats and dogs have about the same number as we do.</span> <span class="rs">Some plants have many more.</span> <span class="rs">For example, a tomato has nearly 32,000 genes, and rice has more than 50,000.</span> <span class="rs">Plants and animals also get their genes from their parents.</span> <span class="rs">So they, too, will be similar in appearance to their parents.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">My father and I look <b class="rw" data-nghia="giống nhau">alike</b>.</span> <span class="rs">He's tall, and I'm tall.</span> <span class="rs">His hair is brown, and my hair is brown.</span> <span class="rs">We both have blue eyes.</span> <span class="rs">It is not unusual for a father and child to look alike.</span> <span class="rs">Billions of people around the world look just like their parents.</span> <span class="rs">Why?</span> <span class="rs">It is because of our genes, the pieces of DNA found in our cells.</span></span></p>
+        <div class="rbanner anhDoc"><div></div></div>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes have all the information that makes us look the way we do.</span> <span class="rs">This information is like a long list of instructions.</span> <span class="rs">It tells our bodies how to make our eyes, ears, arms, legs, and all the other parts of our bodies.</span> <span class="rs">Our genes come in <b class="rw" data-nghia="cặp">pairs</b>: one gene in each pair comes from our mother, and the other gene comes from our father.</span> <span class="rs">So I have a lot of the same information, from the same genes, as my father.</span> <span class="rs">And that information makes my eyes and hair look like his.</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">All living things have genes.</span> <span class="rs">People have about 20,000 genes.</span> <span class="rs">Cats and dogs have about the same number as we do.</span> <span class="rs">Some plants have many more.</span> <span class="rs">For example, a tomato has nearly 32,000 genes, and <b class="rw" data-nghia="gạo">rice</b> has more than 50,000.</span> <span class="rs">Plants and animals also get their genes from their parents.</span> <span class="rs">So they, too, will be <b class="rw" data-nghia="tương tự">similar</b> in <b class="rw" data-nghia="ngoại hình">appearance</b> to their parents.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">✔ True or False</div>
+      <div class="rhead">Questions 8–12</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 8–13 · TRUE / FALSE</div>
+          <div class="qhead">Questions 8–11 · TRUE / FALSE</div>
           <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
           <div class="qvi">TRUE = the text agrees · FALSE = the text says the opposite. Answer on your own first.</div>
-          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Đối chiếu với bài đọc bên trái. Nộp bài xong, bấm vào số câu để xem chỗ chứa đáp án.</div>
-          <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">8</span>The writer’s father is short.</div><div class="tfwrap"><div class="qopt" data-q="tf48">True</div><div class="qopt" data-q="tf48" data-ok="">False</div></div><span class="fix">✎ The writer’s father is <b>tall</b>.</span></div></div>
-          <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">9</span>Many people in the world look like their parents.</div><div class="tfwrap"><div class="qopt" data-q="tf49" data-ok="">True</div><div class="qopt" data-q="tf49">False</div></div><span class="fix"></span></div></div>
-          <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">10</span>The information in our genes is like a short list of instructions.</div><div class="tfwrap"><div class="qopt" data-q="tf50">True</div><div class="qopt" data-q="tf50" data-ok="">False</div></div><span class="fix">✎ The information in our genes is like a <b>long</b> list of instructions.</span></div></div>
-          <div class="qitem" data-qn="51"><div class="tfrow tfcheck" data-qn="51"><div class="qt"><span class="qno">11</span>The writer and the father have a lot of the same genes.</div><div class="tfwrap"><div class="qopt" data-q="tf51" data-ok="">True</div><div class="qopt" data-q="tf51">False</div></div><span class="fix"></span></div></div>
-          <div class="qitem" data-qn="52"><div class="tfrow tfcheck" data-qn="52"><div class="qt"><span class="qno">12</span>The writer and the father have the same hair color.</div><div class="tfwrap"><div class="qopt" data-q="tf52" data-ok="">True</div><div class="qopt" data-q="tf52">False</div></div><span class="fix"></span></div></div>
-          <div class="qitem" data-qn="53"><div class="tfrow tfcheck" data-qn="53"><div class="qt"><span class="qno">13</span>Only people get their genes from their parents.</div><div class="tfwrap"><div class="qopt" data-q="tf53">True</div><div class="qopt" data-q="tf53" data-ok="">False</div></div><span class="fix">✎ <b>Plants and animals</b> also get their genes from their parents.</span></div></div>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Đối chiếu với bài đọc ở trên. Nộp bài xong, bấm vào số câu để xem chỗ chứa đáp án.</div>
+          <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">8</span>Many people in the world look like their parents.</div><div class="tfwrap"><div class="qopt" data-q="tf49" data-ok="">True</div><div class="qopt" data-q="tf49">False</div></div><span class="fix"></span></div></div>
+          <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">9</span>The information in our genes is like a short list of instructions.</div><div class="tfwrap"><div class="qopt" data-q="tf50">True</div><div class="qopt" data-q="tf50" data-ok="">False</div></div><span class="fix">✎ The information in our genes is like a <b>long</b> list of instructions.</span></div></div>
+          <div class="qitem" data-qn="51"><div class="tfrow tfcheck" data-qn="51"><div class="qt"><span class="qno">10</span>The writer and the father have a lot of the same genes.</div><div class="tfwrap"><div class="qopt" data-q="tf51" data-ok="">True</div><div class="qopt" data-q="tf51">False</div></div><span class="fix"></span></div></div>
+          <div class="qitem" data-qn="53"><div class="tfrow tfcheck" data-qn="53"><div class="qt"><span class="qno">11</span>Only people get their genes from their parents.</div><div class="tfwrap"><div class="qopt" data-q="tf53">True</div><div class="qopt" data-q="tf53" data-ok="">False</div></div><span class="fix">✎ <b>Plants and animals</b> also get their genes from their parents.</span></div></div>
         </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="13" data-p="4">
-<div class="phead"><span class="pso">Phần 4/5</span> · Main idea + discuss · câu 14</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Why Do We Look Like Our Parents?</div>
-      <div class="rtext">
-        <div class="rbanner"><div><div>Cell → chromosome → DNA → gene</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">My father and I look alike.</span> <span class="rs">He's tall, and I'm tall.</span> <span class="rs">His hair is brown, and my hair is brown.</span> <span class="rs">We both have blue eyes.</span> <span class="rs">It is not unusual for a father and child to look alike.</span> <span class="rs">Billions of people around the world look just like their parents.</span> <span class="rs">Why?</span> <span class="rs">It is because of our genes, the pieces of DNA found in our cells.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes have all the information that makes us look the way we do.</span> <span class="rs">This information is like a long list of instructions.</span> <span class="rs">It tells our bodies how to make our eyes, ears, arms, legs, and all the other parts of our bodies.</span> <span class="rs">Our genes come in pairs: one gene in each pair comes from our mother, and the other gene comes from our father.</span> <span class="rs">So I have a lot of the same information, from the same genes, as my father.</span> <span class="rs">And that information makes my eyes and hair look like his.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">All living things have genes.</span> <span class="rs">People have about 20,000 genes.</span> <span class="rs">Cats and dogs have about the same number as we do.</span> <span class="rs">Some plants have many more.</span> <span class="rs">For example, a tomato has nearly 32,000 genes, and rice has more than 50,000.</span> <span class="rs">Plants and animals also get their genes from their parents.</span> <span class="rs">So they, too, will be similar in appearance to their parents.</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">💡 Main idea · Choose A, B or C</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Question 14 · What’s the main idea of the text?</div>
+              <div class="qgroup">
+          <div class="qhead">Question 12 · Main idea</div>
           <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Ý chính của cả bài là gì? Chọn một đáp án.</div>
-          <div class="qitem" data-qn="19"><span class="qno">14</span>
-            <div class="qopt" data-q="mi" data-ok="">a · Genes are in all living things and make us look like our parents.</div>
-            <div class="qopt" data-q="mi">b · Only people and animals have genes.</div>
-            <div class="qopt" data-q="mi">c · Rice has more genes than any other plant.</div>
+          <div class="qitem" data-qn="19"><div class="qt"><span class="qno">12</span>What is the main idea of the text?</div>
+            <div class="qopt" data-q="mi" data-ok="">A · Genes make living things look like their parents.</div><div class="qopt" data-q="mi">B · Children get genes from both parents.</div><div class="qopt" data-q="mi">C · Some plants have more genes than people.</div>
           </div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">💭 Think on your own · 30 seconds</div>
-          <div class="qvi">Who do you look like in your family? Which part looks the same?</div>
-          <div class="qvi-vi">👉 Tự nghĩ 30 giây: em giống ai trong nhà, giống ở chỗ nào? Thầy gọi 2–3 em.</div>
         </div>
       </div>
     </div>
@@ -380,26 +349,31 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="5" id="extra">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ✍ Vocabulary review · câu 15–20</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
+<section class="phan" data-si="17" data-p="5" id="extra">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ✍ Vocabulary review · câu 13–18</div>
+<details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>Why do you look like your family? 👨‍👩‍👧</h2>
+  <div class="vi">Dùng bài đọc. Viết 2 câu (câu 2: người nhà hoặc nhân vật em thích), rồi tự soát 3 ô. Em khá đọc thêm câu ⭐.</div>
+  <div class="sub"><b>Write two sentences. Use the text. For sentence 2, choose a family member or a character.</b></div>
+  <div class="note"><div class="big">Children look like their parents <b>because</b> ___.</div><div class="big">I look like my ___ because we both <b>have</b> ___.</div><div class="sub"><b>Example:</b> <i>Koalas look like bears because they have round ears. I look like my cousin because we both have curly hair.</i></div><div class="sub">⭐ My ___ has ___, but I have ___.</div></div>
+  <div class="sub">☐ <b>because</b> + a full sentence &nbsp;☐ <b>have</b> + a look (curly hair) &nbsp;☐ capital letter + full stop &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 2 · Describing People</span></div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · Vocabulary review</div>
   <h2>Complete the sentences</h2>
-  <div class="sub">Tap a word, then tap a gap. (alike · appearance · half · pair · rice · similar)</div>
+  <div class="sub">Choose a word in each gap.</div>
   <div>
     <span class="tuchip">pair</span><span class="tuchip">half</span><span class="tuchip">similar</span><span class="tuchip">alike</span><span class="tuchip">rice</span><span class="tuchip">appearance</span>
   </div>
   <div class="grid">
-    <div class="crow" data-qn="20"><span class="qno">15</span> Some people eat <select class="blank" data-w="rice"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> every day.</div>
-    <div class="crow" data-qn="21"><span class="qno">16</span> Tomatoes and apples have <select class="blank" data-w="similar"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> colors, but they are very different.</div>
-    <div class="crow" data-qn="54"><span class="qno">17</span> My sister and I think <select class="blank" data-w="alike"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select>. We always like the same things.</div>
-    <div class="crow" data-qn="23"><span class="qno">18</span> I need to buy a new <select class="blank" data-w="pair"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> of shoes.</div>
-    <div class="crow" data-qn="24"><span class="qno">19</span> Your <select class="blank" data-w="appearance"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> is the first thing people see when they meet you.</div>
-    <div class="crow" data-qn="25"><span class="qno">20</span> We waited for <select class="blank" data-w="half"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> an hour.</div>
+    <div class="crow" data-qn="20"><span class="qno">13</span> Some people eat <select class="blank" data-w="rice"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> every day.</div>
+    <div class="crow" data-qn="21"><span class="qno">14</span> Tomatoes and apples have <select class="blank" data-w="similar"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> colors, but they are very different.</div>
+    <div class="crow" data-qn="54"><span class="qno">15</span> My sister and I think <select class="blank" data-w="alike"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select>. We always like the same things.</div>
+    <div class="crow" data-qn="23"><span class="qno">16</span> I need to buy a new <select class="blank" data-w="pair"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> of shoes.</div>
+    <div class="crow" data-qn="24"><span class="qno">17</span> Your <select class="blank" data-w="appearance"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> is the first thing people see when they meet you.</div>
+    <div class="crow" data-qn="25"><span class="qno">18</span> We waited for <select class="blank" data-w="half"><option value="">— chọn —</option><option>pair</option><option>half</option><option>similar</option><option>alike</option><option>rice</option><option>appearance</option></select> an hour.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -418,7 +392,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC3L1', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"tf49": {"buoc": ["<b>Billions of people</b> = hàng tỉ người, tức là rất nhiều người, nên là <b>True</b>."], "vi_sao_sai": "Câu hỏi thay <b>billions of</b> bằng <b>many</b> nên trông khác bài, nhưng ý vẫn là có nhiều người."}, "tf50": {"buoc": ["Bài nói <b>a long list</b> (danh sách dài), câu hỏi nói <b>a short list</b> (danh sách ngắn), nên là <b>False</b>."], "vi_sao_sai": "Cả câu giống bài, chỉ khác đúng một từ: <b>long</b> đã bị đổi thành <b>short</b>."}, "tf51": {"buoc": ["Người viết và bố có nhiều thông tin giống nhau, lấy từ <b>the same genes</b> (cùng những gen), nên là <b>True</b>."], "vi_sao_sai": "Câu trong bài dài, lại có chữ <b>information</b> chen vào, nên em dễ bỏ sót cụm <b>the same genes</b>."}, "tf53": {"buoc": ["Cây và con vật cũng (<b>also</b>) nhận gen từ bố mẹ, nên chữ <b>Only</b> (chỉ) làm câu sai: <b>False</b>."], "vi_sao_sai": "Đoạn 1 và 2 nói về người nên em dễ chọn True; phải đọc tới cuối đoạn 3 mới gặp câu này."}, "mi": {"buoc": ["Tên bài hỏi vì sao ta giống bố mẹ, và cả bài trả lời là nhờ gen, kể cả với cây và con vật, nên chọn A."], "vi_sao_sai": "Câu C đúng với bài, nhưng chỉ là một chi tiết ở đoạn 3."}, "sk60": {"buoc": ["Câu đầu nói ngay hai chị em không giống nhau chút nào, các câu sau chỉ kể thêm chỗ khác nhau, nên chọn B."], "vi_sao_sai": "Câu A đúng với bài, nhưng chỉ là một chi tiết về tóc của Rosa."}, "#9.2": {"buoc": ["<b>We both</b> = cả hai bố con: mắt của họ màu <b>blue</b> (xanh dương)."], "vi_sao_sai": "<b>Brown</b> (nâu) là màu tóc của hai bố con, không phải màu mắt."}, "#9.3": {"buoc": ["Câu hỏi chép gần y câu đầu đoạn 2, và chữ bị bỏ trống là <b>information</b> (thông tin)."], "vi_sao_sai": "<b>Instructions</b> (chỉ dẫn) nằm ở câu sau, khi bài so sánh thông tin ấy với một danh sách chỉ dẫn."}, "#9.4": {"buoc": ["Mỗi cặp gen có một cái từ mẹ, một cái từ bố; câu hỏi đã có <b>father</b> nên chỗ trống là <b>mother</b>."], "vi_sao_sai": "<b>Parents</b> là cả bố lẫn mẹ, mà bố đã được nhắc riêng ở cuối câu rồi."}, "#10.5": {"buoc": ["<b>People</b> trong bài ứng với <b>a person</b> trong câu hỏi: khoảng <b>20,000</b> gen."], "vi_sao_sai": "<b>32,000</b> là số gen của cà chua, nằm ở câu phía sau."}, "#10.6": {"buoc": ["<b>The same number</b> = cùng số lượng: chó mèo có số gen gần bằng người."], "vi_sao_sai": "Chữ <b>genes</b> đã in sẵn sau chỗ trống, điền lại là lặp."}, "#10.7": {"buoc": ["<b>Nearly</b> và <b>almost</b> cùng nghĩa «gần», nên số gen của cà chua là <b>32,000</b>."], "vi_sao_sai": "<b>50,000</b> là số của cây lúa (<b>rice</b>), đứng ở cuối câu."}, "#17.13": {"buoc": ["Sau <b>eat</b> cần một món ăn, và món nhiều người ăn hằng ngày là <b>rice</b> (cơm, gạo)."], "vi_sao_sai": "<b>Half</b> (một nửa) đứng một mình thì chưa biết ăn nửa cái gì."}, "#17.14": {"buoc": ["Cà chua và táo có màu gần giống nhau, nên là <b>similar colors</b> (màu tương tự)."], "vi_sao_sai": "<b>Alike</b> cũng nghĩa là giống nhau, nhưng đứng sau động từ (<b>look alike</b>), không đứng trước <b>colors</b>."}, "#17.15": {"buoc": ["<b>Think alike</b> = suy nghĩ giống nhau, nên hai chị em luôn thích cùng một thứ."], "vi_sao_sai": "<b>Similar</b> là tính từ, thường đi với danh từ hoặc sau <b>are</b>; đi với <b>think</b> thì dùng <b>alike</b>."}, "#17.16": {"buoc": ["Giày đi theo đôi, nên nói <b>a pair of shoes</b> (một đôi giày)."], "vi_sao_sai": "<b>Half</b> là một nửa, mà mua giày thì phải mua cả đôi."}, "#17.17": {"buoc": ["Điều người khác thấy đầu tiên khi gặp em là <b>appearance</b> (vẻ ngoài)."], "vi_sao_sai": "<b>Pair</b> là một đôi, dùng cho những thứ đi theo cặp như đôi giày."}, "#17.18": {"buoc": ["<b>Half an hour</b> = nửa tiếng, tức là 30 phút."], "vi_sao_sai": "<b>Similar</b> (tương tự) không đứng trước <b>an hour</b>; chỗ này cần từ cho biết đợi bao lâu."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -571,9 +545,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -582,6 +556,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -604,17 +579,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

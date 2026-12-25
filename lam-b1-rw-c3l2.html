@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B1-RW-C3L2 · A trip with a surprise · làm bài</title>
+<title>B1 RW Ch3 L2 · A trip with a surprise · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,103 +217,57 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="B1RWC3L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>B1-RW-C3L2 · A trip with a surprise</h1>
+<h1>B1 RW Ch3 L2 · A trip with a surprise</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="6" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Past simple or past continuous? · câu 1–4</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Grammar · past simple or past continuous?</summary><div class="kick k-lav"><span class="dot"></span>Grammar review</div>
-  <h2>past simple · past continuous ⏯</h2>
-  <div class="vi">Quá khứ đơn: việc đã xong, nối nhau · Quá khứ tiếp diễn: việc đang diễn ra lúc ấy.</div>
-  <div class="grid">
-    <div class="card"><div class="sub"><b>past simple</b> — finished actions, one after another: <i>I opened the door, turned on the light and sat down.</i></div></div>
-    <div class="card"><div class="sub"><b>was / were + -ing</b> — in progress at a past time: <i>At 8 p.m. we were having dinner.</i></div></div>
-    <div class="card"><div class="sub"><b>when</b> — an event can happen during an action: <i>I was reading when the phone rang.</i></div></div>
+<section class="phan" data-si="4" data-p="1">
+<div class="phead"><span class="pso">Phần 1/6</span> · 📖 X-ray the model · how is it built? · câu 1–4</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 📥 Pick your trip</summary><div class="kick k-amber"><span class="dot"></span>📥 Pick your trip · with the homework check · not graded</div>
+  <h2>Choose ONE trip. Something surprising happened! 📥</h2>
+  <div class="vi">Chọn một chuyến đi có chuyện bất ngờ. Thật hay tưởng tượng đều được.</div>
+  <div class="grid twocol">
+    <div class="card"><div class="big">Where were you?</div><div class="sub"><b>A</b> · on a school trip<br><b>B</b> · on a family holiday<br><b>C</b> · at your grandparents’ house<br><b>D</b> · on a day out in your town<br><b>E</b> · another place</div><div class="sub">Small surprises are fine: a lost bag, a visitor, the wrong day …</div></div>
+    <div class="card"><div class="big">💬 First try · one minute</div><div class="sub">What was the surprise, and why did it happen? Type <b>two sentences</b> in the chat.<br><br>Don’t delete them: at the end you will write them again, better.</div><div class="vi">Cứ viết như em vẫn viết. Cuối buổi em so hai bản.</div></div>
   </div>
-  <div class="sub">💡 The reading may continue afterwards.</div></details>
-<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Practice · 4 questions</div>
-  <h2>Past simple or past continuous? ⏯</h2>
-  <div class="vi">Chọn dạng đúng: A hoặc B. Chú ý từ chỉ thời gian. 🔑 chấm điểm.</div>
-  <div class="sub">Choose the correct form: <b>A</b> or <b>B</b>. Look at the time words.</div>
-  <div class="grid twocol">
-    <div class="crow" data-qn="1"><span class="qno">1</span>At nine o’clock last night, I ______, so I didn’t see your message.<br><span class="qopt inline" data-q="g1">A · slept</span><span class="qopt inline" data-q="g1" data-ok="">B · was sleeping</span></div>
-    <div class="crow" data-qn="2"><span class="qno">2</span>Lan got off the bus, ______ her bag and ran into the school.<br><span class="qopt inline" data-q="g2" data-ok="">A · picked up</span><span class="qopt inline" data-q="g2">B · was picking up</span></div>
-    <div class="crow" data-qn="3"><span class="qno">3</span>This time last Sunday, my parents and I ______ in a boat on the river.<br><span class="qopt inline" data-q="g3">A · sat</span><span class="qopt inline" data-q="g3" data-ok="">B · were sitting</span></div>
-    <div class="crow" data-qn="4"><span class="qno">4</span>We were walking along the river when suddenly it ______ to rain.<br><span class="qopt inline" data-q="g4" data-ok="">A · started</span><span class="qopt inline" data-q="g4">B · was starting</span></div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="8" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · ✍ Which happened first? · câu 5–8</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Grammar · past perfect: what happened earlier</summary><div class="kick k-lav"><span class="dot"></span>Grammar · new at B1</div>
-  <h2>past perfect ⏪</h2>
-  <div class="vi">Quá khứ hoàn thành (had + V3): làm rõ việc nào đã xong TRƯỚC.</div>
-  <div class="grid">
-    <div class="card"><div class="sub"><b>had</b> + past participle — <i>When we arrived, the boat <b>had left</b>.</i> (It left first. We missed it.)</div></div>
-    <div class="card"><div class="sub"><i>When we arrived, the boat <b>left</b>.</i> (We arrived, and then it left.)</div></div>
-    <div class="card"><div class="sub">Use the past perfect when an action was already complete before another past event.</div></div>
-  </div>
-  <div class="sub">💡 Order already clear (<i>after, before, then</i>)? The past simple is fine too.</div></details>
-<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Practice · 4 questions</div>
-  <h2>Which happened first? ⏪</h2>
-  <div class="vi">Đọc câu. Việc nào xảy ra trước? A = việc thứ nhất · B = việc thứ hai · C = hai việc diễn ra cùng lúc. (Câu 7 có dòng hỏi riêng.) 🔑 chấm điểm.</div>
-  <div class="sub">Read the sentence. Which action happened first? Choose <b>A</b>, <b>B</b> or <b>C</b>.</div>
-  <div class="grid twocol">
-    <div class="crow" data-qn="5"><span class="qno">5</span>When we got to the station, the train had left.<br><span class="qopt inline" data-q="g5">A · We got to the station.</span><span class="qopt inline" data-q="g5" data-ok="">B · The train left.</span><span class="qopt inline" data-q="g5">C · They happened at the same time.</span></div>
-    <div class="crow" data-qn="6"><span class="qno">6</span>Minh had already eaten when his friends arrived with a pizza.<br><span class="qopt inline" data-q="g6" data-ok="">A · Minh ate.</span><span class="qopt inline" data-q="g6">B · His friends arrived.</span><span class="qopt inline" data-q="g6">C · They happened at the same time.</span></div>
-    <div class="crow" data-qn="7"><span class="qno">7</span>While Dad was driving, my sister and I were singing. <b>How are the two actions related?</b><br><span class="qopt inline" data-q="g7">A · Dad finished driving before the singing began.</span><span class="qopt inline" data-q="g7">B · The singing finished before Dad started driving.</span><span class="qopt inline" data-q="g7" data-ok="">C · The two actions were happening during the same period.</span></div>
-    <div class="crow" data-qn="8"><span class="qno">8</span>By the time we reached the top of the hill, the sun had gone down.<br><span class="qopt inline" data-q="g8">A · We reached the top.</span><span class="qopt inline" data-q="g8" data-ok="">B · The sun went down.</span><span class="qopt inline" data-q="g8">C · They happened at the same time.</span></div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="9" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · ✍ Choose the correct form · câu 9–12</div>
-
-<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Practice · 4 questions</div>
-  <h2>Choose the correct form ✍</h2>
-  <div class="vi">Chọn dạng đúng: A, B hoặc C. Chỉ một dạng khớp nghĩa cả câu. 🔑 chấm điểm.</div>
-  <div class="sub">Choose the correct form: <b>A</b>, <b>B</b> or <b>C</b>. Only one fits the meaning of the whole sentence.</div>
-  <div class="grid twocol">
-    <div class="crow" data-qn="9"><span class="qno">9</span>When we arrived at the cinema, the film ______, so we missed the first twenty minutes.<br><span class="qopt inline" data-q="g9">A · started</span><span class="qopt inline" data-q="g9">B · was starting</span><span class="qopt inline" data-q="g9" data-ok="">C · had started</span></div>
-    <div class="crow" data-qn="10"><span class="qno">10</span>At four yesterday, we ______ along the coast.<br><span class="qopt inline" data-q="g10">A · are cycling</span><span class="qopt inline" data-q="g10" data-ok="">B · were cycling</span><span class="qopt inline" data-q="g10">C · have cycled</span></div>
-    <div class="crow" data-qn="11"><span class="qno">11</span>Last night I ______ my homework, had dinner and went to bed early.<br><span class="qopt inline" data-q="g11" data-ok="">A · finished</span><span class="qopt inline" data-q="g11">B · was finishing</span><span class="qopt inline" data-q="g11">C · finish</span></div>
-    <div class="crow" data-qn="12"><span class="qno">12</span>By the time we got to the beach, the rain ______ completely and the sun was shining.<br><span class="qopt inline" data-q="g12">A · has stopped</span><span class="qopt inline" data-q="g12">B · was stopping</span><span class="qopt inline" data-q="g12" data-ok="">C · had stopped</span></div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="10" data-p="4">
-<div class="phead"><span class="pso">Phần 4/5</span> · 📖 Model paragraph · setting · earlier event · câu 13–14</div>
-
+  <div class="card chiONha"><div class="sub">🏠 <b>On your own?</b> Write your two sentences on paper. No idea? Choose A, B, C or D and invent the surprise. Keep the paper: you will compare at the end.</div></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Model paragraph · A trip with a surprise</div><div class="sub">📖 Read the model paragraph.</div>
+      <div class="rhead">Model story · A trip with a surprise</div><div class="sub">📖 Read the story.</div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Last April, my class went on a trip to an old town by a river.</span> <span class="rs">We set off at six in the morning, and everyone was singing on the bus.</span> <span class="rs">At about nine, we were walking to the boat station when our teacher suddenly stopped.</span> <span class="rs">She was looking for our boat tickets, but she couldn’t find them.</span> <span class="rs">She had left them on the bus!</span> <span class="rs">The bus was already far away, so we couldn’t turn back.</span> <span class="rs">While we were waiting for the driver, a tour guide taught us to make paper lanterns.</span> <span class="rs">Half an hour later, the driver came back with the tickets.</span> <span class="rs">In the end, the boat trip was fun, but the lanterns were the best surprise.</span> <span class="rs">I still keep mine on my desk.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Last April, my class went on a trip to an old town by a river.</span> <span class="rs">We set off at six in the morning, and everyone was singing on the bus.</span> <span class="rs">At about nine, we were walking to the boats when our teacher suddenly stopped.</span> <span class="rs">She was looking for our boat tickets, but she couldn’t find them.</span> <span class="rs">She had left them on the bus!</span> <span class="rs">The bus was already far away, so she called the driver.</span> <span class="rs">While we were waiting for him, a tour guide taught us to make paper lanterns.</span> <span class="rs">Half an hour later, the driver came back with the tickets.</span> <span class="rs">In the end, the boat trip was fun, but the lanterns were the best surprise.</span> <span class="rs">I still keep mine on my desk.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 13–14</div>
-<div class="vi">Đọc đoạn mẫu, tìm phần bối cảnh và việc xảy ra trước. Chọn A, B hoặc C. 🔑 chấm điểm.</div><div class="rqs">
+      <div class="rhead">🩻 How is it built?</div>
+<div class="vi">Mỗi phần trong bài mẫu làm việc gì? Chọn A, B hoặc C.</div><div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 13–14 · Setting · earlier event</div>
-          <span class="qrule">Read the model paragraph. Choose <b>A</b>, <b>B</b> or <b>C</b>.</span>
-          <div class="qvi-vi">👉 Đọc đoạn mẫu rồi chọn đáp án đúng.</div>
-          <div class="qitem" data-qn="13"><div class="qt"><span class="qno">13</span><b>SETTING:</b> Which sentence tells us when and where the story happens?</div>
-            <div class="qopt" data-q="r13" data-ok="">A · Last April, my class went on a trip to an old town by a river.</div>
-            <div class="qopt" data-q="r13">B · Half an hour later, the driver came back with the tickets.</div>
-            <div class="qopt" data-q="r13">C · I still keep mine on my desk.</div>
+          <div class="qhead">Questions 1–4 · How is it built?</div>
+          <span class="qrule">Look at what each part <b>does</b>. Choose <b>A</b>, <b>B</b> or <b>C</b>.</span>
+          <div class="qvi-vi">👉 Đọc cả bài một lượt trước, rồi mới trả lời.</div>
+          <div class="qitem" data-qn="1"><div class="qt"><span class="qno">1</span>What does the first sentence tell us?</div>
+            <div class="qopt" data-q="r1" data-ok="">A · the time and the place</div>
+            <div class="qopt" data-q="r1">B · how the trip ended</div>
+            <div class="qopt" data-q="r1">C · what went wrong that day</div>
           </div>
-          <div class="qitem" data-qn="14"><div class="qt"><span class="qno">14</span><b>EARLIER EVENT:</b> What happened before the teacher began to search for the tickets?</div>
-            <div class="qopt" data-q="r14">A · A tour guide showed the class how to make lanterns.</div>
-            <div class="qopt" data-q="r14" data-ok="">B · The teacher left the tickets on the bus.</div>
-            <div class="qopt" data-q="r14">C · The driver returned with the tickets.</div>
+          <div class="qitem" data-qn="2"><div class="qt"><span class="qno">2</span>Which words tell the reader: something unexpected is coming?</div>
+            <div class="qopt" data-q="r2">A · “At about nine”</div>
+            <div class="qopt" data-q="r2">B · “by a river”</div>
+            <div class="qopt" data-q="r2" data-ok="">C · “suddenly stopped”</div>
+          </div>
+          <div class="qitem" data-qn="3"><div class="qt"><span class="qno">3</span>“She had left them on the bus!” When did this happen?</div>
+            <div class="qopt" data-q="r3">A · after the driver came back</div>
+            <div class="qopt" data-q="r3" data-ok="">B · before she looked for the tickets</div>
+            <div class="qopt" data-q="r3">C · while the class was making lanterns</div>
+          </div>
+          <div class="qitem" data-qn="4"><div class="qt"><span class="qno">4</span>What do the last two sentences give us?</div>
+            <div class="qopt" data-q="r4">A · the name of the town and the river</div>
+            <div class="qopt" data-q="r4">B · a new problem on the way home</div>
+            <div class="qopt" data-q="r4" data-ok="">C · the ending and the writer’s feeling</div>
           </div>
         </div>
       </div>
@@ -321,31 +276,107 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="16" data-p="5" id="extra">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ✍ Mistake hunt · câu 15–20</div>
-
-<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Mistake hunt · 6 sentences</div>
-  <h2>Fix the mistake 🕵️</h2>
-  <div class="vi">Chỉ sửa phần trong ngoặc [ ]. Giữ nguyên nghĩa câu. Dùng ngữ pháp trong bài. Gõ phần đúng vào ô. 🔑 chấm điểm.</div>
-  <div class="sub">Replace only the words in brackets. Keep the meaning. Use the grammar from this lesson.</div>
+<section class="phan" data-si="6" data-p="2">
+<div class="phead"><span class="pso">Phần 2/6</span> · ✍ Which came first? · câu 5–10</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Grammar · three tenses</summary><div class="kick k-lav"><span class="dot"></span>📘 New grammar</div>
+  <h2>What had happened BEFORE that? ⏪</h2>
+  <div class="vi">Kể chuyện bất ngờ trước, rồi quay lại việc đã xong TRƯỚC đó để giải thích vì sao: had + V3. Chủ ngữ nào cũng dùng had.</div>
   <div class="grid">
-    <div class="crow" data-qn="15"><span class="qno">15</span>When we arrived at the party, most of the guests <b>[have]</b> already gone home, so it was quiet. → <input class="gap" data-a="had" placeholder="fix"></div>
-    <div class="crow" data-qn="16"><span class="qno">16</span>At ten o’clock last night, I <b>[am reading]</b> a book in bed. → <input class="gap" data-a="was reading" placeholder="fix"></div>
-    <div class="crow" data-qn="17"><span class="qno">17</span>By the time I finished my homework, my brothers <b>[have eaten]</b> all the pizza. → <input class="gap" data-a="had eaten" placeholder="fix"></div>
-    <div class="crow" data-qn="18"><span class="qno">18</span>Yesterday I got up, <b>[brush]</b> my teeth and left for school. → <input class="gap" data-a="brushed" placeholder="fix"></div>
-    <div class="crow" data-qn="19"><span class="qno">19</span>We <b>[was waiting]</b> for the bus when it started to rain. → <input class="gap" data-a="were waiting" placeholder="fix"></div>
-    <div class="crow" data-qn="20"><span class="qno">20</span>When I got to class, I realised that I had <b>[forget]</b> my book at home. → <input class="gap" data-a="forgotten" placeholder="fix"></div>
+    <div class="card"><div class="sub"><b>1 · You know these · going on → what happened</b> <br><i>We <b>were having</b> dinner when the lights <b>went</b> out.</i></div></div>
+    <div class="card"><div class="sub"><b>2 · NEW · had + V3 = BEFORE that · hadn’t + V3 = not yet</b> <br><i>The lights went out because a storm <b>had damaged</b> the power line.</i></div></div>
+    <div class="card"><div class="sub"><b>V3</b> damage → <b>damaged</b> · break → <b>broken</b> · give → <b>given</b> · eat → <b>eaten</b> · take → <b>taken</b> · leave → <b>left</b> · win → <b>won</b> · forget → <b>forgotten</b></div></div>
+    <div class="card"><div class="sub"><b>⚠</b> Clear order (<i>then</i>, <i>after</i>)? Past simple is fine.</div></div>
+  </div></details>
+<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Practice · 6 questions</div>
+  <h2>Which came first? ✍</h2><div class="sub" data-va="VA-LENHGO-24-12">Questions 6–9: use <b>had</b> or <b>hadn’t</b> + V3.</div>
+  <div class="vi">Câu 5, 10: chọn A, B hoặc C. Câu 6–9: gõ had hoặc hadn’t + V3 của động từ trong ngoặc: việc ấy đã xong (hoặc chưa xảy ra) TRƯỚC việc đang kể.</div>
+  <div class="grid twocol">
+    <div class="crow" data-qn="5"><span class="qno">5</span> “When Dad came home, we had eaten dinner.” What does this mean?<br><span class="qopt inline" data-q="g5">A · We waited and ate with Dad.</span><span class="qopt inline" data-q="g5">B · We started dinner after Dad came.</span><span class="qopt inline" data-q="g5" data-ok="">C · We finished dinner before Dad came.</span></div>
+    <div class="crow" data-qn="6"><span class="qno">6</span> We ran to the stadium. When we arrived, the match <input class="gap" data-a="hadn’t started|had not started" placeholder="2–3 words"> <i>(not / start)</i>, so we saw all of it! <i class="soTu">(2–3 words)</i></div>
+    <div class="crow" data-qn="7"><span class="qno">7</span> <i>First, Minh gave his key to his sister. Then he got home.</i><br>→ Minh couldn’t open the door because he <input class="gap" data-a="had given|'d given" placeholder="2 words"> <i>(give)</i> his key to his sister. <i class="soTu">(2 words)</i></div>
+    <div class="crow" data-qn="8"><span class="qno">8</span> <i>In order: Linh’s team won, and then everybody danced.</i><br>→ Surprise first: Everybody was dancing! Linh’s team <input class="gap" data-a="had won" placeholder="2 words"> <i>(win)</i> the match. <i class="soTu">(2 words)</i></div>
+    <div class="crow" data-qn="9"><span class="qno">9</span> Nga couldn’t call us because she <input class="gap" data-a="had forgotten|'d forgotten" placeholder="2 words"> <i>(forget)</i> to charge her phone. <i class="soTu">(2 words)</i></div>
+    <div class="crow" data-qn="10"><span class="qno">10</span> Nam ______ home at six, walked to the station and caught the first train.<br><span class="qopt inline" data-q="g10">A · had left</span><span class="qopt inline" data-q="g10" data-ok="">B · left</span><span class="qopt inline" data-q="g10">C · has left</span></div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="7" data-p="3">
+<div class="phead"><span class="pso">Phần 3/6</span> · 🧱 Build a paragraph · start · câu 11–12</div>
+
+<div class="cham"><div class="kick k-green"><span class="dot"></span>🧱 Together 1/2 · 2 questions</div>
+  <h2>Build a story: a day at the beach 🧱</h2>
+  <div class="vi">Cả lớp dựng chung MỘT đoạn, từng câu một.</div>
+  <div class="sub">We make ONE story together, one sentence at a time.<br>It starts: <i>“Last summer, my family went to the beach for a day.”</i></div>
+  <div class="grid">
+    <div class="crow" data-qn="11"><span class="qno">11</span> <b>Going on → surprise.</b><br>We <input class="gap" data-a="were looking" placeholder="2 words"> <i>(look)</i> for a place to sit when Dad opened his bag and started to laugh. <i class="soTu">(2 words)</i></div>
+    <div class="crow" data-qn="12"><span class="qno">12</span> <b>The surprise.</b> Why did Dad laugh?<br><span class="qopt inline" data-q="g12" data-ok="">A · It was full of school books!</span><span class="qopt inline" data-q="g12">B · His bag was blue and quite heavy.</span><span class="qopt inline" data-q="g12">C · There were many umbrellas on the beach.</span></div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="8" data-p="4">
+<div class="phead"><span class="pso">Phần 4/6</span> · 🧱 Build a paragraph · finish · câu 13</div>
+
+<div class="cham"><div class="kick k-green"><span class="dot"></span>🧱 Together 2/2 · 1 question</div>
+  <h2>Finish our story 🧱</h2>
+  <div class="vi">Kể việc đã xảy ra trước đó, tự viết câu kết, rồi mở cả truyện.</div>
+  <div class="grid">
+    <div class="crow" data-qn="13"><span class="qno">13</span> <b>Earlier.</b> <i>“That morning, he took my brother’s bag by mistake.”</i><br>→ He <input class="gap" data-a="had taken|'d taken" placeholder="2 words"> <i>(take)</i> my brother’s bag by mistake. Our towels and lunch were still at home! <i class="soTu">(2 words)</i></div>
+  </div>
+  <div class="sub">✍ <b>The ending is missing.</b> What did the family do? Type one sentence in the chat. Then open our story.</div>
+  <div class="card chiONha"><div class="sub">🏠 <b>On your own?</b> Write this sentence on paper first. Submit questions 11–13, then open our story and compare.</div></div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="17" data-p="5" id="extra">
+<div class="phead"><span class="pso">Phần 5/6 · EXTRA</span> · ⭐ Extra · mistake hunt · câu 14–18</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 👀 From notes to a sentence</summary><div class="kick k-amber"><span class="dot"></span>👀 Together · 5 minutes · not graded</div>
+  <h2>From notes to a sentence 👀</h2>
+  <div class="vi">Xem mẫu trước, rồi tự biến ghi chú thành câu, gõ vào chat.</div>
+  <div class="grid twocol">
+    <div class="card"><div class="big">Watch 👀 &nbsp;📝 Hoa · walk in town · big crowd · film star</div><div class="sub">① <b>What was going on?</b> a walk<br>② <b>What happened?</b> saw a crowd<br>③ <b>Earlier?</b> a film star just arrived</div><div class="sub">→ <i>Hoa <b>was walking</b> in town when she <b>saw</b> a big crowd.</i><br>→ <i>A film star <b>had</b> just <b>arrived</b>.</i></div></div>
+    <div class="card"><div class="big">Your turn ✍ &nbsp;📝 cook noodles at the campsite · see: no bowls · bowls at home (leave)</div><div class="sub">Write <b>two sentences</b>: going on + what happened, then what had happened <b>earlier</b>.</div></div>
+  </div>
+  <div class="bigq">💬 Type it in the chat. We improve one together. Then fix yours.</div>
+  <div class="card chiONha"><div class="sub">🏠 <b>On your own?</b> Write on paper first. Then compare, and fix one thing in yours. <details><summary>👁 Compare with ours</summary>“We were cooking noodles at the campsite when we saw that there were no bowls.” · “We had left them at home.”</details></div></div></details>
+<div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · questions 14–18 · at home</div>
+  <h2>Fix the mistake 🕵️</h2>
+  <div class="vi">Câu 14–17: chỉ sửa phần trong ngoặc [ ], giữ nguyên nghĩa. Câu 18: chọn thứ tự hợp lý.</div>
+  <div class="sub">Questions 14–17: fix the part in brackets.</div>
+  <div class="grid">
+    <div class="crow" data-qn="14"><span class="qno">14</span> When we arrived at the party, most of the guests <b>[have]</b> already gone home. → <input class="gap" data-a="had" placeholder="1 word"> <i class="soTu">(1 word)</i></div>
+    <div class="crow" data-qn="15"><span class="qno">15</span> At ten o’clock last night, I <b>[am reading]</b> a book in bed. → <input class="gap" data-a="was reading" placeholder="2 words"> <i class="soTu">(2 words)</i></div>
+    <div class="crow" data-qn="16"><span class="qno">16</span> Yesterday I got up, <b>[brush]</b> my teeth and left for school. → <input class="gap" data-a="brushed" placeholder="1 word"> <i class="soTu">(1 word)</i></div>
+    <div class="crow" data-qn="17"><span class="qno">17</span> When I got home, I realised that I had <b>[lose]</b> my key. → <input class="gap" data-a="lost" placeholder="1 word"> <i class="soTu">(1 word)</i></div>
+    <div class="crow" data-qn="18"><span class="qno">18</span> Which order tells a clear story: setting → surprise → ending?<br><b>(1)</b> We were choosing shoes when he disappeared. <b>(2)</b> In the end, we found him in the toy shop. <b>(3)</b> Last Sunday, we took my little brother to a shopping centre.<br><span class="qopt inline" data-q="g18" data-ok="">A · 3 → 1 → 2</span><span class="qopt inline" data-q="g18">B · 1 → 2 → 3</span><span class="qopt inline" data-q="g18">C · 2 → 3 → 1</span></div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="18" data-p="6">
+<div class="phead"><span class="pso">Phần 6/6 · EXTRA</span> · ⭐ Extra · which tense fits? · câu 19–23</div>
+
+<div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · questions 19–23 · at home</div>
+  <h2>Which tense fits? ⏪</h2>
+  <div class="vi">Chọn A, B hoặc C.</div>
+  <div class="grid">
+    <div class="crow" data-qn="19"><span class="qno">19</span> “By the time we reached the top of the hill, the sun had gone down.” Which came first?<br><span class="qopt inline" data-q="g19">A · We reached the top.</span><span class="qopt inline" data-q="g19" data-ok="">B · The sun went down.</span><span class="qopt inline" data-q="g19">C · Both at the same time.</span></div>
+    <div class="crow" data-qn="20"><span class="qno">20</span> “While Dad was driving, my sister and I were singing.” What does this mean?<br><span class="qopt inline" data-q="g20" data-ok="">A · The singing and the driving went on together.</span><span class="qopt inline" data-q="g20">B · We sang before Dad started the car.</span><span class="qopt inline" data-q="g20">C · Dad stopped driving, and then we sang.</span></div>
+    <div class="crow" data-qn="21"><span class="qno">21</span> When we got to the cinema, the film ______, so we missed the first twenty minutes.<br><span class="qopt inline" data-q="g21">A · started</span><span class="qopt inline" data-q="g21">B · was starting</span><span class="qopt inline" data-q="g21" data-ok="">C · had started</span></div>
+    <div class="crow" data-qn="22"><span class="qno">22</span> This time last Sunday, my parents and I ______ in a boat on the river.<br><span class="qopt inline" data-q="g22" data-ok="">A · were sitting</span><span class="qopt inline" data-q="g22">B · had sat</span><span class="qopt inline" data-q="g22">C · have sat</span></div>
+    <div class="crow" data-qn="23"><span class="qno">23</span> Last night I ______ my homework, had dinner and went to bed early.<br><span class="qopt inline" data-q="g23">A · was finishing</span><span class="qopt inline" data-q="g23" data-ok="">B · finished</span><span class="qopt inline" data-q="g23">C · finish</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Trước buổi học sau…</h2>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">✍️ Viết bài 120–150 từ rồi bấm nộp</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnNut">📒 Ghi vào vở: ngữ pháp (chép tay)</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>✍️ Viết truyện của em dài ra: 120–150 từ, rồi bấm nộp</div><details class="tuChon"><summary>Tự chọn · Optional (1)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: ngữ pháp</div></details></div>
   <div class="sub">👋 Hẹn gặp em ở <span class="glow">RW3 · Looking for Troy</span></div>
   <div class="grid btvnViet"><div class="card">
-      <div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div>
-      <div class="sub">✍️ Write <b>120–150 words</b>: <i>A trip with a surprise</i> (real or imagined). Use the class plan: <b>setting</b> · <b>the surprise</b> · <b>what happened earlier</b> · <b>the ending</b>. Try to use the past simple and the past continuous, and <i>had + past participle</i> when you need to show what happened earlier.</div><div class="vi">Viết 120–150 từ theo dàn ý cả lớp: bối cảnh · sự việc bất ngờ · việc xảy ra trước · kết thúc. Không chép đoạn mẫu. Trên trang của em: viết vào ô bên dưới rồi bấm 📤 Nộp bài về nhà. Thầy phản hồi, em sửa và nộp lại MỘT lần.</div>
+      <div class="big">✍️ Make your story longer: 120–150 words, about YOUR trip ⭐</div>
+      <div class="sub">Keep your class story (a short one is fine). No class story? First do “Choose ONE trip”, “Plan your story” and “Write your story”.<br>Look at the model story again. It does two more things. Do them too:<br>➕ <b>What did you do next?</b> About 30 more words. <i>“While we were waiting for him, a tour guide taught us …”</i> → yours: <i>While I was / we were …, …</i> (or: <i>Then …</i>)<br>➕ <b>End it slowly</b>: how did the day end, and what do you still remember? About 30 more words. <i>“Half an hour later, …” · “I still keep mine on my desk.”</i> → yours: <i>… later, … · I still …</i><br>📍 <b>Where?</b> setting → going on + surprise → earlier → <i>While we were …</i> → <i>… later</i> → <i>In the end, …</i> → <i>I still …</i><br>☑ Is the order clear? One sentence with <i>had</i> + V3? <b>120–150 words</b>? Too short? Add one more detail to each part.<br>✉ Your teacher writes back. Fix it and submit ONE more time.</div><div class="vi">Viết tiếp truyện em đã viết trên lớp cho đủ 120–150 từ. Dùng bài mẫu để xem còn thiếu gì, không chép ý của bài mẫu. Trên trang của em: bấm ⤵ để chép bài trên lớp xuống ô bên dưới, viết tiếp rồi bấm 📤 Nộp bài về nhà. Thầy phản hồi, em sửa và nộp lại MỘT lần.</div>
     </div></div>
 </section>
 </main>
@@ -360,7 +391,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'B1RWC3L2', PRE = 'B1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {"g1": {"cau": "At nine o’clock last night, I ______, so I didn’t see your message.", "dung": "B · was sleeping", "nhieu": "A · slept", "bang_chung": "", "buoc": ["Mốc giờ cụ thể <b>At nine o'clock last night</b> (lúc 9 giờ tối qua): hỏi việc ĐANG diễn ra đúng lúc ấy.", "Đang ngủ nên không thấy tin nhắn → quá khứ tiếp diễn <b>was sleeping</b> → chọn B."], "vi_sao_sai": "<b>slept</b> kể việc ngủ như một việc trọn vẹn, không cho thấy lúc 9 giờ em đang ngủ dở — mà đó mới là lý do không thấy tin nhắn."}, "g2": {"cau": "Lan got off the bus, ______ her bag and ran into the school.", "dung": "A · picked up", "nhieu": "B · was picking up", "bang_chung": "", "buoc": ["Ba việc nối nhau, cái này xong tới cái kia: <b>got off</b> → nhặt túi → <b>ran</b>.", "Chuỗi việc đã xong dùng quá khứ đơn, cùng dạng với got off / ran → <b>picked up</b> → chọn A."], "vi_sao_sai": "<b>was picking up</b> (đang nhặt) chen vào giữa chuỗi quá khứ đơn làm câu lệch: ba việc ở đây đều xong rồi mới tới việc sau."}, "g3": {"cau": "This time last Sunday, my parents and I ______ in a boat on the river.", "dung": "B · were sitting", "nhieu": "A · sat", "bang_chung": "", "buoc": ["<b>This time last Sunday</b> (giờ này Chủ nhật tuần trước) là một thời điểm trong quá khứ.", "Việc đang diễn ra lúc ấy → <b>were sitting</b> (chủ ngữ my parents and I số nhiều) → chọn B."], "vi_sao_sai": "<b>were sitting</b> nhấn trạng thái đang ngồi trên thuyền đúng thời điểm được nhắc tới, phù hợp mục tiêu bài. <b>sat</b> là dạng quá khứ của sit và cũng có thể tả việc ngồi; không nên giải nó chỉ là hành động ngồi xuống."}, "g4": {"cau": "We were walking along the river when suddenly it ______ to rain.", "dung": "A · started", "nhieu": "B · was starting", "bang_chung": "", "buoc": ["<b>were walking</b> là việc đang diễn ra; <b>when suddenly</b> (thì bỗng nhiên) báo một việc ngắn cắt ngang.", "Việc cắt ngang dùng quá khứ đơn → <b>started</b> → chọn A."], "vi_sao_sai": "<b>started</b> kể việc trời bắt đầu mưa trong lúc chúng tôi đang đi bộ, phù hợp cách kể sự việc ở đây. <b>was starting</b> chuyển sang nhấn quá trình đang bắt đầu; không loại dạng này chỉ vì có <b>suddenly</b>."}, "g5": {"cau": "When we got to the station, the train had left.", "dung": "B · The train left.", "nhieu": "A · We got to the station.", "bang_chung": "", "buoc": ["<b>had left</b> = had + V3: việc xảy ra TRƯỚC một việc quá khứ khác.", "Tàu đã đi rồi, sau đó mới tới ga → việc xảy ra trước là tàu đi → chọn B."], "vi_sao_sai": "A là việc được kể trước trong câu, nhưng thứ tự kể không phải thứ tự xảy ra. C sai vì <b>had left</b> cho biết tàu đi xong trước."}, "g6": {"cau": "Minh had already eaten when his friends arrived with a pizza.", "dung": "A · Minh ate.", "nhieu": "B · His friends arrived.", "bang_chung": "", "buoc": ["<b>had already eaten</b> (đã ăn rồi) = việc xong trước khi bạn tới.", "Minh ăn trước, bạn mới tới với bánh pizza → chọn A."], "vi_sao_sai": "B đảo trình tự: bạn tới khi Minh đã ăn xong. C sai vì <b>had + V3</b> cho biết một việc xong trước việc kia."}, "g7": {"cau": "While Dad was driving, my sister and I were singing. How are the two actions related?", "dung": "C · The two actions were happening during the same period.", "nhieu": "A · Dad finished driving before the singing began.", "bang_chung": "", "buoc": ["<b>While</b> + hai vế đều quá khứ tiếp diễn (<b>was driving</b>, <b>were singing</b>).", "Hai việc kéo dài song song trong cùng một khoảng thời gian → chọn C."], "vi_sao_sai": "A và B đều nói việc này xong rồi mới tới việc kia, nhưng câu không có <b>had + V3</b> hay từ chỉ trước/sau — cả hai vế đều đang diễn ra."}, "g8": {"cau": "By the time we reached the top of the hill, the sun had gone down.", "dung": "B · The sun went down.", "nhieu": "A · We reached the top.", "bang_chung": "", "buoc": ["<b>had gone down</b> = had + V3: mặt trời lặn xong TRƯỚC lúc lên tới đỉnh.", "Việc xảy ra trước là mặt trời lặn → chọn B."], "vi_sao_sai": "A đứng đầu câu (sau By the time) nên dễ chọn, nhưng lúc lên tới đỉnh thì mặt trời đã lặn rồi. C sai vì <b>had gone down</b> = đã xong trước."}, "g9": {"cau": "When we arrived at the cinema, the film ______, so we missed the first twenty minutes.", "dung": "C · had started", "nhieu": "B · was starting", "bang_chung": "", "buoc": ["Vế sau: <b>so we missed the first twenty minutes</b> (nên lỡ 20 phút đầu) → phim bắt đầu từ TRƯỚC lúc tới.", "Việc xảy ra trước một việc quá khứ khác → <b>had started</b> → chọn C."], "vi_sao_sai": "<b>was starting</b> (đang bắt đầu) hay <b>started</b> (bắt đầu đúng lúc tới) thì không thể lỡ mất 20 phút đầu — mâu thuẫn với vế sau."}, "g10": {"cau": "At four yesterday, we ______ along the coast.", "dung": "B · were cycling", "nhieu": "A · are cycling", "bang_chung": "", "buoc": ["<b>At four yesterday</b> (lúc 4 giờ hôm qua) = một thời điểm trong quá khứ.", "Việc đang diễn ra lúc ấy → <b>were cycling</b> → chọn B."], "vi_sao_sai": "<b>are cycling</b> là hiện tại, sai với <b>yesterday</b>. <b>have cycled</b> (hiện tại hoàn thành) không đi với một mốc giờ đã qua."}, "g11": {"cau": "Last night I ______ my homework, had dinner and went to bed early.", "dung": "A · finished", "nhieu": "B · was finishing", "bang_chung": "", "buoc": ["Chuỗi việc kể theo thứ tự: làm bài → <b>had dinner</b> → <b>went to bed</b>.", "Cùng dạng quá khứ đơn với hai việc kia → <b>finished</b> → chọn A."], "vi_sao_sai": "<b>was finishing</b> nghĩa là đang hoàn thành, không phù hợp bằng <b>finished</b> với cách kể ba việc nối tiếp ở câu này. Không phải cứ có các việc đã xong thì cấm dùng tiếp diễn. <b>finish</b> không phù hợp với mốc <b>Last night</b> trong câu."}, "g12": {"cau": "By the time we got to the beach, the rain ______ completely and the sun was shining.", "dung": "C · had stopped", "nhieu": "B · was stopping", "bang_chung": "", "buoc": ["Câu muốn nói mưa đã tạnh hẳn trước lúc chúng tôi tới biển. Chú ý <b>completely</b>: sự việc đã hoàn tất ở mốc ấy.", "Dùng <b>had stopped</b> để diễn đạt việc hoàn tất trước một mốc quá khứ → chọn C."], "vi_sao_sai": "<b>was stopping</b> nhấn quá trình đang tạnh, không diễn đạt rõ kết quả đã tạnh hẳn cần dùng ở đây. <b>has stopped</b> là hiện tại hoàn thành, không phù hợp mốc quá khứ của câu. Không lấy riêng việc có nắng làm căn cứ loại đáp án."}, "c15": {"cau": "When we arrived at the party, most of the guests [have] already gone home, so it was quiet. → ____", "dung": "had", "nhieu": "has", "bang_chung": "", "buoc": ["Khách về TRƯỚC lúc chúng tôi tới tiệc (When we arrived) → việc xong trước một việc quá khứ.", "<b>gone</b> đã có sẵn ngoài ngoặc, chỉ đổi have → điền <b>had</b>."], "vi_sao_sai": "<b>has</b> hay <b>have</b> là hiện tại hoàn thành, không hợp chuyện đã qua. Không viết <b>were</b>: «were gone home» sai."}, "c16": {"cau": "At ten o’clock last night, I [am reading] a book in bed. → ____", "dung": "was reading", "nhieu": "read", "bang_chung": "", "buoc": ["<b>At ten o'clock last night</b> = thời điểm trong quá khứ; câu gốc nói «đang đọc».", "Giữ nghĩa «đang» → quá khứ tiếp diễn, chủ ngữ I → điền <b>was reading</b>."], "vi_sao_sai": "Đề yêu cầu giữ nghĩa đang đọc của <b>am reading</b> và chuyển về quá khứ → <b>was reading</b>. <b>read</b> không giữ cách diễn đạt đang diễn ra này; cũng không nên hiểu cứ dùng read là đã đọc xong cả quyển sách. <b>am reading</b> là hiện tại, không hợp với last night."}, "c17": {"cau": "By the time I finished my homework, my brothers [have eaten] all the pizza. → ____", "dung": "had eaten", "nhieu": "were eating", "bang_chung": "", "buoc": ["Các anh ăn hết pizza TRƯỚC lúc tôi làm xong bài (By the time …).", "Việc xong trước một việc quá khứ → điền <b>had eaten</b>."], "vi_sao_sai": "<b>were eating</b> đổi nghĩa từ «ăn hết» sang «đang ăn». <b>have eaten</b> là hiện tại hoàn thành, không hợp chuyện trong quá khứ."}, "c18": {"cau": "Yesterday I got up, [brush] my teeth and left for school. → ____", "dung": "brushed", "nhieu": "was brushing", "bang_chung": "", "buoc": ["Chuỗi việc đã xong kể theo thứ tự: <b>got up</b> → đánh răng → <b>left</b>.", "Cùng dạng quá khứ đơn → điền <b>brushed</b>."], "vi_sao_sai": "<b>was brushing</b> (đang đánh răng) chen vào chuỗi việc đã xong. Giữ nguyên <b>brush</b> là hiện tại, sai với Yesterday."}, "c19": {"cau": "We [was waiting] for the bus when it started to rain. → ____", "dung": "were waiting", "nhieu": "waited", "bang_chung": "", "buoc": ["Câu cần giữ nghĩa đang chờ xe buýt lúc trời bắt đầu mưa. <b>We</b> đi với <b>were</b>, không phải was.", "Chỉ đổi was waiting thành <b>were waiting</b>."], "vi_sao_sai": "<b>waited</b> không giữ dạng tiếp diễn mà đề yêu cầu bảo toàn; không phải waited luôn có nghĩa đã chờ xong rồi mới mưa."}, "c20": {"cau": "When I got to class, I realised that I had [forget] my book at home. → ____", "dung": "forgotten", "nhieu": "forgot", "bang_chung": "", "buoc": ["<b>had</b> nằm ngoài ngoặc → sau had cần V3 (had + V3).", "forget – forgot – <b>forgotten</b> → điền <b>forgotten</b>."], "vi_sao_sai": "<b>forgot</b> là dạng quá khứ đơn (V2), không đứng sau <b>had</b>. Nhớ: forget → forgot → forgotten."}, "r14": {"cau": "EARLIER EVENT: What happened before the teacher began to search for the tickets?", "dung": "B · The teacher left the tickets on the bus.", "nhieu": "A · A tour guide showed the class how to make lanterns.", "bang_chung": "She was looking for our boat tickets, but she couldn’t find them. She had left them on the bus!", "buoc": ["Cô giáo đang tìm vé và không thấy; câu sau dùng <b>had left</b> (had + V3) — việc xảy ra TRƯỚC lúc tìm.", "Cô đã để quên vé trên xe buýt từ trước → chọn B."], "vi_sao_sai": "Hướng dẫn viên dạy làm đèn lồng (A) xảy ra SAU, lúc cả lớp chờ tài xế. Tài xế mang vé về (C) còn xảy ra sau nữa."}, "r13": {"cau": "SETTING: Which sentence tells us when and where the story happens?", "dung": "A · Last April, my class went on a trip to an old town by a river.", "nhieu": "B · Half an hour later, the driver came back with the tickets.", "bang_chung": "Last April, my class went on a trip to an old town by a river.", "buoc": ["Bối cảnh cho biết <b>khi nào</b> và <b>ở đâu</b>.", "<b>Last April</b> (tháng Tư vừa qua) cho biết thời gian; <b>an old town by a river</b> cho biết địa điểm → chọn A."], "vi_sao_sai": "B kể một sự việc xảy ra sau đó nửa giờ, không giới thiệu thời gian và địa điểm ban đầu của cả câu chuyện. C nói người kể hiện vẫn giữ chiếc đèn, không đặt bối cảnh chuyến đi."}};
+  var LG = {"g5": {"buoc": ["«<b>had eaten</b>»: ăn xong TRƯỚC lúc bố về.", "Bữa tối xong rồi bố mới về → chọn <b>C</b>."], "vi_sao_sai": "B là nghĩa của «When Dad came home, we <b>ate</b> dinner»: bố về rồi cả nhà mới ăn. A: không có chữ nào nói cả nhà đợi bố."}, "g10": {"buoc": ["Ba việc kể đúng thứ tự: rời nhà → đi bộ ra ga → lên tàu.", "Thứ tự đã rõ → quá khứ đơn là đủ: <b>left</b> → chọn <b>B</b>."], "vi_sao_sai": "A: ở đây không cần had, vì ba việc đã kể nối nhau theo thứ tự. C dùng has: nối với bây giờ, không hợp với walked, caught."}, "g19": {"buoc": ["«had gone down» = đã lặn xong từ trước.", "Mặt trời lặn trước, mình lên tới đỉnh sau → chọn <b>B</b>."], "vi_sao_sai": "«By the time» nghĩa là «tới lúc ấy thì đã…»: trong câu này, mặt trời đã lặn trước lúc mình lên tới đỉnh."}, "g20": {"buoc": ["Cả hai vế đều là were / was + -ing, nối bằng <b>while</b>.", "Hai việc cùng kéo dài một lúc → chọn <b>A</b>."], "vi_sao_sai": "B và C kể hai việc nối nhau. Ở đây cả hai việc đều đang diễn ra (was driving, were singing), không việc nào xong rồi mới tới việc kia."}, "g21": {"buoc": ["Lỡ hai mươi phút đầu nghĩa là phim chiếu TRƯỚC lúc mình tới.", "Việc xảy ra trước → <b>had started</b> → chọn <b>C</b>."], "vi_sao_sai": "«started» nghĩa là mình tới thì phim mới bắt đầu, vậy đâu có lỡ phút nào."}, "g22": {"buoc": ["«This time last Sunday» = đúng giờ này Chủ Nhật tuần trước.", "Việc đang diễn ra lúc ấy → <b>were sitting</b> → chọn <b>A</b>."], "vi_sao_sai": "«have sat» nối với bây giờ, không đi với mốc đã qua như last Sunday. «had sat» là việc đã xong từ trước lúc ấy."}, "g23": {"buoc": ["Ba việc nối nhau: làm xong bài → ăn tối → đi ngủ.", "Chuỗi việc đã xong → <b>finished</b> → chọn <b>B</b>."], "vi_sao_sai": "«was finishing» tả lúc đang làm dở, chưa cho biết bài đã xong. «finish» là hiện tại, sai với Last night."}, "r1": {"buoc": ["Câu đầu có «<b>Last April</b>» (khi nào) và «<b>an old town by a river</b>» (ở đâu).", "Khi nào + ở đâu là bối cảnh của truyện → chọn <b>A</b>."], "vi_sao_sai": "C: vấn đề (mất vé) tới câu 4 mới có. B: kết truyện ở hai câu cuối."}, "r2": {"buoc": ["Chuyện đang bình thường: cả lớp đi bộ ra bến thuyền.", "«<b>suddenly stopped</b>» báo cho người đọc biết sắp có chuyện → chọn <b>C</b>."], "vi_sao_sai": "«At about nine» chỉ là giờ. «by a river» là nơi chốn."}, "r3": {"buoc": ["«<b>had left</b>» = had + V3: việc đã xong TRƯỚC một việc khác trong quá khứ.", "Cô để quên vé trước, rồi mới tìm vé → chọn <b>B</b>."], "vi_sao_sai": "A và C là những việc xảy ra sau: cả lớp chờ, làm lồng đèn, rồi bác tài mới quay lại."}, "r4": {"buoc": ["«<b>In the end</b>» mở phần kết; «the best surprise» là cảm nghĩ.", "Câu cuối kể người viết còn giữ lồng đèn → chọn <b>C</b>."], "vi_sao_sai": "B: vấn đề đã giải quyết xong ở câu trước (bác tài mang vé về). A: tên thị trấn không được nhắc."}, "g12": {"buoc": ["Đang ở biển mà mở túi ra thấy toàn sách học: đó mới là chuyện buồn cười.", "Câu nói điều bất ngờ → chọn <b>A</b>."], "vi_sao_sai": "B và C chỉ tả cái túi và bãi biển, đọc xong vẫn chưa biết vì sao bố cười."}, "g18": {"buoc": ["Bối cảnh: (3) có «Last Sunday», «a shopping centre». Bất ngờ: (1) em biến mất.", "Kết: (2) có «In the end» → <b>3 → 1 → 2</b>."], "vi_sao_sai": "B mở bằng (1): người đọc chưa biết «he» là ai và đang ở đâu."}, "#6.6": {"buoc": ["«we saw <b>all</b> of it»: xem được trọn trận, vậy lúc tới nơi trận đấu CHƯA bắt đầu.", "Chưa xảy ra trước lúc ấy → had not + V3 → <b>hadn’t started</b> (had not started cũng đúng)."], "vi_sao_sai": "«didn’t start» nghe như trận đấu đã không diễn ra (bị huỷ). Muốn nói «tính tới lúc ấy vẫn chưa bắt đầu» thì dùng hadn’t + V3."}, "#6.7": {"buoc": ["Đưa chìa cho chị xảy ra trước, về tới nhà xảy ra sau.", "Việc đã xong từ trước → had + V3; give – gave – <b>given</b> → <b>had given</b>."], "vi_sao_sai": "«had gave» sai: sau had phải là V3 (given), không phải quá khứ đơn (gave)."}, "#6.8": {"buoc": ["Câu sau kể cảnh bất ngờ trước (ai cũng đang nhảy múa), rồi mới quay lại giải thích.", "Đội thắng xảy ra TRƯỚC → had + V3; win – won – <b>won</b> → <b>had won</b>."], "vi_sao_sai": "«has won» nối với bây giờ. Cả câu kể chuyện đã qua (was dancing), nên dùng had."}, "#6.9": {"buoc": ["Quên sạc điện thoại xảy ra TRƯỚC, không gọi được là việc sau.", "Việc đã xong từ trước → had + V3; forget – forgot – <b>forgotten</b> → <b>had forgotten</b>."], "vi_sao_sai": "Ngoài đời nói «she forgot…» cũng được. Bài này cần hai chữ để luyện had + V3: việc quên đã xong trước lúc cần gọi."}, "#7.11": {"buoc": ["Việc tìm chỗ ngồi ĐANG diễn ra thì bố mở túi → <b>were + -ing</b>.", "look → <b>were looking</b>."], "vi_sao_sai": "«We looked for a place when Dad opened his bag»: người đọc không thấy được là đang tìm dở thì bố mở túi."}, "#8.13": {"buoc": ["Bố lấy nhầm túi từ buổi sáng, TRƯỚC lúc mở túi ở biển.", "had + V3; take – took – <b>taken</b> → <b>had taken</b>."], "vi_sao_sai": "«had took» sai: sau had phải là V3 (taken), không phải quá khứ đơn (took)."}, "#17.14": {"buoc": ["Khách về trước, mình tới sau.", "Việc xong trước một việc quá khứ khác → <b>had</b> + V3 → <b>had</b> already gone."], "vi_sao_sai": "«have gone» nối với bây giờ. Câu này kể chuyện đã qua (we arrived)."}, "#17.15": {"buoc": ["«At ten o’clock last night» là một thời điểm đã qua.", "Việc đang diễn ra lúc ấy → <b>was reading</b>."], "vi_sao_sai": "«read» không cho thấy việc ĐANG diễn ra đúng lúc mười giờ. Trong ngoặc là «am reading» (đang đọc), nên giữ nghĩa «đang» và chỉ đổi về quá khứ."}, "#17.16": {"buoc": ["Ba việc nối nhau: ngủ dậy → đánh răng → đi học.", "Chuỗi việc đã xong → quá khứ đơn → <b>brushed</b>."], "vi_sao_sai": "«was brushing» tả lúc đang đánh răng dở. Ở đây người kể liệt kê ba việc làm xong lần lượt."}, "#17.17": {"buoc": ["Mất chìa khoá TRƯỚC, về tới nhà mới nhận ra → had + V3.", "lose – lost – <b>lost</b> → had <b>lost</b>."], "vi_sao_sai": "«losed» không có trong tiếng Anh: lose là động từ bất quy tắc."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -513,9 +544,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -524,6 +555,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -546,17 +578,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

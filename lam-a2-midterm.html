@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2LSMID">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -225,9 +227,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div id="vao"></div>
 <section class="phan" data-si="4" data-p="1">
 <div class="phead"><span class="pso">Phần 1/8</span> · 🎧 Listen · questions 1–4 · câu 1–4</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Today&#x27;s plan</summary><div class="kick k-sky"><span class="dot"></span>Lesson 3 · Apply and Soft Skills</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Today&#x27;s plan</summary><div class="kick k-sky"><span class="dot"></span>🎯 Midterm Review · Chapters 1–4</div>
   <h2>Today’s plan · 60 minutes</h2>
-  <div class="vi">Năm chặng của buổi hôm nay.</div>
+  <div class="vi">Năm chặng của buổi hôm nay, sau 7 phút đầu buổi.</div>
   <div class="road">
     <div class="stop here">
       <div class="ic">🎧</div>
@@ -235,14 +237,14 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="n">Part 1 · 20&nbsp;min</div>
     </div>
     <div class="stop">
-      <div class="ic">Ⓖ</div>
+      <div class="ic">⛓</div>
       <div class="lb">Grammar</div>
-      <div class="n">Part 2 · 14&nbsp;min</div>
+      <div class="n">Part 2 · 11&nbsp;min</div>
     </div>
     <div class="stop">
-      <div class="ic">✍</div>
+      <div class="ic">🗂</div>
       <div class="lb">Vocabulary</div>
-      <div class="n">Part 3 · 13&nbsp;min</div>
+      <div class="n">Part 3 · 9&nbsp;min</div>
     </div>
     <div class="stop">
       <div class="ic">🗣</div>
@@ -264,6 +266,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
       <div class="lws-player">
       </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Read questions 1–4 first.</span> <span class="rs">Listen for the main idea, then listen again for the reasons.</span></span></p>
+      </div>
     </div>
     <div class="rws-right">
       <div class="rhead">Questions 1–4</div>
@@ -282,7 +287,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="ml2">A · Only young people go to coffee shops.</div>
             <div class="qopt" data-q="ml2" data-ok="">B · Coffee shops are popular businesses that people visit daily.</div>
             <div class="qopt" data-q="ml2">C · There are long lines in coffee shops.</div>
-            <div class="qopt" data-q="ml2">D · Customers won’t have to think about carrying cash or a credit card.</div>
+            <div class="qopt" data-q="ml2">D · Customers will spend less money on coffee.</div>
           </div>
           <div class="qitem" data-qn="3" data-loi="12" data-loi-may="1" data-cum="12:we are usually in a hurry—in"><div class="qt"><span class="qno">3</span>According to the student, what is the second reason coffee shops should go cashless?</div>
             <div class="qopt" data-q="ml3">A · Young people like to go to coffee shops.</div>
@@ -292,7 +297,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           </div>
           <div class="qitem" data-qn="4" data-loi="16,17" data-cum="16:the line will move faster.|17:customers will be happy."><div class="qt"><span class="qno">4</span>What prediction does the student make about coffee shops going cashless?</div>
             <div class="qopt" data-q="ml4" data-ok="">A · If coffee shops go cashless, the line will move faster and customers will be happier.</div>
-            <div class="qopt" data-q="ml4">B · If coffee shops go cashless, they will have more customers.</div>
+            <div class="qopt" data-q="ml4">B · If coffee shops go cashless, their coffee will be cheaper.</div>
             <div class="qopt" data-q="ml4">C · If customers can’t use cash, they will buy more coffee.</div>
             <div class="qopt" data-q="ml4">D · If customers use mobile devices, they will visit the coffee shop more often.</div>
           </div>
@@ -314,6 +319,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <div><div>Play the recording</div><div class="lbl">Midterm Test B · recording A</div></div>
       </div>
       <div class="lws-player">
+      </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">The same recording.</span> <span class="rs">Read questions 5–6, then listen again.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
@@ -354,6 +362,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
       <div class="lws-player">
       </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A new recording: a mother and her daughter.</span> <span class="rs">Read questions 7–8 first.</span></span></p>
+      </div>
     </div>
     <div class="rws-right">
       <div class="rhead">Questions 7–8</div>
@@ -393,6 +404,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
       <div class="lws-player">
       </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">The same recording.</span> <span class="rs">Read questions 9–12, then listen again.</span></span></p>
+      </div>
     </div>
     <div class="rws-right">
       <div class="rhead">Questions 9–12</div>
@@ -409,8 +423,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           </div>
           <div class="qitem" data-qn="10" data-loi="48" data-cum="48:Those are just pictures."><div class="qt"><span class="qno">10</span>How do you know the mother doesn’t agree with her daughter?</div>
             <div class="qopt" data-q="ml10">A · The mother asks what a digital narrative is.</div>
-            <div class="qopt" data-q="ml10" data-ok="">B · The mother says she doesn’t like online stories.</div>
-            <div class="qopt" data-q="ml10">C · The mother says stories are words, not pictures.</div>
+            <div class="qopt" data-q="ml10" data-ok="">B · The mother says stories are words, not pictures.</div>
+            <div class="qopt" data-q="ml10">C · The mother says she doesn’t like online stories.</div>
             <div class="qopt" data-q="ml10">D · The mother thinks an online story is funny.</div>
           </div>
           <div class="qitem" data-qn="11" data-loi="63" data-loi-may="1" data-cum="63:which pair of jeans to buy."><div class="qt"><span class="qno">11</span>According to the daughter, what problem does the girl in the digital story have?</div>
@@ -420,8 +434,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="ml11" data-ok="">D · She isn’t sure which jeans to buy.</div>
           </div>
           <div class="qitem" data-qn="12" data-loi="65" data-cum="65:choosing a pair of jeans to buy is really a problem."><div class="qt"><span class="qno">12</span>In the end, why doesn’t the mother agree with her daughter?</div>
-            <div class="qopt" data-q="ml12" data-ok="">A · She doesn’t think the girl in the online story needs a pair of jeans.</div>
-            <div class="qopt" data-q="ml12">B · She doesn’t think choosing which pair of jeans to buy is a real problem.</div>
+            <div class="qopt" data-q="ml12" data-ok="">A · She doesn’t think choosing which pair of jeans to buy is a real problem.</div>
+            <div class="qopt" data-q="ml12">B · She doesn’t think the girl in the online story needs a pair of jeans.</div>
             <div class="qopt" data-q="ml12">C · She doesn’t think words are enough to make a story interesting.</div>
             <div class="qopt" data-q="ml12">D · She doesn’t think stories in books are as interesting as digital stories.</div>
           </div>
@@ -437,14 +451,15 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>Review · grammar</div>
   <h2>Grammar — part 1 ⛓</h2>
-  <div class="vi">Chọn hoặc điền đáp án đúng. 🔑 chấm điểm.</div>
+  <div class="sub">Choose the correct answer.</div>
+  <div class="vi">Chọn hoặc điền đáp án đúng.</div>
   <div class="grid">
-    <div class="crow" data-qn="13"><span class="qno">13</span> <b>___</b> does your favorite story take place?<span class="qopt inline" data-q="gl13">Why</span><span class="qopt inline" data-q="gl13">What</span><span class="qopt inline" data-q="gl13" data-ok="">When</span></div>
-    <div class="crow" data-qn="14"><span class="qno">14</span> I <b>___</b> about cashless societies online when the lights went out.<span class="qopt inline" data-q="gl14">were reading</span><span class="qopt inline" data-q="gl14">readed</span><span class="qopt inline" data-q="gl14" data-ok="">was reading</span></div>
-    <div class="crow" data-qn="15"><span class="qno">15</span> My grandfather always <b>___</b> me stories when I was young.<span class="qopt inline" data-q="gl15">tells</span><span class="qopt inline" data-q="gl15" data-ok="">told</span><span class="qopt inline" data-q="gl15">telled</span></div>
-    <div class="crow" data-qn="16"><span class="qno">16</span> We <b>___</b> to the mall yesterday, but we didn’t buy anything.<span class="qopt inline" data-q="gl16">was going</span><span class="qopt inline" data-q="gl16">goed</span><span class="qopt inline" data-q="gl16" data-ok="">went</span></div>
-    <div class="crow" data-qn="17"><span class="qno">17</span> <b>___</b> did you go? I was there in the afternoon.<span class="qopt inline" data-q="gl17">Why</span><span class="qopt inline" data-q="gl17">Where</span><span class="qopt inline" data-q="gl17" data-ok="">When</span></div>
-    <div class="crow" data-qn="18"><span class="qno">18</span> We <b>___</b> there around 6:00 p.m. yesterday.<span class="qopt inline" data-q="gl18">get</span><span class="qopt inline" data-q="gl18">getted</span><span class="qopt inline" data-q="gl18" data-ok="">got</span></div>
+    <div class="crow" data-qn="13"><span class="qno">13</span> <b>___</b> does your favorite story take place? <span class="qopt inline" data-q="gl13">Why</span><span class="qopt inline" data-q="gl13">What</span><span class="qopt inline" data-q="gl13" data-ok="">When</span></div>
+    <div class="crow" data-qn="14"><span class="qno">14</span> I <b>___</b> about cashless societies online when the lights went out. <span class="qopt inline" data-q="gl14">were reading</span><span class="qopt inline" data-q="gl14">readed</span><span class="qopt inline" data-q="gl14" data-ok="">was reading</span></div>
+    <div class="crow" data-qn="15"><span class="qno">15</span> My grandfather always <b>___</b> me stories when I was young. <span class="qopt inline" data-q="gl15">tells</span><span class="qopt inline" data-q="gl15" data-ok="">told</span><span class="qopt inline" data-q="gl15">telled</span></div>
+    <div class="crow" data-qn="16"><span class="qno">16</span> We <b>___</b> to the mall yesterday, but we didn’t buy anything. <span class="qopt inline" data-q="gl16">was going</span><span class="qopt inline" data-q="gl16">goed</span><span class="qopt inline" data-q="gl16" data-ok="">went</span></div>
+    <div class="crow" data-qn="17"><span class="qno">17</span> <b>___</b> did you go? I was there in the afternoon. <span class="qopt inline" data-q="gl17">Why</span><span class="qopt inline" data-q="gl17">Where</span><span class="qopt inline" data-q="gl17" data-ok="">When</span></div>
+    <div class="crow" data-qn="18"><span class="qno">18</span> We <b>___</b> there around 6:00 p.m. yesterday. <span class="qopt inline" data-q="gl18">get</span><span class="qopt inline" data-q="gl18">getted</span><span class="qopt inline" data-q="gl18" data-ok="">got</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -454,14 +469,15 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>Review · grammar</div>
   <h2>Grammar — part 2 ⛓</h2>
-  <div class="vi">Chọn hoặc điền đáp án đúng. 🔑 chấm điểm.</div>
+  <div class="sub">Choose the correct answer.</div>
+  <div class="vi">Chọn hoặc điền đáp án đúng.</div>
   <div class="grid">
-    <div class="crow" data-qn="19"><span class="qno">19</span> <b>___</b> the problems she has with her spending, she only uses cash.<span class="qopt inline" data-q="gl19">That’s why</span><span class="qopt inline" data-q="gl19">Because</span><span class="qopt inline" data-q="gl19" data-ok="">Because of</span></div>
-    <div class="crow" data-qn="20"><span class="qno">20</span> <b>___</b> many people still love to read stories on paper, books will still be around in 20 years.<span class="qopt inline" data-q="gl20">The reason why is</span><span class="qopt inline" data-q="gl20">So</span><span class="qopt inline" data-q="gl20" data-ok="">Since</span></div>
-    <div class="crow" data-qn="21"><span class="qno">21</span> Video games can be violent. <b>___</b> she doesn’t want her children to play them.<span class="qopt inline" data-q="gl21">Because of</span><span class="qopt inline" data-q="gl21" data-ok="">That’s why</span><span class="qopt inline" data-q="gl21">The reason why is</span></div>
+    <div class="crow" data-qn="19"><span class="qno">19</span> <b>___</b> the problems she has with her spending, she only uses cash. <span class="qopt inline" data-q="gl19">That’s why</span><span class="qopt inline" data-q="gl19">Because</span><span class="qopt inline" data-q="gl19" data-ok="">Because of</span></div>
+    <div class="crow" data-qn="20"><span class="qno">20</span> <b>___</b> people still love to read stories on paper, books will still be around in 20 years. <span class="qopt inline" data-q="gl20">The reason why is</span><span class="qopt inline" data-q="gl20">So</span><span class="qopt inline" data-q="gl20" data-ok="">Since</span></div>
+    <div class="crow" data-qn="21"><span class="qno">21</span> Video games can be violent. <b>___</b> she doesn’t want her children to play them. <span class="qopt inline" data-q="gl21">Because of</span><span class="qopt inline" data-q="gl21" data-ok="">That’s why</span><span class="qopt inline" data-q="gl21">The reason why is</span></div>
     <div class="crow" data-qn="22"><span class="qno">22</span> Stories from my culture are important to me, <b>___</b> I will always share these stories with my children. <i>(Choose the connector that introduces the result.)</i><span class="qopt inline" data-q="gl22">since</span><span class="qopt inline" data-q="gl22">because</span><span class="qopt inline" data-q="gl22" data-ok="">so</span></div>
-    <div class="crow" data-qn="23"><span class="qno">23</span> More stores are accepting mobile apps. <b>___</b> most people carry their mobile device, but don’t always carry cash.<span class="qopt inline" data-q="gl23" data-ok="">The reason why is that</span><span class="qopt inline" data-q="gl23">Since</span><span class="qopt inline" data-q="gl23">That’s why</span></div>
-    <div class="crow" data-qn="24"><span class="qno">24</span> You can learn a lot about a culture from its stories. <b>___</b> it’s important to share them.<span class="qopt inline" data-q="gl24">The reason why is</span><span class="qopt inline" data-q="gl24" data-ok="">That’s why</span><span class="qopt inline" data-q="gl24">Because of</span></div>
+    <div class="crow" data-qn="23"><span class="qno">23</span> More stores are accepting mobile apps. <b>___</b> these apps are fast and safe. <span class="qopt inline" data-q="gl23" data-ok="">The reason why is that</span><span class="qopt inline" data-q="gl23">Since</span><span class="qopt inline" data-q="gl23">That’s why</span></div>
+    <div class="crow" data-qn="24"><span class="qno">24</span> You can learn a lot about a culture from its stories. <b>___</b> it’s important to share them. <span class="qopt inline" data-q="gl24">The reason why is</span><span class="qopt inline" data-q="gl24" data-ok="">That’s why</span><span class="qopt inline" data-q="gl24">Because of</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -471,10 +487,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>Review · vocabulary</div>
   <h2>Vocabulary — part 1 🗂</h2>
-  <div><span class="tuchip">carry cash</span><span class="tuchip">characters</span><span class="tuchip">department store</span><span class="tuchip">developing</span><span class="tuchip">increase</span><span class="tuchip">receive</span><span class="tuchip">tourists</span></div>
-  <div class="vi">Chọn hoặc điền đáp án đúng. 🔑 chấm điểm.</div>
+  <div class="sub">Choose a card in each gap. Use each card once. One card is extra.</div>
+  <div><span class="tuchip">carry cash</span> <span class="tuchip">characters</span> <span class="tuchip">department store</span> <span class="tuchip">developing</span> <span class="tuchip">increase</span> <span class="tuchip">receive</span> <span class="tuchip">tourists</span></div>
+  <div class="vi">Chọn hoặc điền đáp án đúng.</div>
   <div class="grid">
-    <div class="qitem" data-qn="25" data-loi="32" data-cum="32:accept payments."><div class="qline"><span class="qno">25</span>Did you <select class="blank" data-w="receive"><option value="">— chọn —</option><option>carry cash</option><option>characters</option><option>department store</option><option>developing</option><option>increase</option><option>receive</option><option>tourists</option></select> the money I sent you? I used a mobile app.</div></div>
+    <div class="qitem" data-qn="25"><div class="qline"><span class="qno">25</span>Did you <select class="blank" data-w="receive"><option value="">— chọn —</option><option>carry cash</option><option>characters</option><option>department store</option><option>developing</option><option>increase</option><option>receive</option><option>tourists</option></select> the money I sent you? I used a mobile app.</div></div>
     <div class="qitem" data-qn="26"><div class="qline"><span class="qno">26</span>New technology is <select class="blank" data-w="developing"><option value="">— chọn —</option><option>carry cash</option><option>characters</option><option>department store</option><option>developing</option><option>increase</option><option>receive</option><option>tourists</option></select> every day. Who knows what we’ll be using in 20 years!</div></div>
     <div class="qitem" data-qn="27"><div class="qline"><span class="qno">27</span>She prefers to shop at a <select class="blank" data-w="department store"><option value="">— chọn —</option><option>carry cash</option><option>characters</option><option>department store</option><option>developing</option><option>increase</option><option>receive</option><option>tourists</option></select> because they have everything she needs there.</div></div>
     <div class="qitem" data-qn="28" data-loi="8" data-cum="8:we may not always carry cash,"><div class="qline"><span class="qno">28</span>Does John even <select class="blank" data-w="carry cash"><option value="">— chọn —</option><option>carry cash</option><option>characters</option><option>department store</option><option>developing</option><option>increase</option><option>receive</option><option>tourists</option></select>? He always uses his phone to pay for things.</div></div>
@@ -488,23 +505,47 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="phead"><span class="pso">Phần 8/8</span> · ✍ Vocabulary 2 · câu 31–36</div>
 
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>Review · vocabulary</div>
-  <h2>Vocabulary — part 2 ⌨️</h2>
-  <div class="vi">Chọn hoặc điền đáp án đúng. 🔑 chấm điểm.</div>
+  <h2>Vocabulary — part 2 🗂</h2>
+  <div class="sub">Choose the best word or phrase for each sentence.</div>
+  <div class="vi">Chọn hoặc điền đáp án đúng.</div>
   <div class="grid">
-    <div class="crow" data-qn="31"><span class="qno">31</span> I really <b>___</b> listening to old stories.<span class="qopt inline" data-q="vl31">search for</span><span class="qopt inline" data-q="vl31">attack</span><span class="qopt inline" data-q="vl31" data-ok="">enjoy</span><span class="qopt inline" data-q="vl31">receive</span></div>
-    <div class="crow" data-qn="32"><span class="qno">32</span> Buses, cars, and trains are all types of <b>___</b>.<span class="qopt inline" data-q="vl32" data-ok="">transportation</span><span class="qopt inline" data-q="vl32">dangerous</span><span class="qopt inline" data-q="vl32">citizens</span><span class="qopt inline" data-q="vl32">famous</span></div>
-    <div class="crow" data-qn="33"><span class="qno">33</span> This product is a great <b>___</b>! Everyone wants one.<span class="qopt inline" data-q="vl33">event</span><span class="qopt inline" data-q="vl33">village</span><span class="qopt inline" data-q="vl33" data-ok="">success</span><span class="qopt inline" data-q="vl33">wonderful</span></div>
-    <div class="crow" data-qn="34"><span class="qno">34</span> People born in the United States are U.S. <b>___</b>.<span class="qopt inline" data-q="vl34">society</span><span class="qopt inline" data-q="vl34">village</span><span class="qopt inline" data-q="vl34">leaders</span><span class="qopt inline" data-q="vl34" data-ok="">citizens</span></div>
-    <div class="crow" data-qn="35"><span class="qno">35</span> No, I don’t believe you. I think that’s a <b>___</b>.<span class="qopt inline" data-q="vl35">truth</span><span class="qopt inline" data-q="vl35" data-ok="">lie</span><span class="qopt inline" data-q="vl35">impossible</span><span class="qopt inline" data-q="vl35">wonderful</span></div>
-    <div class="crow" data-qn="36"><span class="qno">36</span> We have coffee every Thursday at the coffee shop. Sometimes our teacher <b>___</b> us.<span class="qopt inline" data-q="vl36">enjoys</span><span class="qopt inline" data-q="vl36">prefers</span><span class="qopt inline" data-q="vl36">accepts</span><span class="qopt inline" data-q="vl36" data-ok="">joins</span></div>
+    <div class="crow" data-qn="31"><span class="qno">31</span> I really <b>___</b> listening to old stories. <span class="qopt inline" data-q="vl31">search for</span><span class="qopt inline" data-q="vl31">attack</span><span class="qopt inline" data-q="vl31" data-ok="">enjoy</span><span class="qopt inline" data-q="vl31">receive</span></div>
+    <div class="crow" data-qn="32"><span class="qno">32</span> Buses, cars, and trains are all types of <b>___</b>. <span class="qopt inline" data-q="vl32" data-ok="">transportation</span><span class="qopt inline" data-q="vl32">payments</span><span class="qopt inline" data-q="vl32">citizens</span><span class="qopt inline" data-q="vl32">tourists</span></div>
+    <div class="crow" data-qn="33"><span class="qno">33</span> This product is a great <b>___</b>! Everyone wants one. <span class="qopt inline" data-q="vl33">event</span><span class="qopt inline" data-q="vl33">village</span><span class="qopt inline" data-q="vl33" data-ok="">success</span><span class="qopt inline" data-q="vl33">cashier</span></div>
+    <div class="crow" data-qn="34"><span class="qno">34</span> People born in the United States are U.S. <b>___</b>. <span class="qopt inline" data-q="vl34">society</span><span class="qopt inline" data-q="vl34">village</span><span class="qopt inline" data-q="vl34">leaders</span><span class="qopt inline" data-q="vl34" data-ok="">citizens</span></div>
+    <div class="crow" data-qn="35"><span class="qno">35</span> No, I don’t believe you. I think that’s a <b>___</b>. <span class="qopt inline" data-q="vl35">truth</span><span class="qopt inline" data-q="vl35" data-ok="">lie</span><span class="qopt inline" data-q="vl35">fact</span><span class="qopt inline" data-q="vl35">promise</span></div>
+    <div class="crow" data-qn="36"><span class="qno">36</span> We have coffee every Thursday at the coffee shop. Sometimes our teacher <b>___</b> us. <span class="qopt inline" data-q="vl36">enjoys</span><span class="qopt inline" data-q="vl36">prefers</span><span class="qopt inline" data-q="vl36">accepts</span><span class="qopt inline" data-q="vl36" data-ok="">joins</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
+<section class="phan" id="noiviet"><div class="phead">🗣 Nói, viết · không chấm điểm</div>
+<details class="hoc" open><summary>🗣 Speak 1/2 · prepare</summary><div class="kick k-amber"><span class="dot"></span>🗣 Speaking · not graded</div>
+  <h2>Choose one idea. Do you agree? 💬</h2>
+  <div class="spStep"><span class="st on"><b>1</b> <i>prepare · 2 min</i></span> <span class="ar">→</span> <span class="st"><b>2</b> <i>speak</i></span></div><div class="spStepTen">prepare · 2 min</div>
+  <div class="sub onLenh"><b>Write key words: two reasons and one example.</b></div>
+  <div class="vi">Chọn MỘT ý. Ghi từ khoá cho hai lý do và một ví dụ, đừng viết cả câu.</div>
+  <div class="onGrid" onclick="var c=event.target.closest('.onC');if(!c)return;var g=this,on=c.classList.contains('onOn');[].forEach.call(g.children,function(x){x.classList.remove('onOn')});if(!on)c.classList.add('onOn');g.classList.toggle('onChon',!on);">
+    <div class="card onC" data-on="1"><div class="onI">🏪</div><div class="onT">🎧 recording A</div><div class="onY">“Shops near my home should go cashless.”</div><div class="onW">quick · pay by phone · carry cash · make change</div></div>
+    <div class="card onC" data-on="2"><div class="onI">📱</div><div class="onT">🎧 recording B</div><div class="onY">“Pictures online can tell a good story.”</div><div class="onW">character · problem · solution · interesting</div></div>
+  </div>
+  <div class="card onKhung"><b>I agree.</b> / <b>I don’t agree. First,</b> … <b>because</b> … <b>Also,</b> … <b>For example,</b> … <b>That’s why</b> …</div>
+  <details class="onMau"><summary>👀 Example · another idea</summary><div><b>“Online games are bad for students.”</b> I don’t agree. First, games are fun because I play with my friends. Also, I learn new words. For example, I learned “shield” last week. That’s why I play every Sunday.</div></details></details><details class="hoc" open><summary>🗣 Speak 2/2 · speak</summary><div class="kick k-amber"><span class="dot"></span>🗣 Speaking · not graded</div>
+  <h2>Your turn: 30–40 seconds 🎤</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st on"><b>2</b> <i>speak</i></span></div><div class="spStepTen">speak</div>
+  <div class="onGhi"><b>📝 Your notes</b><div class="onGhiChu">…</div></div>
+  <div class="onHai"><div>
+  <div class="spRow"><b class="spNum">1</b><div><b>Mic off. Look at your notes and say it once.</b><div class="vi">Tắt mic, nhìn ghi chú nói thử một lượt. Ở nhà: nói hai lượt, lượt hai không nhìn.</div></div></div>
+  <div class="spRow"><b class="spNum">2</b><div><b>When I call your name, turn on your mic and speak.</b><div class="vi">Thầy gọi tên thì bật mic: ý kiến, hai lý do, một ví dụ.</div></div></div>
+  <div class="spRow"><b class="spNum">3</b><div><b>Listen to one correction. Say that part again.</b><div class="vi">Nghe thầy sửa một chỗ, nói lại đúng chỗ ấy.</div></div></div>
+  <div class="spRow"><b class="spNum onTai">👂</b><div><b>Listening? In the chat, type one reason you hear.</b><div class="vi">Em đang nghe: gõ vào chat một lý do của bạn.</div></div></div>
+  </div><div class="card onSoat"><b>✅ Check your talk</b><br><span>☐ my opinion first</span><br><span>☐ two reasons: <u>First, … Also, …</u></span><br><span>☐ one example: <u>For example, …</u></span>
+  <details class="onMau"><summary>💡 Need help?</summary><div>I agree. / I don’t agree. First, … because … Also, … For example, … That’s why …</div></details>
+  <details class="onMau"><summary>⭐ Challenge</summary><div>Answer the other side: <b>That’s a good point, but</b> …</div></details></div></div></details></section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Midterm Review</div>
   <h2>Sau buổi ôn…</h2>
   <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 1 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div></div>
-  <div class="sub">👋 Hẹn gặp em ở <span class="glow">Chương 5 — Engineering Marvels</span>! ✍️</div>
+  <div class="sub">👋 Hẹn gặp em ở <span class="glow">buổi Midterm Review · Reading &amp; Writing</span>! ✍️</div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -518,7 +559,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2LSMID', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {"gl13": {"cau": "___ does your favorite story take place?", "dung": "When", "nhieu": "What", "buoc": ["\"take place\" = diễn ra → hỏi diễn ra LÚC NÀO (hoặc ở đâu).", "Trong ba phương án chỉ When hỏi thời gian.", "→ When does… take place?"], "vi_sao_sai": "<b>What</b> + \"does your story take place\" không thành câu — what cần một sự vật để hỏi, còn \"take place\" cần thời gian/nơi chốn. <b>Why</b> hỏi lý do, không hợp."}, "gl14": {"cau": "I ___ about cashless societies online when the lights went out.", "dung": "was reading", "nhieu": "were reading", "buoc": ["Có <b>when the lights went out</b> — việc cắt ngang ở quá khứ đơn.", "Việc đang làm dở (đọc) là NỀN → quá khứ tiếp diễn.", "→ was reading."], "vi_sao_sai": "<b>were reading</b> sai với chủ ngữ I (I was). <b>readed</b> không tồn tại — read bất quy tắc (read–read–read)."}, "gl15": {"cau": "My grandfather always ___ me stories when I was young.", "dung": "told", "nhieu": "tells", "buoc": ["Dấu hiệu: <b>when I was young</b> → quá khứ.", "Thói quen trong quá khứ → quá khứ đơn (always + V2).", "tell bất quy tắc → told."], "vi_sao_sai": "<b>tells</b> là hiện tại — không khớp \"when I was young\". <b>telled</b> áp -ed vào từ bất quy tắc."}, "gl16": {"cau": "We ___ to the mall yesterday, but we didn’t buy anything.", "dung": "went", "nhieu": "was going", "buoc": ["<b>yesterday</b> → quá khứ.", "Việc đã xong (đi tới mall), nối tiếp \"didn’t buy\" → quá khứ đơn.", "go → went."], "vi_sao_sai": "<b>was going</b> sai với chủ ngữ We (we were). <b>goed</b> không tồn tại — go → went."}, "gl17": {"cau": "___ did you go? I was there in the afternoon.", "dung": "When", "nhieu": "Where", "buoc": ["Nhìn câu trả lời: \"in the afternoon\" = THỜI GIAN.", "Hỏi thời gian → When.", "→ When did you go?"], "vi_sao_sai": "<b>Where</b> hỏi nơi chốn — nhưng người trả lời nói \"there\" (đã biết chỗ) và nêu buổi chiều. Đọc câu trả lời trước khi chọn từ hỏi."}, "gl18": {"cau": "We ___ there around 6:00 p.m. yesterday.", "dung": "got", "nhieu": "get", "buoc": ["Có «yesterday» — chuyện đã qua.", "Quá khứ đơn của get → got.", "→ got there."], "vi_sao_sai": "<b>get</b> là hiện tại, lệch với «yesterday». <b>getted</b> áp -ed vào từ bất quy tắc."}, "gl19": {"cau": "___ the problems she has with her spending, she only uses cash.", "dung": "Because of", "nhieu": "Because", "buoc": ["Sau chỗ trống: \"the problems (she has…)\" — cụm DANH TỪ, động từ \"has\" thuộc mệnh đề phụ tả problems.", "Danh từ → Because of.", "→ Because of the problems…"], "vi_sao_sai": "<b>Because</b> + \"the problems she has with her spending\" — không có động từ chính cho \"the problems\" (has thuộc \"she has\") → mệnh đề cụt. <b>That’s why</b> không mở lý do."}, "gl20": {"cau": "___ many people still love to read stories on paper, books will still be around in 20 years.", "dung": "Since", "nhieu": "So", "buoc": ["Vế đầu (nhiều người thích đọc giấy) là LÝ DO; vế sau (sách còn tồn tại) là kết quả.", "Mở vế lý do ở đầu câu → Since / Because.", "→ Since many people…"], "vi_sao_sai": "<b>So</b> không mở vế lý do đầu câu. <b>The reason why is</b> phải là \"…is THAT\" và không nối hai vế kiểu này."}, "gl21": {"cau": "Video games can be violent. ___ she doesn’t want her children to play them.", "dung": "That’s why", "nhieu": "Because of", "buoc": ["Câu 1 = lý do (game bạo lực). Câu 2 = kết quả (không cho con chơi).", "Mở KẾT QUẢ ở đầu câu mới → That’s why.", "→ That’s why she doesn’t want…"], "vi_sao_sai": "<b>Because of</b> + \"she doesn’t want\" — because of không nhận mệnh đề, và câu 2 là kết quả chứ không phải lý do. <b>The reason why is</b> thiếu that."}, "gl22": {"cau": "Stories from my culture are important to me, ___ I will always share these stories with my children.", "dung": "so", "nhieu": "because", "buoc": ["Vế 1: truyện quan trọng với tôi. Vế 2: tôi sẽ kể cho con.", "Vế 2 là KẾT QUẢ (có will) của vế 1.", "Kết quả, sau phẩy → so."], "vi_sao_sai": "<b>because</b> / <b>since</b> làm vế 2 thành lý do: \"truyện quan trọng VÌ tôi sẽ kể\" — ngược chiều. Kể cho con là hệ quả của việc coi trọng."}, "gl23": {"cau": "More stores are accepting mobile apps. ___ most people carry their mobile device, but don’t always carry cash.", "dung": "The reason why is that", "nhieu": "That’s why", "buoc": ["Câu 1 (nhiều cửa hàng nhận app) là KẾT QUẢ; câu 2 (hầu hết mọi người mang điện thoại, không phải lúc nào cũng mang tiền mặt) là LÝ DO.", "Mở đầu câu nói LÝ DO → The reason why is that.", "→ The reason why is that most people carry their mobile device…"], "vi_sao_sai": "<b>That’s why</b> mở KẾT QUẢ — ở đây câu 2 là lý do, dùng That’s why là đảo ngược nhân–quả. <b>Since</b> mở lý do nhưng phải có vế kết quả ngay trong cùng câu."}, "gl24": {"cau": "You can learn a lot about a culture from its stories. ___ it’s important to share them.", "dung": "That’s why", "nhieu": "The reason why is", "buoc": ["Câu 1 = lý do (học được nhiều từ truyện). Câu 2 = kết quả (nên chia sẻ).", "Đầu câu mới, mở kết quả → That’s why.", "→ That’s why it’s important…"], "vi_sao_sai": "<b>The reason why is</b> mở LÝ DO (và thiếu that) — nhưng câu 2 là kết quả. <b>Because of</b> không đứng trước mệnh đề \"it’s important\"."}};
+  var LG = {"gl13": {"buoc": ["\"take place\" = diễn ra → hỏi diễn ra LÚC NÀO (hoặc ở đâu).", "Trong ba phương án chỉ When hỏi thời gian.", "→ When does… take place?"], "vi_sao_sai": "<b>What</b> + \"does your story take place\" không thành câu — what cần một sự vật để hỏi, còn \"take place\" cần thời gian/nơi chốn. <b>Why</b> hỏi lý do, không hợp."}, "gl14": {"buoc": ["Có <b>when the lights went out</b> — việc cắt ngang ở quá khứ đơn.", "Việc đang làm dở (đọc) là NỀN → quá khứ tiếp diễn.", "→ was reading."], "vi_sao_sai": "<b>were reading</b> sai với chủ ngữ I (I was). <b>readed</b> không tồn tại — read bất quy tắc (read–read–read)."}, "gl15": {"buoc": ["Dấu hiệu: <b>when I was young</b> → quá khứ.", "Thói quen trong quá khứ → quá khứ đơn (always + V2).", "tell bất quy tắc → told."], "vi_sao_sai": "<b>tells</b> là hiện tại — không khớp \"when I was young\". <b>telled</b> áp -ed vào từ bất quy tắc."}, "gl16": {"buoc": ["<b>yesterday</b> → quá khứ.", "Việc đã xong (đi tới mall), nối tiếp \"didn’t buy\" → quá khứ đơn.", "go → went."], "vi_sao_sai": "<b>was going</b> sai với chủ ngữ We (we were). <b>goed</b> không tồn tại — go → went."}, "gl17": {"buoc": ["Nhìn câu trả lời: \"in the afternoon\" = THỜI GIAN.", "Hỏi thời gian → When.", "→ When did you go?"], "vi_sao_sai": "<b>Where</b> hỏi nơi chốn — nhưng người trả lời nói \"there\" (đã biết chỗ) và nêu buổi chiều. Đọc câu trả lời trước khi chọn từ hỏi."}, "gl18": {"buoc": ["Có «yesterday» — chuyện đã qua.", "Quá khứ đơn của get → got.", "→ got there."], "vi_sao_sai": "<b>get</b> là hiện tại, lệch với «yesterday». <b>getted</b> áp -ed vào từ bất quy tắc."}, "gl19": {"buoc": ["Sau chỗ trống, tới dấu phẩy, là «the problems she has with her spending» = những rắc rối của cô ấy về tiêu tiền: một cụm danh từ.", "Danh từ → Because of.", "→ Because of the problems…"], "vi_sao_sai": "<b>Because</b> phải đi với cả một câu, mà «the problems» ở đây chưa có động từ nào (has là của she). <b>That’s why</b> đứng trước kết quả, không đứng trước lý do."}, "gl20": {"buoc": ["Vế đầu (mọi người vẫn thích đọc truyện trên giấy) là LÝ DO; vế sau (sách còn tồn tại) là KẾT QUẢ.", "Mở vế lý do ở đầu câu → Since / Because.", "→ Since people still love to read stories on paper, …"], "vi_sao_sai": "<b>So</b> đứng trước kết quả, mà vế đầu ở đây là lý do. <b>The reason why is</b> không mở được một câu có hai vế như thế này."}, "gl21": {"buoc": ["Câu 1 = lý do (game bạo lực). Câu 2 = kết quả (không cho con chơi).", "Mở KẾT QUẢ ở đầu câu mới → That’s why.", "→ That’s why she doesn’t want…"], "vi_sao_sai": "<b>Because of</b> đi với danh từ, mà sau chỗ trống là cả một câu. <b>The reason why is</b> đứng trước LÝ DO, còn câu thứ hai ở đây là kết quả."}, "gl22": {"buoc": ["Vế 1: truyện quan trọng với tôi. Vế 2: tôi sẽ kể cho con.", "Vế 2 là KẾT QUẢ (có will) của vế 1.", "Kết quả, sau phẩy → so."], "vi_sao_sai": "<b>because</b> và <b>since</b> biến vế sau thành lý do: «truyện quan trọng VÌ tôi sẽ kể cho con», ngược mất. Thấy quan trọng trước, rồi mới kể cho con."}, "gl23": {"buoc": ["Câu 1 (nhiều cửa hàng nhận app) là KẾT QUẢ; câu 2 (app nhanh và an toàn) là LÝ DO.", "Mở đầu câu nói LÝ DO → The reason why is that.", "→ The reason why is that these apps are fast and safe."], "vi_sao_sai": "<b>That’s why</b> đứng trước KẾT QUẢ. Dùng nó thì thành «cửa hàng nhận app NÊN app nhanh và an toàn», ngược mất. <b>Since</b> cũng nêu lý do, nhưng phải có vế kết quả ngay trong câu ấy."}, "gl24": {"buoc": ["Câu 1 = lý do (học được nhiều từ truyện). Câu 2 = kết quả (nên chia sẻ).", "Đầu câu mới, mở kết quả → That’s why.", "→ That’s why it’s important…"], "vi_sao_sai": "<b>The reason why is</b> đứng trước LÝ DO, mà câu thứ hai ở đây là kết quả. <b>Because of</b> đi với danh từ, không đi với cả câu it’s important."}, "vl31": {"buoc": ["Sau chỗ trống là <b>listening</b> (động từ thêm -ing).", "<b>enjoy</b> + V-ing = thích làm gì.", "really enjoy listening = rất thích nghe → <b>enjoy</b>."], "vi_sao_sai": "Nhiều em chọn <b>search for</b> vì nghĩ tới việc tìm truyện. Nhưng search for đi với thứ cần tìm, không đi với listening. <b>attack</b> = tấn công, <b>receive</b> = nhận, đều không hợp nghĩa."}, "vl32": {"buoc": ["Xe buýt, ô tô, tàu hoả có điểm gì chung? Đều dùng để đi lại.", "<b>types of</b> = các loại. Cần từ gọi chung cả ba thứ ấy.", "<b>transportation</b> (n) = phương tiện đi lại."], "vi_sao_sai": "Nhiều em chọn <b>tourists</b> vì khách du lịch hay đi xe buýt, tàu hoả. Nhưng câu nói xe LÀ gì, không nói ai đi. <b>citizens</b> = công dân, cũng là người. <b>payments</b> = các khoản trả tiền."}, "vl33": {"buoc": ["Câu sau cho biết vì sao khen: «Everyone wants one.» Ai cũng muốn có.", "Món hàng ai cũng muốn mua là món hàng thành công.", "a great <b>success</b> = một thành công lớn."], "vi_sao_sai": "Nhiều em chọn <b>event</b> vì a great event nghe cũng xuôi. Nhưng event là sự kiện, còn ở đây nói về một món hàng (this product). <b>village</b> = ngôi làng, <b>cashier</b> = người thu ngân."}, "vl34": {"buoc": ["People born in the United States = những người sinh ra ở Mỹ.", "Người thuộc về một nước gọi là gì? Công dân nước ấy.", "Chủ ngữ số nhiều → <b>citizens</b>."], "vi_sao_sai": "Nhiều em chọn <b>leaders</b> vì cũng là danh từ chỉ người, số nhiều. leaders = người lãnh đạo, mà sinh ở Mỹ thì không phải ai cũng là lãnh đạo. <b>society</b> (xã hội) và <b>village</b> (làng) không chỉ người."}, "vl35": {"buoc": ["«No, I don’t believe you.» = tôi không tin bạn.", "Không tin vì nghĩ điều ấy không thật.", "Điều nói ra mà không thật = <b>a lie</b> (lời nói dối)."], "vi_sao_sai": "Nhiều em chọn <b>truth</b> vì hai từ này hay học cùng nhau. truth = sự thật, <b>fact</b> = điều có thật: cả hai trái với «I don’t believe you». <b>promise</b> = lời hứa, ở đây không ai hứa gì."}, "vl36": {"buoc": ["Nhóm bạn uống cà phê mỗi thứ Năm. Thỉnh thoảng thầy cô làm gì với nhóm?", "Tới ngồi cùng = <b>join</b> + someone (tham gia cùng ai).", "our teacher là một người → <b>joins</b> us."], "vi_sao_sai": "Nhiều em chọn <b>enjoys</b> vì nhìn gần giống joins. enjoy nói về việc hay thứ mình thích, không phải tới cùng ai. <b>prefers</b> = thích hơn, <b>accepts</b> = chấp nhận, đều không hợp chuyện đi uống cà phê."}, "ml1": {"buoc": ["Bài thuyết trình nêu ý chính ngay câu đầu.", "Nghe lại: «Today, I am going to tell you why coffee shops should go cashless and accept, or take, payments through mobile apps.»", "Cụm \"I am going to tell you why…\" chính là ý chính."], "vi_sao_sai": "Nhiều em chọn <b>A · Generation Z does not like to use cash</b> vì người trẻ có được nhắc tới. Nhưng đó là một LÝ DO trong bài, không phải điều bài muốn chứng minh — ý chính là lời đề nghị dành cho các quán cà phê."}, "ml10": {"buoc": ["Câu hỏi tìm BẰNG CHỨNG của sự không đồng tình.", "Nghe lại: «A story has words, sentences, paragraphs», rồi «Those are just pictures.»", "Mẹ cho rằng truyện phải là chữ, còn thứ con đang xem chỉ là hình. Đó là lời không đồng ý → <b>B</b>."], "vi_sao_sai": "Nhiều em chọn <b>C · The mother says she doesn’t like online stories</b> vì nghe giọng mẹ có vẻ không thích. Nhưng mẹ không nói câu nào về chuyện thích hay không, mẹ chỉ nói đó chưa phải là truyện. Bằng chứng phải là điều người nói THẬT SỰ nói ra."}, "ml11": {"buoc": ["Câu hỏi tìm VẤN ĐỀ trong truyện được kể lại.", "Nghe lại: «Next, there’s a problem: She isn’t sure which pair of jeans to buy.»", "Chữ quyết định: <b>which</b> — chọn cái nào, chứ không phải không biết cách mua."], "vi_sao_sai": "Nhiều em chọn <b>B · doesn’t know how to buy jeans</b> vì hai câu nghe gần giống. Nhưng \"which pair\" là chọn giữa nhiều lựa chọn, còn \"how to buy\" là không biết cách — một chữ đổi là đổi cả tình huống."}, "ml12": {"buoc": ["<b>In the end</b> = cuối cuộc nói chuyện, nên nghe câu cuối của người mẹ.", "Nghe lại: «I don’t think choosing a pair of jeans to buy is really a problem.»", "Con bảo truyện có một vấn đề: không biết mua quần nào. Mẹ cho rằng chọn quần không phải là vấn đề thật → <b>A</b>."], "vi_sao_sai": "Nhiều em chọn <b>B · She doesn’t think the girl in the online story needs a pair of jeans</b> vì cũng nghe thấy «a pair of jeans». Nhưng mẹ không nói cô bé cần hay không cần quần, mẹ chỉ nói việc CHỌN quần không phải là vấn đề."}, "ml2": {"buoc": ["Câu hỏi có chữ <b>first</b> — bám vào từ đánh dấu thứ tự trong băng.", "Nghe lại: «First, many of us visit a coffee shop every day.»", "Ngày nào người ta cũng ghé quán = people visit daily → <b>B</b>."], "vi_sao_sai": "Nhiều em chọn <b>C · There are long lines in coffee shops</b> vì trong bài có nói chuyện xếp hàng. Nhưng xếp hàng thuộc lý do THỨ HAI, nói sau chữ \"Second\". Khi câu hỏi đánh số lý do, hãy nghe các cụm \"First\", \"Second\", \"Most important\"."}, "ml3": {"buoc": ["Vẫn bám vào từ đánh dấu thứ tự: chờ chữ <b>Second</b>.", "Nghe lại: «Second, when we visit a coffee shop, we are usually in a hurry»", "Nghe tiếp: «If coffee shops only accept mobile apps, the line will move faster.» → khách đang vội, cần được phục vụ nhanh."], "vi_sao_sai": "Nhiều em chọn <b>B</b> vì có chữ \"mobile devices\". Nhưng chữ <b>only</b> làm câu quá tuyệt đối, và bài không nói thế — lý do thứ hai là chuyện TỐC ĐỘ."}, "ml4": {"buoc": ["Câu hỏi tìm DỰ ĐOÁN — chờ mẫu câu \"If …, … will …\".", "Nghe lại: «If coffee shops only accept mobile apps, the line will move faster.»", "Nghe tiếp vế sau: khách sẽ hài lòng hơn."], "vi_sao_sai": "Nhiều em chọn <b>D · they will visit the coffee shop more often</b> vì trả tiền bằng điện thoại thì tiện, nghe cũng có lý. Nhưng bài chỉ dự đoán về HÀNG CHỜ và sự hài lòng của khách, không nói khách sẽ tới nhiều hơn. Thêm một kết quả bài không nói là chỗ mất điểm."}, "ml5": {"buoc": ["Restatement dùng những cụm cố định: <i>that is</i> · <i>in other words</i> · <i>meaning</i>.", "Nghe lại: «…to attract—that is, to get—more young people to spend money there.»", "Băng dùng đúng cụm \"that is\"."], "vi_sao_sai": "Nhiều em chọn <b>A · with other words</b> vì nghe rất giống \"in other words\". Nhưng tiếng Anh nói <b>in</b> other words, không nói \"with other words\" — nhiễu đổi đúng một giới từ."}, "ml6": {"buoc": ["Chữ khoá <b>most important</b> — tai bám vào cụm đánh dấu thứ bậc.", "Nghe lại: «So, most important, coffee shops should go cashless to attract—that is, to get—more young people to spend money there.»", "Cụm ngay sau \"most important\" là đáp án."], "vi_sao_sai": "Nhiều em chọn <b>C · more convenient for customers</b> vì tiện lợi là lý do được nói nhiều nhất. Nhưng nói nhiều không bằng được ĐÁNH DẤU là quan trọng nhất — người nói đã tự xếp hạng giúp em."}, "ml7": {"buoc": ["Nghe câu mở của người con.", "Nghe lại: «I’m reading this great article online about digital narratives.»", "Chủ đề được nói thẳng ở câu đầu."], "vi_sao_sai": "Nhiều em chọn <b>B · social media</b> vì mạng xã hội hay đi cùng chuyện kể trên mạng. Nhưng cả đoạn không bàn về mạng xã hội — chủ đề là truyện kể số, và câu đầu đã nói rõ."}, "ml8": {"buoc": ["Câu hỏi đòi đúng CẶP tính từ.", "Nghe lại: «You can find amazing, beautiful pictures online.»", "Hai chữ là <b>amazing</b> và <b>beautiful</b>."], "vi_sao_sai": "Nhiều em chọn <b>A · amazing and interesting</b> vì chữ đầu khớp nên bấm luôn. Nhiễu kiểu đúng-một-nửa: phải nghe hết cả cặp rồi mới chọn."}, "ml9": {"buoc": ["Chữ khoá <b>most important</b> — chờ cụm đánh dấu.", "Nghe lại: «And most important, she finds a solution and solves her problem!»", "Cụm ngay sau \"most important\" là đáp án."], "vi_sao_sai": "Nhiều em chọn <b>B · There is a problem</b> vì \"problem\" cũng được nêu như một yếu tố của truyện. Nhưng người con xếp việc GIẢI QUYẾT vấn đề lên trên — có vấn đề mà không có lối thoát thì chưa thành truyện."}, "#10.25": {"buoc": ["Mình đã <b>gửi</b> tiền, hỏi bạn có … chưa.", "Nhận là <b>receive</b> → điền receive."], "vi_sao_sai": "<b>increase</b> là tăng lên. Ở đây hỏi bạn đã nhận được tiền chưa."}, "#10.26": {"buoc": ["Công nghệ mới ngày nào cũng …", "Phát triển là <b>developing</b> → điền developing."], "vi_sao_sai": "Sau is ở đây cần đuôi -ing: is developing, đang phát triển. <b>increase</b> không có -ing."}, "#10.27": {"buoc": ["Nơi bán đủ mọi thứ.", "Cửa hàng bách hoá là <b>department store</b> → điền department store."], "vi_sao_sai": "<b>characters</b> là nhân vật trong phim, truyện. Chỗ mua sắm có đủ mọi thứ là department store."}, "#10.28": {"buoc": ["Câu sau: John luôn trả bằng điện thoại.", "Mang tiền mặt là <b>carry cash</b> → điền carry cash."], "vi_sao_sai": "<b>receive</b> là nhận. Câu sau nói về cách trả tiền, nên là mang tiền mặt: carry cash."}, "#10.29": {"buoc": ["Câu trước: sách đắt quá.", "Tăng là <b>increase</b> → điền increase."], "vi_sao_sai": "<b>receive</b> là nhận. Giá cả thì tăng lên mỗi năm: increase."}, "#10.30": {"buoc": ["Hỏi về một bộ <b>phim</b>.", "Nhân vật là <b>characters</b> → điền characters."], "vi_sao_sai": "<b>tourists</b> là khách du lịch. Nhân vật chính trong phim là main characters."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -671,9 +712,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -682,6 +723,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -704,17 +746,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

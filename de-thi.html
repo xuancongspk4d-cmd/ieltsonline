@@ -7,7 +7,7 @@
 <meta name="description" content="Đề ôn giữa kì I, cuối kì I, giữa kì II, cuối kì II Tiếng Anh lớp 6–12 (Global Success): 40 câu · 45 phút — phát âm, từ vựng, ngữ pháp, nghe, đọc, viết; tự chấm điểm, lời giải từng câu.">
 <style>body{margin:0;font:17px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#14211c;color:#f5f0e1}
 .w{max-width:780px;margin:0 auto;padding:18px 14px 70px}h1{font-size:24px;color:#ecd386;margin:6px 0 2px}.phu{color:#aac0b4;margin:0 0 12px}
-.nav a{display:inline-block;margin:4px 6px 4px 0;padding:8px 16px;border-radius:20px;border:2px solid #ecd386;color:#ecd386;text-decoration:none;font-weight:700}
+.nav{display:flex;flex-wrap:wrap}.nav a{display:inline-block;margin:4px 6px 4px 0;padding:8px 16px;border-radius:20px;border:2px solid #ecd386;color:#ecd386;text-decoration:none;font-weight:700}
 .nav a.on{background:#ecd386;color:#14211c}.nav.kieu a{border-color:#7ef0a5;color:#7ef0a5}.nav.kieu a.on{background:#7ef0a5;color:#14211c}
 h2{font-size:19px;color:#ecd386;margin:26px 0 6px;border-bottom:1px solid #3d5a4c;padding-bottom:4px}.hd{color:#aac0b4;font-size:15px;margin:0 0 8px}
 .c{background:#294237;border-radius:14px;padding:14px 14px 10px;margin:12px 0}.c b.s{color:#ecd386}.u{font-size:13px;color:#aac0b4}
@@ -81,22 +81,25 @@ button.nop{font:inherit;font-weight:700;padding:12px 22px;border-radius:24px;bor
       return dong + '<p>' + (g.thu_den ? 'Đã hết dùng thử (' + esc(gio(g.thu_den)) + ').' : 'Email này đã dùng thử trước đây.') + '</p>'
         + '<a class="otgNut" href="' + MUA + '">💳 Mua gói (100.000đ/tháng hoặc đổi điểm học bổng)</a><p class="otgNho"><a href="#" id="otgRa">Đăng xuất</a></p>'; }
     if (p) return '<p class="otgNho">Đang kiểm tra tài khoản…</p>';
-    if (DN.buoc === 'ma') return '<p class="otgNho">Mã 6 số đã gửi tới <b>' + esc(DN.email) + '</b> (dùng được 10 phút; xem cả mục Thư rác).</p>'
-      + '<input id="otgOtp" class="otgO" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Mã 6 số">'
-      + '<button type="button" class="otgNut" id="otgXn">Đăng nhập</button><p class="otgNho"><a href="#" id="otgDoi">Đổi email</a></p>';
+    if (DN.buoc === 'ma') return '<p style="margin:4px 0 8px">📩 Đã gửi mã 6 chữ số đến <b>' + esc(DN.email) + '</b> (dùng được 10 phút).</p>'   /* VA-DNSOI-21-12 B4 B9 B10 B11 B14 B15 */
+      + '<label for="otgOtp" style="font-weight:700;font-size:15px">Nhập mã 6 chữ số</label><input id="otgOtp" class="otgO" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 chữ số">'
+      + '<button type="button" class="otgNut" id="otgXn">Xác nhận và đăng nhập →</button>'
+      + '<p class="otgNho">Chưa nhận được mã? Kiểm tra mục Thư rác hoặc Quảng cáo. Bấm «Gửi lại mã» thì chỉ mã trong thư <b>mới nhất</b> dùng được.</p>'
+      + '<div class="otgHang"><button type="button" class="otgNut phu" id="otgLai">Gửi lại mã</button><button type="button" class="otgNut phu" id="otgDoi">Đổi email</button></div>';
     return '<p><b>Dùng thử 7 ngày miễn phí</b> — không cần chuyển khoản. Nhập email của con hoặc bố mẹ:</p>'
       + '<input id="otgEmail" class="otgO" type="email" autocomplete="email" placeholder="ten@gmail.com">'
-      + '<button type="button" class="otgNut" id="otgGui">Gửi mã đăng nhập</button>'
+      + '<button type="button" class="otgNut" id="otgGui">Gửi mã xác nhận →</button>'
+      + '<p class="otgNho"><a href="#" id="otgCoMa">Đã có mã? Nhập mã</a></p>'   /* ==VA-OTPLAI-21-12== */
       + '<p class="otgNho">Đã có tài khoản app Luyện nói IELTS? Dùng đúng email ấy.</p>'; }
   function baoTk(s){ var b = D.getElementById('otgBao'); if (b) b.textContent = s || ''; }
-  function veTk(){ var o = D.getElementById('otgTk'); if (!o) return; o.innerHTML = phanTk() + '<div id="otgBao" class="otgNho" style="min-height:1.2em"></div>'; ganTk(); }
+  function veTk(){ var o = D.getElementById('otgTk'); if (!o) return; o.innerHTML = phanTk() + '<div id="otgBao" class="otgNho" style="min-height:1.2em"></div>'; var _k = o.closest && o.closest('.otgK'); if (_k) _k.classList.toggle('otgMa', DN.buoc === 'ma' && !phien());   /* VA-DNSOI-21-12 B4 */ ganTk(); }
   function ganTk(){
     var g = D.getElementById('otgGui'); if (g) g.onclick = function(){ var em = String((D.getElementById('otgEmail') || {}).value || '').trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ baoTk('Email chưa đúng dạng (ví dụ: ten@gmail.com).'); return; } baoTk('Đang gửi mã…');
       api('/auth/v1/otp', { email:em, create_user:true }).then(function(j){
         if (j.__st === 429) baoTk('Hệ thống đang gửi nhiều thư, thử lại sau ít phút. Hộp thư đã có mã thì cứ nhập.');
         else if (j.__st >= 400){ baoTk('Chưa gửi được mã — thử lại nhé.'); return; }
-        DN.buoc = 'ma'; DN.email = em; veTk(); }).catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
+        DN.buoc = 'ma'; DN.email = em; DN.lai = Date.now() + 60000; veTk(); }).catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
     var x = D.getElementById('otgXn'); if (x) x.onclick = function(){ var m = String((D.getElementById('otgOtp') || {}).value || '').replace(/\D/g, '');
       if (m.length < 6){ baoTk('Nhập đủ 6 số trong thư nhé.'); return; } baoTk('Đang đăng nhập…');
       api('/auth/v1/verify', { type:'email', email:DN.email, token:m }).then(function(j){ var n = nhan(j, DN.email);
@@ -105,6 +108,12 @@ button.nop{font:inherit;font-weight:700;padding:12px 22px;border-radius:24px;bor
         return nap().then(function(q){ veTk(); if (q && q.dung_app){ baoTk('✅ Đã mở khoá. Trang tải lại để mở bài…'); setTimeout(function(){ try { location.reload(); } catch(e){} }, 1200); } }); })
         .catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
     var d = D.getElementById('otgDoi'); if (d) d.onclick = function(e){ e.preventDefault(); DN.buoc = ''; veTk(); };
+    /* ==VA-OTPLAI-21-12== «Gửi lại mã» (đếm ngược 60 s, khoá theo thư vừa gửi) · «Đã có mã trong thư?» (sang ô nhập mã, khỏi gửi thư mới) — khuôn Góc giáo viên 21/12 */
+    var la = D.getElementById('otgLai'); if (la) la.onclick = function(e){ e.preventDefault(); var c = Math.ceil(((DN.lai || 0) - Date.now()) / 1000); if (c > 0){ baoTk('Chờ ' + c + ' giây rồi gửi lại nhé (xem cả mục Thư rác).'); return; }
+      baoTk('Đang gửi lại mã…'); api('/auth/v1/otp', { email:DN.email, create_user:true }).then(function(j){ if (j.__st === 429){ baoTk('Hệ thống đang gửi nhiều thư, thử lại sau ít phút.'); return; } if (j.__st >= 400){ baoTk('Chưa gửi được mã — thử lại nhé.'); return; } DN.lai = Date.now() + 60000; baoTk('Đã gửi mã mới — dùng mã trong thư MỚI NHẤT.'); }).catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
+    var cm = D.getElementById('otgCoMa'); if (cm) cm.onclick = function(e){ e.preventDefault(); var em = String((D.getElementById('otgEmail') || {}).value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ baoTk('Nhập email đã nhận thư trước, rồi bấm lại «Đã có mã? Nhập mã».'); return; } DN.buoc = 'ma'; DN.email = em; veTk(); };
+    if (!DN.henLai) DN.henLai = setInterval(function(){ var a = D.getElementById('otgLai'); if (!a) return; var c = Math.ceil(((DN.lai || 0) - Date.now()) / 1000); var t = c > 0 ? 'Gửi lại mã sau ' + c + ' giây' : 'Gửi lại mã'; if (a.textContent !== t) a.textContent = t; }, 1000);
     var r = D.getElementById('otgRa'); if (r) r.onclick = function(e){ e.preventDefault(); var p = phien(); ghi(K_PH, ''); ghi(K_GOI, '');
       if (p) api('/auth/v1/logout', {}, p.at).catch(function(){}); veTk(); veChip(); }; }
   function dong(){ var o = D.getElementById('otgHop'); if (o) o.style.display = 'none'; }
@@ -116,13 +125,15 @@ button.nop{font:inherit;font-weight:700;padding:12px 22px;border-radius:24px;bor
         + '#otgHop .otgNho{font-size:13px;color:#5a6274;margin:6px 0}#otgHop a{color:#1f6f5c}'
         + '#otgHop .otgO{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:2px solid #cfd6e2;font-size:17px;margin-top:4px}'
         + '#otgHop .otgNut{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:11px 14px;border-radius:12px;border:0;background:#1f6f5c;color:#fff !important;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}'
-        + '#otgHop .otgNut.phu{background:#e8f2ee;color:#1f6f5c !important}';
+        + '#otgHop .otgNut.phu{background:#e8f2ee;color:#1f6f5c !important}'
+        + '#otgHop .otgHang{display:flex;gap:8px}#otgHop .otgHang .otgNut{flex:1 1 0;margin-top:4px;padding:10px 6px;font-size:14px;font-weight:600}'
+        + '#otgHop .otgK.otgMa ul,#otgHop .otgK.otgMa .otgGia,#otgHop .otgK.otgMa hr{display:none}';   /* VA-DNSOI-21-12 B4: bước nhập mã thu gọn quyền lợi + giá */
       D.head.appendChild(st); }
     o = D.createElement('div'); o.id = 'otgHop';
     o.innerHTML = '<div class="otgK"><h3>⭐ Gói Ôn trường</h3>'
       + '<ul><li>🎯 Máy <b>chấm phát âm từng từ</b> khi luyện nói</li><li>✍️ <b>Viết đoạn văn, AI chấm ngay</b> (3 bài/ngày)</li><li>📖 Mở <b>bài đọc 2 · bài nghe 2</b> mỗi Unit và <b>đề thi vào 10</b></li>'
       + '<li>🎤 Học cùng thầy Công qua Zoom (lịch báo trước)</li></ul>'
-      + '<p class="otgNho">100.000đ/tháng · 270.000đ/3 tháng · 900.000đ/năm — hoặc đổi điểm học bổng (1 điểm = 100đ). '
+      + '<p class="otgNho otgGia">100.000đ/tháng · 270.000đ/3 tháng · 900.000đ/năm — hoặc đổi điểm học bổng (1 điểm = 100đ). '
       + '<a href="' + MUA + '">Xem chi tiết</a></p><hr style="border:0;border-top:1px dashed #cfd6e2;margin:10px 0">'
       + '<div id="otgTk"></div><p class="otgNho" style="text-align:center;margin-top:12px"><a href="https://zalo.me/0982830711" target="_blank" rel="noopener">Nhắn Zalo thầy Công</a> · <a href="#" id="otgDong">Để sau</a></p></div>';
     D.body.appendChild(o); veTk(); if (phien()) nap().then(veTk);
@@ -136,13 +147,14 @@ button.nop{font:inherit;font-weight:700;padding:12px 22px;border-radius:24px;bor
 </head><body><div class="w">
 <h1 id="tieude">Đề ôn theo kì · Tiếng Anh 6–12</h1><p class="phu" id="phu">Chọn lớp và kì thi.</p>
 <div class="nav" id="lop"></div><div class="nav ky" id="ky"></div><div class="nav so" id="so"></div><div id="de"></div>
-<div class="cta">📚 Ôn từng Unit miễn phí: <a href="/on-truong">thaycong.com/on-truong</a> · 🎯 Đề thi thử vào 10: <a href="/de-vao-10?nguon=dethi">thaycong.com/de-vao-10</a><br>📣 Lớp Zoom miễn phí 20:00 tối Chủ Nhật (lớp 6–9) — nhóm Zalo: <a href="https://zalo.me/g/vfdcbj8eced4iqxyizb2">zalo.me/g/vfdcbj8eced4iqxyizb2</a></div>
+<div class="cta">📚 Ôn từng Unit miễn phí: <a href="/on-truong">thaycong.com/on-truong</a> · 🎯 Đề thi thử vào 10: <a href="/de-vao-10?nguon=dethi">thaycong.com/de-vao-10</a><br>📣 Lớp Zoom miễn phí, cách tuần, 20:00 tối Chủ Nhật (phù hợp nhất với bạn lớp 6–9; lớp 3–5 khá và lớp 10–12 vẫn vào được) — nhóm Zalo: <a href="https://zalo.me/g/vfdcbj8eced4iqxyizb2">zalo.me/g/vfdcbj8eced4iqxyizb2</a><div data-lich-cn hidden></div><script src="/lich-cn.js" defer></script></div>
 </div>
-<script>window.__KHOI={"6": [[3, "gk1", "Giữa kì I", "U1–3"], [6, "ck1", "Cuối kì I", "U1–6"], [9, "gk2", "Giữa kì II", "U7–9"], [12, "ck2", "Cuối kì II", "U7–12"]], "7": [[3, "gk1", "Giữa kì I", "U1–3"], [6, "ck1", "Cuối kì I", "U1–6"], [9, "gk2", "Giữa kì II", "U7–9"], [12, "ck2", "Cuối kì II", "U7–12"]], "8": [[3, "gk1", "Giữa kì I", "U1–3"], [6, "ck1", "Cuối kì I", "U1–6"], [9, "gk2", "Giữa kì II", "U7–9"], [12, "ck2", "Cuối kì II", "U7–12"]], "9": [[3, "gk1", "Giữa kì I", "U1–3"], [6, "ck1", "Cuối kì I", "U1–6"], [9, "gk2", "Giữa kì II", "U7–9"], [12, "ck2", "Cuối kì II", "U7–12"]], "10": [[3, "gk1", "Giữa kì I", "U1–3"], [5, "ck1", "Cuối kì I", "U1–5"], [8, "gk2", "Giữa kì II", "U6–8"], [10, "ck2", "Cuối kì II", "U6–10"]], "11": [[3, "gk1", "Giữa kì I", "U1–3"], [5, "ck1", "Cuối kì I", "U1–5"], [8, "gk2", "Giữa kì II", "U6–8"], [10, "ck2", "Cuối kì II", "U6–10"]], "12": [[3, "gk1", "Giữa kì I", "U1–3"], [5, "ck1", "Cuối kì I", "U1–5"], [8, "gk2", "Giữa kì II", "U6–8"], [10, "ck2", "Cuối kì II", "U6–10"]]};window.__V="7c7f55b2";window.__SB=["https://cshembjlifvknhsmucdz.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk"];</script>
+<script>window.__KHOI={"6": [[3, "gk1", "Giữa kì I", "U1–3"], [6, "ck1", "Cuối kì I", "U1–6"], [9, "gk2", "Giữa kì II", "U7–9"], [12, "ck2", "Cuối kì II", "U7–12"]], "7": [[3, "gk1", "Giữa kì I", "U1–3"], [6, "ck1", "Cuối kì I", "U1–6"], [9, "gk2", "Giữa kì II", "U7–9"], [12, "ck2", "Cuối kì II", "U7–12"]], "8": [[3, "gk1", "Giữa kì I", "U1–3"], [6, "ck1", "Cuối kì I", "U1–6"], [9, "gk2", "Giữa kì II", "U7–9"], [12, "ck2", "Cuối kì II", "U7–12"]], "9": [[3, "gk1", "Giữa kì I", "U1–3"], [6, "ck1", "Cuối kì I", "U1–6"], [9, "gk2", "Giữa kì II", "U7–9"], [12, "ck2", "Cuối kì II", "U7–12"]], "10": [[3, "gk1", "Giữa kì I", "U1–3"], [5, "ck1", "Cuối kì I", "U1–5"], [8, "gk2", "Giữa kì II", "U6–8"], [10, "ck2", "Cuối kì II", "U6–10"]], "11": [[3, "gk1", "Giữa kì I", "U1–3"], [5, "ck1", "Cuối kì I", "U1–5"], [8, "gk2", "Giữa kì II", "U6–8"], [10, "ck2", "Cuối kì II", "U6–10"]], "12": [[3, "gk1", "Giữa kì I", "U1–3"], [5, "ck1", "Cuối kì I", "U1–5"], [8, "gk2", "Giữa kì II", "U6–8"], [10, "ck2", "Cuối kì II", "U6–10"]]};window.__V="b2ba9b71";window.__SB=["https://cshembjlifvknhsmucdz.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk"];</script>
 <script>(function(){
   var K = window.__KHOI, Q = location.search || '', TEN = {gk1:'Giữa kì I', ck1:'Cuối kì I', gk2:'Giữa kì II', ck2:'Cuối kì II'};
   var m = /[?&]lop=([0-9]{1,2})/.exec(Q), lop = m && K[m[1]] ? m[1] : null;
-  var mk = /[?&]ky=(gk1|ck1|gk2|ck2)/.exec(Q), ky = mk ? mk[1] : 'gk1';
+  var mk = /[?&]ky=(gk1|ck1|gk2|ck2)/.exec(Q), ky = mk ? mk[1] : (function(t){ return t >= 1116 || t <= 115 ? 'ck1' : t <= 331 ? 'gk2' : t <= 731 ? 'ck2' : 'gk1'; })((new Date().getMonth() + 1) * 100 + new Date().getDate());   /* ==VA-DUETB1-25-12== mặc định theo mùa thi: 16/11–15/01 CK1 · tới 31/3 GK2 · tới 31/7 CK2 · còn lại GK1 */
+  window.__KY = ky;
   var de = /[?&]de=2(?:&|$)/.test(Q) ? 2 : 1, DE = de === 2 ? '&de=2' : '';   /* ==VA-DETHI2-07-10== */
   var w = document.getElementById('de'), nav = document.getElementById('lop'), nav2 = document.getElementById('ky'), nav3 = document.getElementById('so');
   var L = 'ABCD', E = function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
@@ -172,7 +184,7 @@ button.nop{font:inherit;font-weight:700;padding:12px 22px;border-radius:24px;bor
     if (!lopmo) { try { var oe = JSON.parse(localStorage.getItem('otlop.em') || 'null'); if (oe && /^OT-[A-Za-z0-9]{1,20}$/.test(String(oe.lop || ''))) lopmo = String(oe.lop); } catch (e) {} }
     var khoa = function(ly){
       w.innerHTML = '<div class="khoa">🔒 <b>Đề 2 dành cho học viên các lớp của thầy Công.</b><br>' +
-        (ly === 'ma' ? 'Đề này mở cho học sinh lớp trả phí A1 · A2 · B1 của thầy và người có <b>gói Ôn trường</b> (dùng thử 7 ngày hoặc đã mua). Mã của em chưa thuộc lớp trả phí, hoặc gói đã hết hạn.'
+        (ly === 'ma' ? 'Đề này mở cho học sinh lớp trả phí A0 · A1 · A2 · B1 của thầy và người có <b>gói Ôn trường</b> (dùng thử 7 ngày hoặc đã mua). Mã của em chưa thuộc lớp trả phí, hoặc gói đã hết hạn.'
                      : 'Học sinh lớp trả phí của thầy: mở trang này từ link <b>«Tiến bộ của con»</b> (link có mã riêng của em).<br>Chưa học lớp của thầy? <b>Gói Ôn trường</b> mở đề này — dùng thử 7 ngày miễn phí.') +
         '<br><button type="button" id="khoaGoi" style="margin-top:8px;padding:10px 14px;border-radius:10px;border:0;background:#4ade80;color:#10281c;font:inherit;font-weight:800;cursor:pointer">⭐ Dùng thử 7 ngày / mua gói Ôn trường</button>' +   /* ==VA-OTBOCN-07-11== */
         '<br><br>Đề 1 vẫn mở cho mọi em: <a href="?lop=' + lop + '&ky=' + ky + '">làm Đề 1</a> · Muốn học lớp của thầy: ghi danh tại ' +
@@ -267,7 +279,7 @@ button.nop{font:inherit;font-weight:700;padding:12px 22px;border-radius:24px;bor
   };
   }
 })();</script>
-<script src="de-thi-gd.js?v=ac586621"></script>
+<script src="de-thi-gd.js?v=8030bac8"></script>
 <script src="/pwa/cai-app.js" defer data-trang="de-thi"></script><script src="/moi-hoc.js" defer data-trang="de-thi"></script><!-- ==VA-MOIHOC-28-10== --><!-- ==VA-DEMDE-08-10== đếm lượt mở + ?nguon= -->
 
 <!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->

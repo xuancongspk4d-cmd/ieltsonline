@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-C8L1 · The Habit Cycle · làm bài</title>
+<title>A1 LS Ch8 L1 · The Habit Cycle · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,75 +217,66 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1LSC8L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-C8L1 · The Habit Cycle</h1>
+<h1>A1 LS Ch8 L1 · The Habit Cycle</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="9" data-p="1">
-<div class="phead"><span class="pso">Phần 1/6</span> · 🎧 Practice · active listening · Q1–3 · câu 1–3</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Big questions</summary><div class="kick k-lav"><span class="dot"></span>This chapter</div>
-  <h2>Three big questions 🧠</h2>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/7</span> · ✍ Skill check · three conversations · câu 1–3</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Ask again</summary><div class="kick"><span class="dot"></span>Listening skill</div>
+  <h2>Didn’t hear it? Don’t understand it? <span class="glow">Ask!</span> 🙋</h2>
+  <div class="vi">Nghe KHÔNG KỊP thì xin nói lại (repetition). KHÔNG HIỂU một từ, một ý thì xin giải thích (clarification): người nói sẽ dùng chữ dễ hơn hoặc cho ví dụ. Hỏi xong phải nghe ngay: câu trả lời tới liền sau đó.</div>
   <div class="grid">
-    <div class="bigq">🔁 What <b>is</b> a habit — and what makes it good or bad?</div>
-    <div class="bigq">❓ Why do people <b>start</b> bad habits?</div>
-    <div class="bigq">✅ How can we <b>break</b> a bad habit?</div>
+    <div class="card"><div class="big">🔁 Say it again, please</div><div class="sub"><span><b>A:</b> The bus leaves at 4:15.</span><br><span><b>B:</b> <b>① Can you say that again?</b></span><br><span><b>A:</b> It leaves at 4:15.</span><br><span><span>👈 the same idea</span></span></div></div>
+    <div class="card"><div class="big">💡 Explain it, please</div><div class="sub"><span><b>A:</b> I have chores on Sunday.</span><br><span><b>B:</b> <b>② What does <i>chores</i> mean?</b></span><br><span><b>A:</b> Work at home, like washing dishes.</span><br><span><span>👈 easier words</span></span></div><div class="sub"><span>a word or an idea → <b>③ What do you mean?</b></span><br><span><span>❌ What means chores? → ✅ What <b>does</b> chores <b>mean</b>?</span></span></div></div>
+    <div class="card"><div class="big">🔎 Check your idea</div><div class="sub"><span><b>B:</b> Do you mean 4:50? / Are you saying 4:50?</span><br><span><b>A:</b> No, 4:15.</span><br><span><span>👈 yes or no, then the right idea</span></span></div></div>
   </div>
-  <div class="sub">This chapter: <b>habits</b> — the things we do again and again. <span class="vi">(thói quen)</span></div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Repetition &amp; clarification</summary><div class="kick"><span class="dot"></span>Listening skill</div>
-  <h2>Be an <span class="glow">active listener</span> 🙋</h2>
-  <div class="sub">Speakers often speak quickly. You can <b>stop</b> them and ask!</div>
-  <div class="vi">Repetition = nói lại. Clarification = giải thích cách khác. Đây là <b>active listening</b>.</div>
-  <div class="grid">
-    <div class="card"><div class="big">🔁 Asking for repetition</div>
-      <div class="sub">Can you repeat that?<br>Can you say that again?<br>What was that?<br>Did you say … ?</div>
-      <div class="sub"><i>A: I waste a lot of time on social media.<br>B: <b>What was that?</b></i></div></div>
-    <div class="card"><div class="big">💡 Asking for clarification</div>
-      <div class="sub">What does … mean?<br>What do you mean?<br>What do you mean by … ?<br>Do you mean … ? · Are you saying … ?</div>
-      <div class="sub"><i>A: Do you have any bad habits?<br>B: <b>What does</b> habit <b>mean?</b></i></div></div>
-  </div></details>
+  <div class="sub">🔇 Say questions ① ② ③ aloud, mic off.</div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Audio · Questions 1–3</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_01.mp3"></audio>
-        <div><div>▶ Conversation 1 · 0:21</div></div>
+        <div><div>▶ Conversation 1 · 0:21</div><div class="lbl">in a restaurant</div></div>
       </div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_02.mp3"></audio>
-        <div><div>▶ Conversation 2 · 0:17</div></div>
+        <div><div>▶ Conversation 2 · 0:17</div><div class="lbl">at school</div></div>
       </div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_03.mp3"></audio>
-        <div><div>▶ Conversation 3 · 0:23</div></div>
+        <div><div>▶ Conversation 3 · 0:23</div><div class="lbl">before class</div></div>
       </div>
       <div class="lws-player">
       </div>
-      <div class="rtext"><p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to three short conversations.</span> <span class="rs">Listen to how B asks for repetition 🔁 or clarification 💡.</span></span></p></div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Three short conversations. One person asks a question. Listen for the answer after it.</span></span></p>
+      </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Audio · Questions 1–3</div>
+      <div class="rhead">Questions 1–3</div>
       <div class="rqs">
         <div class="qgroup">
           <div class="qhead">Question 1 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Phát Conversation 1 rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="35" data-loi="3" id="q35"><div class="qt"><span class="qno">1</span><b>Conversation 1</b> · A explains "dessert". What sweet things do they have?</div>
-            <div class="qopt" data-q="Q35" data-ok="">A · ice cream or cake</div><div class="qopt" data-q="Q35">B · cake or cookies</div><div class="qopt" data-q="Q35">C · fruit or ice cream</div></div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (waiter = người phục vụ · customer = khách)</div>
+          <div class="qitem" data-loi="2,3" data-qn="60" data-cum="2:dessert i'm sorry what do you mean" data-cum-t="5.51-9.53"><div class="qt"><span class="qno">1</span><b>Conversation 1</b> · The customer says, “What do you mean?” Why?</div><div class="qopt" data-q="HC60">A · The waiter speaks very fast.</div><div class="qopt" data-q="HC60" data-ok="">B · The customer doesn’t know the word dessert.</div><div class="qopt" data-q="HC60">C · The customer doesn’t like ice cream.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 2 · Complete the note</div>
-          <span class="qrule">Write <b>ONE NUMBER</b> for the answer</span>
-          <div class="qvi-vi">👉 Phát Conversation 2 rồi điền MỘT số.</div>
-          <div class="qitem" data-qn="36" data-loi="8" id="q36"><div class="qline"><span class="qno">2</span><b>Conversation 2</b> · B has two tests tomorrow and <input class="gap" data-a="three|3" placeholder="A NUMBER"> tests on Friday.</div></div>
+          <div class="qhead">Question 2 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE NUMBER ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT số.</div>
+          <div class="qitem" data-loi="8" data-qn="61" id="q61" data-cum="8:two tests tomorrow and three on friday" data-cum-t="11.23-15.50"><div class="qline"><span class="qno">2</span><b>Conversation 2</b> · How many tests does the student have this week? <input class="gap" data-a="5|five" placeholder="A NUMBER"> tests</div></div>
         </div>
         <div class="qgroup">
           <div class="qhead">Question 3 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Phát Conversation 3 rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="37" data-loi="12" id="q37"><div class="qt"><span class="qno">3</span><b>Conversation 3</b> · Which question does B ask?</div>
-            <div class="qopt" data-q="Q37">A · What do you mean?</div><div class="qopt" data-q="Q37" data-ok="">B · Can you say that again?</div><div class="qopt" data-q="Q37">C · Did you say ten o’clock?</div></div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (first speaker = người nói đầu tiên)</div>
+          <div class="qitem" data-loi="13" data-qn="62" data-cum="13:i need to speak to the teacher before class" data-cum-t="15.90-21.28"><div class="qt"><span class="qno">3</span><b>Conversation 3</b> · Why does the first speaker want to leave soon?</div><div class="qopt" data-q="HC62">A · to be in class at nine o’clock</div><div class="qopt" data-q="HC62">B · to eat before class</div><div class="qopt" data-q="HC62" data-ok="">C · to talk with the teacher first</div></div>
         </div>
       </div>
     </div>
@@ -292,9 +284,17 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="2">
-<div class="phead"><span class="pso">Phần 2/6</span> · 🎧 Listen · Part 1 · Q4–5 · câu 4–5</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Predict the podcast</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think for 30 seconds</div>
+<section class="phan" data-si="10" data-p="2">
+<div class="phead"><span class="pso">Phần 2/7</span> · 🎧 Listen 1 · Section 1 · câu 4–5</div>
+<details class="hoc"><summary>📘 Học trước khi làm · ✍ Your turn · what do you ask?</summary><div class="kick k-amber"><span class="dot"></span>✍ Your turn · not graded</div>
+  <h2>What do you ask? Write the whole question. ⏱ 2 min</h2>
+  <div class="vi">Nghĩ xem em cần nghe LẠI hay cần GIẢI THÍCH, rồi viết trọn câu hỏi. Xong mới mở câu mẫu, sai thì sửa; câu khác mẫu mà đúng ý vẫn được.</div>
+  <div class="card"><div class="grid"><div class="big">1 · 🚌 Your teacher says the time of the bus, but too fast. You didn’t hear it.</div> <input class="win" placeholder="…?"></div></div>
+  <div class="card"><div class="grid"><div class="big">2 · 🐶 “My brother is a vet.” You don’t know the word <i>vet</i>.</div> <input class="win" placeholder="…?"></div></div>
+  <div class="card"><div class="grid"><div class="big">3 · 🦉 “I’m a night owl.” You know the words, but you don’t understand the idea.</div> <input class="win" placeholder="…?"></div></div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div>1 · Can you say that again? &nbsp;·&nbsp; 2 · What does <i>vet</i> mean? &nbsp;·&nbsp; 3 · What do you mean?</div></details></div>
+  <div class="sub">🔇 Say your three questions aloud, mic off. &nbsp; 🗣 <b>In class:</b> ask your teacher. Listen to the answer. What is a vet? What is a night owl?</div>
+  <div class="card"><details class="tuMo"><summary>🏠 At home: read the answers</summary><div>1 · “It leaves at ten past three.” &nbsp;·&nbsp; 2 · “A doctor for animals.” &nbsp;·&nbsp; 3 · “I always go to bed late.”</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · Predict the podcast</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think for 30 seconds</div>
   <h2>What will you hear in the podcast?</h2>
   <div class="vi">Nhìn ảnh và màn hình AUPod rồi đoán 4 điều — em tự nghĩ 30 giây.</div>
   <div>
@@ -310,66 +310,29 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="rws-left">
       <div class="rhead">Audio · Questions 4–5</div>
       <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3"></audio>
-        <div><div>Play the whole podcast · 2:53</div>
-             <div class="lbl">one continuous play</div></div>
-      </div>
-      <div class="lws-player">
-      </div>
-      <div class="rtext"><p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">First: were your predictions correct? 👍</span> <span class="rs">Listen to the whole podcast once, then complete the notes.</span></span></p></div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Audio · Questions 4–5</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Question 4 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe cả bài một lượt rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="38" data-loi="15" id="q38"><div class="qt"><span class="qno">4</span>Dr. Karimi is a professor at …</div>
-            <div class="qopt" data-q="Q38">A · Tehran University</div><div class="qopt" data-q="Q38">B · Isfahan University</div><div class="qopt" data-q="Q38" data-ok="">C · Shiraz University</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 5 · Complete the note</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền từ còn thiếu. Mỗi ô chỉ MỘT từ.</div>
-          <div class="qitem" data-qn="39" data-loi="58" id="q39"><div class="qline"><span class="qno">5</span>At the end, the host says: "I will use these <input class="gap" data-a="ideas|idea" placeholder="ONE WORD"> to break my own bad habits."</div></div>
-        </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="12" data-p="3">
-<div class="phead"><span class="pso">Phần 3/6</span> · 🎧 Listen · Section 1 · Q6–7 · câu 6–7</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Audio · Questions 6–7</div>
-      <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04b.mp3"></audio>
-        <div><div>▶ Section 1 · 1:01</div>
-             <div class="lbl">what a habit is</div></div>
+        <div><div>▶ Section 1 · 1:01</div><div class="lbl">What is a habit?</div></div>
       </div>
       <div class="lws-player">
       </div>
-      <div class="rtext"><p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to Section 1.</span> <span class="rs">Dr. Karimi explains what a habit is.</span></span></p></div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A podcast about habits. Play Section 1 twice.</span></span></p>
+      </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Audio · Questions 6–7</div>
+      <div class="rhead">Questions 4–5</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 6 · Complete the note</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
-          <div class="qitem" data-qn="40" data-loi="68" id="q40"><div class="qline"><span class="qno">6</span>A habit is something that you do <input class="gap" data-a="often" placeholder="ONE WORD">, sometimes without thinking.</div></div>
+          <div class="qhead">Question 4 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-loi="23" data-qn="40" id="q40" data-cum="23:often" data-cum-t="31.22-37.22"><div class="qline"><span class="qno">4</span>A habit is not something you do only once. You do it <input class="gap" data-a="often" placeholder="ONE WORD">.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 7 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qhead">Question 5 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="41" data-loi="70" id="q41"><div class="qt"><span class="qno">7</span>When Dr. Karimi feels stressed, she …</div>
-            <div class="qopt" data-q="Q41" data-ok="">A · eats too much</div><div class="qopt" data-q="Q41">B · goes for a walk</div><div class="qopt" data-q="Q41">C · plays video games</div></div>
+          <div class="qitem" data-loi="25" data-qn="41" data-cum="25:when i feel stressed i eat too much" data-cum-t="39.29-48.07"><div class="qt"><span class="qno">5</span>When Dr. Karimi feels stressed, she …</div><div class="qopt" data-q="Q41" data-ok="">A · eats too much</div><div class="qopt" data-q="Q41">B · goes for a walk</div><div class="qopt" data-q="Q41">C · plays video games</div></div>
         </div>
       </div>
     </div>
@@ -377,43 +340,37 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="13" data-p="4">
-<div class="phead"><span class="pso">Phần 4/6</span> · 🎧 Listen · Section 2 · Q8–11 · câu 8–11</div>
+<section class="phan" data-si="11" data-p="3">
+<div class="phead"><span class="pso">Phần 3/7</span> · 🎧 Listen 2 · Section 2 · câu 6–8</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 8–11</div>
+      <div class="rhead">Audio · Questions 6–8</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04c.mp3"></audio>
-        <div><div>▶ Section 2 · 0:54</div>
-             <div class="lbl">how bad habits start</div></div>
+        <div><div>▶ Section 2 · 0:54</div><div class="lbl">How bad habits start</div></div>
       </div>
       <div class="lws-player">
       </div>
-      <div class="rtext"><p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to Section 2.</span> <span class="rs">Why do bad habits start?</span></span></p></div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Now listen to Section 2. Play it twice.</span></span></p>
+      </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Audio · Questions 8–11</div>
+      <div class="rhead">Questions 6–8</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 8 · Complete the note</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
-          <div class="qitem" data-qn="42" data-loi="74" id="q42"><div class="qline"><span class="qno">8</span>Some people play too many video games, or they don’t <input class="gap" data-a="sleep" placeholder="ONE WORD"> enough.</div></div>
+          <div class="qhead">Question 6 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-loi="29" data-qn="42" id="q42" data-cum="29:don't sleep enough" data-cum-t="6.04-14.07"><div class="qline"><span class="qno">6</span>Dr. Karimi gives three examples of bad habits. One of them: some people don’t <input class="gap" data-a="sleep" placeholder="ONE WORD"> enough.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 9 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qhead">Questions 7–8 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="43" data-loi="76" id="q43"><div class="qt"><span class="qno">9</span>Which feeling does Dr. Karimi NOT talk about?</div>
-            <div class="qopt" data-q="Q43">A · worried</div><div class="qopt" data-q="Q43">B · angry</div><div class="qopt" data-q="Q43" data-ok="">C · sad</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Questions 10–11 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Mỗi ô MỘT từ.</div>
-          <div class="qitem" data-qn="44" data-loi="80" id="q44"><div class="qline"><span class="qno">10</span>People want to forget the problem, so they find a different <input class="gap" data-a="activity" placeholder="ONE WORD"> .</div></div>
-          <div class="qitem" data-qn="45" data-loi="81" id="q45"><div class="qline"><span class="qno">11</span>They eat junk food, watch TV, or go <input class="gap" data-a="shopping" placeholder="ONE WORD"> .</div></div>
+          <div class="qitem" data-loi="31,32,33" data-qn="63" data-cum="31:it usually starts with a problem" data-cum-t="20.90-31.02"><div class="qt"><span class="qno">7</span>How does a bad habit usually start?</div><div class="qopt" data-q="HC63">A · People see a friend do it.</div><div class="qopt" data-q="HC63">B · People like junk food.</div><div class="qopt" data-q="HC63" data-ok="">C · People have a problem.</div></div>
+          <div class="qitem" data-loi="37" data-qn="64" data-cum="37:do it too much" data-cum-t="48.11-51.97"><div class="qt"><span class="qno">8</span>Watching TV is OK. When does it become a bad habit?</div><div class="qopt" data-q="HC64" data-ok="">A · when people do it too much</div><div class="qopt" data-q="HC64">B · when people do it alone</div><div class="qopt" data-q="HC64">C · when people do it at night</div></div>
         </div>
       </div>
     </div>
@@ -421,82 +378,128 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="14" data-p="5">
-<div class="phead"><span class="pso">Phần 5/6</span> · 🎧 Listen · Section 3 · Q12–15 · câu 12–15</div>
+<section class="phan" data-si="12" data-p="4">
+<div class="phead"><span class="pso">Phần 4/7</span> · 🎧 Listen 3 · Section 3 + the main idea · câu 9–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 12–15</div>
+      <div class="rhead">Audio · Questions 9–12</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04d.mp3"></audio>
-        <div><div>▶ Section 3 · 1:08</div>
-             <div class="lbl">how to break a bad habit</div></div>
+        <div><div>▶ Section 3 · 1:08</div><div class="lbl">How to break a bad habit</div></div>
       </div>
       <div class="lws-player">
       </div>
-      <div class="rtext"><p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to Section 3.</span> <span class="rs">How can we break a bad habit?</span></span></p></div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Play Section 3 twice. Then think about the whole podcast. (break a habit = stop a habit)</span></span></p>
+      </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Audio · Questions 12–15</div>
+      <div class="rhead">Questions 9–12</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 12 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qhead">Question 9 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="46" data-loi="86" id="q46"><div class="qt"><span class="qno">12</span>What is the first step to break a bad habit?</div>
-            <div class="qopt" data-q="Q46">A · find a new hobby</div><div class="qopt" data-q="Q46" data-ok="">B · solve the problem</div><div class="qopt" data-q="Q46">C · talk to a doctor</div></div>
+          <div class="qitem" data-loi="41" data-qn="46" data-cum="41:first you need to fix the problem" data-cum-t="9.95-12.98"><div class="qt"><span class="qno">9</span>You want to stop a bad habit. What is the first step?</div><div class="qopt" data-q="Q46">A · find a new hobby</div><div class="qopt" data-q="Q46" data-ok="">B · solve the problem</div><div class="qopt" data-q="Q46">C · talk to a doctor</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Questions 13–14 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Mỗi ô MỘT từ.</div>
-          <div class="qitem" data-qn="47" data-loi="91" id="q47"><div class="qline"><span class="qno">13</span>A person who is stressed at work should talk to their <input class="gap" data-a="boss" placeholder="ONE WORD"> .</div></div>
-          <div class="qitem" data-qn="48" data-loi="94" id="q48"><div class="qline"><span class="qno">14</span>Dr. Karimi says: "Some problems are <input class="gap" data-a="difficult" placeholder="ONE WORD"> . It takes time."</div></div>
+          <div class="qhead">Question 10 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-loi="46" data-qn="47" id="q47" data-cum="46:stressed at work should talk to their boss" data-cum-t="21.19-27.89"><div class="qline"><span class="qno">10</span>Are you stressed at work? Then talk to your <input class="gap" data-a="boss" placeholder="ONE WORD">.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 15 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qhead">Question 11 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="49" data-loi="97,98,99,100" id="q49"><div class="qt"><span class="qno">15</span>Which one does Dr. Karimi NOT suggest?</div>
-            <div class="qopt" data-q="Q49" data-ok="">A · drink more water</div><div class="qopt" data-q="Q49">B · go for a walk</div><div class="qopt" data-q="Q49">C · meet a friend for coffee</div></div>
+          <div class="qitem" data-loi="51,54" data-qn="65" data-cum="54:go for a walk" data-cum-t="48.15-49.71"><div class="qt"><span class="qno">11</span>Sometimes people can’t fix the problem. What does Dr. Karimi tell them to do?</div><div class="qopt" data-q="HC65" data-ok="">A · go for a walk</div><div class="qopt" data-q="HC65">B · listen to music</div><div class="qopt" data-q="HC65">C · read a book</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Think about the whole podcast</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài nghe rồi chọn ý chính.</div>
+          <div class="qitem" data-loi="32,40,56" data-qn="66"><div class="qt"><span class="qno">12</span>What is the main idea of the whole podcast?</div><div class="qopt" data-q="HC66">A · Some people spend too much money when they feel bored.</div><div class="qopt" data-q="HC66">B · Everyone has more bad habits than good habits.</div><div class="qopt" data-q="HC66" data-ok="">C · Many bad habits start with a problem, but we can change them.</div></div>
         </div>
       </div>
     </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="19" data-p="5">
+<div class="phead"><span class="pso">Phần 5/7</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🙋 What comes next? · listen again</summary><div class="kick k-amber"><span class="dot"></span>🙋 What comes next? · not graded</div>
+  <h2>The host asks again. What does Dr. Karimi say next? ⏱ 4 min</h2>
+  <div class="vi">Chưa mở Transcript. Mỗi dòng là một câu người dẫn hỏi lại. Nghe đoạn NGAY SAU câu ấy, ghi vài từ khoá, sai chính tả không sao. Ghi xong mới mở đáp án.</div>
+  <div class="card"><div class="grid"><div class="big"><span>“What does <i>chores</i> mean?”</span></div> <div class="sub">✍ work at home, washing dishes</div></div></div>
+  <div class="card"><div class="grid"><div class="big">1 · <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04b.mp3#t=48.3,59.0"></audio> Section 1<br><span>“Are you saying there are good habits, too?”</span></div> <input class="win" placeholder="2–6 words"></div></div>
+  <div class="card"><div class="grid"><div class="big">2 · <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04c.mp3#t=31.3,42.7"></audio> Section 2<br><span>“Do you mean problems start bad habits?”</span></div> <input class="win" placeholder="2–6 words"></div></div>
+  <div class="card"><div class="grid"><div class="big">3 · <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04d.mp3#t=34.3,44.8"></audio> Section 3<br><span>“What do you mean?”</span></div> <input class="win" placeholder="2–6 words"></div></div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div>1 · yes: exercise, healthy food, early bedtime &nbsp;·&nbsp; 2 · yes: people want to forget problems &nbsp;·&nbsp; 3 · difficult problems, fixing takes time</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
+  <h2>Change one bad habit 🔁</h2>
+  <div class="vi">When I feel … = Khi em thấy …. Viết 2 câu: lúc thấy thế nào thì em hay làm gì, lần tới làm gì thay vào đó. Sau can là động từ để nguyên. Rồi tự soát 3 ô.</div>
+  <div class="sub"><b>What do you do now? What can you do next time?</b></div>
+  <div class="note"><div class="big">When I feel ___, I ___.</div><div class="big">Next time, I can ___ <b>instead</b>.</div><div class="sub"><b>Example:</b> <i>When I feel tired, I drink a lot of soda. Next time, I can take a short nap instead.</i></div><div class="sub">⭐ I have a good habit, too: I ___ every day.</div></div>
+  <div class="sub">🔧 <b>Now fix this</b> (2 mistakes): <i>When I feel bored, I playing games all evening. Next time, I can to read a book instead.</i> <details class="tuMo"><summary>👀 Open after you try</summary><div>✅ When I feel bored, I <b>play</b> games all evening. Next time, I can <b>read</b> a book instead.</div></details></div>
+  <div class="sub">☐ <b>When I feel</b> + bored, worried … &nbsp;☐ <b>can</b> + verb (no <i>to</i>) &nbsp;☐ a healthy idea &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 bored → watch videos all evening → draw or ride my bike &nbsp;—&nbsp; stressed → eat snacks → go for a walk &nbsp;—&nbsp; worried → stay in my room → talk to my mom &nbsp;—&nbsp; angry → shout at my brother → listen to music</div>
+  <div class="sub">👂 <b>In class:</b> a friend reads. Type ONE question: <b>What does ___ mean? · Can you say that again?</b></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
+  <h2>Bài tập về nhà 📚</h2>
+  <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="sub">👋 Next: <span class="glow">Lesson 2 · Making Suggestions</span></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="120" data-dt-a="8.63" data-dt-b="11.72"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=8.63,11.72"></audio></span>Today, we are <input class="gap" data-a="talking" placeholder="1 word"> about habits.</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="95.10" data-dt-b="97.72"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=95.10,97.72"></audio></span>They find a different <input class="gap" data-a="activity" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="43.03" data-dt-b="45.93"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=43.03,45.93"></audio></span>That’s an <input class="gap" data-a="example" placeholder="1 word"> of a bad habit.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="154.92" data-dt-b="156.80"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=154.92,156.80"></audio></span>Meet a friend for <input class="gap" data-a="coffee" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="167.48" data-dt-b="171.75"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=167.48,171.75"></audio></span>I will use these <input class="gap" data-a="ideas" placeholder="1 word"> to break my own bad habits!</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="20" data-p="6" id="extra">
-<div class="phead"><span class="pso">Phần 6/6 · EXTRA</span> · Vocabulary review · câu 16–25</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 💬 Your own habits</summary><div class="kick k-coral"><span class="dot"></span>💬 Think &amp; say · 30 seconds</div>
-  <h1>What are your habits? 🔁</h1>
-  <div class="grid twocol">
-    <div class="card"><div class="big">👍 My good habit</div></div>
-    <div class="card"><div class="big">👎 My bad habit</div></div>
-  </div>
-  <div class="bigq">A: What is one of your good habits?<br>B: I <b>…</b> every day.<br>A: <i>What do you mean?</i> / <i>Can you say that again?</i> 🙋</div>
-  <div class="vi">Dùng câu active listening khi em chưa nghe rõ hoặc chưa hiểu!</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
-  <h2>Bài tập về nhà 📚</h2>
-  <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
-  <div class="sub">👋 Next: <span class="glow">Lesson 2 · making suggestions</span></div></details>
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>✍ Extra · vocabulary</div>
+<div class="phead"><span class="pso">Phần 6/7 · EXTRA</span> · 🗂 Vocabulary review · câu 18–25</div>
+
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>✍ Extra · vocabulary · two words are extra</div>
   <h2>⭐ Extra · Complete the sentences </h2>
-  <div class="vi">Bấm chọn từ, rồi bấm vào chỗ trống. Đặt đủ các từ → 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ. Có 2 từ thừa. Đặt đủ 8 chỗ trống → bấm nộp.</div>
   <div id="chips">
-    <span class="tuchip">forget</span><span class="tuchip">bored</span><span class="tuchip">possible</span><span class="tuchip">instead</span><span class="tuchip">unhealthy</span><span class="tuchip">becomes</span><span class="tuchip">stress</span><span class="tuchip">fix</span><span class="tuchip">habit</span><span class="tuchip">spend</span>
+    <span class="tuchip">forget</span><span class="tuchip">bored</span><span class="tuchip">possible</span><span class="tuchip">instead</span><span class="tuchip">unhealthy</span><span class="tuchip">become</span><span class="tuchip">stress</span><span class="tuchip">fix</span><span class="tuchip">habit</span><span class="tuchip">spend</span>
   </div>
   <div class="grid" id="mrows">
-    <div class="sub"><span class="qno">16</span>Biting your pen is a <select class="blank" data-qn="25" data-w="habit"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> — you do it without thinking.</div>
-    <div class="sub"><span class="qno">17</span>My bike is broken. Can you <select class="blank" data-qn="50" data-w="fix"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> it?</div>
-    <div class="sub"><span class="qno">18</span>Too much work gives me a lot of <select class="blank" data-qn="27" data-w="stress"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> .</div>
-    <div class="sub"><span class="qno">19</span>Eating junk food every day is <select class="blank" data-qn="51" data-w="unhealthy"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> — it is bad for your body.</div>
-    <div class="sub"><span class="qno">20</span>It <select class="blank" data-qn="29" data-w="becomes"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> a bad habit when you do it too much.</div>
-    <div class="sub"><span class="qno">21</span>Go for a walk <select class="blank" data-qn="52" data-w="instead"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> of watching TV.</div>
-    <div class="sub"><span class="qno">22</span>Yes, it is <select class="blank" data-qn="31" data-w="possible"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> to break a bad habit.</div>
-    <div class="sub"><span class="qno">23</span>I play video games when I am <select class="blank" data-qn="32" data-w="bored"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> .</div>
-    <div class="sub"><span class="qno">24</span>Some people <select class="blank" data-qn="33" data-w="spend"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> too much money when they feel sad.</div>
-    <div class="sub"><span class="qno">25</span>I often <select class="blank" data-qn="34" data-w="forget"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>becomes</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> my keys, so now I put them in the same place every day.</div>
+    <div class="sub"><span class="qno">18</span>My bike is broken. Can you <select class="blank" data-qn="50" data-w="fix"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>become</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> it?</div>
+    <div class="sub"><span class="qno">19</span>Eating junk food every day is <select class="blank" data-qn="51" data-w="unhealthy"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>become</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select>. It is bad for your body.</div>
+    <div class="sub"><span class="qno">20</span>My sister studies hard. She wants to <select class="blank" data-qn="67" data-w="become"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>become</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> a doctor.</div>
+    <div class="sub"><span class="qno">21</span>Let’s play outside <select class="blank" data-qn="68" data-w="instead"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>become</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> of watching TV.</div>
+    <div class="sub"><span class="qno">22</span>This math problem is difficult, but it is <select class="blank" data-qn="69" data-w="possible"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>become</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> to do it.</div>
+    <div class="sub"><span class="qno">23</span>I play video games when I am <select class="blank" data-qn="32" data-w="bored"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>become</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select>.</div>
+    <div class="sub"><span class="qno">24</span>Some people <select class="blank" data-qn="33" data-w="spend"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>become</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> too much money when they feel sad.</div>
+    <div class="sub"><span class="qno">25</span>I often <select class="blank" data-qn="34" data-w="forget"><option value="">— chọn —</option><option>forget</option><option>bored</option><option>possible</option><option>instead</option><option>unhealthy</option><option>become</option><option>stress</option><option>fix</option><option>habit</option><option>spend</option></select> my keys, so now I put them in the same place every day.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="21" data-p="7">
+<div class="phead"><span class="pso">Phần 7/7</span> · 🎧 Dictation · Round 2 · câu 26–30</div>
+
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="125" data-dt-a="61.08" data-dt-b="64.67"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=61.08,64.67"></audio></span>Some people play too many video <input class="gap" data-a="games" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="97.87" data-dt-b="102.56"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=97.87,102.56"></audio></span>They eat junk food, watch TV, or go <input class="gap" data-a="shopping" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="11.85" data-dt-b="15.45"><span class="dictDau"><span class="qno">28</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=11.85,15.45"></audio></span>For example, different <input class="gap" data-a="kinds" placeholder="1 word"> of habits.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="150.09" data-dt-b="151.64"><span class="dictDau"><span class="qno">29</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=150.09,151.64"></audio></span>Go to bed <input class="gap" data-a="early" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="160.78" data-dt-b="165.21"><span class="dictDau"><span class="qno">30</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch8_04a.mp3#t=160.78,165.21"></audio></span>You will feel less stressed and <input class="gap" data-a="better" placeholder="1 word"> about your problem.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -515,7 +518,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1LSC8L1', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"HC60": {"buoc": ["Khách hỏi <b>What do you mean?</b>, người phục vụ giải thích đó là đồ ngọt (<b>something sweet</b>), tức là khách chưa hiểu từ <b>dessert</b>."], "vi_sao_sai": "Nghe không kịp thì phải xin nói lại, như <b>Can you say that again?</b>, còn ở đây khách xin giải thích."}, "HC62": {"buoc": ["Lớp mười giờ mới học, bạn ấy muốn đi sớm để <b>speak to the teacher before class</b> (nói chuyện với thầy cô trước giờ học)."], "vi_sao_sai": "Chín giờ là lúc hai người đang nói chuyện, không phải giờ vào lớp."}, "Q41": {"buoc": ["Cô Karimi lấy chính mình làm ví dụ: khi căng thẳng (<b>stressed</b>) cô <b>eat too much</b> (ăn quá nhiều)."], "vi_sao_sai": "<b>Go for a walk</b> (đi dạo) là lời khuyên ở cuối bài, không phải việc cô làm khi căng thẳng."}, "HC63": {"buoc": ["Cô nói thói quen xấu <b>usually starts with a problem</b>, tức là bắt đầu từ một chuyện rắc rối."], "vi_sao_sai": "Bài không nhắc tới việc bắt chước bạn; người ta chỉ muốn quên chuyện rắc rối của mình."}, "HC64": {"buoc": ["Xem TV, ăn vặt hay mua sắm chỉ thành thói quen xấu khi làm <b>too much</b> (quá nhiều)."], "vi_sao_sai": "Bài không nói tới giờ nào trong ngày, chỉ nói làm nhiều hay ít."}, "Q46": {"buoc": ["<b>First</b> báo việc đầu tiên: <b>fix the problem</b>, cùng nghĩa với <b>solve the problem</b>."], "vi_sao_sai": "Tìm việc khác để làm là cách dùng sau, khi chuyện rắc rối chưa sửa được ngay."}, "HC65": {"buoc": ["Khi chưa sửa được chuyện rắc rối, cô khuyên làm những việc khoẻ mạnh, trong đó có <b>go for a walk</b> (đi dạo)."], "vi_sao_sai": "Cô kể bốn việc: ngủ sớm, ăn lành mạnh, đi dạo, gặp bạn uống cà phê; không có nghe nhạc."}, "HC66": {"buoc": ["Cả bài nói thói quen xấu bắt đầu từ một rắc rối, rồi chỉ cách đổi chúng thành thói quen tốt."], "vi_sao_sai": "Tiêu quá nhiều tiền chỉ là một trong ba ví dụ ở Section 2."}, "#7.2": {"buoc": ["Mai có <b>two</b> bài, thứ Sáu có <b>three</b> bài, cộng lại là <b>5</b>."], "vi_sao_sai": "3 chỉ là số bài của thứ Sáu, còn thiếu hai bài của ngày mai."}, "#10.4": {"buoc": ["Cô Karimi nói <b>habit</b> (thói quen) là việc em <b>do often</b> (làm thường xuyên)."], "vi_sao_sai": "<b>sometimes</b> trong câu ấy đi với <b>without thinking</b>: đôi khi làm mà không nghĩ."}, "#11.6": {"buoc": ["Ba ví dụ là chơi game quá nhiều, tiêu quá nhiều tiền và <b>don’t sleep enough</b> (ngủ không đủ)."], "vi_sao_sai": "Sau <b>don’t</b> là động từ để nguyên, nên viết <b>sleep</b>, không viết <b>sleeping</b>."}, "#12.10": {"buoc": ["Người dẫn hỏi có phải nên <b>talk to their boss</b> (nói với sếp) không, và cô Karimi đáp <b>Yes</b>."], "vi_sao_sai": "Đây là căng thẳng vì công việc, và bài không nhắc tới bác sĩ."}, "#20.18": {"buoc": ["Xe đạp bị hỏng (<b>broken</b>) nên cần <b>fix</b> (sửa)."], "vi_sao_sai": "<b>forget</b> là quên, không làm cho chiếc xe chạy lại được."}, "#20.19": {"buoc": ["Câu sau nói <b>It is bad for your body</b>, nên ăn vặt mỗi ngày là <b>unhealthy</b> (không tốt cho sức khoẻ)."], "vi_sao_sai": "<b>possible</b> là có thể làm được, không cho biết tốt hay xấu."}, "#20.20": {"buoc": ["Chị ấy học chăm để sau này <b>become a doctor</b> (trở thành bác sĩ)."], "vi_sao_sai": "<b>spend</b> là tiêu tiền, không đi với tên một nghề."}, "#20.21": {"buoc": ["Ra ngoài chơi thay cho việc xem TV: <b>instead of</b> nghĩa là thay vì."], "vi_sao_sai": "<b>possible</b> là có thể, không đứng trước <b>of watching TV</b> được."}, "#20.22": {"buoc": ["<b>but</b> báo ý trái lại: bài toán khó, nhưng vẫn <b>possible</b> (làm được)."], "vi_sao_sai": "<b>unhealthy</b> là hại sức khoẻ, không nói về một bài toán."}, "#20.23": {"buoc": ["Người nói chơi game khi <b>bored</b>, tức là lúc buồn chán, không có gì thú vị để làm."], "vi_sao_sai": "<b>stress</b> là sự căng thẳng. Muốn nói «tôi căng thẳng» thì nói I am stressed."}, "#20.24": {"buoc": ["<b>spend</b> đi với <b>money</b>: có người buồn thì tiêu quá nhiều tiền."], "vi_sao_sai": "<b>forget</b> là quên, không hợp với <b>too much money</b>."}, "#20.25": {"buoc": ["Người nói phải để chìa khoá một chỗ cố định vì hay <b>forget</b> (quên) chìa khoá."], "vi_sao_sai": "<b>spend</b> là tiêu tiền, còn ở đây nói về chìa khoá (<b>keys</b>)."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -668,9 +671,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -679,6 +682,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -701,17 +705,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

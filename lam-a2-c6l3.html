@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2LSC6L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -227,22 +229,23 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="phead"><span class="pso">Phần 1/6</span> · ✍ Skill check · stop and start · câu 1–3</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Today&#x27;s plan</summary><div class="kick k-sky"><span class="dot"></span>Lesson 3 · Apply</div>
   <h2>Today’s plan · 60 minutes</h2>
-  <div class="vi">Năm chặng của buổi hôm nay.</div>
+  <div class="vi">Sáu chặng của buổi hôm nay.</div>
   <div class="road">
     <div class="stop here"><div class="ic">📊</div><div class="lb">Start</div><div class="n">Poll · 5 min</div></div>
     <div class="stop"><div class="ic">🗂</div><div class="lb">Words</div><div class="n">6 min</div></div>
     <div class="stop"><div class="ic">🔁</div><div class="lb">Skill</div><div class="n">Stop &amp; start · 6 min</div></div>
     <div class="stop"><div class="ic">🎧</div><div class="lb">Listen</div><div class="n">World Islands · 25 min</div></div>
-    <div class="stop"><div class="ic">✍</div><div class="lb">Use it</div><div class="n">Retell · 8 min</div></div>
+    <div class="stop"><div class="ic">✍</div><div class="lb">Use it</div><div class="n">Changed plan · 8 min</div></div>
     <div class="stop"><div class="ic">🏁</div><div class="lb">Wrap-up</div><div class="n">5 min</div></div>
   </div>
-  <div class="sub vBuffer">⏳ Buffer: 8&nbsp;min</div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Stop and start again</summary><div class="kick"><span class="dot"></span>Listening skill · apply your skills</div>
+  <div class="sub vBuffer">⏳ Buffer: 5&nbsp;min</div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Stop and start again</summary><div class="kick"><span class="dot"></span>Listening skill · apply your skills</div>
   <h2>When a process stops and starts again 🔁</h2>
   <div class="vi">Có quy trình bị DỪNG rồi LÀM LẠI. Nghe các từ báo hiệu kế hoạch đã đổi, rồi ghi các bước mới vào sequence map.</div>
-  <div class="card"><div class="sub">Some processes stop and start again. Listen for: <i>However · at one point · But then</i>. They tell you the plan changed. Write the new steps in your sequence map.</div></div></details>
+  <div class="card"><div class="sub">Some processes stop and start again. Listen for: <i>However · at one point · But then</i>. They tell you the plan changed. Write the new steps in your sequence map.</div></div>
+  <div class="card"><div class="sub">Example: <i>“They started the bridge in May. But then it rained for a month. In July, they started again.”</i></div><div class="sub">Which words tell you the plan changed? <span class="acLop"><b>Type them.</b></span> <span class="rev"> ✅ But then</span></div></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>Skill check · 3 questions</div>
   <h2>Follow the process ✍</h2>
-  <div class="vi">Ví dụ ngoài bài nghe. Chọn đáp án rồi nộp. 🔑 chấm điểm.</div>
+  <div class="vi">Ví dụ ngoài bài nghe. Chọn đáp án rồi nộp.</div>
   <div class="rqs">
         <div class="qgroup">
           <div class="qhead">Questions 1–3 · Multiple choice</div>
@@ -251,7 +254,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="k1">A · they dug a hole</div>
             <div class="qopt" data-q="k1" data-ok="">B · they poured concrete</div>
             <div class="qopt" data-q="k1">C · they built the walls</div></div>
-          <div class="qitem" data-qn="151" id="rq302"><div class="qt"><span class="qno">2</span>“The work started in May. However, at one point it stopped.” What does <i>at one point</i> tell you?</div>
+          <div class="qitem" data-qn="151" id="rq302"><div class="qt"><span class="qno">2</span>“The work started in May. However, at one point it stopped.” What do the words <i>However, at one point</i> tell you?</div>
             <div class="qopt" data-q="k2" data-ok="">A · the process changed</div>
             <div class="qopt" data-q="k2">B · the process stayed the same</div>
             <div class="qopt" data-q="k2">C · the process was easy</div></div>
@@ -269,7 +272,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Mr Khan’s lesson</div>
+      <div class="rhead">Audio · Mr. Khan’s lesson</div>
       <div class="lws-player" data-anca="VA-ANCABAI-26-11">
         <audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3"></audio>
         <div><div>Play the whole lecture</div><div class="lbl">the World Islands, Dubai</div></div>
@@ -282,7 +285,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
       <div class="card"></div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Mr Khan introduces the World Islands in Dubai.</span> <span class="rs">Listen for the number of islands, where they are, and who built them.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Mr. Khan introduces the World Islands in Dubai.</span> <span class="rs">Listen for the number of islands, what kind of islands they are, and what the leaders hoped.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
@@ -291,7 +294,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <div class="qgroup">
           <div class="qhead">Questions 4–6 · Multiple choice</div>
           <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Bốn câu đầu thuộc Section 1 của bài giảng.</div>
+          <div class="qvi-vi">👉 Câu 4–6 nằm ở phần đầu của bài giảng.</div>
           <div class="qitem" data-qn="7" id="rq1" data-loi="3" data-cum="3:a group of 300 islands" data-cum-t="10.43-17.87"><div class="qt"><span class="qno">4</span>What are the World Islands?</div>
             <div class="qopt" data-q="w1">A · a group of 30 natural islands</div>
             <div class="qopt" data-q="w1">B · one very large island</div>
@@ -301,9 +304,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="w3" data-ok="">B · man-made</div>
             <div class="qopt" data-q="w3">C · half natural, half man-made</div></div>
           <div class="qitem" data-qn="10" id="rq4" data-loi="7" data-cum="7:that wealthy investors would buy" data-cum-t="37.86-42.9"><div class="qt"><span class="qno">6</span>What were the leaders of Dubai hoping?</div>
-            <div class="qopt" data-q="w4" data-ok="">A · that wealthy investors would buy them</div>
-            <div class="qopt" data-q="w4">B · that other countries would pay for them</div>
-            <div class="qopt" data-q="w4">C · that no one would live there</div></div>
+            <div class="qopt" data-q="w4" data-ok="">A · that wealthy investors would buy the islands</div>
+            <div class="qopt" data-q="w4">B · that poor families would get new homes</div>
+            <div class="qopt" data-q="w4">C · that scientists would study the sea there</div></div>
         </div>
       </div>
     </div>
@@ -319,11 +322,15 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="rhead">Audio · the World Islands</div>
       <div class="lws-player" data-anca="VA-ANCABAI-26-11">
         <audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3"></audio>
-        <div><div>Play the whole lecture</div><div class="lbl">Mr Khan</div></div>
+        <div><div>Play the whole lecture</div><div class="lbl">Mr. Khan</div></div>
       </div>
       <div class="lws-player">
-        <audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=45,150"></audio>
-        <div><div>Listen 2 · the part you need</div><div class="lbl">0:45 – 2:30</div></div>
+        <audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=45,101.21"></audio>
+        <div><div>Part 1 · Questions 7–9</div><div class="lbl">0:45 – 1:41</div></div>
+      </div>
+      <div class="lws-player">
+        <audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=101.21,145.1"></audio>
+        <div><div>Part 2 · Questions 10–12</div><div class="lbl">1:41 – 2:25</div></div>
       </div>
       <div class="lws-player">
       </div>
@@ -335,28 +342,28 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="rhead">Listen 2</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions · Choose A, B or C</div>
+          <div class="qhead">Questions 7–10 · Choose A, B or C</div>
           <span class="qrule">Building, stopping, rebuilding — follow the steps.</span>
 <div class="qitem" data-qn="11" id="rq5" data-loi="10" data-cum="10:large boats to move sand" data-cum-t="49.54-59.07"><div class="qt"><span class="qno">7</span>What did the engineers do <b>first</b>?</div>
             <div class="qopt" data-q="w5" data-ok="">A · moved sand with large boats</div>
-            <div class="qopt" data-q="w5">B · built hotels and restaurants</div>
-            <div class="qopt" data-q="w5">C · asked investors to visit the area</div></div>
-<div class="qitem" data-qn="12" id="rq6" data-loi="11" data-cum="11:stone and other materials to better support the new land" data-cum-t="59.23-65.93"><div class="qt"><span class="qno">8</span>What did they move <b>next</b>?</div>
-            <div class="qopt" data-q="w6">A · more sand from the desert</div>
+            <div class="qopt" data-q="w5">B · moved stone to hold the new land</div>
+            <div class="qopt" data-q="w5">C · dug deep holes under the sea</div></div>
+<div class="qitem" data-qn="12" id="rq6" data-loi="11" data-cum="11:stone and other materials to better support the new land" data-cum-t="59.23-65.93"><div class="qt"><span class="qno">8</span>What came <b>next</b>?</div>
+            <div class="qopt" data-q="w6">A · wood and metal from old houses</div>
             <div class="qopt" data-q="w6" data-ok="">B · stone and other materials</div>
             <div class="qopt" data-q="w6">C · trees, plants and flowers</div></div>
 <div class="qitem" data-qn="13" id="rq7" data-loi="13,14,15" data-loi-may="1" data-cum="13:the economy was not good|14:the building completely stopped|15:didn't have the money they needed to continue" data-cum-t="72.06-93.58"><div class="qt"><span class="qno">9</span>Why did the building stop for a while?</div>
             <div class="qopt" data-q="w7">A · A big storm damaged the islands.</div>
-            <div class="qopt" data-q="w7">B · The workers went on a long holiday.</div>
+            <div class="qopt" data-q="w7">B · The workers went on a long vacation.</div>
             <div class="qopt" data-q="w7" data-ok="">C · There was not enough money.</div></div>
-<div class="qitem" data-qn="14" id="rq8" data-loi="18" data-cum="18:part of the islands into a small europe" data-cum-t="104.74-110.79"><div class="qt"><span class="qno">10</span>What did they do when the economy got better?</div>
+<div class="qitem" data-qn="14" id="rq8" data-loi="18" data-cum="18:part of the islands into a small europe" data-cum-t="104.74-110.79"><div class="qt"><span class="qno">10</span>What did they do when the building started again?</div>
             <div class="qopt" data-q="w8" data-ok="">A · created a small Europe</div>
             <div class="qopt" data-q="w8">B · sold all the islands to one investor</div>
             <div class="qopt" data-q="w8">C · removed the sand and started again</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Questions · Write ONE WORD</div>
-<div class="qitem" data-qn="23" id="rq11" data-loi="20" data-loi-tay="1" data-cum="20:shops typical to that European country" data-cum-t="115.74-126.4"><div class="qline"><span class="qno">11</span>Each European island: a resort, restaurants and <input class="gap" data-a="shops" placeholder="word"> typical of that country</div></div>
+          <div class="qhead">Questions 11–12 · Write ONE WORD</div>
+<div class="qitem" data-qn="23" id="rq11" data-loi="20" data-loi-tay="1" data-cum="20:shops typical to that European country" data-cum-t="115.74-126.4"><div class="qline"><span class="qno">11</span>Each island: a resort, restaurants and <input class="gap" data-a="shops" placeholder="word"> typical of its country</div></div>
 <div class="qitem" data-qn="24" id="rq12" data-loi="23" data-loi-tay="1" data-cum="23:a group of buildings with a snow theme" data-cum-t="138.1-145.31"><div class="qline"><span class="qno">12</span>Switzerland: a group of buildings with a <input class="gap" data-a="snow" placeholder="word"> theme</div></div>
         </div>
       </div>
@@ -368,29 +375,29 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="15" data-p="4" id="extra">
 <div class="phead"><span class="pso">Phần 4/6 · EXTRA</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
-  <div class="uwHang"><h2>Retell the World Islands 🏝</h2><div class="uwBuoc"><span data-b="1"><b>①</b>Think</span><span data-b="2"><b>②</b>Write</span><span data-b="3"><b>③</b>Listen</span><span data-b="4"><b>④</b>Speak</span></div></div>
-  <div class="uwThe">
+  <div class="uwHang"><h2>A plan that changed 🔁</h2><div class="uwBuoc"><span data-b="1"><b>①</b>Think</span> · <span data-b="2"><b>②</b>Write</span> · <span data-b="3"><b>③</b>Listen</span> · <span data-b="4"><b>④</b>Speak</span></div></div>
+  <div class="h62Hai"><div class="h62Hinh"><svg viewBox="0 0 900 640" width="420" role="img" aria-label="three stories: Nam wants to play soccer, then it rains; Mai wants to make a cake, then it burns; Huy wants to go to the beach, then his bike has a flat tire"><rect width="900" height="640" rx="20" fill="#16304f"/><text x="153" y="42" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="800" fill="#cdd9e5" text-anchor="middle" letter-spacing="2">FIRST</text><text x="451" y="42" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="800" fill="#ffd77a" text-anchor="middle" letter-spacing="2">BUT THEN</text><text x="749" y="42" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="800" fill="#7ff3e4" text-anchor="middle" letter-spacing="2">SO</text><g transform="translate(8 58)"><clipPath id="h62k0a"><rect width="290" height="186" rx="14"/></clipPath><g clip-path="url(#h62k0a)"><rect width="290" height="186" fill="#a9d8ef"/><rect x="0" y="136" width="290" height="50" rx="0" fill="#7fc46b" stroke="none" stroke-width="3"/><circle cx="34" cy="34" r="15" fill="#ffd24a" stroke="none" stroke-width="3"/><path d="M56 34 L66 34" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M12 34 L2 34" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M34 56 L34 66" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M34 12 L34 2" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M49.4 49.4 L56.4 56.4" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M18.6 49.4 L11.6 56.4" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M49.4 18.6 L56.4 11.6" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M18.6 18.6 L11.6 11.6" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><g transform="translate(62 108) scale(0.92)"><path d="M-38 74 Q-38 34 0 34 Q38 34 38 74 Z" fill="#3f86d8"/><rect x="-9" y="22" width="18" height="18" rx="4" fill="#f3c9a0" stroke="none" stroke-width="3"/><circle cx="0" cy="0" r="26" fill="#f3c9a0" stroke="none" stroke-width="3"/><path d="M-27 -3 Q-30 -34 0 -33 Q30 -34 27 -3 Q18 -17 0 -16 Q-18 -17 -27 -3 Z" fill="#2b2230"/><circle cx="-9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><circle cx="9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><path d="M-9 9 Q0 18 9 9" fill="none" stroke="#8c2f2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="146.96" cy="143.92" r="7" fill="#fff" stroke="none" stroke-width="3"/><circle cx="162.56" cy="130" r="11" fill="#fff" stroke="none" stroke-width="3"/><ellipse cx="200" cy="72" rx="78" ry="58" fill="#ffffff" stroke="none" stroke-width="3"/><path d="M152 92 V46 H222 V92 M152 58 H222 M170 46 V92 M188 46 V92 M206 46 V92" fill="none" stroke="#7d8b99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="238" cy="98" r="15" fill="#fff" stroke="#1a2b40" stroke-width="3"/><g transform="translate(238 98) scale(0.75)"><path d="M0 -8 L8 -2 L5 7 H-5 L-8 -2 Z" fill="#1a2b40" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -8 V-19 M8 -2 L18 -6 M5 7 L11 16 M-5 7 L-11 16 M-8 -2 L-18 -6" fill="none" stroke="#1a2b40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><rect width="290" height="186" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3"/></g><g transform="translate(306 58)"><clipPath id="h62k0b"><rect width="290" height="186" rx="14"/></clipPath><g clip-path="url(#h62k0b)"><rect width="290" height="186" fill="#8795a3"/><rect x="0" y="136" width="290" height="50" rx="0" fill="#5f8f58" stroke="none" stroke-width="3"/><g transform="translate(70 34) scale(0.95)"><path d="M-46 14 Q-62 -12 -34 -20 Q-22 -46 8 -32 Q36 -42 42 -14 Q64 -8 48 14 Z" fill="#5e6a78"/></g><g transform="translate(196 32) scale(1.05)"><path d="M-46 14 Q-62 -12 -34 -20 Q-22 -46 8 -32 Q36 -42 42 -14 Q64 -8 48 14 Z" fill="#6d7988"/></g><path d="M12 10 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M28.4706 57 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M44.9412 104 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M61.4118 41 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M77.8824 88 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M94.3529 25 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M110.824 72 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M127.294 119 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M143.765 56 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M160.235 103 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M176.706 40 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M193.176 87 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M209.647 24 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M226.118 71 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M242.588 118 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M259.059 55 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M275.529 102 l-6 20" stroke="#cfe6f7" stroke-width="4" stroke-linecap="round"/><path d="M150 140 V76 H252 V140 M150 92 H252 M175 76 V140 M201 76 V140 M227 76 V140" fill="none" stroke="#e9eef3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="86" cy="160" rx="66" ry="13" fill="#9cc3de" stroke="none" stroke-width="3"/><circle cx="84" cy="148" r="17" fill="#fff" stroke="#1a2b40" stroke-width="3"/><g transform="translate(84 148) scale(0.85)"><path d="M0 -8 L8 -2 L5 7 H-5 L-8 -2 Z" fill="#1a2b40" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -8 V-19 M8 -2 L18 -6 M5 7 L11 16 M-5 7 L-11 16 M-8 -2 L-18 -6" fill="none" stroke="#1a2b40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="226" cy="168" rx="44" ry="9" fill="#9cc3de" stroke="none" stroke-width="3"/></g><rect width="290" height="186" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3"/></g><rect x="604" y="58" width="288" height="186" rx="14" fill="#1d3d63" stroke="none" stroke-width="3"/><rect x="606" y="60" width="284" height="182" rx="13" fill="none" stroke="#7ff3e4" stroke-width="4" stroke-dasharray="13 10"/><text x="748" y="184" font-family="Segoe UI,Arial,sans-serif" font-size="100" font-weight="800" fill="#7ff3e4" text-anchor="middle">?</text><rect x="14" y="200" width="84" height="40" rx="9" fill="#ffffff" stroke="none" stroke-width="3"/><text x="56" y="231" font-family="Segoe UI,Arial,sans-serif" font-size="33" font-weight="800" fill="#1a2b40" text-anchor="middle">Nam</text><path d="M298 142 l10 9 l-10 9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M596 142 l10 9 l-10 9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="272" cy="215" r="23.5" fill="#ffd77a" stroke="#1a2b40" stroke-width="3"/><text x="272" y="225.105" font-family="Segoe UI,Arial,sans-serif" font-size="31.725" font-weight="800" fill="#1a1a1a" text-anchor="middle">1</text><g transform="translate(8 252)"><clipPath id="h62k1a"><rect width="290" height="186" rx="14"/></clipPath><g clip-path="url(#h62k1a)"><rect width="290" height="186" fill="#fff0dc"/><rect x="0" y="136" width="290" height="50" rx="0" fill="#d9b48a" stroke="none" stroke-width="3"/><g transform="translate(62 108) scale(0.92)"><path d="M-38 74 Q-38 34 0 34 Q38 34 38 74 Z" fill="#ff8fb0"/><rect x="-9" y="22" width="18" height="18" rx="4" fill="#f3c9a0" stroke="none" stroke-width="3"/><path d="M-31 34 Q-42 -36 0 -36 Q42 -36 31 34 Q20 40 20 8 H-20 Q-20 40 -31 34 Z" fill="#2b2230"/><circle cx="0" cy="0" r="26" fill="#f3c9a0" stroke="none" stroke-width="3"/><path d="M-27 -3 Q-30 -34 0 -33 Q30 -34 27 -3 Q18 -17 0 -16 Q-18 -17 -27 -3 Z" fill="#2b2230"/><circle cx="-9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><circle cx="9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><path d="M-9 9 Q0 18 9 9" fill="none" stroke="#8c2f2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="146.96" cy="143.92" r="7" fill="#fff" stroke="none" stroke-width="3"/><circle cx="162.56" cy="130" r="11" fill="#fff" stroke="none" stroke-width="3"/><ellipse cx="200" cy="72" rx="78" ry="58" fill="#ffffff" stroke="none" stroke-width="3"/><g transform="translate(200 88) scale(1)"><rect x="-44" y="-8" width="88" height="32" rx="6" fill="#ffd9b0" stroke="#a8683a" stroke-width="3"/><path d="M-46 -6 Q-46 -26 -30 -26 H30 Q46 -26 46 -6 Q34 6 24 -4 Q12 8 0 -4 Q-12 8 -24 -4 Q-34 6 -46 -6 Z" fill="#ff8fb0" stroke="#c9527a" stroke-width="3"/><rect x="-4" y="-48" width="8" height="22" rx="2" fill="#7cc3e0" stroke="none" stroke-width="3"/><path d="M0 -64 Q9 -52 0 -48 Q-9 -52 0 -64 Z" fill="#ffb347"/></g></g><rect width="290" height="186" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3"/></g><g transform="translate(306 252)"><clipPath id="h62k1b"><rect width="290" height="186" rx="14"/></clipPath><g clip-path="url(#h62k1b)"><rect width="290" height="186" fill="#cfe3ee"/><rect x="0" y="0" width="290" height="186" rx="0" fill="#e9d8c4" stroke="none" stroke-width="3"/><rect x="24" y="20" width="156" height="150" rx="12" fill="#c9d1d9" stroke="#5c6874" stroke-width="4"/><rect x="40" y="62" width="124" height="86" rx="8" fill="#3b2a24" stroke="#5c6874" stroke-width="3"/><circle cx="54" cy="40" r="7" fill="#5c6874" stroke="none" stroke-width="3"/><circle cx="78" cy="40" r="7" fill="#5c6874" stroke="none" stroke-width="3"/><rect x="100" y="32" width="50" height="16" rx="4" fill="#1a2b40" stroke="none" stroke-width="3"/><g transform="translate(102 124) scale(0.84)"><path d="M-44 24 V-8 Q-40 -26 -14 -20 Q6 -32 22 -18 Q46 -22 44 -4 V24 Z" fill="#2c211b" stroke="#120c08" stroke-width="3"/><path d="M-30 -4 l10 10 M2 -10 l-6 14 M24 -6 l8 12" fill="none" stroke="#6b4a38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24 -34 q-10 -12 0 -24 t0 -24" fill="none" stroke="#8b949e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 -34 q-10 -12 0 -24 t0 -24" fill="none" stroke="#8b949e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 -34 q-10 -12 0 -24 t0 -24" fill="none" stroke="#8b949e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(236 104) scale(0.92)"><path d="M-38 74 Q-38 34 0 34 Q38 34 38 74 Z" fill="#ff8fb0"/><rect x="-9" y="22" width="18" height="18" rx="4" fill="#f3c9a0" stroke="none" stroke-width="3"/><path d="M-31 34 Q-42 -36 0 -36 Q42 -36 31 34 Q20 40 20 8 H-20 Q-20 40 -31 34 Z" fill="#2b2230"/><circle cx="0" cy="0" r="26" fill="#f3c9a0" stroke="none" stroke-width="3"/><path d="M-27 -3 Q-30 -34 0 -33 Q30 -34 27 -3 Q18 -17 0 -16 Q-18 -17 -27 -3 Z" fill="#2b2230"/><circle cx="-9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><circle cx="9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><path d="M-6 11 a6 7 0 1 0 12 0 a6 7 0 1 0 -12 0" fill="#8c2f2f" stroke="#8c2f2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g><rect width="290" height="186" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3"/></g><rect x="604" y="252" width="288" height="186" rx="14" fill="#1d3d63" stroke="none" stroke-width="3"/><rect x="606" y="254" width="284" height="182" rx="13" fill="none" stroke="#7ff3e4" stroke-width="4" stroke-dasharray="13 10"/><text x="748" y="378" font-family="Segoe UI,Arial,sans-serif" font-size="100" font-weight="800" fill="#7ff3e4" text-anchor="middle">?</text><rect x="14" y="394" width="84" height="40" rx="9" fill="#ffffff" stroke="none" stroke-width="3"/><text x="56" y="425" font-family="Segoe UI,Arial,sans-serif" font-size="33" font-weight="800" fill="#1a2b40" text-anchor="middle">Mai</text><path d="M298 336 l10 9 l-10 9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M596 336 l10 9 l-10 9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="272" cy="409" r="23.5" fill="#ffd77a" stroke="#1a2b40" stroke-width="3"/><text x="272" y="419.105" font-family="Segoe UI,Arial,sans-serif" font-size="31.725" font-weight="800" fill="#1a1a1a" text-anchor="middle">2</text><g transform="translate(8 446)"><clipPath id="h62k2a"><rect width="290" height="186" rx="14"/></clipPath><g clip-path="url(#h62k2a)"><rect width="290" height="186" fill="#a9d8ef"/><rect x="0" y="136" width="290" height="50" rx="0" fill="#c9ccd2" stroke="none" stroke-width="3"/><g transform="translate(62 108) scale(0.92)"><path d="M-38 74 Q-38 34 0 34 Q38 34 38 74 Z" fill="#ffb347"/><rect x="-9" y="22" width="18" height="18" rx="4" fill="#f3c9a0" stroke="none" stroke-width="3"/><circle cx="0" cy="0" r="26" fill="#f3c9a0" stroke="none" stroke-width="3"/><path d="M-27 -3 Q-30 -34 0 -33 Q30 -34 27 -3 Q18 -17 0 -16 Q-18 -17 -27 -3 Z" fill="#2b2230"/><circle cx="-9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><circle cx="9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><path d="M-9 9 Q0 18 9 9" fill="none" stroke="#8c2f2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="146.96" cy="143.92" r="7" fill="#fff" stroke="none" stroke-width="3"/><circle cx="162.56" cy="130" r="11" fill="#fff" stroke="none" stroke-width="3"/><ellipse cx="200" cy="72" rx="78" ry="58" fill="#ffffff" stroke="none" stroke-width="3"/><ellipse cx="200" cy="98" rx="58" ry="20" fill="#7cc3e0" stroke="none" stroke-width="3"/><path d="M152 104 q12 -8 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 92 V44" fill="none" stroke="#a8683a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M146 60 Q178 18 210 60 Z" fill="#e5383b"/><path d="M168 60 Q178 18 188 60 Z" fill="#ffffff"/><circle cx="234" cy="48" r="10" fill="#ffd24a" stroke="none" stroke-width="3"/><path d="M251 48 L261 48" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M217 48 L207 48" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M234 65 L234 75" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M234 31 L234 21" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M245.9 59.9 L252.9 66.9" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M222.1 59.9 L215.1 66.9" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M245.9 36.1 L252.9 29.1" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><path d="M222.1 36.1 L215.1 29.1" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/></g><rect width="290" height="186" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3"/></g><g transform="translate(306 446)"><clipPath id="h62k2b"><rect width="290" height="186" rx="14"/></clipPath><g clip-path="url(#h62k2b)"><rect width="290" height="186" fill="#cfe3ee"/><rect x="0" y="136" width="290" height="50" rx="0" fill="#aeb4bc" stroke="none" stroke-width="3"/><g transform="translate(92 118) scale(1.12)"><circle cx="-46" cy="0" r="30" fill="none" stroke="#1a2b40" stroke-width="6"/><circle cx="-46" cy="0" r="4" fill="#1a2b40" stroke="none" stroke-width="3"/><path d="M-46 -26 V26 M-72 0 H-20" fill="none" stroke="#8b949e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="4" r="23" fill="none" stroke="#1a2b40" stroke-width="5"/><path d="M48 -17 V25 M27 4 H69" fill="none" stroke="#8b949e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 24 Q12 34 24 34 H72 Q84 34 82 24 Q66 30 48 28 Q30 30 14 24 Z" fill="#1a2b40"/><path d="M66 34 l12 -20" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="79" cy="12" r="5" fill="#c0392b" stroke="none" stroke-width="3"/><path d="M94 18 q9 -6 18 0 M94 30 q12 -4 22 2" fill="none" stroke="#e5383b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="2" r="4" fill="#1a2b40" stroke="none" stroke-width="3"/><path d="M-46 0 L-22 -42 L30 -42 L4 0 Z M-22 -42 L4 0 M30 -42 L48 2 M30 -42 L26 -60 H42 M-22 -42 L-26 -54 M-36 -54 H-16" fill="none" stroke="#e5383b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(248 104) scale(0.8)"><path d="M-38 74 Q-38 34 0 34 Q38 34 38 74 Z" fill="#ffb347"/><rect x="-9" y="22" width="18" height="18" rx="4" fill="#f3c9a0" stroke="none" stroke-width="3"/><circle cx="0" cy="0" r="26" fill="#f3c9a0" stroke="none" stroke-width="3"/><path d="M-27 -3 Q-30 -34 0 -33 Q30 -34 27 -3 Q18 -17 0 -16 Q-18 -17 -27 -3 Z" fill="#2b2230"/><circle cx="-9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><circle cx="9" cy="1" r="3" fill="#1a1a1a" stroke="none" stroke-width="3"/><path d="M-8 14 Q0 7 8 14" fill="none" stroke="#8c2f2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g><rect width="290" height="186" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3"/></g><rect x="604" y="446" width="288" height="186" rx="14" fill="#1d3d63" stroke="none" stroke-width="3"/><rect x="606" y="448" width="284" height="182" rx="13" fill="none" stroke="#7ff3e4" stroke-width="4" stroke-dasharray="13 10"/><text x="748" y="572" font-family="Segoe UI,Arial,sans-serif" font-size="100" font-weight="800" fill="#7ff3e4" text-anchor="middle">?</text><rect x="14" y="588" width="84" height="40" rx="9" fill="#ffffff" stroke="none" stroke-width="3"/><text x="56" y="619" font-family="Segoe UI,Arial,sans-serif" font-size="33" font-weight="800" fill="#1a2b40" text-anchor="middle">Huy</text><path d="M298 530 l10 9 l-10 9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M596 530 l10 9 l-10 9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="272" cy="603" r="23.5" fill="#ffd77a" stroke="#1a2b40" stroke-width="3"/><text x="272" y="613.105" font-family="Segoe UI,Arial,sans-serif" font-size="31.725" font-weight="800" fill="#1a1a1a" text-anchor="middle">3</text></svg></div><div class="uwThe">
     <div>
-      <div class="uwHd">Use your sequence map. Complete the frame. Think for 1 minute.</div>
-      <div class="uwMau"><div>First, they ___.</div><div>Then, ___.</div><div>But then ___.</div></div>
+      <div class="uwHd">Choose Nam, Mai or Huy. Finish the story.</div>
+      <div class="uwMau"><div>First, ___ wanted to ___.</div><div><b>But then</b> ___.</div><div>So ___.</div></div>
     </div>
     <div class="uwPhai">
       <div class="note uwMeo">Need ideas?</div>
-      <div class="goiY"><span class="uwY">💡 Use your notes from Listen 2.</span><span class="uwRieng">You can use your own ideas, too.</span></div>
+      <div class="goiY"><span class="uwY">💡 Nam · it rained</span><br><span class="uwY">💡 Mai · the cake burned</span><br><span class="uwY">💡 Huy · his bike had a flat tire</span></div>
     </div>
-  </div>
-  <div class="uwDuoi"><div class="uwThach">⭐ <b>Optional ·</b> I would / wouldn’t like to stay there because ___.</div><div class="uwNoiDong">🎤 <b>Try to say it in your own words!</b></div></div></details>
+  </div></div>
+  <div class="uwDuoi"><div class="uwThach">⭐ <b>Optional ·</b> Tell a story about you. Your plan changed.</div><div class="uwNoiDong">👂 <b>Class:</b> type another ending: So ___.</div></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 End-of-lesson game · Dictation</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
     <div class="crow dictRow" data-qn="120" data-dt-a="45.34" data-dt-b="49.01"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=45.34,49.01"></audio></span>Building the islands took a lot of <input class="gap" data-a="work" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="121" data-dt-a="65.74" data-dt-b="71.63"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=65.74,71.63"></audio></span>Once the islands were created, they needed to develop <input class="gap" data-a="structures" placeholder="1 word"> on the islands.</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="37.87" data-dt-b="43.08" data-tu="38.02:38.13,38.16:38.29,38.33:38.67,38.71:38.87,38.93:39.31,39.38:40.11,40.16:40.40,40.44:40.73,40.80:40.93,41.04:41.58,41.67:41.82,41.89:42.38,42.44:42.78"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=37.87,43.08"></audio></span>They were hoping that wealthy investors would buy the islands and <input class="gap" data-a="develop" placeholder="1 word"> them.</div>
     <div class="crow dictRow" data-qn="122" data-dt-a="110.78" data-dt-b="115.56"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=110.78,115.56"></audio></span>Next, they thought about what was <input class="gap" data-a="important" placeholder="1 word"> to have on each island.</div>
-    <div class="crow dictRow" data-qn="123" data-dt-a="126.43" data-dt-b="132.08"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=126.43,132.08"></audio></span>After that, countries began planning, <input class="gap" data-a="designing" placeholder="1 word">, and building.</div>
-    <div class="crow dictRow" data-qn="124" data-dt-a="0.19" data-dt-b="6.89"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=0.19,6.89"></audio></span>Today, we are going to look at the <input class="gap" data-a="process" placeholder="1 word"> of building and re-building the World Islands.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="126.58" data-dt-b="131.68" data-tu="126.73:126.96,127.02:127.29,127.78:128.27,128.31:128.82,128.91:129.47,129.71:130.58,130.64:130.80,130.87:131.38"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=126.58,131.68"></audio></span>After that, countries began <input class="gap" data-a="planning" placeholder="1 word">, designing, and building.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="43.54" data-dt-b="45.32" data-tu="43.69:43.98,44.09:44.31,44.36:44.62,44.69:45.02"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=43.54,45.32"></audio></span>And some were <input class="gap" data-a="bought" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -403,7 +410,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="rhead">Audio · the World Islands</div>
       <div class="lws-player" data-anca="VA-ANCABAI-26-11">
         <audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3"></audio>
-        <div><div>Play the whole lecture</div><div class="lbl">Mr Khan</div></div>
+        <div><div>Play the whole lecture</div><div class="lbl">Mr. Khan</div></div>
       </div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=28,165"></audio>
@@ -438,9 +445,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (4 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="125" data-dt-a="80.30" data-dt-b="86.23"><span class="dictDau"><span class="qno">21</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=80.30,86.23"></audio></span>In fact, at one point, the building completely <input class="gap" data-a="stopped" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="125" data-dt-a="80.30" data-dt-b="86.23"><span class="dictDau"><span class="qno">21</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=80.30,86.23"></audio></span>In fact, at one point, the building <input class="gap" data-a="completely" placeholder="1 word"> stopped.</div>
     <div class="crow dictRow" data-qn="126" data-dt-a="170.69" data-dt-b="177.94"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=170.69,177.94"></audio></span>Finally, Dubai says that all the islands should be <input class="gap" data-a="finished" placeholder="1 word"> by the year 2020.</div>
     <div class="crow dictRow" data-qn="127" data-dt-a="101.48" data-dt-b="103.83"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=101.48,103.83"></audio></span>How are they <input class="gap" data-a="doing" placeholder="1 word"> this?</div>
     <div class="crow dictRow" data-qn="128" data-dt-a="165.27" data-dt-b="169.97"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_03a_cham.mp3#t=165.27,169.97"></audio></span>Dubai is also trying to get more <input class="gap" data-a="investors" placeholder="1 word"> to help them.</div>
@@ -450,7 +457,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
-<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 1 (5 câu, cuối bài)</div><div class="btvnNut nv nvBat"><b class="nvSo">2</b>🗣 Nói lại ba câu của em</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
+<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (4 câu, cuối bài)</div><div class="btvnNut nv nvBat"><b class="nvSo">2</b>🗣 Nói lại ba câu của em</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -464,7 +471,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2LSC6L3', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"k2": {"buoc": ["<b>However</b> = tuy nhiên, báo một điều trái với câu trước.", "<b>at one point</b> = tới một lúc nào đó. Lúc ấy «it stopped» = công việc dừng lại.", "Đang làm thì dừng → quá trình đã thay đổi → A."], "vi_sao_sai": "Nhiều em chọn <b>B</b> vì lướt qua chữ However. Nếu mọi thứ vẫn như cũ thì người nói không cần chữ ấy. <b>C</b> nói dễ hay khó, hai cụm này không cho biết."}, "w1": {"buoc": ["Câu hỏi định nghĩa — nghe câu mở có dạng \"X … is …\".", "Nghe lại: «The World Islands, also known as Palm Islands, is a group of 300 islands in Dubai.»", "Con số là 300 (three hundred)."], "vi_sao_sai": "Nhiều em chọn <b>A · a group of 30 natural islands</b> vì \"thirty\" và \"three hundred\" dễ lẫn khi nghe nhanh. Và nó còn sai thêm một chữ: \"natural\" — trong khi cả bài nói đây là đảo nhân tạo."}, "w3": {"buoc": ["Câu hỏi chọn giữa hai khả năng — nghe câu xác nhận.", "Nghe lại: «That’s correct, these islands are man-made.»", "Cụm \"That’s correct\" cho biết người nói đang chốt lại một câu trả lời."], "vi_sao_sai": "Nhiều em chọn <b>C · half natural, half man-made</b> cho \"an toàn\". Nhưng băng nói thẳng \"these islands are man-made\" — và cả bài kể chuyện chở cát ra biển đắp đảo."}, "w4": {"buoc": ["Câu hỏi tìm KỲ VỌNG — tai bám vào chữ \"hoping\".", "Nghe lại: «They were hoping that wealthy investors would buy the islands and develop them.»", "Cụm ngay sau \"hoping that\" là đáp án."], "vi_sao_sai": "Nhiều em chọn <b>C</b> vì bài có nói «watch sea life». Đó là chuyện các ngôi nhà có cửa sổ dưới nước về sau. Câu hỏi hỏi điều họ MONG: nghe đúng chữ <b>hoping</b>. <b>B</b> bài không nhắc, người mua là nhà đầu tư giàu."}, "w5": {"buoc": ["Bám vào chữ <b>First</b> trong băng.", "Nghe lại: «First, they had to use large boats to move sand around to make a foundation…»", "Cụm ngay sau \"First\" là đáp án."], "vi_sao_sai": "Nhiều em chọn <b>B</b> vì trong bài có chở đá thật. Nhưng việc ấy đứng sau chữ <b>Then</b>: «Then, they had to move stone and other materials». Sau chữ <b>First</b> là dùng thuyền lớn chở cát làm nền. <b>C</b>: bài không nói đào hố."}, "w6": {"buoc": ["Bước một là chở cát; câu hỏi tìm bước HAI.", "Nghe lại: «Then, they had to move stone and other materials to better support the new land.»", "Sau cát là đá và vật liệu khác để đỡ phần đất mới."], "vi_sao_sai": "Nhiều em chọn <b>A · wood and metal from old houses</b> vì nghĩ xây đảo thì cần gỗ và sắt. Nhưng bài không nhắc gỗ hay sắt: ngay sau chữ «Then» là «they had to move stone and other materials»."}, "w7": {"buoc": ["Câu hỏi <b>Why</b> — tìm lý do dự án dừng.", "Nghe lại: «…the economy was not good at that time…» rồi «…they didn’t have the money they needed to continue.»", "Lý do là kinh tế xấu, không đủ tiền."], "vi_sao_sai": "Nhiều em chọn <b>A · A big storm damaged the islands</b> vì đảo giữa biển thì bão là rủi ro dễ nghĩ tới. Nhưng bài không nhắc bão — nhiễu dựng từ hiểu biết đời thường, không dựng từ băng."}, "w8": {"buoc": ["Câu hỏi về lúc xây LẠI — nghe sau đoạn «the building completely stopped».", "Nghe lại: «First, the builders decided to turn a part of the islands into a small Europe.»", "\"turn … into a small Europe\" = tạo ra một châu Âu thu nhỏ."], "vi_sao_sai": "Nhiều em chọn <b>B · sold all the islands to one investor</b> vì bài có nói tới nhà đầu tư. Nhưng đó là KỲ VỌNG lúc đầu, và cũng không phải bán hết cho một người — chữ \"all\" và \"one\" đều quá tuyệt đối."}, "k3": {"buoc": ["sequence map = sơ đồ các bước theo thứ tự.", "Nghe thì nhanh, viết thì chậm. Ghi hết mọi chữ là lỡ bước sau.", "Chỉ ghi ngắn các bước chính → B."], "vi_sao_sai": "Nhiều em chọn <b>A</b> vì sợ sót. Viết từng chữ thì không kịp nghe phần tiếp theo. <b>C</b> chỉ ghi con số thì xem lại không biết bước ấy làm gì."}, "k1": {"buoc": ["Đánh số theo chữ chỉ thứ tự: First = bước 1, Then = bước 2, Finally = bước cuối.", "«Then they poured concrete.»", "Bước 2 là đổ bê tông → B."], "vi_sao_sai": "Nhiều em chọn <b>A</b> vì đào hố được nói đầu tiên. Đó là bước 1. <b>C</b> đi với Finally nên là bước cuối. Đọc lại đề: hỏi step 2."}, "#9.11": {"buoc": ["Mỗi đảo châu Âu có ba thứ.", "«a resort, restaurants, and <b>shops</b>» → điền shops."], "vi_sao_sai": "<b>houses</b> là nhà ở. Bài nói mỗi đảo có <b>shops</b>: các cửa hàng."}, "#9.12": {"buoc": ["Nghe câu có <b>Switzerland</b>.", "«a group of buildings with a <b>snow</b> theme» → điền snow."], "vi_sao_sai": "Thuỵ Sĩ nổi tiếng trượt tuyết, nhưng bài nói đúng chữ snow."}, "#16.18": {"buoc": ["Nghe câu có <b>leaders in Dubai announced plans</b>.", "«In <b>2003</b>» → điền 2003."], "vi_sao_sai": "Đề hỏi năm <b>công bố</b>, không hỏi năm xây xong."}, "#16.19": {"buoc": ["Cửa sổ nằm <b>dưới</b> chỗ nào để xem cá?", "«windows under the <b>sea</b>» → điền sea."], "vi_sao_sai": "<b>island</b> là hòn đảo. Cửa sổ thì nằm dưới nước: under the sea."}, "#16.20": {"buoc": ["Nghe chữ <b>castles and</b>.", "«castles and <b>palaces</b>» → điền palaces."], "vi_sao_sai": "<b>hotels</b> là khách sạn. Bài nói castles and palaces: lâu đài và cung điện."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -617,9 +624,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -628,6 +635,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -650,17 +658,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

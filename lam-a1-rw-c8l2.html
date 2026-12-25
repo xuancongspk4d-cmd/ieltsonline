@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C8L2 · Write About Your Personal History 🕰 · làm bài</title>
+<title>A1 RW Ch8 L2 · Write About Your Personal History 🕰 · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,232 +217,186 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC8L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C8L2 · Write About Your Personal History 🕰</h1>
+<h1>A1 RW Ch8 L2 · Write About Your Personal History 🕰</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="11" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · 📖 The Life of Sigmund Freud · câu 1–8</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Skill · Writing personal stories</summary><div class="kick"><span class="dot"></span>Writing skill</div>
-  <h2>Writing personal stories 📝</h2>
-  <div class="vi">Personal history = câu chuyện thật về quá khứ của em: mở đầu — giữa — kết.</div>
-  <div class="grid twocol">
-    <div class="card">
-      <div class="big">✅ 4 steps</div>
-      <div class="sub">1 · Introduce the <b>main character (you)</b> — the beginning.<br>2 · Write about some <b>big events</b> in your life: childhood, big changes — the middle.<br>3 · <b>Connect the events in order</b>: time markers (<i>in 2015, three years ago</i>) + time signal words (<i>then, after</i>).<br>4 · Write a <b>concluding sentence</b> about your situation today — the ending.</div>
-    </div>
-    <div class="card">
-      <div class="big">🕰 First, make a timeline</div>
-      <div class="sub"><b>2011:</b> was born in Da Nang<br><b>Childhood:</b> played football, hung out with my cousins<br><b>School:</b> liked math and drawing<br><b>2021:</b> moved to Ha Noi with my family<br><b>2024:</b> joined the school football team<br><b>2025:</b> became the team captain<br><b>Today:</b> a student in Ha Noi</div>
-      <div class="sub">💡 <b>TIP:</b> a timeline helps you see the <b>order</b> of the events in a story.</div>
-    </div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · Model · a personal history</summary><div class="kick k-lav"><span class="dot"></span>Model · read like a writer</div>
-  <h2>One paragraph — three parts</h2>
-  <div class="grid twocol">
-    <div class="card">
-      <div class="sub"><u>I was born in Da Nang in 2011.</u> When I was young, I loved to play football and hang out with my cousins near my house. At school, I liked math and drawing. I left Da Nang <b>in 2021</b> to move to Ha Noi with my family. <b>After</b> three years, I joined the school football team. There I met my best friends. <b>Then</b> <b>in 2025</b>, I became the team captain. <b>Today</b>, <u>I’m a student in Ha Noi, and I love playing football with my friends.</u></div>
-      <div class="sub">🟦 <u>underlined</u> = beginning + ending · <span><b>blue</b></span> = time markers · <span><b>amber</b></span> = time signal words</div>
-    </div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · The simple past</summary><div class="kick k-lav"><span class="dot"></span>Grammar for writing</div>
-  <h2>Using the simple past 🧩</h2>
-  <div class="vi">Kể việc / trạng thái trong quá khứ. Động từ thường: didn’t + nguyên thể; be: wasn’t / weren’t.</div>
-  <div class="sub">yesterday · last night · two years ago · in 2009</div>
+<section class="phan" data-si="8" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Grammar A · choose, then write · câu 1–5</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · My story</summary><div class="kick"><span class="dot"></span>Writing skill</div>
+  <h2>Write your <span class="glow">personal history</span> 📝</h2>
+  <div class="vi">Bài em viết: tiêu đề · câu đầu nói sinh ở đâu, năm nào · vài việc lớn theo thứ tự thời gian · câu cuối nói về hôm nay. Viết liền thành MỘT đoạn.</div>
+  <div class="card"><div class="big">My Story So Far</div><div class="sub"><b>I was born in Hue in 2013.</b> <b>When I was small,</b> I lived with my grandparents. <b>In 2019,</b> I started school and made a lot of friends. <b>Three years ago,</b> my family moved to Vung Tau. I didn’t like our new house at first. <b>Today,</b> I am in grade 8, and I love the beach.</div></div>
+  <div class="sub"><b>■ opening: I was born …</b> &nbsp;&nbsp; <b>■ time words, in order</b> &nbsp;&nbsp; <b>■ ending: your current life · Today, I …</b></div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · The simple past</summary><div class="kick k-lav"><span class="dot"></span>Grammar for writing</div>
+  <h2>The simple past: it happened <span class="glow">before now</span> 🕰</h2>
+  <div class="vi">Việc đã xong trong quá khứ. Sau didn’t là động từ để nguyên. Động từ có dạng riêng thì phải nhớ từng từ.</div>
   <div class="gt">
-    <div class="gc">✔ Regular (-ed) — <i>play → played · move → moved · study → studied</i></div>
-    <div class="gc">✔ Irregular — <i>go → went · see → saw · teach → taught</i></div>
-    <div class="gc">✔ Negative — <i>didn’t + verb: She didn’t go.</i></div>
-    <div class="gc">✔ be — <i>I / he / she / it was · you / we / they were · It wasn’t cold.</i></div>
+    <div class="gc">✔ <b>+ -ed</b> &nbsp; play → play<b>ed</b> · move → move<b>d</b> · study → stud<b>ied</b></div>
+    <div class="gc">✔ <b>its own form</b> &nbsp; go → <b>went</b> · have → <b>had</b> · see → <b>saw</b> · buy → <b>bought</b></div>
+    <div class="gc">✔ <b>be</b> &nbsp; I / he / she / it <b>was</b> · you / we / they <b>were</b></div>
+    <div class="gc">✔ <b>no</b> &nbsp; <b>didn’t</b> + verb: I didn’t <b>like</b> it. &nbsp;·&nbsp; be: It <b>wasn’t</b> cold. We <b>weren’t</b> late.</div>
   </div>
-  <details class="gmGoi" data-gm="A1RWCH8L2-NP"><summary class="gmNut">📖 More: examples · finished actions</summary><div class="gt"><div class="gc"><b>More examples</b><br>Kara <b>moved</b> to Dubai five years ago.<br>My mother <b>went</b> to Europe last year.<br>Lauren <b>did not play</b> basketball yesterday.<br>Fatima <b>was not</b> in class yesterday.</div><div class="gc"><b>Finished in the past</b><br>Jeremy <b>studied</b> in France a few years ago. (Jeremy is not studying in France now.)</div></div></details></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · More irregular verbs</summary><div class="kick k-sky"><span class="dot"></span>🗒 More irregular verbs</div>
-  <h2>Say them out loud — 60 seconds ⏱</h2>
-  <div class="vi">Bảng động từ bất quy tắc — mỗi từ một dạng riêng, phải học thuộc chứ không có luật.</div>
-  <div class="card">
-    <div class="grid">
-      <div>become → <b>became</b></div><div>find → <b>found</b></div><div>leave → <b>left</b></div><div>take → <b>took</b></div>
-      <div>begin → <b>began</b></div><div>get → <b>got</b></div><div>make → <b>made</b></div><div>tell → <b>told</b></div>
-      <div>buy → <b>bought</b></div><div>give → <b>gave</b></div><div>meet → <b>met</b></div><div>think → <b>thought</b></div>
-      <div>come → <b>came</b></div><div>have → <b>had</b></div><div>read → <b>read</b></div><div>wake up → <b>woke up</b></div>
-      <div>fall → <b>fell</b></div><div>hear → <b>heard</b></div><div>say → <b>said</b></div><div>write → <b>wrote</b></div>
-      <div>feel → <b>felt</b></div><div>know → <b>knew</b></div><div>sleep → <b>slept</b></div><div>(read → read 😉)</div>
-    </div>
-  </div></details>
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">📖 The Life of Sigmund Freud</div>
-      <div class="rtext">
-        <div class="rbanner">
-        </div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Sigmund Freud was an Austrian neurologist (a doctor that studies the brain and the rest of the nervous system).</span> <span class="rs">He is one of the most important people in psychology and is best known for his work on dream interpretation (the way we find meaning in dreams) and mental health.</span> <span class="rs">This is his story.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Freud was born in 1856 in Freiberg, Austria (now part of the Czech Republic).</span> <span class="rs">As a child, he learned to read in eight different languages, including French, English, and Greek.</span> <span class="rs">At 17, he began university in Vienna.</span> <span class="rs">By the age of 25, he was a medical doctor.</span> <span class="rs">He focused on the human brain, its structure, and how it worked.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Freud became interested in people’s mental health problems.</span> <span class="rs">He believed that people had these problems because they repressed—did not think about—bad <b class="rw" data-nghia="something that you do, something that happens to you">experiences</b> from their past.</span> <span class="rs">But the bad experiences <b class="rw" data-nghia="always be in a person’s mind">stayed with</b> them in a part of the <b class="rw" data-nghia="a person’s thoughts and feelings">mind</b> called the <i>unconscious</i>.</span> <span class="rs">Dreams, Freud thought, were stories told by the unconscious about past experiences—good and bad.</span></span></p>
-        <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Studying dreams helped people <b class="rw" data-nghia="find an answer to a problem">solve</b> their problems, Freud believed.</span> <span class="rs">He felt that understanding the past was an important step in fixing the future.</span> <span class="rs">So he created psychoanalysis: the process of talking about dreams and desires.</span> <span class="rs">With a doctor, <b class="rw" data-nghia="a person with health problems that gets help from doctors">patients</b> remember their past.</span> <span class="rs">These <b class="rw" data-nghia="something that you remember from the past">memories</b> help patients to understand their <b class="rw" data-nghia="happening now, at the present time">current</b> problems.</span></span></p>
-        <p class="rp" data-p="5"><span class="pn">5</span><span><span class="rs">Freud died in 1939, but his work <b class="rw" data-nghia="continue to be">lives on</b>.</span> <span class="rs">Today, psychoanalysis is still popular.</span> <span class="rs">And psychologists and other scientists see Freud as one of the most important thinkers of the 20<sup>th</sup> century.</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 1–8</div>
-      <div class="rqs">
-      <div class="qgroup">
-        <div class="qhead">Question 1 · Multiple choice</div>
-        <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-        <div class="qvi">Click the circle next to your answer. Choose <b>one</b> answer only.</div>
-        <div class="qvi-vi">👉 Bấm vào ô tròn trước câu trả lời. Chỉ chọn <b>một</b> đáp án.</div>
-        <div class="qitem" data-qn="22"><div class="qt"><span class="qno">1</span>Freud thought that people’s mental health problems ___.</div>
-          <div class="qopt" data-q="f1" data-ok="">A · came from their past experiences</div><div class="qopt" data-q="f1">B · came from not sleeping enough</div><div class="qopt" data-q="f1">C · came from working too hard</div>
-        </div>
-      </div>
-      <div class="qgroup">
-        <div class="qhead">Questions 2–4 · Time markers</div>
-        <span class="qrule">Write <b>ONE NUMBER ONLY</b> from the text for each answer</span>
-        <div class="qvi">Circle the time markers in the text first, then copy the numbers.</div>
-        <div class="qvi-vi">👉 Khoanh các <b>time markers</b> trong bài rồi chép lại con số.</div>
-        <div class="qitem" data-qn="24"><div class="qline"><span class="qno">2</span>Freud was born in
-          <input class="gap" data-a="1856" placeholder="ONE NUMBER">.</div></div>
-        <div class="qitem" data-qn="25"><div class="qline"><span class="qno">3</span>At the age of
-          <input class="gap" data-a="17" placeholder="ONE NUMBER">, he began university in Vienna.</div></div>
-        <div class="qitem" data-qn="26"><div class="qline"><span class="qno">4</span>Freud died in
-          <input class="gap" data-a="1939" placeholder="ONE NUMBER">.</div></div>
-      </div>
-      <div class="qgroup">
-        <div class="qhead">Questions 5–8 · TRUE / FALSE</div>
-        <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
-        <div class="qvi">TRUE = the text agrees · FALSE = the text says the opposite. If it is false, correct the sentence.</div>
-        <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, sửa lại câu cho đúng.</div>
-        <div class="qitem" data-qn="54"><div class="tfrow tfcheck" data-qn="54"><div class="qt"><span class="qno">5</span>As a doctor, Freud studied the human brain and how it worked.</div><div class="tfwrap"><div class="qopt" data-q="tf54" data-ok="">True</div><div class="qopt" data-q="tf54">False</div></div></div></div>
-        <div class="qitem" data-qn="28"><div class="tfrow tfcheck" data-qn="28"><div class="qt"><span class="qno">6</span>Freud believed that dreams had no meaning.</div><div class="tfwrap"><div class="qopt" data-q="tf28">True</div><div class="qopt" data-q="tf28" data-ok="">False</div></div><span class="fix">✓ Dreams were stories told by the unconscious.</span></div></div>
-        <div class="qitem" data-qn="55"><div class="tfrow tfcheck" data-qn="55"><div class="qt"><span class="qno">7</span>In psychoanalysis, patients talk with a doctor about their dreams and desires.</div><div class="tfwrap"><div class="qopt" data-q="tf55" data-ok="">True</div><div class="qopt" data-q="tf55">False</div></div></div></div>
-        <div class="qitem" data-qn="29"><div class="tfrow tfcheck" data-qn="29"><div class="qt"><span class="qno">8</span>Today, psychoanalysis is no longer popular.</div><div class="tfwrap"><div class="qopt" data-q="tf29">True</div><div class="qopt" data-q="tf29" data-ok="">False</div></div><span class="fix">✓ Today, psychoanalysis is still popular.</span></div></div>
-      </div>
-      </div>
-    </div>
-  </div></div>
+  <div class="sub">🕰 <b>yesterday · last year · two years ago · in 2019</b></div>
+  <details class="gmGoi" data-gm="A1RWCH8L2-NP"><summary class="gmNut">📖 More verbs</summary><div class="gt"><div class="gc">become → <b>became</b></div> <div class="gc">begin → <b>began</b></div> <div class="gc">come → <b>came</b></div> <div class="gc">fall → <b>fell</b></div> <div class="gc">feel → <b>felt</b></div> <div class="gc">find → <b>found</b></div> <div class="gc">get → <b>got</b></div> <div class="gc">give → <b>gave</b></div> <div class="gc">hear → <b>heard</b></div> <div class="gc">know → <b>knew</b></div> <div class="gc">leave → <b>left</b></div> <div class="gc">make → <b>made</b></div> <div class="gc">meet → <b>met</b></div> <div class="gc">read → <b>read</b></div> <div class="gc">say → <b>said</b></div> <div class="gc">sleep → <b>slept</b></div> <div class="gc">take → <b>took</b></div> <div class="gc">tell → <b>told</b></div> <div class="gc">think → <b>thought</b></div> <div class="gc">wake up → <b>woke up</b></div> <div class="gc">write → <b>wrote</b></div></div></details></details>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>✍ Grammar · choose, then write</div>
+  <h2>Which form is correct? 🤔</h2>
+  <div class="vi">Đọc cả câu, tìm từ chỉ thời gian rồi mới chọn. Không phải câu nào cũng ở quá khứ.</div>
+  <div class="grid">
+    <div class="crow" data-qn="14"><span class="qno">1</span> I <span class="qopt inline" data-q="b1">see</span><span class="qopt inline" data-q="b1" data-ok="">saw</span><span class="qopt inline" data-q="b1">seen</span> a movie about dreams last weekend.</div>
+    <div class="crow" data-qn="18"><span class="qno">2</span> We <span class="qopt inline" data-q="b5">moving</span><span class="qopt inline" data-q="b5">move</span><span class="qopt inline" data-q="b5" data-ok="">moved</span> to London three years ago.</div>
+    <div class="crow" data-qn="20"><span class="qno">3</span> Taiki didn’t <span class="qopt inline" data-q="b7" data-ok="">play</span><span class="qopt inline" data-q="b7">played</span><span class="qopt inline" data-q="b7">plays</span> soccer when he was a child.</div>
+    <div class="crow" data-qn="71"><span class="qno">4</span> My grandparents <span class="qopt inline" data-q="np71">are</span><span class="qopt inline" data-q="np71">was</span><span class="qopt inline" data-q="np71" data-ok="">were</span> born in Da Lat in 1955.</div>
+    <div class="crow" data-qn="72"><span class="qno">5</span> Mike lives near his grandmother now, so he <span class="qopt inline" data-q="np72">visited</span><span class="qopt inline" data-q="np72" data-ok="">visits</span><span class="qopt inline" data-q="np72">visit</span> her every weekend.</div>
+  </div>
+  <div class="sub">✍ <b>Now write the verb in the past.</b> ⏱ 2 min <span>not graded</span></div>
+  <div class="grid"><div class="sub">1 · Last night, we <input class="win" placeholder="…"> <i>(watch)</i> a funny movie.</div> <div class="sub">2 · Yesterday, I <input class="win" placeholder="…"> <i>(go)</i> to the pool.</div> <div class="sub">3 · My parents <input class="win" placeholder="…"> <i>(be)</i> busy last week.</div> <div class="sub">4 · I <input class="win" placeholder="…"> <i>(not have)</i> a phone in 2020.</div></div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div>1 · <b>watched</b> &nbsp; 2 · <b>went</b> &nbsp; 3 · <b>were</b> &nbsp; 4 · <b>didn’t have</b></div></details></div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read again · order the events · câu 9–14</div>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read 1 · Young Freud · câu 6–9</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">📖 The Life of Sigmund Freud</div>
       <div class="rtext">
-        <div class="rbanner">
-        </div>
         <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Sigmund Freud was an Austrian neurologist (a doctor that studies the brain and the rest of the nervous system).</span> <span class="rs">He is one of the most important people in psychology and is best known for his work on dream interpretation (the way we find meaning in dreams) and mental health.</span> <span class="rs">This is his story.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Freud was born in 1856 in Freiberg, Austria (now part of the Czech Republic).</span> <span class="rs">As a child, he learned to read in eight different languages, including French, English, and Greek.</span> <span class="rs">At 17, he began university in Vienna.</span> <span class="rs">By the age of 25, he was a medical doctor.</span> <span class="rs">He focused on the human brain, its structure, and how it worked.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Freud became interested in people’s mental health problems.</span> <span class="rs">He believed that people had these problems because they repressed—did not think about—bad <b class="rw" data-nghia="something that you do, something that happens to you">experiences</b> from their past.</span> <span class="rs">But the bad experiences <b class="rw" data-nghia="always be in a person’s mind">stayed with</b> them in a part of the <b class="rw" data-nghia="a person’s thoughts and feelings">mind</b> called the <i>unconscious</i>.</span> <span class="rs">Dreams, Freud thought, were stories told by the unconscious about past experiences—good and bad.</span></span></p>
-        <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Studying dreams helped people <b class="rw" data-nghia="find an answer to a problem">solve</b> their problems, Freud believed.</span> <span class="rs">He felt that understanding the past was an important step in fixing the future.</span> <span class="rs">So he created psychoanalysis: the process of talking about dreams and desires.</span> <span class="rs">With a doctor, <b class="rw" data-nghia="a person with health problems that gets help from doctors">patients</b> remember their past.</span> <span class="rs">These <b class="rw" data-nghia="something that you remember from the past">memories</b> help patients to understand their <b class="rw" data-nghia="happening now, at the present time">current</b> problems.</span></span></p>
-        <p class="rp" data-p="5"><span class="pn">5</span><span><span class="rs">Freud died in 1939, but his work <b class="rw" data-nghia="continue to be">lives on</b>.</span> <span class="rs">Today, psychoanalysis is still popular.</span> <span class="rs">And psychologists and other scientists see Freud as one of the most important thinkers of the 20<sup>th</sup> century.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 9–14</div>
+      <div class="rhead">Questions 6–9</div>
       <div class="rqs">
-      <div class="qgroup">
-        <div class="qhead">Questions 9–14 · Put the events in order</div>
-        <span class="qrule">Write <b>ONE NUMBER (2–7)</b> for each event</span>
-        <div class="qvi">Event 1 is done for you. Find the time markers in the text: in …, as a child, at …, by the age of …</div>
-        <div class="sub">📌 <b>1</b> Sigmund Freud was born. <i>(done for you)</i></div>
-        <div class="qitem" data-qn="60"><div class="qline"><span class="qno">9</span><input class="gap" data-a="7" placeholder="2–7"> He died.</div></div>
-        <div class="qitem" data-qn="61"><div class="qline"><span class="qno">10</span><input class="gap" data-a="2" placeholder="2–7"> He learned to read in many languages.</div></div>
-        <div class="qitem" data-qn="62"><div class="qline"><span class="qno">11</span><input class="gap" data-a="6" placeholder="2–7"> He created psychoanalysis.</div></div>
-        <div class="qitem" data-qn="63"><div class="qline"><span class="qno">12</span><input class="gap" data-a="3" placeholder="2–7"> He started university.</div></div>
-        <div class="qitem" data-qn="64"><div class="qline"><span class="qno">13</span><input class="gap" data-a="5" placeholder="2–7"> He became interested in mental health.</div></div>
-        <div class="qitem" data-qn="65"><div class="qline"><span class="qno">14</span><input class="gap" data-a="4" placeholder="2–7"> He became a doctor.</div></div>
-      </div>
+        <div class="qvi-vi">📖 Đoạn 1 thầy đọc: chỉ cần hiểu Freud là bác sĩ nghiên cứu bộ não và giấc mơ. Đoạn 2 em tự đọc. (structure = cấu tạo)</div>
+        <div class="qgroup">
+          <div class="qhead">Question 6 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="66"><div class="qt"><span class="qno">6</span>As a child, Freud learned to …</div><div class="qopt" data-q="rd66">A · help sick people</div><div class="qopt" data-q="rd66">B · play music</div><div class="qopt" data-q="rd66" data-ok="">C · read in many languages</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 7 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE NUMBER ONLY</b> from the text</span>
+          <div class="qvi-vi">👉 Chép đúng MỘT con số trong bài.</div>
+          <div class="qitem" data-qn="25" id="q25"><div class="qline"><span class="qno">7</span>How old was Freud when he went to university? He was <input class="gap" data-a="17|seventeen" placeholder="A NUMBER">.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 8 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="67"><div class="tfrow tfcheck" data-qn="67"><div class="qt"><span class="qno">8</span>Freud became a doctor before he went to university.</div><div class="tfwrap"><div class="qopt" data-q="tf67">True</div><div class="qopt" data-q="tf67" data-ok="">False</div></div><span class="fix">✎ He became a doctor after he went to university.</span></div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 9 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b> from the text</span>
+          <div class="qvi-vi">👉 Chép đúng MỘT từ trong bài.</div>
+          <div class="qitem" data-qn="68" id="q68"><div class="qline"><span class="qno">9</span>Freud wanted to understand the human <input class="gap" data-a="brain" placeholder="ONE WORD">.</div></div>
+        </div>
       </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="19" data-p="3" id="extra">
-<div class="phead"><span class="pso">Phần 3/5 · EXTRA</span> · Game 1 · Simple past forms · câu 15–22</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🗂 Prepare to write · my timeline</summary><div class="kick k-sky"><span class="dot"></span>🗂 Step 2 · Prepare to write</div>
-  <h2>My timeline — notes before writing</h2><div class="vi">My timeline — ghi chú trước khi viết</div>
-  <div class="grid twocol">
-    <div class="card">
-      <div class="big">💭 Think on your own · 30 seconds</div>
-      <div class="sub">1 · When were you born? Do you have brothers and sisters? When were they born?<br>2 · When you were young, what activities did you like to do? Did you go to different schools?<br>3 · In the past, did you travel anywhere? Did you ever move to a new place?<br>4 · Did you meet a person who became important in your life? Who was the person?<br>5 · Did you learn a new skill that was or is important to you?</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 📖 Read 2 · After Freud + the main idea · câu 10–12</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">📖 The Life of Sigmund Freud</div>
+      <div class="rtext">
+        <p class="rp" data-p="5"><span class="pn">5</span><span><span class="rs">Freud died in 1939, but his work <b class="rw" data-nghia="continue to be">lives on</b>.</span> <span class="rs">Today, psychoanalysis is still popular.</span> <span class="rs">And psychologists and other scientists see Freud as one of the most important thinkers of the 20<sup>th</sup> century.</span></span></p>
+        <details class="gmGoi" data-gm="A1RWCH8L2-DOAN34"><summary class="gmNut">⭐ Paragraphs 3–4 (Freud’s ideas about dreams): open them at home</summary><p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Freud became interested in people’s mental health problems.</span> <span class="rs">He believed that people had these problems because they repressed—did not think about—bad <b class="rw" data-nghia="something that you do, something that happens to you">experiences</b> from their past.</span> <span class="rs">But the bad experiences <b class="rw" data-nghia="always be in a person’s mind">stayed with</b> them in a part of the <b class="rw" data-nghia="a person’s thoughts and feelings">mind</b> called the <i>unconscious</i>.</span> <span class="rs">Dreams, Freud thought, were stories told by the unconscious about past experiences—good and bad.</span></span></p><p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Studying dreams helped people <b class="rw" data-nghia="find an answer to a problem">solve</b> their problems, Freud believed.</span> <span class="rs">He felt that understanding the past was an important step in fixing the future.</span> <span class="rs">So he created psychoanalysis: the process of talking about dreams and desires.</span> <span class="rs">With a doctor, <b class="rw" data-nghia="a person with health problems that gets help from doctors">patients</b> remember their past.</span> <span class="rs">These <b class="rw" data-nghia="something that you remember from the past">memories</b> help patients to understand their <b class="rw" data-nghia="happening now, at the present time">current</b> problems.</span></span></p></details>
+      </div>
     </div>
-    <div class="card">
-      <div class="big">🕰 My timeline</div>
-      <table>
-        <tbody><tr><th>Year</th><th>Event</th></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-      </tbody></table>
+    <div class="rws-right">
+      <div class="rhead">Questions 10–12</div>
+      <div class="rqs">
+        <div class="qvi-vi">📖 psychoanalysis = phân tâm học · thinker = nhà tư tưởng</div>
+        <div class="qgroup">
+          <div class="qhead">Question 10 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE NUMBER ONLY</b> from the text</span>
+          <div class="qvi-vi">👉 Chép đúng MỘT con số trong bài.</div>
+          <div class="qitem" data-qn="26" id="q26"><div class="qline"><span class="qno">10</span>Freud died in <input class="gap" data-a="1939" placeholder="A NUMBER">.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 11 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="73"><div class="tfrow tfcheck" data-qn="73"><div class="qt"><span class="qno">11</span>People still talk about Freud’s work today.</div><div class="tfwrap"><div class="qopt" data-q="tf73" data-ok="">True</div><div class="qopt" data-q="tf73">False</div></div></div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Main idea</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="69"><div class="qt"><span class="qno">12</span>What is the main idea of the text?</div><div class="qopt" data-q="fr69" data-ok="">A · Freud was a very important person in psychology.</div><div class="qopt" data-q="fr69">B · Freud was born in Austria in 1856.</div><div class="qopt" data-q="fr69">C · Freud went to university when he was young.</div></div>
+        </div>
+      </div>
     </div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="18" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ⭐ Extra · Type the simple past · câu 13–18</div>
+<details class="hoc"><summary>📘 Học trước khi làm · ✍ From notes to sentences</summary><div class="kick k-amber"><span class="dot"></span>✍ From notes to sentences · not graded</div>
+  <h2>You are Mai. This is your life. Write your sentences. ⏱ 3 min</h2>
+  <div class="vi">Hình cho biết ở đâu, cái gì; dưới hình là động từ chưa chia. Việc đã qua → động từ ở quá khứ. Riêng today → hiện tại. Viết trọn câu rồi mới mở mẫu, sai chỗ nào sửa chỗ ấy. Slide sau em làm y như vậy với đời mình.</div>
+  <div class="ahR"><div class="card"><div class="ahO"><svg viewBox='18 16 304 322' role='img' aria-label='2012'><rect x='18' y='16' width='304' height='322' rx='18' fill='#ffe9ef'/><rect x='18' y='16' width='304' height='52' rx='18' fill='#1b2745'/><rect x='18' y='42' width='304' height='26' fill='#1b2745'/><text x='170' y='54' font-size='36' font-weight='800' fill='#ffd77a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>2012</text><text x='170' y='322' font-size='38' font-weight='800' fill='#22304f' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>be born</text><path d='M66 226q0-70 104-70t104 70Z' fill='#fff' stroke='#e6a9ba' stroke-width='5'/><path d='M84 226h172q-8 34-40 34H124q-32 0-40-34Z' fill='#f28aa6'/><path d='M104 262q66 20 132 0' stroke='#b9617b' stroke-width='7' fill='none'/><circle cx='170.0' cy='196.0' r='27.0' fill='#f3c9a0'/><path d='M142.0 193.8a28.0 28.0 0 0 1 56.0 0q-13.5-13.5-27.0-11.2T142.0 193.8Z' fill='#5a4030'/><path d='M155.4 200.5q5.6 4.5 11.2 0' stroke='#2a2330' stroke-width='2.9' fill='none' stroke-linecap='round'/><path d='M173.4 200.5q5.6 4.5 11.2 0' stroke='#2a2330' stroke-width='2.9' fill='none' stroke-linecap='round'/><path d='M163.2 209.5q6.8 6.8 13.5 0' stroke='#9a4b3c' stroke-width='2.9' fill='none' stroke-linecap='round'/><rect x='106' y='82' width='128' height='50' rx='8' fill='#2f8f7f'/><path d='M170 132v24' stroke='#6b4a2c' stroke-width='7'/><text x='170' y='119' font-size='36' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Hue</text></svg></div><div><div class="sub">I <b>was born</b> in Hue in 2012.</div></div></div><div class="card"><div class="ahO"><svg viewBox='328 16 304 322' role='img' aria-label='2018'><rect x='328' y='16' width='304' height='322' rx='18' fill='#fdeccf'/><rect x='328' y='16' width='304' height='52' rx='18' fill='#1b2745'/><rect x='328' y='42' width='304' height='26' fill='#1b2745'/><text x='480' y='54' font-size='36' font-weight='800' fill='#ffd77a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>2018</text><text x='480' y='322' font-size='38' font-weight='800' fill='#22304f' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>start</text><g transform='translate(-34 0)'><rect x='380' y='186' width='200' height='92' fill='#ffd9a0'/><path d='M368 186 480 128 592 186Z' fill='#c9583f'/><rect x='463' y='226' width='34' height='52' fill='#7a4a22'/><rect x='396' y='204' width='30' height='30' fill='#8fd0ff' stroke='#fff' stroke-width='4'/><rect x='432' y='204' width='30' height='30' fill='#8fd0ff' stroke='#fff' stroke-width='4'/><rect x='498' y='204' width='30' height='30' fill='#8fd0ff' stroke='#fff' stroke-width='4'/><rect x='534' y='204' width='30' height='30' fill='#8fd0ff' stroke='#fff' stroke-width='4'/><path d='M480 130v-46' stroke='#6b4a2c' stroke-width='5'/><path d='M482 84h40l-9 12 9 12h-40Z' fill='#e2574c'/></g><rect x='564' y='214' width='24' height='40' rx='9' fill='#e2574c'/><path d='M572 268q-3-44 26-50 28 6 26 50Z' fill='#5b8def'/><path d='M588 266v14M608 266v14' stroke='#2f3c66' stroke-width='9' stroke-linecap='round'/><path d='M573.5 192.8q-5.2 40.2 3.5 54.2h42.0q8.8 -14.0 3.5 -54.2Z' fill='#3a2430'/><circle cx='598.0' cy='198.0' r='21.0' fill='#f3c9a0'/><path d='M576.0 196.2a22.0 22.0 0 0 1 44.0 0q-10.5-10.5-21.0-8.8T576.0 196.2Z' fill='#3a2430'/><circle cx='591.0' cy='201.5' r='2.4' fill='#2a2330'/><circle cx='605.0' cy='201.5' r='2.4' fill='#2a2330'/><path d='M592.8 208.5q5.2 5.2 10.5 0' stroke='#9a4b3c' stroke-width='2.3' fill='none' stroke-linecap='round'/></svg></div><div></div></div><div class="card"><div class="ahO"><svg viewBox='638 16 304 322' role='img' aria-label='two years ago'><rect x='638' y='16' width='304' height='322' rx='18' fill='#dff1e6'/><rect x='638' y='16' width='304' height='52' rx='18' fill='#1b2745'/><rect x='638' y='42' width='304' height='26' fill='#1b2745'/><text x='790' y='54' font-size='36' font-weight='800' fill='#ffd77a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>two years ago</text><text x='790' y='322' font-size='38' font-weight='800' fill='#22304f' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>go to</text><path d='M652 270 716 176 770 236 832 158 928 270Z' fill='#9cc9b2'/><rect x='680' y='254' width='12' height='22' fill='#7a4a22'/><path d='M652 258L686 218L719 258Z' fill='#2f7d55'/><path d='M658 240L686 194L713 240Z' fill='#37915f'/><path d='M666 215L686 172L705 215Z' fill='#43a46d'/><rect x='732' y='258' width='12' height='22' fill='#7a4a22'/><path d='M697 262L738 209L778 262Z' fill='#2f7d55'/><path d='M704 236L738 180L771 236Z' fill='#37915f'/><path d='M713 205L738 152L762 205Z' fill='#43a46d'/><rect x='888' y='258' width='12' height='22' fill='#7a4a22'/><path d='M858 262L894 218L929 262Z' fill='#2f7d55'/><path d='M864 241L894 192L923 241Z' fill='#37915f'/><path d='M872 215L894 168L915 215Z' fill='#43a46d'/><rect x='766' y='108' width='150' height='50' rx='8' fill='#2f8f7f'/><path d='M841 158v118' stroke='#6b4a2c' stroke-width='8'/><text x='841' y='145' font-size='36' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Da Lat</text></svg></div><div></div></div><div class="card"><div class="ahO"><svg viewBox='172 362 304 322' role='img' aria-label='last year'><rect x='172' y='362' width='304' height='322' rx='18' fill='#e4e6fb'/><rect x='172' y='362' width='304' height='52' rx='18' fill='#1b2745'/><rect x='172' y='388' width='304' height='26' fill='#1b2745'/><text x='324' y='400' font-size='36' font-weight='800' fill='#ffd77a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>last year</text><text x='324' y='668' font-size='38' font-weight='800' fill='#22304f' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>not like</text><rect x='196' y='442' width='150' height='168' rx='8' fill='#3f6fd2'/><rect x='196' y='442' width='18' height='168' fill='#2c52a0'/><rect x='222' y='466' width='112' height='46' rx='5' fill='#fff'/><text x='278' y='500' font-size='29' font-weight='800' fill='#2c52a0' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>English</text><circle cx='278' cy='558' r='27' fill='none' stroke='#fff' stroke-width='5'/><path d='M251 558h54M278 531q-18 27 0 54M278 531q18 27 0 54' stroke='#fff' stroke-width='4' fill='none'/><path d='M368.0 511.0q-9.0 69.0 6.0 93.0h72.0q15.0 -24.0 6.0 -93.0Z' fill='#3a2430'/><circle cx='410.0' cy='520.0' r='36.0' fill='#f3c9a0'/><path d='M373.0 517.0a37.0 37.0 0 0 1 74.0 0q-18.0-18.0-36.0-15.0T373.0 517.0Z' fill='#3a2430'/><circle cx='398.0' cy='526.0' r='4.2' fill='#2a2330'/><circle cx='422.0' cy='526.0' r='4.2' fill='#2a2330'/><path d='M401.0 544.0q9.0 -9.0 18.0 0' stroke='#9a4b3c' stroke-width='3.9' fill='none' stroke-linecap='round'/></svg></div><div></div></div><div class="card"><div class="ahO"><svg viewBox='484 362 304 322' role='img' aria-label='today'><rect x='484' y='362' width='304' height='322' rx='18' fill='#dceffa'/><rect x='484' y='362' width='304' height='52' rx='18' fill='#1b2745'/><rect x='484' y='388' width='304' height='26' fill='#1b2745'/><text x='636' y='400' font-size='36' font-weight='800' fill='#ffd77a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>today</text><text x='636' y='668' font-size='38' font-weight='800' fill='#22304f' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>be in</text><rect x='520' y='428' width='116' height='206' rx='5' fill='#7a4a22'/><rect x='530' y='438' width='96' height='196' fill='#b9834e'/><circle cx='612' cy='540' r='7' fill='#ffd166'/><rect x='648' y='446' width='128' height='54' rx='8' fill='#22304f'/><text x='712' y='484' font-size='31' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Grade 9</text><path d='M672 634q-4-60 40-66 44 6 40 66Z' fill='#ffd166'/><path d='M675.8 536.2q-7.8 59.4 5.2 80.1h62.0q12.9 -20.7 5.2 -80.1Z' fill='#3a2430'/><circle cx='712.0' cy='544.0' r='31.0' fill='#f3c9a0'/><path d='M680.0 541.4a32.0 32.0 0 0 1 64.0 0q-15.5-15.5-31.0-12.9T680.0 541.4Z' fill='#3a2430'/><circle cx='701.7' cy='549.2' r='3.6' fill='#2a2330'/><circle cx='722.3' cy='549.2' r='3.6' fill='#2a2330'/><path d='M704.2 559.5q7.8 7.8 15.5 0' stroke='#9a4b3c' stroke-width='3.4' fill='none' stroke-linecap='round'/><path d='M744 580q26 8 22 54h-20Z' fill='#e2574c'/></svg></div><div></div></div><div class="card ahG"><details class="tuMo"><summary>👀 Open after you try</summary><div>1 · In 2018, I <b>started</b> school.<br>2 · Two years ago, I <b>went</b> to Da Lat.<br>3 · Last year, I <b>didn’t like</b> English.<br>4 · Today, I <b>am</b> in grade 9.</div></details></div></div>
+  <div class="sub">🗣 Then read all five sentences aloud, mic off: this is Mai’s story.</div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗺 Plan + write · five sentences</summary><div class="kick k-green"><span class="dot"></span>🗺 Plan + write · not graded</div>
+  <h2>My story 🕰</h2>
+  <div class="vi">Chọn những việc LỚN, xếp theo thứ tự thời gian rồi viết liền thành một đoạn. Bài mẫu kể chuyện con mèo; em kể chuyện của em. Không muốn kể chuyện thật thì kể về con vật nuôi hoặc một nhân vật em bịa.</div>
+  <div class="sub">① <b>Timeline: five notes</b> ⏱ 2 min</div>
+  <div class="grid"><div class="card"><div class="sub">born</div><input class="win" placeholder="…"></div> <div class="card"><div class="sub">small</div><input class="win" placeholder="…"></div> <div class="card"><div class="sub">in ___</div><input class="win" placeholder="…"></div> <div class="card"><div class="sub">___ years ago</div><input class="win" placeholder="…"></div> <div class="card"><div class="sub">today</div><input class="win" placeholder="…"></div></div>
+  <div class="sub">② <b>Write a title and five sentences.</b> ⏱ 7 min</div>
+  <div class="note"><div class="big">I was born in ___ in ___. When I was small, I ___. In ___, ___. ___ years ago, ___. Today, I ___.</div><div class="sub"><b>Example:</b> <i><b>Momo’s Story.</b> My cat Momo was born in 2020. When she was small, she slept in a shoe box. In 2022, she ran away and came home three days later. Last year, she had four kittens. Today, she sleeps on my bed.</i></div></div>
+  <div class="sub">☐ a title &nbsp;☐ time words, in order &nbsp;☐ past verbs &nbsp;☐ Today + now</div>
+  <div class="sub goiY">💡 moved to a new house · started school · got a dog · learned to swim · met my best friend · my brother was born · won a game · visited Ha Noi</div>
+  <details class="gmGoi" data-gm="A1RWCH8L2-DT"><summary class="gmNut">📖 More verbs</summary><div class="gt"><div class="gc">become → <b>became</b></div> <div class="gc">begin → <b>began</b></div> <div class="gc">come → <b>came</b></div> <div class="gc">fall → <b>fell</b></div> <div class="gc">feel → <b>felt</b></div> <div class="gc">find → <b>found</b></div> <div class="gc">get → <b>got</b></div> <div class="gc">give → <b>gave</b></div> <div class="gc">hear → <b>heard</b></div> <div class="gc">know → <b>knew</b></div> <div class="gc">leave → <b>left</b></div> <div class="gc">make → <b>made</b></div> <div class="gc">meet → <b>met</b></div> <div class="gc">read → <b>read</b></div> <div class="gc">say → <b>said</b></div> <div class="gc">sleep → <b>slept</b></div> <div class="gc">take → <b>took</b></div> <div class="gc">tell → <b>told</b></div> <div class="gc">think → <b>thought</b></div> <div class="gc">wake up → <b>woke up</b></div> <div class="gc">write → <b>wrote</b></div></div></details></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Read – correct – rewrite</summary><div class="kick k-amber"><span class="dot"></span>✍ Read – correct – rewrite · not graded</div>
+  <h2>Check your story. ✅</h2>
+  <div class="vi">Đọc thầm và soát · nghe bạn đọc, gõ một câu quá khứ về bạn · sửa MỘT chỗ trong bài mình (đúng hết rồi thì thêm một chi tiết) · đọc lại.</div>
+  <div class="spRow"><b>1 ·</b> Read it quietly. Are the events in order?</div>
+  <div class="spRow"><b>2 ·</b> Check: <span>☐ I <b>went</b>, not I goed</span> <span>☐ didn’t <b>like</b>, not didn’t liked</span> <span>☐ we <b>were</b>, not we was</span> <span>☐ Today: <b>am / is / play</b></span></div>
+  <div class="spRow"><b>3 ·</b> Friends read aloud. 👂 Type one sentence about a friend: <i>My friend <b>moved</b> to Vinh three years ago.</i> Then rewrite one sentence in yours.</div>
+  <div class="spRow"><b>4 ·</b> Read it again, aloud, mic off.</div>
+  <div class="card"><details class="tuMo"><summary>🏠 Model for your homework · 7 sentences</summary><div><b>My Life in the Water.</b> I was born in Can Tho in 2012. When I was four, my sister was born. In 2018, I started school, but I was very shy. Two years later, I joined a swimming club. I met my best friend there. Last summer, we won a race together. Today, I am in grade 9, and I still swim every Sunday.</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra, viết bài về nhà. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">✍️ Viết bài về nhà</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
-  <div class="grid btvnViet"><div class="card"><div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div><div class="sub">✍️ Write about <b>3–4 events in your life</b>. Say when they happened. Use the <b>past-tense verbs</b> you learned. Give it a title and finish with one sentence about your life today. At least <b>40 words</b>.</div><div class="vi">Chọn 3–4 mốc trong cuộc sống của em, nói chúng xảy ra khi nào, dùng động từ quá khứ đã học; có tiêu đề, câu cuối nói về em bây giờ. Tối thiểu 40 từ.</div></div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra: 10 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>✍️ Viết bài về nhà</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (3)</summary><div class="btvnNut nv nvTu">📖 Đọc đoạn 3–4 về Freud (slide Read 2)</div><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="grid btvnViet"><div class="card"><div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div><div class="sub">✍️ Make your class story longer: <b>seven sentences</b>, at least <b>55 words</b>. Say <b>when</b> things happened and use <b>past verbs</b>. Give it a title and finish with one sentence about your life today.</div><div class="vi">Viết tiếp bài ở lớp cho dài hơn: bảy câu, ít nhất 55 từ (không tính tiêu đề). Nói rõ việc xảy ra khi nào, dùng động từ quá khứ; có tiêu đề, câu cuối nói về em bây giờ.</div></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 3 · A Terrible Dream</span></div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · type the simple past</div>
-  <h2>Complete the sentences — simple past of the verb in brackets ✏️</h2>
-  <div class="vi">Gõ dạng quá khứ của động từ trong ngoặc vào chỗ trống. 🔑 chấm điểm cả slide.</div>
+  <h2>Type the simple past of the verb in brackets ✏️</h2>
+  <div class="vi">Gõ dạng quá khứ của động từ trong ngoặc vào chỗ trống.</div>
   <div class="grid">
-    <div class="crow" data-qn="6"><span class="qno">15</span> Taka <input class="gap" data-a="went" placeholder="ONE WORD"> <i>(go)</i> to the movies yesterday.</div>
-    <div class="crow" data-qn="7"><span class="qno">16</span> Beth <input class="gap" data-a="listened" placeholder="ONE WORD"> <i>(listen)</i> to music for hours last night.</div>
-    <div class="crow" data-qn="8"><span class="qno">17</span> Wenjing <input class="gap" data-a="gave" placeholder="ONE WORD"> <i>(give)</i> her parents a nice gift.</div>
-    <div class="crow" data-qn="9"><span class="qno">18</span> Our teacher <input class="gap" data-a="told" placeholder="ONE WORD"> <i>(tell)</i> us to study hard for the final exam.</div>
-    <div class="crow" data-qn="10"><span class="qno">19</span> I looked for my keys in my room, but I <input class="gap" data-a="did not find|didn’t find|didnt find" placeholder="1–3 WORDS"> <i>(not find)</i> them.</div>
-    <div class="crow" data-qn="11"><span class="qno">20</span> The author <input class="gap" data-a="wrote" placeholder="ONE WORD"> <i>(write)</i> his first book in 1993.</div>
-    <div class="crow" data-qn="12"><span class="qno">21</span> Nancy <input class="gap" data-a="did not like|didn’t like|didnt like" placeholder="1–3 WORDS"> <i>(not like)</i> her new shoes, so she returned them for a refund.</div>
-    <div class="crow" data-qn="13"><span class="qno">22</span> My sister <input class="gap" data-a="taught" placeholder="ONE WORD"> <i>(teach)</i> me how to ride a bike.</div>
+    <div class="crow" data-qn="6"><span class="qno">13</span> Taka <input class="gap" data-a="went" placeholder="ONE WORD"> <i>(go)</i> to the movies yesterday.</div>
+    <div class="crow" data-qn="7"><span class="qno">14</span> Beth <input class="gap" data-a="listened" placeholder="ONE WORD"> <i>(listen)</i> to music for hours last night.</div>
+    <div class="crow" data-qn="8"><span class="qno">15</span> Wenjing <input class="gap" data-a="gave" placeholder="ONE WORD"> <i>(give)</i> her parents a nice gift.</div>
+    <div class="crow" data-qn="9"><span class="qno">16</span> Our teacher <input class="gap" data-a="told" placeholder="ONE WORD"> <i>(tell)</i> us to study hard for the final exam.</div>
+    <div class="crow" data-qn="10"><span class="qno">17</span> I looked for my keys in my room, but I <input class="gap" data-a="did not find|didn’t find|didnt find" placeholder="1–3 WORDS"> <i>(not find)</i> them.</div>
+    <div class="crow" data-qn="11"><span class="qno">18</span> The author <input class="gap" data-a="wrote" placeholder="ONE WORD"> <i>(write)</i> his first book in 1993.</div>
   </div>
-  <div class="sub">✏️ Type on your own, then the teacher checks the whole slide with 🔑.<div class="vi">✏️ Em tự gõ, rồi thầy bấm 🔑 chấm cả slide.</div></div></div>
+  <div class="sub">💡 Not sure? Open <b>📖 More verbs</b> on the grammar slide.</div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="20" data-p="4">
-<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · Game 2 · Choose the form · câu 23–30</div>
+<section class="phan" data-si="19" data-p="5">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ⭐ Extra · -er and -ing · câu 19–22</div>
 
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>⭐ Extra · circle the correct form</div>
-  <h2>Past… or not past? 🤔</h2>
-  <div class="vi">Bấm chọn dạng đúng của động từ. ⚠ Không phải câu nào cũng ở quá khứ!</div>
+<div class="cham"><div class="kick k-lav"><span class="dot"></span>⭐ Extra · Building vocabulary</div>
+  <h2>verb + <i>-er</i> / <i>-ing</i> = a new word 🔤</h2>
+  <div class="vi">Thêm -er: người hoặc đồ vật làm việc ấy. Thêm -ing: tên của việc hay của ý. Đọc cả câu xem chỗ trống cần người, đồ vật hay việc.</div>
+  <div class="sub">write → writ<b>er</b> (a person) &nbsp;·&nbsp; fry → fry<b>er</b> (a thing) &nbsp;·&nbsp; feel → feel<b>ing</b> (an idea)</div>
   <div class="grid">
-    <div class="crow" data-qn="14"><span class="qno">23</span> I <span class="qopt inline" data-q="b1">see</span><span class="qopt inline" data-q="b1" data-ok="">saw</span> a movie about dreams last weekend.</div>
-    <div class="crow" data-qn="15"><span class="qno">24</span> Kim <span class="qopt inline" data-q="b2">exercises</span><span class="qopt inline" data-q="b2" data-ok="">exercised</span> at the gym last night.</div>
-    <div class="crow" data-qn="16"><span class="qno">25</span> Mike loves his grandmother. He <span class="qopt inline" data-q="b3" data-ok="">visits</span><span class="qopt inline" data-q="b3">visited</span> her every weekend.</div>
-    <div class="crow" data-qn="17"><span class="qno">26</span> Amy and Sara <span class="qopt inline" data-q="b4">don’t</span><span class="qopt inline" data-q="b4" data-ok="">didn’t</span> come to the party yesterday.</div>
-    <div class="crow" data-qn="18"><span class="qno">27</span> We <span class="qopt inline" data-q="b5">move</span><span class="qopt inline" data-q="b5" data-ok="">moved</span> to London three years ago.</div>
-    <div class="crow" data-qn="19"><span class="qno">28</span> I <span class="qopt inline" data-q="b6" data-ok="">feel</span><span class="qopt inline" data-q="b6">felt</span> really tired, so I’ll take a nap.</div>
-    <div class="crow" data-qn="20"><span class="qno">29</span> Taiki didn’t <span class="qopt inline" data-q="b7" data-ok="">play</span><span class="qopt inline" data-q="b7">played</span> soccer when he was a child.</div>
-    <div class="crow" data-qn="21"><span class="qno">30</span> Alejandro <span class="qopt inline" data-q="b8">starts</span><span class="qopt inline" data-q="b8" data-ok="">started</span> studying English in 2017.</div>
-  </div>
-  <div class="sub">💡 Look at the time words. Is every sentence about the past?<div class="vi">💡 Nhìn từ chỉ thời gian — có phải câu nào cũng nói về quá khứ?</div></div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="21" data-p="5">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · 🔤 Suffixes · -er / -ing · câu 31–36</div>
-
-<div class="cham"><div class="kick k-lav"><span class="dot"></span>⭐ Extra · Building vocabulary · basic suffixes</div>
-  <h2>verb + <i>-er</i> / <i>-ing</i> = new word</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="sub"><b>-er / -r</b> = a person or device that does the action<br>read → <b>reader</b> · write → <b>writer</b> · teach → <b>teacher</b> · fry → <b>fryer</b></div>
-    </div>
-    <div class="card">
-      <div class="sub"><b>-ing</b> = a thing or idea<br>mean → <b>meaning</b> · end → <b>ending</b> · feel → <b>feeling</b></div>
-    </div>
-  </div>
-  <div class="sub">💡 consonant + vowel + consonant → double the last letter: swi<b>m</b> → swi<b>mm</b>er</div>
-  <div class="grid">
-    <div class="crow" data-qn="31"><span class="qno">31</span> The <span class="qopt inline" data-q="s1">print</span><span class="qopt inline" data-q="s1" data-ok="">printer</span> is broken again! Can somebody fix it?</div>
-    <div class="crow" data-qn="32"><span class="qno">32</span> I don’t understand the <span class="qopt inline" data-q="s2">mean</span><span class="qopt inline" data-q="s2" data-ok="">meaning</span> of this word.</div>
-    <div class="crow" data-qn="33"><span class="qno">33</span> The <span class="qopt inline" data-q="s3">climb</span><span class="qopt inline" data-q="s3" data-ok="">climber</span> fell and hurt his leg.</div>
-    <div class="crow" data-qn="34"><span class="qno">34</span> There is an introductory English course for <span class="qopt inline" data-q="s4">begins</span><span class="qopt inline" data-q="s4" data-ok="">beginners</span> at my school.</div>
-    <div class="crow" data-qn="35"><span class="qno">35</span> Kay and Drew often <span class="qopt inline" data-q="s5" data-ok="">run</span><span class="qopt inline" data-q="s5">runner</span> together in the morning.</div>
-    <div class="crow" data-qn="36"><span class="qno">36</span> I’m late. Can you <span class="qopt inline" data-q="s6" data-ok="">drive</span><span class="qopt inline" data-q="s6">driver</span> me to school today?</div>
+    <div class="crow" data-qn="31"><span class="qno">19</span> The <span class="qopt inline" data-q="s1">print</span><span class="qopt inline" data-q="s1" data-ok="">printer</span><span class="qopt inline" data-q="s1">printing</span> is broken again! Can somebody fix it?</div>
+    <div class="crow" data-qn="32"><span class="qno">20</span> I don’t understand the <span class="qopt inline" data-q="s2">mean</span><span class="qopt inline" data-q="s2">meaner</span><span class="qopt inline" data-q="s2" data-ok="">meaning</span> of this word.</div>
+    <div class="crow" data-qn="33"><span class="qno">21</span> The <span class="qopt inline" data-q="s3" data-ok="">climber</span><span class="qopt inline" data-q="s3">climb</span><span class="qopt inline" data-q="s3">climbing</span> fell and hurt his leg.</div>
+    <div class="crow" data-qn="34"><span class="qno">22</span> There is an easy English course for <span class="qopt inline" data-q="s4">begins</span><span class="qopt inline" data-q="s4" data-ok="">beginners</span><span class="qopt inline" data-q="s4">beginning</span> at my school.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -460,7 +415,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC8L2', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"b1": {"buoc": ["<b>last weekend</b> là quá khứ, và <b>see</b> đổi thành <b>saw</b>."], "vi_sao_sai": "<b>seen</b> phải có <b>have</b> hoặc <b>has</b> đi trước, không đứng một mình sau <b>I</b>."}, "b5": {"buoc": ["<b>three years ago</b> là quá khứ nên thêm <b>-d</b>: <b>moved</b>."], "vi_sao_sai": "<b>move</b> là hiện tại, không đi với <b>three years ago</b>."}, "b7": {"buoc": ["Sau <b>didn’t</b> là động từ để nguyên: <b>didn’t play</b>."], "vi_sao_sai": "<b>didn’t</b> đã mang nghĩa quá khứ, thêm <b>-ed</b> nữa là thừa."}, "np71": {"buoc": ["<b>My grandparents</b> là hai người, việc sinh ra đã xong từ năm 1955, nên dùng <b>were</b>."], "vi_sao_sai": "<b>was</b> đi với một người: <b>he was</b>, <b>she was</b>."}, "np72": {"buoc": ["<b>every weekend</b>: việc làm đều mỗi cuối tuần. Chủ ngữ là he nên thêm -s → <b>visits</b>."], "vi_sao_sai": "<b>visited</b> là việc đã xong, mà Mike vẫn thăm bà mỗi cuối tuần."}, "rd66": {"buoc": ["<b>eight different languages</b> (tám thứ tiếng) chính là <b>many languages</b>."], "vi_sao_sai": "Chữa bệnh là việc sau này, khi Freud đã thành bác sĩ ở tuổi 25."}, "tf67": {"buoc": ["Freud vào đại học năm 17 tuổi, tới 25 tuổi mới là bác sĩ, nên câu này sai."], "vi_sao_sai": "Câu này đảo thứ tự: đại học trước, bác sĩ sau."}, "tf73": {"buoc": ["<b>his work lives on</b> nghĩa là công trình của ông vẫn còn được nhắc tới hôm nay."], "vi_sao_sai": "Freud mất năm 1939, nhưng <b>but</b> cho biết công trình của ông thì còn."}, "fr69": {"buoc": ["Đoạn đầu và đoạn cuối đều nói Freud là người rất quan trọng trong ngành tâm lý học."], "vi_sao_sai": "Năm sinh chỉ là một chi tiết ở đoạn 2."}, "s1": {"buoc": ["Thứ bị hỏng cần sửa là cái máy: <b>printer</b> (máy in), có đuôi <b>-er</b>."], "vi_sao_sai": "<b>printing</b> là việc in, không phải cái máy để sửa."}, "s2": {"buoc": ["Sau <b>the</b> cần một danh từ: <b>the meaning of this word</b> (nghĩa của từ này)."], "vi_sao_sai": "<b>mean</b> là động từ (có nghĩa là), không đứng sau <b>the</b> ở câu này."}, "s3": {"buoc": ["Người ngã đau chân là <b>climber</b> (người leo núi), đuôi <b>-er</b> chỉ người."], "vi_sao_sai": "<b>climbing</b> là việc leo núi, không có chân để đau."}, "s4": {"buoc": ["Lớp tiếng Anh dễ là dành cho <b>beginners</b> (người mới học), đuôi <b>-er</b> chỉ người."], "vi_sao_sai": "<b>beginning</b> là phần đầu, không phải người đi học."}, "#9.7": {"buoc": ["Bài viết <b>At 17, he began university</b>: 17 tuổi vào đại học."], "vi_sao_sai": "25 là tuổi Freud trở thành bác sĩ."}, "#9.9": {"buoc": ["Đoạn 2 viết Freud tập trung vào <b>the human brain</b> (não người)."], "vi_sao_sai": "<b>mind</b> cũng có trong bài, nhưng ở đoạn 3 và không đi với <b>human</b>."}, "#10.10": {"buoc": ["<b>died in 1939</b> là năm Freud mất."], "vi_sao_sai": "1856 là năm Freud sinh ra."}, "#18.13": {"buoc": ["<b>yesterday</b> là quá khứ, và <b>go</b> có dạng riêng là <b>went</b>."], "vi_sao_sai": "<b>go</b> không thêm <b>-ed</b>, nên không có từ <b>goed</b>."}, "#18.14": {"buoc": ["<b>last night</b> là quá khứ, nên <b>listen</b> thêm <b>-ed</b> thành <b>listened</b>."], "vi_sao_sai": "<b>listen</b> để nguyên là hiện tại, không đi với <b>last night</b>."}, "#18.15": {"buoc": ["Đề bảo viết ở quá khứ, và <b>give</b> có dạng riêng là <b>gave</b>."], "vi_sao_sai": "<b>give</b> không thêm <b>-d</b>, nên không có từ <b>gived</b>."}, "#18.16": {"buoc": ["Đề bảo viết ở quá khứ, và <b>tell</b> có dạng riêng là <b>told</b>."], "vi_sao_sai": "<b>tell</b> không thêm <b>-ed</b>, nên không có từ <b>telled</b>."}, "#18.17": {"buoc": ["Phủ định ở quá khứ là <b>did not</b> (viết gọn <b>didn’t</b>) + động từ để nguyên: <b>did not find</b>."], "vi_sao_sai": "Sau <b>didn’t</b> không dùng <b>found</b>, vì <b>didn’t</b> đã là quá khứ rồi."}, "#18.18": {"buoc": ["<b>in 1993</b> là quá khứ, và <b>write</b> có dạng riêng là <b>wrote</b>."], "vi_sao_sai": "<b>write</b> không thêm <b>-d</b>, nên không có từ <b>writed</b>."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -613,9 +568,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -624,6 +579,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -646,17 +602,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-FINAL · Final Review 🏁 · làm bài</title>
+<title>A1 LS Final · Final Review 🏁 · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,33 +217,35 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1LSFIN">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-FINAL · Final Review 🏁</h1>
+<h1>A1 LS Final · Final Review 🏁</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
 <section class="phan" data-si="4" data-p="1">
-<div class="phead"><span class="pso">Phần 1/9</span> · 🎧 Part 1A · two clothes sites · câu 1–4</div>
+<div class="phead"><span class="pso">Phần 1/9</span> · 🎧 Part 1A · Elliot &amp; Samantha · câu 1–4</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · comparing two shopping sites</div>
+      <div class="rhead">Audio · a conversation</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_MEL_aud_Assess_20.mp3"></audio>
         <div><div>Play the conversation</div><div class="lbl">Final B · Part 1A · listen twice</div></div>
       </div>
       <div>
       </div>
-      <div class="sub">🎯 <b>Test format</b> · Final B · Part 1A<div class="vi">Bốn câu trắc nghiệm, ba lựa chọn — đúng dạng đề thi.</div></div>
+      <div class="sub">💡 Two friends talk. First, just listen. Then listen again and choose.<div class="vi">Bốn câu trắc nghiệm, ba lựa chọn — đúng dạng đề thi.</div></div>
     </div>
     <div class="rws-right">
       <div class="rhead">Questions 1–4</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 1–4 · choose the best answer</div>
-          <div class="qvi-vi">👉 Nghe hai lần rồi mới chọn. Bấm số ở dưới để nhảy tới câu.</div>
+          <div class="qhead">Questions 1–4 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghe hai lần rồi mới chọn.</div>
             <div class="qitem" data-qn="1" data-loi="3,5" id="rq1"><div class="qt"><span class="qno">1</span>What are Elliot and Samantha doing?</div>
               <div class="qopt" data-q="f1" data-ok="">A · They are comparing and contrasting two e-commerce sites.</div><div class="qopt" data-q="f1">B · They are discussing what types of clothes to buy.</div><div class="qopt" data-q="f1">C · They are talking about when new clothes will arrive.</div>
             </div>
@@ -263,25 +266,26 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="5" data-p="2">
-<div class="phead"><span class="pso">Phần 2/9</span> · 🎧 Part 1B · saving money · câu 5–8</div>
+<div class="phead"><span class="pso">Phần 2/9</span> · 🎧 Part 1B · a podcast · câu 5–8</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Roberts’s plan for saving</div>
+      <div class="rhead">Audio · Colin Roberts on the show</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_MEL_aud_Assess_21.mp3"></audio>
         <div><div>Play the podcast</div><div class="lbl">Final B · Part 1B · listen twice</div></div>
       </div>
       <div>
       </div>
-      <div class="sub">🎯 <b>Test format</b> · Final B · Part 1B<div class="vi">Hai câu hỏi THỨ TỰ các bước — nghe kỹ First · Next · Finally.</div></div>
+      <div class="sub">💡 This is a podcast. Listen for <b>first</b>, <b>next</b> and <b>finally</b>. Then listen again and choose.<div class="vi">Hai câu hỏi THỨ TỰ các bước — nghe kỹ First · Next · Finally.</div></div>
     </div>
     <div class="rws-right">
       <div class="rhead">Questions 5–8</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 5–8 · choose the best answer</div>
-          <div class="qvi-vi">👉 Nghe hai lần rồi mới chọn. Bấm số ở dưới để nhảy tới câu.</div>
+          <div class="qhead">Questions 5–8 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghe hai lần rồi mới chọn.</div>
             <div class="qitem" data-qn="5" data-loi="23,26" id="rq5"><div class="qt"><span class="qno">5</span>The main idea of the discussion is how to _____.</div>
               <div class="qopt" data-q="f5" data-ok="">A · save money every month</div><div class="qopt" data-q="f5">B · plan for buying a car</div><div class="qopt" data-q="f5">C · make lists for spending money</div>
             </div>
@@ -302,25 +306,26 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="6" data-p="3">
-<div class="phead"><span class="pso">Phần 3/9</span> · 🎧 Part 1C · time and culture · câu 9–12</div>
+<div class="phead"><span class="pso">Phần 3/9</span> · 🎧 Part 1C · Jae Hyun &amp; Kristen · câu 9–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · “time is money” in two cultures</div>
+      <div class="rhead">Audio · two friends talk</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_MEL_aud_Assess_22.mp3"></audio>
         <div><div>Play the conversation</div><div class="lbl">Final B · Part 1C · listen twice</div></div>
       </div>
       <div>
       </div>
-      <div class="sub">🎯 <b>Test format</b> · Final B · Part 1C<div class="vi">Câu 10 hỏi Kristen GIẢI THÍCH LẠI điều gì — đó là kỹ năng clarify.</div></div>
+      <div class="sub">💡 Two friends talk. First, just listen. Then listen again and choose.<div class="vi">Câu 10 hỏi Kristen GIẢI THÍCH LẠI điều gì — đó là kỹ năng clarify.</div></div>
     </div>
     <div class="rws-right">
       <div class="rhead">Questions 9–12</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 9–12 · choose the best answer</div>
-          <div class="qvi-vi">👉 Nghe hai lần rồi mới chọn. Bấm số ở dưới để nhảy tới câu.</div>
+          <div class="qhead">Questions 9–12 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghe hai lần rồi mới chọn.</div>
             <div class="qitem" data-qn="9" data-loi="51,75" id="rq9"><div class="qt"><span class="qno">9</span>Jae Hyun and Kristen discuss _____.</div>
               <div class="qopt" data-q="f9">A · cultural differences and parties they like</div><div class="qopt" data-q="f9">B · parties they like and the meaning of an expression</div><div class="qopt" data-q="f9" data-ok="">C · the meaning of an expression and cultural differences</div>
             </div>
@@ -343,20 +348,20 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="7" data-p="4">
 <div class="phead"><span class="pso">Phần 4/9</span> · Ⓖ Part 2A · because &amp; should · câu 13–16</div>
 
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>Ⓖ Part 2 · grammar</div>
-    <h2>because · should · imperative 🧩</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>🧩 Part 2 · grammar</div>
+    <h2>Reasons and advice 🧩</h2>
+    <div class="sub">Choose the best answer.</div>
     <div class="grid">
       <div class="qitem" data-qn="13"><div class="qt"><span class="qno">13</span>Gareth started exercising _____ he wants to be healthier.</div>
         <div class="qopt" data-q="g13" data-ok="">A · because</div><div class="qopt" data-q="g13">B · because of</div><div class="qopt" data-q="g13">C · that’s why</div>
       </div>
-      <div class="qitem" data-qn="14"><div class="qt"><span class="qno">14</span><b>A:</b> I’m feeling a little sick. &nbsp;<b>B:</b> You should _____ to the doctor.</div>
+      <div class="qitem" data-qn="14"><div class="qt"><span class="qno">14</span><b>A:</b> I’m feeling a little sick. <br><b>B:</b> You should _____ to the doctor.</div>
         <div class="qopt" data-q="g14" data-ok="">A · go</div><div class="qopt" data-q="g14">B · going</div><div class="qopt" data-q="g14">C · to go</div>
       </div>
-      <div class="qitem" data-qn="15"><div class="qt"><span class="qno">15</span><b>A:</b> Please _____ that computer. It’s not for sale. &nbsp;<b>B:</b> I’m sorry.</div>
+      <div class="qitem" data-qn="15"><div class="qt"><span class="qno">15</span><b>A:</b> Please _____ that computer. It’s not for sale. <br><b>B:</b> I’m sorry.</div>
         <div class="qopt" data-q="g15">A · no touch</div><div class="qopt" data-q="g15">B · not touching</div><div class="qopt" data-q="g15" data-ok="">C · don’t touch</div>
       </div>
-      <div class="qitem" data-qn="16"><div class="qt"><span class="qno">16</span><b>A:</b> Why are you so tired? &nbsp;<b>B:</b> _____ I didn’t sleep well last night.</div>
+      <div class="qitem" data-qn="16"><div class="qt"><span class="qno">16</span><b>A:</b> Why are you so tired? <br><b>B:</b> _____ I didn’t sleep well last night.</div>
         <div class="qopt" data-q="g16" data-ok="">A · Because</div><div class="qopt" data-q="g16">B · Because of</div><div class="qopt" data-q="g16">C · That’s why</div>
       </div>
     </div></div>
@@ -366,20 +371,20 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="8" data-p="5">
 <div class="phead"><span class="pso">Phần 5/9</span> · Ⓖ Part 2 · comparatives · câu 17–20</div>
 
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>Ⓖ Part 2 · grammar</div>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>🧩 Part 2 · grammar</div>
     <h2>Comparatives &amp; questions 🧩</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
+    <div class="sub">Choose the best answer.</div>
     <div class="grid">
       <div class="qitem" data-qn="17"><div class="qt"><span class="qno">17</span>I like this website. It’s _____ than other e-commerce sites.</div>
         <div class="qopt" data-q="g17">A · worse</div><div class="qopt" data-q="g17" data-ok="">B · better</div><div class="qopt" data-q="g17">C · more good</div>
       </div>
-      <div class="qitem" data-qn="18"><div class="qt"><span class="qno">18</span><b>A:</b> I want to save money. _____ do? &nbsp;<b>B:</b> Stop buying so many things online!</div>
+      <div class="qitem" data-qn="18"><div class="qt"><span class="qno">18</span><b>A:</b> I want to save money. _____ do? <br><b>B:</b> Stop buying so many things online!</div>
         <div class="qopt" data-q="g18">A · Should I</div><div class="qopt" data-q="g18">B · What I should</div><div class="qopt" data-q="g18" data-ok="">C · What should I</div>
       </div>
-      <div class="qitem" data-qn="19"><div class="qt"><span class="qno">19</span><b>A:</b> Are the black shirt and the white shirt the same price? &nbsp;<b>B:</b> No. The white shirt is _____ than the black shirt. It’s $60 and the black shirt is $50.</div>
+      <div class="qitem" data-qn="19"><div class="qt"><span class="qno">19</span><b>A:</b> Are the black shirt and the white shirt the same price? <br><b>B:</b> No. The white shirt is _____ than the black shirt. It’s $60 and the black shirt is $50.</div>
         <div class="qopt" data-q="g19">A · cheaper</div><div class="qopt" data-q="g19">B · expensive</div><div class="qopt" data-q="g19" data-ok="">C · more expensive</div>
       </div>
-      <div class="qitem" data-qn="20"><div class="qt"><span class="qno">20</span><b>A:</b> How do I buy things with this app? &nbsp;<b>B:</b> First, _____ an account using your email address.</div>
+      <div class="qitem" data-qn="20"><div class="qt"><span class="qno">20</span><b>A:</b> How do I buy things with this app? <br><b>B:</b> First, _____ an account using your email address.</div>
         <div class="qopt" data-q="g20" data-ok="">A · create</div><div class="qopt" data-q="g20">B · creating</div><div class="qopt" data-q="g20">C · to create</div>
       </div>
     </div></div>
@@ -389,32 +394,53 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="9" data-p="6">
 <div class="phead"><span class="pso">Phần 6/9</span> · Ⓖ Part 2B · which answer fits? · câu 21–24</div>
 
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>Ⓖ Part 2 · grammar</div>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>🧩 Part 2 · grammar</div>
     <h2>Which answer makes sense? 🧩</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
+    <div class="sub">Choose the best answer.</div>
     <div class="grid">
-      <div class="qitem" data-qn="21"><div class="qt"><span class="qno">21</span><b>A:</b> Why were you late for class? &nbsp;<b>B:</b> I was late because _____.</div>
+      <div class="qitem" data-qn="21"><div class="qt"><span class="qno">21</span><b>A:</b> Why were you late for class? <br><b>B:</b> I was late because _____.</div>
         <div class="qopt" data-q="g21">A · the traffic</div><div class="qopt" data-q="g21" data-ok="">B · I missed the bus</div><div class="qopt" data-q="g21">C · I came to school early</div>
       </div>
-      <div class="qitem" data-qn="22"><div class="qt"><span class="qno">22</span><b>A:</b> I like English, but I don’t like math. &nbsp;<b>B:</b> I agree. English is _____ than math for me, too.</div>
+      <div class="qitem" data-qn="22"><div class="qt"><span class="qno">22</span><b>A:</b> I like English, but I don’t like math. <br><b>B:</b> I agree. English is _____ than math for me, too.</div>
         <div class="qopt" data-q="g22">A · interesting</div><div class="qopt" data-q="g22">B · more boring</div><div class="qopt" data-q="g22" data-ok="">C · more interesting</div>
       </div>
-      <div class="qitem" data-qn="23"><div class="qt"><span class="qno">23</span><b>A:</b> I want to get better grades. &nbsp;<b>B:</b> Ok. Then you should _____.</div>
+      <div class="qitem" data-qn="23"><div class="qt"><span class="qno">23</span><b>A:</b> I want to get better grades. <br><b>B:</b> Ok. Then you should _____.</div>
         <div class="qopt" data-q="g23">A · come to class late</div><div class="qopt" data-q="g23" data-ok="">B · study more at the library</div><div class="qopt" data-q="g23">C · watch a movie with me</div>
       </div>
-      <div class="qitem" data-qn="24"><div class="qt"><span class="qno">24</span><b>A:</b> Why did the company fail? &nbsp;<b>B:</b> Because it _____.</div>
+      <div class="qitem" data-qn="24"><div class="qt"><span class="qno">24</span><b>A:</b> Why did the company fail? <br><b>B:</b> Because it _____.</div>
         <div class="qopt" data-q="g24">A · saved a lot of money</div><div class="qopt" data-q="g24" data-ok="">B · didn’t sell many products</div><div class="qopt" data-q="g24">C · had good employees</div>
       </div>
     </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="14" data-p="7" id="extra">
+<section class="phan" data-si="16" data-p="7" id="extra">
 <div class="phead"><span class="pso">Phần 7/9 · EXTRA</span> · ✍ Part 3A · business words · câu 25–28</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Final Review</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speak 1/2 · prepare</summary><div class="kick k-amber"><span class="dot"></span>🗣 Part 4 · not graded</div>
+  <h2>Choose one topic. Give your reasons. 💰</h2>
+  <div class="spStep"><span class="st on"><b>1</b> <i>prepare · 2 min</i></span> <span class="ar">→</span> <span class="st"><b>2</b> <i>speak</i></span></div><div class="spStepTen">prepare · 2 min</div>
+  <div class="sub onLenh"><b>Write key words: your idea, two reasons, one comparison.</b></div>
+  <div class="vi">Chọn MỘT đề. Ghi từ khoá: ý của em, hai lý do, một câu so sánh. Đừng viết cả câu.</div>
+  <div class="onGrid" onclick="var c=event.target.closest('.onC');if(!c)return;var g=this,on=c.classList.contains('onOn');[].forEach.call(g.children,function(x){x.classList.remove('onOn')});if(!on)c.classList.add('onOn');g.classList.toggle('onChon',!on);">
+    <div class="card onC" data-on="1"><div class="onI">💰</div><div class="onT">Topic A</div><div class="onY">What do you spend your money on? Why?</div><div class="onW">food · clothes · games · more expensive than</div></div>
+    <div class="card onC" data-on="2"><div class="onI">🛒</div><div class="onT">Topic B</div><div class="onY">Stores are better than online shopping. Do you agree?</div><div class="onW">cheaper · faster · easier · see the products</div></div>
+  </div>
+  <div class="card onKhung"><b>I spend my money on</b> … <b>because</b> … / <b>I agree. I don’t agree.</b> Stores are …<b>er than</b> … <b>because</b> …</div>
+  <details class="onMau"><summary>👀 Example · another idea</summary><div><b>Is a bike better than a bus?</b> I agree. A bike is cheaper than a bus because I don’t need a ticket. Also, I ride with my friends, and it’s fun. That’s why I go to school by bike.</div></details></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speak 2/2 · speak</summary><div class="kick k-amber"><span class="dot"></span>🗣 Part 4 · not graded</div>
+  <h2>Your turn: 30 seconds 🎤</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st on"><b>2</b> <i>speak</i></span></div><div class="spStepTen">speak</div>
+  <div class="onGhi"><b>📝 Your notes</b><div class="onGhiChu">…</div></div>
+  <div class="onHai"><div>
+  <div class="spRow"><b class="spNum">1</b><div><b>Mic off. Look at your notes and say it once.</b><div class="vi">Tắt mic, nhìn ghi chú nói thử một lượt. Ở nhà: nói hai lượt, lượt hai không nhìn.</div></div></div>
+  <div class="spRow"><b class="spNum">2</b><div><b>When I call your name, turn on your mic and speak.</b><div class="vi">Thầy gọi tên thì bật mic: ý của em, hai lý do, một câu so sánh.</div></div></div>
+  <div class="spRow"><b class="spNum">3</b><div><b>Listen to one correction. Say that part again.</b><div class="vi">Nghe thầy sửa một chỗ, nói lại đúng chỗ ấy.</div></div></div>
+  <div class="spRow"><b class="spNum onTai">👂</b><div><b>Listening? In the chat, type one reason you hear.</b><div class="vi">Em đang nghe: gõ vào chat một lý do của bạn.</div></div></div>
+  </div><div class="card onSoat"><b>✅ Check your talk</b><br><span>☐ my idea first</span> · <span>☐ two reasons: <u>because …</u></span> · <span>☐ one comparison: <u>… than …</u></span>
+  <details class="onMau"><summary>💡 Need help?</summary><div>I spend my money on … because … Also, … / I agree. I don’t agree. Stores are … than … because … That’s why …</div></details>
+  <details class="onMau"><summary>⭐ Challenge</summary><div>Give advice to a friend who spends too much: <b>You should</b> … <b>You shouldn’t</b> …</div></details></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Final Review</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Làm lại các câu sai, hoàn thành Extra. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra (3 slide cuối): Part 3 Từ vựng, 12 câu</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra (3 slide cuối): Part 3 Từ vựng, 12 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div></div>
   <div class="grid">
     <div class="card"><div class="big">💪 Bài tập tự chọn · không bắt buộc</div>
       <div class="sub">🎯 Viết 3 lời khuyên giúp một bạn tiêu ít tiền hơn, dùng should / shouldn’t và because.</div></div>
@@ -422,7 +448,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">👋 Next: <span class="glow">Buổi 68 · Final Review · Reading &amp; Writing (Chapters 5–8)</span></div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Part 3 · vocabulary</div>
     <h2>🏠 Extra · Choose the best word 🛒</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
+    <div class="sub">Choose the best answer.</div>
     <div class="grid">
       <div class="qitem" data-qn="25"><span class="qno">25</span>This store has the best service. Because of the good service, <span class="qopt inline" data-q="v25">owners</span><span class="qopt inline" data-q="v25">products</span><span class="qopt inline" data-q="v25" data-ok="">customers</span> always come back.</div>
       <div class="qitem" data-qn="26"><span class="qno">26</span>My brother’s small business is <span class="qopt inline" data-q="v26" data-ok="">failing</span><span class="qopt inline" data-q="v26">growing</span><span class="qopt inline" data-q="v26">competing</span>. It makes less money because people shop online now.</div>
@@ -432,32 +458,32 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="15" data-p="8">
+<section class="phan" data-si="17" data-p="8">
 <div class="phead"><span class="pso">Phần 8/9 · EXTRA</span> · ✍ Part 3 · jobs &amp; time · câu 29–32</div>
 
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Part 3 · vocabulary</div>
     <h2>🏠 Extra · Two more · and telling the time ⏰</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
+    <div class="sub">Choose the best answer.</div>
     <div class="grid">
       <div class="qitem" data-qn="29"><span class="qno">29</span>When searching for a job, you need to send your <span class="qopt inline" data-q="v29">list</span><span class="qopt inline" data-q="v29" data-ok="">résumé</span><span class="qopt inline" data-q="v29">communication</span> and cover letter before you can get an interview.</div>
-      <div class="qitem" data-qn="30"><span class="qno">30</span>Alison is sick, so she is not <span class="qopt inline" data-q="v30">like</span><span class="qopt inline" data-q="v30">ready</span><span class="qopt inline" data-q="v30" data-ok="">able</span> to come to the meeting today.</div>
-      <div class="qitem" data-qn="31"><span class="qno">31</span><b>A:</b> What time is it? &nbsp;<b>B:</b> It’s half <span class="qopt inline" data-q="v31">to</span><span class="qopt inline" data-q="v31" data-ok="">past</span><span class="qopt inline" data-q="v31">after</span> eleven.</div>
-      <div class="qitem" data-qn="32"><span class="qno">32</span><b>A:</b> Is it 9:15? &nbsp;<b>B:</b> Yes, it’s a <span class="qopt inline" data-q="v32">quarter to</span><span class="qopt inline" data-q="v32">fifteen past</span><span class="qopt inline" data-q="v32" data-ok="">quarter after</span> nine.</div>
+      <div class="qitem" data-qn="30"><span class="qno">30</span>Alison is sick, so she is not <span class="qopt inline" data-q="v30">like</span><span class="qopt inline" data-q="v30">easy</span><span class="qopt inline" data-q="v30" data-ok="">able</span> to come to the meeting today.</div>
+      <div class="qitem" data-qn="31"><span class="qno">31</span><b>A:</b> What time is it? <br><b>B:</b> It’s half <span class="qopt inline" data-q="v31">to</span><span class="qopt inline" data-q="v31" data-ok="">past</span><span class="qopt inline" data-q="v31">after</span> eleven.</div>
+      <div class="qitem" data-qn="32"><span class="qno">32</span><b>A:</b> Is it 9:15? <br><b>B:</b> Yes, it’s a <span class="qopt inline" data-q="v32">quarter to</span><span class="qopt inline" data-q="v32">fifteen past</span><span class="qopt inline" data-q="v32" data-ok="">quarter after</span> nine.</div>
     </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="16" data-p="9">
+<section class="phan" data-si="18" data-p="9">
 <div class="phead"><span class="pso">Phần 9/9 · EXTRA</span> · ✍ Part 3B · last four · câu 33–36</div>
 
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Part 3 · vocabulary</div>
     <h2>🏠 Extra · The last four words ⏰</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
+    <div class="sub">Choose the best answer.</div>
     <div class="grid">
-      <div class="qitem" data-qn="33"><span class="qno">33</span><b>A:</b> Do you like to sleep late on weekends? &nbsp;<b>B:</b> No. I <span class="qopt inline" data-q="v33" data-ok="">prefer</span><span class="qopt inline" data-q="v33">prepare</span><span class="qopt inline" data-q="v33">become</span> to get up early every day.</div>
-      <div class="qitem" data-qn="34"><span class="qno">34</span><b>A:</b> What time does the game start? &nbsp;<b>B:</b> The <span class="qopt inline" data-q="v34">course</span><span class="qopt inline" data-q="v34">situation</span><span class="qopt inline" data-q="v34" data-ok="">schedule</span> says that the game starts at noon.</div>
-      <div class="qitem" data-qn="35"><span class="qno">35</span><b>A:</b> What’s wrong? &nbsp;<b>B:</b> I’m very <span class="qopt inline" data-q="v35">confuse</span><span class="qopt inline" data-q="v35" data-ok="">confused</span><span class="qopt inline" data-q="v35">confusing</span>. This job application is difficult to understand.</div>
-      <div class="qitem" data-qn="36"><span class="qno">36</span><b>A:</b> Why did you start exercising every day? &nbsp;<b>B:</b> Well, my <span class="qopt inline" data-q="v36" data-ok="">goal</span><span class="qopt inline" data-q="v36">habit</span><span class="qopt inline" data-q="v36">success</span> is to become a healthier person. Exercising helps!</div>
+      <div class="qitem" data-qn="33"><span class="qno">33</span><b>A:</b> Do you like to sleep late on weekends? <br><b>B:</b> No. I <span class="qopt inline" data-q="v33" data-ok="">prefer</span><span class="qopt inline" data-q="v33">prepare</span><span class="qopt inline" data-q="v33">become</span> to get up early every day.</div>
+      <div class="qitem" data-qn="34"><span class="qno">34</span><b>A:</b> What time does the game start? <br><b>B:</b> The <span class="qopt inline" data-q="v34">course</span><span class="qopt inline" data-q="v34">situation</span><span class="qopt inline" data-q="v34" data-ok="">schedule</span> says that the game starts at noon.</div>
+      <div class="qitem" data-qn="35"><span class="qno">35</span><b>A:</b> What’s wrong? <br><b>B:</b> I’m very <span class="qopt inline" data-q="v35">confuse</span><span class="qopt inline" data-q="v35" data-ok="">confused</span><span class="qopt inline" data-q="v35">confusing</span>. This job application is difficult to understand.</div>
+      <div class="qitem" data-qn="36"><span class="qno">36</span><b>A:</b> Why did you start exercising every day? <br><b>B:</b> Well, my <span class="qopt inline" data-q="v36" data-ok="">goal</span><span class="qopt inline" data-q="v36">habit</span><span class="qopt inline" data-q="v36">success</span> is to become a healthier person. Exercising helps!</div>
     </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -476,7 +502,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1LSFIN', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"g13": {"buoc": ["Phía sau là cả một câu <b>he wants to be healthier</b>, nên dùng <b>because</b>."], "vi_sao_sai": "<b>because of</b> chỉ đi với danh từ, như <b>because of the traffic</b>."}, "g14": {"buoc": ["Sau <b>should</b> là động từ để nguyên: <b>should go</b>."], "vi_sao_sai": "Không thêm <b>to</b> sau <b>should</b>."}, "g15": {"buoc": ["Bảo ai đừng làm gì thì nói <b>don’t + động từ</b>: <b>Please don’t touch</b>."], "vi_sao_sai": "<b>no</b> không đứng trước động từ để bảo ai đừng làm."}, "g16": {"buoc": ["Câu hỏi <b>Why</b> cần lý do, và ngủ không ngon là lý do: <b>Because I didn’t sleep well</b>."], "vi_sao_sai": "<b>That’s why</b> đi với kết quả, như <b>That’s why I’m tired</b>."}, "g17": {"buoc": ["<b>than</b> báo so sánh, và <b>good</b> có dạng riêng là <b>better</b>."], "vi_sao_sai": "<b>good</b> không ghép với <b>more</b>, nên không nói <b>more good</b>."}, "g18": {"buoc": ["Trong câu hỏi, <b>should</b> đứng trước chủ ngữ: <b>What should I do?</b>"], "vi_sao_sai": "<b>What I should</b> để <b>I</b> đứng trước <b>should</b>, nên chưa thành câu hỏi."}, "g19": {"buoc": ["Áo trắng $60, áo đen $50, nên áo trắng <b>more expensive</b> (đắt hơn)."], "vi_sao_sai": "<b>cheaper</b> là rẻ hơn, mà áo trắng đắt hơn mười đô."}, "g20": {"buoc": ["Chỉ cách làm thì bắt đầu bằng động từ để nguyên: <b>First, create an account</b>."], "vi_sao_sai": "<b>to create</b> không đứng đầu một lời hướng dẫn."}, "g21": {"buoc": ["Sau <b>because</b> là cả một câu: <b>I missed the bus</b> (lỡ xe buýt), và đó là lý do tới trễ."], "vi_sao_sai": "<b>the traffic</b> là danh từ, phải đi với <b>because of</b>."}, "g22": {"buoc": ["Cả hai thích tiếng Anh hơn toán, nên tiếng Anh <b>more interesting</b> (thú vị hơn)."], "vi_sao_sai": "<b>more boring</b> là chán hơn, trái với việc họ thích tiếng Anh."}, "g23": {"buoc": ["Muốn điểm cao hơn thì nên <b>study more</b> (học nhiều hơn)."], "vi_sao_sai": "Đi học trễ không giúp điểm cao hơn."}, "g24": {"buoc": ["Bán được ít hàng thì công ty thất bại: <b>didn’t sell many products</b>."], "vi_sao_sai": "Để dành được nhiều tiền là điều tốt, không làm công ty thất bại."}, "f1": {"buoc": ["Hai bạn so hai trang về giá quần áo, phí giao hàng và thời gian giao, tức là <b>comparing</b> (so sánh)."], "vi_sao_sai": "Hai bạn không nói sẽ mua loại quần áo nào."}, "f2": {"buoc": ["Elliot khen MarketWear <b>much better</b> (tốt hơn nhiều), nên anh thích trang ấy hơn."], "vi_sao_sai": "Elliot nói ngược lại: quần áo của MarketWear <b>cheaper</b> (rẻ hơn)."}, "f3": {"buoc": ["Samantha nói BuyingClothes giao hàng <b>in 2 to 3 days</b> (2 tới 3 ngày)."], "vi_sao_sai": "5–7 ngày là thời gian giao của MarketWear, chậm hơn."}, "f4": {"buoc": ["Bạn tạo tài khoản thì Elliot được <b>free socks</b> (vớ miễn phí), tức là quần áo miễn phí."], "vi_sao_sai": "Elliot không nói tạo tài khoản dễ hay khó, chỉ nói mình được tặng vớ."}, "f5": {"buoc": ["Cả bài là các bước để <b>save money every month</b> (mỗi tháng để dành được tiền)."], "vi_sao_sai": "Mua xe chỉ là một ví dụ ở đầu bài về lý do cần để dành tiền."}, "f6": {"buoc": ["<b>The first step</b> là ghi ra mọi thứ đã mua kèm giá: <b>Write down the prices</b>."], "vi_sao_sai": "Đặt mục tiêu (<b>make a goal</b>) tới sau, khi đã cộng tiền và so với lương."}, "f7": {"buoc": ["<b>finally</b> báo bước cuối: xem lại các khoản chi và <b>cut your spending</b> (bớt tiêu)."], "vi_sao_sai": "Nấu ăn ở nhà chỉ là ví dụ trong bước cuối, không phải tên của bước ấy."}, "f8": {"buoc": ["<b>you spend seven thousand dollars</b> là số tiền tiêu mỗi tháng: $7,000."], "vi_sao_sai": "$2,000 là số tiền muốn để dành, có sau khi đặt mục tiêu."}, "f9": {"buoc": ["Đầu bài hỏi nghĩa của <b>time is money</b>, phần sau so cách nghĩ về giờ giấc ở các nước."], "vi_sao_sai": "Bữa tiệc ở Brazil chỉ là ví dụ, không ai nói mình thích loại tiệc nào."}, "f10": {"buoc": ["Jae Hyun hỏi lại <b>What was that?</b> nên Kristen giải thích <b>don’t waste time</b> bằng lời dễ hơn."], "vi_sao_sai": "Chuyện đi trễ ở nước khác là do Jae Hyun kể, không phải Kristen giải thích."}, "f11": {"buoc": ["Ở Hàn Quốc, người ta <b>always want to be on time</b>, tức là luôn muốn tới đúng giờ."], "vi_sao_sai": "Tới trễ cũng không sao là chuyện ở nước khác, như Brazil."}, "f12": {"buoc": ["Bạn hẹn 7 giờ mà tới 8:30 mới có thêm người, nên Jae Hyun ngạc nhiên."], "vi_sao_sai": "Giờ người bạn hẹn là 7 giờ tối, không phải 9 giờ."}, "v25": {"buoc": ["Phục vụ tốt nên khách quay lại: <b>customers</b> (khách hàng)."], "vi_sao_sai": "<b>owners</b> là chủ cửa hàng, không phải người quay lại mua."}, "v26": {"buoc": ["Kiếm được ít tiền đi là việc buôn bán đang <b>failing</b> (sa sút)."], "vi_sao_sai": "<b>growing</b> là lớn lên, khi đó phải kiếm được nhiều tiền hơn."}, "v27": {"buoc": ["Cửa hàng gần nhà là <b>local businesses</b> (cửa hàng địa phương)."], "vi_sao_sai": "<b>worldwide</b> là khắp thế giới, trái với <b>near my house</b>."}, "v28": {"buoc": ["Mua trên mạng khỏi phải đi, nên <b>save time</b> (đỡ tốn thời gian)."], "vi_sao_sai": "<b>increase</b> là làm tăng, mà mua trên mạng làm mất ít giờ hơn."}, "v29": {"buoc": ["Xin việc thì gửi <b>résumé</b> (bản ghi việc học và việc làm của mình) kèm thư xin việc."], "vi_sao_sai": "<b>list</b> là danh sách, không phải giấy tờ để xin việc."}, "v30": {"buoc": ["Bị ốm nên Alison <b>is not able to come</b> (không tới được)."], "vi_sao_sai": "<b>easy</b> tả một việc dễ, không nói một người có tới được hay không."}, "v31": {"buoc": ["<b>half past eleven</b> là 11 giờ 30, tức là đã qua 11 giờ nửa tiếng."], "vi_sao_sai": "<b>half</b> không đi với <b>to</b>; <b>to</b> dùng khi sắp tới giờ kế, như <b>quarter to eleven</b>."}, "v32": {"buoc": ["9:15 là 9 giờ qua 15 phút, nên nói <b>a quarter after nine</b>."], "vi_sao_sai": "<b>a quarter to nine</b> là 8:45, còn 15 phút nữa mới tới 9 giờ."}, "v33": {"buoc": ["<b>No</b> cho biết người ấy thích dậy sớm hơn: <b>prefer to get up early</b>."], "vi_sao_sai": "<b>prepare</b> là chuẩn bị, không nói mình thích điều gì hơn."}, "v34": {"buoc": ["Tờ ghi giờ của trận đấu là <b>schedule</b> (lịch)."], "vi_sao_sai": "<b>course</b> là môn học, không cho biết giờ đấu."}, "v35": {"buoc": ["Nói cảm giác của người thì dùng đuôi <b>-ed</b>: <b>I’m confused</b> (tôi thấy rối)."], "vi_sao_sai": "<b>confusing</b> tả tờ đơn gây khó hiểu, không tả cảm giác của người đọc."}, "v36": {"buoc": ["Trở thành người khoẻ hơn là điều đang hướng tới, tức là <b>goal</b> (mục tiêu)."], "vi_sao_sai": "<b>habit</b> là thói quen: tập thể dục mỗi ngày mới là thói quen."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -629,9 +655,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -640,6 +666,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -662,17 +689,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

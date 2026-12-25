@@ -299,7 +299,7 @@ html.hs #linhVat,html.hs .sticker{display:none!important} html.hs body{backgroun
     <div id="thongKe" class="nho">Chưa có lượt chơi nào.</div>
     <div id="vapHom" class="nho" style="margin-top:10px"></div>   <!-- VA-CASSIETHEM-02-11 ④ -->
   </div>
-  <div class="nho" style="text-align:center;margin:14px 0 6px"><b>Dành cho bé 3–7 tuổi mới làm quen tiếng Anh</b> · bé lớn hơn mà chưa đọc được vẫn học tốt<br>🐥 App của <b>thầy Công</b> (thaycong.com) · chặng 1–4 miễn phí · <a href="https://zalo.me/0982830711" target="_blank" rel="noopener">nhóm Zalo phụ huynh</a><br><button class="nutLon" style="margin-top:8px;font-size:17px;padding:8px 18px;white-space:normal;line-height:1.3;max-width:100%" onclick="__chiaSe()">📤 Chia sẻ app cho phụ huynh khác</button></div><!-- VA-TAPDOCCONGKHAI-03-11 · VA-TAPDOCCHIASE-04-11 -->
+  <div class="nho" style="text-align:center;margin:14px 0 6px"><b>Dành cho bé 3–7 tuổi mới làm quen tiếng Anh</b> · bé lớn hơn mà chưa đọc được vẫn học tốt<br>🐥 App của <b>thầy Công</b> (thaycong.com) · chặng 1–4 miễn phí · <a href="https://zalo.me/0982830711" target="_blank" rel="noopener">Zalo thầy Công</a><br><button class="nutLon" style="margin-top:8px;font-size:17px;padding:8px 18px;white-space:normal;line-height:1.3;max-width:100%" onclick="__chiaSe()">📤 Chia sẻ app cho phụ huynh khác</button></div><!-- VA-TAPDOCCONGKHAI-03-11 · VA-TAPDOCCHIASE-04-11 -->
   <div class="nhom">
     <h2>📌 Mẹo cho bố mẹ</h2>
     <div class="nho">• Mấy buổi đầu bố mẹ ngồi cạnh con. Khi con đánh vần bằng tên chữ («xi – ây – ti»), nhắc nhẹ: <i>Say the sound, not the name.</i><br>
@@ -408,12 +408,15 @@ var tdMP = (function(){
         + '<a class="nutLon xanh" style="display:block;text-decoration:none;margin:6px 0" href="' + MUA + '" target="_blank" rel="noopener">💳 Mua gói tập đọc</a>'
         + '<p class="nho"><a href="#" id="tdRa">Đăng xuất</a></p>'; }
     if (p) return '<p class="nho">Đang kiểm tra tài khoản…</p>';
-    if (DN.buoc === 'ma') return '<p class="nho" style="margin:6px 0">Mã 6 số đã gửi tới <b>' + esc(DN.email) + '</b> (dùng được 10 phút).</p>'
-      + '<input id="tdOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Mã 6 số" style="width:100%;padding:10px;border-radius:12px;border:2px solid #cfd6e2;font-size:17px">'
-      + '<button class="nutLon xanh" id="tdXn" style="width:100%;margin-top:6px">Đăng nhập</button><p class="nho"><a href="#" id="tdDoi">Đổi email</a></p>';
+    if (DN.buoc === 'ma') return '<p style="margin:6px 0">📩 Đã gửi mã 6 chữ số đến <b>' + esc(DN.email) + '</b> (dùng được 10 phút).</p>'   /* VA-DNSOI-21-12 B9 B10 B11 B14 B15 */
+      + '<label for="tdOtp" style="display:block;text-align:left;font-weight:700;font-size:15px">Nhập mã 6 chữ số</label><input id="tdOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 chữ số" style="width:100%;padding:10px;border-radius:12px;border:2px solid #cfd6e2;font-size:17px">'
+      + '<button class="nutLon xanh" id="tdXn" style="width:100%;margin-top:6px">Xác nhận và đăng nhập →</button>'
+      + '<p class="nho">Chưa nhận được mã? Kiểm tra mục Thư rác hoặc Quảng cáo. Bấm «Gửi lại mã» thì chỉ mã trong thư <b>mới nhất</b> dùng được.</p>'
+      + '<div style="display:flex;gap:8px"><button type="button" id="tdLai" style="flex:1 1 0;padding:10px 6px;border-radius:12px;border:0;background:#e8f2ee;color:#1f6f5c;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Gửi lại mã</button><button type="button" id="tdDoi" style="flex:1 1 0;padding:10px 6px;border-radius:12px;border:0;background:#e8f2ee;color:#1f6f5c;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Đổi email</button></div>';
     return '<p style="margin:8px 0 4px"><b>Chưa có mã học sinh?</b> Tạo tài khoản — <b>dùng thử 7 ngày</b> đủ mọi chặng và truyện, không cần thẻ.</p>'
       + '<input id="tdEmail" type="email" autocomplete="email" placeholder="Email của bố mẹ" style="width:100%;padding:10px;border-radius:12px;border:2px solid #cfd6e2;font-size:17px">'
-      + '<button class="nutLon" id="tdGui" style="width:100%;margin-top:6px">Gửi mã</button>'; }
+      + '<button class="nutLon" id="tdGui" style="width:100%;margin-top:6px">Gửi mã xác nhận →</button>'
+      + '<p class="nho"><a href="#" id="tdCoMa">Đã có mã? Nhập mã</a></p>'   /* ==VA-OTPLAI-21-12== */; }
   function baoTk(s){ var b = document.getElementById('tdTkBao'); if (b) b.textContent = s || ''; }
   function veTk(){ var o = document.getElementById('tdTk'); if (!o) return; o.innerHTML = phanTk() + '<div id="tdTkBao" class="nho" style="min-height:1.2em"></div>'; ganTk(); }
   function ganTk(){
@@ -422,7 +425,7 @@ var tdMP = (function(){
       api('/auth/v1/otp', { email:em, create_user:true }).then(function(j){
         if (j.__st === 429){ baoTk('Hệ thống đang gửi nhiều thư, thử lại sau ít phút. Hộp thư đã có mã thì cứ nhập.'); }
         else if (j.__st >= 400){ baoTk('Chưa gửi được mã — thử lại nhé.'); return; }
-        DN.buoc = 'ma'; DN.email = em; veTk(); }).catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
+        DN.buoc = 'ma'; DN.email = em; DN.lai = Date.now() + 60000; veTk(); }).catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
     var x = document.getElementById('tdXn'); if (x) x.onclick = function(){ var m = String((document.getElementById('tdOtp') || {}).value || '').replace(/\D/g, '');
       if (m.length < 6){ baoTk('Nhập đủ 6 số trong thư nhé.'); return; } baoTk('Đang đăng nhập…');
       api('/auth/v1/verify', { type:'email', email:DN.email, token:m }).then(function(j){ var n = nhan(j, DN.email);
@@ -431,6 +434,12 @@ var tdMP = (function(){
         return nap().then(function(q){ veTk(); if (q && q.dung_app){ baoTk('✅ Đã mở khoá tất cả các chặng và truyện.'); setTimeout(dong, 1200); } }); })
         .catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
     var d = document.getElementById('tdDoi'); if (d) d.onclick = function(e){ e.preventDefault(); DN.buoc = ''; veTk(); };
+    /* ==VA-OTPLAI-21-12== «Gửi lại mã» (đếm ngược 60 s, khoá theo thư vừa gửi) · «Đã có mã trong thư?» (sang ô nhập mã, khỏi gửi thư mới) — khuôn Góc giáo viên 21/12 */
+    var la = document.getElementById('tdLai'); if (la) la.onclick = function(e){ e.preventDefault(); var c = Math.ceil(((DN.lai || 0) - Date.now()) / 1000); if (c > 0){ baoTk('Chờ ' + c + ' giây rồi gửi lại nhé (xem cả mục Thư rác).'); return; }
+      baoTk('Đang gửi lại mã…'); api('/auth/v1/otp', { email:DN.email, create_user:true }).then(function(j){ if (j.__st === 429){ baoTk('Hệ thống đang gửi nhiều thư, thử lại sau ít phút.'); return; } if (j.__st >= 400){ baoTk('Chưa gửi được mã — thử lại nhé.'); return; } DN.lai = Date.now() + 60000; baoTk('Đã gửi mã mới — dùng mã trong thư MỚI NHẤT.'); }).catch(function(){ baoTk('Mạng chập — thử lại nhé.'); }); };
+    var cm = document.getElementById('tdCoMa'); if (cm) cm.onclick = function(e){ e.preventDefault(); var em = String((document.getElementById('tdEmail') || {}).value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ baoTk('Nhập email đã nhận thư trước, rồi bấm lại «Đã có mã? Nhập mã».'); return; } DN.buoc = 'ma'; DN.email = em; veTk(); };
+    if (!DN.henLai) DN.henLai = setInterval(function(){ var a = document.getElementById('tdLai'); if (!a) return; var c = Math.ceil(((DN.lai || 0) - Date.now()) / 1000); var t = c > 0 ? 'Gửi lại mã sau ' + c + ' giây' : 'Gửi lại mã'; if (a.textContent !== t) a.textContent = t; }, 1000);
     var r = document.getElementById('tdRa'); if (r) r.onclick = function(e){ e.preventDefault(); var p = phien(); ghi(K_PH, ''); ghi(K_GOI, '');
       if (p) api('/auth/v1/logout', {}, p.at).catch(function(){}); veTk(); veLai(); }; }
   function dong(){ var o = document.getElementById('tdMoiKhoa'); if (o) o.style.display = 'none'; }
@@ -1030,7 +1039,7 @@ var tdMP = (function(){
         + '<span class="tron">' + (lyKhoa === 'mai' ? '🌙' : (!mo ? '🔒' : (/nghiaHS/.test(t.bt) ? '📘' : t.bt))) + '</span><b>' + t.ten + (nt && mo && !xong ? ' ✨' : '') + (thieu ? '<br><small>chờ bố thu âm</small>' : '') + '</b></button>';
     });
     h += '</div>';
-    $('dsBai').innerHTML = h + '<div class="nho" style="text-align:center;margin:14px 0 6px"><b>Dành cho bé 3–7 tuổi mới làm quen tiếng Anh</b> · bé lớn hơn mà chưa đọc được vẫn học tốt<br>🐥 App của <b>thầy Công</b> (thaycong.com) · chặng 1–4 miễn phí · <a href="https://zalo.me/0982830711" target="_blank" rel="noopener">nhóm Zalo phụ huynh</a><br><button class="nutLon" style="margin-top:8px;font-size:17px;padding:8px 18px;white-space:normal;line-height:1.3;max-width:100%" onclick="__chiaSe()">📤 Chia sẻ app cho phụ huynh khác</button></div><!-- VA-TAPDOCCONGKHAI-03-11 · VA-TAPDOCCHIASE-04-11 -->'; if ($('nutHang')) $('nutHang').innerHTML = hNut;   /* VA-TAPDOCCONGKHAI */
+    $('dsBai').innerHTML = h + '<div class="nho" style="text-align:center;margin:14px 0 6px"><b>Dành cho bé 3–7 tuổi mới làm quen tiếng Anh</b> · bé lớn hơn mà chưa đọc được vẫn học tốt<br>🐥 App của <b>thầy Công</b> (thaycong.com) · chặng 1–4 miễn phí · <a href="https://zalo.me/0982830711" target="_blank" rel="noopener">Zalo thầy Công</a><br><button class="nutLon" style="margin-top:8px;font-size:17px;padding:8px 18px;white-space:normal;line-height:1.3;max-width:100%" onclick="__chiaSe()">📤 Chia sẻ app cho phụ huynh khác</button></div><!-- VA-TAPDOCCONGKHAI-03-11 · VA-TAPDOCCHIASE-04-11 -->'; if ($('nutHang')) $('nutHang').innerHTML = hNut;   /* VA-TAPDOCCONGKHAI */
     var vt = $('vaoTruyen'); if (vt){ vt.href = urlNT(''); vt.style.display = '';   /* VA-GOITAPDOC-06-11: luôn hiện thẻ nghe truyện */ }   /* VA-CASSIETRUYEN2-05-11 */
     var ob = $('onHom'); if (ob) ob.onclick = function(){ batDauOn(onHomNay(), true); };   /* VA-LOTRINHAPP-02-11 */
     /* VA-CASSIECUONTIEP-05-11: phép cuộn cũ (trạm .mo đầu tiên) đã thay ở dưới */

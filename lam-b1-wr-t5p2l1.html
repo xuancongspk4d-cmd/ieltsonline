@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; }</style></head>
 <body data-lesson="B1WRT5P2L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -244,11 +246,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="card"><div class="sub">There were four major <b>smog</b> events in the twentieth century. In 1930, the Meuse Valley <b>smog</b> killed approximately 60 people and the 1948 Donora <b>smog</b> event killed an estimated 20 people. The great <b>smog</b> of London in 1952 killed around 4,000 people and the New York City <b>smog</b> of 1966 killed roughly 170 people.</div></div>
     <div>
       <div>Table 1: Major Smog Events in the Twentieth Century</div>
-      <div><div>Year</div><div>Location</div><div>Deaths</div></div>
-      <div><div>1930</div><div>Meuse Valley, Belgium</div><div>60</div></div>
-      <div><div>1948</div><div>Donora, Pennsylvania</div><div>20</div></div>
-      <div><div>1952</div><div>London, United Kingdom</div><div>4,000</div></div>
-      <div><div>1966</div><div>New York City, New York</div><div>170</div></div>
+      <div><div>Year</div> <div>Location</div> <div>Deaths</div></div>
+      <div><div>1930</div> <div>Meuse Valley, Belgium</div> <div>60</div></div>
+      <div><div>1948</div> <div>Donora, Pennsylvania</div> <div>20</div></div>
+      <div><div>1952</div> <div>London, United Kingdom</div> <div>4,000</div></div>
+      <div><div>1966</div> <div>New York City, New York</div> <div>170</div></div>
     </div>
   </div>
   <div class="grid">
@@ -266,11 +268,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>What is wrong with this table? 🔧</h2>
   <div>Table 2: Technological Disasters</div>
   <div class="grid">
-    <div><div>July 25, 2000</div><div>Concorde Crash</div><div>France – Paris</div><div>113</div></div>
-    <div><div>19<sup>th</sup> July, 1979</div><div>The <i>Atlantic Empress</i> and <i>Aegean Captain</i> Collision</div><div>Caribbean Sea, near Tobago</div><div>27</div></div>
-    <div><div>March 12, 1928</div><div>The St. Francis Dam Disaster</div><div>LA, Cal</div><div>450*</div></div>
-    <div><div>Dec 29, 1876</div><div>Ashtabula Train Disaster</div><div>Ohio</div><div>80*</div></div>
-    <div><div>July 17<sup>th</sup>, 1981</div><div>Hyatt Regency Walkway Collapse</div><div>Kansas City, MO</div><div>114</div></div>
+    <div><div>July 25, 2000</div> <div>Concorde Crash</div> <div>France – Paris</div> <div>113</div></div>
+    <div><div>19<sup>th</sup> July, 1979</div> <div>The <i>Atlantic Empress</i> and <i>Aegean Captain</i> Collision</div> <div>Caribbean Sea, near Tobago</div> <div>27</div></div>
+    <div><div>March 12, 1928</div> <div>The St. Francis Dam Disaster</div> <div>LA, Cal</div> <div>450*</div></div>
+    <div><div>Dec 29, 1876</div> <div>Ashtabula Train Disaster</div> <div>Ohio</div> <div>80*</div></div>
+    <div><div>July 17<sup>th</sup>, 1981</div> <div>Hyatt Regency Walkway Collapse</div> <div>Kansas City, MO</div> <div>114</div></div>
   </div>
   <div class="sub">*Approximate figures</div>
   <div class="grid">
@@ -302,14 +304,14 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <p class="rp" data-p="6"><span class="pn">6</span><span><span class="rs">Since the data were collected in real time, the levels vary depending on conditions.</span> <span class="rs">It is possible that the levels in Delhi are so high because it was a very busy time.</span> <span class="rs">Likewise, the levels in Moscow could be low because the data were collected in the middle of the night.</span></span></p>
         <div>Table 1: Observed Particle Matter Levels in Capital Cities*</div>
         <div>
-          <div><div>Capital cities</div><div>PM₂.₅ µg/m³</div><div>PM₁₀ µg/m³</div></div>
-          <div><div>Delhi, India</div><div>338</div><div>620</div></div>
-          <div><div>Beijing, China</div><div>152</div><div>83</div></div>
-          <div><div>London, United Kingdom</div><div>75</div><div>28</div></div>
-          <div><div>Seoul, South Korea</div><div>68</div><div>79</div></div>
-          <div><div>Tokyo, Japan</div><div>65</div><div>26</div></div>
-          <div><div>Mexico City, Mexico</div><div>55</div><div>26</div></div>
-          <div><div>Moscow, Russia</div><div>9</div><div>6</div></div>
+          <div><div>Capital cities</div> <div>PM₂.₅ µg/m³</div> <div>PM₁₀ µg/m³</div></div>
+          <div><div>Delhi, India</div> <div>338</div> <div>620</div></div>
+          <div><div>Beijing, China</div> <div>152</div> <div>83</div></div>
+          <div><div>London, United Kingdom</div> <div>75</div> <div>28</div></div>
+          <div><div>Seoul, South Korea</div> <div>68</div> <div>79</div></div>
+          <div><div>Tokyo, Japan</div> <div>65</div> <div>26</div></div>
+          <div><div>Mexico City, Mexico</div> <div>55</div> <div>26</div></div>
+          <div><div>Moscow, Russia</div> <div>9</div> <div>6</div></div>
         </div>
         <div class="sub">*All readings were taken on May 6, 2017, between 17:45 and 17:50 Central Standard Time.</div>
       </div>
@@ -341,9 +343,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="vi">🔑 chấm điểm.</div>
   <div>
     <div>Table 1: Observed Particle Matter Levels in Capital Cities*</div>
-    <div><div>Capital cities</div><div>PM₂.₅ level in µg/m³</div><div>PM₁₀ level in µg/m³</div></div>
-    <div><div>Delhi, India</div><div>338</div><div>620</div></div>
-    <div><div>Moscow, Russia</div><div>9</div><div>6</div></div>
+    <div><div>Capital cities</div> <div>PM₂.₅ level in µg/m³</div> <div>PM₁₀ level in µg/m³</div></div>
+    <div><div>Delhi, India</div> <div>338</div> <div>620</div></div>
+    <div><div>Moscow, Russia</div> <div>9</div> <div>6</div></div>
     <div>*Seven cities in the full table · readings May 6, 2017</div>
   </div>
   <div class="grid">

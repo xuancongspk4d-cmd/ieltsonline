@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-C5L3 · Apply Your Skills · làm bài</title>
+<title>A1 LS Ch5 L3 · Apply Your Skills · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,16 +217,24 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1LSC5L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-C5L3 · Apply Your Skills</h1>
+<h1>A1 LS Ch5 L3 · Apply Your Skills</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
 <section class="phan" data-si="8" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · 🎧 Listen · Main idea · Q1 · câu 1</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Predict the lecture</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think for 30 seconds</div>
+<div class="phead"><span class="pso">Phần 1/6</span> · 🎧 Listen 1 · Section 1 · câu 1–3</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Listen for results</summary><div class="kick"><span class="dot"></span>Listening skill</div>
+  <h2>What is the <span class="glow">result</span>? 🔎</h2>
+  <div class="vi"><b>so</b> = vì vậy · <b>that way</b> = nhờ vậy: ngay sau đó là KẾT QUẢ của việc vừa kể. (So what about …? chỉ để chuyển ý.)</div>
+  <div class="grid twocol">
+    <div class="card"><div class="big">so</div><div class="sub"><i>The café has free WiFi, <b>so</b> students can study there.</i></div></div>
+    <div class="card"><div class="big">that way</div><div class="sub"><i>The shop opens at 6 a.m. <b>That way</b>, people can buy breakfast early.</i></div></div>
+  </div>
+  <div class="note"><div class="big">✍ Your turn: The shop has a website, <b>so</b> ___.</div></div></details><details class="hoc"><summary>📘 Học trước khi làm · Predict the lecture</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think for 30 seconds</div>
   <h2>What will you hear in the lecture?</h2>
   <div class="vi">Nhìn ảnh, tự đoán 4 điều trong 30 giây rồi gõ vào các ô.</div>
   <div class="pill amber">🔗 Closer to home · Is there a small shop near your house? Does it <b>sell online</b>?</div>
@@ -239,173 +248,205 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div><details><summary>💡 Show ideas</summary><div>Possible ideas: a <b>professor</b> · a <b>class lecture</b> · <b>stores, shopping and the Internet</b> · <i>Internet, e-commerce, customers, reviews…</i></div></details></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio</div>
+      <div class="rhead">Audio · Questions 1–3</div>
       <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08a.mp3"></audio>
-        <div><div>Play the whole lecture · 4:11</div>
-             <div class="lbl">one continuous play</div></div>
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08b.mp3"></audio>
+        <div><div>▶ Section 1 · 1:09</div><div class="lbl">people and stores</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">First: were your predictions correct? 👍</span> <span class="rs">Listen once, then choose the main idea.</span></span></p>
-      </div></div>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A professor talks to a class. Play Section 1 twice.</span></span></p>
+      </div>
+    </div>
     <div class="rws-right">
-      <div class="rhead">Question 1</div>
-      <div class="rqs"><div class="qgroup">
-          <div class="qhead">Question 1 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe cả bài một lượt rồi chọn ý chính.</div>
-          <div class="qitem" data-qn="31" data-loi="72,73" id="q31"><div class="qt"><span class="qno">1</span>What is the lecture mainly about?</div>
-            <div class="qopt" data-q="M31" data-ok="">A · Local stores can use the Internet to get more business.</div><div class="qopt" data-q="M31">B · Local stores are better than online stores.</div><div class="qopt" data-q="M31">C · Most people now shop only online.</div></div>
-        </div></div>
+      <div class="rhead">Questions 1–3</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Questions 1–2 · Complete the notes</div>
+          <span class="qrule">Write <b>ONE NUMBER ONLY</b></span>
+          <div class="qvi-vi">👉 Nghe rồi điền MỘT số.</div>
+          <div class="qitem" data-qn="32" data-loi="2" id="q32" data-cum="2:research shows that 36 billion people use the internet" data-cum-t="7.44-13.28"><div class="qline"><span class="qno">1</span>Research shows that <input class="gap" data-a="3.6|3,6|three point six" placeholder="A NUMBER"> billion people use the Internet.</div></div>
+          <div class="qitem" data-qn="35" data-loi="8" id="q35" data-cum="8:90 percent of shopping still happens in real stores" data-cum-t="38.53-44.7"><div class="qline"><span class="qno">2</span><input class="gap" data-a="90|ninety" placeholder="A NUMBER"> percent of shopping still happens in real stores.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 3 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="36" data-loi="9" id="q36"><div class="qt"><span class="qno">3</span>What happens to the number of customers going into stores?</div>
+            <div class="qopt" data-q="M36">A · It goes up every year.</div><div class="qopt" data-q="M36" data-ok="">B · It goes down every year.</div><div class="qopt" data-q="M36">C · It stays the same.</div></div>
+        </div>
+      </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="9" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 🎧 Listen · Section 1 · Q2–6 · câu 2–6</div>
+<div class="phead"><span class="pso">Phần 2/6</span> · 🎧 Listen 2 · Section 2 · câu 4–7</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio</div>
+      <div class="rhead">Audio · Questions 4–7</div>
       <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08b.mp3"></audio>
-        <div><div>▶ Section 1 · 1:09</div>
-             <div class="lbl">how many people use the Internet</div></div>
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08c.mp3"></audio>
+        <div><div>▶ Section 2 · 1:15</div><div class="lbl">e-business or local store</div></div>
       </div>
       <div class="lws-player">
-      </div></div>
+      </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Play Section 2 twice. Listen for the difference.</span></span></p>
+      </div>
+    </div>
     <div class="rws-right">
-      <div class="rhead">Questions 2–6</div>
-      <div class="rqs"><div class="qgroup">
-          <div class="qhead">Questions 2–5 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD AND/OR A NUMBER</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe Section 1. Mỗi ô MỘT từ hoặc MỘT số.</div>
-          <div class="qitem" data-qn="32" data-loi="2" id="q32"><div class="qline"><span class="qno">2</span>Research shows that <input class="gap" data-a="3.6|three point six" placeholder="ONE WORD"> billion people use the Internet.</div></div>
-          <div class="qitem" data-qn="33" data-loi="4" id="q33"><div class="qline"><span class="qno">3</span>People go online to learn, read, have fun, and to <input class="gap" data-a="shop" placeholder="ONE WORD"> .</div></div>
-          <div class="qitem" data-qn="34" data-loi="6" id="q34"><div class="qline"><span class="qno">4</span>E-commerce is a <input class="gap" data-a="trillion" placeholder="ONE WORD"> -dollar business worldwide.</div></div>
-          <div class="qitem" data-qn="35" data-loi="8" id="q35"><div class="qline"><span class="qno">5</span><input class="gap" data-a="90|ninety" placeholder="ONE WORD"> percent of shopping still happens in real stores.</div></div>
+      <div class="rhead">Questions 4–7</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 4 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="8" data-loi="17" id="q8" data-cum="17:a building" data-cum-t="20.5-23.43"><div class="qt"><span class="qno">4</span>E-businesses are cheaper. They don’t need …</div>
+            <div class="qopt" data-q="Q8">A · a website</div><div class="qopt" data-q="Q8" data-ok="">B · a building</div><div class="qopt" data-q="Q8">C · an owner</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 6 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="36" data-loi="9" id="q36"><div class="qt"><span class="qno">6</span>What happens to the number of customers going into stores?</div>
-            <div class="qopt" data-q="M36">A · It goes up every year.</div><div class="qopt" data-q="M36" data-ok="">B · It goes down every year.</div><div class="qopt" data-q="M36">C · It stays the same.</div></div>
-        </div></div>
+          <div class="qhead">Question 5 · Complete the note</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-loi="18" data-qn="60" id="q60" data-cum="18:pay for electricity water or other things" data-cum-t="24.12-30.73"><div class="qline"><span class="qno">5</span>An e-business does not pay for electricity, <input class="gap" data-a="water" placeholder="ONE WORD">, or other things for a store.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 6–7 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="38" data-loi="19" id="q38" data-cum="19:from their house" data-cum-t="31.17-34.11"><div class="qt"><span class="qno">6</span>The professor says the owners of an e-business can work …</div>
+            <div class="qopt" data-q="M38" data-ok="">A · from their house</div><div class="qopt" data-q="M38">B · in a big office</div><div class="qopt" data-q="M38">C · in a local store</div></div>
+          <div class="qitem" data-qn="10" data-loi="26" id="q10" data-cum="26:hours a day" data-cum-t="60.0-72.68"><div class="qt"><span class="qno">7</span>A local store is only open about …</div>
+            <div class="qopt" data-q="Q10">A · 18 hours a day</div><div class="qopt" data-q="Q10">B · 10–12 hours a day</div><div class="qopt" data-q="Q10" data-ok="">C · 8–10 hours a day</div></div>
+        </div>
+      </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="10" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · 🎧 Listen · Section 2 · Q7–9 · câu 7–9</div>
+<div class="phead"><span class="pso">Phần 3/6</span> · 🎧 Listen 3 · Section 3 + the main idea · câu 8–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio</div>
+      <div class="rhead">Audio · Questions 8–12</div>
       <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08c.mp3"></audio>
-        <div><div>▶ Section 2 · 1:15</div>
-             <div class="lbl">e-businesses are cheaper</div></div>
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08d.mp3"></audio>
+        <div><div>▶ Section 3 · 1:56</div><div class="lbl">local stores today</div></div>
       </div>
       <div class="lws-player">
-      </div></div>
+      </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Play Section 3 twice. Listen for <b>that way</b> and <b>so</b>. Then think about the whole lecture.</span></span></p>
+      </div>
+    </div>
     <div class="rws-right">
-      <div class="rhead">Questions 7–9</div>
-      <div class="rqs"><div class="qgroup">
-          <div class="qhead">Questions 7–9 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe Section 2, chọn MỘT đáp án cho mỗi câu.</div>
-          <div class="qitem" data-qn="8" data-loi="16,17" id="q8"><div class="qt"><span class="qno">7</span>E-businesses are cheaper. They don’t need …</div>
-            <div class="qopt" data-q="Q8">A · a website</div><div class="qopt" data-q="Q8" data-ok="">B · a building</div><div class="qopt" data-q="Q8">C · an owner</div></div>
-          <div class="qitem" data-qn="38" data-loi="19" id="q38"><div class="qt"><span class="qno">8</span>Where can the owners of an e-business work?</div>
-            <div class="qopt" data-q="M38" data-ok="">A · from their house</div><div class="qopt" data-q="M38">B · in a big office</div><div class="qopt" data-q="M38">C · in a local store</div></div>
-          <div class="qitem" data-qn="10" data-loi="26" id="q10"><div class="qt"><span class="qno">9</span>A local store is only open about …</div>
-            <div class="qopt" data-q="Q10">A · 18 hours a day</div><div class="qopt" data-q="Q10">B · 10–12 hours a day</div><div class="qopt" data-q="Q10" data-ok="">C · 8–10 hours a day</div></div>
-        </div></div>
+      <div class="rhead">Questions 8–12</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 8 · Complete the note</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-qn="40" data-loi="30,31" id="q40" data-cum="31:faster than going to many different stores" data-cum-t="22.69-26.93"><div class="qline"><span class="qno">8</span>Shopping online is easier, more convenient, and <input class="gap" data-a="faster" placeholder="ONE WORD"> than going to many different stores.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 9–11 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-loi="33" data-qn="61" data-cum="33:that way their business increases" data-cum-t="35.99-38.72"><div class="qt"><span class="qno">9</span>A local store sells products online. What is the result?</div><div class="qopt" data-q="LB61">A · It closes the real store.</div><div class="qopt" data-q="LB61" data-ok="">B · Its business gets bigger.</div><div class="qopt" data-q="LB61">C · It needs a new building.</div></div>
+          <div class="qitem" data-qn="42" data-loi="38" id="q42" data-cum="38:wait a long time" data-cum-t="64.35-72.0"><div class="qt"><span class="qno">10</span>Restaurants and hair salons take reservations online, so customers don’t have to …</div>
+            <div class="qopt" data-q="M42">A · pay a lot</div><div class="qopt" data-q="M42" data-ok="">B · wait a long time</div><div class="qopt" data-q="M42">C · write a review</div></div>
+          <div class="qitem" data-qn="44" data-loi="45" id="q44" data-cum="45:parties or sales" data-cum-t="106.38-114.02"><div class="qt"><span class="qno">11</span>A local store uses social media to tell customers about its products and events, such as …</div>
+            <div class="qopt" data-q="M44" data-ok="">A · parties or sales</div><div class="qopt" data-q="M44">B · classes or games</div><div class="qopt" data-q="M44">C · shows or meetings</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Think about the whole lecture</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài nghe rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="31" data-loi="28" id="q31"><div class="qt"><span class="qno">12</span>What is the main idea of the whole lecture?</div>
+            <div class="qopt" data-q="M31">A · Most shopping still happens in real stores.</div><div class="qopt" data-q="M31">B · Customers write reviews about stores and restaurants.</div><div class="qopt" data-q="M31" data-ok="">C · The Internet can help local stores in different ways.</div></div>
+        </div>
+      </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="4">
-<div class="phead"><span class="pso">Phần 4/5</span> · 🎧 Listen · Section 3 · Q10–14 · câu 10–14</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Audio</div>
-      <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08d.mp3"></audio>
-        <div><div>▶ Section 3 · 1:56</div>
-             <div class="lbl">websites, reviews, social media</div></div>
-      </div>
-      <div class="lws-player">
-      </div></div>
-    <div class="rws-right">
-      <div class="rhead">Questions 10–14</div>
-      <div class="rqs"><div class="qgroup">
-          <div class="qhead">Questions 10–11 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe Section 3. Mỗi ô MỘT từ.</div>
-          <div class="qitem" data-qn="40" data-loi="30,31" id="q40"><div class="qline"><span class="qno">10</span>Shopping online is easier, more convenient, and <input class="gap" data-a="faster" placeholder="ONE WORD"> than going to many different stores.</div></div>
-          <div class="qitem" data-qn="41" data-loi="34" id="q41"><div class="qline"><span class="qno">11</span>Some people still like to go to a store to see and <input class="gap" data-a="feel" placeholder="ONE WORD"> the real product.</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Questions 12–14 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Chọn MỘT đáp án cho mỗi câu.</div>
-          <div class="qitem" data-qn="42" data-loi="38" id="q42"><div class="qt"><span class="qno">12</span>Restaurants and hair salons take reservations online, so customers don’t have to …</div>
-            <div class="qopt" data-q="M42">A · pay a lot</div><div class="qopt" data-q="M42" data-ok="">B · wait a long time</div><div class="qopt" data-q="M42">C · write a review</div></div>
-          <div class="qitem" data-qn="13" data-loi="41" id="q13"><div class="qt"><span class="qno">13</span>A good review gets …</div>
-            <div class="qopt" data-q="Q13">A · 1–2 stars</div><div class="qopt" data-q="Q13">B · 3–4 stars</div><div class="qopt" data-q="Q13" data-ok="">C · 4–5 stars</div></div>
-          <div class="qitem" data-qn="44" data-loi="45" id="q44"><div class="qt"><span class="qno">14</span>A local store uses social media to tell customers about its products and events, such as …</div>
-            <div class="qopt" data-q="M44" data-ok="">A · parties or sales</div><div class="qopt" data-q="M44">B · new workers</div><div class="qopt" data-q="M44">C · prices in other stores</div></div>
-        </div></div>
-    </div>
+<section class="phan" data-si="17" data-p="4">
+<div class="phead"><span class="pso">Phần 4/6</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · ⚖️ E-business vs local store</summary><div class="kick k-sky"><span class="dot"></span>✍ Think · compare</div>
+  <h2>Write 2 things about each ⚖️</h2>
+  <div class="vi">Nhớ lại bài giảng, tự viết 2 điều mỗi bên trong 2 phút. Rồi nối hai ý thành một cặp câu với However.</div>
+  <div class="grid">
+    <div class="card"><div class="big">💻 E-Business</div>
+      <details class="tuMo"><summary>👀 Open after you try</summary><div>no building · no electricity/water bills · few workers · open <b>24/7</b> · cheaper · owner can work from home</div></details></div>
+    <div class="card"><div class="big">🏬 Local Store</div>
+      <details class="tuMo"><summary>👀 Open after you try</summary><div>needs a building · needs many products &amp; workers · open only <b>8–10 hours</b> · you can see and feel the product <b>in person</b></div></details></div>
+  </div>
+  <div class="note"><div class="big">An e-business ___. <b>However</b>, a local store ___.</div><div class="sub"><b>Example:</b> <i>An e-business is open all day and all night. However, a local store closes at night.</i></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
+  <h2>Help a small shop! 🏪</h2>
+  <div class="vi">Một cửa hàng nhỏ gần nhà em đang ít khách. Viết 2 câu để giúp, rồi tự soát 3 ô. Em khá đọc thêm câu ⭐.</div>
+  <div class="sub"><b>What can the shop do online? What is the result?</b></div>
+  <div class="note"><div class="big">The shop can ___ online, <b>so</b> customers can ___.</div><div class="big"><b>That way</b>, the shop can ___.</div><div class="sub"><b>Example:</b> <i>A small café can show its menu online, so people can choose at home. That way, the café can sell more cakes.</i></div><div class="sub">⭐ However, some people still like to ___ in person.</div></div>
+  <div class="sub">☐ <b>can</b> + verb &nbsp;☐ <b>so</b> + a result &nbsp;☐ capital letter + full stop &nbsp;🔇 Then read them aloud, mic off.</div>
+  <div class="sub goiY">💡 show photos · take orders · answer questions → see the products · order at home · save time → sell more · get new customers</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
+  <h2>Bài tập về nhà 📚</h2>
+  <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="sub">👋 Next: <span class="glow">Lesson 4 · Soft Skills &amp; Review</span></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="120" data-dt-a="17.21" data-dt-b="22.86"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08b.mp3#t=17.21,22.86"></audio></span>They go online to <input class="gap" data-a="learn" placeholder="1 word">, read, have fun, and to shop.</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="23.49" data-dt-b="29.71"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08b.mp3#t=23.49,29.71"></audio></span>With technology in every <input class="gap" data-a="home" placeholder="1 word">, e-commerce gets bigger every day.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="30.22" data-dt-b="34.55"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08b.mp3#t=30.22,34.55"></audio></span>E-commerce is a trillion-dollar business <input class="gap" data-a="worldwide" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="57.25" data-dt-b="62.18"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08b.mp3#t=57.25,62.18"></audio></span>So what about the local stores in our towns and <input class="gap" data-a="cities" placeholder="1 word">?</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="62.55" data-dt-b="67.73"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08b.mp3#t=62.55,67.73"></audio></span>Can small stores <input class="gap" data-a="compete" placeholder="1 word"> with e-commerce and the Internet?</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="18" data-p="5" id="extra">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · 🗂 Vocabulary review · câu 15–23</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ⚖️ E-business vs local store</summary><div class="kick k-sky"><span class="dot"></span>✍ Think · listen again</div>
-  <h2>Write 3 things about each ⚖️</h2>
-  <div class="vi">Em tự viết 3 điều về e-business và 3 điều về cửa hàng địa phương (1 phút), thầy gọi 2–3 em.</div>
-  <div class="grid">
-    <div class="card"><div class="big">💻 E-Business</div>
-      <details><summary>Reveal</summary><div>no building · no electricity/water bills · few workers · open <b>24/7</b> · cheaper · owner can work from home</div></details></div>
-    <div class="card"><div class="big">🏬 Local Store</div>
-      <details><summary>Reveal</summary><div>needs a building · needs many products &amp; workers · open only <b>8–10 hours</b> · you can see and feel the product <b>in person</b></div></details></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 💬 Discuss · Grow a business</summary><div class="kick k-coral"><span class="dot"></span>💬 Think for 30 seconds</div>
-  <h1>How can stores grow online? 📈</h1>
-  <div class="grid">
-    <div class="bigq">1 · How can stores use the Internet to <b>grow</b> their business?</div>
-    <div class="bigq">2 · Which do you like? ☐ look online, then see it <b>in person</b> &nbsp; ☐ read <b>customer reviews</b> &nbsp; ☐ follow the store on <b>social media</b></div>
-    <div class="bigq">3 · Do you write reviews? Tell about one. <b>How many stars</b> did you give? ⭐</div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
-  <h2>Bài tập về nhà 📚</h2>
-  <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
-  <div class="sub">👋 Next: <span class="glow">Lesson 4 · Soft Skills &amp; Review</span></div></details>
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>🏠 Extra · Vocabulary review</div>
+<div class="phead"><span class="pso">Phần 5/6 · EXTRA</span> · 🗂 Vocabulary review · câu 18–22</div>
+
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>🏠 Extra · Vocabulary review · two words are extra</div>
   <h2>Complete the sentences </h2>
-  <div class="vi">Bấm chọn từ, rồi bấm vào chỗ trống. Đặt đủ các từ → 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ. Đặt đủ 5 chỗ trống (2 từ thừa) → bấm 📤 để nộp.</div>
   <div id="chips">
-    <span class="tuchip">plan</span><span class="tuchip">workers</span><span class="tuchip">compete</span><span class="tuchip">worldwide</span><span class="tuchip">continue</span><span class="tuchip">in person</span><span class="tuchip">owner</span><span class="tuchip">website</span><span class="tuchip">fail</span>
+    <span class="tuchip">plan</span><span class="tuchip">compete</span><span class="tuchip">worldwide</span><span class="tuchip">continue</span><span class="tuchip">in person</span><span class="tuchip">owner</span><span class="tuchip">website</span>
   </div>
   <div class="grid" id="mrows">
-    <div class="sub"><span class="qno">15</span>You can see all of the store’s products on its <select class="blank" data-qn="15" data-w="website"><option value="">— chọn —</option><option>plan</option><option>workers</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option><option>fail</option></select> .</div>
-    <div class="sub"><span class="qno">16</span>The <select class="blank" data-qn="16" data-w="owner"><option value="">— chọn —</option><option>plan</option><option>workers</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option><option>fail</option></select> of that store is smart. She also sells her products online.</div>
-    <div class="sub"><span class="qno">17</span>I like to talk to a worker <select class="blank" data-qn="17" data-w="in person"><option value="">— chọn —</option><option>plan</option><option>workers</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option><option>fail</option></select> about the product.</div>
-    <div class="sub"><span class="qno">18</span>Don’t stop now! <select class="blank" data-qn="46" data-w="continue"><option value="">— chọn —</option><option>plan</option><option>workers</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option><option>fail</option></select> walking — the store is just across the street.</div>
-    <div class="sub"><span class="qno">19</span>There are many Internet users <select class="blank" data-qn="19" data-w="worldwide"><option value="">— chọn —</option><option>plan</option><option>workers</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option><option>fail</option></select> .</div>
-    <div class="sub"><span class="qno">20</span>Local stores can <select class="blank" data-qn="20" data-w="compete"><option value="">— chọn —</option><option>plan</option><option>workers</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option><option>fail</option></select> with online stores when they sell online, too.</div>
-    <div class="sub"><span class="qno">21</span>It is important to have good <select class="blank" data-qn="21" data-w="workers"><option value="">— chọn —</option><option>plan</option><option>workers</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option><option>fail</option></select> in your store.</div>
-    <div class="sub"><span class="qno">22</span>I don’t like to see local stores <select class="blank" data-qn="22" data-w="fail"><option value="">— chọn —</option><option>plan</option><option>workers</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option><option>fail</option></select> . It’s sad to see them close.</div>
-    <div class="sub"><span class="qno">23</span>Her <select class="blank" data-qn="23" data-w="plan"><option value="">— chọn —</option><option>plan</option><option>workers</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option><option>fail</option></select> is to open a local store next year.</div>
+    <div class="sub"><span class="qno">18</span>You can see all of the store’s products on its <select class="blank" data-qn="15" data-w="website"><option value="">— chọn —</option><option>plan</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option></select> .</div>
+    <div class="sub"><span class="qno">19</span>The <select class="blank" data-qn="16" data-w="owner"><option value="">— chọn —</option><option>plan</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option></select> of that store is smart. She also sells her products online.</div>
+    <div class="sub"><span class="qno">20</span>I like to talk to a worker <select class="blank" data-qn="17" data-w="in person"><option value="">— chọn —</option><option>plan</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option></select> about the product.</div>
+    <div class="sub"><span class="qno">21</span>Don’t stop now. You can <select class="blank" data-qn="46" data-w="continue"><option value="">— chọn —</option><option>plan</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option></select> walking — the store is just across the street.</div>
+    <div class="sub"><span class="qno">22</span>Her <select class="blank" data-qn="23" data-w="plan"><option value="">— chọn —</option><option>plan</option><option>compete</option><option>worldwide</option><option>continue</option><option>in person</option><option>owner</option><option>website</option></select> is to open a local store next year.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="19" data-p="6">
+<div class="phead"><span class="pso">Phần 6/6</span> · 🎧 Dictation · Round 2 · câu 23–27</div>
+
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="125" data-dt-a="14.72" data-dt-b="19.43"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08d.mp3#t=14.72,19.43"></audio></span>For example: We <input class="gap" data-a="know" placeholder="1 word"> that many people now shop online.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="19.72" data-dt-b="22.35"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08d.mp3#t=19.72,22.35"></audio></span>It’s <input class="gap" data-a="easier" placeholder="1 word"> and more convenient.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="39.43" data-dt-b="47.15"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08d.mp3#t=39.43,47.15"></audio></span>However, some people still like to go to a store to see and <input class="gap" data-a="feel" placeholder="1 word"> the real product.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="91.07" data-dt-b="94.43"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08d.mp3#t=91.07,94.43"></audio></span>A bad <input class="gap" data-a="review" placeholder="1 word"> gets 1 or 2 stars.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="94.94" data-dt-b="97.76"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_08d.mp3#t=94.94,97.76"></audio></span>Then the customers write their <input class="gap" data-a="reasons" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -424,7 +465,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1LSC5L3', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"M36": {"buoc": ["Bài nói số khách tới cửa hàng <b>decreases each year</b>: <b>decreases</b> là giảm, cùng nghĩa với <b>goes down</b>."], "vi_sao_sai": "Thứ tăng lên mỗi năm là số người dùng Internet, giáo sư nói ở câu đầu bài."}, "Q8": {"buoc": ["Giáo sư nói thẳng: cửa hàng trên mạng không cần <b>a building</b> (toà nhà)."], "vi_sao_sai": "Cửa hàng trên mạng vẫn có chủ, vì bài có nói tới <b>the owners</b> (những người chủ) của họ."}, "M38": {"buoc": ["Giáo sư nói chủ cửa hàng mạng làm việc được <b>from their house</b>, tức là ngay tại nhà."], "vi_sao_sai": "Bài không nhắc tới văn phòng lớn (<b>big office</b>) ở câu nào."}, "Q10": {"buoc": ["Sau <b>only open about</b>, em nghe được <b>8 to 10 hours a day</b>, đúng với câu C."], "vi_sao_sai": "<b>eight</b> là 8, còn 18 phải đọc là <b>eighteen</b>."}, "LB61": {"buoc": ["<b>That way</b> (nhờ vậy) báo kết quả: việc kinh doanh <b>increases</b>, tức là lớn hơn."], "vi_sao_sai": "Bài nói vẫn có người tới tiệm xem hàng thật, không nói tiệm phải đóng cửa."}, "M42": {"buoc": ["Sau <b>so</b> là kết quả: khách đặt chỗ trước trên mạng nên tới nơi không phải chờ lâu."], "vi_sao_sai": "Chuyện khách viết nhận xét (<b>reviews</b>) được kể ở đoạn sau, không phải kết quả của việc đặt chỗ."}, "M44": {"buoc": ["<b>such as</b> (như là) báo ví dụ đứng ngay sau nó: <b>parties or sales</b> (tiệc hoặc đợt giảm giá)."], "vi_sao_sai": "<b>shows</b> và <b>meetings</b> cũng là sự kiện, nhưng người nói không nhắc hai từ này."}, "M31": {"buoc": ["Cả bài kể nhiều cách Internet giúp cửa hàng nhỏ, từ bán hàng, nhận đặt chỗ tới nhận xét và mạng xã hội."], "vi_sao_sai": "Câu A có trong bài, nhưng chỉ là một chi tiết ở phần đầu, không bao quát cả bài."}, "#8.1": {"buoc": ["Ngay trước <b>billion people</b>, giáo sư đọc <b>three point six</b>, em viết 3.6."], "vi_sao_sai": "<b>point</b> là dấu phẩy trong số thập phân, nên đây là 3,6 chứ không phải 36."}, "#8.2": {"buoc": ["Con số đứng ngay trước <b>percent of shopping</b> là <b>ninety</b>, em viết 90."], "vi_sao_sai": "Nghe chỗ nhấn: <b>NINE-ty</b> là 90, còn <b>nine-TEEN</b> là 19."}, "#9.5": {"buoc": ["Bài kể liền ba thứ <b>electricity, water, or other things</b>, nên từ đứng giữa là <b>water</b> (nước)."], "vi_sao_sai": "<b>workers</b> nằm ở câu sau: cửa hàng mạng không cần nhiều nhân viên."}, "#10.8": {"buoc": ["Bài kể thêm một điểm hơn của mua hàng trên mạng: <b>also faster</b> (cũng nhanh hơn)."], "vi_sao_sai": "Phía sau có <b>than</b> nên cần dạng so sánh <b>faster</b>, không để <b>fast</b>."}, "#18.18": {"buoc": ["Nơi trên mạng cho em xem hết các món hàng của tiệm là <b>website</b> (trang web)."], "vi_sao_sai": "<b>plan</b> là kế hoạch, em không xem hàng hoá trên đó được."}, "#18.19": {"buoc": ["Câu sau gọi là <b>She</b> nên chỗ trống phải là một người, và người có cửa hàng là <b>owner</b> (chủ)."], "vi_sao_sai": "<b>website</b> là trang web, không gọi là <b>She</b> được."}, "#18.20": {"buoc": ["<b>in person</b> nghĩa là trực tiếp, hợp với việc gặp nhân viên để hỏi về món hàng."], "vi_sao_sai": "<b>worldwide</b> là trên toàn thế giới, không tả cách em nói chuyện với một nhân viên."}, "#18.21": {"buoc": ["<b>Don’t stop</b> (đừng dừng lại) cùng ý với <b>continue</b>: em cứ đi tiếp."], "vi_sao_sai": "<b>compete</b> là cạnh tranh, không có nghĩa là làm tiếp việc đang làm."}, "#18.22": {"buoc": ["Mở cửa hàng vào năm sau là việc chị ấy định làm, tức là <b>plan</b> (kế hoạch)."], "vi_sao_sai": "<b>owner</b> là người chủ, còn chỗ trống nói về một việc: <b>to open a local store</b>."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -577,9 +618,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -588,6 +629,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -610,17 +652,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

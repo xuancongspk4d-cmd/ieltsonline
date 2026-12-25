@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2LSC6L4">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -227,7 +229,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="phead"><span class="pso">Phần 1/6</span> · ✅ Ai &amp; Mr Khan · câu 1–3</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Today&#x27;s plan</summary><div class="kick k-sky"><span class="dot"></span>Lesson 4 · Soft Skills and Review</div>
   <h2>Today’s plan · 60 minutes</h2>
-  <div class="vi">Năm chặng của buổi hôm nay.</div>
+  <div class="vi">Sáu chặng của buổi hôm nay.</div>
   <div class="road">
     <div class="stop here"><div class="ic">🗂</div><div class="lb">Words</div><div class="n">7 min</div></div>
     <div class="stop"><div class="ic">⏰</div><div class="lb">Time</div><div class="n">Ai · four steps · 8 min</div></div>
@@ -236,20 +238,20 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="stop"><div class="ic">🗣</div><div class="lb">Speak</div><div class="n">Your test plan · 24 min</div></div>
     <div class="stop"><div class="ic">🏁</div><div class="lb">Wrap-up</div><div class="n">5 min</div></div>
   </div>
-  <div class="sub vBuffer">⏳ Buffer: 9&nbsp;min</div></details><details class="hoc"><summary>📘 Học trước khi làm · ⏰ Soft skill · Ai&#x27;s email</summary><div class="kick"><span class="dot"></span>Develop soft skills</div>
+  <div class="sub vBuffer">⏳ Buffer: 2&nbsp;min</div></details><details class="hoc"><summary>📘 Học trước khi làm · ⏰ Soft skill · Ai&#x27;s email</summary><div class="kick"><span class="dot"></span>Develop soft skills</div>
   <h2>“Could I please have an extension?” ⏰</h2>
   <div class="vi">Đọc email của Ai rồi đoán: vấn đề của bạn ấy là gì, thầy sẽ nói gì?</div>
   <div class="note">📝 Notes for discussion · not graded</div>
   <div class="grid">
     <div class="card">
-      <div class="sub"><b>From</b> Wang Ai · <b>To</b> Mr Khan</div>
+      <div class="sub"><b>From</b> Wang Ai · <b>To</b> Mr. Khan</div>
       <div class="sub"><b>Subject</b> World Islands Assignment Extension</div>
-      <div class="sub">Dear Mr Khan,<br><br>Could I please have an extension for the World Islands assignment? I am sorry for asking again, so close to the due date. I will hand in the assignment as soon as I can.<br><br>Thank you and sorry for any trouble.<br><br>Ai</div>
+      <div class="sub">Dear Mr. Khan,<br><br>Could I please have an extension for the World Islands assignment? I am sorry for asking again, so close to the due date. I will hand in the assignment as soon as I can.<br><br>Thank you and sorry for any trouble.<br><br>Ai</div>
     </div>
     <div class="grid">
       <div class="card"><div class="sub">1 · What is Ai’s problem?</div></div>
       <div class="card"><div class="sub">2 · Is this the <b>first</b> time she has had this problem?</div></div>
-      <div class="card"><div class="sub">3 · How do you think Mr Khan will react?</div></div>
+      <div class="card"><div class="sub">3 · How do you think Mr. Khan will react?</div></div>
     </div>
   </div></details>
 <div class="cham"><div class="rws-body">
@@ -257,13 +259,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="rhead">Audio · time management</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA2_OC_SB_aud_CIV_CH6_04a_cham.mp3"></audio>
-        <div><div>Ai &amp; Mr Khan</div><div class="lbl">the extension request</div></div>
+        <div><div>Ai &amp; Mr. Khan</div><div class="lbl">the extension request</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="card"></div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Mr Khan, Ai’s Geography teacher, talks to her after class.</span> <span class="rs">Listen for what he offers, and for his warning at the end.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Mr. Khan, Ai’s Geography teacher, talks to her after class.</span> <span class="rs">Listen for what he offers, and for his warning at the end.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
@@ -273,15 +275,15 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           <div class="qhead">Questions 1–3 · Multiple choice</div>
           <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Nghe rồi chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="1" id="rq28" data-loi="63" data-loi-tay="1" data-cum="63:This is the third time that you’ve emailed me hours before an assignment is due." data-cum-t="10.11-16.54"><div class="qt"><span class="qno">1</span>How many times has Ai emailed Mr Khan just before a due date?</div>
+          <div class="qitem" data-qn="1" id="rq28" data-loi="63" data-loi-tay="1" data-cum="63:This is the third time that you’ve emailed me hours before an assignment is due." data-cum-t="10.11-16.54"><div class="qt"><span class="qno">1</span>How many times has Ai emailed Mr. Khan just before a due date?</div>
             <div class="qopt" data-q="tf28">A · two times</div>
             <div class="qopt" data-q="tf28">B · four times</div>
             <div class="qopt" data-q="tf28" data-ok="">C · three times</div></div>
-          <div class="qitem" data-qn="4" id="rq31" data-loi="71" data-loi-tay="1" data-cum="71:go to a workshop on time management" data-cum-t="45.38-50.42"><div class="qt"><span class="qno">2</span>Where does Mr Khan want Ai to go?</div>
+          <div class="qitem" data-qn="4" id="rq31" data-loi="71" data-loi-tay="1" data-cum="71:go to a workshop on time management" data-cum-t="45.38-50.42"><div class="qt"><span class="qno">2</span>Where does Mr. Khan want Ai to go?</div>
             <div class="qopt" data-q="tf31">A · to his office after class next week</div>
             <div class="qopt" data-q="tf31" data-ok="">B · to a workshop on time management</div>
             <div class="qopt" data-q="tf31">C · to the library to study with a tutor</div></div>
-          <div class="qitem" data-qn="6" id="rq33" data-loi="76" data-loi-tay="1" data-cum="76:this is the last extension I’ll give you." data-cum-t="64.51-71.27"><div class="qt"><span class="qno">3</span>What does Mr Khan say at the end?</div>
+          <div class="qitem" data-qn="6" id="rq33" data-loi="76" data-loi-tay="1" data-cum="76:this is the last extension I’ll give you." data-cum-t="64.51-71.27"><div class="qt"><span class="qno">3</span>What does Mr. Khan say at the end?</div>
             <div class="qopt" data-q="tf33">A · Ai can ask him for more extensions.</div>
             <div class="qopt" data-q="tf33">B · Ai must finish the assignment tonight.</div>
             <div class="qopt" data-q="tf33" data-ok="">C · He will not give her another extension.</div></div>
@@ -296,9 +298,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="phead"><span class="pso">Phần 2/6</span> · 🎧 Chapter review · listen 1 · câu 4–7</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ⏰ The four steps</summary><div class="kick k-green"><span class="dot"></span>Soft skill summary · keep this list</div>
   <h2>Four steps to manage your time ⏰</h2>
-  <div class="vi">Bốn bước quản lý thời gian. Quản lý thời gian cần luyện tập, không phải biết là làm được ngay.</div>
-  <div class="tipBox" data-nghecau="A2_LS_C6L4_tip_{n}_v4.mp3"><div class="tipGrid"><span class="rs tip"><b class="spNum">1</b><span><span class="tipT"><b>Use a calendar</b></span><span class="tipD">At the start of the semester, add <b>every</b> exam date and due date. If you don’t put it in the calendar, it won’t work.</span></span></span><span class="rs tip"><b class="spNum">2</b><span><span class="tipT"><b>Prioritize</b></span><span class="tipD">Look ahead. Busy week coming? Finish the homework and the paper <b>early</b>, so you have time to study for the exam.</span></span></span><span class="rs tip"><b class="spNum">3</b><span><span class="tipT"><b>Know yourself</b></span><span class="tipD">Know what time of day you work best. Work better in the morning? Go to bed early and get up early.</span></span></span><span class="rs tip"><b class="spNum">4</b><span><span class="tipT"><b>No distractions</b></span><span class="tipD">Turn your phone off and put it away. Stay away from social media while you study.</span></span></span></div></div>
-  <div class="pill amber">💡 “Pretty simple, right? Don’t forget that time management takes <b>practice</b>.”</div></details>
+  <div class="vi">Tuần này bạn Ai có ba tối trống: hai tối để viết bài, một tối để ôn thi. Đọc bước 2, rồi chọn hai tối viết bài.</div>
+  <div class="h6Hai h6To knTo" onclick="var b=event.target.closest('.rev-btn');if(b)b.nextElementSibling.classList.toggle('on')"><div class="h6G h6G1"><span><svg viewBox="0 0 800 520" role="img" aria-label="Ai’s week. Saturday: Grandma’s birthday. Sunday: free. Monday: free. Tuesday: basketball. Wednesday: free. Thursday: Science exam. Friday: the Islands paper is due. The paper needs two evenings, studying needs one."><rect x="0" y="0" width="800" height="520" rx="18" fill="#dfe9f7"/><rect x="12" y="12" width="188" height="244" rx="14" fill="#fff4d6" stroke="#26324a" stroke-width="3"/><path d="M12 26 a14 14 0 0 1 14 -14 h160 a14 14 0 0 1 14 14 v40 h-188 Z" fill="#c98a1b" stroke="#26324a" stroke-width="3"/><text x="106" y="52" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#ffffff" text-anchor="middle">Sat</text><rect x="58" y="128" width="96" height="44" rx="8" fill="#f7b6c8" stroke="#26324a" stroke-width="3"/><path d="M58 140 q12 14 24 0 q12 14 24 0 q12 14 24 0 q12 14 24 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="76" y="104" width="8" height="24" rx="2" fill="#6fb1ea" stroke="#26324a" stroke-width="2"/><ellipse cx="80" cy="96" rx="5" ry="8" fill="#ff9d2e"/><rect x="102" y="104" width="8" height="24" rx="2" fill="#6fb1ea" stroke="#26324a" stroke-width="2"/><ellipse cx="106" cy="96" rx="5" ry="8" fill="#ff9d2e"/><rect x="128" y="104" width="8" height="24" rx="2" fill="#6fb1ea" stroke="#26324a" stroke-width="2"/><ellipse cx="132" cy="96" rx="5" ry="8" fill="#ff9d2e"/><text x="106" y="208" font-family="Arial, sans-serif" font-weight="700" font-size="29" fill="#26324a" text-anchor="middle">Grandma’s</text><text x="106" y="238" font-family="Arial, sans-serif" font-weight="700" font-size="29" fill="#26324a" text-anchor="middle">birthday</text><rect x="208" y="12" width="188" height="244" rx="14" fill="#ffffff" stroke="#26324a" stroke-width="3"/><path d="M208 26 a14 14 0 0 1 14 -14 h160 a14 14 0 0 1 14 14 v40 h-188 Z" fill="#3b6fb5" stroke="#26324a" stroke-width="3"/><text x="302" y="52" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#ffffff" text-anchor="middle">Sun</text><rect x="228" y="84" width="148" height="152" rx="12" fill="#f4f8fd" stroke="#8fb0dc" stroke-width="4" stroke-dasharray="12 10"/><path d="M304 114 a34 34 0 1 0 30 50 a28 28 0 0 1 -30 -50 Z" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><text x="302" y="218" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#3b6fb5" text-anchor="middle">free</text><rect x="404" y="12" width="188" height="244" rx="14" fill="#ffffff" stroke="#26324a" stroke-width="3"/><path d="M404 26 a14 14 0 0 1 14 -14 h160 a14 14 0 0 1 14 14 v40 h-188 Z" fill="#3b6fb5" stroke="#26324a" stroke-width="3"/><text x="498" y="52" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#ffffff" text-anchor="middle">Mon</text><rect x="424" y="84" width="148" height="152" rx="12" fill="#f4f8fd" stroke="#8fb0dc" stroke-width="4" stroke-dasharray="12 10"/><path d="M500 114 a34 34 0 1 0 30 50 a28 28 0 0 1 -30 -50 Z" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><text x="498" y="218" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#3b6fb5" text-anchor="middle">free</text><rect x="600" y="12" width="188" height="244" rx="14" fill="#fff4d6" stroke="#26324a" stroke-width="3"/><path d="M600 26 a14 14 0 0 1 14 -14 h160 a14 14 0 0 1 14 14 v40 h-188 Z" fill="#c98a1b" stroke="#26324a" stroke-width="3"/><text x="694" y="52" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#ffffff" text-anchor="middle">Tue</text><circle cx="694" cy="136" r="42" fill="#f28a2e" stroke="#26324a" stroke-width="4"/><path d="M652 136 h84 M694 94 v84 M664 96 q26 42 0 84 M724 96 q-26 42 0 84" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="694" y="218" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#26324a" text-anchor="middle">basketball</text><rect x="12" y="264" width="188" height="244" rx="14" fill="#ffffff" stroke="#26324a" stroke-width="3"/><path d="M12 278 a14 14 0 0 1 14 -14 h160 a14 14 0 0 1 14 14 v40 h-188 Z" fill="#3b6fb5" stroke="#26324a" stroke-width="3"/><text x="106" y="304" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#ffffff" text-anchor="middle">Wed</text><rect x="32" y="336" width="148" height="152" rx="12" fill="#f4f8fd" stroke="#8fb0dc" stroke-width="4" stroke-dasharray="12 10"/><path d="M108 366 a34 34 0 1 0 30 50 a28 28 0 0 1 -30 -50 Z" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><text x="106" y="470" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#3b6fb5" text-anchor="middle">free</text><rect x="208" y="264" width="188" height="244" rx="14" fill="#ffe0dc" stroke="#26324a" stroke-width="3"/><path d="M208 278 a14 14 0 0 1 14 -14 h160 a14 14 0 0 1 14 14 v40 h-188 Z" fill="#cf3f34" stroke="#26324a" stroke-width="3"/><text x="302" y="304" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#ffffff" text-anchor="middle">Thu</text><rect x="264" y="338" width="76" height="92" rx="5" fill="#ffffff" stroke="#26324a" stroke-width="3"/><path d="M278 360 h46" fill="none" stroke="#9aa7bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M278 376 h34" fill="none" stroke="#9aa7bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M278 392 h46" fill="none" stroke="#9aa7bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M278 408 h28" fill="none" stroke="#9aa7bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="302" y="460" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#a8261c" text-anchor="middle">Science</text><text x="302" y="492" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#a8261c" text-anchor="middle">exam</text><rect x="404" y="264" width="188" height="244" rx="14" fill="#ffe0dc" stroke="#26324a" stroke-width="3"/><path d="M404 278 a14 14 0 0 1 14 -14 h160 a14 14 0 0 1 14 14 v40 h-188 Z" fill="#cf3f34" stroke="#26324a" stroke-width="3"/><text x="498" y="304" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#ffffff" text-anchor="middle">Fri</text><path d="M462 332 h52 l20 20 v72 h-72 Z" fill="#ffffff" stroke="#26324a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M514 332 v20 h20" fill="none" stroke="#26324a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M474 366 h48" fill="none" stroke="#9aa7bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M474 382 h48" fill="none" stroke="#9aa7bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M474 398 h30" fill="none" stroke="#9aa7bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="498" y="460" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#a8261c" text-anchor="middle">Islands</text><text x="498" y="492" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#a8261c" text-anchor="middle">paper due</text><rect x="600" y="264" width="188" height="244" rx="14" fill="#f4f8fd"/><text x="694" y="304" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#26324a" text-anchor="middle">To do</text><path d="M624 324 h34 l12 12 v40 h-46 Z" fill="#ffffff" stroke="#26324a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M632 346 h28" fill="none" stroke="#9aa7bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M632 357 h28" fill="none" stroke="#9aa7bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M710 330 a19 19 0 1 0 17 28 a16 16 0 0 1 -17 -28 Z" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><path d="M756 330 a19 19 0 1 0 17 28 a16 16 0 0 1 -17 -28 Z" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><text x="694" y="406" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#26324a" text-anchor="middle">paper</text><path d="M648 432 q-13 -9 -26 0 v36 q13 -9 26 0 q13 -9 26 0 v-36 q-13 -9 -26 0 v36" fill="#bfe3c8" stroke="#26324a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M710 430 a19 19 0 1 0 17 28 a16 16 0 0 1 -17 -28 Z" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><text x="694" y="498" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#26324a" text-anchor="middle">study</text></svg></span></div><div>
+    <div class="h6Viec knV">Which <b>two evenings</b> are best for Ai’s paper? Type two days.</div>
+    <div class="knTip"><div class="tipBox" data-nghecau="A2_LS_C6L4_tip_{n}_v4.mp3"><div class="tipGrid"><span class="rs tip"><b class="spNum">1</b> <span><span class="tipT"><b>Use a calendar</b></span> <span class="tipD">At the start of the semester, add <b>every</b> exam date and due date. If you don’t put it in the calendar, it won’t work.</span></span></span><br><span class="rs tip"><b class="spNum">2</b> <span><span class="tipT"><b>Prioritize</b></span> <span class="tipD">Look ahead. Busy week coming? Finish the homework and the paper <b>early</b>, so you have time to study for the exam.</span></span></span><br><span class="rs tip"><b class="spNum">3</b> <span><span class="tipT"><b>Know yourself</b></span> <span class="tipD">Know what time of day you work best. Work better in the morning? Go to bed early and get up early.</span></span></span><br><span class="rs tip"><b class="spNum">4</b> <span><span class="tipT"><b>No distractions</b></span> <span class="tipD">Turn your phone off and put it away. Stay away from social media while you study.</span></span></span></div></div></div>
+    <div class="knRv"><details><summary>Reveal</summary><div> ✅ <b>Sunday and Monday.</b> Then she can study on Wednesday, the night before her exam. That is step 2.</div></details></div>
+  </div></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Audio · Chapter review · the Channel Tunnel</div>
@@ -308,16 +313,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/assess-test6.mp3#t=0,217.44"></audio>
-        <div><div>Listen 1 · the whole talk</div><div class="lbl">0:00 – 3:37</div></div>
+        <div><div>Listen 1 · the whole talk · Question 4</div><div class="lbl">0:00 – 3:37</div></div>
       </div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/assess-test6.mp3#t=27,86"></audio>
-        <div><div>Listen 2 · Questions 4–7</div><div class="lbl">0:27 – 1:26</div></div>
+        <div><div>Listen 2 · Questions 5–7</div><div class="lbl">0:27 – 1:26</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen 1: the whole talk.</span> <span class="rs">Listen 2: only 0:27 – 1:26 (Questions 4–7).</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A lecture about a tunnel under the sea between France and Britain.</span> <span class="rs">Read the four questions first.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
@@ -337,7 +342,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="lr2">B · 200 miles</div>
             <div class="qopt" data-q="lr2" data-ok="">C · 24 miles</div>
           </div>
-          <div class="qitem" data-qn="19" data-loi="10" data-cum="10:horses could carry people and goods"><div class="qt"><span class="qno">6</span>What did the French engineer, Albert Mathieu-Favier, imagine passing through the tunnel?</div>
+          <div class="qitem" data-qn="19" data-loi="10" data-cum="10:horses could carry people and goods"><div class="qt"><span class="qno">6</span>What did Albert Mathieu-Favier imagine passing through the tunnel?</div>
             <div class="qopt" data-q="lr3">A · trains</div>
             <div class="qopt" data-q="lr3" data-ok="">B · horses</div>
             <div class="qopt" data-q="lr3">C · cars</div>
@@ -359,7 +364,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>Chapter review · grammar</div>
   <h2>Write the correct form of the verb ⌨️</h2>
-  <div class="vi">Viết đúng dạng của động từ trong ngoặc. 🔑 chấm điểm.</div>
+  <div class="vi">Viết đúng dạng của động từ trong ngoặc: quá khứ đơn hoặc câu mệnh lệnh.</div>
   <div class="grid">
     <div class="qitem" data-qn="25"><div class="qline"><span class="qno">8</span>Jeremy <input class="gap" data-a="went" placeholder="verb (past)"> [to go] to New York last week.</div></div>
     <div class="qitem" data-qn="26"><div class="qline"><span class="qno">9</span><input class="gap" data-a="take" placeholder="verb"> [to take] good notes during the lecture.</div></div>
@@ -374,30 +379,31 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="phead"><span class="pso">Phần 4/6 · EXTRA</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 1/3 · frame</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
   <h2>Listen and repeat. 🗣</h2>
-  <div class="spStep"><span class="st on"><b>1</b><i>frame</i></span><span class="ar">→</span><span class="st"><b>2</b><i>prepare</i></span><span class="ar">→</span><span class="st"><b>3</b><i>speak</i></span></div><div class="spStepTen">frame</div>
+  <div class="spStep"><span class="st on"><b>1</b> <i>frame</i></span> <span class="ar">→</span> <span class="st"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">frame</div>
   <div class="vi">Kể em đã chuẩn bị cho bài kiểm tra gần nhất thế nào (4 bước, quá khứ) + một lời khuyên.</div>
-  <div class="card"><div class="big">Before my last test, first I <span class="spO"></span>.<br>Then I <span class="spO"></span>.<br>After that, I <span class="spO"></span>.<br>Finally, I <span class="spO"></span>.</div><div class="sub">⭐ My tip: <span class="spO"></span> (Use a calendar. / Don’t …)</div></div>
-  <div class="sub goiY">💡 Model: <i>Before my last English test, first I wrote the date in my calendar. Then I made a study plan. After that, I studied every evening. Finally, I got up early on the test day. My tip: turn off your phone.</i></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 2/3 · prepare</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <div class="card"><div class="big">Before my last test, first <span>I <span class="spO"></span>.</span><br>Then I <span class="spO"></span>.<br>After that, I <span class="spO"></span>.<br>Finally, I <span class="spO"></span>.</div><div class="sub">⭐ My tip: <span class="spO"></span> (Use a calendar. / Don’t …)</div></div>
+  <div class="sub goiY">💡 Model: <i>Before my last English test, first I wrote the date in my calendar. Then I made a study plan. After that, I studied every evening. Finally, I got up early on the test day. My tip: turn off your phone.</i> <audio controls preload="none" src="audio/A2_LS_C6L4_frame_v4.mp3"></audio></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 2/3 · prepare</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
   <h2>Write your four steps and one tip. ⏱ 2 min</h2>
-  <div class="spStep"><span class="st xong"><b>✓</b><i>frame</i></span><span class="ar">→</span><span class="st on"><b>2</b><i>prepare</i></span><span class="ar">→</span><span class="st"><b>3</b><i>speak</i></span></div><div class="spStepTen">prepare</div>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>frame</i></span> <span class="ar">→</span> <span class="st on"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">prepare</div>
   <div class="vi">Ghi ngắn 4 bước + 1 lời khuyên (ô này không gửi đi).</div>
   <div class="sub goiY">💡 wrote · made · studied · read · got up · turned off · asked</div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 3/3 · speak</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
-  <div></div>
-  <h2 class="c4lenh">Tell us how you prepared for your last test: four steps. Listen to one correction. Say it again.</h2>
-  <div class="spStep"><span class="st xong"><b>✓</b><i>frame</i></span><span class="ar">→</span><span class="st xong"><b>✓</b><i>prepare</i></span><span class="ar">→</span><span class="st on"><b>3</b><i>speak</i></span></div><div class="spStepTen">speak</div>
+  <div>  </div>
+  <h2 class="c4lenh">🎤 Tell us how you prepared for your last test: four steps. Listen to one correction. Say it again.</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>frame</i></span> <span class="ar">→</span> <span class="st xong"><b>✓</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st on"><b>3</b> <i>speak</i></span></div><div class="spStepTen">speak</div>
   <div class="vi">Mỗi lúc một lệnh: ① kể 4 bước – sửa một lỗi – nói lại · ② hai lời khuyên · ③ bước nào quan trọng nhất.</div>
-  <div class="card c4khung"><div class="big">first I <span class="spO"></span> · then I <span class="spO"></span> · after that, I <span class="spO"></span> · finally, I <span class="spO"></span><br>My tip: <span class="spO"></span></div></div></details>
+  <div class="card c4khung"><div class="big">first I <span class="spO"></span> · then I <span class="spO"></span> · after that, I <span class="spO"></span> · finally, I <span class="spO"></span><br>My tip: <span class="spO"></span></div></div>
+  <div class="c4tai" data-va="VA-L4TAI-24-12">👂 While you listen: <b>what did your friend do first?</b></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 End-of-lesson game · Dictation</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="120" data-dt-a="26.66" data-dt-b="32.61"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/assess-test6.mp3#t=26.66,32.61"></audio></span>As you know, France and England are <input class="gap" data-a="separated" placeholder="1 word"> by the English Channel.</div>
+    <div class="crow dictRow" data-qn="120" data-dt-a="43.93" data-dt-b="47.76" data-tu="44.08:44.16,44.26:44.64,44.70:44.86,44.90:45.06,45.18:45.52,45.68:46.10,46.40:46.58,46.68:46.94,47.02:47.46"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/assess-test6.mp3#t=43.93,47.76"></audio></span>The <input class="gap" data-a="idea" placeholder="1 word"> for the Channel Tunnel was not new.</div>
     <div class="crow dictRow" data-qn="121" data-dt-a="52.79" data-dt-b="61.23"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/assess-test6.mp3#t=52.79,61.23"></audio></span>A French <input class="gap" data-a="engineer" placeholder="1 word"> named Albert Mathieu-Favier wanted to connect the two countries by a tunnel.</div>
-    <div class="crow dictRow" data-qn="122" data-dt-a="68.11" data-dt-b="76.55"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/assess-test6.mp3#t=68.11,76.55"></audio></span>However, he never got to see the <input class="gap" data-a="project" placeholder="1 word"> break ground—that is, he didn’t see the digging start.</div>
-    <div class="crow dictRow" data-qn="123" data-dt-a="166.34" data-dt-b="176.75"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/assess-test6.mp3#t=166.34,176.75"></audio></span>Then, they widened the tunnels to 25 feet, or about 7.6 meters, in <input class="gap" data-a="diameter" placeholder="1 word"> for the trains to pass through.</div>
-    <div class="crow dictRow" data-qn="124" data-dt-a="191.80" data-dt-b="198.99"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/assess-test6.mp3#t=191.80,198.99"></audio></span>Today, millions of people use the Channel Tunnel to <input class="gap" data-a="travel" placeholder="1 word"> between France and England.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="131.97" data-dt-b="134.78" data-tu="132.12:132.28,132.36:132.64,132.68:132.76,132.82:133.24,133.76:134.48"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/assess-test6.mp3#t=131.97,134.78"></audio></span>They called the <input class="gap" data-a="company" placeholder="1 word"> Eurotunnel.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="154.85" data-dt-b="158.68" data-tu="155.00:155.22,155.30:155.62,155.72:156.10,156.16:156.34,156.42:156.82,156.92:157.26,157.38:157.80,157.88:158.38"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/assess-test6.mp3#t=154.85,158.68"></audio></span>Both sides started by making very <input class="gap" data-a="small" placeholder="1 word"> tunnels.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="85.91" data-dt-b="91.28" data-tu="86.06:86.22,86.26:86.38,86.44:86.90,87.00:87.46,88.04:88.18,88.22:88.40,88.50:89.12,89.18:89.36,89.44:90.04,90.10:90.98"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/assess-test6.mp3#t=85.91,91.28"></audio></span>But the plans failed, and the failures were sometimes <input class="gap" data-a="expensive" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -405,9 +411,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="19" data-p="5">
 <div class="phead"><span class="pso">Phần 5/6 · EXTRA</span> · ✍ Grammar · more practice · câu 18–20</div>
 
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>Chapter review · grammar</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>Extra · grammar · bắt buộc ở nhà</div>
   <h2>Write the correct form of the verb ⌨️</h2>
-  <div class="vi">Viết đúng dạng của động từ trong ngoặc. 🔑 chấm điểm.</div>
+  <div class="vi">Viết đúng dạng của động từ trong ngoặc: quá khứ đơn hoặc câu mệnh lệnh.</div>
   <div class="grid">
     <div class="qitem" data-qn="27"><div class="qline"><span class="qno">18</span>The workers <input class="gap" data-a="built" placeholder="verb (past)"> [to build] the bridge in 2015, before the tunnel.</div></div>
 <div class="qitem" data-qn="42"><div class="qline"><span class="qno">19</span>Steven <input class="gap" data-a="worked" placeholder="verb (past)"> [to work] at a construction company in London last year.</div></div>
@@ -423,7 +429,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="7.15" data-dt-b="17.17"><span class="dictDau"><span class="qno">21</span><audio controls preload="none" src="audio/assess-test6.mp3#t=7.15,17.17"></audio></span>Today, I’d like to introduce the Channel Tunnel, also called the Chunnel, which <input class="gap" data-a="connects" placeholder="1 word"> France and England.</div>
     <div class="crow dictRow" data-qn="126" data-dt-a="17.55" data-dt-b="26.19"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/assess-test6.mp3#t=17.55,26.19"></audio></span>The Chunnel opened in 1994, and it is one of the longest <input class="gap" data-a="underground" placeholder="1 word"> tunnels in the world.</div>
@@ -436,7 +442,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
   <h2>Bài tập về nhà 📚</h2>
-<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 1 (5 câu, cuối bài)</div><div class="btvnNut nv nvBat"><b class="nvSo">2</b>🗣 Nói lại 4 bước + 1 lời khuyên</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
+<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnNut nv nvBat"><b class="nvSo">2</b>🗣 Nói lại 4 bước + 1 lời khuyên</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -450,7 +456,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2LSC6L4', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"lr1": {"buoc": ["Câu hỏi tìm HAI phần lớn của bài giảng.", "Nghe câu mở rồi theo dõi bài chia làm mấy khúc.", "Nghe lại: «Today, I’d like to introduce the Channel Tunnel, also called the Chunnel, which connects France and England.» — sau đó là phần lịch sử, rồi phần thi công."], "vi_sao_sai": "Nhiều em chọn <b>B</b> vì có nhắc tới «modern civil engineering projects». Nhưng cả bài chỉ nói về MỘT công trình — đáp án nào kéo thêm «other projects» vào là mở rộng quá phạm vi bài."}, "lr2": {"buoc": ["Câu hỏi khoảng cách — chờ con số kèm đơn vị.", "Nghe lại: «At the closest point, the two countries are about 24 miles, or about 39 kilometers, apart.»", "Băng cho cả dặm lẫn ki-lô-mét; câu hỏi hỏi dặm."], "vi_sao_sai": "Nhiều em chọn <b>A · 39 miles</b> vì có nghe con số 39. Nhưng 39 là <b>kilometers</b>; tính bằng dặm (miles) thì là 24. Khi băng đọc «24 miles, or about 39 kilometers», hãy ghi cả cặp kèm đơn vị."}, "lr3": {"buoc": ["Chú ý MỐC THỜI GIAN: ý tưởng đầu tiên có từ năm 1802.", "Nghe phần kể về kỹ sư người Pháp.", "Nghe lại: «He thought that horses could carry people and goods under the English Channel.»"], "vi_sao_sai": "Nhiều em chọn <b>A · trains</b> vì đường hầm ngày nay chạy tàu cao tốc. Nhưng câu hỏi hỏi ý tưởng của người xưa — bài nghe lịch sử thì phải giữ đúng mốc thời gian, đừng lấy hiện tại áp vào quá khứ."}, "lr4": {"buoc": ["Băng tự giải nghĩa từ ngay trong câu — chờ chữ «or».", "Nghe lại: «For nearly two centuries, the French and British made many proposals, or plans, for the tunnel.»", "Từ ngay sau «or» chính là từ đồng nghĩa."], "vi_sao_sai": "Nhiều em chọn <b>B · a project</b> vì kế hoạch và dự án nghe gần nhau. Nhưng «project» là công trình đã bắt tay làm; «proposal» mới chỉ là bản đề xuất — và băng đã nói thẳng từ đồng nghĩa của nó."}, "tf28": {"buoc": ["Câu hỏi đếm số lần — chờ một số thứ tự (first, second, third…).", "Nghe câu mở đầu của Mr. Khan.", "Nghe lại: «This is the third time that you’ve emailed me hours before an assignment is due.»"], "vi_sao_sai": "Nhiều em chọn <b>A · two times</b> vì email của Ai chỉ nói «sorry for asking again» — nghe như mới lần hai. Nhưng thầy nói rõ <b>the third time</b> — lần thứ ba."}, "tf31": {"buoc": ["Câu hỏi <b>Where</b> — chờ chữ «go to…».", "Nghe sau chữ «However» — điều thầy muốn Ai làm thêm.", "Nghe lại: «However, I’d like you to go to a workshop on time management.»"], "vi_sao_sai": "Nhiều em chọn <b>A</b> vì có nghe «after class» và «next week». Nhưng «after class» là lúc thầy nói chuyện với Ai, còn «next week» là lúc có buổi workshop — thầy không mời Ai lên văn phòng."}, "tf33": {"buoc": ["Câu hỏi về lời CUỐI của thầy — nghe câu kết của đoạn hội thoại.", "Chờ chữ «last».", "Nghe lại: «Good! Because this is the last extension I’ll give you. Understand?»"], "vi_sao_sai": "Nhiều em chọn <b>A</b> vì thầy đã cho gia hạn mấy lần rồi. Nhưng «the <b>last</b> extension» = lần gia hạn cuối cùng — từ nay không còn nữa."}, "#10.8": {"buoc": ["Có <b>last week</b>, tức là đã qua.", "go là động từ bất quy tắc → điền went."], "vi_sao_sai": "Tiếng Anh không có chữ «goed». Học thuộc: go, went, gone."}, "#10.9": {"buoc": ["Câu mở đầu bằng động từ, đang <b>dặn</b> ai đó.", "Câu mệnh lệnh dùng động từ nguyên mẫu → điền take."], "vi_sao_sai": "<b>Taking good notes</b> chưa thành câu trọn vẹn. Bảo ai làm gì thì mở đầu bằng động từ nguyên mẫu."}, "#10.10": {"buoc": ["Có <b>two years ago</b>, tức là đã qua.", "begin là động từ bất quy tắc → điền began."], "vi_sao_sai": "Tiếng Anh không có chữ «begined». Học thuộc: begin, began, begun."}, "#10.11": {"buoc": ["Câu mở đầu bằng động từ, đang dặn.", "Câu mệnh lệnh dùng động từ nguyên mẫu, bỏ to → điền choose."], "vi_sao_sai": "<b>To choose</b> chưa thành lời bảo. Bảo ai làm gì thì mở đầu bằng động từ nguyên mẫu."}, "#10.12": {"buoc": ["Có <b>Last month</b>, tức là đã qua.", "decide chỉ thêm -d → điền decided."], "vi_sao_sai": "<b>decide</b> là hiện tại, còn Last month là tháng trước."}, "#19.18": {"buoc": ["Có <b>in 2015</b>, tức là đã qua.", "build đổi thành built → điền built."], "vi_sao_sai": "Tiếng Anh không có chữ «builded». Học thuộc: build, built, built."}, "#19.19": {"buoc": ["Có <b>last year</b>, tức là đã qua.", "work thêm -ed → điền worked."], "vi_sao_sai": "<b>work</b> là hiện tại, còn last year là năm ngoái."}, "#19.20": {"buoc": ["Đang nói thẳng với Christy, có <b>please</b>.", "Lời nhờ dùng động từ nguyên mẫu → điền give."], "vi_sao_sai": "<b>gives</b> là kể về Christy, không phải nhờ Christy."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -603,9 +609,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -614,6 +620,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -636,17 +643,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

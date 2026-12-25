@@ -28,7 +28,7 @@ header .ai{font-size:13px;color:var(--mo)}
 h2{font-size:18px;margin:0 0 12px;color:var(--muc);font-weight:800}
 h3{font-size:16px;margin:18px 0 8px;color:var(--muc);font-weight:600}
 input,select,textarea{font:inherit;padding:11px 12px;border:1.5px solid var(--vien);border-radius:10px;width:100%;background:#fff;color:var(--chu)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ngoc);box-shadow:0 0 0 3px var(--ngocnhat)}
+/* ==VA-GVTICKRONG-21-12== thầy 21/12 ảnh điện thoại: ô tick «Xáo thứ tự» bị width:100% kéo rộng, chữ dạt sang phải */input[type=checkbox],input[type=radio]{width:auto;padding:0;flex:0 0 auto;min-width:20px;min-height:20px;accent-color:var(--ngoc)}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ngoc);box-shadow:0 0 0 3px var(--ngocnhat)}
 textarea{min-height:150px;line-height:1.6}
 label{display:block;font-weight:600;margin:14px 0 6px;color:var(--muc)}
 label.tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--chu);font-size:15px}
@@ -39,6 +39,9 @@ button.chinh{background:var(--muc);color:#fff;font-weight:600}
 button.vang{background:var(--vang);color:var(--muc);font-weight:700}
 button.nho{min-height:34px;padding:5px 11px;font-size:14px}
 button.do{background:var(--donhat);color:var(--do)}
+button.rong{display:block;width:100%;margin-top:12px;min-height:48px;font-size:17px}   /* VA-GVDN2BUOC-21-12 */
+.phu{color:var(--mo);font-size:14px;margin-top:10px}
+.buocTin{font-size:16px}
 button.trong{background:none;color:var(--mo);text-decoration:underline;text-underline-offset:3px}
 button:disabled{opacity:.45;cursor:default}
 .hang{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
@@ -290,15 +293,23 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   <section id="mDangNhap" class="the" hidden>
     <h2>Đăng nhập hoặc đăng ký</h2>
-    <div class="bao canh" id="iosApp" hidden><b>Đang mở từ màn hình chính iPhone:</b> chưa đăng nhập được ở đây vì link trong email sẽ mở sang Safari. Thầy cô mở <b>Safari</b>, vào <b>gv.thaycong.com</b> để đăng nhập nhé.</div>   <!-- VA-GVPTAPPSOI-08-12 -->
+    <div class="bao canh" id="iosApp" hidden><b>Đang mở từ màn hình chính iPhone:</b> đừng bấm link trong thư (link sẽ mở sang Safari) — gõ <b>mã số</b> trong thư vào ô ở bước 2 là vào được ngay.</div>   <!-- VA-GVDN2BUOC -->   <!-- VA-GVPTAPPSOI-08-12 -->
     <div class="bao canh" id="zaloMo" hidden><b>Đang mở trong Zalo:</b> bấm ⋮ (góc trên) → <b>Mở bằng trình duyệt</b> (Chrome / Safari) để đăng nhập và cài app tiện hơn.</div>
-    <p class="dich">Lần đầu dùng cũng nhập email ở đây — đó chính là đăng ký. Hệ thống gửi một link vào hộp thư (không cần mật khẩu); mở link là dùng được ngay. Không thấy thư thì xem mục Spam / Quảng cáo.</p>   <!-- VA-GVPTSUAAG-08-12 -->
-    <label for="email">Email</label><input type="email" id="email" autocomplete="email">
-    <div class="hang"><button class="chinh" id="guiLink">Gửi link đăng nhập</button></div>
-    <div id="baoLink"></div>
-    <div id="oMa" hidden><!-- ==VA-GVPTMASO-08-12== chỉ hiện khi GVPT.CAU_HINH.MA_SO = true -->
-      <label for="maSo">Hoặc nhập mã 6 số trong thư</label><input id="maSo" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456">
-      <div class="hang"><button class="chinh" id="xnMa">Đăng nhập bằng mã</button></div><div id="baoMa"></div>
+    <!-- ==VA-GVDN2BUOC-21-12== thầy 21/12 (góp ý ChatGPT dán vào): đăng nhập HAI BƯỚC — mỗi bước một ô nhập + một nút chính -->
+    <div id="buoc1">
+      <p class="dich">Nhập email để nhận <b>mã đăng nhập gồm 6 chữ số</b>. <b>Không cần mật khẩu.</b></p>   <!-- ==VA-DNSOI-21-12== B5 -->
+      <label for="email">Địa chỉ email</label><input type="email" id="email" autocomplete="email" placeholder="ten@gmail.com">
+      <button class="chinh rong" id="guiLink">Gửi mã xác nhận →</button>
+      <div id="baoLink"></div>
+      <p class="phu" style="margin-top:6px"><button type="button" class="trong nho" id="daCoMa">Đã có mã? Nhập mã</button></p>
+      <p class="phu">Chưa có tài khoản? Tài khoản sẽ được tạo sau khi thầy/cô xác nhận email.</p>   <!-- VA-DNSOI-21-12 B6 B7 B8 -->
+    </div>
+    <div id="oMa" hidden>
+      <p class="buocTin">📩 Đã gửi mã 6 chữ số đến <b id="maToi"></b></p>
+      <label for="maSo">Nhập mã 6 chữ số</label><input id="maSo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 chữ số">
+      <button class="chinh rong" id="xnMa">Xác nhận và đăng nhập →</button><div id="baoMa"></div>
+      <p class="phu">Chưa nhận được mã? Kiểm tra mục Thư rác hoặc Quảng cáo. Bấm «Gửi lại mã» thì chỉ mã trong thư <b>mới nhất</b> dùng được.</p>   <!-- VA-DNSOI-21-12 B1-GV2 B11: bỏ lối «bấm link trong thư» -->
+      <div class="hang"><button type="button" class="nho" id="guiLai">Gửi lại mã</button><button type="button" class="nho" id="doiEmail">Đổi email</button></div>
     </div>
   </section>
 
@@ -379,11 +390,13 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   try { var gt0 = (new URLSearchParams(location.search).get('gt') || '').toUpperCase(); if (/^[A-HJKMNP-Z2-9]{6}$/.test(gt0) && !G.docPhien() && !localStorage.getItem('gvpt_gt')) localStorage.setItem('gvpt_gt', gt0);
     if (gt0) { var u0 = new URL(location.href); u0.searchParams.delete('gt'); history.replaceState(null, '', u0.pathname + u0.search + u0.hash); } } catch (e) {}   /* ==VA-GVPT3YTAG-08-12== (Antigravity): đã đăng nhập / đã có mã thì không ghi đè; xoá ?gt khỏi địa chỉ */   /* ==VA-GVPT3YT-08-12== ② mời đồng nghiệp */
   var tuLink = G.nhanTuLink();
-  if (tuLink && tuLink.loi) bao('baoChung', 'Link đăng nhập lỗi hoặc đã hết hạn: ' + tuLink.loi + '. Gửi lại link mới nhé.');
+  /* ==VA-GVLINKLOI-21-12== thầy 21/12 (ảnh iPhone một giáo viên mở link từ Gmail): câu cũ chỉ «gửi lại link» — cô gửi lại rồi bấm nhầm thư CŨ là lỗi tiếp.
+     Nói rõ 3 điều hay gặp: chỉ thư MỚI NHẤT còn dùng được · mỗi link dùng MỘT lần · hết hạn sau 1 giờ. Bỏ chữ tiếng Anh của máy. */
+  if (tuLink && tuLink.loi) bao('baoChung', 'Link trong thư đã dùng rồi hoặc đã hết hạn. Thầy/cô nhập email, bấm «Gửi mã xác nhận» MỘT lần rồi gõ MÃ SỐ trong thư mới nhất vào trang (không cần bấm link). Không thấy thư thì xem mục Thư rác / Quảng cáo.');   /* VA-GVDN2BUOC */
   batDau();
 
   function batDau() {
-    if (!G.docPhien()) { hien('mDangNhap'); $('vaoNut').hidden = false; return; }
+    if (!G.docPhien()) { hien('mDangNhap'); $('vaoNut').hidden = true; return; }   /* VA-GVDN2BUOC: đang ở chính trang đăng nhập → ẩn nút góc phải */
     G.rpc('gp_toi').then(function (t) {
       TOI = t; $('vaoNut').hidden = true; $('tkNut').hidden = false; $('tkNut').textContent = String(t.ten || t.email || '?').trim().charAt(0).toUpperCase() || '?';   /* VA-GVPTTK-09-12 */
       try { var gt = localStorage.getItem('gvpt_gt'); if (gt && gt !== t.ma_gt) G.rpc('gp_ghi_gioi_thieu', { p_ma: gt }).then(function () { localStorage.removeItem('gvpt_gt'); }, function () {}); else if (gt) localStorage.removeItem('gvpt_gt'); } catch (e) {}
@@ -471,15 +484,24 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return bao('baoLink', 'Email chưa đúng.');
     $('guiLink').disabled = true;
     var gtL = null; try { gtL = localStorage.getItem('gvpt_gt'); } catch (e) {}   /* VA-GVPT3YTAG-08-12: link email mang ?gt — mở bằng trình duyệt khác vẫn giữ người mời */
-    G.guiLink(em, gtL ? location.origin + location.pathname + '?gt=' + gtL : undefined).then(function () { bao('baoLink', 'Đã gửi! Mở hộp thư ' + em + (G.CAU_HINH.MA_SO ? ' — nhập mã 6 số trong thư vào ô dưới (hoặc bấm link).' : ' và bấm link') + ' (xem cả mục Spam/Quảng cáo).', 'tin');
-      if (G.CAU_HINH.MA_SO) { $('oMa').hidden = false; $('maSo').focus(); } },   /* ==VA-GVPTMASO-08-12== */
+    G.guiLink(em, gtL ? location.origin + location.pathname + '?gt=' + gtL : undefined).then(function () { bao('baoLink', ''); buoc2(em); },   /* VA-GVDN2BUOC-21-12: gửi xong → bước 2 (nhập mã) */
       function (e) { bao('baoLink', e.message); }).then(function () { if (!G.conGiay || !G.conGiay()) $('guiLink').disabled = false; });   /* VA-GVL7 #17 */
   };
   /* ==VA-GVPTMASO-08-12== mã 6 số trong thư — chỉ khi bật cờ */
   $('xnMa').onclick = function () { var em = $('email').value.trim(), ma = $('maSo').value.replace(/\D/g, '');
-    if (ma.length < 6) return bao('baoMa', 'Mã gồm 6 chữ số.'); $('xnMa').disabled = true;
+    if (ma.length < 6) return bao('baoMa', 'Mã chưa đủ số — gõ đủ 6 chữ số in to trong thư.');   /* VA-GVDN2BUOC */ $('xnMa').disabled = true;
     G.xacNhanMa(em, ma).then(function () { $('oMa').hidden = true; bao('baoLink', ''); batDau(); }, function (e) { bao('baoMa', e.message); }).then(function () { $('xnMa').disabled = false; }); };
   $('maSo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('xnMa').click(); } });
+  /* ==VA-GVDN2BUOC-21-12== bước 1 (email) ↔ bước 2 (mã). Thay VA-GVMAHIEN (hai ô cùng lúc làm cô giáo bối rối). Mã Supabase dự án này đổi 8 → 6 số 21/12 (thầy «đổi lại thành 6 số cho dễ», VA-GVMA6-21-12). */
+  function buoc2(em) { $('buoc1').hidden = true; $('oMa').hidden = false; $('maToi').textContent = em || $('email').value.trim(); bao('baoMa', ''); try { $('maSo').focus(); } catch (e) {} }
+  function buoc1() { $('oMa').hidden = true; $('buoc1').hidden = false; try { $('email').focus(); } catch (e) {} }
+  $('doiEmail').onclick = function () { buoc1(); };
+  $('guiLai').onclick = function () {   /* VA-DNSOI-21-12: gửi lại ngay ở bước 2, báo ở bước 2 (trước: bấm nút bước 1 đang ẩn → lỗi/«đã gửi» không ai thấy) */
+    var em = $('maToi').textContent || $('email').value.trim(); if (G.conGiay && G.conGiay() > 0) return;
+    var gtL = null; try { gtL = localStorage.getItem('gvpt_gt'); } catch (e) {} bao('baoMa', 'Đang gửi lại mã…');
+    G.guiLink(em, gtL ? location.origin + location.pathname + '?gt=' + gtL : undefined).then(function () { bao('baoMa', 'Đã gửi mã mới — dùng mã trong thư MỚI NHẤT.'); }, function (e) { bao('baoMa', e.message); });
+  };
+  $('daCoMa').onclick = function () { var em = $('email').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { bao('baoLink', 'Nhập email đã nhận thư trước, rồi bấm lại «Đã có mã? Nhập mã».'); try { $('email').focus(); } catch (e) {} return; } bao('baoLink', ''); buoc2(em); };
   /* ==VA-GVPTENTER-08-12== thầy 08/12: gõ email xong bấm Enter là gửi luôn */
   $('email').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('guiLink').click(); } });
   $('luuHs').onclick = function () {
@@ -602,10 +624,10 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   function baiChon() { var g = BANG.giao.filter(function (x) { return x.id === GSEL; })[0]; if (!g) { g = BANG.giao[0]; GSEL = g ? g.id : null; } return g; }
   function veTheoDoi(ly) {
     var cu0 = $('tTheoDoi').querySelector('.cuon'), x0 = cu0 ? cu0.scrollLeft : 0;   /* VA-GVPTUI3-08-12 V1 */
-    var hs = BANG.hs.filter(function (h) { return !h.an || LOC === 'an'; }), giao = BANG.giao, o = {};
+    var hs = BANG.hs.filter(function (h) { return LOC === 'an' ? !!h.an : !h.an; }), giao = BANG.giao, o = {};   /* VA-GVSOIBUOC-21-12 ⑤ */
     BANG.o.forEach(function (x) { o[x.giao_id + '|' + x.hs_id] = x; });
     if (!giao.length) {   /* ==VA-GVPTHUONGDAN-08-12== phiên rà 08/12: lớp mới chỉ thấy «Chưa giao bài nào» → 3 bước có trạng thái + nút đi thẳng */
-      var coEm = BANG.hs.length;
+      var coEm = BANG.hs.filter(function (x) { return !x.an; }).length;   /* VA-GVSOIBUOC-21-12 ⑥ */
       $('tTheoDoi').innerHTML = '<h2>Bắt đầu với lớp ' + E(LOP.ten) + '</h2><ol class="buoc">'
         + '<li><span><b>✓ Tạo lớp</b> — xong.</span></li>'
         + '<li><span><b>' + (coEm ? '✓ ' : '') + 'Thêm học sinh và in phiếu mã</b> — ' + (coEm ? coEm + ' em, mỗi em một mã 6 ký tự.' : 'dán danh sách tên, máy cấp mã cho từng em.') + '</span> <button class="nho" data-di="hs">' + (coEm ? 'Xem / in phiếu' : 'Thêm học sinh') + '</button></li>'
@@ -666,7 +688,8 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       return G.rpc('gp_bang_lop', { p_lop: lid }).then(function (bb) { if (luot !== MO_LUOT || !LOP || LOP.id !== lid) return; BANG = bb; LOP = bb.lop; bao('baoChung', ''); veTheoDoi(); },
         function (er) { if (luot !== MO_LUOT) return; bao('baoChung', 'Chưa tải lại được: ' + er.message); b.disabled = false; b.textContent = '↻ Làm mới'; }); }
     if (b.id === 'chepNhac') { var gn = baiChon();
-      return chep('Thầy/cô nhắc các em hoàn thành bài «' + gn.ten + '»' + (gn.han ? ' trước ' + G.gioVN(gn.han) : '') + '. Phụ huynh giúp con mở link, gõ mã trên phiếu, làm xong bấm «Nộp bài»: ' + linkBai(gn.ma_giao) + '\nEm nào đã nộp thì bỏ qua tin này.', b); }
+      var quaHan = gn.han && new Date(gn.han) < new Date();   /* VA-GVSOIBUOC-21-12 ⑦ */
+      return chep('Thầy/cô nhắc các em lớp ' + LOP.ten + (quaHan ? ' chưa nộp bài «' + gn.ten + '»: bài đã quá hạn (' + G.gioVN(gn.han) + ') — các em hoàn thành sớm nhé, nộp trễ vẫn được nhận' : ' hoàn thành bài «' + gn.ten + '»' + (gn.han ? ' trước ' + G.gioVN(gn.han) : '')) + '. Phụ huynh giúp con mở link, gõ mã trên phiếu, làm xong bấm «Nộp bài»: ' + linkBai(gn.ma_giao) + '\nEm nào đã nộp thì bỏ qua tin này.', b); }
     if (b.id === 'chepChua' && !confirmTv('Danh sách này có TÊN học sinh — chỉ nên nhắn riêng phụ huynh/giáo viên chủ nhiệm, không dán vào nhóm cả lớp. Chép?')) return;   /* VA-GVL7 #14 */
     if (b.id === 'chepChua') {   /* VA-GVPTSUAAG-08-12: Antigravity — giáo viên VN nhắc em chưa nộp qua Zalo mỗi tối */
       var g0 = baiChon(), o0 = {}; BANG.o.forEach(function (x) { o0[x.giao_id + '|' + x.hs_id] = 1; });
@@ -683,8 +706,8 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   $('tTheoDoi').addEventListener('change', function (e) { if (e.target.id === 'gChonBai') { GSEL = e.target.value; veTheoDoi('chon'); } });
   function baoCao(gid) {   /* VA-GVPT3YT-08-12 ① — số liệu lượt ĐẦU (máy chủ tính, em đã ẩn không tính); báo cáo không có tên em */
     var g = BANG.giao.filter(function (x) { return x.id === gid; })[0]; if (!g) return;
-    hop('<h2>Báo cáo: ' + E(g.ten) + '</h2><p class="dich">Đang tính…</p>');
-    G.rpc('gp_thong_ke_giao', { p_giao: gid }).then(function (a0) { return G.taiNoiDung(g.nguon, a0 && a0.phien_ban).then(function (a1) { return [a0, a1]; }); })   /* VA-GVPTBAN-09-12 */.then(function (r) {
+    hop('<h2>Báo cáo: ' + E(g.ten) + '</h2><p class="dich">Đang tính…</p>'); var hlB = HOP_LUOT;   /* VA-GVC1C2-21-12 C2 (Gemini B4) */
+    G.rpc('gp_thong_ke_giao', { p_giao: gid }).then(function (a0) { return G.taiNoiDung(g.nguon, a0 && a0.phien_ban).then(function (a1) { return [a0, a1]; }); })   /* VA-GVPTBAN-09-12 */.then(function (r) { if (HOP_LUOT !== hlB || $('hop').hidden) return;
       var tk = r[0], theo = {}; G.phang(r[1]).forEach(function (y) { theo[y.c.id] = y; });
       var chu = function (ma) { var y = theo[ma]; if (!y) return '(câu đã bỏ khỏi kho)'; var c = y.c; return c.cau ? String(c.cau).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : 'Sắp xếp: ' + (c.dich || ''); };
       var tb = tk.diem_tb == null ? '–' : String(tk.diem_tb).replace('.', ',');
@@ -715,7 +738,8 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         ma.forEach(function (m) { if (ph.indexOf(theo[m].nhom) < 0) ph.push(theo[m].nhom); });
         if (!ma.length) return bao('bcBao', 'Các câu này không còn trong kho — giao bài mới nhé.');
         nut.disabled = true;
-        G.rpc('gp_giao_bai', { p_lop: LOP.id, p_nguon: g.nguon, p_phien_ban: r[1].phien_ban, p_ten: ('Chữa: ' + g.ten).slice(0, 120), p_phan: ph, p_ds: ma, p_han: null })
+        if (!nut.__mayc) nut.__mayc = ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));   /* VA-GVC1C2-21-12 C1 (Codex B11): bấm lại sau lỗi = cùng mã → không trùng bài chữa */
+        G.rpc('gp_giao_bai', { p_lop: LOP.id, p_nguon: g.nguon, p_phien_ban: r[1].phien_ban, p_ten: ('Chữa: ' + g.ten).slice(0, 120), p_phan: ph, p_ds: ma, p_han: null, p_ma_yc: nut.__mayc })
           .then(function (x) { var l = linkBai(x.ma_giao); $('bcBao').innerHTML = '<div class="bao tin">Đã giao bài chữa ' + ma.length + ' câu.</div><div class="link">' + E(l) + '</div><div class="hang"><button class="chinh" id="bcChepL">Chép link</button></div>'; $('bcChepL').onclick = function () { chep(l, this); }; GSEL = null; moLop(LOP.id); }, function (er) { nut.disabled = false; bao('bcBao', er.message); });
       };
     }, function (e) { $('hopND').innerHTML = '<p>Chưa tính được: ' + E(e.message) + '</p><div class="hang"><button id="dongHop">Đóng</button></div>'; $('dongHop').onclick = dongHop; });
@@ -740,8 +764,8 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-bao]'); if (b && !b.disabled) baoCau(b); });
   /* VA-GVPT10MUC-08-12 ⑧: xem đề + đáp án + lời giải của bài đã giao */
   function xemDe(g) {
-    hop('<h2>' + E(g.ten) + '</h2><p class="dich">Đang tải đề…</p>');
-    G.rpc('gp_de_giao', { p_giao: g.id }).then(function (a0) { return G.taiNoiDung(g.nguon, a0 && a0.phien_ban).then(function (a1) { return [a0, a1]; }); })   /* VA-GVPTBAN-09-12 */.then(function (r) {
+    hop('<h2>' + E(g.ten) + '</h2><p class="dich">Đang tải đề…</p>'); var hlD = HOP_LUOT;   /* VA-GVC1C2-21-12 C2 (Gemini B4) */
+    G.rpc('gp_de_giao', { p_giao: g.id }).then(function (a0) { return G.taiNoiDung(g.nguon, a0 && a0.phien_ban).then(function (a1) { return [a0, a1]; }); })   /* VA-GVPTBAN-09-12 */.then(function (r) { if (HOP_LUOT !== hlD || $('hop').hidden) return;
       var de = r[0], theo = {}; G.phang(r[1]).forEach(function (y) { theo[y.c.id] = y; });
       var ctxTr = '';
       var h = de.ds_cau.map(function (ma, i) {
@@ -792,7 +816,8 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     };
     $('xoaBai').onclick = function () {   /* VA-GVPTXOAGIAO-08-12: có em nộp thì nói rõ số em sẽ mất điểm; xoá xong không lấy lại được */
       var nut = this; nut.disabled = true;   /* VA-GVPTSOI5-08-12: đếm lại từ máy chủ ngay trước khi hỏi — bảng đang mở có thể cũ */
-      G.rpc('gp_bang_lop', { p_lop: LOP.id }).then(function (b2) { BANG = b2;
+      var lopX = LOP.id, hlX = HOP_LUOT;   /* VA-GVC1C2-21-12 C2 (Codex B10) */
+      G.rpc('gp_bang_lop', { p_lop: lopX }).then(function (b2) { if (!LOP || LOP.id !== lopX || HOP_LUOT !== hlX || $('hop').hidden) { nut.disabled = false; return; }
         var soNop = b2.o.filter(function (x) { return x.giao_id === id; }).length;
         if (!confirmTv('Xoá vĩnh viễn bài «' + g.ten + '» của lớp ' + LOP.ten + '?\nHọc sinh sẽ không mở được link đã gửi.' + (soNop ? '\nBài làm và điểm của ' + soNop + ' học sinh sẽ bị xoá vĩnh viễn.' : '\nChưa em nào nộp bài này.') + '\nKhông lấy lại được.')) { nut.disabled = false; return; }
         return G.rpc('gp_xoa_giao', { p_giao: id }).then(function () { dongHop(); moLop(LOP.id, 'td'); });
@@ -903,13 +928,18 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   }
   function tinLinkHop() {
     var lop0 = LOP.id, PH = null;
-    hop('<h2>Tin nhắn kèm link bài — một em</h2><div class="dich">Gõ mã của em (hoặc tên) → máy soạn tin có tên em, link mọi bài đang mở của lớp và mã của em. Chép rồi nhắn riêng cho em hoặc phụ huynh.</div>'
+    /* ==VA-GVTINCALOP-21-12== thầy 21/12: «lớp 50 học sinh thì làm cũng lâu» → thêm 2 cách cho CẢ LỚP: ① một tin chung cho nhóm Zalo lớp (link bài, KHÔNG mã — mã riêng nằm trên phiếu in) · ② cả lớp một lượt: mỗi em một tin + nút Chép (nhắn riêng phụ huynh, khỏi gõ từng mã) */
+    hop('<h2>Tin nhắn kèm link bài</h2>'
+      + '<h3 style="margin:0 0 4px">👥 Tin chung cho nhóm lớp</h3><button id="tlChung" hidden></button>'   /* ==VA-GVTINCHUNG1-21-12== thầy chọn «cách 1»: tin chung hiện ngay khi mở hộp; bỏ nút «Tin riêng cả lớp» */
+      + '<div id="tlCa"></div><hr style="border:0;border-top:1px solid var(--vien);margin:16px 0">'
+      + '<h3 style="margin:0 0 4px">Riêng một em (em quên mã)</h3><div class="dich">Gõ mã của em (hoặc tên) → máy soạn tin có tên em, link mọi bài đang mở của lớp và mã của em. Chép rồi nhắn riêng cho em hoặc phụ huynh.</div>'
       + '<label for="tlMa">Mã hoặc tên học sinh</label><input id="tlMa" maxlength="40" autocomplete="off">'
       + '<div class="hang"><button class="chinh" id="tlTao">Tạo tin nhắn</button></div><div id="tlBao"></div><div id="tlKq"></div>');
+    var LUOT_TAO = 0;
     function tao() {
-      var v = $('tlMa').value.trim(); if (!v) return;
+      var v = $('tlMa').value.trim(); if (!v) return; var luotT = ++LUOT_TAO;   /* VA-GVC1C2-21-12 C2 (Codex B8) */
       (PH ? Promise.resolve(PH) : G.rpc('gp_phieu_ma', { p_lop: lop0 }).then(function (p) { PH = p; return p; })).then(function (p) {
-        if (!LOP || LOP.id !== lop0 || !$('tlKq')) return;
+        if (!LOP || LOP.id !== lop0 || !$('tlKq') || luotT !== LUOT_TAO || $('tlMa').value.trim() !== v) return;   /* VA-GVC1C2-21-12 C2: phản hồi cũ về muộn → bỏ */
         var vm = v.toUpperCase().replace(/\s+/g, ''), vt = v.toLowerCase();
         var hs = p.hs.filter(function (x) { return String(x.ma).toUpperCase() === vm; });
         if (!hs.length) hs = p.hs.filter(function (x) { return String(x.ten).toLowerCase() === vt; });
@@ -924,7 +954,19 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       }, function (e) { bao('tlBao', e.message); });
     }
     $('tlTao').onclick = tao;
+    function layPH() { return PH ? Promise.resolve(PH) : G.rpc('gp_phieu_ma', { p_lop: lop0 }).then(function (p) { PH = p; return p; }); }
+    $('tlChung').onclick = function () {
+      var ds = (BANG && BANG.giao || []).filter(function (g) { return !g.dong && !g.khoa_do; }).slice().reverse();
+      if (!ds.length) return bao('tlBao', 'Lớp chưa có bài nào đang mở — giao bài trước rồi tạo tin nhắn.');
+      var t = 'Chào các em lớp ' + LOP.ten + ', đây là ' + (ds.length > 1 ? ds.length + ' bài' : 'bài') + ' tiếng Anh thầy/cô giao' + (ds.length > 1 ? ', các em làm lần lượt nhé:' : ':') + '\n'
+        + ds.map(function (g, i) { return (ds.length > 1 ? (i + 1) + '. ' : '') + g.ten + (g.han ? ' (hạn ' + G.gioVN(g.han) + ')' : '') + ': ' + linkBai(g.ma_giao); }).join('\n') + '\n'
+        + 'Mỗi em vào bằng MÃ HỌC SINH của mình (trên phiếu thầy/cô đã phát). Quên mã thì nhắn riêng thầy/cô. Làm xong nhớ bấm «Nộp bài» nhé.';
+      $('tlCa').innerHTML = '<div class="dich" style="margin-top:4px">Dán vào nhóm Zalo của lớp — tin chung KHÔNG có mã của em nào (mã riêng nằm trên phiếu in).</div><textarea readonly rows="8" style="width:100%">' + E(t) + '</textarea><div class="hang"><button class="chinh" id="tlChepChung">📋 Chép tin chung</button></div>';
+      $('tlChepChung').onclick = function () { chep(t, this); };
+    };
+    $('tlChung').onclick();   /* VA-GVTINCHUNG1: soạn sẵn ngay */
     $('tlMa').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tao(); } });
+    $('tlMa').addEventListener('input', function () { $('tlKq').innerHTML = ''; bao('tlBao', ''); });   /* VA-GVSOIBUOC-21-12 ⑧ (Codex B7): đổi mã/tên → bỏ tin của em trước */
     $('tlMa').focus();
   }
 
@@ -937,7 +979,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         + '<div id="inPhieu"><div class="phieu">' + p.hs.map(function (x) {
           return '<div><b>' + E(x.ten) + '</b> <span class="mau">' + E(p.lop) + '</span><div class="m">' + E(x.ma) + '</div><div class="hd">Mở link bài thầy/cô gửi, gõ mã này, làm xong bấm «Nộp bài». Giữ kín mã của mình.</div><button class="nho khongin" data-chepma="' + E(x.ten) + '|' + E(x.ma) + '">📋 Chép tin nhắn</button> <button class="nho khongin" data-tinlink="' + E(x.ten) + '|' + E(x.ma) + '">💬 Kèm link bài</button></div>';
         }).join('') + '</div></div>');
-      $('inPhieu').onclick = function (e) { var bt = e.target.closest('[data-tinlink]'); if (bt) { var cl = bt.dataset.tinlink, kl = cl.lastIndexOf('|'); return chep(tinBai(cl.slice(0, kl), cl.slice(kl + 1)), bt); }   /* VA-GVTINLINK-20-12 */
+      $('inPhieu').onclick = function (e) { var bt = e.target.closest('[data-tinlink]'); if (bt) { var cl = bt.dataset.tinlink, kl = cl.lastIndexOf('|'), tb = tinBai(cl.slice(0, kl), cl.slice(kl + 1)); if (!tb) { bt.textContent = 'Lớp chưa có bài đang mở'; return; } return chep(tb, bt); }   /* VA-GVSOIBUOC-21-12 ⑨ */   /* VA-GVTINLINK-20-12 */
         var b = e.target.closest('[data-chepma]'); if (!b) return; var cm = b.dataset.chepma, kc = cm.lastIndexOf('|'), t = [cm.slice(0, kc), cm.slice(kc + 1)];   /* VA-GVL7 #14: tên có «|» không cắt sai mã */   /* VA-GVPTSOI5SUA-08-12: chép TỪNG em, không chép cả lớp */
         chep('Chào phụ huynh em ' + t[0] + ', mã làm bài tiếng Anh của con là ' + t[1] + '. Con mở link bài thầy/cô gửi, gõ mã rồi làm bài. Nhờ phụ huynh giữ riêng mã này giúp con.', b); };
     }, function (e) { bao('baoChung', e.message); });
@@ -967,8 +1009,10 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         + '<label>Tên bài (học sinh thấy)</label><input id="gTen" maxlength="120">'
         + (function () { var kh = DSLOP.filter(function (l) { return l.id !== LOP.id && l.khoi === LOP.khoi; });   /* VA-GVPT10MUC-08-12 ⑤ */
             return kh.length ? '<label>Giao cùng lúc cho lớp khác (cùng khối ' + LOP.khoi + ')</label><div class="chips" id="gLopKhac">' + kh.map(function (l) { return '<label><input type="checkbox" value="' + l.id + '" data-ten="' + E(l.ten) + '"> ' + E(l.ten) + '</label>'; }).join('') + '</div><div class="dich">Mỗi lớp một link riêng.</div>' : ''; })()
-        + '<div class="hang"><button class="vang" id="gXem">Xem trước</button><button class="chinh" id="gGiao" disabled>Giao bài</button><span class="dich">Bấm «Xem trước» — xem xong nút «Giao bài» mới sáng.</span></div><div id="gBao"></div></div><div class="gPhai"><div id="gXemND"></div></div></div>'   /* VA-GVPTUI2-08-12 C8 */
-        + '<h3>Game từ vựng để luyện thêm</h3><div class="dich">Gửi link này cho học sinh luyện thêm, không cần mã, không lưu điểm.</div><div class="hang"><span class="link" id="gGame"></span><button class="nho" id="gChepGame">Chép</button></div>';
+        + '<div class="hang"><button class="vang" id="gXem">Xem trước</button><button class="chinh" id="gGiao" disabled>Giao bài</button><span class="dich">«Xem trước» để soát câu hỏi — không bắt buộc.</span></div><div id="gBao"></div></div><div class="gPhai"><div id="gXemND"></div></div></div>'   /* VA-GVPTUI2-08-12 C8 */
+        + '<h3>Game từ vựng để luyện thêm</h3><div class="dich">Chọn bài rồi gửi link cho học sinh luyện thêm — không cần mã, không lưu điểm. Mỗi Unit có một game riêng; đề kiểm tra không có game riêng — ôn cho đề thì gửi link game của từng Unit trong đề.</div>'   /* VA-GVGAMECHON2-21-12: thầy hỏi «sao chỉ có 10 unit, không có bài test» */
+        + '<label for="gGameBai">Bài</label><select id="gGameBai"></select>'   /* ==VA-GVGAMECHON-21-12== thầy 21/12: «cho phép chọn bài ở đây — nhiều giáo viên tưởng chỉ có 1 bài» */
+        + '<div class="hang"><span class="link" id="gGame"></span><button class="nho" id="gChepGame">Chép</button></div>';
       $('tGiao').innerHTML = '<h2>Giao bài</h2>' + (TOI.khoa_no && LOP.id !== TOI.lop_mien ? '<div class="bao canh">Lớp này đang tạm dừng giao bài mới vì ví chưa đủ tiền — nạp ví (ở danh sách lớp) để giao tiếp. Lớp miễn phí vẫn giao được.</div>' : '') + h2;   /* VA-GVL8: giữ cảnh báo sau khi dựng form */
       var nh0 = NHAP[LOP.id]; if (nh0 && !nh0.dung && nh0.khoi === LOP.khoi && $('gNguon').querySelector('option[value="' + nh0.ng + '"]')) $('gNguon').value = nh0.ng;   /* VA-GVNHAP */
       $('gNguon').onchange = function () { var nh1 = NHAP[LOP.id]; if (nh1) nh1.dung = true; doiNguon(); }; doiNguon();
@@ -979,16 +1023,23 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   var ND_CHON = null, LUOT_TAI = 0;
   function doiNguon() {
     var ng = $('gNguon').value, de = /^de-/.test(ng), luot = ++LUOT_TAI;   /* VA-GVPTSOI5SUA-08-12: phản hồi đến muộn của bài cũ không được ghi đè */
-    ND_CHON = null; $('gXem').disabled = true;
+    ND_CHON = null; $('gXem').disabled = true; $('gGiao').disabled = true;   /* VA-GVGIAONGAY-21-12: chỉ tắt lúc đang tải */
     var kh0 = $('gNhanh').querySelector('[data-h=""]'); if (kh0) { kh0.hidden = de; if (de && kh0.classList.contains('on')) kh0.classList.remove('on'); }   /* VA-GVPTUI2-08-12 C5: đề kiểm tra phải có hạn */
-    $('gGiao').disabled = true; $('gXemND').innerHTML = ''; bao('gBao', '');
+    $('gXemND').innerHTML = ''; bao('gBao', '');
     if ($('gPhut')) $('gPhut').value = '';   /* VA-GVL7GIAO #13: đổi bài thì bỏ giới hạn phút cũ */
     var mu = ng.match(/u(\d+)$/);
-    $('gGame').textContent = GOC_HS + '/game-tu-vung.html?nguon=truong&lop=' + LOP.khoi + (mu ? '&bai=' + mu[1] : '');
+    /* VA-GVGAMECHON-21-12: ô chọn Unit cho game — danh sách lấy từ các Unit trong ô chọn nguồn (bỏ đề kiểm tra / đề ôn); mặc định theo bài đang chọn ở trên */
+    var sg = $('gGameBai');
+    if (sg && !sg.options.length) {
+      [].forEach.call($('gNguon').options, function (o) { var m = String(o.value).match(/u(\d+)$/); if (!m || /^(de|on)-/.test(o.value) || sg.querySelector('option[value="' + m[1] + '"]')) return; var x = document.createElement('option'); x.value = m[1]; x.textContent = o.textContent; sg.appendChild(x); });
+      sg.onchange = function () { $('gGame').textContent = GOC_HS + '/game-tu-vung.html?nguon=truong&lop=' + LOP.khoi + '&bai=' + sg.value; };
+    }
+    if (sg && mu && sg.querySelector('option[value="' + mu[1] + '"]')) sg.value = mu[1];
+    $('gGame').textContent = GOC_HS + '/game-tu-vung.html?nguon=truong&lop=' + LOP.khoi + (sg && sg.value ? '&bai=' + sg.value : (mu ? '&bai=' + mu[1] : ''));
     $('gChepGame').onclick = function () { chep($('gGame').textContent, this); };
     G.taiNoiDung(ng).then(function (nd) {
       if (luot !== LUOT_TAI) return;
-      ND_CHON = nd; $('gXem').disabled = false;
+      ND_CHON = nd; $('gXem').disabled = false; $('gGiao').disabled = !!window.__gvDangGiao;   /* VA-GVGIAONGAY-21-12 · VA-GVC1C2-21-12 C1 (Codex B9): đang giao thì giữ tắt */
       var on = /^on-/.test(ng);   /* VA-GVPTONTHI-20-12: đề ôn — tên riêng, mặc định giao CẢ đề, lời giải ngay, nộp không giới hạn */
       $('gTen').value = de ? nd.ten + ' — Đề 1' : on ? 'Lớp ' + nd.lop + ' · ' + nd.ten : 'Unit ' + nd.unit + ': ' + nd.ten;   /* VA-GVONTENLOP-20-12: thầy «không thấy nói lớp mấy» → tên bài đề ôn kèm lớp */
       var dem = {}; G.phang(nd).forEach(function (x) { dem[x.nhom] = (dem[x.nhom] || 0) + 1; });
@@ -1007,8 +1058,18 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   }
   document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('#gPhan')) demChon(); });
   /* đổi phần / tên / hạn sau khi đã xem trước → phải xem trước lại (ChatGPT 08/12) */
-  document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('#gPhan,#gTen,#gHan') && $('gGiao')) { $('gGiao').disabled = true; $('gXemND').innerHTML = ''; } }, true);
-  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('#gPhan,#gHan,#gLopKhac,#gPhut,#gSoLan,#gXao,#gHien') && $('gGiao')) { $('gGiao').disabled = true; $('gXemND').innerHTML = ''; } }, true);
+  /* ==VA-GVNHACXEM-21-12== thầy 21/12: «bấm vào giao bài thì nhắc bấm xem trước». Nút tắt không nhận cú bấm → cho cú bấm xuyên qua (pointer-events:none)
+     xuống hàng chứa nó, rồi bắt ở đây theo toạ độ. Chỉ nhắc khi CHƯA có bản xem trước (đang giao thì im). */
+  (function () { var st = document.createElement('style'); st.textContent = '#gGiao:disabled{pointer-events:none}'; document.head.appendChild(st); })();
+  document.addEventListener('click', function (e) {
+    var g = $('gGiao'); if (!g || !g.disabled || e.target === g) return;
+    var r = g.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+    if ($('gXemND') && $('gXemND').innerHTML.trim()) return;
+    bao('gBao', 'Đang tải bài — chờ một chút rồi bấm «Giao bài».');
+    var x = $('gXem'); if (x) { x.style.outline = '3px solid var(--do)'; x.style.outlineOffset = '2px'; setTimeout(function () { x.style.outline = ''; }, 1600); }
+  }, true);
+  document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('#gPhan,#gTen,#gHan') && $('gGiao')) { $('gXemND').innerHTML = ''; } }, true);
+  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('#gPhan,#gHan,#gLopKhac,#gPhut,#gSoLan,#gXao,#gHien') && $('gGiao')) { $('gXemND').innerHTML = ''; } }, true);
   /* ==VA-GVPTCHONCAU-09-12== thầy 09/12 «chọn nhiều kỹ năng, mỗi kỹ năng bao nhiêu câu, tự chọn hoặc máy chọn» (đề xuất 1+2+3):
      ① mỗi kỹ năng một dòng: tích + ô số câu (− / +) · ② 🎲 Máy chọn (ngẫu nhiên, «Đổi bộ») hoặc ✋ Tự chọn (danh sách câu) ·
      Đọc/Nghe đi theo CẢ bài (không cắt lẻ câu) · ③ mẫu nhanh: Ôn nhanh 15 · Đủ kỹ năng ~25 · Kiểm tra 30.
@@ -1089,7 +1150,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     Array.prototype.forEach.call($('gPhan').querySelectorAll('.oMau'), function (b) { b.classList.toggle('on', b.dataset.mau === MAU_DANG); });
     demChon();
     if (MAU_DANG) { var n = cauChon().ds.length, mu = MAU[MAU_DANG]; if (n !== mu.tong) $('gTong').textContent += ' (' + mu.ten + ': bài này có ' + n + ' câu phù hợp — giữ nguyên bài đọc/nghe.)'; }   /* C-06 */
-    if ($('gGiao')) $('gGiao').disabled = true; if ($('gXemND')) $('gXemND').innerHTML = '';
+    if ($('gXemND')) $('gXemND').innerHTML = '';
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('button') : null; if (!t || !t.closest('#gPhan')) return;
@@ -1125,10 +1186,10 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     var v = $('gHan') && $('gHan').value, o = $('gHanDoc'); if (!o) return;
     o.textContent = v ? 'Hạn đã chọn: ' + v.slice(11, 16) + ' ngày ' + v.slice(8, 10) + '/' + v.slice(5, 7) + '/' + v.slice(0, 4) + ' (giờ Việt Nam)' : 'Chưa đặt hạn.';
   }
-  document.addEventListener('input', function (e) { if (e.target.id === 'gHan') { hienHan(); var gn = $('gNhanh'); if (gn) Array.prototype.forEach.call(gn.children, function (x) { x.classList.remove('on'); }); $('gGiao').disabled = true; $('gXemND').innerHTML = ''; } });   /* VA-GVL7GIAO #13 */
+  document.addEventListener('input', function (e) { if (e.target.id === 'gHan') { hienHan(); var gn = $('gNhanh'); if (gn) Array.prototype.forEach.call(gn.children, function (x) { x.classList.remove('on'); }); $('gXemND').innerHTML = ''; } });   /* VA-GVL7GIAO #13 */
   $('tGiao').addEventListener('click', function (e) {
     var nh = e.target.closest('#gNhanh [data-h]');
-    if (nh) { datHan(nh.dataset.h); Array.prototype.forEach.call($('gNhanh').children, function (x) { x.classList.toggle('on', x === nh); }); $('gGiao').disabled = true; $('gXemND').innerHTML = ''; return; }   /* VA-GVPTUI2-08-12 C5: bản xem trước hạn cũ không được ở lại */
+    if (nh) { datHan(nh.dataset.h); Array.prototype.forEach.call($('gNhanh').children, function (x) { x.classList.toggle('on', x === nh); }); $('gXemND').innerHTML = ''; return; }   /* VA-GVPTUI2-08-12 C5: bản xem trước hạn cũ không được ở lại */
     if (e.target.id === 'gTatCa' || e.target.id === 'gBoHet') { var het = e.target.id === 'gTatCa'; Object.keys(CHON).forEach(function (k) { var c = CHON[k]; datMay(k); c.on = het; if (het) c.n = c.ids.length; dongBo(k); }); MAU_DANG = ''; sauDoi(true); return; }   /* VA-GVPTCHONCAU-09-12 */
     if (e.target.id === 'gXem') {
       if (!ND_CHON) return bao('gBao', 'Đang tải bài — chờ một chút.');
@@ -1152,26 +1213,36 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     if (e.target.id === 'gGiao') {
       var c2 = cauChon(), v = $('gHan').value, ngG = $('gNguon').value;
       if (!$('gTen').value.trim()) return bao('gBao', 'Đặt tên bài trước khi giao.');   /* VA-GVL8: kiểm lại lúc gửi */
-      if (v && new Date(v + ':00+07:00') <= new Date()) { $('gGiao').disabled = true; return bao('gBao', 'Hạn nộp đã qua — chọn hạn mới rồi xem trước lại.'); }
+      if (v && new Date(v + ':00+07:00') <= new Date()) return bao('gBao', 'Hạn nộp đã qua — chọn hạn mới.');
       /* VA-GVPT10MUC-08-12 ②: lớp đã có bài cùng nguồn → hỏi trước (ảnh thầy 08/12: hai cột «Unit 1» giao trùng) */
+      if (!$('gXemND').innerHTML.trim()) {   /* VA-GVGIAONGAY-21-12: chưa xem trước → kiểm như «Xem trước» rồi hỏi lại một câu */
+        if (!ND_CHON) return bao('gBao', 'Đang tải bài — chờ một chút.');
+        if (!c2.ds.length) return bao('gBao', 'Chọn ít nhất một phần.');
+        if (/^de-/.test(ngG) && !v) return bao('gBao', 'Đề kiểm tra cần hạn nộp — chọn hạn trước.');
+        if ($('gHien') && $('gHien').value === 'han' && !v) return bao('gBao', 'Bạn chọn «xem đáp án sau hạn» — hãy đặt hạn nộp, hoặc đổi lựa chọn xem đáp án.');
+        var lopN = [LOP.ten].concat(Array.prototype.map.call(document.querySelectorAll('#gLopKhac input:checked'), function (x) { return x.dataset.ten; }));
+        if (!confirmTv('Giao «' + $('gTen').value.trim() + '» · ' + c2.ds.length + ' câu · ' + (v ? 'hạn ' + v.slice(11, 16) + ' ngày ' + v.slice(8, 10) + '/' + v.slice(5, 7) : 'không hạn') + '\nCho lớp: ' + lopN.join(', ') + '\n\nGiao ngay? (Muốn soát câu hỏi thì bấm Huỷ rồi «Xem trước».)')) return;
+      }
       var trung = BANG.giao.filter(function (x) { return x.nguon === ngG; });
       if (trung.length && !confirmTv('Lớp ' + LOP.ten + ' đã có ' + trung.length + ' bài cùng nguồn: «' + trung[0].ten + '». Vẫn giao thêm một bài nữa?')) return;
       var lopKhac = Array.prototype.filter.call(document.querySelectorAll('#gLopKhac input:checked'), function () { return true; }).map(function (x) { return { id: x.value, ten: x.dataset.ten }; });
-      $('gGiao').disabled = true; Array.prototype.forEach.call(document.querySelectorAll('[data-giaongay]'), function (x) { x.disabled = true; x.textContent = 'Đang giao…'; });   /* VA-GVPTUI3-08-12 V8 */
+      window.__gvDangGiao = 1; $('gGiao').disabled = true; Array.prototype.forEach.call(document.querySelectorAll('[data-giaongay]'), function (x) { x.disabled = true; x.textContent = 'Đang giao…'; });   /* VA-GVPTUI3-08-12 V8 */
       var lopId0 = LOP.id, lopTen0 = LOP.ten; if ($('gXem')) $('gXem').disabled = true;   /* VA-GVL9: đang giao thì không xem trước lại */
       var chup = { p_nguon: ngG, p_phien_ban: ND_CHON.phien_ban, p_ten: $('gTen').value, p_phan: c2.phan, p_ds: c2.ds.map(function (x) { return x.c.id; }), p_han: v ? new Date(v + ':00+07:00').toISOString() : null };   /* VA-GVPTSOI5-08-12: chụp lúc bấm */
       if ($('gPhut') && $('gPhut').value) chup.p_phut = +$('gPhut').value;
       if ($('gSoLan')) { chup.p_so_lan = +$('gSoLan').value; chup.p_xao = !!$('gXao').checked; chup.p_hien = $('gHien').value; }   /* VA-GVTUYCHINH-10-12 */   /* ==VA-GVPTGIO-09-12== chỉ gửi khi có giới hạn → máy chủ chưa chạy SQL 11 vẫn giao bài thường được */
-      var mayc = {};   /* ==VA-GVGIAOMOTLAN-10-12== MỘT mã yêu cầu cho mỗi lớp trong lượt bấm này; «Thử lại» gửi lại đúng mã → máy chủ (SQL 18) trả bài đã tạo, không tạo trùng */
+      var khoaLuot = JSON.stringify(chup) + '|' + lopId0 + '|' + lopKhac.map(function (x) { return x.id; }).join(',');   /* VA-GVC1C2-21-12 C1: cùng nội dung → cùng mã yêu cầu (máy chủ trả bài đã tạo) */
+      if (!window.__gvLuot || window.__gvLuot.k !== khoaLuot) window.__gvLuot = { k: khoaLuot, m: {} };
+      var mayc = window.__gvLuot.m;   /* ==VA-GVGIAOMOTLAN-10-12== MỘT mã yêu cầu cho mỗi lớp trong lượt bấm này; «Thử lại» gửi lại đúng mã → máy chủ (SQL 18) trả bài đã tạo, không tạo trùng */
       var maYc = function (lid) { if (!mayc[lid]) mayc[lid] = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }); return mayc[lid]; };
       var thamSo = function (lid) { var o = { p_lop: lid }; for (var k in chup) o[k] = chup[k]; o.p_ma_yc = maYc(lid); return o; };
       G.rpc('gp_giao_bai', thamSo(LOP.id))
         .then(function (r) {
           var l = linkBai(r.ma_giao), them = [];
           var tiep = lopKhac.reduce(function (p, lk) { return p.then(function () { return G.rpc('gp_giao_bai', thamSo(lk.id)).then(function (r2) { them.push({ ten: lk.ten, l: linkBai(r2.ma_giao) }); }, function (er) { them.push({ ten: lk.ten, id: lk.id, loi: er.message }); }); }); }, Promise.resolve());
-          tiep.then(function () {   /* VA-GVPTSOI5-08-12: một mẫu cho mọi lớp, «Đã giao n/m lớp», Đóng ở cuối */
+          tiep.then(function () { window.__gvDangGiao = 0; window.__gvLuot = null;   /* VA-GVC1C2-21-12 C1: giao xong → bỏ mã lượt */   /* VA-GVPTSOI5-08-12: một mẫu cho mọi lớp, «Đã giao n/m lớp», Đóng ở cuối */
             var tat = [{ ten: lopTen0, l: l }].concat(them), ok = tat.filter(function (t) { return t.l; }).length;
-            var tieuDe = tat.length > 1 ? 'Đã giao ' + ok + '/' + tat.length + ' lớp' : 'Đã giao bài';
+            var tieuDe = tat.length > 1 ? 'Đã giao ' + ok + '/' + tat.length + ' lớp' : 'Đã giao bài cho lớp ' + lopTen0;   /* VA-GVC1C2-21-12 C1 (Codex B5) */
             hop('<h2>' + tieuDe + '</h2><p>Gửi link vào nhóm Zalo của từng lớp. Em mở link, gõ mã trên phiếu là làm được.</p>' + tat.map(function (t, i) {
                 return (tat.length > 1 ? '<h3>Lớp ' + E(t.ten) + '</h3>' : '') + (t.l ? '<div class="link">' + E(t.l) + '</div><div class="hang"><button class="chinh" data-chepk="' + i + '"' + (i === 0 ? ' id="chepL"' : '') + '>Chép link' + (tat.length > 1 ? ' lớp ' + E(t.ten) : '') + '</button>'
                   + (navigator.share ? '<button data-chiak="' + i + '">Chia sẻ…</button>' : '') + '</div>' : '<div class="bao loi">Chưa giao được: ' + E(t.loi) + '</div>' + (t.id ? '<div class="hang" data-olai="' + i + '"><button class="chinh" data-thulai="' + i + '">↻ Thử lại lớp ' + E(t.ten) + '</button></div>' : ''));   /* VA-GVTHULAI-09-12 (ChatGPT lần 8 M1): thử lại RIÊNG lớp lỗi, không gửi lại cả lượt */
@@ -1192,7 +1263,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
           delete NHAP[lopId0]; NHAP_BO = lopId0;   /* VA-GVNHAP: giao xong thì bỏ nháp */
           if (LOP && LOP.id === lopId0) { GSEL = null; moLop(lopId0); }   /* VA-GVPTUI3-08-12 V4: chọn bài vừa giao; đã sang lớp khác thì thôi */
           });
-        }, function (er) { $('gGiao').disabled = false; if ($('gXem')) $('gXem').disabled = false; Array.prototype.forEach.call(document.querySelectorAll('[data-giaongay]'), function (x) { x.disabled = false; x.textContent = 'Giao bài này'; }); bao('gBao', er.message); });
+        }, function (er) { window.__gvDangGiao = 0; $('gGiao').disabled = false; if ($('gXem')) $('gXem').disabled = false; Array.prototype.forEach.call(document.querySelectorAll('[data-giaongay]'), function (x) { x.disabled = false; x.textContent = 'Giao bài này'; }); bao('gBao', er.message); });
     }
   });
 })();

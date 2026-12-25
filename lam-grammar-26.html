@@ -176,10 +176,20 @@ section.phan{ background:#132634; border:1px solid rgba(255,255,255,.14); border
 .phead{ font-weight:800; color:var(--amber); margin-bottom:6px; } .pso{ color:var(--teal); }
 details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; padding:8px 12px; margin:8px 0; }
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
+.giaTag{ display:inline-block; margin:0 8px 4px 0; padding:2px 10px; border-radius:12px; background:rgba(62,232,211,.14); color:#9ff5e8; font-size:14px; line-height:1.45; font-weight:700; }
+/* ==VA-GIA03S5-19-12== khuôn luật «pc» (GIA 03 slide 5): trang nhẹ không có công tắc → dạng đầy đủ + bảng be luôn hiện */
+details.hoc .pcNgan, details.hoc .pcMui, details.hoc .pcSw{ display:none; }
+details.hoc .pcBe{ color:#E5C46F; } details.hoc .pcNot{ color:#E8B18F; } details.hoc .pcV{ color:#8ED5C6; } details.hoc .pcSai{ color:#ff8a80; } details.hoc .pcDung{ color:#6ee7b7; }
+details.hoc .pcCT{ display:inline-block; padding:2px 10px; border:2px solid rgba(229,196,111,.65); border-radius:10px; font-weight:800; }
+details.hoc .pcBe3{ display:inline-grid; grid-template-columns:auto auto auto; border:1px solid #5D7088; border-radius:8px; margin:6px 0 6px 8px; text-align:center; vertical-align:middle; } details.hoc .pcBe3>div{ padding:2px 8px; }
+details.hoc .pc3, details.hoc .pcHop{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin:6px 0; }
+details.hoc .qcNut{ display:none; } details.hoc .sgIng{ color:#E5C46F; } details.hoc .sgBo{ color:#E8B18F; } details.hoc .sgDb{ color:#8ED5C6; text-decoration:underline; } details.hoc .sg3{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; } details.hoc .sgVi{ font-size:.85em; color:#AEB9C8; }   /* VA-GIA03S6-19-12 */
+details.hoc .pcVi{ font-size:.85em; color:#AEB9C8; } details.hoc .pcO{ border:1px solid #5D7088; border-radius:8px; padding:4px 8px; } details.hoc .pcVach{ display:inline-block; width:14px; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +204,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +226,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="GIA26">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -256,7 +267,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div></div></details>
 <div class="cham"><div class="kick k-coral"><span class="dot"></span>🔍 Spot the mistake</div>
   <h2>Find the mistake 🔍</h2>
-  <div class="sub">Each sentence has ONE wrong word or is correct. Keep the people, the activity and the situation. Keep it as advice. Tap ONE wrong word, or tap ✓ No mistake. Each mistake is fixed by changing one word.</div>
+  <div class="sub">Keep the subject and change ONE word to fix each sentence. Tap that word, or tap ✓ No mistake.</div>
   <div class="vi">Mỗi câu có MỘT từ sai hoặc đúng sẵn. Giữ nguyên người, hoạt động và tình huống. Giữ nguyên là câu khuyên. Chạm vào MỘT từ sai, hoặc bấm ✓ No mistake. Mỗi lỗi sửa bằng cách đổi một từ.</div>
   <div>
     <div class="qitem" data-qn="22"><div class="qt"><span class="qno">S1</span></div><span class="qopt inline" data-q="s1">My</span> <span class="qopt inline" data-q="s1">grandma</span> <span class="qopt inline" data-q="s1">should</span> <span class="qopt inline" data-q="s1" data-ok="">walks</span> <span class="qopt inline" data-q="s1">every</span> <span class="qopt inline" data-q="s1">morning.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
@@ -306,9 +317,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="12" data-p="5">
 <div class="phead"><span class="pso">Phần 5/5</span> · ✅ Exit ticket · 3 questions · câu 16–18</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 💡 My advice · should / shouldn’t</summary><div class="kick k-lav"><span class="dot"></span>💡 My advice · should / shouldn't</div>
-  <div class="card">👍 <i>You <b>should</b> ___.</i> · 👎 <i>You <b>shouldn't</b> ___.</i></div>
-  <div class="card">😴 sleep: <i>go to bed early · stay up late</i><br>📚 study: <i>do your homework · play games all night</i><br>📱 phone: <i>turn it off · use it in bed</i><br>🍎 health: <i>drink water · eat too much candy</i></div>
-  <div class="vi">Mẫu: You should ___. You shouldn't ___.</div></details>
+  <h2>Minh is at the beach. What should he do?</h2>
+  <div class="vi">Trời 38 độ, biển có cờ đỏ. Minh NÊN làm gì, KHÔNG NÊN làm gì? Gõ hai câu vào chat.</div>
+  <div class="giaHinh"><div class="ghA"><svg viewBox="0 0 960 600" role="img" aria-label="A very hot beach, 38 degrees. Minh stands in the sun. His face is red. Near him: a hat, a bottle of water and a closed umbrella. In the sea: big waves, a red flag and a sign, danger."><clipPath id="gh2d"><rect width="960" height="600" rx="22"/></clipPath><g clip-path="url(#gh2d)"><rect x="0" y="0" width="960" height="600" rx="0" fill="#aee0f7"/><circle cx="150" cy="112" r="66" fill="#ffc83d"/><path d="M234 112 L262 112" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M217.957 161.374 L240.61 177.832" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M175.957 191.889 L184.61 218.518" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M124.043 191.889 L115.39 218.518" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M82.0426 161.374 L59.3901 177.832" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 112 L38 112" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M82.0426 62.626 L59.3901 46.1681" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M124.043 32.1113 L115.39 5.48167" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M175.957 32.1113 L184.61 5.48167" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M217.957 62.626 L240.61 46.1681" fill="none" stroke="#ffb01f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="128" font-family="Arial, sans-serif" font-weight="700" font-size="46" fill="#26324a" text-anchor="middle">38°C</text><rect x="0" y="250" width="960" height="170" rx="0" fill="#3f97cf"/><path d="M300 372 C320 294.3 396.6 262.8 440.7 306.9 C423.9 290.1 392.4 309 402.9 336.3 C409.2 361.5 457.5 367.8 484.8 372 Z" fill="#6db8e6" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M356.7 319.5 q24 -28 52 -30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M520 340 C540 271.92 604.64 244.32 643.28 282.96 C628.56 268.24 600.96 284.8 610.16 308.72 C615.68 330.8 658 336.32 681.92 340 Z" fill="#6db8e6" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M569.68 294 q24 -28 52 -30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 366 C50 295.7 117.4 267.2 157.3 307.1 C142.1 291.9 113.6 309 123.1 333.7 C128.8 356.5 172.5 362.2 197.2 366 Z" fill="#6db8e6" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.3 318.5 q24 -28 52 -30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 400 Q240 368 480 398 T960 384 V600 H0 Z" fill="#f3dca0"/><path d="M0 400 Q240 368 480 398 T960 384" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M806 420 V96" fill="none" stroke="#26324a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M806 420 V96" fill="none" stroke="#d9b07a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M806 100 L926 132 L806 170 Z" fill="#d6342c" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(806 268)"><rect x="-122" y="-46" width="244" height="92" rx="12" fill="#ffffff" stroke="#26324a" stroke-width="6"/><text x="0" y="16" font-family="Arial, sans-serif" font-weight="700" font-size="48" fill="#d6342c" text-anchor="middle">DANGER</text></g><g transform="translate(420 322) scale(1.12)"><ellipse cx="0" cy="172" rx="74" ry="13" fill="#dcbf7c"/><path d="M-22 118 v52 M22 118 v52" fill="none" stroke="#26324a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M-22 118 v52 M22 118 v52" fill="none" stroke="#f2a58b" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M-32 52 L-62 104" fill="none" stroke="#26324a" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M-32 52 L-62 104" fill="none" stroke="#f2a58b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 52 L64 22 L40 -26" fill="none" stroke="#26324a" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 52 L64 22 L40 -26" fill="none" stroke="#f2a58b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M-42 118 L-34 44 Q0 26 34 44 L42 118 Z" fill="#f2a58b" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 92 h92 l4 48 h-42 l-8 -20 l-8 20 h-42 Z" fill="#3b6fb5" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="0" r="40" fill="#f28f78" stroke="#26324a" stroke-width="5"/><path d="M-40 -4 C-46 -56 46 -56 40 -4 C24 -22 -16 -24 -40 -4 Z" fill="#26180f" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-14" cy="4" r="5" fill="#26324a"/><circle cx="14" cy="4" r="5" fill="#26324a"/><ellipse cx="0" cy="24" rx="9" ry="7" fill="#7a2f24" stroke="#26324a" stroke-width="4"/><path d="M-58 -30 q-9 13 0 21 q9 -8 0 -21 Z" fill="#7cc0ea" stroke="#26324a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-66 14 q-9 13 0 21 q9 -8 0 -21 Z" fill="#7cc0ea" stroke="#26324a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 -52 q-9 13 0 21 q9 -8 0 -21 Z" fill="#7cc0ea" stroke="#26324a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(180 500)"><ellipse cx="0" cy="26" rx="92" ry="13" fill="#dcbf7c"/><ellipse cx="0" cy="14" rx="88" ry="22" fill="#e2bf78" stroke="#26324a" stroke-width="5"/><path d="M-48 10 C-46 -52 46 -52 48 10 Q0 28 -48 10 Z" fill="#e2bf78" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-48 4 Q0 24 48 4 l0 -14 Q0 10 -48 -10 Z" fill="#d6483c" stroke="#26324a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(620 486)"><ellipse cx="2" cy="66" rx="44" ry="10" fill="#dcbf7c"/><path d="M-30 62 V-18 q0 -20 16 -28 v-14 h28 v14 q16 8 16 28 V62 Z" fill="#dff3fc" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-18" y="-76" width="36" height="18" rx="4" fill="#3b6fb5" stroke="#26324a" stroke-width="5"/><rect x="-28" y="-4" width="56" height="40" rx="0" fill="#3b6fb5"/><path d="M0 2 q-12 14 0 24 q12 -10 0 -24 Z" fill="#ffffff"/></g><g transform="translate(800 512)"><ellipse cx="0" cy="56" rx="124" ry="13" fill="#dcbf7c"/><path d="M-128 40 L118 -34" fill="none" stroke="#26324a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M-128 40 L118 -34" fill="none" stroke="#d9b07a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-78 -6 L104 -58 L112 -28 L-60 42 Q-86 26 -78 -6 Z" fill="#ffffff" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-78 -6 L-26 -21 L-10 23 L-60 42 Q-86 26 -78 -6 Z M22 -35 L64 -47 L72 -13 L34 5 Z" fill="#e8573f" stroke="#26324a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div><div class="ghC"><div class="card"><div class="ghV">👀 Look at Minh and the sea. <span class="ghNha">Write</span> <b>two</b> sentences.</div></div>
+    <div class="card"><div class="ghM">Minh <b>should</b> <span><span class="ghO">&nbsp;</span>.</span><br>He <b>shouldn’t</b> <span><span class="ghO">&nbsp;</span>.</span><div class="ghK ghT">🧩 <span>wear the hat</span> · <span>swim</span> · <span>drink water</span> · <span>stay in the sun</span> · <span>open the umbrella</span></div></div></div>
+    <details class="gmGoi"><summary class="gmNut">🏠 Answers</summary><div class="card ghXem">Minh <b>should wear</b> the hat.<br>Minh <b>should drink</b> water.<br>Minh <b>should open</b> the umbrella.<br>He <b>shouldn’t swim</b>.<br>He <b>shouldn’t stay</b> in the sun.</div></details></div></div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✅ Exit ticket · 3 minutes</div>
   <h2>Show what you learned</h2>
   <div class="sub">Read the whole sentence, then choose.</div>
@@ -323,7 +336,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà</div>
   <h2>Trước buổi học sau…</h2>
-  <div class="btvnDs"><div class="btvnTieu">📚 Việc cần làm ở nhà</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnNut">🗣 Bạn em lúc nào cũng mệt ở trường. Viết ba câu khuyên: hai câu có should, một câu có shouldn’t.<br><b>✍ Viết vào vở và mang đến buổi học sau; không cần gửi riêng.</b></div><div class="btvnDong">⚡ Quick should / shouldn’t — luyện should / shouldn’t + V</div></div>
+  <div class="btvnDs"><div class="btvnTieu">📚 Việc cần làm ở nhà</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnNut">🗣 Bạn em lúc nào cũng mệt ở trường. Viết ba câu khuyên: hai câu có should, một câu có shouldn’t. Ví dụ: You should drink more water.<br><b>✍ Viết vào vở và mang đến buổi học sau; không cần gửi riêng.</b></div><div class="btvnDong">⚡ Quick should / shouldn’t — luyện should / shouldn’t + V</div></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -337,7 +350,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'GIA26', PRE = 'GI-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"w1": {"buoc": ["Trước ô có <b>should</b>.", "Sau should động từ để nguyên → <b>have</b>."], "vi_sao_sai": "<b>to have</b> thừa to: sau should là động từ ngay."}, "w2": {"buoc": ["Đau răng thì đi khám là việc nên làm.", "Nên làm → <b>should</b>."], "vi_sao_sai": "<b>shoulds</b> sai: should không thêm s."}, "w3": {"buoc": ["Mắt đang đau: nhìn điện thoại nhiều giờ là <b>không nên</b>.", "Không nên → <b>shouldn't</b>."], "vi_sao_sai": "Tiếng Anh không nói <b>don't should</b>. Phủ định của should là shouldn't."}, "w4": {"buoc": ["Trước ô có <b>should</b>.", "Sau should động từ để nguyên → <b>do</b>."], "vi_sao_sai": "<b>doing</b> thừa -ing: sau should là động từ nguyên mẫu."}, "w5": {"buoc": ["Sau ô là <b>a bad cold</b>: danh từ.", "Đi với danh từ → <b>because of</b>."], "vi_sao_sai": "<b>because</b> cần chủ ngữ và động từ theo sau."}, "s1": {"buoc": ["Trước chữ ấy có <b>should</b>.", "Sau should động từ để nguyên → <b>walk</b>."], "vi_sao_sai": "<b>should</b> đúng rồi. Chữ sai là walks: sau should không thêm s."}, "s2": {"buoc": ["Ngày mai kiểm tra: xem video cả đêm là <b>không nên</b>.", "Không nên → <b>shouldn't</b>."], "vi_sao_sai": "<b>watch</b> đúng rồi: sau should, shouldn't động từ để nguyên."}, "s3": {"buoc": ["Trước chữ ấy có <b>should</b>.", "Sau should động từ để nguyên → <b>eat</b>."], "vi_sao_sai": "<b>should</b> đúng rồi. Chữ sai là ate: ate là quá khứ của eat."}, "s4": {"buoc": ["Ngồi sát TV là <b>không nên</b>.", "shouldn't + <b>sit</b>. Câu này đúng."], "vi_sao_sai": "<b>sit</b> đúng rồi: sau shouldn't động từ để nguyên."}, "s5": {"buoc": ["Đau chân thì đi khám là việc nên làm.", "Nên làm → <b>should</b>."], "vi_sao_sai": "<b>see</b> đúng rồi: see a doctor là đi khám."}, "s6": {"buoc": ["Trước chữ ấy có <b>should</b>.", "Sau should động từ để nguyên → <b>brush</b>."], "vi_sao_sai": "<b>should</b> đúng rồi. Chữ sai là brushes: sau should không thêm -es."}, "p1": {"buoc": ["Đang khó ngủ: uống cà phê buổi tối là <b>không nên</b>.", "Không nên → <b>shouldn't</b>."], "vi_sao_sai": "<b>should</b> là nên. Cà phê buổi tối làm khó ngủ hơn."}, "p2": {"buoc": ["Trước ô có <b>should</b>.", "Sau should động từ để nguyên → <b>drink</b>."], "vi_sao_sai": "<b>drinks</b> thừa s: sau should không thêm s, dù chủ ngữ là She."}, "p3": {"buoc": ["Trước ô có <b>should</b>.", "Sau should động từ để nguyên → <b>read</b>."], "vi_sao_sai": "<b>reading</b> thừa -ing: sau should là động từ nguyên mẫu."}, "p4": {"buoc": ["Chơi game tới nửa đêm nên ở trường luôn mệt: thức khuya là <b>không nên</b>.", "Không nên → <b>shouldn't</b>."], "vi_sao_sai": "Tiếng Anh không nói <b>doesn't should</b>. Phủ định của should là shouldn't."}, "p5": {"buoc": ["Điện thoại hại giấc ngủ: dùng trên giường là <b>không nên</b>.", "Không nên → <b>shouldn't</b>."], "vi_sao_sai": "<b>shouldn't to</b> thừa to: sau shouldn't là động từ ngay."}, "e1": {"buoc": ["Đang sốt cao: đi học hôm nay là <b>không nên</b>.", "Không nên → <b>shouldn't</b>."], "vi_sao_sai": "<b>should</b> là nên. Sốt cao thì phải nghỉ."}, "e2": {"buoc": ["Trước ô có <b>should</b>.", "Sau should động từ để nguyên → <b>eat</b>."], "vi_sao_sai": "<b>to eat</b> thừa to: sau should là động từ ngay."}, "e3": {"buoc": ["Hay quên bài tập: xem lại cặp mỗi tối là việc nên làm.", "Nên làm → <b>should</b>."], "vi_sao_sai": "<b>should to</b> thừa to: sau should là động từ ngay."}, "#8.11": {"buoc": ["Đang đau bụng: ăn nhiều kem là <b>không nên</b>.", "shouldn't + động từ nguyên mẫu → <b>shouldn't eat</b>."], "vi_sao_sai": "<b>should eat</b> là nên ăn, mà bạn ấy đang đau bụng."}, "#8.12": {"buoc": ["Mệt sau hai tiếng làm bài: đi lại vài phút là việc nên làm.", "should + động từ nguyên mẫu → <b>should walk</b>."], "vi_sao_sai": "<b>should to walk</b> thừa to: sau should là động từ ngay."}, "#8.13": {"buoc": ["Hay buồn ngủ trong lớp: đi ngủ sớm hơn là việc nên làm.", "should + động từ nguyên mẫu → <b>should go</b>."], "vi_sao_sai": "<b>goes</b> thừa -es: sau should không thêm đuôi."}, "#8.14": {"buoc": ["Thứ Hai có bài kiểm tra lớn: xem TV cả cuối tuần là <b>không nên</b>.", "shouldn't + động từ nguyên mẫu → <b>shouldn't watch</b>."], "vi_sao_sai": "<b>should watch</b> là nên xem, trái với ý câu trước."}, "#8.15": {"buoc": ["Điện thoại để cạnh giường nên khó ngủ: tắt máy là việc nên làm.", "should + động từ nguyên mẫu → <b>should turn</b> it off."], "vi_sao_sai": "<b>turns</b> thừa s: sau should không thêm s."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -568,9 +581,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -579,6 +592,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -601,17 +615,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

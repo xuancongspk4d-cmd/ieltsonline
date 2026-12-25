@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C8L3 · A Terrible Dream 🐍 · làm bài</title>
+<title>A1 RW Ch8 L3 · A Terrible Dream 🐍 · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,32 +217,48 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC8L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C8L3 · A Terrible Dream 🐍</h1>
+<h1>A1 RW Ch8 L3 · A Terrible Dream 🐍</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="8" data-p="1">
-<div class="phead"><span class="pso">Phần 1/6</span> · 📖 Read · Tammy’s email · câu 1–2</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/4</span> · ✍ Skill check · look back · câu 1–2</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · What is “it”?</summary><div class="kick"><span class="dot"></span>Reading skill</div>
+  <h2>What is “it”? <span class="glow">Look back!</span> 👀</h2>
+  <div class="vi">Gặp it, they, them thì nhìn LẠI phía trước, tìm danh từ. Có hai danh từ thì thay thử từng cái vào câu: cái nào hợp nghĩa mới đúng.</div>
+  <div class="grid"><div class="card"><div class="big">it → ONE thing, animal or idea</div><div class="sub">🐶 I have a dog. <b>It</b> is brown. &nbsp; <b>it = the dog</b></div></div> <div class="card"><div class="big">they / them → TWO or more</div><div class="sub">🐱 I have two cats. <b>They</b> sleep on my bed. &nbsp; <b>they = the cats</b></div></div></div>
+  <div><div class="card"><div class="big">🧢 I put my hat on a chair, and the wind took <b>it</b>. &nbsp; Try both words:</div><div class="sub">it = the chair? ❌ &nbsp; <i>The wind took the <b>chair</b>.</i></div><div class="sub">it = the hat ✅ &nbsp; <i>The wind took the <b>hat</b>.</i></div></div></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · look back</div>
+  <h2>Read. What do the words mean? ⏱ 2 min</h2>
+  <div class="vi">Đọc cả đoạn, nhìn lại phía trước, thay thử vào câu rồi mới chọn.</div>
+  <div class="card"><div class="sub">📦 Last Sunday, Tom found an old box under some flowers. <b>It</b> was very heavy, so his sister helped him. Inside, there were two keys. Tom cleaned <b>them</b>, but they didn’t open any door in the house.</div></div>
+  <div class="grid twocol"><div class="card"><div class="qitem" data-qn="62"><div class="qt"><span class="qno">1</span>“It was very heavy.”   <span>It = ?</span></div><div class="qopt" data-q="SK62" data-ok="">A · the box</div><div class="qopt" data-q="SK62">B · his sister</div><div class="qopt" data-q="SK62">C · the house</div></div></div><div class="card"><div class="qitem" data-qn="63"><div class="qt"><span class="qno">2</span>“Tom cleaned them.”   <span>them = ?</span></div><div class="qopt" data-q="SK63">A · the flowers</div><div class="qopt" data-q="SK63">B · the doors</div><div class="qopt" data-q="SK63" data-ok="">C · the keys</div></div></div></div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/4</span> · 📖 Read 1 · Tammy’s email · câu 3–6</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · before you read</div>
   <h2>Subject: <i>a terrible dream!</i> 💭</h2>
-  <div class="vi">Bấm chọn 2 ý em nghĩ sẽ tìm thấy trong hai email. Đọc xong quay lại kiểm tra.</div>
+  <div class="vi">Tammy viết thư cho bác sĩ Morandi. Em đoán trong hai email có gì? Chọn bao nhiêu ý cũng được. Đọc xong quay lại kiểm tra.</div>
+  <div class="sub">Tammy writes an email to <b>Dr. Morandi</b>. What will you find in the emails? Choose as many as you like.</div>
   <div class="grid">
     <div class="crow chk">what happened in the dream</div>
-    <div class="crow chk">how the person felt in the dream</div>
+    <div class="crow chk">how Tammy felt</div>
     <div class="crow chk">the price of a plane ticket</div>
     <div class="crow chk">what the dream means</div>
     <div class="crow chk">how to cook dinner</div>
     <div class="crow chk">advice from a doctor</div>
-  </div>
-  <div class="sub">💬 <b>Tammy</b> writes to <b>Dr. Morandi</b>, an <i>online psychotherapy expert</i>. What will she ask him?</div></details>
+  </div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">✉️ From Tammy · subject: a terrible dream!</div>
       <div class="rtext">
-        <div class="email"><b>From</b> tammy.semu@city.edu<br><b>To</b> dr.morandi@theonlinepsychotherapyexpert.com<br><b>Subject</b> a terrible dream!</div>
+        <div class="email"><b>From</b> tammy.semu@city.edu<br><b>To</b> dr.morandi@<wbr>theonlinepsychotherapyexpert.com<br><b>Subject</b> a terrible dream!</div>
         <p class="rp" data-p="0"><span class="pn">✉</span><span><span class="rs">Hello Dr. Morandi,</span></span></p>
         <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Last night I had a terrible dream—a nightmare!</span> <span class="rs">It began in my garden.</span> <span class="rs">I started to give the plants some water.</span> <span class="rs">Suddenly, a big yellow <b class="rw" data-nghia="a long thin animal with no legs">snake</b> appeared.</span> <span class="rs">I was <b class="rw" data-nghia="frightened of something">afraid</b>!</span> <span class="rs">I wanted to <b class="rw" data-nghia="leave quickly to get far from something">run away</b>, but I realized I wasn’t in my garden anymore—I was in the middle of a <b class="rw" data-nghia="a hot place with many trees close together">jungle</b>!</span> <span class="rs">There were a lot of trees, but I could still see my house.</span> <span class="rs">It was far away, but I ran toward it.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">I ran and ran and ran, but I could feel the snake right behind me.</span> <span class="rs">I tried to run fast, but I couldn’t.</span> <span class="rs">I felt so <b class="rw" data-nghia="feeling worried">stressed</b>!</span> <span class="rs">The snake got closer and closer.</span> <span class="rs">So I turned around to look at it.</span> <span class="rs">And there it was—right behind me, and it jumped up to <b class="rw" data-nghia="use its teeth to hurt someone">bite</b> me!</span> <span class="rs">But just before the snake could bite me, I woke up.</span> <span class="rs">My eyes opened, and I was in my bed.</span> <span class="rs">I felt afraid.</span></span></p>
@@ -250,53 +267,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 1–2</div>
+      <div class="rhead">Questions 3–6</div>
       <div class="rqs">
-      <div class="qgroup">
-        <div class="qhead">Questions 1–2 · Multiple choice</div>
-        <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-        <div class="qvi">Answer the question after each section of the email.</div>
-        <div class="qvi-vi">👉 Đọc xong mỗi phần thì trả lời câu hỏi của phần đó.</div>
-        <div class="qitem" data-qn="41"><div class="qt"><span class="qno">1</span>Where did Tammy’s dream begin?</div><div class="qopt" data-q="p41">A · in her bedroom</div><div class="qopt" data-q="p41" data-ok="">B · in her garden</div><div class="qopt" data-q="p41">C · in a jungle</div></div>
-        <div class="qitem" data-qn="42"><div class="qt"><span class="qno">2</span>What does Tammy ask Dr. Morandi at the end of her email?</div><div class="qopt" data-q="p42">A · Where is the snake now?</div><div class="qopt" data-q="p42" data-ok="">B · What does the dream mean?</div><div class="qopt" data-q="p42">C · How can she sleep better?</div></div>
-      </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="9" data-p="2">
-<div class="phead"><span class="pso">Phần 2/6</span> · 📖 Read · Dr. Morandi’s reply · câu 3–4</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">✉️ From Dr. Morandi · subject: Re: a terrible dream!</div>
-      <div class="rtext">
-        <div class="email"><b>From</b> dr.morandi@theonlinepsychotherapyexpert.com<br><b>To</b> tammy.semu@city.edu<br><b>Subject</b> Re: a terrible dream!</div>
-        <p class="rp" data-p="0"><span class="pn">✉</span><span><span class="rs">Hi Tammy,</span></span></p>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">That’s definitely a terrible dream!</span> <span class="rs">And there’s a lot happening in it, too.</span> <span class="rs">There are two important things to think about: the snake and running away.</span> <span class="rs">First, snakes in dreams have a lot of meanings.</span> <span class="rs">For example, they can <b class="rw" data-nghia="be a sign of something">represent</b> good health or a terrible <b class="rw" data-nghia="a feeling of being afraid">fear</b>.</span> <span class="rs">In your dream, you are afraid of the snake.</span> <span class="rs">I know that you are not afraid of them in real life, so the snake in your dream probably represents a terrible fear you have.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Also, the snake <b class="rw" data-nghia="followed you by running after you">chased</b> you in the dream, and you ran away from it.</span> <span class="rs">You were afraid.</span> <span class="rs">This means that you are <b class="rw" data-nghia="trying not to do something">avoiding</b>—running away from—a problem, or maybe a fear.</span> <span class="rs">Are you avoiding something in real life?</span> <span class="rs">Is it something you’re afraid of?</span> <span class="rs">Your dream is telling you to <b class="rw" data-nghia="find an answer to a problem">solve</b> this problem.</span> <span class="rs">Think about it.</span> <span class="rs">And watch out for snakes if you’re in the garden this weekend!</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">✍</span><span><span class="rs">Best,</span> <span class="rs">Dr. Morandi</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 3–4</div>
-      <div class="rqs">
-      <div class="qgroup">
-        <div class="qhead">Questions 3–4 · Multiple choice</div>
-        <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-        <div class="qvi">Answer the question after each section of the email.</div>
-        <div class="qvi-vi">👉 Đọc xong mỗi phần thì trả lời câu hỏi của phần đó.</div>
-        <div class="qitem" data-qn="43"><div class="qt"><span class="qno">3</span>What does Dr. Morandi say about snakes in dreams?</div><div class="qopt" data-q="p43">A · They have only one meaning.</div><div class="qopt" data-q="p43" data-ok="">B · They can have a lot of meanings.</div><div class="qopt" data-q="p43">C · They are always about real snakes.</div></div>
-        <div class="qitem" data-qn="44"><div class="qt"><span class="qno">4</span>What does Dr. Morandi tell Tammy to do?</div><div class="qopt" data-q="p44">A · sleep more at night</div><div class="qopt" data-q="p44" data-ok="">B · solve her problem</div><div class="qopt" data-q="p44">C · stay inside her house</div></div>
-      </div>
-      <div class="qgroup">
-        <div class="qhead">Back to your predictions 🔮</div>
-        <span class="qrule">Look at your predictions again. Were they correct?</span>
-        <div class="qvi">Which of your ideas were in the emails?</div>
-        <div class="qvi-vi">👉 Quay lại slide Predict — ý nào của em đúng?</div>
-      </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 3–4 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="55"><div class="tfrow tfcheck" data-qn="55"><div class="qt"><span class="qno">3</span>In the dream, Tammy gave water to some plants.</div><div class="tfwrap"><div class="qopt" data-q="tf55" data-ok="">True</div><div class="qopt" data-q="tf55">False</div></div></div></div>
+          <div class="qitem" data-qn="8"><div class="tfrow tfcheck" data-qn="8"><div class="qt"><span class="qno">4</span>The snake bit Tammy before she woke up.</div><div class="tfwrap"><div class="qopt" data-q="tf8">True</div><div class="qopt" data-q="tf8" data-ok="">False</div></div><span class="fix">✎ She woke up before the snake could bite her.</span></div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 5–6 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="65"><div class="qt"><span class="qno">5</span>Paragraph 1: “It began in my garden.”   <span>It = ?</span></div><div class="qopt" data-q="em65">A · the night</div><div class="qopt" data-q="em65">B · the email</div><div class="qopt" data-q="em65" data-ok="">C · the dream</div></div>
+          <div class="qitem" data-qn="64"><div class="qt"><span class="qno">6</span>Paragraph 1: “It was far away, but I ran toward it.”   <span>It = ?</span></div><div class="qopt" data-q="em64">A · the snake</div><div class="qopt" data-q="em64" data-ok="">B · her house</div><div class="qopt" data-q="em64">C · the garden</div></div>
+        </div>
       </div>
     </div>
   </div></div>
@@ -304,149 +290,95 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="10" data-p="3">
-<div class="phead"><span class="pso">Phần 3/6</span> · ✍ Read again · True or False · câu 5–11</div>
+<div class="phead"><span class="pso">Phần 3/4</span> · 📖 Read 2 · Dr. Morandi’s answer · câu 7–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">✉️ Tammy’s email + Dr. Morandi’s reply</div>
+      <div class="rhead">✉️ From Dr. Morandi · subject: Re: a terrible dream!</div>
       <div class="rtext">
-        <div class="email">✉️ <b>From Tammy</b> · subject: a terrible dream!</div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Last night I had a terrible dream—a nightmare!</span> <span class="rs">It began in my garden.</span> <span class="rs">I started to give the plants some water.</span> <span class="rs">Suddenly, a big yellow <b class="rw" data-nghia="a long thin animal with no legs">snake</b> appeared.</span> <span class="rs">I was <b class="rw" data-nghia="frightened of something">afraid</b>!</span> <span class="rs">I wanted to <b class="rw" data-nghia="leave quickly to get far from something">run away</b>, but I realized I wasn’t in my garden anymore—I was in the middle of a <b class="rw" data-nghia="a hot place with many trees close together">jungle</b>!</span> <span class="rs">There were a lot of trees, but I could still see my house.</span> <span class="rs">It was far away, but I ran toward it.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">I ran and ran and ran, but I could feel the snake right behind me.</span> <span class="rs">I tried to run fast, but I couldn’t.</span> <span class="rs">I felt so <b class="rw" data-nghia="feeling worried">stressed</b>!</span> <span class="rs">The snake got closer and closer.</span> <span class="rs">So I turned around to look at it.</span> <span class="rs">And there it was—right behind me, and it jumped up to <b class="rw" data-nghia="use its teeth to hurt someone">bite</b> me!</span> <span class="rs">But just before the snake could bite me, I woke up.</span> <span class="rs">My eyes opened, and I was in my bed.</span> <span class="rs">I felt afraid.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">It’s strange.</span> <span class="rs">I was really afraid of the snake in the dream, but I’m not afraid of snakes in <b class="rw" data-nghia="events in the world, not in stories">real life</b>.</span> <span class="rs">Why was I afraid?</span> <span class="rs">What does it mean?</span></span></p>
-        <div class="email">✉️ <b>From Dr. Morandi</b> · subject: Re: a terrible dream!</div>
-        <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">That’s definitely a terrible dream!</span> <span class="rs">And there’s a lot happening in it, too.</span> <span class="rs">There are two important things to think about: the snake and running away.</span> <span class="rs">First, snakes in dreams have a lot of meanings.</span> <span class="rs">For example, they can <b class="rw" data-nghia="be a sign of something">represent</b> good health or a terrible <b class="rw" data-nghia="a feeling of being afraid">fear</b>.</span> <span class="rs">In your dream, you are afraid of the snake.</span> <span class="rs">I know that you are not afraid of them in real life, so the snake in your dream probably represents a terrible fear you have.</span></span></p>
-        <p class="rp" data-p="5"><span class="pn">5</span><span><span class="rs">Also, the snake <b class="rw" data-nghia="followed you by running after you">chased</b> you in the dream, and you ran away from it.</span> <span class="rs">You were afraid.</span> <span class="rs">This means that you are <b class="rw" data-nghia="trying not to do something">avoiding</b>—running away from—a problem, or maybe a fear.</span> <span class="rs">Are you avoiding something in real life?</span> <span class="rs">Is it something you’re afraid of?</span> <span class="rs">Your dream is telling you to <b class="rw" data-nghia="find an answer to a problem">solve</b> this problem.</span> <span class="rs">Think about it.</span> <span class="rs">And watch out for snakes if you’re in the garden this weekend!</span></span></p>
+        <div class="email"><b>From</b> dr.morandi@<wbr>theonlinepsychotherapyexpert.com<br><b>To</b> tammy.semu@city.edu<br><b>Subject</b> Re: a terrible dream!</div>
+        <p class="rp" data-p="0"><span class="pn">✉</span><span><span class="rs">Hi Tammy,</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">That’s definitely a terrible dream!</span> <span class="rs">And there’s a lot happening in it, too.</span> <span class="rs">There are two important things to think about: the snake and running away.</span> <span class="rs">First, snakes in dreams have a lot of meanings.</span> <span class="rs">For example, they can <b class="rw" data-nghia="be a sign of something">represent</b> good health or a terrible <b class="rw" data-nghia="a feeling of being afraid">fear</b>.</span> <span class="rs">In your dream, you are afraid of the snake.</span> <span class="rs">I know that you are not afraid of them in real life, so the snake in your dream probably represents a terrible fear you have.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Also, the snake <b class="rw" data-nghia="followed you by running after you">chased</b> you in the dream, and you ran away from it.</span> <span class="rs">You were afraid.</span> <span class="rs">This means that you are <b class="rw" data-nghia="trying not to do something">avoiding</b>—running away from—a problem, or maybe a fear.</span> <span class="rs">Are you avoiding something in real life?</span> <span class="rs">Is it something you’re afraid of?</span> <span class="rs">Your dream is telling you to <b class="rw" data-nghia="find an answer to a problem">solve</b> this problem.</span> <span class="rs">Think about it.</span> <span class="rs">And watch out for snakes if you’re in the garden this weekend!</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">✍</span><span><span class="rs">Best,</span> <span class="rs">Dr. Morandi</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 5–11</div>
+      <div class="rhead">Questions 7–12</div>
       <div class="rqs">
-      <div class="qgroup">
-        <div class="qhead">Questions 5–11 · True or False</div>
-        <span class="qrule">Write <b>T</b> if the statement agrees with the emails, <b>F</b> if it does not.</span>
-        <div class="qvi">If it is false, correct the sentence.</div>
-        <div class="qvi-vi">👉 T = bài nói đúng như vậy · F = bài nói ngược lại. Nếu F, em tự sửa lại câu cho đúng.</div>
-        <div class="qitem" data-qn="55"><div class="tfrow tfcheck" data-qn="55"><div class="qt"><span class="qno">5</span>In the dream, Tammy gave water to some plants.</div><div class="tfwrap"><div class="qopt" data-q="tf55" data-ok="">True</div><div class="qopt" data-q="tf55">False</div></div><span class="fix"></span></div></div>
-        <div class="qitem" data-qn="56"><div class="tfrow tfcheck" data-qn="56"><div class="qt"><span class="qno">6</span>Tammy ran very fast.</div><div class="tfwrap"><div class="qopt" data-q="tf56">True</div><div class="qopt" data-q="tf56" data-ok="">False</div></div><span class="fix">✓ She tried to run fast, but she couldn’t.</span></div></div>
-        <div class="qitem" data-qn="7"><div class="tfrow tfcheck" data-qn="7"><div class="qt"><span class="qno">7</span>Tammy didn’t see her house in the jungle.</div><div class="tfwrap"><div class="qopt" data-q="tf7">True</div><div class="qopt" data-q="tf7" data-ok="">False</div></div><span class="fix">✓ She could still see her house, but it was far away.</span></div></div>
-        <div class="qitem" data-qn="8"><div class="tfrow tfcheck" data-qn="8"><div class="qt"><span class="qno">8</span>The snake bit Tammy before she woke up.</div><div class="tfwrap"><div class="qopt" data-q="tf8">True</div><div class="qopt" data-q="tf8" data-ok="">False</div></div><span class="fix">✓ She woke up just before the snake could bite her.</span></div></div>
-        <div class="qitem" data-qn="9"><div class="tfrow tfcheck" data-qn="9"><div class="qt"><span class="qno">9</span>Tammy is not afraid of snakes in real life.</div><div class="tfwrap"><div class="qopt" data-q="tf9" data-ok="">True</div><div class="qopt" data-q="tf9">False</div></div><span class="fix"></span></div></div>
-        <div class="qitem" data-qn="10"><div class="tfrow tfcheck" data-qn="10"><div class="qt"><span class="qno">10</span>Dr. Morandi says that snakes in dreams can represent good health.</div><div class="tfwrap"><div class="qopt" data-q="tf10" data-ok="">True</div><div class="qopt" data-q="tf10">False</div></div><span class="fix"></span></div></div>
-        <div class="qitem" data-qn="61"><div class="tfrow tfcheck" data-qn="61"><div class="qt"><span class="qno">11</span>Dr. Morandi thinks that Tammy is avoiding a problem.</div><div class="tfwrap"><div class="qopt" data-q="tf61" data-ok="">True</div><div class="qopt" data-q="tf61">False</div></div><span class="fix"></span></div></div>
-      </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 7–8 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="68"><div class="tfrow tfcheck" data-qn="68"><div class="qt"><span class="qno">7</span>Snakes in dreams have only one meaning.</div><div class="tfwrap"><div class="qopt" data-q="tf68">True</div><div class="qopt" data-q="tf68" data-ok="">False</div></div><span class="fix">✎ They have a lot of meanings.</span></div></div>
+          <div class="qitem" data-qn="69"><div class="tfrow tfcheck" data-qn="69"><div class="qt"><span class="qno">8</span>Dr. Morandi asks Tammy about her real life.</div><div class="tfwrap"><div class="qopt" data-q="tf69" data-ok="">True</div><div class="qopt" data-q="tf69">False</div></div></div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 9–10 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="66"><div class="qt"><span class="qno">9</span>What does the snake in Tammy’s dream represent?</div><div class="qopt" data-q="em66">A · good health for a long time</div><div class="qopt" data-q="em66" data-ok="">B · something she is very afraid of</div><div class="qopt" data-q="em66">C · an angry person in her family</div></div>
+          <div class="qitem" data-qn="67"><div class="qt"><span class="qno">10</span>Paragraph 1: “you are not afraid of them in real life”   <span>them = ?</span></div><div class="qopt" data-q="em67" data-ok="">A · snakes</div><div class="qopt" data-q="em67">B · dreams</div><div class="qopt" data-q="em67">C · doctors</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 11 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b> from the text</span>
+          <div class="qvi-vi">👉 Chép đúng MỘT từ trong bài.</div>
+          <div class="qitem" data-qn="76" id="q76"><div class="qline"><span class="qno">11</span>Dr. Morandi’s advice: Tammy needs to <input class="gap" data-a="solve" placeholder="ONE WORD"> her problem.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Main idea</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="77"><div class="qt"><span class="qno">12</span>What is the main idea of the two emails?</div><div class="qopt" data-q="em77">A · Tammy saw a real snake in her garden, and she wants help.</div><div class="qopt" data-q="em77">B · Dr. Morandi had the same dream as Tammy.</div><div class="qopt" data-q="em77" data-ok="">C · Tammy had a bad dream, and Dr. Morandi explains what it can mean.</div></div>
+        </div>
       </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="4">
-<div class="phead"><span class="pso">Phần 4/6</span> · 🧩 Matching headings · câu 12–16</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">✉️ Tammy’s email + Dr. Morandi’s reply</div>
-      <div class="rtext">
-        <div class="email">✉️ <b>From Tammy</b> · subject: a terrible dream!</div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Last night I had a terrible dream—a nightmare!</span> <span class="rs">It began in my garden.</span> <span class="rs">I started to give the plants some water.</span> <span class="rs">Suddenly, a big yellow <b class="rw" data-nghia="a long thin animal with no legs">snake</b> appeared.</span> <span class="rs">I was <b class="rw" data-nghia="frightened of something">afraid</b>!</span> <span class="rs">I wanted to <b class="rw" data-nghia="leave quickly to get far from something">run away</b>, but I realized I wasn’t in my garden anymore—I was in the middle of a <b class="rw" data-nghia="a hot place with many trees close together">jungle</b>!</span> <span class="rs">There were a lot of trees, but I could still see my house.</span> <span class="rs">It was far away, but I ran toward it.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">I ran and ran and ran, but I could feel the snake right behind me.</span> <span class="rs">I tried to run fast, but I couldn’t.</span> <span class="rs">I felt so <b class="rw" data-nghia="feeling worried">stressed</b>!</span> <span class="rs">The snake got closer and closer.</span> <span class="rs">So I turned around to look at it.</span> <span class="rs">And there it was—right behind me, and it jumped up to <b class="rw" data-nghia="use its teeth to hurt someone">bite</b> me!</span> <span class="rs">But just before the snake could bite me, I woke up.</span> <span class="rs">My eyes opened, and I was in my bed.</span> <span class="rs">I felt afraid.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">It’s strange.</span> <span class="rs">I was really afraid of the snake in the dream, but I’m not afraid of snakes in <b class="rw" data-nghia="events in the world, not in stories">real life</b>.</span> <span class="rs">Why was I afraid?</span> <span class="rs">What does it mean?</span></span></p>
-        <div class="email">✉️ <b>From Dr. Morandi</b> · subject: Re: a terrible dream!</div>
-        <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">That’s definitely a terrible dream!</span> <span class="rs">And there’s a lot happening in it, too.</span> <span class="rs">There are two important things to think about: the snake and running away.</span> <span class="rs">First, snakes in dreams have a lot of meanings.</span> <span class="rs">For example, they can <b class="rw" data-nghia="be a sign of something">represent</b> good health or a terrible <b class="rw" data-nghia="a feeling of being afraid">fear</b>.</span> <span class="rs">In your dream, you are afraid of the snake.</span> <span class="rs">I know that you are not afraid of them in real life, so the snake in your dream probably represents a terrible fear you have.</span></span></p>
-        <p class="rp" data-p="5"><span class="pn">5</span><span><span class="rs">Also, the snake <b class="rw" data-nghia="followed you by running after you">chased</b> you in the dream, and you ran away from it.</span> <span class="rs">You were afraid.</span> <span class="rs">This means that you are <b class="rw" data-nghia="trying not to do something">avoiding</b>—running away from—a problem, or maybe a fear.</span> <span class="rs">Are you avoiding something in real life?</span> <span class="rs">Is it something you’re afraid of?</span> <span class="rs">Your dream is telling you to <b class="rw" data-nghia="find an answer to a problem">solve</b> this problem.</span> <span class="rs">Think about it.</span> <span class="rs">And watch out for snakes if you’re in the garden this weekend!</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 12–16</div>
-      <div class="rqs">
-      <div class="qgroup">
-        <div class="qhead">Questions 12–16 · Matching headings</div>
-        <span class="qrule">Choose ONE heading for each paragraph, <b>A–G</b>. Some headings are extra. Do not use the same heading twice.</span>
-        <div class="qvi-vi">👉 Chọn tiêu đề đúng cho mỗi đoạn — có 2 tiêu đề thừa.</div>
-        <div class="crow"><b>A</b> · The doctor explains the animal in the dream<br><b>B</b> · Tammy’s happy dream about flowers<br><b>C</b> · Running from danger, then waking up<br><b>D</b> · Something Tammy cannot understand<br><b>E</b> · The doctor says the dream is not important<br><b>F</b> · A quiet start, then a big surprise<br><b>G</b> · What the running in the dream tells Tammy about her life</div>
-        <div class="qitem" data-qn="71"><div class="qmatch"><span class="qno">12</span><span class="qmlbl">Paragraph 1</span><span class="qopt letter" data-q="m71">A</span><span class="qopt letter" data-q="m71">B</span><span class="qopt letter" data-q="m71">C</span><span class="qopt letter" data-q="m71">D</span><span class="qopt letter" data-q="m71">E</span><span class="qopt letter" data-q="m71" data-ok="">F</span><span class="qopt letter" data-q="m71">G</span></div></div>
-        <div class="qitem" data-qn="72"><div class="qmatch"><span class="qno">13</span><span class="qmlbl">Paragraph 2</span><span class="qopt letter" data-q="m72">A</span><span class="qopt letter" data-q="m72">B</span><span class="qopt letter" data-q="m72" data-ok="">C</span><span class="qopt letter" data-q="m72">D</span><span class="qopt letter" data-q="m72">E</span><span class="qopt letter" data-q="m72">F</span><span class="qopt letter" data-q="m72">G</span></div></div>
-        <div class="qitem" data-qn="73"><div class="qmatch"><span class="qno">14</span><span class="qmlbl">Paragraph 3</span><span class="qopt letter" data-q="m73">A</span><span class="qopt letter" data-q="m73">B</span><span class="qopt letter" data-q="m73">C</span><span class="qopt letter" data-q="m73" data-ok="">D</span><span class="qopt letter" data-q="m73">E</span><span class="qopt letter" data-q="m73">F</span><span class="qopt letter" data-q="m73">G</span></div></div>
-        <div class="qitem" data-qn="74"><div class="qmatch"><span class="qno">15</span><span class="qmlbl">Paragraph 4</span><span class="qopt letter" data-q="m74" data-ok="">A</span><span class="qopt letter" data-q="m74">B</span><span class="qopt letter" data-q="m74">C</span><span class="qopt letter" data-q="m74">D</span><span class="qopt letter" data-q="m74">E</span><span class="qopt letter" data-q="m74">F</span><span class="qopt letter" data-q="m74">G</span></div></div>
-        <div class="qitem" data-qn="75"><div class="qmatch"><span class="qno">16</span><span class="qmlbl">Paragraph 5</span><span class="qopt letter" data-q="m75">A</span><span class="qopt letter" data-q="m75">B</span><span class="qopt letter" data-q="m75">C</span><span class="qopt letter" data-q="m75">D</span><span class="qopt letter" data-q="m75">E</span><span class="qopt letter" data-q="m75">F</span><span class="qopt letter" data-q="m75" data-ok="">G</span></div></div>
-      </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="19" data-p="5" id="extra">
-<div class="phead"><span class="pso">Phần 5/6 · EXTRA</span> · ✍ Vocabulary review · câu 17–26</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 📊 Think visually · four dreams</summary><div class="kick k-lav"><span class="dot"></span>📊 Think visually · what could they mean?</div>
-  <h2>Four dreams 💭</h2>
-  <div class="vi">1 · Mỗi ảnh đang xảy ra chuyện gì? 2 · Nếu đó là giấc mơ, nó có thể có nghĩa gì?</div>
-  <div class="grid">
-    <div class="card"><div class="sub">A · flying</div></div>
-    <div class="card"><div class="sub">B · late</div></div>
-    <div class="card"><div class="sub">C · climbing</div></div>
-    <div class="card"><div class="sub">D · a crash</div></div>
-  </div>
-  <div><details><summary>Reveal ideas</summary><div>Dr. Morandi says <b>running away</b> means avoiding a problem or a fear. As dreams: <b>A</b> flying → feeling free, no worries · <b>B</b> late → afraid of not having enough time · <b>C</b> climbing → a hard problem you are working on · <b>D</b> a crash → afraid of losing control.<br><span>💬 A different answer is fine — what matters is explaining why.</span></div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗂 Prepare to write · your dream</summary><div class="kick k-sky"><span class="dot"></span>🗂 Prepare to write · think about a dream</div>
-  <h2>Assignment: write about a dream that you had</h2>
-  <div class="grid twocol">
-    <div class="card">
-      <div class="big">💭 Think and note</div>
-      <div class="sub">1 · Think about a recent dream. Were you alone? Were you with others?<br>2 · Think about the place. Were you inside or outside? Was it a familiar place? Describe what you saw.<br>3 · How did you feel in the dream? Happy? Afraid? Nervous? Stressed?<br>4 · What happened first? What happened in the middle? How did the dream end?<br>5 · How did you feel after you woke up?</div>
-    </div>
-    <div class="card">
-      <div class="big">💭 My dream timeline</div>
-      <table>
-        <tbody><tr><th>When</th><th>What happened</th></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-      </tbody></table>
-    </div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
+<section class="phan" data-si="17" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/4 · EXTRA</span> · ✍ Vocabulary review · câu 13–22</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 👀 Four more · what is “it”?</summary><div class="kick k-amber"><span class="dot"></span>👀 Four more · not graded</div>
+  <h2>Find these sentences in the emails. What is “it”? ⏱ 3 min</h2>
+  <div class="vi">Lần này không có lựa chọn. Lật lại hai email, đọc NGƯỢC LÊN một, hai câu, ghi 1–3 từ rồi thay vào câu đọc lại xem có hợp nghĩa không.</div>
+  <div class="card"><div class="grid"><div class="big">Dr. Morandi, paragraph 2: <i>“you ran away from <b>it</b>”</i></div> <div class="sub">it = <b>the snake</b></div></div></div>
+  <div class="card"><div class="grid"><div class="big">1 · Tammy, paragraph 2: <i>“I turned around to look at <b>it</b>.”</i></div> <input class="win" placeholder="it = …"></div></div>
+  <div class="card"><div class="grid"><div class="big">2 · Tammy, paragraph 3: <i>“What does <b>it</b> mean?”</i></div> <input class="win" placeholder="it = …"></div></div>
+  <div class="card"><div class="grid"><div class="big">3 · Dr. Morandi, paragraph 1: <i>“there’s a lot happening in <b>it</b>”</i></div> <input class="win" placeholder="it = …"></div></div>
+  <div class="card"><div class="grid"><div class="big">4 · Dr. Morandi, paragraph 2: <i>“Think about <b>it</b>.”</i></div> <input class="win" placeholder="it = …"></div></div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div>1 · the snake &nbsp;·&nbsp; 2 · the dream &nbsp;·&nbsp; 3 · the dream &nbsp;·&nbsp; 4 · the problem</div></details></div>
+  <div class="sub">✍ Write 1–3 words. Then read the sentence again with your words.</div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>My strange dream 💭</h2>
+  <div class="vi">Năm câu ở quá khứ. Lấy giấc mơ em viết ở RW Lesson 1 đổi sang quá khứ cũng được, hoặc viết giấc mơ mới. Viết it hoặc they thì đọc lại: bạn em có biết đó là cái gì không? Nghe bạn đọc thì gõ một câu hỏi về điều bạn CHƯA kể: What did it do? · Why were you happy?</div>
+  <div class="sub"><b>Tell a dream in five sentences. True or not!</b></div>
+  <div class="note"><div class="big">Last ___, I had a ___ dream. I was ___ with ___. Suddenly, I saw ___. <b>It was / They were</b> ___. I woke up, and I felt ___.</div><div class="sub"><b>Example:</b> <i>Last Friday, I had a funny dream. I was at school with my friends. Suddenly, I saw a big fish. It was green, and it spoke English! I woke up, and I felt happy.</i></div><div class="sub">⭐ Then it / they ___.</div></div>
+  <div class="sub">🔧 <b>Now fix this</b> (3 mistakes): <i>Last night, I have a bad dream. I saw two dogs. It was very big, so I runned home.</i> <details class="tuMo"><summary>👀 Open after you try</summary><div>✅ Last night, I <b>had</b> a bad dream. I saw two dogs. <b>They were</b> very big, so I <b>ran</b> home.</div></details></div>
+  <div class="sub">☐ past verbs &nbsp;☐ it / they &nbsp;☐ how you felt &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 had · saw · ran · fell · found · flew · came · said · could not — <b>I felt:</b> happy · afraid · stressed · sad · tired</div>
+  <div class="sub">👂 <b>In class:</b> type one question for a friend: <i>What did it do? · Why were you happy?</i></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra: 10 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 4 · Soft Skills &amp; Review</span></div></details>
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · Vocabulary review · 10 questions</div>
   <h2>Complete the sentences 🔤</h2>
-  <div class="vi">Bấm chip rồi bấm chỗ trống. 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ. Mỗi từ dùng một lần.</div>
   <div>
-    <span class="tuchip">chased</span><span class="tuchip">afraid</span><span class="tuchip">real life</span><span class="tuchip">avoids</span><span class="tuchip">ran away</span><span class="tuchip">bit</span><span class="tuchip">fear</span><span class="tuchip">Snakes</span><span class="tuchip">stressed</span><span class="tuchip">jungle</span>
+    <span class="tuchip">chased</span><span class="tuchip">afraid</span><span class="tuchip">real life</span><span class="tuchip">avoids</span><span class="tuchip">ran away</span><span class="tuchip">bit</span><span class="tuchip">fear</span><span class="tuchip">snakes</span><span class="tuchip">stressed</span><span class="tuchip">jungle</span>
   </div>
   <div class="grid">
-    <div class="crow" data-qn="12"><span class="qno">17</span> <select class="blank" data-w="Snakes"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select> don’t have legs, but they can move along the ground very fast.</div>
-    <div class="crow" data-qn="13"><span class="qno">18</span> Jermaine has a <select class="blank" data-w="fear"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select> of flying. He never travels anywhere by airplane.</div>
-    <div class="crow" data-qn="14"><span class="qno">19</span> My five-year-old brother is <select class="blank" data-w="afraid"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select> of rabbits. He cries when he sees them.</div>
-    <div class="crow" data-qn="15"><span class="qno">20</span> In my dream, I was a criminal. The police <select class="blank" data-w="chased"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select> me all around the world, but they couldn’t catch me.</div>
-    <div class="crow" data-qn="16"><span class="qno">21</span> Emma is always so <select class="blank" data-w="stressed"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select>. Maybe it’s because she works so much.</div>
-    <div class="crow" data-qn="17"><span class="qno">22</span> Yelina <select class="blank" data-w="avoids"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select> eating sweet foods, like candy and cake.</div>
-    <div class="crow" data-qn="18"><span class="qno">23</span> Liz lives and works in a <select class="blank" data-w="jungle"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select> in South America. She studies the trees there.</div>
-    <div class="crow" data-qn="19"><span class="qno">24</span> There were a few cats in my yard yesterday. I went outside to play with them, but they <select class="blank" data-w="ran away"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select>.</div>
-    <div class="crow" data-qn="20"><span class="qno">25</span> I didn’t eat all day yesterday. So when I finally <select class="blank" data-w="bit"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select> into my sandwich last night, it tasted so good.</div>
-    <div class="crow" data-qn="21"><span class="qno">26</span> Dreams can sometimes be similar to <select class="blank" data-w="real life"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>Snakes</option><option>stressed</option><option>jungle</option></select>, but they are often very different.</div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="20" data-p="6">
-<div class="phead"><span class="pso">Phần 6/6 · EXTRA</span> · 🧩 Grammar · the simple past · câu 27–36</div>
-
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>⭐ Extra · Grammar · simple past</div>
-  <h2>A dream on a plane ✈️</h2>
-  <div class="vi">Gõ dạng quá khứ đúng (có một câu cần dạng phủ định). Mỗi động từ trong hộp dùng <b>đúng một lần</b>. 🔑 chấm điểm.</div>
-  <div class="card">
-    <div class="sub">arrive · be · crash · fall asleep · feel · get up · have · leave · sleep · wake up</div>
-  </div>
-  <div class="grid">
-    <div class="crow" data-qn="22"><span class="qno">27</span> Yesterday morning, I <input class="gap" data-a="got up" placeholder="1–2 WORDS"> at 5:30 because I <span class="qno">28</span><input class="gap" data-a="had" placeholder="ONE WORD"> a 9:00 a.m. flight to Sydney, Australia.</div>
-    <div class="crow" data-qn="23"><span class="qno">29</span> I usually sleep until 8:00 or 9:00, so I <input class="gap" data-a="did not sleep|didn’t sleep|didnt sleep" placeholder="1–3 WORDS"> enough last night.</div>
-    <div class="crow" data-qn="24"><span class="qno">30</span> I <input class="gap" data-a="left" placeholder="ONE WORD"> my house at 6:30 and <span class="qno">31</span><input class="gap" data-a="arrived" placeholder="ONE WORD"> at the airport two hours before the flight.</div>
-    <div class="crow" data-qn="25"><span class="qno">32</span> Everything <input class="gap" data-a="was" placeholder="ONE WORD"> fine, but I <span class="qno">33</span><input class="gap" data-a="felt" placeholder="ONE WORD"> really tired. So after getting on the plane, I immediately <span class="qno">34</span><input class="gap" data-a="fell asleep" placeholder="1–2 WORDS">.</div>
-    <div class="crow" data-qn="26"><span class="qno">35</span> While sleeping, I had a dream that there was a problem on the plane. But just before the plane <input class="gap" data-a="crashed" placeholder="ONE WORD">, I <span class="qno">36</span><input class="gap" data-a="woke up" placeholder="1–2 WORDS">.</div>
+    <div class="crow" data-qn="78"><span class="qno">13</span> My brother likes <select class="blank" data-w="snakes"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select>. They don’t have legs, but they can move very fast.</div>
+    <div class="crow" data-qn="13"><span class="qno">14</span> Jermaine has a <select class="blank" data-w="fear"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select> of flying. He never travels anywhere by airplane.</div>
+    <div class="crow" data-qn="14"><span class="qno">15</span> My five-year-old brother is <select class="blank" data-w="afraid"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select> of rabbits. He cries when he sees them.</div>
+    <div class="crow" data-qn="15"><span class="qno">16</span> In my dream, I was a criminal. The police <select class="blank" data-w="chased"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select> me all around the world, but they couldn’t catch me.</div>
+    <div class="crow" data-qn="16"><span class="qno">17</span> Emma is always so <select class="blank" data-w="stressed"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select>. Maybe it’s because she works so much.</div>
+    <div class="crow" data-qn="17"><span class="qno">18</span> Yelina <select class="blank" data-w="avoids"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select> eating sweet foods, like candy and cake.</div>
+    <div class="crow" data-qn="18"><span class="qno">19</span> Liz lives and works in a <select class="blank" data-w="jungle"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select> in South America. She studies the trees there.</div>
+    <div class="crow" data-qn="19"><span class="qno">20</span> There were a few cats in my yard yesterday. I went outside to play with them, but they <select class="blank" data-w="ran away"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select>.</div>
+    <div class="crow" data-qn="20"><span class="qno">21</span> I didn’t eat all day yesterday. So when I finally <select class="blank" data-w="bit"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select> into my sandwich last night, it tasted so good.</div>
+    <div class="crow" data-qn="21"><span class="qno">22</span> Dreams can sometimes be similar to <select class="blank" data-w="real life"><option value="">— chọn —</option><option>chased</option><option>afraid</option><option>real life</option><option>avoids</option><option>ran away</option><option>bit</option><option>fear</option><option>snakes</option><option>stressed</option><option>jungle</option></select>, but they are often very different.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -465,7 +397,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC8L3', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"tf55": {"buoc": ["<b>give the plants some water</b> là tưới cây, nên câu này đúng."], "vi_sao_sai": "Con rắn tới sau; trước đó Tammy đang tưới cây trong vườn."}, "tf8": {"buoc": ["Tammy tỉnh dậy <b>just before</b> (ngay trước khi) con rắn kịp cắn, nên nó chưa cắn."], "vi_sao_sai": "Con rắn có nhảy lên để cắn (<b>jumped up to bite me</b>), nhưng chưa kịp."}, "em65": {"buoc": ["Câu trước nói về <b>a terrible dream</b>, nên thứ bắt đầu trong khu vườn là giấc mơ ấy."], "vi_sao_sai": "Thử thay vào: <b>The night began in my garden</b> nghe không hợp nghĩa."}, "em64": {"buoc": ["Ngay câu trước, Tammy thấy <b>my house</b> (nhà mình), rồi chạy về phía đó."], "vi_sao_sai": "Tammy đang chạy trốn con rắn, nên không chạy về phía nó."}, "tf68": {"buoc": ["<b>a lot of meanings</b> là nhiều nghĩa, ngược với <b>only one meaning</b>."], "vi_sao_sai": "Bác sĩ chọn một nghĩa cho giấc mơ của Tammy, nhưng rắn trong mơ còn nhiều nghĩa khác."}, "tf69": {"buoc": ["Bác sĩ hỏi Tammy có đang né tránh điều gì <b>in real life</b> (ngoài đời) không."], "vi_sao_sai": "Thư không chỉ giải thích giấc mơ, mà còn có hai câu hỏi về cuộc sống của Tammy."}, "em66": {"buoc": ["Bác sĩ nói con rắn tượng trưng cho <b>a terrible fear you have</b> (một nỗi sợ lớn của Tammy)."], "vi_sao_sai": "<b>good health</b> là một nghĩa khác của rắn trong mơ, không hợp với Tammy vì cô đang sợ."}, "em67": {"buoc": ["Cả đoạn đang nói về rắn, và Tammy kể mình không sợ rắn ngoài đời, nên <b>them</b> là <b>snakes</b>."], "vi_sao_sai": "Thử thay <b>dreams</b> vào thì không hợp, vì giấc mơ không có ở ngoài đời."}, "em77": {"buoc": ["Thư đầu Tammy kể giấc mơ và hỏi nghĩa, thư sau bác sĩ Morandi giải thích."], "vi_sao_sai": "Con rắn chỉ có trong giấc mơ, không phải rắn thật trong vườn."}, "SK62": {"buoc": ["Nhìn lại câu trước, vật Tom vừa tìm thấy là <b>an old box</b> (cái hộp cũ), nên <b>It</b> là cái hộp."], "vi_sao_sai": "<b>the house</b> tới cuối đoạn mới có, nằm sau chữ <b>It</b>."}, "SK63": {"buoc": ["<b>them</b> chỉ nhiều thứ vừa nhắc: <b>two keys</b> (hai chiếc chìa khoá) trong hộp."], "vi_sao_sai": "Cửa tới cuối đoạn mới có, và hai chiếc chìa không mở được cửa nào."}, "#10.11": {"buoc": ["Lời khuyên nằm gần cuối thư: <b>solve this problem</b> (giải quyết chuyện này)."], "vi_sao_sai": "<b>avoid</b> (né tránh) là điều Tammy đang làm, không phải điều nên làm."}, "#17.13": {"buoc": ["Con vật không có chân mà bò rất nhanh là <b>snakes</b> (rắn)."], "vi_sao_sai": "<b>jungle</b> là rừng, không phải con vật."}, "#17.14": {"buoc": ["Sau <b>has a</b> cần danh từ: <b>a fear of flying</b> (nỗi sợ đi máy bay)."], "vi_sao_sai": "<b>afraid</b> là tính từ, đi với <b>is</b>: <b>He is afraid of flying</b>."}, "#17.15": {"buoc": ["Sau <b>is</b> và trước <b>of</b> là <b>afraid</b>: <b>afraid of rabbits</b> (sợ thỏ)."], "vi_sao_sai": "<b>fear</b> là danh từ, đi với <b>has a</b>: <b>He has a fear of rabbits</b>."}, "#17.16": {"buoc": ["Cảnh sát đuổi theo mà không bắt được: <b>chased</b> (đã đuổi theo)."], "vi_sao_sai": "<b>ran away</b> là chạy trốn, đó là việc của tội phạm, không phải của cảnh sát."}, "#17.17": {"buoc": ["Làm việc quá nhiều (<b>works so much</b>) nên Emma luôn <b>stressed</b> (căng thẳng)."], "vi_sao_sai": "<b>afraid</b> là sợ một điều gì đó, mà câu này chỉ nói Emma làm việc nhiều."}, "#17.18": {"buoc": ["<b>avoids eating</b> là tránh ăn: Yelina không muốn ăn đồ ngọt."], "vi_sao_sai": "<b>chased</b> là đuổi theo, không đi với <b>eating</b>."}, "#17.19": {"buoc": ["Nơi có nhiều cây để nghiên cứu ở Nam Mỹ là <b>jungle</b> (rừng nhiệt đới)."], "vi_sao_sai": "<b>real life</b> là đời thật, không phải một nơi trên bản đồ."}, "#17.20": {"buoc": ["Người nói ra chơi thì mấy con mèo bỏ chạy mất: <b>ran away</b>."], "vi_sao_sai": "<b>chased</b> là đuổi theo và phải có ai đó đi sau, còn câu này hết ngay sau chỗ trống."}, "#17.21": {"buoc": ["Ăn bánh mì kẹp thì cắn một miếng: <b>bit into my sandwich</b>."], "vi_sao_sai": "<b>chased</b> là đuổi theo, không ai đuổi theo chiếc bánh."}, "#17.22": {"buoc": ["Giấc mơ được so với <b>real life</b> (đời thật): có lúc giống, nhưng thường rất khác."], "vi_sao_sai": "<b>fear</b> là nỗi sợ, không phải thứ đem ra so với giấc mơ ở câu này."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -618,9 +550,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -629,6 +561,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -651,17 +584,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

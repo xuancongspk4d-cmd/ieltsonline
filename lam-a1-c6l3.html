@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-C6L3 · Getting Ready for Work · làm bài</title>
+<title>A1 LS Ch6 L3 · Getting Ready for Work · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,19 +217,43 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1LSC6L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-C6L3 · Getting Ready for Work</h1>
+<h1>A1 LS Ch6 L3 · Getting Ready for Work</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="8" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · 🎧 Listen · Part 1 · Q1–2 · câu 1–2</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/7</span> · ✍ Skill check · guess the word · câu 1–2</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Listen for examples</summary><div class="kick"><span class="dot"></span>Listening skill</div>
+  <h2>A new word? Wait for the <span class="glow">example</span>. 🔎</h2>
+  <div class="vi"><b>for example</b> = ví dụ. Nghe một từ lạ, đừng dừng lại: nghe HẾT câu ví dụ, nó cho em biết nghĩa.</div>
+  <div class="card"><div class="big">🍌 <i>snack</i> = ?</div><div class="sub"><i>I eat a small <b>snack</b> at four. <b>For example</b>, I eat a banana or a cookie.</i></div></div>
+  <div class="grid"><div class="card"><div class="big">1 · New word: <b>snack</b>. Don’t stop.</div></div><div class="card"><div class="big">2 · <b>For example</b> 👂 a banana, a cookie</div></div><div class="card"><div class="big">3 · ✅ A snack is a small thing to eat.</div></div></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · guess the word</div>
+  <h2>Listen. What does it mean? ⏱ 3 min</h2>
+  <div class="vi">Bấm ▶ nghe mỗi câu hai lần, chọn đáp án, rồi mới mở câu ra xem lại.</div>
+  <div class="card">
+    <div class="qitem" data-qn="72"><div class="qt"><span class="qno">1</span><span>What are <i>chores</i>?</span></div><div class="qopt" data-q="JB72">A · games with friends</div><div class="qopt" data-q="JB72" data-ok="">B · jobs at home</div><div class="qopt" data-q="JB72">C · school lessons</div></div>
+    <audio controls preload="none" src="audio/A1_LS_C6L3_tu1_v4.mp3"></audio>
+    <details class="tuMo"><summary>📜 Show the sentence</summary><div>I have many <b>chores</b> on Sunday. <b>For example</b>, I wash the dishes and clean my room.</div></details>
+  </div>
+  <div class="card">
+    <div class="qitem" data-qn="73"><div class="qt"><span class="qno">2</span><span>What are <i>beverages</i>?</span></div><div class="qopt" data-q="JB73" data-ok="">A · drinks</div><div class="qopt" data-q="JB73">B · cakes</div><div class="qopt" data-q="JB73">C · coffee shops</div></div>
+    <audio controls preload="none" src="audio/A1_LS_C6L3_tu2_v4.mp3"></audio>
+    <details class="tuMo"><summary>📜 Show the sentence</summary><div>This store sells hot <b>beverages</b>. <b>For example</b>, you can buy tea, coffee and hot milk.</div></details>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/7</span> · 🎧 Listen 1 · Section 1 · câu 3–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the conversation</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think for 30 seconds</div>
   <h2>What will you hear? 💼</h2>
   <div class="vi">Nhìn 2 tấm ảnh, tự đoán 4 điều trong 30 giây rồi gõ vào các ô.</div>
-  <div class="pill amber">🔗 Closer to home · the job you want at <b>25</b> — which school subject helps you most for it?</div>
+  <div class="pill amber">🔗 Closer to home · the job you want at <b>25</b> — which school subject helps you most?</div>
   <div class="vi">Việc em muốn làm khi 25 tuổi — môn nào ở trường giúp em nhiều nhất cho việc đó?</div>
   <div>
   </div>
@@ -241,218 +266,210 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div><details><summary>💡 Show ideas</summary><div>Possible ideas: a <b>woman from a company</b> · a <b>career fair</b> at a university · <b>students and their future</b> · <i>apply, skills, honest…</i></div></details></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 1–2</div>
-      <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06a.mp3"></audio>
-        <div><div>Play the whole conversation</div>
-             <div class="lbl">Rachel + three students · career fair</div></div>
-      </div>
-      <div class="lws-player">
-      </div>
-      <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">First: were your predictions correct? 👍</span> <span class="rs">Listen once, then answer Questions 1–2.</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 1–2</div>
-      <div class="rqs"><div class="qgroup">
-          <div class="qhead">Question 1 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter(s), <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Câu 1 chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="31" data-loi="22,34" id="q31"><div class="qt"><span class="qno">1</span>What is the conversation mainly about?</div>
-            <div class="qopt" data-q="M31">A · how robots work in companies</div><div class="qopt" data-q="M31" data-ok="">B · how students can get a job</div><div class="qopt" data-q="M31">C · how to choose a university</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 2 · Choose THREE letters, A–F</div>
-          <span class="qrule">Choose <b>THREE</b> ideas Rachel talks about</span>
-          <div class="qvi-vi">👉 Câu 2 chọn đúng BA ý Rachel có nói.</div>
-          <div class="qitem" data-qn="32" data-loi="34,36,38" id="q32"><div class="qt"><span class="qno">2</span>Which THREE ideas does Rachel talk about?</div>
-            <div class="qopt" data-q="M32" data-ok="" data-multi="">A · Write down the skills you have and the skills you need.</div>
-            <div class="qopt" data-q="M32" data-multi="">B · Wait until next year to look for a job.</div>
-            <div class="qopt" data-q="M32" data-ok="" data-multi="">C · Have a plan.</div>
-            <div class="qopt" data-q="M32" data-multi="">D · Practice for your job interview.</div>
-            <div class="qopt" data-q="M32" data-ok="" data-multi="">E · Learn new skills.</div>
-            <div class="qopt" data-q="M32" data-multi="">F · Learn a new language.</div></div>
-        </div></div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="9" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 🎧 Listen · Section 1 · Q3–5 · câu 3–5</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Audio · Questions 3–5</div>
+      <div class="rhead">Audio · Questions 3–4</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06b.mp3"></audio>
-        <div><div>▶ Section 1</div>
-             <div class="lbl">Rachel meets the students</div></div>
+        <div><div>▶ Section 1 · 0:43</div><div class="lbl">Rachel meets three students</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to Section 1 again.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Rachel talks to three students. Play Section 1 twice.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 3–5</div>
-      <div class="rqs"><div class="qgroup">
-          <div class="qhead">Questions 3–4 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Câu 3–4 chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="33" data-loi="1" id="q33"><div class="qt"><span class="qno">3</span>Rachel works for a company called …</div>
+      <div class="rhead">Questions 3–4</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 3 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="33" data-loi="3" id="q33" data-cum="3:jobs for you" data-cum-t="4.66-7.74"><div class="qt"><span class="qno">3</span>Rachel works for a company called …</div>
             <div class="qopt" data-q="M33">A · Find a Job</div><div class="qopt" data-q="M33" data-ok="">B · Jobs for You</div><div class="qopt" data-q="M33">C · Jobs for Students</div></div>
-          <div class="qitem" data-qn="34" data-loi="4" id="q34"><div class="qt"><span class="qno">4</span>The first student goes to university in …</div>
-            <div class="qopt" data-q="M34">A · the US</div><div class="qopt" data-q="M34">B · the United Arab Emirates</div><div class="qopt" data-q="M34" data-ok="">C · China</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 5 · Complete the sentence</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Câu 5 viết MỘT từ.</div>
-          <div class="qitem" data-qn="35" data-loi="8" id="q35"><div class="qline"><span class="qno">5</span>The students all finish school in <input class="gap" data-a="May|may" placeholder="ONE WORD"> .</div></div>
-        </div></div>
+          <div class="qhead">Question 4 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-qn="35" data-loi="15" id="q35" data-cum="15:in may" data-cum-t="39.26-41.27"><div class="qline"><span class="qno">4</span>The students finish school in <input class="gap" data-a="May|may" placeholder="ONE WORD"> .</div></div>
+        </div>
+      </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="10" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · 🎧 Listen · Section 2 · Q6–8 · câu 6–8</div>
+<div class="phead"><span class="pso">Phần 3/7</span> · 🎧 Listen 2 · Section 2 · câu 5–7</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 6–8</div>
+      <div class="rhead">Audio · Questions 5–7</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06c.mp3"></audio>
-        <div><div>▶ Section 2</div>
-             <div class="lbl">Rachel answers a question</div></div>
+        <div><div>▶ Section 2 · 1:35</div><div class="lbl">Rachel answers a question</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen again. What number do you hear? What do companies need?</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A student asks Rachel a question. Play Section 2 twice.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 6–8</div>
-      <div class="rqs"><div class="qgroup">
-          <div class="qhead">Question 6 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Câu 6 chọn MỘT đáp án — nghe số phần trăm cho kỹ.</div>
-          <div class="qitem" data-qn="6" data-loi="10" id="q6"><div class="qt"><span class="qno">6</span>By the year 2033, computers or robots will do … of all jobs.</div>
+      <div class="rhead">Questions 5–7</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Questions 5–7 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="6" data-loi="18" id="q6" data-cum="18:47" data-cum-t="6.63-16.26"><div class="qt"><span class="qno">5</span>The student heard that by 2033, computers or robots will do … of all jobs.</div>
             <div class="qopt" data-q="Q8">A · 4%</div><div class="qopt" data-q="Q8" data-ok="">B · 47%</div><div class="qopt" data-q="Q8">C · 70%</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 7 · Complete the sentence</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Câu 7 viết MỘT từ.</div>
-          <div class="qitem" data-qn="37" data-loi="13" id="q37"><div class="qline"><span class="qno">7</span>Every year, <input class="gap" data-a="millions" placeholder="ONE WORD"> of students finish college.</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 8 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Câu 8 chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="38" data-loi="11" id="q38"><div class="qt"><span class="qno">8</span>What does Rachel say companies still need?</div>
+          <div class="qitem" data-qn="38" data-loi="22" id="q38" data-cum="22:people" data-cum-t="29.73-32.59"><div class="qt"><span class="qno">6</span>What does Rachel say companies still need?</div>
             <div class="qopt" data-q="M38" data-ok="">A · people</div><div class="qopt" data-q="M38">B · more robots</div><div class="qopt" data-q="M38">C · new computers</div></div>
-        </div></div>
+          <div class="qitem" data-loi="36,37" data-qn="60" data-cum="36:the skills|37:the skills" data-cum-t="73.99-83.75"><div class="qt"><span class="qno">7</span>What do the students write on the list?</div><div class="qopt" data-q="JB60">A · the companies they like and want to work for</div><div class="qopt" data-q="JB60" data-ok="">B · the skills they have and the skills they need</div><div class="qopt" data-q="JB60">C · the jobs they want to do</div></div>
+        </div>
+      </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="11" data-p="4">
-<div class="phead"><span class="pso">Phần 4/5</span> · 🎧 Listen · Section 3 · Q9–12 · câu 9–12</div>
+<div class="phead"><span class="pso">Phần 4/7</span> · 🎧 Listen 3 · Section 3 + the main idea · câu 8–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 9–12</div>
+      <div class="rhead">Audio · Questions 8–12</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06d.mp3"></audio>
-        <div><div>▶ Section 3</div>
-             <div class="lbl">Rachel talks about skills</div></div>
+        <div><div>▶ Section 3 · 1:14</div><div class="lbl">skills for work</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen again.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Play Section 3 twice. Listen for the words <b>“for example”</b>. Then think about the whole conversation.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 9–12</div>
-      <div class="rqs"><div class="qgroup">
-          <div class="qhead">Question 9 · Complete the sentence</div>
-          <span class="qrule">Write <b>ONE WORD OR A NUMBER</b></span>
-          <div class="qvi-vi">👉 Câu 9 viết MỘT từ hoặc số. Câu 10–11 viết MỘT từ. Câu 12 chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="39" data-loi="19" id="q39"><div class="qline"><span class="qno">9</span>Rachel says there are <input class="gap" data-a="two|2" placeholder="ONE WORD"> types of skills.</div></div>
+      <div class="rhead">Questions 8–12</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 8 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-loi="46" data-qn="62"><div class="qt"><span class="qno">8</span>What is Rachel’s example of a <b>hard</b> skill?</div><div class="qopt" data-q="JB62">A · being a good leader</div><div class="qopt" data-q="JB62">B · working well with others</div><div class="qopt" data-q="JB62" data-ok="">C · using a computer</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Questions 10–11 · Complete the sentences</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Mỗi ô MỘT từ.</div>
-          <div class="qitem" data-qn="40" data-loi="19" id="q40"><div class="qline"><span class="qno">10</span>Employers like to hire people who have skills with new <input class="gap" data-a="technology" placeholder="ONE WORD"> .</div></div>
-          <div class="qitem" data-qn="41" data-loi="21" id="q41"><div class="qline"><span class="qno">11</span>Soft skills are things that computers and <input class="gap" data-a="machines" placeholder="ONE WORD"> can’t do.</div></div>
+          <div class="qhead">Questions 9–10 · Complete the sentences</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ Rachel nói trong phần 3.</div>
+          <div class="qitem" data-qn="40" data-loi="49" id="q40" data-cum="49:employers like to hire people who have skills with new technology" data-cum-t="32.77-37.87"><div class="qline"><span class="qno">9</span>Employers like to hire people who have skills with new <input class="gap" data-a="technology|technologies" placeholder="ONE WORD"> .</div></div>
+          <div class="qitem" data-qn="41" data-loi="52" id="q41" data-cum="52:soft skills are things that computers and machines can't do" data-cum-t="45.11-49.78"><div class="qline"><span class="qno">10</span>Soft skills are things that computers and <input class="gap" data-a="machines" placeholder="ONE WORD"> can’t do.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 12 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="42" data-loi="21" id="q42"><div class="qt"><span class="qno">12</span>Which is an example of a soft skill?</div>
-            <div class="qopt" data-q="M42">A · using a computer</div><div class="qopt" data-q="M42">B · fixing a printer</div><div class="qopt" data-q="M42" data-ok="">C · working well with others</div></div>
-        </div></div>
+          <div class="qhead">Question 11 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghe ví dụ rồi đoán nghĩa.</div>
+          <div class="qitem" data-loi="53" data-qn="61"><div class="qt"><span class="qno">11</span>What are <b>soft</b> skills?</div><div class="qopt" data-q="JB61" data-ok="">A · skills for working with people</div><div class="qopt" data-q="JB61">B · skills for learning languages</div><div class="qopt" data-q="JB61">C · skills for working with numbers</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Think about the whole conversation</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài nghe rồi chọn ý chính.</div>
+          <div class="qitem" data-loi="55" data-qn="63"><div class="qt"><span class="qno">12</span>What is the main idea of the whole conversation?</div><div class="qopt" data-q="JB63" data-ok="">A · Students need a plan and good skills to get a job.</div><div class="qopt" data-q="JB63">B · Computers and robots will do many jobs.</div><div class="qopt" data-q="JB63">C · Rachel works for a company that helps students.</div></div>
+        </div>
+      </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="5" id="extra">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · 🗂 Vocabulary review · câu 13–22</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 📋 Order the steps</summary><div class="kick k-amber"><span class="dot"></span>✍ Think · number the steps</div>
-  <h2>Number Rachel’s instructions 1–7 📋</h2>
-  <div class="vi">Nghe lại rồi đánh số các bước theo đúng thứ tự Rachel nói.</div>
-  <div>
-    <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06a.mp3"></audio>
-  </div>
-  <div>
-    <div class="crow"><input class="win" placeholder="#"> Write the skills you still need. <span class="rev own"><b>4</b></span></div>
-    <div class="crow"><input class="win" placeholder="#"> Be honest. <span class="rev own"><b>5</b></span></div>
-    <div class="crow"><input class="win" placeholder="#"> Write the skills you do well. <span class="rev own"><b>3</b></span></div>
-    <div class="crow"><input class="win" placeholder="#"> Have a plan. <span class="rev own"><b>1</b></span></div>
-    <div class="crow"><input class="win" placeholder="#"> Make a list. <span class="rev own"><b>2</b></span></div>
-    <div class="crow"><input class="win" placeholder="#"> Learn new skills. <span class="rev own"><b>7</b></span></div>
-    <div class="crow"><input class="win" placeholder="#"> Look at your list. <span class="rev own"><b>6</b></span></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍️ Skills I have / need</summary><div class="kick k-sky"><span class="dot"></span>✍️ Your own list · think for 2 minutes</div>
-  <h2>Skills I have · Skills I need</h2>
-  <div class="vi">Viết kỹ năng em CÓ và kỹ năng em CẦN học. Nhớ ghi cả hard skills và soft skills.</div>
+<section class="phan" data-si="18" data-p="5">
+<div class="phead"><span class="pso">Phần 5/7</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 📝 Word notes · two new words</summary><div class="kick k-sky"><span class="dot"></span>📝 Word notes · not graded</div>
+  <h2>Listen. Write the examples. Guess the meaning. ⏱ 3 min</h2>
+  <div class="vi">Lần này không có A, B, C. Bấm ▶ nghe mỗi câu hai lần. Ghi ví dụ em nghe được, rồi ghi nghĩa em đoán (tiếng Anh hay tiếng Việt đều được).</div>
+  <div class="card"><div class="grid"><div class="big">🍌 snack</div> <div class="sub">👂 a banana, a cookie</div> <div class="sub">💡 a small thing to eat</div></div></div>
+  <div class="card"><div class="grid"><div class="big">❓ vehicles <audio controls preload="none" src="audio/A1_LS_C6L3_tu3_v4.mp3"></audio></div> <input class="win" placeholder="👂 examples: …, …, …"> <input class="win" placeholder="💡 I think it means …"></div></div>
+  <div class="card"><div class="grid"><div class="big">❓ gadgets <audio controls preload="none" src="audio/A1_LS_C6L3_tu4_v4.mp3"></audio></div> <input class="win" placeholder="👂 examples: …, …, …"> <input class="win" placeholder="💡 I think it means …"></div></div>
   <div class="grid twocol">
-    <div class="card"><div class="big">✅ Skills I have</div>
-      </div>
-    <div class="card"><div class="big">📈 Skills I need</div>
-      </div>
-  </div>
-  <div class="sub">💡 <b>Hard skills</b> = computers, technology, languages &nbsp;·&nbsp; <b>Soft skills</b> = leader, teamwork, communication</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
+  <div class="card"><details class="tuMo"><summary>📜 Show the sentences</summary><div>This street has many <b>vehicles</b>. <b>For example</b>, you can see cars, buses and motorbikes.<br>My uncle has many <b>gadgets</b>. <b>For example</b>, he has a smart watch, a tablet and a small camera.</div></details></div>
+  <div class="card"><details class="tuMo"><summary>✅ Check the meanings</summary><div><b>vehicles</b> = things that take you from place to place (xe cộ)<br><b>gadgets</b> = small, useful machines (đồ công nghệ nhỏ)</div></details></div>
+  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
+  <h2>Skills I have, skills I need 💼</h2>
+  <div class="vi">Tới lượt em cho ví dụ: nói một ý chung, rồi For example, để người nghe hiểu rõ. Câu sau For example, là câu đủ: I can …, I can’t …. (yet = chưa) Rồi tự soát 3 ô.</div>
+  <div class="sub"><b>Give examples. Help your listener!</b></div>
+  <div class="note"><div class="big">I have some good skills. <b>For example,</b> I can ___ and ___.</div><div class="big">I need some new skills, too. <b>For example,</b> I can’t ___ yet.</div><div class="sub"><b>Example:</b> <i>I have some good skills. For example, I can cook and sing. I need some new skills, too. For example, I can’t swim yet.</i></div><div class="sub">⭐ I want to learn to ___ this year.</div></div>
+  <div class="sub">☐ <b>For example,</b> + a full sentence &nbsp;☐ <b>can / can’t</b> + verb &nbsp;☐ capital letter + full stop &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 cook · draw · swim · use a computer · play the guitar · speak English · work with others · talk to new people · ride a motorbike</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 4 · Soft Skills &amp; Review</span></div></details>
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>🏠 Extra · Vocabulary review</div>
-  <h2>Match the 10 words </h2>
-  <div class="vi">Bấm chọn từ, rồi bấm vào chỗ trống.</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="120" data-dt-a="3.72" data-dt-b="6.35"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06c.mp3#t=3.72,6.35"></audio></span>Do you have any <input class="gap" data-a="questions" placeholder="1 word"> for me?</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="16.55" data-dt-b="17.85"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06c.mp3#t=16.55,17.85"></audio></span>Is that <input class="gap" data-a="true" placeholder="1 word">?</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="47.74" data-dt-b="51.72"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06c.mp3#t=47.74,51.72"></audio></span>And everyone is <input class="gap" data-a="looking" placeholder="1 word"> for a job at the same time.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="55.31" data-dt-b="59.34"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06c.mp3#t=55.31,59.34"></audio></span>I have a <input class="gap" data-a="handout" placeholder="1 word"> with some steps to help you get a job.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="64.09" data-dt-b="67.71"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06c.mp3#t=64.09,67.71"></audio></span>To begin, let’s <input class="gap" data-a="talk" placeholder="1 word"> about skills.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="19" data-p="6" id="extra">
+<div class="phead"><span class="pso">Phần 6/7 · EXTRA</span> · 🗂 Vocabulary review · câu 18–25</div>
+
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>🏠 Extra · Vocabulary review · two words are extra</div>
+  <h2>Complete the sentences </h2>
+  <div class="vi">Bấm vào chỗ trống, chọn từ. Mỗi từ dùng một lần, có 2 từ thừa.</div>
   <div id="chips">
     <span class="tuchip">communication</span><span class="tuchip">honest</span><span class="tuchip">robot</span><span class="tuchip">college</span><span class="tuchip">type</span><span class="tuchip">soon</span><span class="tuchip">apply</span><span class="tuchip">handout</span><span class="tuchip">list</span><span class="tuchip">able to</span>
   </div>
   <div class="grid twocol" id="mrows">
-    <div class="sub"><span class="qno">13</span><select class="blank" data-qn="12" data-w="list"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> a set of items that you write one below the other</div>
-    <div class="sub"><span class="qno">14</span><select class="blank" data-qn="13" data-w="handout"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> a piece of paper with information that a teacher gives to students</div>
-    <div class="sub"><span class="qno">15</span><select class="blank" data-qn="14" data-w="apply"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> ask to work at a company or study at a university</div>
-    <div class="sub"><span class="qno">16</span><select class="blank" data-qn="15" data-w="type"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> a particular kind of person or thing</div>
-    <div class="sub"><span class="qno">17</span><select class="blank" data-qn="16" data-w="soon"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> in a short time from now</div>
-    <div class="sub"><span class="qno">18</span><select class="blank" data-qn="17" data-w="college"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> a place where people study; university</div>
-    <div class="sub"><span class="qno">19</span><select class="blank" data-qn="18" data-w="robot"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> a machine that can do work like a person</div>
-    <div class="sub"><span class="qno">20</span><select class="blank" data-qn="19" data-w="honest"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> not lying, cheating or stealing</div>
-    <div class="sub"><span class="qno">21</span><select class="blank" data-qn="20" data-w="able to"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> can do something</div>
-    <div class="sub"><span class="qno">22</span><select class="blank" data-qn="21" data-w="communication"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> the act of speaking or writing to someone</div>
+    <div class="sub"><span class="qno">18</span>Mai wants to study in Hanoi, so she will <select class="blank" data-qn="66" data-w="apply"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> to a university there.</div>
+    <div class="sub"><span class="qno">19</span>Which <select class="blank" data-qn="64" data-w="type"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> of phone do you have, an iPhone or a Samsung?</div>
+    <div class="sub"><span class="qno">20</span>The bus is coming <select class="blank" data-qn="67" data-w="soon"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select>. Let’s go to the bus stop now.</div>
+    <div class="sub"><span class="qno">21</span>My brother is 19. He goes to <select class="blank" data-qn="68" data-w="college"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> and studies business.</div>
+    <div class="sub"><span class="qno">22</span>This <select class="blank" data-qn="65" data-w="robot"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> cleans our floor every morning.</div>
+    <div class="sub"><span class="qno">23</span>She always tells the truth. She is very <select class="blank" data-qn="69" data-w="honest"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select>.</div>
+    <div class="sub"><span class="qno">24</span>Lan can sing, and she is <select class="blank" data-qn="70" data-w="able to"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> play the piano, too.</div>
+    <div class="sub"><span class="qno">25</span>Good <select class="blank" data-qn="71" data-w="communication"><option value="">— chọn —</option><option>communication</option><option>honest</option><option>robot</option><option>college</option><option>type</option><option>soon</option><option>apply</option><option>handout</option><option>list</option><option>able to</option></select> helps people work well together.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="21" data-p="7">
+<div class="phead"><span class="pso">Phần 7/7</span> · 🎧 Dictation · Round 2 · câu 26–30</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 📋 Order the steps</summary><div class="kick k-amber"><span class="dot"></span>📋 Extra · Order the steps · not graded</div>
+  <h2>What does Rachel tell them to do? 1–5</h2>
+  <div class="vi">Nghe lại phần 2, đánh số 1–5 cho đúng thứ tự. Xong mới mở đáp án.</div>
+  <div class="sub"><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06c.mp3"></audio></div>
+  <div class="grid twocol">
+  <div>
+    <div class="crow"><input class="win" placeholder="#"> Write the skills you still need.</div>
+    <div class="crow"><input class="win" placeholder="#"> Make a plan to learn new skills.</div>
+    <div class="crow"><input class="win" placeholder="#"> Make a list of your skills.</div>
+    <div class="crow"><input class="win" placeholder="#"> Look at your list.</div>
+    <div class="crow"><input class="win" placeholder="#"> Write the skills you do well.</div>
+  </div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div>1 · <b>First,</b> make a list of your skills.<br>2 · On one side, write the skills you do well.<br>3 · <b>Then,</b> on the other side, write the skills you still need.<br>4 · <b>Next,</b> look at your list.<br>5 · <b>Then,</b> make a plan to learn new skills.</div></details></div>
+  </div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="125" data-dt-a="11.11" data-dt-b="12.93"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06d.mp3#t=11.11,12.93"></audio></span>What <input class="gap" data-a="kind" placeholder="1 word"> of skills?</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="13.08" data-dt-b="19.27"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06d.mp3#t=13.08,19.27"></audio></span>Well, there are <input class="gap" data-a="two" placeholder="1 word"> types of skills: hard skills and soft skills.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="25.92" data-dt-b="29.35"><span class="dictDau"><span class="qno">28</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06d.mp3#t=25.92,29.35"></audio></span>And, it is a big <input class="gap" data-a="part" placeholder="1 word"> of business today.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="38.06" data-dt-b="42.74"><span class="dictDau"><span class="qno">29</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06d.mp3#t=38.06,42.74"></audio></span>So on your <input class="gap" data-a="list" placeholder="1 word"> write the hard skills you have.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="59.65" data-dt-b="63.99"><span class="dictDau"><span class="qno">30</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_06d.mp3#t=59.65,63.99"></audio></span>Soft skills are also <input class="gap" data-a="important" placeholder="1 word"> for finding a good job.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -471,7 +488,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1LSC6L3', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"M33": {"buoc": ["Rachel nói tên công ty ngay khi giới thiệu mình: <b>Jobs for You</b>."], "vi_sao_sai": "Câu sau có chữ <b>students</b> vì công ty giúp sinh viên tìm việc, nhưng đó không phải tên công ty."}, "Q8": {"buoc": ["Con số đứng ngay trước <b>percent of all jobs</b> là <b>forty-seven</b>, tức là 47."], "vi_sao_sai": "Trong câu không có <b>seventy</b> (70); chữ <b>seven</b> em nghe được nằm trong <b>forty-seven</b> (47)."}, "M38": {"buoc": ["Sau <b>But</b> là ý Rachel muốn nhấn mạnh: các công ty vẫn cần <b>people</b> (con người)."], "vi_sao_sai": "Rachel có nói máy móc đang làm thay một số việc, nhưng không nói công ty cần thêm robot."}, "JB60": {"buoc": ["Một bên ghi kỹ năng em đang làm tốt, bên kia ghi kỹ năng em còn phải học, đúng với câu B."], "vi_sao_sai": "Cả hai bên của tờ danh sách đều ghi <b>skills</b> (kỹ năng), không phải tên công việc."}, "JB62": {"buoc": ["Sau <b>For example</b> là ví dụ về <b>hard skill</b>: biết dùng máy tính và công nghệ."], "vi_sao_sai": "<b>being a good leader</b> cũng là ví dụ của Rachel, nhưng cho <b>soft skills</b>."}, "JB61": {"buoc": ["Dẫn dắt nhóm và làm việc tốt với người khác đều là kỹ năng làm việc với con người."], "vi_sao_sai": "<b>communication</b> (giao tiếp) dễ làm em nghĩ tới học ngoại ngữ, nhưng ở đây là cách nói chuyện với người khác."}, "JB63": {"buoc": ["Rachel khuyên sinh viên lập kế hoạch và học kỹ năng để xin được việc, nên câu A bao được cả bài."], "vi_sao_sai": "Chuyện robot làm thay người chỉ là câu hỏi mở đầu của một sinh viên."}, "JB72": {"buoc": ["Rửa bát và dọn phòng là việc nhà, nên <b>chores</b> là <b>jobs at home</b>."], "vi_sao_sai": "Chủ nhật cũng là lúc chơi với bạn, nhưng hai ví dụ trong câu đều là việc dọn dẹp."}, "JB73": {"buoc": ["Trà, cà phê và sữa nóng đều là đồ uống, nên <b>beverages</b> là <b>drinks</b>."], "vi_sao_sai": "<b>coffee</b> trong câu là một món tiệm có bán, không phải tên một quán cà phê."}, "#9.4": {"buoc": ["Rachel hỏi có sắp học xong không, và sinh viên trả lời <b>in May</b> (vào tháng Năm)."], "vi_sao_sai": "<b>soon</b> nằm trong câu hỏi của Rachel, còn sau <b>in</b> cần tên một tháng."}, "#11.9": {"buoc": ["Câu trước nói <b>technology</b> thay đổi mỗi năm, nên nơi tuyển người thích ai biết dùng công nghệ mới."], "vi_sao_sai": "<b>computers</b> nằm ở câu ví dụ trước đó, còn sau <b>new</b> em nghe được <b>technology</b>."}, "#11.10": {"buoc": ["Rachel nói liền hai thứ <b>computers and machines</b>: máy tính và máy móc đều không làm được những việc này."], "vi_sao_sai": "Robot được nhắc ở phần trước, còn trong câu này em nghe được <b>machines</b>."}, "#19.18": {"buoc": ["Mai muốn học ở Hà Nội nên sẽ <b>apply to a university</b>, tức là nộp đơn vào trường."], "vi_sao_sai": "<b>able to</b> phải có <b>be</b> đứng trước, còn ở đây ngay trước chỗ trống là <b>will</b>."}, "#19.19": {"buoc": ["iPhone và Samsung là hai loại điện thoại, nên câu hỏi là <b>Which type</b> (loại nào)."], "vi_sao_sai": "<b>list</b> là danh sách, không dùng để hỏi loại điện thoại."}, "#19.20": {"buoc": ["Phải ra bến ngay bây giờ vì xe buýt <b>is coming soon</b> (sắp tới)."], "vi_sao_sai": "Chỗ trống cần từ nói khi nào xe tới, và trong khung chỉ có <b>soon</b> chỉ thời gian."}, "#19.21": {"buoc": ["Anh ấy 19 tuổi và học ngành kinh doanh, vậy nơi anh ấy đi học là <b>college</b> (trường đại học)."], "vi_sao_sai": "<b>handout</b> là tờ tài liệu phát tay, không phải một nơi để tới học."}, "#19.22": {"buoc": ["Thứ lau nhà mỗi sáng thay cho người là <b>robot</b> (người máy)."], "vi_sao_sai": "Chỗ trống phải là một thứ biết lau nhà, và trong khung chỉ có <b>robot</b> làm được."}, "#19.23": {"buoc": ["<b>tells the truth</b> là nói thật, nên cô ấy <b>honest</b> (trung thực)."], "vi_sao_sai": "<b>able to</b> là có thể, phía sau phải có thêm một động từ nữa."}, "#19.24": {"buoc": ["<b>is able to</b> cùng nghĩa với <b>can</b>: Lan hát được và chơi được cả đàn piano."], "vi_sao_sai": "<b>apply</b> nghĩa là nộp đơn, và không đứng ngay sau <b>is</b>."}, "#19.25": {"buoc": ["Nói chuyện rõ ràng với nhau giúp mọi người làm việc chung tốt hơn, đó là <b>communication</b> (giao tiếp)."], "vi_sao_sai": "<b>college</b> là trường đại học, không phải cách mọi người làm việc với nhau."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -624,9 +641,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -635,6 +652,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -657,17 +675,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

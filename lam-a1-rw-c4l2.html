@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C4L2 · Food Preferences — like, love &amp; hate · làm bài</title>
+<title>A1 RW Ch4 L2 · Food Preferences — like, love &amp; hate · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,15 +217,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC4L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C4L2 · Food Preferences — like, love &amp; hate</h1>
+<h1>A1 RW Ch4 L2 · Food Preferences — like, love &amp; hate</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="9" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · Grammar A · Circle it · câu 1–5</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · 📖 Read to write · Sophie &amp; Luis · câu 1–3</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Skill · Food preferences</summary><div class="kick"><span class="dot"></span>Writing skill</div>
   <h2>Food preferences 🍽 — like, love &amp; hate</h2>
   <div class="sub">1 · Use <b>like / love / hate</b>. &nbsp;2 · Say <b>why</b> (because…). &nbsp;3 · Add an <b>example</b> (for example / like…).</div>
@@ -232,37 +234,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="card">
     <div class="big">Model sentences:</div>
     <div class="sub">I <b>love</b> Italian food. <b>For example</b>, I eat pizza three times a week. &nbsp; I <b>like</b> vegetables, <b>like</b> carrots and onions. &nbsp; I <b>don’t like</b> soda because I don’t like sweet drinks. &nbsp; I <b>hate</b> ice cream. It’s too cold!</div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · count &amp; noncount nouns</summary><div class="kick k-lav"><span class="dot"></span>Grammar for writing</div>
-  <h2>count &amp; noncount nouns 🧩</h2>
-  <div class="vi">Đếm được: số ít / số nhiều. Ở nghĩa không đếm được: một dạng (không a/an, không -s).</div>
-  <div class="gt">
-    <div class="gc">✔ Count — <i>cookie → cookies · dish → dishes · cherry → cherries · child → children</i></div>
-    <div class="gc">✔ Noncount — <i>water · coffee · bread · rice · cheese</i></div>
-    <div class="gc">✔ Food in general — <i>Apples are good. · Cheese is good.</i></div>
-  </div>
-  <details class="gmGoi" data-gm="A1RWCH4L2-NP"><summary class="gmNut">📖 More: plurals · noncount groups · food</summary><div class="gt"><div class="gc"><b>More plurals</b>: tomato → tomatoes · person → people<br><b>Noncount groups</b><br>liquids: water · juice · coffee<br>meats: chicken · fish · beef</div><div class="gc"><b>Food in general</b><br>I like <b>strawberries</b>.<br><b>Cheese is</b> one of my favorite foods.<br><b>Coffee wakes</b> me up.</div></div></details></details>
-<div class="cham"><div class="kick k-green"><span class="dot"></span>Game 1 · circle the correct word</div>
-  <h2>count or noncount? 🤔</h2>
-  <div class="vi">Bấm chọn từ đúng — 🔑 mới hiện đáp án.</div>
-  <div class="grid">
-    <div class="crow"><span class="qno">1</span>I like <span class="qopt inline" data-qn="1" data-q="a1">apple</span><span class="qopt inline" data-q="a1" data-ok="">apples</span>. They are sweet.</div>
-    <div class="crow"><span class="qno">2</span><span class="qopt inline" data-qn="2" data-q="a2" data-ok="">Rice</span><span class="qopt inline" data-q="a2">Rices</span> is good with chicken.</div>
-    <div class="crow"><span class="qno">3</span>She has two <span class="qopt inline" data-qn="3" data-q="a3">sandwich</span><span class="qopt inline" data-q="a3" data-ok="">sandwiches</span>.</div>
-    <div class="crow"><span class="qno">4</span>There are three <span class="qopt inline" data-qn="5" data-q="a5">child</span><span class="qopt inline" data-q="a5" data-ok="">children</span> in the kitchen.</div>
-    <div class="crow"><span class="qno">5</span>This cheese <span class="qopt inline" data-qn="8" data-q="a8" data-ok="">is</span><span class="qopt inline" data-q="a8">are</span> good on pasta.</div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="11" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 📧 Emails · Sophie &amp; Luis · câu 6–10</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Grammar C · Mistake hunt</summary><div class="kick k-amber"><span class="dot"></span>Game 3 · 🕵️ mistake hunt — find all 5!</div>
-  <h2>Marshall’s meals… 😅</h2>
-  <div class="vi">Đoạn văn có 5 lỗi danh từ đếm/không đếm được. Tự tìm trong 1 phút, thầy gọi từng em sửa một lỗi = +1 cho đội.</div>
-  <div class="card">
-    <div class="sub">Marshall has two egg for breakfast. There are three banana on his plate. He has a sandwichs for lunch. He eats two slice of bread. The rice on his dinner plate are hot.</div>
-  </div>
-  <div><details><summary>Reveal all 5</summary><div>1 two <b>eggs</b> · 2 three <b>bananas</b> · 3 a <b>sandwich</b> · 4 two <b>slices</b> of bread · 5 The rice … <b>is</b> hot. &nbsp;(bread, rice = noncount)</div></details></div></details>
+  </div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">📧 Emails: Sophie &amp; Luis</div>
@@ -274,28 +246,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 6–10</div>
+      <div class="rhead">Questions 1–3</div>
       <div class="rqs">
-      <div class="qgroup">
-        <div class="qhead">Questions 6–7 · Multiple choice</div>
-        <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-        <div class="qvi">Click the circle next to your answer. Choose <b>one</b> answer only.</div>
-        <div class="qvi-vi">👉 Bấm vào ô tròn trước câu trả lời. Chỉ chọn <b>một</b> đáp án.</div>
-        <div class="qitem" data-qn="17"><div class="qt"><span class="qno">6</span>Sophie’s email is mainly about…</div>
-          <div class="qopt" data-q="d1" data-ok="">A · a problem with the food in New York.</div><div class="qopt" data-q="d1">B · the weather in New York.</div><div class="qopt" data-q="d1">C · how to find an apartment.</div>
-        </div>
-        <div class="qitem" data-qn="18"><div class="qt"><span class="qno">7</span>What is the main idea of <b>Luis’s reply</b>?</div>
-          <div class="qopt" data-q="d2">A · Sophie should cook at home every day.</div><div class="qopt" data-q="d2" data-ok="">B · Sophie can find many kinds of good food in New York.</div><div class="qopt" data-q="d2">C · Sophie should eat only in the cafeteria.</div>
-        </div>
-      </div>
-      <div class="qgroup">
-        <div class="qhead">Questions 8–10 · Complete the sentences</div>
+            <div class="qgroup">
+        <div class="qhead">Questions 1–3 · Complete the sentences</div>
         <span class="qrule">Write <b>NO MORE THAN TWO WORDS</b> from the passage for each answer</span>
         <div class="qvi">Scan the text for the exact words. Copy them exactly.</div>
         <div class="qvi-vi">👉 Đọc quét tìm đúng chữ trong bài rồi chép lại.</div>
-        <div class="qitem" data-qn="41"><div class="qline"><span class="qno">8</span>Sophie loves <input class="gap" data-a="cheese" placeholder="ONE WORD">, but she thinks it is terrible in New York.</div></div>
-        <div class="qitem" data-qn="42"><div class="qline"><span class="qno">9</span>Luis says Sophie should go to Chinatown for <input class="gap" data-a="dim sum" placeholder="1–2 WORDS">.</div></div>
-        <div class="qitem" data-qn="43"><div class="qline"><span class="qno">10</span>In Manhattan, Sophie can find many places that sell <input class="gap" data-a="falafel" placeholder="ONE WORD">.</div></div>
+        <div class="qitem" data-qn="41"><div class="qline"><span class="qno">1</span>Sophie loves <input class="gap" data-a="cheese" placeholder="ONE WORD">, but she thinks it is terrible in New York.</div></div>
+        <div class="qitem" data-qn="42"><div class="qline"><span class="qno">2</span>Luis says Sophie should go to Chinatown for <input class="gap" data-a="dim sum" placeholder="1–2 WORDS">.</div></div>
+        <div class="qitem" data-qn="43"><div class="qline"><span class="qno">3</span>In Manhattan, Sophie can find many places that sell <input class="gap" data-a="falafel" placeholder="ONE WORD">.</div></div>
       </div>
       </div>
     </div>
@@ -303,8 +263,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · 📖 Read again · the emails · câu 11–16</div>
+<section class="phan" data-si="8" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 True or False · Sophie &amp; Luis · câu 4–7</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -317,73 +277,105 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 11–16</div>
+      <div class="rhead">Questions 4–7</div>
       <div class="rqs">
       <div class="qgroup">
-        <div class="qhead">Questions 11–16 · TRUE / FALSE</div>
+        <div class="qhead">Questions 4–6 · TRUE / FALSE</div>
         <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
         <div class="qvi">TRUE = the emails agree · FALSE = the emails say the opposite. Answer on your own first.</div>
-        <div class="qvi">Then correct the sentence if it is false.</div>
         <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu sai, sửa miệng lại cho đúng.</div>
-        <div class="qitem" data-qn="44"><div class="tfrow tfcheck" data-qn="44"><div class="qt"><span class="qno">11</span>Sophie’s first weeks at grad school are going badly.</div><div class="tfwrap"><div class="qopt" data-q="tf44">True</div><div class="qopt" data-q="tf44" data-ok="">False</div></div><span class="fix">✎ Her first weeks are <b>going well</b>.</span></div></div>
-        <div class="qitem" data-qn="45"><div class="tfrow tfcheck" data-qn="45"><div class="qt"><span class="qno">12</span>Sophie likes her classes and loves her roommates.</div><div class="tfwrap"><div class="qopt" data-q="tf45" data-ok="">True</div><div class="qopt" data-q="tf45">False</div></div></div></div>
-        <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">13</span>Sophie sometimes misses Paris.</div><div class="tfwrap"><div class="qopt" data-q="tf46" data-ok="">True</div><div class="qopt" data-q="tf46">False</div></div></div></div>
-        <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">14</span>Sophie likes foods with a lot of oil.</div><div class="tfwrap"><div class="qopt" data-q="tf47">True</div><div class="qopt" data-q="tf47" data-ok="">False</div></div><span class="fix">✎ She <b>doesn’t like</b> foods with too much oil.</span></div></div>
-        <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">15</span>Sophie says Luis is American.</div><div class="tfwrap"><div class="qopt" data-q="tf48" data-ok="">True</div><div class="qopt" data-q="tf48">False</div></div></div></div>
-        <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">16</span>Sushi in New York is cheap for a student.</div><div class="tfwrap"><div class="qopt" data-q="tf49">True</div><div class="qopt" data-q="tf49" data-ok="">False</div></div><span class="fix">✎ Sushi is <b>a little expensive</b> for a student.</span></div></div>
+        <div class="qitem" data-qn="45"><div class="tfrow tfcheck" data-qn="45"><div class="qt"><span class="qno">4</span>Sophie likes her classes and loves her roommates.</div><div class="tfwrap"><div class="qopt" data-q="tf45" data-ok="">True</div><div class="qopt" data-q="tf45">False</div></div></div></div>
+        <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">5</span>Sophie likes foods with a lot of oil.</div><div class="tfwrap"><div class="qopt" data-q="tf47">True</div><div class="qopt" data-q="tf47" data-ok="">False</div></div><span class="fix">✎ She <b>doesn’t like</b> foods with too much oil.</span></div></div>
+        <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">6</span>Sushi in New York is cheap for a student.</div><div class="tfwrap"><div class="qopt" data-q="tf49">True</div><div class="qopt" data-q="tf49" data-ok="">False</div></div><span class="fix">✎ Sushi is <b>a little expensive</b> for a student.</span></div></div>
       </div>
+              <div class="qgroup">
+          <div class="qhead">Question 7 · Main idea</div>
+          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Ý chính trong email trả lời của Luis là gì? Chọn một đáp án.</div>
+          <div class="qitem" data-qn="18"><div class="qt"><span class="qno">7</span>What is the main idea of <b>Luis’s reply</b>?</div>
+          <div class="qopt" data-q="d2">A · Chinatown has dim sum, and it is not too expensive.</div><div class="qopt" data-q="d2" data-ok="">B · Sophie can find many kinds of good food in New York.</div><div class="qopt" data-q="d2">C · Sophie likes trying new things, and she loves dim sum.</div>
+        </div>
+        </div>
       </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="19" data-p="4" id="extra">
-<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · Grammar B · one or many? · câu 17–24</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🎤 Speak · your food</summary><div class="kick k-coral"><span class="dot"></span>🎤 Think, then share · one sentence each</div>
-  <h2>Talk about food you like!</h2>
-  <div class="vi">Tự nghĩ 30 giây: một câu về món ăn với like/love/hate + ví dụ. Thầy gọi 2–3 em — không lặp lại!</div>
-  <div>
-    <details><summary>Example sentences</summary><div>I <b>love</b> spicy food, <b>like</b> hot peppers. · I <b>like</b> fruit. <b>For example</b>, I eat an apple every day. · I <b>don’t like</b> coffee because it is too bitter. · I <b>hate</b> oily food.</div></details>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · ✍ Grammar · one or many? · câu 8–12</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Grammar · count &amp; noncount nouns</summary><div class="kick k-lav"><span class="dot"></span>Grammar for writing</div>
+  <h2>count &amp; noncount nouns 🧩</h2>
+  <div class="vi">Đếm được: số ít / số nhiều. Ở nghĩa không đếm được: một dạng (không a/an, không -s).</div>
+  <div class="gt">
+    <div class="gc">✔ Count — <i>cookie → cookies · dish → dishes · cherry → cherries · child → children</i></div>
+    <div class="gc">✔ Noncount — <i>water · coffee · bread · rice · cheese</i></div>
+    <div class="gc">✔ Food in general — <i>Apples are good. · Cheese is good.</i></div>
   </div>
-  <div class="card"><div class="big">🌱 Culture note</div><div class="sub"><b>Vegetarians</b> do not eat meat or fish. <b>Vegans</b> do not eat any animal products — no meat, fish, milk, eggs, or honey.</div></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
-  <h2>Bài tập về nhà 📚</h2>
-  <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra, viết bài về nhà. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">✍️ Viết bài về nhà</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
-  <div class="grid btvnViet"><div class="card"><div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div><div class="sub">✍️ Write <b>6–8 sentences</b> (at least <b>40 words</b>) about <b>food you like and do not like</b>. Name the food and say when you usually eat it. Use <b>like / love</b> (and <b>hate</b> if it is true).</div><div class="vi">Viết 6–8 câu (tối thiểu 40 từ) về món em thích và không thích: nêu tên món, em thường ăn khi nào. Dùng like / love (hate nếu đúng cảm nhận).</div></div></div>
-  <div class="sub">👋 Next: <span class="glow">Lesson 3 · Apply Your Skills (The Mere-Exposure Effect)</span> 🍲</div></details>
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>⭐ Extra · count or noncount?</div>
-  <h2>Choose the correct food word</h2>
+  <details class="gmGoi" data-gm="A1RWCH4L2-NP"><summary class="gmNut">📖 More: plurals · noncount groups · food</summary><div class="gt"><div class="gc"><b>More plurals</b>: tomato → tomatoes · person → people<br><b>Noncount groups</b><br>liquids: water · juice · coffee<br>meats: chicken · fish · beef</div> <div class="gc"><b>Food in general</b><br>I like <b>strawberries</b>.<br><b>Cheese is</b> one of my favorite foods.<br><b>Coffee wakes</b> me up.</div></div></details></details>
+<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Grammar · choose the correct word</div>
+  <h2>count or noncount? 🤔</h2>
+  <div class="vi">Bấm chọn từ đúng — nộp xong mới hiện đáp án.</div>
   <div class="grid">
-    <div class="crow"><span class="qno">17</span>I want two <span class="qopt inline" data-qn="57" data-q="b9">cherry</span><span class="qopt inline" data-q="b9" data-ok="">cherries</span>.</div>
-    <div class="crow"><span class="qno">18</span>There <span class="qopt inline" data-qn="10" data-q="b2" data-ok="">is</span><span class="qopt inline" data-q="b2">are</span> some bread on the table.</div>
-    <div class="crow"><span class="qno">19</span>There are five <span class="qopt inline" data-qn="11" data-q="b3">tomato</span><span class="qopt inline" data-q="b3" data-ok="">tomatoes</span> in the salad.</div>
-    <div class="crow"><span class="qno">20</span>This tea <span class="qopt inline" data-qn="12" data-q="b4" data-ok="">is</span><span class="qopt inline" data-q="b4">are</span> too hot.</div>
-    <div class="crow"><span class="qno">21</span>We need three <span class="qopt inline" data-qn="13" data-q="b5">egg</span><span class="qopt inline" data-q="b5" data-ok="">eggs</span> for the cake.</div>
-    <div class="crow"><span class="qno">22</span>There is <span class="qopt inline" data-qn="14" data-q="b6">a rice</span><span class="qopt inline" data-q="b6" data-ok="">rice</span> in the bowl.</div>
-    <div class="crow"><span class="qno">23</span>I eat two <span class="qopt inline" data-qn="15" data-q="b7">cookie</span><span class="qopt inline" data-q="b7" data-ok="">cookies</span> after lunch.</div>
-    <div class="crow"><span class="qno">24</span>He likes <span class="qopt inline" data-qn="16" data-q="b8" data-ok="">fish</span><span class="qopt inline" data-q="b8">fishs</span> with rice.</div>
+    <div class="crow"><span class="qno">8</span>I like <span class="qopt inline" data-qn="1" data-q="a1">apple</span><span class="qopt inline" data-q="a1" data-ok="">apples</span>. They are sweet.</div>
+    <div class="crow"><span class="qno">9</span><span class="qopt inline" data-qn="2" data-q="a2" data-ok="">Rice</span><span class="qopt inline" data-q="a2">Rices</span> is good with chicken.</div>
+    <div class="crow"><span class="qno">10</span>She has two <span class="qopt inline" data-qn="3" data-q="a3">sandwich</span><span class="qopt inline" data-q="a3" data-ok="">sandwiches</span>.</div>
+    <div class="crow"><span class="qno">11</span>There are three <span class="qopt inline" data-qn="5" data-q="a5">child</span><span class="qopt inline" data-q="a5" data-ok="">children</span> in the kitchen.</div>
+    <div class="crow"><span class="qno">12</span>This cheese <span class="qopt inline" data-qn="8" data-q="a8" data-ok="">is</span><span class="qopt inline" data-q="a8">are</span> good on pasta.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="20" data-p="5">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · 🍜 Describing food · complete · câu 25–31</div>
+<section class="phan" data-si="18" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · Grammar B · one or many? · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Grammar C · Mistake hunt</summary><div class="kick k-amber"><span class="dot"></span>🕵️ Mistake hunt · not graded</div>
+  <h2>Marshall’s meals… 😅</h2>
+  <div class="sub">Find five mistakes with nouns. ⏱ 1 minute</div>
+  <div class="vi">Đoạn văn có 5 lỗi về danh từ. Tự tìm trong 1 phút, thầy gọi mỗi em sửa một lỗi.</div>
+  <div class="card">
+    <div class="sub">Marshall has two egg for breakfast. There are three banana on his plate. He has a sandwichs for lunch. He eats two slice of bread. The rice on his dinner plate are hot.</div>
+  </div>
+  <div><details class="tuMo"><summary>👀 Open after you try</summary><div>1 two <b>eggs</b> · 2 three <b>bananas</b> · 3 a <b>sandwich</b> · 4 two <b>slices</b> of bread · 5 The rice … <b>is</b> hot. &nbsp;(bread, rice = noncount)</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗺 Plan + write · two sentences</summary><div class="kick k-green"><span class="dot"></span>🗺 Plan + write · two sentences now, more at home</div>
+  <h2>Write about one food you love or like. 🍜</h2>
+  <div class="vi">Viết HAI câu: câu 1 nói món em thích và vì sao · câu 2 cho một ví dụ.</div>
+  <div class="note"><div class="big">1 · I love / like ___ because ___.</div><div class="big">2 · For example, I eat ___.</div><div class="sub"><b>Example:</b> <i>I love fruit because it is sweet. For example, I eat two bananas every day.</i></div></div>
+  <div class="sub">☐ because + reason &nbsp;☐ one example &nbsp;☐ count / noncount &nbsp;☐ capital letter + full stop</div>
+  <div class="sub goiY">💡 noodles · seafood · chicken · fruit — sweet · crunchy · spicy · healthy</div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Read – correct – rewrite</summary><div class="kick k-amber"><span class="dot"></span>✍ Read – correct – rewrite</div>
+  <h2>Check your two sentences. ✅</h2>
+  <div class="vi">Đọc thầm · soát · sửa MỘT chỗ nếu có lỗi · đọc lại.</div>
+  <div class="spRow"><b>1 ·</b> Read quietly.</div>  <div class="spRow"><b>2 ·</b> Check: ☐ <b>because</b> + reason &nbsp;☐ <b>For example,</b> + sentence &nbsp;☐ many → <b>-s</b> &nbsp;☐ capital letter + full stop</div>  <div class="spRow"><b>3 ·</b> Fix one mistake if you find one.</div>  <div class="spRow"><b>4 ·</b> Read it again.</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
+  <h2>Bài tập về nhà 📚</h2>
+  <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra, viết bài về nhà. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>✍️ Viết bài về nhà</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="grid btvnViet"><div class="card"><div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div><div class="sub">✍️ Write <b>6–8 sentences</b> (at least <b>40 words</b>) about <b>food you like and do not like</b>. Name the food and say when you usually eat it. Use <b>like / love</b> (and <b>hate</b> if it is true).</div><div class="vi">Viết 6–8 câu (tối thiểu 40 từ) về món em thích và không thích: nêu tên món, em thường ăn khi nào. Dùng like / love (hate nếu đúng cảm nhận).</div></div></div>
+  <div class="sub">👋 Next: <span class="glow">Lesson 3 · The Mere-Exposure Effect — why we start to like new foods</span> 🍲</div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>⭐ Extra · count or noncount?</div>
+  <h2>Choose the correct food word</h2>
+  <div class="grid">
+    <div class="crow"><span class="qno">13</span>I want two <span class="qopt inline" data-qn="57" data-q="b9">cherry</span><span class="qopt inline" data-q="b9" data-ok="">cherries</span>.</div>
+    <div class="crow"><span class="qno">14</span>There <span class="qopt inline" data-qn="10" data-q="b2" data-ok="">is</span><span class="qopt inline" data-q="b2">are</span> some bread on the table.</div>
+    <div class="crow"><span class="qno">15</span>There are five <span class="qopt inline" data-qn="11" data-q="b3">tomato</span><span class="qopt inline" data-q="b3" data-ok="">tomatoes</span> in the salad.</div>
+    <div class="crow"><span class="qno">16</span>There is <span class="qopt inline" data-qn="14" data-q="b6">a rice</span><span class="qopt inline" data-q="b6" data-ok="">rice</span> in the bowl.</div>
+    <div class="crow"><span class="qno">17</span>I eat two <span class="qopt inline" data-qn="15" data-q="b7">cookie</span><span class="qopt inline" data-q="b7" data-ok="">cookies</span> after lunch.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="19" data-p="5">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · 🍜 Describing food · complete · câu 18–22</div>
 
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · Describing food </div>
-  <h2>Which food word?</h2>
-  <div class="vi">Bấm chip rồi bấm vào chỗ trống. 🔑 chấm điểm.</div>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · Describing food · two words are extra</div>
+  <h2>Which food word? </h2>
+  <div class="vi">Bấm vào chỗ trống, chọn từ (2 từ thừa).</div>
   <div id="chips2">
     <span class="tuchip">crunchy</span><span class="tuchip">grilled</span><span class="tuchip">steamed</span><span class="tuchip">seafood</span><span class="tuchip">fried</span><span class="tuchip">dairy</span><span class="tuchip">creamy</span>
   </div>
   <div class="grid">
-    <div class="sub"><span class="qno">25</span>I can’t eat <select class="blank" data-qn="50" data-w="dairy"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select>. That means no milk, no butter and no cheese for me.</div>
-    <div class="sub"><span class="qno">26</span>Fish, shrimp and crab are all kinds of <select class="blank" data-qn="51" data-w="seafood"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select>.</div>
-    <div class="sub"><span class="qno">27</span>We cook this chicken on a barbecue. It is <select class="blank" data-qn="52" data-w="grilled"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select> chicken.</div>
-    <div class="sub"><span class="qno">28</span>I love this pumpkin soup. It is thick and <select class="blank" data-qn="53" data-w="creamy"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select>, with a lot of milk.</div>
-    <div class="sub"><span class="qno">29</span>Fresh carrots and potato chips are <select class="blank" data-qn="54" data-w="crunchy"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select>.</div>
-    <div class="sub"><span class="qno">30</span>I don’t eat <select class="blank" data-qn="55" data-w="fried"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select> food — it has too much oil.</div>
-    <div class="sub"><span class="qno">31</span>Mom cooks the dumplings over boiling water, with no oil. They are <select class="blank" data-qn="56" data-w="steamed"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select> dumplings.</div>
+    <div class="sub"><span class="qno">18</span>I can’t eat <select class="blank" data-qn="50" data-w="dairy"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select>. That means no milk, no butter and no cheese for me.</div>
+    <div class="sub"><span class="qno">19</span>Fish, shrimp and crab are all kinds of <select class="blank" data-qn="51" data-w="seafood"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select>.</div>
+    <div class="sub"><span class="qno">20</span>We cook this chicken on a barbecue. It is <select class="blank" data-qn="52" data-w="grilled"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select> chicken.</div>
+    <div class="sub"><span class="qno">21</span>Fresh carrots and potato chips are <select class="blank" data-qn="54" data-w="crunchy"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select>.</div>
+    <div class="sub"><span class="qno">22</span>I don’t eat <select class="blank" data-qn="55" data-w="fried"><option value="">— chọn —</option><option>crunchy</option><option>grilled</option><option>steamed</option><option>seafood</option><option>fried</option><option>dairy</option><option>creamy</option></select> food — it has too much oil.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -402,7 +394,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC4L2', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"a1": {"buoc": ["Nói thích một loại quả nói chung thì dùng số nhiều: <b>apples</b>, và câu sau cũng gọi lại là <b>They</b>."], "vi_sao_sai": "<b>Apple</b> đếm được, nên phải có <b>an</b> ở trước hoặc thêm -s, không đứng trơ một mình."}, "a2": {"buoc": ["<b>Rice</b> (cơm, gạo) là danh từ không đếm được, nên không thêm -s."], "vi_sao_sai": "<b>Rices</b> thêm -s là sai ở câu này, và chữ <b>is</b> cũng cho biết chủ ngữ không phải số nhiều."}, "a3": {"buoc": ["Có số <b>two</b> (hai) nên dùng số nhiều: <b>sandwiches</b>, thêm -es giống như <b>dishes</b>."], "vi_sao_sai": "<b>Sandwich</b> là số ít, dùng khi chỉ có một cái: <b>a sandwich</b>."}, "a5": {"buoc": ["<b>Three</b> (ba) đi với số nhiều, mà số nhiều của <b>child</b> là <b>children</b>."], "vi_sao_sai": "<b>Child</b> là một đứa trẻ, còn câu này nói có ba đứa."}, "a8": {"buoc": ["<b>Cheese</b> (phô mai) là danh từ không đếm được, nên đi với <b>is</b>."], "vi_sao_sai": "<b>Are</b> đi với số nhiều, như trong câu <b>Apples are good</b>."}, "b9": {"buoc": ["Có số <b>two</b> nên dùng số nhiều: <b>cherry</b> bỏ y, thêm -ies thành <b>cherries</b>."], "vi_sao_sai": "<b>Cherry</b> là một quả, còn câu này muốn hai quả."}, "b2": {"buoc": ["<b>Bread</b> (bánh mì) là danh từ không đếm được, nên dùng <b>There is</b>."], "vi_sao_sai": "Thấy chữ <b>some</b> (một ít) em dễ chọn <b>are</b>, nhưng <b>are</b> cần một danh từ số nhiều đi sau."}, "b3": {"buoc": ["Có số <b>five</b> nên dùng số nhiều: <b>tomato</b> thêm -es thành <b>tomatoes</b>."], "vi_sao_sai": "<b>Tomato</b> là một quả cà chua, còn câu này nói có năm quả."}, "b6": {"buoc": ["<b>Rice</b> là danh từ không đếm được, nên không có <b>a</b> đứng trước."], "vi_sao_sai": "<b>A</b> nghĩa là «một», dùng với thứ đếm được như <b>a cookie</b>."}, "b7": {"buoc": ["Có số <b>two</b> nên thêm -s: <b>cookies</b> (hai cái bánh quy)."], "vi_sao_sai": "<b>Cookie</b> là một cái bánh, còn câu này nói ăn hai cái."}, "tf45": {"buoc": ["Câu hỏi chỉ đổi <b>I</b> thành <b>Sophie</b>, còn ý giữ nguyên: thích lớp học, quý bạn cùng phòng, nên là <b>True</b>."], "vi_sao_sai": "Sophie có than phiền trong thư, nhưng là về đồ ăn, không phải về lớp học hay bạn cùng phòng."}, "tf47": {"buoc": ["Sophie viết mình KHÔNG thích đồ ăn quá nhiều dầu, nên câu này là <b>False</b>."], "vi_sao_sai": "Cụm <b>a lot of oil</b> có nguyên trong bài, nhưng để tả đồ ăn ở căng tin, không phải điều Sophie thích."}, "tf49": {"buoc": ["Luis nói sushi hơi đắt (<b>a little expensive</b>), còn câu hỏi nói rẻ (<b>cheap</b>), nên là <b>False</b>."], "vi_sao_sai": "Chỗ không quá đắt mà Luis kể là Chinatown, em đừng lẫn với sushi ở đoạn 3."}, "d2": {"buoc": ["Luis mở đầu bằng ý New York có đồ ăn ngon từ khắp thế giới, rồi kể dim sum, falafel, sushi, nên chọn B."], "vi_sao_sai": "Giá cả ở Chinatown chỉ là một chi tiết, không phải ý của cả bức thư."}, "#7.1": {"buoc": ["Thứ Sophie rất thích mà ở New York lại dở (<b>terrible</b>) là <b>cheese</b> (phô mai)."], "vi_sao_sai": "<b>Pizza</b> là món ở căng tin có nhiều dầu; Sophie không nói mình thích món đó."}, "#7.2": {"buoc": ["Chữ <b>so</b> (vì vậy) nối hai ý: bạn thích <b>dim sum</b> nên hãy tới Chinatown."], "vi_sao_sai": "<b>Sushi</b> cũng được Luis khen, nhưng ở đoạn sau, và không gắn với Chinatown."}, "#7.3": {"buoc": ["<b>Many places for falafel in Manhattan</b> = ở Manhattan có nhiều chỗ bán falafel, nên điền <b>falafel</b>."], "vi_sao_sai": "<b>Dim sum</b> là món Luis gợi ý ở Chinatown, nằm trong câu ngay trước."}, "#19.18": {"buoc": ["Sữa, bơ và phô mai đều là <b>dairy</b> (đồ làm từ sữa)."], "vi_sao_sai": "<b>Creamy</b> (béo mịn) là từ tả món ăn, không phải tên một nhóm thức ăn."}, "#19.19": {"buoc": ["Cá, tôm và cua đều là <b>seafood</b> (hải sản)."], "vi_sao_sai": "<b>Dairy</b> là đồ làm từ sữa, không có cá hay tôm."}, "#19.20": {"buoc": ["<b>Barbecue</b> là bếp nướng, nên gà nấu trên đó là gà <b>grilled</b> (nướng)."], "vi_sao_sai": "<b>Fried</b> là chiên trong dầu nóng, không phải nướng trên lửa."}, "#19.21": {"buoc": ["Cà rốt tươi và khoai tây chiên lát cắn vào nghe rôm rốp, nên là <b>crunchy</b> (giòn)."], "vi_sao_sai": "<b>Creamy</b> là mềm, mịn như kem, ngược với giòn."}, "#19.22": {"buoc": ["Món có quá nhiều dầu là món <b>fried</b> (chiên)."], "vi_sao_sai": "<b>Steamed</b> là hấp bằng hơi nước, không cần nhiều dầu."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -555,9 +547,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -566,6 +558,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -588,17 +581,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

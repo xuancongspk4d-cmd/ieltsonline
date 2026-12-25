@@ -35,11 +35,11 @@ ul{padding-left:20px}li{margin:3px 0}
 <div class="card" id="cheDoThu" hidden style="border:2px solid #d98a00"><b>🧪 CHẾ ĐỘ THỬ</b> — không chuyển tiền thật. Lượt thử không chiếm chỗ; dùng «gửi giao dịch thử» của SePay (Test mode) với nội dung là mã cọc.</div>
 
 <div class="card">
-  <b>Cọc 200.000đ — trừ vào học phí kỳ 1.</b>
+  <b>Cọc 200.000đ — trừ vào học phí đợt đầu.</b>
   <ul class="mute" style="margin:8px 0 0">
     <li>Con học 2 buổi đầu rồi gia đình mới đóng phần học phí còn lại. Sau 2 buổi ấy, nếu thấy chưa phù hợp và không học tiếp, thầy <b>hoàn 100% cọc</b> và không thu tiền 2 buổi đã học.<!-- ==VA-HAIBUOI-16-11== · VA-COCCHU-17-11 tách đoạn --></li>
     <li>Gia đình đổi ý trước khi học: <b>báo trước với thầy</b> là được <b>hoàn 100% cọc</b>.<!-- ==VA-COCDOIY-17-11== --></li>
-    <li>Suất học phí (900.000đ · 1.000.000đ · 1.200.000đ / 8 buổi) tính theo <b>thứ tự thầy nhận đủ tiền cọc</b>. Hoàn cọc thì suất được nhường cho gia đình sau.<!-- ==VA-COCSUATTRANG-19-11== --> Các lớp mới (A1-26121, A2-26111) dùng <b>chung quỹ suất học phí</b>, không có quỹ ưu đãi riêng cho mỗi lớp; suất xác định theo thứ tự thầy nhận đủ cọc. Số «còn …/12 chỗ» là chỗ học của riêng lớp đang chọn, không phải số suất ưu đãi còn lại.</li>
+    <li>Suất học phí (900.000đ · 1.000.000đ · 1.200.000đ / 8 buổi) tính theo <b>thứ tự thầy nhận đủ tiền cọc</b>. Hoàn cọc thì suất được nhường cho gia đình sau.<!-- ==VA-COCSUATTRANG-19-11== --> Lớp A1 mới và lớp A2 mới dùng <b>chung quỹ suất học phí</b>, không có quỹ ưu đãi riêng cho mỗi lớp; suất xác định theo thứ tự thầy nhận đủ cọc. Số «còn …/12 chỗ» là chỗ học của riêng lớp đang chọn, không phải số suất ưu đãi còn lại.</li>
     <li>Học phí đóng theo <b>đợt 16 buổi</b>: 1.800.000đ / 2.000.000đ / 2.400.000đ tuỳ suất. Sau 2 buổi đầu, nếu con học tiếp, gia đình đóng phần còn lại sau khi trừ 200.000đ cọc: <b>1.600.000đ / 1.800.000đ / 2.200.000đ</b>.</li>
     <li><b>Cách xin hoàn:</b> nhắn Zalo thầy <a href="https://zalo.me/0982830711" target="_blank" rel="noopener">0982 830 711</a> kèm <b>mã cọc (COC…)</b> và tên con.</li>
   </ul>
@@ -54,7 +54,7 @@ ul{padding-left:20px}li{margin:3px 0}
   </ul></details>
 </div>
 
-<div class="card" id="vidCoc"><!-- ==VA-VIDCOC5-17-11== -->
+<div class="card" id="vidCoc" hidden><!-- ==VA-VIDCOC5-17-11== · ==VA-DUETTIEN-25-12== ẩn tạm: video còn ghi lớp A2 dự kiến khai giảng 30/11. Có video mới thì bỏ chữ hidden -->
   <b>▶ Xem cách đặt cọc và nhận hoàn cọc (80 giây)</b>
   <video controls playsinline preload="none" style="display:block;width:100%;max-width:360px;margin:10px auto 0;border-radius:12px;background:#10202b;aspect-ratio:9/16" poster="/anh-huong-dan-dat-coc.jpg" src="https://audio.thaycong.com/video/clip/huong-dan-dat-coc.mp4"></video>
 </div>
@@ -112,9 +112,9 @@ ul{padding-left:20px}li{margin:3px 0}
   var LOI={THIEU_THONG_TIN:'Thiếu hoặc sai thông tin — kiểm lại số điện thoại (10–11 số) và số tài khoản (chỉ chữ số).',HET_CHO:'Lớp đã đủ 12 chỗ. Gia đình nhắn Zalo thầy để vào danh sách chờ nhé.',
     QUA_NHIEU:'Đang có nhiều lượt tạo cùng lúc hoặc số này đã tạo nhiều lượt hôm nay — thử lại sau hoặc nhắn Zalo thầy.',KHOA_SAI:'Lớp không đúng.',LOP_KHONG_CO:'Không tìm thấy lớp trong link — gia đình kiểm lại link hoặc nhắn Zalo thầy.',LOP_KHONG_NHAN:'Lớp này hiện chưa nhận giữ chỗ — gia đình nhắn Zalo thầy nhé.',LOP_CHUA_CO_NGAY:'Lớp chưa có ngày học — gia đình nhắn Zalo thầy nhé.'};
   var THU_VN=['','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ Nhật'];
-  var DU_KIEN={'A1-26121':1}; var QUAN_TAM={'A1-26121':'cuối tháng 12/2026 hoặc đầu tháng 1/2027'};   /* ==VA-A1QUANTAM-06-12== thầy 06/12: A1 đang nhận quan tâm, chưa chốt ngày → không in ngày khai giảng máy chủ (16/12) */
+  var DU_KIEN={'A1-26121':1}; var QUAN_TAM={'A1-26121':'chưa có lịch khai giảng'};   /* ==VA-A1QUANTAM-06-12== thầy 06/12: A1 đang nhận quan tâm, chưa chốt ngày → không in ngày khai giảng máy chủ (16/12) */
   var TAI_LOI='⚠ Chưa tải được thông tin lớp. Gia đình tải lại trang, hoặc nhắn Zalo thầy — chưa chuyển cọc ở bước này.';   /* VA-COCA1SOI */
-  function apMoc(){ var m=P.moc; if(!m) return; [].forEach.call(document.querySelectorAll('.ngXin'),function(e){ e.textContent=ngay(m.moc_xin_hoan); });
+  function apMoc(){ var m=P.moc; if(!m || P.daKG) return; [].forEach.call(document.querySelectorAll('.ngXin'),function(e){ e.textContent=ngay(m.moc_xin_hoan); });
     [].forEach.call(document.querySelectorAll('.ngTu'),function(e){ e.textContent=ngay(m.moc_tu_hoan); });
     var x=$('mocLuot'); x.innerHTML='🔒 Mốc hoàn của <b>lượt cọc này</b>: từ <b>'+ngay(m.moc_xin_hoan)+'</b> gia đình có thể yêu cầu hoàn nếu lớp chưa khai giảng; mốc thầy chủ động hoàn là <b>'+ngay(m.moc_tu_hoan)+'</b>. Các mốc này không bị lùi khi ngày khai giảng dự kiến thay đổi.'; x.hidden=false; }
   function lamLink(){ if(!P.ma) return; $('linkLuot').textContent=location.origin+location.pathname+'?'+new URLSearchParams(Object.assign({lop:KHOA,ma:P.ma},P.token?{k:P.token}:{},THU?{thu:'1'}:{})); }   /* ==VA-LOPA126121-20-11== lớp có lịch DỰ KIẾN (thầy chốt sau) → chữ «dự kiến» */
@@ -131,17 +131,19 @@ ul{padding-left:20px}li{margin:3px 0}
     $('tenLop').textContent='lớp '+tenKhoa+(j.chinh_sach==='vao_giua'?'':' mới');
     var lichHoc=(cacThu?'🕗 Lịch học'+(DU_KIEN[j.lop]?' dự kiến':'')+': <b>tối '+(l.thu||[]).map(function(t){ return THU_VN[t]||''; }).join(' và ')+(gio?', '+gio:'')+'</b>, qua Zoom':'');
     var buoi=(cacThu?' · tối <b>'+cacThu+(gio?', '+gio:'')+'</b> qua Zoom.':'');
-    if(DU_KIEN[j.lop] && lichHoc) lichHoc+=' <span class="mute">(lịch chốt sau, thầy báo từng gia đình)</span><br><span class="mute">Ngày khai giảng và lịch học của lớp A1 hiện là <b>dự kiến</b>. Thầy xác nhận lịch chính thức với từng gia đình trước buổi đầu khoảng 7–10 ngày. Nếu lịch chính thức khác lịch dự kiến và gia đình không tham gia được, gia đình được <b>hoàn 100% cọc</b> trong 3 ngày làm việc kể từ khi báo thầy — không cần chờ tới mốc hoàn. Thầy chỉ chuyển cọc sang lớp khác khi gia đình đồng ý.</span>';   /* VA-LOPA126121 · VA-COCA1SOI */
+    if(DU_KIEN[j.lop] && lichHoc) lichHoc+=' <span class="mute">(lịch chốt sau, thầy báo từng gia đình)</span><br><span class="mute">Ngày khai giảng và lịch học của lớp A1 hiện là <b>dự kiến</b>. Thầy xác nhận lịch chính thức với từng gia đình trước buổi đầu khoảng 7–10 ngày. Nếu lịch chính thức khác lịch dự kiến và gia đình không tham gia được, gia đình được <b>hoàn 100% cọc</b> trong 3 ngày làm việc kể từ khi báo thầy. Thầy chỉ chuyển cọc sang lớp khác khi gia đình đồng ý.</span>';   /* VA-LOPA126121 · VA-COCA1SOI */
     if(/^(A0|A1|A2|B1)$/.test(khoaHoc)){ var lv=document.querySelector('main > p.mute a[href^="/khoa-"]'); if(lv){ lv.href='/khoa-'+khoaHoc.toLowerCase(); lv.textContent='← Khoá '+khoaHoc; }
       document.title='Giữ chỗ lớp '+khoaHoc+' mới · Thầy Công'; [].forEach.call(document.querySelectorAll('.tenKh'),function(e){ e.textContent=khoaHoc; }); }
     /* ==VA-COCCHOTRANG-19-11== lớp danh sách chờ */
     if(j.chinh_sach==='cho_lop'){ $('tenLop').textContent='danh sách chờ lớp '+tenKhoa;
       $('lichLop').innerHTML='📋 Chưa có ngày khai giảng — thầy báo gia đình khi mở lớp hợp giờ.<br>'
         +'🗓 Trong lúc chờ: con học <b>cả 4 buổi Chủ Nhật</b> mỗi tháng (gồm 2 buổi dành cho học sinh trả phí).';
+      /* ==VA-CONGKHAI337-24-12== luật 19/11 hiện ngay ngoài, không nằm trong phần gập */
+      [].forEach.call(document.querySelectorAll('ul.mute li'),function(e){ if(/Gia đình đổi ý trước khi học/.test(e.textContent)) e.innerHTML='Gia đình đổi ý trong lúc chờ: báo thầy là được <b>hoàn 100% cọc</b>. Có <b>một trường hợp cọc không hoàn</b>: trong 60 ngày thầy đã mở lớp hợp giờ mà gia đình không cho con vào học, <b>và</b> con đã học ít nhất 1 buổi Chủ Nhật dành cho học sinh trả phí.'; });
       anTat('.chiChoMo'); var l0=document.querySelector('li.chiChoMo');
       if(l0 && !document.getElementById('liCho')){ var li=document.createElement('li'); li.id='liCho';
         li.innerHTML='Đến <b>'+ngay(j.moc_tu_hoan)+'</b> (60 ngày) mà chưa có lớp hợp giờ: thầy <b>chủ động hoàn 100%</b> cọc — các buổi con đã học trong lúc chờ là quà, không trừ.'
-          +'<br>Trong 60 ngày, nếu thầy mở lớp hợp giờ mà gia đình không cho con vào học: con <b>chưa học</b> buổi nào dành cho học sinh trả phí → <b>hoàn 100%</b>; con <b>đã học ít nhất 1 buổi</b> dành cho học sinh trả phí → cọc <b>không hoàn</b>.';   /* thầy chốt 19/11 */
+          +'<br>Trong 60 ngày, thầy mở lớp hợp giờ mà gia đình không cho con vào học: con <b>chưa học</b> buổi nào dành cho học sinh trả phí → vẫn <b>hoàn 100%</b>; đã học ít nhất 1 buổi → cọc <b>không hoàn</b>, như ghi ở trên.';   /* thầy chốt 19/11 */
         l0.parentNode.insertBefore(li, l0); }
       return; }
     if(j.chinh_sach==='vao_giua'){ $('lichLop').innerHTML=(j.ngay_vao?'📅 Con vào học từ buổi: <b>'+thuCua(j.ngay_vao)+', '+ngay(j.ngay_vao)+'</b><br>':'')+lichHoc; anTat('.chiChoMo'); }
@@ -149,6 +151,8 @@ ul{padding-left:20px}li{margin:3px 0}
       var x=document.querySelector('.ngXin'), y=document.querySelector('.ngTu');
       if(x&&x.closest('li')) x.closest('li').innerHTML='Lớp chưa khai giảng: gia đình xin hoàn <b>100%</b> cọc bất cứ lúc nào, thầy chuyển trả trong 3 ngày làm việc.';   /* như quy-dinh (VA-QUYDINHCOC-04-12) */
       if(y&&y.closest('li')) y.closest('li').hidden=true; }
+    else if(j.khai_giang && String(j.khai_giang)<new Date(Date.now()+7*3600000).toISOString().slice(0,10)){ P.daKG=true;   /* ==VA-CONGKHAI337-24-12== ngày khai giảng đã qua */
+      $('lichLop').innerHTML='📅 Lớp <b>đã khai giảng</b> '+thuCua(j.khai_giang)+', '+ngay(j.khai_giang)+' · còn chỗ thì vẫn nhận bạn mới vào học.<br>'+lichHoc; anTat('.chiChoMo'); $('mocLuot').hidden=true; }
     else if(j.khai_giang){ $('lichLop').innerHTML='📅 Dự kiến khai giảng: <b>'+thuCua(j.khai_giang)+', '+ngay(j.khai_giang)+'</b><br>'+lichHoc+'<br><span class="mute">Nếu cần đổi ngày khai giảng, thầy sẽ trao đổi riêng với từng gia đình. Các mốc thời gian xét hoàn cọc vẫn tính theo ngày khai giảng dự kiến '+ngay(j.khai_giang)+'.</span>';
       [].forEach.call(document.querySelectorAll('.ngXin'),function(e){ e.textContent=ngay(congNgay(j.khai_giang,1)); });
       [].forEach.call(document.querySelectorAll('.ngTu'),function(e){ e.textContent=ngay(congNgay(j.khai_giang,30)); }); apMoc(); } }   /* VA-COCA1SOI: lượt đã có → mốc của lượt thắng */
@@ -158,7 +162,7 @@ ul{padding-left:20px}li{margin:3px 0}
     if(loi==='LOP_KHONG_CO') $('khongCocChu').innerHTML='Không tìm thấy lớp trong link. Gia đình nhắn Zalo thầy <a href="https://zalo.me/0982830711" target="_blank" rel="noopener">0982 830 711</a> nhé.';
     $('khongCoc').hidden=false; document.querySelector('main').style.visibility='';
     if(KHOA!=='A2-26111') rpc('coc_con_cho',{p_khoa:'A2-26111'}).then(function(r){ if(r.ok && r.j && r.j.co) $('sangLopMoi').hidden=false; }); }
-  function conCho(){ P.daCC=1; rpc('coc_con_cho',{p_khoa:KHOA}).then(function(r){ var j=r.j||{}; if(r.ok && j.co===false){ lopKhongNhan(j.loi); return; } document.querySelector('main').style.visibility=''; if(r.ok){ P.lopOk=true; veLop(j); } else if(!P.lopOk) $('lichLop').textContent=TAI_LOI; $('conCho').textContent = r.ok && j.toi_da!=null ? (j.con>0 ? 'Còn '+j.con+'/'+j.toi_da+' chỗ' : 'Đã đủ '+j.toi_da+' chỗ — nhắn Zalo thầy để vào danh sách chờ') : 'Sĩ số tối đa 12 bạn'; })
+  function conCho(){ P.daCC=1; rpc('coc_con_cho',{p_khoa:KHOA}).then(function(r){ var j=r.j||{}; if(r.ok && j.co===false){ lopKhongNhan(j.loi); return; } document.querySelector('main').style.visibility=''; if(r.ok){ P.lopOk=true; veLop(j); } else if(!P.lopOk) $('lichLop').textContent=TAI_LOI; $('conCho').textContent = r.ok && j.toi_da!=null ? (j.con>0 ? (j.chinh_sach==='cho_lop'?'Danh sách chờ còn ':'Còn ')+j.con+'/'+j.toi_da+' chỗ' : 'Đã đủ '+j.toi_da+' chỗ — nhắn Zalo thầy để vào danh sách chờ') : 'Sĩ số tối đa 12 bạn'; })
     ['catch'](function(){ $('conCho').textContent='Sĩ số tối đa 12 bạn'; if(!P.lopOk){ document.querySelector('main').style.visibility=''; $('lichLop').textContent=TAI_LOI; } }); }
   function so(s){ return String(s||'').replace(/[^0-9]/g,''); }
   function moLuot(ma, token){

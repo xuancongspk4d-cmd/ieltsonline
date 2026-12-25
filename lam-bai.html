@@ -191,7 +191,7 @@ body:has(#hop:not([hidden])) #ttNut,body:has(#hop:not([hidden])) #ttHint,body:ha
 }
 #ma:focus{filter:drop-shadow(0 0 1.5px var(--ngoc)) drop-shadow(0 0 1px var(--ngoc))}
 .nho{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:400;font-size:15px;color:var(--mo)}
-.nho input{width:20px;height:20px;margin-top:2px;accent-color:var(--ngoc)}
+.nho input{width:20px;height:20px;margin-top:2px;accent-color:var(--ngoc);flex:0 0 auto;min-width:20px} /* VA-GVSOIBUOC-21-12 ④ */
 button{font:inherit;border:0;border-radius:12px;padding:13px 18px;cursor:pointer;min-height:48px;transition:transform .08s}
 button:active{transform:scale(.98)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
@@ -321,6 +321,18 @@ audio{width:100%;margin:6px 0 12px}
   function bao(o, chu, loai) { $(o).innerHTML = chu ? '<div class="bao ' + (loai || 'loi') + '">' + G.esc(chu) + '</div>' : ''; }
   /* VA-GVPTSOI5SUA-08-12 (ChatGPT): khoá nháp KHÔNG chứa mã em — máy dùng chung không để lộ mã trong bộ nhớ trình duyệt. Nháp cũ (khoá có mã) được chuyển sang rồi xoá. */
   function bamMa(m) { var h = 5381; for (var i = 0; i < m.length; i++) h = ((h * 33) ^ m.charCodeAt(i)) >>> 0; return h.toString(36); }
+  /* ==VA-GVC3-22-12== lý do thật từ máy chủ (SQL GVPT 25) + giữ bài nháp khi thầy/cô đổi mã giữa lúc em làm */
+  var LY_DO = { DA_AN: 'Tên em đã được thầy/cô ẩn khỏi lớp. Em báo lại thầy/cô nhé.', DOI_MA: 'Thầy/cô vừa đổi mã của em — mã cũ không dùng được nữa. Em xin mã mới rồi gõ vào đây nhé.' };
+  var NHAP_CU = null;
+  function choMaMoi() {
+    var k = khoaNhap(), nh = G.doc(k); NHAP_CU = nh ? { ten: TEN_EM, k: k, nh: nh } : null;
+    G.luu('gvpt_nho_' + MAG, null); PHIEN = null; MA = ''; GUI = null; clearInterval(NHIP_GIO); NHIP_GIO = 0; HET_GIO = 0; if ($('dongHoGio')) $('dongHoGio').hidden = true;
+    $('ma').value = ''; hien('mVao'); bao('baoVao', LY_DO.DOI_MA + (nh ? ' Bài đang làm vẫn còn trên máy này.' : ''));
+  }
+  function nhanNhapCu(ten) {
+    var c = NHAP_CU; NHAP_CU = null; if (!c || c.ten !== ten || G.doc(khoaNhap())) return;
+    G.luu(khoaNhap(), c.nh); if (c.k !== khoaNhap()) G.luu(c.k, null);
+  }
   function khoaNhap() {
     var k = 'gvpt_nhap_' + MAG + '_' + bamMa(MA + '|' + MAG), cu = 'gvpt_nhap_' + MAG + '_' + MA;
     try { if (!localStorage.getItem(k) && localStorage.getItem(cu)) { localStorage.setItem(k, localStorage.getItem(cu)); localStorage.removeItem(cu); } } catch (e) {}
@@ -407,7 +419,7 @@ audio{width:100%;margin:6px 0 12px}
     BAI = b;
     window.__traTuChi = b.loai === 'unit' ? '#mLam .doan, #mKq' : '#__khongCo';   /* ==VA-GVPTTRATU-08-12== bài luyện: bài đọc + màn kết quả; đề kiểm tra: tắt */
     $('ten').textContent = b.ten;
-    $('han').textContent = (b.han ? 'Hạn nộp: ' + G.gioVN(b.han) : 'Không đặt hạn') + (b.dong ? ' · Bài đã đóng' : '');
+    $('han').textContent = (b.lop ? 'Lớp ' + b.lop + ' · ' : '') + (b.han ? 'Hạn nộp: ' + G.gioVN(b.han) : 'Không đặt hạn') + (b.dong ? ' · Bài đã đóng' : '');   /* ==VA-GVPTTENLOP-21-12== tên lớp của link (SQL 24) — máy chủ chưa chạy SQL 24 thì không hiện */
     hien('mVao');
     var nho = G.doc('gvpt_nho_' + MAG);
     if (nho) { $('ma').value = nho; $('nho').checked = true; vao(); }
@@ -425,15 +437,17 @@ audio{width:100%;margin:6px 0 12px}
     return G.rpc('gp_vao', { p_ma_giao: MAG, p_ma: ma }, false).then(function (r) {
       $('vao').disabled = false;
       if (!r.ok) {
-        bao('baoVao', r.ly_do === 'KHOA_DO' ? 'Có quá nhiều lần gõ sai mã cho bài này. Chờ khoảng 10 phút hoặc nhờ thầy/cô mở khoá.'
+        bao('baoVao', r.ly_do === 'KHOA_DO' ? 'Có quá nhiều lần gõ sai mã cho bài này. ' + (r.mo_luc ? 'Link mở lại lúc ' + G.gioVN(r.mo_luc) : 'Chờ khoảng 10 phút') + ' — hoặc nhờ thầy/cô mở khoá.'   /* VA-GVSOIBUOC-21-12 ② */
+                     : r.ly_do === 'SAI_LOP' ? 'Mã của em đúng, nhưng link này là bài của ' + (BAI && BAI.lop ? 'lớp ' + BAI.lop : 'LỚP KHÁC') + ' — không phải lớp em. Hỏi thầy/cô link bài của lớp em nhé.'   /* ==VA-GVPTSAILOP-21-12== */
+                     : r.ly_do === 'DA_AN' ? LY_DO.DA_AN   /* VA-GVC3-22-12 */
                      : r.ly_do === 'SAI_MA' ? 'Mã chưa đúng. Kiểm tra lại phiếu (chữ O và số 0 không có trong mã).' : 'Không vào được bài.');
         G.luu('gvpt_nho_' + MAG, null); return false;
       }
       MA = ma; PHIEN = r.phien; if (r.dong) BAI.dong = true;
       G.luu('gvpt_nho_' + MAG, $('nho').checked ? ma : null);
-      $('tenEm').textContent = r.ten; TEN_EM = r.ten;
+      $('tenEm').textContent = r.ten; TEN_EM = r.ten; nhanNhapCu(r.ten);   /* VA-GVC3-22-12 */
       var nh = G.doc(khoaNhap());
-      $('chaoTin').textContent = r.dong ? 'Bài đã đóng — em chỉ xem lại được kết quả.'
+      $('chaoTin').textContent = r.dong ? (r.so_lan ? 'Bài đã đóng — em chỉ xem lại được kết quả.' : 'Bài đã đóng và em chưa nộp lần nào. Em hỏi thầy/cô xem có mở lại không nhé.')   /* VA-GVC3-22-12 (Gemini B15) */
         : r.so_lan && hetLuot(r.so_lan) ? 'Em đã nộp ' + (BAI.loai === 'de' ? 'đề này' : 'đủ số lần cho phép') + ' — bấm «Xem kết quả các lần trước» bên dưới.'   /* VA-GVTUYCHINH2-10-12 (Gemini soi lần 1): hết lượt xét TRƯỚC nháp dở */
         : (nh && nh.pb === BAI.phien_ban && Object.keys(nh.tl || {}).length ? 'Em có bài đang làm dở (' + Object.keys(nh.tl).filter(function (k) { return k.indexOf('#') < 0 && nh.tl[k]; }).length + ' câu đã làm) — bấm Bắt đầu để làm tiếp.'
         : (r.so_lan && hetLuot(r.so_lan) ? 'Em đã nộp ' + (BAI.loai === 'de' ? 'đề này' : 'đủ số lần cho phép') + ' — bấm «Xem kết quả các lần trước» bên dưới.' :   /* VA-GVTUYCHINH-10-12 */
@@ -450,7 +464,8 @@ audio{width:100%;margin:6px 0 12px}
     var nut = $('xemCu'); if (nut.disabled) return; nut.disabled = true; $('khongPhai').disabled = true; $('batDau').disabled = true; bao('baoChung', ''); var ph = PHIEN;
     var mo = function () { nut.disabled = false; $('khongPhai').disabled = false; $('batDau').disabled = false; };   /* VA-GVHSLO2: khoá nút lúc tải, báo lỗi mạng */
     G.rpc('gp_ket_qua', { p_phien: PHIEN }, false).then(function (r) {
-      if (!r.ok) { nut.disabled = false; bao('baoChung', 'Phiên đã hết hạn — gõ lại mã nhé.'); hien('mVao'); return; }
+      if (!r.ok) { mo(); if (r.ly_do === 'DOI_MA') { choMaMoi(); return; } if (r.ly_do === 'DA_AN') { bao('baoChung', LY_DO.DA_AN); return; }   /* VA-GVC3-22-12 */
+        bao('baoChung', 'Phiên đã hết hạn — gõ lại mã nhé.'); hien('mVao'); return; }
       if (!r.luot || !r.luot.length) { nut.disabled = false; bao('baoChung', 'Em chưa có lần nộp nào.', 'tin'); return; }
       return taiNd().then(function () { mo(); if (PHIEN !== ph) return; if (r.dong) BAI.dong = true;   /* VA-GVTUYCHINH2-10-12 (Gemini soi lần 1) */
         var l = r.luot[r.luot.length - 1]; veKetQua(l, r.giai, r.loi_giai_mo, r.luot); });
@@ -573,11 +588,11 @@ audio{width:100%;margin:6px 0 12px}
     }
     else if (b.dataset.lay || b.dataset.bo) {
       var ch = (TL[c.id + '#'] || []).slice();
-      if (b.dataset.lay) ch.push(b.dataset.lay); else ch.splice(ch.indexOf(b.dataset.bo), 1);
+      if (b.dataset.lay) { if (ch.indexOf(b.dataset.lay) < 0) ch.push(b.dataset.lay); } else ch.splice(ch.indexOf(b.dataset.bo), 1);   /* VA-GVSOIBUOC-21-12 ①: không lấy trùng */
       TL[c.id + '#'] = ch;
       TL[c.id] = ch.length === c.manh.length ? ch.map(function (mid) { return c.manh.filter(function (y) { return y.id === mid; })[0].t; }).join(' ') : '';
     } else return;
-    luuNhap(); ve(true);
+    luuNhap(); ve();   /* VA-GVSOIBUOC-21-12 ① (Codex B1): câu sắp xếp phải vẽ lại cả câu — ve(true) chỉ vẽ thanh số câu nên chạm mảnh không thấy đổi */
   });
   $('dai').addEventListener('click', function (e) { var b = e.target.closest('[data-di]'); if (!b) return; I = +b.dataset.di; luuNhap(); ve(); window.scrollTo(0, 0); });
   $('truoc').onclick = function () { var d = dsHien(), p = viTri(); if (p > 0) { I = d[p - 1]; luuNhap(); ve(); window.scrollTo(0, 0); } };
@@ -616,6 +631,7 @@ audio{width:100%;margin:6px 0 12px}
     window.__daHetGio = false; if ($('dongHoGio')) $('dongHoGio').hidden = true;   /* VA-GVHSLO2 */
     HET_GIO = 0;
     G.rpc('gp_bat_dau', { p_phien: PHIEN }, false).then(function (r) {
+      if (r && !r.ok && LY_DO[r.ly_do] && !$('mLam').hidden) { if (r.ly_do === 'DOI_MA') choMaMoi(); else bao('baoChung', LY_DO[r.ly_do]); return; }   /* VA-GVC3-22-12 */
       if (!r || !r.ok || !r.het_luc || window.__nopTabKhac || $('mLam').hidden) return;
       HET_GIO = Date.now() + (Date.parse(r.het_luc) - Date.parse(r.bay_gio));
       clearInterval(NHIP_GIO); NHIP_GIO = setInterval(veGio, 500); veGio();
@@ -649,19 +665,20 @@ audio{width:100%;margin:6px 0 12px}
         veKetQua(r, r.giai, r.loi_giai_mo);
         return;
       }
+      if (r.ly_do === 'DOI_MA') return hopHoi('Thầy/cô vừa <b>đổi mã</b> của em nên chưa nộp được. Bài làm <b>vẫn còn</b> trên máy này — em xin mã mới rồi vào lại để nộp.', [{ chu: 'Nhập mã mới', gt: true, lop: 'chinh' }]).then(choMaMoi);   /* VA-GVC3-22-12 */
       if (r.ly_do === 'HET_PHIEN') {
         return hopHoi('Phiên làm bài đã hết hạn (quá 3 giờ). Bài làm của em <b>vẫn còn</b> — vào lại bằng đúng mã của em để nộp:<br><br><b style="font-size:22px;letter-spacing:4px">' + G.esc(MA) + '</b><br><span class="dich">Bài sẽ nộp dưới tên <b>' + G.esc(TEN_EM) + '</b>.</span>',   /* VA-GVPTSOI5SUA-08-12 (ChatGPT): không cho đổi mã ở bước này — đổi mã là nộp nháp của em này dưới tên em khác */
           [{ chu: 'Nộp lại', gt: true, lop: 'chinh' }]).then(function () {
           DANG_NOP = true; $('nop').disabled = true;
           var keGio = function () { DANG_NOP = false; $('nop').disabled = false; var dg = $('dongHoGio'); if (dg && window.__daHetGio) dg.textContent = '⏰ Hết giờ — chưa nộp được, bấm «Gửi lại»'; };
           return G.rpc('gp_vao', { p_ma_giao: MAG, p_ma: MA }, false).then(function (v) {
-            if (v.ok && (!TEN_EM || v.ten === TEN_EM)) { DANG_NOP = false; PHIEN = v.phien; nop(); } else { keGio(); bao('baoChung', 'Chưa vào lại được — bài vẫn được giữ trên máy, bấm «Gửi lại» để thử lại.'); ve(true); }
+            if (v.ok && (!TEN_EM || v.ten === TEN_EM)) { DANG_NOP = false; PHIEN = v.phien; nop(); } else if (v.ly_do === 'SAI_MA') { keGio(); choMaMoi(); } else if (v.ly_do === 'DA_AN') { keGio(); GUI = null; $('nop').textContent = 'Nộp bài'; bao('baoChung', LY_DO.DA_AN + ' Bài làm vẫn còn trên máy.'); ve(true); }   /* VA-GVC3-22-12: mã vừa đúng nay sai = đã đổi mã */ else { keGio(); bao('baoChung', 'Chưa vào lại được — bài vẫn được giữ trên máy, bấm «Gửi lại» để thử lại.'); ve(true); }
           }, function () { keGio(); bao('baoChung', 'Chưa có mạng — bài vẫn được giữ trên máy, có mạng thì bấm «Gửi lại».'); ve(true); });
         });
       }
       var tb = { HET_LUOT: 'Em đã dùng hết số lần nộp của bài này — bấm «Xem kết quả» để xem điểm.', DE_DA_NOP: 'Em đã nộp đề này rồi.',   /* VA-GVTUYCHINH-10-12 */
                  NOP_NHANH: 'Em vừa nộp xong — chờ khoảng 20 giây rồi nộp lại nhé.', DA_DONG: 'Thầy/cô đã đóng bài này — không nộp thêm được.',
-                 DA_AN: 'Tên em đã được thầy/cô ẩn khỏi lớp. Em báo lại thầy/cô nhé.', BAI_KHONG_HOP_LE: 'Bài nộp chưa hợp lệ — em tải lại trang rồi nộp lại, hoặc báo thầy/cô nhé.' }[r.ly_do] || 'Chưa nộp được — em thử bấm nộp lại hoặc báo thầy/cô nhé.';
+                 DA_AN: 'Tên em đã được thầy/cô ẩn khỏi lớp. Em báo lại thầy/cô nhé.', BAI_KHONG_HOP_LE: 'Bài nộp chưa hợp lệ — em tải lại trang rồi nộp lại, hoặc báo thầy/cô nhé.', KHOA_NOP_LA: 'Lượt nộp này không khớp với em — tải lại trang, gõ lại MÃ CỦA EM rồi nộp lại nhé.' /* VA-GVSOIBUOC-21-12 ③ */ }[r.ly_do] || 'Chưa nộp được — em thử bấm nộp lại hoặc báo thầy/cô nhé.';
       ve(true); var dg2 = $('dongHoGio'); if (dg2 && window.__daHetGio) dg2.textContent = '⏰ Hết giờ — chưa nộp được, xem thông báo';
       if (r.ly_do === 'HET_LUOT' || r.ly_do === 'DE_DA_NOP') {   /* VA-GVTUYCHINH2-10-12 (Gemini soi lần 1): hết lượt: bỏ nháp, dừng đồng hồ, mở thẳng kết quả */
         G.luu(khoaNhap(), null); clearInterval(NHIP_GIO); NHIP_GIO = 0; HET_GIO = 0; if ($('dongHoGio')) $('dongHoGio').hidden = true;

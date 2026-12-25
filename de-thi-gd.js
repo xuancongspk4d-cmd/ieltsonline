@@ -13,12 +13,12 @@
   window.__dethiGD = 1;
   var Q = location.search || '';
   var lop = (/[?&]lop=([0-9]{1,2})/.exec(Q) || [])[1] || '';
-  var ky = (/[?&]ky=(gk1|ck1|gk2|ck2)/.exec(Q) || [])[1] || 'gk1';
+  var ky = (/[?&]ky=(gk1|ck1|gk2|ck2)/.exec(Q) || [])[1] || window.__KY || 'gk1';
   var de = /[?&]de=2(?:&|$)/.test(Q) ? 2 : 1;
   var KEY = 'dethi.bai.' + lop + '.' + ky + '.' + de;
 
   var css = [
-    '.nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
+    '.nav{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
     '.nav::-webkit-scrollbar{display:none}',
     '.nav a{flex:0 0 auto;margin:0;padding:6px 14px;font-size:15px}',
     '.u{font-size:14px}',

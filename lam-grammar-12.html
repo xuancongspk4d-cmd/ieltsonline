@@ -176,10 +176,20 @@ section.phan{ background:#132634; border:1px solid rgba(255,255,255,.14); border
 .phead{ font-weight:800; color:var(--amber); margin-bottom:6px; } .pso{ color:var(--teal); }
 details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; padding:8px 12px; margin:8px 0; }
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
+.giaTag{ display:inline-block; margin:0 8px 4px 0; padding:2px 10px; border-radius:12px; background:rgba(62,232,211,.14); color:#9ff5e8; font-size:14px; line-height:1.45; font-weight:700; }
+/* ==VA-GIA03S5-19-12== khuôn luật «pc» (GIA 03 slide 5): trang nhẹ không có công tắc → dạng đầy đủ + bảng be luôn hiện */
+details.hoc .pcNgan, details.hoc .pcMui, details.hoc .pcSw{ display:none; }
+details.hoc .pcBe{ color:#E5C46F; } details.hoc .pcNot{ color:#E8B18F; } details.hoc .pcV{ color:#8ED5C6; } details.hoc .pcSai{ color:#ff8a80; } details.hoc .pcDung{ color:#6ee7b7; }
+details.hoc .pcCT{ display:inline-block; padding:2px 10px; border:2px solid rgba(229,196,111,.65); border-radius:10px; font-weight:800; }
+details.hoc .pcBe3{ display:inline-grid; grid-template-columns:auto auto auto; border:1px solid #5D7088; border-radius:8px; margin:6px 0 6px 8px; text-align:center; vertical-align:middle; } details.hoc .pcBe3>div{ padding:2px 8px; }
+details.hoc .pc3, details.hoc .pcHop{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin:6px 0; }
+details.hoc .qcNut{ display:none; } details.hoc .sgIng{ color:#E5C46F; } details.hoc .sgBo{ color:#E8B18F; } details.hoc .sgDb{ color:#8ED5C6; text-decoration:underline; } details.hoc .sg3{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; } details.hoc .sgVi{ font-size:.85em; color:#AEB9C8; }   /* VA-GIA03S6-19-12 */
+details.hoc .pcVi{ font-size:.85em; color:#AEB9C8; } details.hoc .pcO{ border:1px solid #5D7088; border-radius:8px; padding:4px 8px; } details.hoc .pcVach{ display:inline-block; width:14px; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +204,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +226,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="GIA12">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -231,7 +242,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="sub">Read the whole sentence, then choose.</div>
   <div class="vi">Đọc cả câu rồi mới chọn.</div>
   <div class="grid twocol">
-    <div class="qitem" data-qn="1"><div class="qt"><span class="qno">1</span>I ___ tall.</div><div class="qopt" data-q="w1">A · have</div><div class="qopt" data-q="w1" data-ok="">B · am</div><div class="qopt" data-q="w1">C · is</div></div>
+    <div class="qitem" data-qn="1"><div class="qt"><span class="qno">1</span>I ___ happy.</div><div class="qopt" data-q="w1">A · have</div><div class="qopt" data-q="w1" data-ok="">B · am</div><div class="qopt" data-q="w1">C · is</div></div>
     <div class="qitem" data-qn="2"><div class="qt"><span class="qno">2</span>She ___ long hair.</div><div class="qopt" data-q="w2" data-ok="">A · has</div><div class="qopt" data-q="w2">B · is</div><div class="qopt" data-q="w2">C · have</div></div>
     <div class="qitem" data-qn="3"><div class="qt"><span class="qno">3</span>My friends ___ funny.</div><div class="qopt" data-q="w3">A · is</div><div class="qopt" data-q="w3">B · has</div><div class="qopt" data-q="w3" data-ok="">C · are</div></div>
     <div class="qitem" data-qn="4"><div class="qt"><span class="qno">4</span>My brother ___ short black hair.</div><div class="qopt" data-q="w4">A · have</div><div class="qopt" data-q="w4" data-ok="">B · has</div><div class="qopt" data-q="w4">C · is</div></div>
@@ -263,7 +274,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div><div class="sub">💡 hair: <i>long hair</i> (không thêm a) · eyes: dạng số nhiều → <i>His eyes are…</i></div></div></details>
 <div class="cham"><div class="kick k-coral"><span class="dot"></span>🔍 Spot the mistake</div>
   <h2>Find the mistake 🔍</h2>
-  <div class="sub">Use am / is / are or have / has. Each sentence has ONE wrong word or is correct. Keep the subject and the describing words. Tap ONE wrong word, or tap ✓ No mistake. Each mistake is fixed by changing one word.</div>
+  <div class="sub">Use am / is / are or have / has. Keep the subject and change ONE word to fix each sentence. Tap that word, or tap ✓ No mistake.</div>
   <div class="vi">Dùng am / is / are hoặc have / has. Mỗi câu có MỘT từ sai hoặc đúng sẵn. Giữ nguyên chủ ngữ và từ miêu tả. Chạm vào MỘT từ sai, hoặc bấm ✓ No mistake. Mỗi lỗi sửa bằng cách đổi một từ.</div>
   <div>
     <div class="qitem" data-qn="22"><div class="qt"><span class="qno">S1</span></div><span class="qopt inline" data-q="s1">He</span> <span class="qopt inline" data-q="s1" data-ok="">have</span> <span class="qopt inline" data-q="s1">short</span> <span class="qopt inline" data-q="s1">black</span> <span class="qopt inline" data-q="s1">hair.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
@@ -271,7 +282,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="qitem" data-qn="24"><div class="qt"><span class="qno">S3</span></div><span class="qopt inline" data-q="s3">Her</span> <span class="qopt inline" data-q="s3">eyes</span> <span class="qopt inline" data-q="s3" data-ok="">is</span> <span class="qopt inline" data-q="s3">big.</span> <span class="qopt inline" data-q="s3">✓ No mistake</span></div>
     <div class="qitem" data-qn="25"><div class="qt"><span class="qno">S4</span></div><span class="qopt inline" data-q="s4">My</span> <span class="qopt inline" data-q="s4">dad</span> <span class="qopt inline" data-q="s4">has</span> <span class="qopt inline" data-q="s4">a</span> <span class="qopt inline" data-q="s4">beard.</span> <span class="qopt inline" data-q="s4" data-ok="">✓ No mistake</span></div>
     <div class="qitem" data-qn="26"><div class="qt"><span class="qno">S5</span></div><span class="qopt inline" data-q="s5">They</span> <span class="qopt inline" data-q="s5" data-ok="">has</span> <span class="qopt inline" data-q="s5">curly</span> <span class="qopt inline" data-q="s5">hair.</span> <span class="qopt inline" data-q="s5">✓ No mistake</span></div>
-    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">S6</span></div><span class="qopt inline" data-q="s6">My</span> <span class="qopt inline" data-q="s6">sister</span> <span class="qopt inline" data-q="s6" data-ok="">are</span> <span class="qopt inline" data-q="s6">very</span> <span class="qopt inline" data-q="s6">kind.</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
+    <div class="qitem" data-qn="27"><div class="qt"><span class="qno">S6</span></div><span class="qopt inline" data-q="s6">Lan</span> <span class="qopt inline" data-q="s6" data-ok="">are</span> <span class="qopt inline" data-q="s6">very</span> <span class="qopt inline" data-q="s6">kind.</span> <span class="qopt inline" data-q="s6">✓ No mistake</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -288,7 +299,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="qitem" data-qn="10"><div class="qt"><span class="qno">7</span>Tom ___ big brown eyes.</div><div class="qopt" data-q="p2">A · is</div><div class="qopt" data-q="p2">B · have</div><div class="qopt" data-q="p2" data-ok="">C · has</div></div>
     <div class="qitem" data-qn="11"><div class="qt"><span class="qno">8</span>Lan and I ___ short.</div><div class="qopt" data-q="p3">A · am</div><div class="qopt" data-q="p3">B · is</div><div class="qopt" data-q="p3" data-ok="">C · are</div></div>
     <div class="qitem" data-qn="12"><div class="qt"><span class="qno">9</span>You ___ curly hair.</div><div class="qopt" data-q="p4">A · has</div><div class="qopt" data-q="p4" data-ok="">B · have</div><div class="qopt" data-q="p4">C · are</div></div>
-    <div class="qitem" data-qn="13"><div class="qt"><span class="qno">10</span>My grandpa's hair ___ white. <span class="vi">(grandpa's hair = tóc của ông)</span></div><div class="qopt" data-q="p5" data-ok="">A · is</div><div class="qopt" data-q="p5">B · has</div><div class="qopt" data-q="p5">C · are</div></div>
+    <div class="qitem" data-qn="13"><div class="qt"><span class="qno">10</span>My grandpa's hair ___ white. <i>(grandpa's hair = tóc của ông)</i></div><div class="qopt" data-q="p5" data-ok="">A · is</div><div class="qopt" data-q="p5">B · has</div><div class="qopt" data-q="p5">C · are</div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -350,7 +361,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'GIA12', PRE = 'GI-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"w1": {"buoc": ["<b>happy</b> là tính từ: vui.", "Tính từ đi với be; I + <b>am</b>."], "vi_sao_sai": "<b>have</b> đi với danh từ, như have a pen."}, "w2": {"buoc": ["<b>long hair</b> = tóc dài; hair là danh từ.", "She + <b>has</b> + danh từ."], "vi_sao_sai": "<b>is</b> đi với tính từ. Tóc dài là thứ cô ấy có, nên dùng has."}, "w3": {"buoc": ["<b>funny</b> là tính từ; My friends là they.", "They đi với <b>are</b>."], "vi_sao_sai": "<b>is</b> đi với he, she, it. friends có s là nhiều bạn."}, "w4": {"buoc": ["<b>short black hair</b> = tóc ngắn màu đen; hair là danh từ.", "My brother là he → <b>has</b>."], "vi_sao_sai": "<b>have</b> đi với I, you, we, they. My brother là he."}, "w5": {"buoc": ["<b>Yesterday</b>: hôm qua, việc đã xong.", "Quá khứ của go → <b>went</b>."], "vi_sao_sai": "<b>goes</b> là hiện tại, không đi với yesterday."}, "s1": {"buoc": ["Chủ ngữ là <b>He</b>.", "He đi với <b>has</b>."], "vi_sao_sai": "<b>short black hair</b> đúng thứ tự rồi: độ dài trước, màu sau."}, "s2": {"buoc": ["<b>friendly</b> là tính từ: thân thiện.", "Tính từ đi với be; My cousin là he hoặc she → <b>is</b>."], "vi_sao_sai": "<b>friendly</b> đúng rồi. Từ này là tính từ dù có đuôi -ly."}, "s3": {"buoc": ["Chủ ngữ là <b>Her eyes</b>: hai mắt.", "Hai mắt là số nhiều → <b>are</b>."], "vi_sao_sai": "<b>big</b> đúng rồi: be đi với tính từ."}, "s4": {"buoc": ["<b>a beard</b> = bộ râu cằm; beard là danh từ.", "My dad + <b>has</b> + danh từ. Câu này đúng."], "vi_sao_sai": "<b>has</b> đúng rồi: râu là thứ ba có, nên không dùng is."}, "s5": {"buoc": ["Chủ ngữ là <b>They</b>.", "They đi với <b>have</b>."], "vi_sao_sai": "<b>curly hair</b> đúng rồi: tính từ đứng trước danh từ."}, "s6": {"buoc": ["<b>Lan</b> là she; kind là tính từ.", "She đi với <b>is</b>."], "vi_sao_sai": "<b>very kind</b> đúng rồi: rất tốt bụng."}, "p1": {"buoc": ["<b>kind and funny</b> là hai tính từ. My mom là she.", "Tính từ đi với be → <b>is</b>."], "vi_sao_sai": "<b>has</b> đi với danh từ, mà kind và funny là tính từ."}, "p2": {"buoc": ["<b>big brown eyes</b> = đôi mắt to màu nâu; eyes là danh từ.", "Tom là he → <b>has</b>."], "vi_sao_sai": "<b>is</b> đi với tính từ. Đôi mắt là thứ Tom có."}, "p3": {"buoc": ["<b>Lan and I</b> là hai người, tức là we; short là tính từ.", "We đi với <b>are</b>."], "vi_sao_sai": "<b>am</b> chỉ đi với I một mình."}, "p4": {"buoc": ["<b>curly hair</b> = tóc xoăn; hair là danh từ.", "You đi với <b>have</b>."], "vi_sao_sai": "<b>are</b> đi với tính từ. Tóc xoăn là thứ bạn có."}, "p5": {"buoc": ["Chủ ngữ là <b>hair</b>: tóc; white là tính từ.", "hair tính là số ít → <b>is</b>."], "vi_sao_sai": "<b>are</b> đi với số nhiều. Nói cả mái tóc thì hair là số ít."}, "e1": {"buoc": ["<b>clever</b> là tính từ: thông minh.", "My best friend là he hoặc she → <b>is</b>."], "vi_sao_sai": "<b>has</b> đi với danh từ, mà clever là tính từ."}, "e2": {"buoc": ["<b>short curly hair</b> = tóc ngắn xoăn; hair là danh từ.", "He đi với <b>has</b>."], "vi_sao_sai": "<b>is</b> đi với tính từ. Tóc là thứ anh ấy có."}, "e3": {"buoc": ["<b>kind</b> là tính từ; My parents là they.", "They đi với <b>are</b>."], "vi_sao_sai": "<b>is</b> đi với he, she, it. My parents là they."}, "#8.11": {"buoc": ["<b>friendly</b> là tính từ: thân thiện.", "Tính từ đi với be; I + <b>am</b>."], "vi_sao_sai": "<b>have</b> đi với danh từ, mà friendly là tính từ."}, "#8.12": {"buoc": ["<b>straight hair</b> = tóc thẳng; hair là danh từ.", "My sister là she → <b>has</b>."], "vi_sao_sai": "<b>is</b> đi với tính từ. Tóc thẳng là thứ chị ấy có."}, "#8.13": {"buoc": ["Chủ ngữ là <b>My eyes</b>: hai mắt; dark brown tả màu.", "Số nhiều → <b>are</b>."], "vi_sao_sai": "<b>is</b> đi với một thứ. eyes có s."}, "#8.14": {"buoc": ["<b>round faces</b> = khuôn mặt tròn; faces là danh từ.", "My brother and I là hai người, tức là we → <b>have</b>."], "vi_sao_sai": "<b>has</b> đi với he, she, it."}, "#8.15": {"buoc": ["<b>tall</b> là tính từ: cao.", "Our teacher là he hoặc she → <b>is</b>."], "vi_sao_sai": "<b>has</b> đi với danh từ, mà tall là tính từ."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -581,9 +592,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -592,6 +603,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -614,17 +626,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

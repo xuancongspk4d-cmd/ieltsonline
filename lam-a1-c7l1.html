@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-C7L1 · On Time · làm bài</title>
+<title>A1 LS Ch7 L1 · On Time · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,65 +217,43 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1LSC7L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-C7L1 · On Time</h1>
+<h1>A1 LS Ch7 L1 · On Time</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="9" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · 🎧 Practice · find the reasons · Q1–3 · câu 1–3</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Chapter profile</summary><div class="kick k-lav"><span class="dot"></span>Chapter 7 · big questions</div>
-  <h2>How do <span class="glow">you</span> think about time?</h2>
-  <div class="grid">
-    <div class="bigq">⏰ Do you like to arrive <b>early</b>, <b>on time</b>, or a little <b>late</b>?</div>
-    <div class="bigq">🤝 Can different ideas about time cause <b>problems</b> between people?</div>
-    <div class="bigq">🌍 Do all <b>cultures</b> think about time the same way?</div>
-  </div>
-  <div class="sub">This chapter: <b>psychology</b> — how people think and feel. <span class="vi">(tâm lý học)</span></div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Listen for reasons</summary><div class="kick"><span class="dot"></span>Listening skill</div>
-  <h2>Listen for <span class="glow">reasons</span> 🔎</h2>
-  <div class="sub">A <b>reason</b> answers the question <b>Why?</b> Speakers use special words to introduce a reason.</div>
-  <div class="vi">Reason = lý do. Nghe những cụm từ dưới đây → ngay sau đó là LÝ DO.</div>
-  <div><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_01.mp3"></audio><span class="sub">🔊 Pronunciation note: we often say <b>because</b> as <b>'cause</b> /kəz/.</span></div>
-  <div class="grid">
-    <div class="card"><div class="big">because …</div><div class="sub">She was late for class <b>because</b> her bicycle broke.</div></div>
-    <div class="card"><div class="big">That’s because …</div><div class="sub">Tom wakes up early every day. <b>That’s because</b> he walks to work.</div></div>
-    <div class="card"><div class="big">That is why …</div><div class="sub">There were a lot of cars on the road. <b>That is why</b> I was late.</div></div>
-    <div class="card"><div class="big">One reason is …</div><div class="sub">I don’t wear a watch. <b>One reason is</b> I use the clock on my cell phone.</div></div>
-    <div class="card"><div class="big">The reason is …</div><div class="sub">There are no trains today. <b>The reason is</b> the weather.</div></div>
-    <div class="card"><div class="big">For this reason …</div><div class="sub"><b>For this reason</b>, they do one thing at a time.</div></div>
-  </div></details>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/8</span> · ✍ Skill check · conversation 1 · câu 1</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Listen for reasons</summary><div class="kick"><span class="dot"></span>Listening skill</div>
+  <h2>Where is the <span class="glow">reason</span>? 🔎</h2>
+  <div class="vi">Reason = lý do, trả lời câu hỏi Why? Nghe because, the reason is: lý do đứng NGAY SAU. Nghe that is why: lý do vừa nói TRƯỚC đó, câu sau là kết quả.</div>
+  <div class="grid"><div class="card"><div class="big">👉 AFTER</div><div class="sub">… <b>because</b> it was raining.<br><b>The reason is</b> it was raining.</div></div> <div class="card"><div class="big">👈 BEFORE</div><div class="sub">It was raining.<br><b>That is why</b> I was late.</div></div></div>
+  <div class="sub"><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_01.mp3"></audio> &nbsp; <b>’cause</b> = because</div>
+  <div class="note"><div class="big">❓ Why is Tom tired? &nbsp;👂 <i>Tom works at night. <b>That’s why</b> he’s tired.</i> &nbsp;✅ He works at night.</div></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 1–3</div>
+      <div class="rhead">Audio · Question 1</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_02.mp3"></audio>
-        <div><div>▶ Conversation 1 · 0:28</div></div>
-      </div>
-      <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_03.mp3"></audio>
-        <div><div>▶ Conversation 2 · 0:30</div></div>
+        <div><div>▶ Conversation 1 · 0:28</div><div class="lbl">at work</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to two conversations.</span> <span class="rs">Listen for the words that give a REASON.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A man was late three times this week. He gives three reasons. Listen for Monday.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 1–3</div>
+      <div class="rhead">Question 1</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 1–3 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Phát từng hội thoại rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="35" data-loi="6" id="q35"><div class="qt"><span class="qno">1</span><b>Conversation 1</b> · Why was the man late on Monday?</div>
-            <div class="qopt" data-q="Q35" data-ok="">A · The bus arrived late.</div><div class="qopt" data-q="Q35">B · There was a lot of traffic.</div><div class="qopt" data-q="Q35">C · He woke up late.</div></div>
-          <div class="qitem" data-qn="36" data-loi="9" id="q36"><div class="qt"><span class="qno">2</span>Why was he late today?</div>
-            <div class="qopt" data-q="Q36" data-ok="">A · It was raining.</div><div class="qopt" data-q="Q36">B · He woke up late.</div><div class="qopt" data-q="Q36">C · There was a lot of traffic.</div></div>
-          <div class="qitem" data-qn="37" data-loi="15,17" id="q37"><div class="qt"><span class="qno">3</span><b>Conversation 2</b> · Why is the man always tired?</div>
-            <div class="qopt" data-q="Q37" data-ok="">A · His roommate's friends play video games all night.</div><div class="qopt" data-q="Q37">B · His roommate plays loud music.</div><div class="qopt" data-q="Q37">C · His roommate gets up very early.</div></div>
+          <div class="qhead">Question 1 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-loi="5" data-qn="62" data-cum="5:the bus arrived late" data-cum-t="13.47-16.31"><div class="qt"><span class="qno">1</span>Why was the man late on Monday?</div><div class="qopt" data-q="RS62" data-ok="">A · The bus arrived late.</div><div class="qopt" data-q="RS62">B · His alarm clock didn’t ring.</div><div class="qopt" data-q="RS62">C · It was raining.</div></div>
         </div>
       </div>
     </div>
@@ -282,8 +261,45 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 🎧 Listen · Part 1 · Q4–5 · câu 4–5</div>
+<section class="phan" data-si="8" data-p="2">
+<div class="phead"><span class="pso">Phần 2/8</span> · ✍ Skill check · conversation 2 · câu 2–3</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">Audio · Questions 2–3</div>
+      <div class="lws-player">
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_03.mp3"></audio>
+        <div><div>▶ Conversation 2 · 0:30</div><div class="lbl">a new roommate</div></div>
+      </div>
+      <div class="lws-player">
+      </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A man talks about his new roommate. Listen for <b>one reason is</b> and <b>that is why</b>.</span></span></p>
+      </div>
+    </div>
+    <div class="rws-right">
+      <div class="rhead">Questions 2–3</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 2 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-loi="14" data-qn="63" id="q63" data-cum="14:always stays up late" data-cum-t="11.25-15.68"><div class="qline"><span class="qno">2</span>Why doesn’t the man like his roommate? The roommate always stays up <input class="gap" data-a="late" placeholder="ONE WORD">.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 3 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (roommate = bạn cùng phòng)</div>
+          <div class="qitem" data-loi="18,19" data-qn="64" data-cum="18:can't sleep" data-cum-t="23.91-25.42"><div class="qt"><span class="qno">3</span>Why is the man always tired?</div><div class="qopt" data-q="RS64">A · He plays video games all night.</div><div class="qopt" data-q="RS64">B · He gets up very early.</div><div class="qopt" data-q="RS64" data-ok="">C · He can’t sleep at night.</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/8</span> · 🎧 Listen 1 · Section 1 · câu 4–6</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the podcast</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think for 30 seconds</div>
   <h2>What will you hear? 📻</h2>
   <div class="vi">Em tự nghĩ 30 giây — thầy gọi 2–3 em rồi gõ ý vào các ô.</div>
@@ -298,34 +314,32 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div><details><summary>💡 Show ideas</summary><div>Possible ideas: a <b>psychology professor</b> (Dr. Helga Shumaker) · a <b>podcast</b> · <b>how people think about time</b> · <i>on time, late, early, schedule, relationships…</i></div></details></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 4–5</div>
+      <div class="rhead">Audio · Questions 4–6</div>
       <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04a.mp3"></audio>
-        <div><div>Play the podcast · 3:25</div>
-             <div class="lbl">one continuous play</div></div>
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04b.mp3"></audio>
+        <div><div>▶ Section 1 · 1:17</div><div class="lbl">Dr. Shumaker says hello</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">First: were your predictions correct? 👍</span> <span class="rs">Listen to the whole podcast once, then complete the notes.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A podcast about time. Play Section 1 twice.</span></span></p>
       </div>
-      <div></div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 4–5</div>
+      <div class="rhead">Questions 4–6</div>
       <div class="rqs">
         <div class="qgroup">
           <div class="qhead">Question 4 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe cả bài một lượt rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="33" data-loi="39,54" id="q33"><div class="qt"><span class="qno">4</span>Which does Dr. Shumaker NOT talk about?</div>
-            <div class="qopt" data-q="Q33">A · her mother and father</div><div class="qopt" data-q="Q33">B · people who do one thing at a time</div><div class="qopt" data-q="Q33" data-ok="">C · her students at the university</div></div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (own = làm chủ)</div>
+          <div class="qitem" data-loi="24" data-qn="60" data-cum="24:she teaches psychology at" data-cum-t="14.83-18.38"><div class="qt"><span class="qno">4</span>What is Dr. Shumaker’s job?</div><div class="qopt" data-q="RS60">A · She is a doctor in a hospital.</div><div class="qopt" data-q="RS60" data-ok="">B · She teaches psychology at a university.</div><div class="qopt" data-q="RS60">C · She owns a big bookstore in the city.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 5 · Complete the note</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền từ còn thiếu. Mỗi ô chỉ MỘT từ.</div>
-          <div class="qitem" data-qn="34" data-loi="61" id="q34"><div class="qline"><span class="qno">5</span>At the end, Dr. Shumaker asks listeners to send their questions by <input class="gap" data-a="email|e-mail" placeholder="ONE WORD"> .</div></div>
+          <div class="qhead">Questions 5–6 · Write the word</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-loi="29" data-qn="61" id="q61" data-cum="29:it helps us organize our lives" data-cum-t="29.95-32.91"><div class="qline"><span class="qno">5</span>Why is time important? It helps us <input class="gap" data-a="organize|organise" placeholder="ONE WORD"> our lives.</div></div>
+          <div class="qitem" data-qn="40" data-loi="32" id="q40" data-cum="32:are you always on time to meetings" data-cum-t="40.52-43.46"><div class="qline"><span class="qno">6</span>"Are you always on time to <input class="gap" data-a="meetings" placeholder="ONE WORD"> ?"</div></div>
         </div>
       </div>
     </div>
@@ -333,100 +347,43 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · 🎧 Listen · Section 1 · Q6–8 · câu 6–8</div>
+<section class="phan" data-si="11" data-p="4">
+<div class="phead"><span class="pso">Phần 4/8</span> · 🎧 Listen 2 · Section 2 · câu 7–9</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 6–8</div>
-      <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04b.mp3"></audio>
-        <div><div>▶ Section 1 · 1:17</div>
-             <div class="lbl">Dr. Shumaker introduces the topic</div></div>
-      </div>
-      <div class="lws-player">
-      </div>
-      <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen again to Section 1. Complete the notes and choose the correct answer.</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 6–8</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Question 6 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
-          <div class="qitem" data-qn="38" data-loi="66" id="q38"><div class="qline"><span class="qno">6</span>Dr. Shumaker teaches at the University of <input class="gap" data-a="Munich" placeholder="ONE WORD"> .</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 7 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="39" data-loi="75,76" id="q39"><div class="qt"><span class="qno">7</span>Which question does Dr. Shumaker NOT ask?</div>
-            <div class="qopt" data-q="Q39">A · How often are you late?</div><div class="qopt" data-q="Q39" data-ok="">B · Why are you often late?</div><div class="qopt" data-q="Q39">C · How do you feel when you are late?</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 8 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
-          <div class="qitem" data-qn="40" data-loi="74" id="q40"><div class="qline"><span class="qno">8</span>"Are you always on time to <input class="gap" data-a="meetings|meeting" placeholder="ONE WORD"> ?"</div></div>
-        </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="13" data-p="4">
-<div class="phead"><span class="pso">Phần 4/5</span> · 🎧 Listen · Sections 2–3 · Q9–14 · câu 9–14</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Audio · Questions 9–14</div>
+      <div class="rhead">Audio · Questions 7–9</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04c.mp3"></audio>
-        <div><div>▶ Section 2 · 0:54</div></div>
+        <div><div>▶ Section 2 · 0:54</div><div class="lbl">her mother and father</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Section 2: the speaker’s parents.</span> <span class="rs">Section 3: two kinds of people.</span> <span class="rs">Use the second player for Section 3.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Dr. Shumaker talks about her parents. Play Section 2 twice.</span></span></p>
       </div>
-      <div class="lws-player"><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04d.mp3"></audio><div><div>▶ Section 3 · 1:34</div></div></div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 9–14</div>
+      <div class="rhead">Questions 7–9</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 9 · Multiple choice · Section 2</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe Section 2 rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="41" data-loi="83" id="q41"><div class="qt"><span class="qno">9</span><b>Section 2</b> · The speaker’s mother often said, …</div>
-            <div class="qopt" data-q="Q41">A · “On time is good. Late is bad.”</div><div class="qopt" data-q="Q41">B · “Late is on time. On time is good.”</div><div class="qopt" data-q="Q41" data-ok="">C · “Early is on time. On time is late.”</div></div>
+          <div class="qhead">Question 7 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (get angry = nổi giận)</div>
+          <div class="qitem" data-loi="45,46" data-qn="65" data-cum="45:was always late" data-cum-t="22.0-24.41"><div class="qt"><span class="qno">7</span>Why did Dr. Shumaker’s mother often get angry?</div><div class="qopt" data-q="RS65" data-ok="">A · Her husband was always late.</div><div class="qopt" data-q="RS65">B · Her husband drove his own car.</div><div class="qopt" data-q="RS65">C · Her husband didn’t like parties.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Questions 10–11 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD OR A NUMBER</b> for each answer</span>
-          <div class="qvi-vi">👉 Mỗi ô MỘT từ hoặc một số.</div>
-          <div class="qitem" data-qn="42" data-loi="86" id="q42"><div class="qline"><span class="qno">10</span>Her father didn’t <input class="gap" data-a="worry" placeholder="ONE WORD"> about time.</div></div>
-          <div class="qitem" data-qn="43" data-loi="89" id="q43"><div class="qline"><span class="qno">11</span>After <input class="gap" data-a="35|thirty-five" placeholder="A NUMBER"> years of marriage, her parents finally have a plan.</div></div>
+          <div class="qhead">Question 8 · Complete the sentence</div>
+          <span class="qrule">Write <b>ONE WORD OR A NUMBER</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ hoặc MỘT số em nghe được.</div>
+          <div class="qitem" data-qn="43" data-loi="47" id="q43" data-cum="47:after 35 years of marriage" data-cum-t="27.63-34.84"><div class="qline"><span class="qno">8</span>After <input class="gap" data-a="35|thirty-five|thirty five" placeholder="WORD / NUMBER"> years of marriage, her parents finally have a plan.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 12 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qhead">Question 9 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="44" data-loi="90" id="q44"><div class="qt"><span class="qno">12</span>Now, when they go places together, her parents …</div>
-            <div class="qopt" data-q="Q44">A · take a taxi</div><div class="qopt" data-q="Q44" data-ok="">B · drive two cars</div><div class="qopt" data-q="Q44">C · never go out</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Questions 13–14 · Multiple choice · Section 3</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe Section 3 rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="45" data-loi="93,94" id="q45"><div class="qt"><span class="qno">13</span><b>Section 3</b> · Why do some people prefer to do one thing at a time?</div>
-            <div class="qopt" data-q="Q45">A · because they get tired easily</div><div class="qopt" data-q="Q45">B · because they do things slowly</div><div class="qopt" data-q="Q45" data-ok="">C · because they like to start and finish at the planned time</div></div>
-          <div class="qitem" data-qn="46" data-loi="101" id="q46"><div class="qt"><span class="qno">14</span>Why are some people late to dinner?</div>
-            <div class="qopt" data-q="Q46">A · They stopped to help a friend.</div><div class="qopt" data-q="Q46" data-ok="">B · They needed to finish some work.</div><div class="qopt" data-q="Q46">C · They needed to finish an important conversation.</div></div>
+          <div class="qitem" data-qn="44" data-loi="48" id="q44"><div class="qt"><span class="qno">9</span>Now, when they go places together, her parents …</div>
+            <div class="qopt" data-q="Q44">A · leave 15 minutes early</div><div class="qopt" data-q="Q44">B · take a taxi</div><div class="qopt" data-q="Q44" data-ok="">C · drive two cars</div></div>
         </div>
       </div>
     </div>
@@ -434,44 +391,124 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="20" data-p="5" id="extra">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · 🗂 Vocabulary review · câu 15–24</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ⏰ Two kinds of people</summary><div class="kick k-sky"><span class="dot"></span>🗺 Sum up · fill the chart</div>
-  <h2>Two ways to think about time</h2>
-  <div class="vi">Em tự điền hai cột. Xong bấm Reveal để so.</div>
-  <div class="grid twocol">
-    <div class="card"><div class="big">🗓 “Schedules are important”</div>
-      <details><summary>Reveal</summary><div>start and end <b>on time</b> · do <b>one thing at a time</b> · make a schedule and <b>stick to it</b> · feel <b>comfortable</b> when on time</div></details></div>
-    <div class="card"><div class="big">🙂 “It’s OK to be late”</div>
-      <details><summary>Reveal</summary><div>usually have a <b>reason or an excuse</b> · do <b>several things</b> at one time · make long <b>lists</b> · <b>don’t like schedules</b></div></details></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 💬 Which one are you?</summary><div class="kick k-coral"><span class="dot"></span>💬 Your opinion · think for 30 seconds</div>
-  <h1>Which one are you? ⏰</h1>
-  <div class="grid">
-    <div class="bigq">A: Do you prefer to arrive early or right on time?<br>B: I prefer (<b>…</b>) <b>because</b> …<br>A: Why?</div>
-    <div class="bigq">👍 I feel comfortable · I don’t like to make people wait · my family is the same<br>👎 I am always busy · I do several things at a time · the bus is often late</div>
-  </div>
-  <div class="vi">Em tự nghĩ 30 giây rồi nói 1–2 câu, có <b>because</b> hoặc <b>that is why</b>.</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
+<section class="phan" data-si="12" data-p="5">
+<div class="phead"><span class="pso">Phần 5/8</span> · 🎧 Listen 3 · Section 3 + the main idea · câu 10–12</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">Audio · Questions 10–12</div>
+      <div class="lws-player">
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04d.mp3"></audio>
+        <div><div>▶ Section 3 · 1:34</div><div class="lbl">two kinds of people</div></div>
+      </div>
+      <div class="lws-player">
+      </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Some people love schedules. Some people are often late. Play Section 3 twice. Then think about the whole podcast.</span></span></p>
+      </div>
+    </div>
+    <div class="rws-right">
+      <div class="rhead">Questions 10–12</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 10 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="45" data-loi="53,54" id="q45" data-cum="53:like to start and end on time" data-cum-t="13.76-21.83"><div class="qt"><span class="qno">10</span>Why do some people prefer to do one thing at a time?</div>
+            <div class="qopt" data-q="Q45">A · because they don’t like schedules</div><div class="qopt" data-q="Q45" data-ok="">B · because they like to start and end on time</div><div class="qopt" data-q="Q45">C · because they make long lists of things to do</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 11 · Write the word</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-loi="59" data-qn="66" id="q66" data-cum="59:they usually have a reason or an excuse" data-cum-t="49.41-53.05"><div class="qline"><span class="qno">11</span>Some people think it is OK to be late. They usually have a <input class="gap" data-a="reason" placeholder="ONE WORD"> or an excuse.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Think about the whole podcast</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài nghe rồi chọn ý chính.</div>
+          <div class="qitem" data-loi="39,40" data-qn="67"><div class="qt"><span class="qno">12</span>What is the main idea of the whole podcast?</div><div class="qopt" data-q="RS67">A · Dr. Shumaker’s parents each have a car.</div><div class="qopt" data-q="RS67">B · Everyone should do one thing at a time.</div><div class="qopt" data-q="RS67" data-ok="">C · People think about time in different ways.</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="19" data-p="6">
+<div class="phead"><span class="pso">Phần 6/8</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🔎 Write the reasons · listen again</summary><div class="kick k-amber"><span class="dot"></span>🔎 Write the reasons · not graded</div>
+  <h2>Listen again. Why? Write 2–5 words. ⏱ 3 min</h2>
+  <div class="vi">Lần này không có A, B, C. Nghe lại phần 3 một lượt, chưa mở Transcript, tự ghi lý do bằng vài từ em nghe được. Dòng đầu là mẫu. Xong mới mở đáp án.</div>
+  <div class="sub"><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04d.mp3"></audio> &nbsp;📜 Don’t open the transcript yet.</div>
+  <div class="card"><div class="grid"><div class="big">😴 Tom is tired <b>because he</b> …</div> <div class="sub">works at night</div></div></div>
+  <div class="card"><div class="grid"><div class="big">1 · 📅 Some people follow a schedule <b>because they</b> …</div> <input class="win" placeholder="…"></div></div>
+  <div class="card"><div class="grid"><div class="big">2 · 🐢 Other people arrive late to work <b>because they</b> …</div> <input class="win" placeholder="…"></div></div>
+  <div class="card"><div class="grid"><div class="big">3 · 🐢 They are late to dinner <b>because they</b> …</div> <input class="win" placeholder="…"></div></div>
+  <div class="card"><div class="grid"><div class="big">4 · 🐢 They miss the bus <b>because they</b> …</div> <input class="win" placeholder="…"></div></div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div>1 · feel comfortable (being on time) &nbsp;·&nbsp; 2 · stopped to help a friend &nbsp;·&nbsp; 3 · needed to finish some work &nbsp;·&nbsp; 4 · need to finish a conversation</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
+  <h2>Give a reason ⏰</h2>
+  <div class="vi">Viết 2 câu về việc em hay trễ. Sau because là lý do; sau That is why là KẾT QUẢ, ở bài này là việc em làm bây giờ cho đỡ trễ. Rồi tự soát 3 ô.</div>
+  <div class="sub"><b>One reason. Then one change.</b></div>
+  <div class="note"><div class="big">I am sometimes late for ___ <b>because</b> I ___.</div><div class="big"><b>That is why</b> I ___ now.</div><div class="sub"><b>Example:</b> <i>I am often hungry at school because I don’t eat breakfast. That is why I bring a banana now.</i></div><div class="sub">⭐ I am never late for ___.</div></div>
+  <div class="sub">🔧 <b>Now fix this</b> (2 mistakes): <i>I late for school because of I wake up late.</i> <details class="tuMo"><summary>👀 Open after you try</summary><div>✅ I <b>am</b> late for school <b>because</b> I wake up late.</div></details></div>
+  <div class="sub">☐ <b>because</b> + the reason &nbsp;☐ <b>That is why</b> + the result: what I do now &nbsp;☐ capital letter + full stop &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 <b>school:</b> wake up late → set two alarms &nbsp;—&nbsp; <b>dinner:</b> play football → look at my watch &nbsp;—&nbsp; <b>online class:</b> have slow internet → turn on my computer early &nbsp;—&nbsp; <b>never late?</b> Write about a friend: He is sometimes late for …</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 2 · Talking about Reasons</span></div></details>
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>✍ Extra · vocabulary</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="120" data-dt-a="9.90" data-dt-b="12.79"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04d.mp3#t=9.90,12.79"></audio></span>Do they <input class="gap" data-a="feel" placeholder="1 word"> the same way you do?</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="28.26" data-dt-b="32.95"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04d.mp3#t=28.26,32.95"></audio></span>They do not try to do too many <input class="gap" data-a="things" placeholder="1 word"> at the same time.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="33.17" data-dt-b="37.60"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04d.mp3#t=33.17,37.60"></audio></span>They make a schedule for their <input class="gap" data-a="day" placeholder="1 word">, and they stick to it.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="53.09" data-dt-b="57.92"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04d.mp3#t=53.09,57.92"></audio></span>They arrive late to <input class="gap" data-a="work" placeholder="1 word"> because they stopped to help a friend.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="85.24" data-dt-b="86.93"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04d.mp3#t=85.24,86.93"></audio></span>Thank you for <input class="gap" data-a="listening" placeholder="1 word">!</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="20" data-p="7" id="extra">
+<div class="phead"><span class="pso">Phần 7/8 · EXTRA</span> · 🗂 Vocabulary review · câu 18–25</div>
+
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>✍ Extra · vocabulary · two words are extra</div>
   <h2>⭐ Extra · Complete the sentences </h2>
-  <div class="vi">Bấm chọn từ, rồi bấm vào chỗ trống. Đặt đủ các từ → 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ. Đặt đủ 8 chỗ trống (2 từ thừa) → bấm 📤 để nộp.</div>
   <div id="chips">
     <span class="tuchip">it depends</span><span class="tuchip">organize</span><span class="tuchip">several</span><span class="tuchip">comfortable</span><span class="tuchip">relationships</span><span class="tuchip">miss the bus</span><span class="tuchip">angry</span><span class="tuchip">schedule</span><span class="tuchip">on time</span><span class="tuchip">at a time</span>
   </div>
   <div class="grid" id="mrows">
-    <div class="sub"><span class="qno">15</span>The train arrives at 8:00 every day. It is always <select class="blank" data-qn="23" data-w="on time"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> .</div>
-    <div class="sub"><span class="qno">16</span>I write my classes and meetings in a <select class="blank" data-qn="24" data-w="schedule"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> .</div>
-    <div class="sub"><span class="qno">17</span>My mother got <select class="blank" data-qn="25" data-w="angry"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> because my father was late again.</div>
-    <div class="sub"><span class="qno">18</span>Different ideas about time can cause problems in our <select class="blank" data-qn="26" data-w="relationships"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> .</div>
-    <div class="sub"><span class="qno">19</span>When I get up late, I <select class="blank" data-qn="27" data-w="miss the bus"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> and have to walk to school.</div>
-    <div class="sub"><span class="qno">20</span>Being on time makes me feel <select class="blank" data-qn="28" data-w="comfortable"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> .</div>
-    <div class="sub"><span class="qno">21</span>She is in <select class="blank" data-qn="29" data-w="several"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> clubs — maybe three or four.</div>
-    <div class="sub"><span class="qno">22</span>I use a calendar to <select class="blank" data-qn="30" data-w="organize"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> my week.</div>
-    <div class="sub"><span class="qno">23</span>Please do one thing <select class="blank" data-qn="31" data-w="at a time"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> .</div>
-    <div class="sub"><span class="qno">24</span>Is it OK to be late? <select class="blank" data-qn="32" data-w="it depends"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> on the culture.</div>
+    <div class="sub"><span class="qno">18</span>The train arrives at 8:00 every day. It is always <select class="blank" data-qn="23" data-w="on time"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select>.</div>
+    <div class="sub"><span class="qno">19</span>I write all my classes and their times in a <select class="blank" data-qn="24" data-w="schedule"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select>.</div>
+    <div class="sub"><span class="qno">20</span>My mother got <select class="blank" data-qn="25" data-w="angry"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> because my father was late again.</div>
+    <div class="sub"><span class="qno">21</span>When I get up late, I <select class="blank" data-qn="27" data-w="miss the bus"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> and have to walk to school.</div>
+    <div class="sub"><span class="qno">22</span>I like this big chair. It is very <select class="blank" data-qn="28" data-w="comfortable"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select>.</div>
+    <div class="sub"><span class="qno">23</span>She is in <select class="blank" data-qn="29" data-w="several"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> clubs — maybe three or four.</div>
+    <div class="sub"><span class="qno">24</span>Please do one thing <select class="blank" data-qn="31" data-w="at a time"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select>.</div>
+    <div class="sub"><span class="qno">25</span>Is it OK to be late? Well, <select class="blank" data-qn="32" data-w="it depends"><option value="">— chọn —</option><option>it depends</option><option>organize</option><option>several</option><option>comfortable</option><option>relationships</option><option>miss the bus</option><option>angry</option><option>schedule</option><option>on time</option><option>at a time</option></select> on the culture.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="21" data-p="8">
+<div class="phead"><span class="pso">Phần 8/8</span> · 🎧 Dictation · Round 2 · câu 26–30</div>
+
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="125" data-dt-a="20.66" data-dt-b="24.17"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04b.mp3#t=20.66,24.17"></audio></span>Today we will <input class="gap" data-a="talk" placeholder="1 word"> about time.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="24.52" data-dt-b="26.68"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04b.mp3#t=24.52,26.68"></audio></span>Time is <input class="gap" data-a="important" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="49.05" data-dt-b="52.30"><span class="dictDau"><span class="qno">28</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04b.mp3#t=49.05,52.30"></audio></span>This depends on your <input class="gap" data-a="idea" placeholder="1 word"> of time.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="52.61" data-dt-b="55.88"><span class="dictDau"><span class="qno">29</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04b.mp3#t=52.61,55.88"></audio></span>Some people <input class="gap" data-a="prefer" placeholder="1 word"> to arrive early.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="60.27" data-dt-b="63.95"><span class="dictDau"><span class="qno">30</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_PSY_Ch7_04b.mp3#t=60.27,63.95"></audio></span>And others often arrive a few <input class="gap" data-a="minutes" placeholder="1 word"> late.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -490,7 +527,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1LSC7L1', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"RS62": {"buoc": ["Khi kể về thứ Hai, người đàn ông nói <b>because the bus arrived late</b>: xe buýt tới trễ."], "vi_sao_sai": "Đồng hồ không reo là lý do của hôm qua (<b>yesterday</b>), không phải của thứ Hai."}, "RS64": {"buoc": ["<b>That is why</b> chỉ về lý do vừa nói trước đó: anh ấy không ngủ được."], "vi_sao_sai": "Người chơi điện tử cả đêm là bạn bè của người ở cùng phòng (<b>they</b>), không phải anh ấy."}, "RS60": {"buoc": ["<b>teaches psychology</b> là dạy môn tâm lý học, và nơi dạy là một trường đại học."], "vi_sao_sai": "<b>Dr.</b> ở đây nghĩa là tiến sĩ, không phải bác sĩ ở bệnh viện."}, "RS65": {"buoc": ["Câu <b>He was always late</b> đứng ngay trước câu mẹ hay giận, nên đó là lý do."], "vi_sao_sai": "Mỗi người lái xe riêng là cách hai người làm bây giờ, không phải lý do mẹ giận."}, "Q44": {"buoc": ["Bài nói <b>they each drive their own car</b>: mỗi người lái một xe, tức là hai chiếc."], "vi_sao_sai": "Tới sớm 10 hay 15 phút là thói quen của riêng mẹ, không phải kế hoạch của cả hai người."}, "Q45": {"buoc": ["Ngay trước <b>For this reason</b> (vì lý do này) là lý do: họ thích bắt đầu và kết thúc đúng giờ."], "vi_sao_sai": "Viết danh sách việc thật dài là thói quen của nhóm người hay trễ."}, "RS67": {"buoc": ["<b>think differently about time</b> cùng ý với câu C, và cả bài kể về những kiểu người khác nhau."], "vi_sao_sai": "Bài chỉ kể có người thích làm từng việc một, không khuyên ai cũng phải làm vậy."}, "#8.2": {"buoc": ["Ngay sau <b>one reason is</b> là lý do: bạn cùng phòng <b>stays up late</b> (thức khuya)."], "vi_sao_sai": "<b>all night</b> nằm ở câu sau, còn ngay sau <b>stays up</b> em nghe được <b>late</b>."}, "#10.5": {"buoc": ["<b>organize our lives</b> nghĩa là sắp xếp cuộc sống của chúng ta cho gọn."], "vi_sao_sai": "Sau <b>helps us</b>, động từ giữ nguyên dạng, không thêm <b>-s</b>."}, "#10.6": {"buoc": ["Sau <b>on time to</b> là nơi em phải tới đúng giờ, ở đây là <b>meetings</b> (các buổi họp)."], "vi_sao_sai": "<b>class</b> nằm ở câu hỏi ngay trước đó, nói về việc tới sớm."}, "#11.8": {"buoc": ["Con số đứng ngay trước <b>years of marriage</b> (năm lấy nhau) là <b>thirty-five</b>, em viết 35."], "vi_sao_sai": "15 là số phút mẹ hay tới sớm (<b>10 or 15 minutes early</b>)."}, "#12.11": {"buoc": ["Bài nói liền hai từ <b>a reason or an excuse</b>: một lý do hoặc một lời bào chữa."], "vi_sao_sai": "<b>excuse</b> đã có sẵn ở cuối câu, nên chỗ trống là từ đứng trước <b>or</b>."}, "#20.18": {"buoc": ["Tàu tới lúc 8:00, ngày nào cũng vậy, không sớm không trễ: <b>on time</b> (đúng giờ)."], "vi_sao_sai": "<b>at a time</b> là một lúc, dùng khi nói làm mấy việc cùng một lúc."}, "#20.19": {"buoc": ["Thứ ghi các lớp học kèm giờ học là <b>schedule</b> (lịch trình)."], "vi_sao_sai": "<b>organize</b> là động từ (sắp xếp), còn sau <b>a</b> cần một danh từ."}, "#20.20": {"buoc": ["Bố lại tới trễ nên mẹ <b>got angry</b> (nổi giận)."], "vi_sao_sai": "<b>comfortable</b> là thoải mái, trái với cảm giác khi phải chờ người tới trễ."}, "#20.21": {"buoc": ["Dậy muộn rồi phải đi bộ tới trường là vì đã <b>miss the bus</b> (lỡ xe buýt)."], "vi_sao_sai": "<b>organize</b> là sắp xếp, không giải thích được vì sao phải đi bộ."}, "#20.22": {"buoc": ["Người nói thích cái ghế to này vì ngồi rất <b>comfortable</b> (thoải mái)."], "vi_sao_sai": "<b>angry</b> là tức giận, không dùng để tả một cái ghế."}, "#20.23": {"buoc": ["Ba hay bốn câu lạc bộ là <b>several</b> (vài): hơn hai mà không nhiều."], "vi_sao_sai": "Trước danh từ số nhiều <b>clubs</b> cần một từ chỉ số lượng, và trong khung chỉ có <b>several</b>."}, "#20.24": {"buoc": ["<b>one thing at a time</b> nghĩa là mỗi lúc chỉ làm một việc."], "vi_sao_sai": "<b>on time</b> là đúng giờ, không nói làm mấy việc cùng một lúc."}, "#20.25": {"buoc": ["<b>it depends on the culture</b> nghĩa là còn tuỳ nền văn hoá, chưa thể trả lời có hay không."], "vi_sao_sai": "Sau chỗ trống có <b>on</b>, và <b>it depends on</b> là cụm từ đi liền nhau."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -643,9 +680,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -654,6 +691,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -676,17 +714,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

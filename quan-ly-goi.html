@@ -104,6 +104,17 @@ th{background:var(--acc2);color:var(--acc)}
  LOI.THIEU_LY_DO='Ghi lý do mở lại.'; LOI.CHI_MO_LAI_KHOAN_DA_BO_QUA='Chỉ mở lại được khoản đang «Bỏ qua».'; LOI.KHOAN_DA_GOP_VAO_KHOAN_KHAC='Khoản này đã gộp vào một lần cộng — mở lại sẽ cộng đôi.'; LOI.KHONG_CO_KHOAN='Không có khoản số này.';   /* VA-VAGOISOI3 */
  LOI.MA_KHAC_NOI_DUNG='Mã thao tác này thuộc một lệnh khác — tải lại trang rồi làm lại.'; LOI.DANG_XU_LY='Lệnh cộng này đang chạy — đợi vài giây rồi bấm lại để kiểm tra.';   /* VA-VAGOISOI4 */
  LOI.CHON_APP='Khoản này không gắn lần — chọn app trước khi cộng.'; LOI.APP_MAU_THUAN_VOI_LAN='App đã chọn khác app của lần mua.'; LOI.DANG_XU_LY='Lệnh cộng này đang chạy — đợi vài giây rồi tải lại danh sách.'; LOI.SAN_PHAM_SAI='App không hợp lệ.';   /* ==VA-VAGOISOI-06-11== */
+ /* ==VA-BUOILE-23-12== khoản mua BUỔI Chủ Nhật lẻ (SQL 535): cộng vào đúng NGÀY thầy chọn; máy chủ từ chối thì khoản vẫn nằm nguyên ở «Khoản cần xem» */
+ LYDO.DA_CO_BUOI_NAY='đã có buổi này rồi (trả hai lần)'; LYDO.BUOI_DA_QUA='tiền về khi buổi đã học xong';
+ LOI.DA_CO_BUOI_NAY='Tài khoản này đã có buổi ấy rồi. Khoản còn nguyên: chọn buổi khác, hoặc chuyển trả phụ huynh rồi bấm «Bỏ qua».';
+ LOI.BUOI_DA_QUA='Buổi ấy đã học xong. Khoản còn nguyên: chọn một buổi sắp tới, hoặc chuyển trả phụ huynh rồi bấm «Bỏ qua».';
+ LOI.BUOI_NGHI='Buổi ấy đã báo nghỉ. Chọn buổi khác.'; LOI.CHON_BUOI='Chọn buổi trước khi cộng.';
+ LOI.KHONG_CO_TAI_KHOAN_EMAIL_NAY='Không có tài khoản nào dùng email này (người ấy phải đăng nhập app ít nhất một lần).'; LOI.KHOAN_THU_KHONG_CONG_BUOI='Khoản thử nghiệm không đổi ra buổi học thật.';
+ var GIA_BUOI=[75000,150000], BUOI_TOI=null;
+ function ngayBuoi(n){ n=String(n||''); return n.slice(8,10)+'/'+n.slice(5,7); }
+ async function napBuoiToi(){ if(BUOI_TOI) return BUOI_TOI; var r=await rpc('goi_buoi_ielts_cua_toi',{p_ma:null}); if(!r.j||!Array.isArray(r.j.cac_buoi)) return [];
+   return BUOI_TOI=r.j.cac_buoi.filter(function(b){ return !b.nghi; }).map(function(b){ return String(b.ngay).slice(0,10); }); }
+ function chonBuoi(ds,chon){ return '<option value="">— chọn buổi —</option>'+ds.map(function(n){ return '<option value="'+n+'"'+(n===chon?' selected':'')+'>Chủ Nhật '+ngayBuoi(n)+'</option>'; }).join(''); }
  function loiChu(j){ var m=(j&&(j.message||j.loi))||''; for(var k in LOI) if(m.indexOf(k)>=0) return LOI[k]; return m||'Lỗi không rõ — thử lại.'; }
  function phien(){ try{ var p=JSON.parse(localStorage.getItem(KP)||'null'); return p&&p.at&&p.rt?p:null; }catch(e){ return null; } }
  async function api(duong,than,tk){ var r=await fetch(SBU+duong,{method:'POST',headers:{apikey:K,'Content-Type':'application/json',Authorization:'Bearer '+(tk||K)},body:JSON.stringify(than||{})});
@@ -172,7 +183,9 @@ th{background:var(--acc2);color:var(--acc)}
  /* ── khoản cần xem ── */
  async function taiCanXem(){
    $('canXem').innerHTML='<span class="mute">Đang tải…</span>';
-   var r=await rpc('goi_ds_can_xem',{}); if(!Array.isArray(r.j)){ $('canXem').innerHTML='<span class="loi">'+esc(loiChu(r.j))+'</span>'; return; }
+   var r=await rpc('goi_ds_can_xem',{});
+   if(Array.isArray(r.j)&&r.j.some(function(k){ return k.lan_sp==='buoi'||k.lan_id==null; })) try{ await napBuoiToi(); }catch(e){}   /* VA-BUOILE-23-12: lịch buổi cho ô «chọn buổi» */
+   if(!Array.isArray(r.j)){ $('canXem').innerHTML='<span class="loi">'+esc(loiChu(r.j))+'</span>'; return; }
    if(!r.j.length){ $('canXem').innerHTML='<p class="mute">Không có khoản nào cần xem. ✓</p>'; return; }
    var nhom=[], theoLan={};
    r.j.forEach(function(k){ if(k.lan_id!=null){ if(!theoLan[k.lan_id]){ theoLan[k.lan_id]=[]; nhom.push(theoLan[k.lan_id]); } theoLan[k.lan_id].push(k); } else nhom.push([k]); });
@@ -181,17 +194,31 @@ th{background:var(--acc2);color:var(--acc)}
  function veNhom(ds,i){
    var k0=ds[0], coLan=k0.lan_id!=null, lanMo=coLan&&['can_xem','cho','het_cho'].indexOf(k0.lan_tt)>=0, tong=ds.reduce(function(a,k){ return a+Number(k.so_tien||0); },0);
    var d=document.createElement('div'); d.className='nhom'; d.setAttribute('data-nhom',i);
-   var h=(coLan?'<b>Lần '+esc(k0.lan_ma)+'</b> · gói '+esc(GOI[k0.lan_goi]||k0.lan_goi)+' '+tien(k0.lan_tien)+' · chủ mã: <b>'+esc(k0.chu_email||'?')+'</b> · lần: '+esc(k0.lan_tt):'<b>Khoản lẻ</b> (không gắn lần)')+
-     (k0.lan_sp==='tapdoc'?' <span class="tag">📖 tập đọc</span>':'')+(k0.lan_sp==='ontruong'?' <span class="tag">⭐ Ôn trường</span>':'')+(k0.moi_truong==='thu'?' <span class="tag thu">thử nghiệm</span>':'')+'<br><span class="tong">Tổng '+ds.length+' khoản: '+tien(tong)+'</span>'+
+   /* ==VA-BUOILE-23-12== lần mua buổi: máy chủ trả lan_buoi (SQL 535). Không có khoá ấy = máy chủ bản cũ → chỉ xem, không cho cộng (bản cũ đóng khoản im lặng khi trùng buổi) */
+   var laBuoi=coLan&&k0.lan_sp==='buoi', cuMay=laBuoi&&!('lan_buoi' in k0), buoiDs=BUOI_TOI||[], ngayLan=String(k0.lan_buoi||'').slice(0,10);
+   if(laBuoi&&ngayLan&&(!lanMo||ds.some(function(k){ return k.ly_do==='DA_CO_BUOI_NAY'||k.ly_do==='BUOI_DA_QUA'; }))) ngayLan='';   /* buổi ấy đã có / đã qua → để thầy tự chọn buổi khác */
+   var h=(coLan?'<b>Lần '+esc(k0.lan_ma)+'</b> · '+(laBuoi?'mua buổi Chủ Nhật '+esc(k0.lan_buoi?ngayBuoi(k0.lan_buoi):'lẻ'):'gói '+esc(GOI[k0.lan_goi]||k0.lan_goi))+' '+tien(k0.lan_tien)+' · chủ mã: <b>'+esc(k0.chu_email||'?')+'</b> · lần: '+esc(k0.lan_tt):'<b>Khoản lẻ</b> (không gắn lần)')+
+     (k0.lan_sp==='tapdoc'?' <span class="tag">📖 tập đọc</span>':'')+(k0.lan_sp==='ontruong'?' <span class="tag">⭐ Ôn trường</span>':'')+(laBuoi?' <span class="tag">📅 buổi lẻ</span>':'')+(k0.moi_truong==='thu'?' <span class="tag thu">thử nghiệm</span>':'')+'<br><span class="tong">Tổng '+ds.length+' khoản: '+tien(tong)+'</span>'+
      '<table><tr><th>#</th><th>Số tiền</th><th>Mã đọc được</th><th>Lý do</th><th>Tiền về</th><th>Nguồn</th></tr>';
-   ds.forEach(function(k){ h+='<tr data-khoan="'+k.id+'"><td>'+k.id+'</td><td>'+tien(k.so_tien)+'</td><td>'+esc(k.ma_doc_duoc||'—')+'</td><td>'+esc(k.ly_do==='KHONG_DU_BANG_CHUNG'&&!k.ma_doc_duoc?'không có mã thanh toán — chưa xác định có phải mua gói':(LYDO[k.ly_do]||k.ly_do))+'</td><td>'+esc(gio(k.luc_tien_ve||k.luc_ghi))+'</td><td>'+esc(k.nguon==='nhap_api'?'thầy nhập':'SePay')+(k.sepay_id?' · '+k.sepay_id:'')+'</td></tr>'; });
-   h+='</table><div class="dong">'+(lanMo||!coLan||ds.length===1?'Cộng cho email <input class="em" value="'+esc(lanMo?(k0.chu_email||''):'')+'" style="width:16em"> '+(coLan?'':'app <select class="sp"><option value="">— chọn app —</option><option value="ielts">IELTS</option><option value="tapdoc">Tập đọc</option><option value="ontruong">Ôn trường</option></select> ')+'gói <select class="goi">'+   /* ==VA-VAGOISOI-06-11== N2 */
-     ['1th','3th','12th'].map(function(g){ return '<option value="'+g+'"'+((k0.lan_goi||'1th')===g?' selected':'')+'>'+GOI[g]+'</option>'; }).join('')+'</select> '+
+   ds.forEach(function(k){ h+='<tr data-khoan="'+k.id+'"><td>'+k.id+'</td><td>'+tien(k.so_tien)+'</td><td>'+esc(k.ma_doc_duoc||'—')+'</td><td>'+esc(k.ly_do==='KHONG_DU_BANG_CHUNG'&&!k.ma_doc_duoc?'không có mã thanh toán — '+(GIA_BUOI.indexOf(+k.so_tien)>=0?'đúng giá một buổi Chủ Nhật lẻ'+(+k.so_tien===75000?' (của bé gói Facebook thì ghi ở mục ⭐ Gói Facebook, rồi bấm Bỏ qua)':''):'chưa xác định có phải mua gói'):(LYDO[k.ly_do]||k.ly_do))+'</td><td>'+esc(gio(k.luc_tien_ve||k.luc_ghi))+'</td><td>'+esc(k.nguon==='nhap_api'?'thầy nhập':'SePay')+(k.sepay_id?' · '+k.sepay_id:'')+'</td></tr>'; });
+   if(laBuoi) h+='</table>'+(cuMay?'<div class="mute">Máy chủ chưa chạy SQL 535 nên chưa cộng được buổi từ đây.</div>':'')+'<div class="dong">'+(!cuMay&&(lanMo||ds.length===1)?
+     'Cộng vào buổi <select class="buoiChon">'+chonBuoi(buoiDs,ngayLan)+'</select> cho <b>'+esc(k0.chu_email||'chủ mã')+'</b> <button class="cong" type="button">'+(ds.length>1&&lanMo?'Cộng buổi (gộp '+ds.length+' khoản → 1 buổi)':'Cộng buổi')+'</button>':'')+
+     ' <button class="phu bo" type="button">Bỏ qua '+(ds.length>1?'cả nhóm':'khoản này')+'</button></div><div class="mute">Không cộng buổi nào thì chuyển trả phụ huynh trước, rồi bấm «Bỏ qua».</div><div class="bao"></div>';
+   else h+='</table><div class="dong">'+(lanMo||!coLan||ds.length===1?'Cộng cho email <input class="em" value="'+esc(lanMo?(k0.chu_email||''):'')+'" style="width:16em"> '+(coLan?'':'app <select class="sp"><option value="">— chọn app —</option><option value="ielts">IELTS</option><option value="tapdoc">Tập đọc</option><option value="ontruong">Ôn trường</option><option value="buoi">Buổi Chủ Nhật lẻ</option></select> <select class="buoiChon" hidden>'+chonBuoi(buoiDs,'')+'</select> ')+'<span class="oGoi">gói <select class="goi">'+   /* ==VA-VAGOISOI-06-11== N2 */
+     ['1th','3th','12th'].map(function(g){ return '<option value="'+g+'"'+((k0.lan_goi||'1th')===g?' selected':'')+'>'+GOI[g]+'</option>'; }).join('')+'</select></span> '+
      '<button class="cong" type="button">'+(lanMo?'Cộng theo lần (gộp '+ds.length+' khoản → 1 gói)':'Cộng riêng')+'</button>':'')+
      ' <button class="phu bo" type="button">Bỏ qua '+(ds.length>1?'cả nhóm':'khoản này')+'</button></div><div class="bao"></div>';
    d.innerHTML=h;
    var ids=ds.map(function(k){ return k.id; }), bao=d.querySelector('.bao');
+   var spO=d.querySelector('.sp'); if(spO) spO.addEventListener('change',function(){ var b=spO.value==='buoi'; d.querySelector('.buoiChon').hidden=!b; d.querySelector('.oGoi').hidden=b; });   /* VA-BUOILE-23-12 */
    var c=d.querySelector('.cong'); if(c) haiBuoc(c,async function(){ var sp=d.querySelector('.sp');
+     if(laBuoi||(sp&&sp.value==='buoi')){ var bc=d.querySelector('.buoiChon'), em=d.querySelector('.em');   /* ==VA-BUOILE-23-12== p_goi mang NGÀY buổi */
+       if(!bc.value){ bao.innerHTML='<span class="loi">'+esc(LOI.CHON_BUOI)+'</span>'; return; }
+       bao.textContent='Đang xử lý…';
+       var rb=await rpc('goi_xu_ly',{p_ids:ids,p_thao_tac:laBuoi&&lanMo?'xu_ly_lan':'cong_rieng',p_dai_dien:ids[0],p_email:em?em.value:'',p_goi:bc.value,p_san_pham:laBuoi?null:'buoi'});
+       if(rb.j&&rb.j.ok){ bao.textContent='✓ Đã ghi buổi Chủ Nhật '+ngayBuoi(rb.j.buoi_ngay)+' cho '+(rb.j.email||k0.chu_email||'')+'.'; setTimeout(taiCanXem,1500); }
+       else bao.innerHTML='<span class="loi">'+esc(/SAN_PHAM_SAI|GOI_SAI/.test((rb.j&&rb.j.message)||'')?'Máy chủ chưa chạy SQL 535 nên chưa cộng được buổi. Khoản còn nguyên.':loiChu(rb.j))+'</span>';
+       return; }
      if(sp&&!sp.value){ bao.innerHTML='<span class="loi">Khoản này không gắn lần — chọn app (IELTS / Tập đọc) trước khi cộng.</span>'; return; }   /* ==VA-VAGOISOI-06-11== N2 */
      bao.textContent='Đang xử lý…';
      var r=await rpc('goi_xu_ly',{p_ids:ids,p_thao_tac:lanMo?'xu_ly_lan':'cong_rieng',p_dai_dien:ids[0],p_email:d.querySelector('.em').value,p_goi:d.querySelector('.goi').value,p_san_pham:sp?sp.value:null});

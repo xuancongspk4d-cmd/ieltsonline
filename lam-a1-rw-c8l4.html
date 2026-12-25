@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C8L4 · Soft Skills &amp; Chapter Test Review 🃏🎯 · làm bài</title>
+<title>A1 RW Ch8 L4 · Soft Skills &amp; Chapter Test Review 🃏🎯 · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,114 +217,43 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC8L4">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C8L4 · Soft Skills &amp; Chapter Test Review 🃏🎯</h1>
+<h1>A1 RW Ch8 L4 · Soft Skills &amp; Chapter Test Review 🃏🎯</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="9" data-p="1">
-<div class="phead"><span class="pso">Phần 1/7</span> · 📖 Test · Part 1A · câu 1–4</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 💪 Soft skill · flashcards</summary><div class="kick k-coral"><span class="dot"></span>💪 Soft skill · using flashcards to learn new vocabulary</div>
-  <h2>Studying vocabulary with flashcards 🃏</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="big">🃏 The front</div>
-      <div class="sub">One word or phrase.<br>Write it <b>in color</b>: blue for nouns, <span>red for verbs</span>, green for adjectives.</div>
-      <div class="sub">chase</div>
-    </div>
-    <div class="card">
-      <div class="big">🔄 The back</div>
-      <div class="sub"><b>Meaning:</b> follow someone or something fast, trying to catch them<br><b>Part of speech:</b> verb<br><b>Example:</b> The cat <u>chased</u> the mouse around the kitchen.<br><b>Picture:</b> draw it yourself 🐈→🐁</div>
-    </div>
-    <div class="card">
-      <div class="big">📖 How to study</div>
-      <div class="sub">1 · Read the word <b>out loud</b>.<br>2 · Try to remember its meaning.<br>3 · Turn the card over to check.<br><span>Or read the definition first and say the word.</span></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="sub">⏰ <b>When to study?</b> Make the card as soon as you know the word is important. Then study again and again — let a few days pass each time: <b>Day 2</b> → <b>Day 4</b> → <b>Day 7</b> → <b>Day 12</b>. Don’t stop when you think you know the words.</div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ✔ Soft skill · check all correct</summary><div class="kick k-green"><span class="dot"></span>✔ Check (✓) all correct answers</div>
-  <h2>Flashcards — what’s true? 🃏</h2>
-  <div class="vi">Bấm để tích ☑ mọi đáp án đúng. Bấm 🔑 bên dưới để đối chiếu.</div>
-  <div class="grid twocol">
-    <div>
-      <div class="sub">1 · What should you write on a flashcard?</div>
-      <div class="grid">
-        <div class="crow chk">your name</div>
-        <div class="crow chk">a word you want to learn</div>
-        <div class="crow chk">a definition for the word</div>
-        <div class="crow chk">the name of your dictionary</div>
-        <div class="crow chk">the part of speech of the word</div>
-        <div class="crow chk">an example sentence with the word</div>
-      </div>
-    </div>
-    <div>
-      <div class="sub">2 · What are good ways to study your flashcard words?</div>
-      <div class="grid">
-        <div class="crow chk">using color on the cards</div>
-        <div class="crow chk">drawing pictures on the cards</div>
-        <div class="crow chk">saying the words out loud</div>
-        <div class="crow chk">trying to remember before turning the card over</div>
-        <div class="crow chk">practicing with a classmate</div>
-        <div class="crow chk">reviewing the cards again and again</div>
-        <div class="crow chk">sleeping with the cards under your pillow</div>
-      </div>
-    </div>
-  </div>
-  <div><details><summary>Reveal</summary><div><b>1:</b> a word you want to learn · a definition for the word · the part of speech of the word · an example sentence with the word. <span>(not your name · not the name of your dictionary)</span><br><b>2:</b> everything <b>except</b> <i>sleeping with the cards under your pillow</i> 😴</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🃏 Make a flashcard</summary><div class="kick k-lav"><span class="dot"></span>🃏 Your turn · make one flashcard</div>
-  <h2>Choose a word and make a card</h2>
-  <div class="vi">Chọn một từ trong danh sách rồi điền hai mặt thẻ. Gõ từ em chọn vào chat.</div>
-  <div class="card">
-    <div class="sub">afraid · avoid · bite · chase · fear · hacker · jungle · live on · memory · patient · represent · run away · snake · solve · strange · stressed · suddenly · trainer</div>
-  </div>
-  <div class="grid twocol">
-    <div class="card">
-      <div class="big">Front</div>
-      <div class="sub">🎨 blue = noun · red = verb · green = adjective</div>
-    </div>
-    <div class="card">
-      <div class="big">Back</div>
-    </div>
-  </div></details>
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">A Famous Psychologist · Carl Jung</div>
-      <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Carl Jung was a psychologist.</span> <span class="rs">He was born in Switzerland in 1875 and liked to read about philosophy as a child.</span> <span class="rs">But at university, he became interested in psychology and medicine.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">After university, Jung started working at the Psychiatric University Hospital Zurich.</span> <span class="rs">He closely studied his patients’ feelings.</span> <span class="rs">Later, he became famous for this work, and in 1906, he began working with the well-known psychologist, Sigmund Freud.</span> <span class="rs">They shared ideas for years.</span> <span class="rs">But in 1912, that started to change because Jung began to think differently about the unconscious mind.</span> <span class="rs">To Freud, past experiences stay with us in our unconscious mind.</span> <span class="rs">But for Jung, our unconscious was not about the individual person — all people share the same collective unconscious.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">The idea of the collective unconscious is still popular today, in psychology, literature, and philosophy.</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 1–4</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Questions 1–4 · choose the best answer</div>
-          <div class="qvi-vi">👉 Đọc bài bên trái rồi chọn. Bấm số ở dưới để nhảy tới câu.</div>
-            <div class="qitem" data-qn="1" id="rq1"><div class="qt"><span class="qno">1</span>What is the main idea of the text?</div>
-              <div class="qopt" data-q="n27" data-ok="">A · Carl Jung was an important psychologist.</div><div class="qopt" data-q="n27">B · Carl Jung and Sigmund Freud did not agree about consciousness.</div><div class="qopt" data-q="n27">C · Carl Jung spent a lot of time studying his patients’ feelings.</div>
-            </div>
-            <div class="qitem" data-qn="2" id="rq2"><div class="qt"><span class="qno">2</span>What happened in 1906?</div>
-              <div class="qopt" data-q="n28">A · Jung started working at a hospital in Zurich.</div><div class="qopt" data-q="n28" data-ok="">B · Jung started to work with Sigmund Freud.</div><div class="qopt" data-q="n28">C · Jung became famous for his work on his patients’ feelings.</div>
-            </div>
-            <div class="qitem" data-qn="3" id="rq3"><div class="qt"><span class="qno">3</span>Which happened first?</div>
-              <div class="qopt" data-q="n29">A · Jung met Freud.</div><div class="qopt" data-q="n29">B · Jung had a new idea about the mind.</div><div class="qopt" data-q="n29" data-ok="">C · Jung became famous.</div>
-            </div>
-            <div class="qitem" data-qn="4" id="rq4"><div class="qt"><span class="qno">4</span>Jung and Freud did not agree about _____.</div>
-              <div class="qopt" data-q="n30" data-ok="">A · the unconscious mind</div><div class="qopt" data-q="n30">B · the feelings of their patients</div><div class="qopt" data-q="n30">C · people’s memory of past experiences</div>
-            </div>
-        </div>
-      </div>
-    </div>
-  </div></div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Skill check · help two students · câu 1–2</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 💪 Soft skill · Test cards</summary><div class="kick k-coral"><span class="dot"></span>💪 Soft skill · a card that tests you</div>
+  <h2>In Chapter 6, you made a note card. Today, make it a <span class="glow">TEST card</span> 🃏</h2>
+  <div class="vi">Thẻ ở Chương 6 cho em xem lại. Thẻ hôm nay tự ĐỐ được em, nhờ ba điều mới: ① chỗ của từ để trống ____ · ② clue = manh mối: đọc câu lên là đoán ra từ · ③ ngày ôn, lần sau cách xa hơn lần trước. Động từ thì ghi cả dạng quá khứ.</div>
+  <div class="sub"><b>Three new things:</b> &nbsp; ① a gap <b>____</b> &nbsp;&nbsp; ② a clue &nbsp;&nbsp; ③ study days</div>
+  <div class="grid"><div class="card"><div class="big">FRONT</div><div class="big">chase → chased</div></div> <div class="card"><div class="big">BACK</div><div class="sub">run after someone, to catch them<br>The dog ① <b>____</b> me ② <b>for ten minutes, but it didn’t catch me</b>.</div></div></div>
+  <div class="sub">🧠 <b>Hide the front. Read the back. Say the word.</b> Then check: ✓ or ✗.</div>
+  <div class="sub">📅 ③ &nbsp;<b>Day 1 → Day 2 → Day 4 → Day 7 → Day 12</b></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · help two students</div>
+  <h2>Read. What is the best idea? ⏱ 1 min</h2>
+  <div class="vi">Nghĩ xem thẻ dùng để TỰ KIỂM chứ không phải để đọc cho thuộc.</div>
+  <div class="grid twocol"><div class="card"><div class="qitem" data-qn="60"><div class="qt"><span class="qno">1</span>Ben makes a card for the word “strange”. Which sentence helps him remember the meaning?</div><div class="qopt" data-q="SK60">A · “Strange” is an adjective, not a noun.</div><div class="qopt" data-q="SK60">B · It was a strange day for my family.</div><div class="qopt" data-q="SK60" data-ok="">C · I saw a strange cat: it had blue hair.</div></div></div><div class="card"><div class="qitem" data-qn="61"><div class="qt"><span class="qno">2</span>Mai reads both sides of her cards ten times every night. On Friday, she can’t remember the words. What should she change?</div><div class="qopt" data-q="SK61">A · She should read the cards twenty times.</div><div class="qopt" data-q="SK61" data-ok="">B · She should hide one side and test herself.</div><div class="qopt" data-q="SK61">C · She should write in smaller letters.</div></div></div></div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="10" data-p="2">
-<div class="phead"><span class="pso">Phần 2/7</span> · 📖 Test · Part 1B · câu 5–8</div>
-
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Test · Part 1B · câu 3–7</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🔧 Fix, then make card 1</summary><div class="kick k-coral"><span class="dot"></span>🔧 Fix, then make card 1 · not graded</div>
+  <h2>What is wrong with Linh’s two cards? 🔎 ⏱ 1 min</h2>
+  <div class="vi">① Tự tìm chỗ chưa ổn của từng thẻ rồi mở ra so. ② Tự hỏi Why? rồi viết nốt câu của thẻ A. ③ Làm thẻ đầu tiên của em, xong mới mở mẫu. Giữ thẻ này: sau phần đề em sẽ tự đố lại.</div>
+  <div class="grid twocol"><div class="card"><div class="big">🃏 Card A</div><div class="sub"><b>FRONT:</b> stressed<br><b>BACK:</b> I was ____.</div></div><div class="card"><div class="big">🃏 Card B</div><div class="sub"><b>FRONT:</b> ran away (= left quickly)<br><b>BACK:</b> My cat ____ last week.</div></div></div>
+  <div><details class="tuMo"><summary>👀 The problems: open after you try</summary><div><b>Card A</b> has no meaning, and the sentence has no clue. <b>Card B</b> has the meaning on the front, so she can’t test herself. (Front: run away → ran away)</div></details></div>
+  <div class="sub">➕ <b>Make Card A better.</b> Add a clue: why? &nbsp; Last week, I was ____ because <input class="win" placeholder="…"></div>
+  <div><details class="tuMo"><summary>👀 A better Card A: open after you try</summary><div><b>meaning:</b> worried and tired because you have too much to do &nbsp;·&nbsp; Last week, I was ____ because I had three tests.</div></details></div>
+  <div class="card"><div class="big">✍ Your card 1 ⏱ 2 min &nbsp; <span>Choose ONE word:</span> afraid · busy · bored</div>
+  <div class="grid"><input class="win" placeholder="word"> <input class="win" placeholder="meaning"> </div>
+  <div class="sub">☐ past &nbsp;☐ ____ &nbsp;☐ a clue</div>  <div><details class="tuMo"><summary>👀 Sample cards: open after you try</summary><div><b>afraid:</b> I was ____ because I saw a big snake near my foot.<br><b>busy:</b> Last Saturday, I was ____ because I cleaned my room, cooked lunch and helped my dad.<br><b>bored:</b> On Sunday, I was ____ because it rained all day and I had nothing to do.</div></details></div>
+</div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">A Jungle Dream</div>
@@ -333,23 +263,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 5–8</div>
+      <div class="rhead">Questions 3–7</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 5–8 · choose the best answer</div>
-          <div class="qvi-vi">👉 Đọc bài bên trái rồi chọn. Bấm số ở dưới để nhảy tới câu.</div>
-            <div class="qitem" data-qn="5" id="rq5"><div class="qt"><span class="qno">5</span>What is the main idea of the text?</div>
-              <div class="qopt" data-q="n31">A · The writer saw many strange animals in her dream.</div><div class="qopt" data-q="n31" data-ok="">B · The writer had a dream that told her about her life.</div><div class="qopt" data-q="n31">C · The writer had a dream that many others also have.</div>
-            </div>
-            <div class="qitem" data-qn="6" id="rq6"><div class="qt"><span class="qno">6</span>The writer saw _____ in her bedroom.</div>
-              <div class="qopt" data-q="n32">A · a lion</div><div class="qopt" data-q="n32">B · her desk</div><div class="qopt" data-q="n32" data-ok="">C · a jungle</div>
-            </div>
-            <div class="qitem" data-qn="7" id="rq7"><div class="qt"><span class="qno">7</span>The story ends with _____.</div>
-              <div class="qopt" data-q="n33" data-ok="">A · the writer learning about herself</div><div class="qopt" data-q="n33">B · the writer’s cat telling her about her life</div><div class="qopt" data-q="n33">C · the writer hearing a loud sound</div>
-            </div>
-            <div class="qitem" data-qn="8" id="rq8"><div class="qt"><span class="qno">8</span>The _____ of the story is the writer’s dream world.</div>
-              <div class="qopt" data-q="n34">A · conflict</div><div class="qopt" data-q="n34" data-ok="">B · setting</div><div class="qopt" data-q="n34">C · characters</div>
-            </div>
+          <div class="qhead">Questions 3–6 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="68"><div class="qt"><span class="qno">3</span>Which happened first?</div><div class="qopt" data-q="tb68">A · The writer opened the door.</div><div class="qopt" data-q="tb68" data-ok="">B · The writer heard a lion.</div><div class="qopt" data-q="tb68">C · The writer woke up.</div></div>
+          <div class="qitem" data-qn="69"><div class="qt"><span class="qno">4</span>Paragraph 1: “He started talking.”   <span>He = ?</span></div><div class="qopt" data-q="tb69" data-ok="">A · Benny, the cat</div><div class="qopt" data-q="tb69">B · the lion</div><div class="qopt" data-q="tb69">C · the writer</div></div>
+          <div class="qitem" data-qn="8"><div class="qt"><span class="qno">5</span>The _____ of the story is the writer’s dream world.</div><div class="qopt" data-q="n34">A · conflict</div><div class="qopt" data-q="n34" data-ok="">B · setting</div><div class="qopt" data-q="n34">C · characters</div></div>
+          <div class="qitem" data-qn="70"><div class="qt"><span class="qno">6</span>What does the writer think she should do now?</div><div class="qopt" data-q="tb70">A · find a new home</div><div class="qopt" data-q="tb70">B · work more</div><div class="qopt" data-q="tb70" data-ok="">C · rest more</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 7 · Main idea</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="5"><div class="qt"><span class="qno">7</span>What is the main idea of the text?</div><div class="qopt" data-q="n31">A · The writer saw many strange animals in her dream.</div><div class="qopt" data-q="n31" data-ok="">B · The writer had a dream that told her about her life.</div><div class="qopt" data-q="n31">C · The writer had a dream that many others also have.</div></div>
         </div>
       </div>
     </div>
@@ -357,105 +286,76 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="3">
-<div class="phead"><span class="pso">Phần 3/7</span> · Ⓖ Test · Part 2 · simple past · câu 9–12</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · Ⓖ Test · Part 2 · past or present? · câu 8–12</div>
 
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>Ⓖ Test · Part 2 · grammar</div>
-    <h2>The simple past 🧩</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>🎯 Test · Part 2 · grammar</div>
+    <h2>Past or present? 🧩</h2>
+    <div class="sub">Choose the best answer.</div>
     <div class="grid">
-      <div class="qitem" data-qn="9"><div class="qt"><span class="qno">9</span>We _____ asleep really late last night.</div>
-        <div class="qopt" data-q="p35">A · fill</div><div class="qopt" data-q="p35">B · fall</div><div class="qopt" data-q="p35" data-ok="">C · fell</div>
-      </div>
-      <div class="qitem" data-qn="10"><div class="qt"><span class="qno">10</span>I usually _____ remember my dreams.</div>
-        <div class="qopt" data-q="p36" data-ok="">A · don’t</div><div class="qopt" data-q="p36">B · not</div><div class="qopt" data-q="p36">C · didn’t</div>
-      </div>
-      <div class="qitem" data-qn="11"><div class="qt"><span class="qno">11</span>It _____ very cold yesterday.</div>
-        <div class="qopt" data-q="p37">A · is</div><div class="qopt" data-q="p37" data-ok="">B · was</div><div class="qopt" data-q="p37">C · were</div>
-      </div>
-      <div class="qitem" data-qn="12"><div class="qt"><span class="qno">12</span>Megan and Ashley _____ to the store to get some food.</div>
-        <div class="qopt" data-q="p38">A · go</div><div class="qopt" data-q="p38">B · gone</div><div class="qopt" data-q="p38" data-ok="">C · went</div>
-      </div>
-    </div></div>
+      <div class="qitem" data-qn="9"><div class="qt"><span class="qno">8</span>We _____ asleep really late last night.</div><div class="qopt" data-q="p35">A · fill</div><div class="qopt" data-q="p35">B · fall</div><div class="qopt" data-q="p35" data-ok="">C · fell</div></div>
+      <div class="qitem" data-qn="64"><div class="qt"><span class="qno">9</span>I usually _____ remember my dreams.</div><div class="qopt" data-q="TX64" data-ok="">A · don’t</div><div class="qopt" data-q="TX64">B · doesn’t</div><div class="qopt" data-q="TX64">C · not</div></div>
+      <div class="qitem" data-qn="71"><div class="qt"><span class="qno">10</span>It _____ very cold yesterday.</div><div class="qopt" data-q="TX71">A · is</div><div class="qopt" data-q="TX71">B · were</div><div class="qopt" data-q="TX71" data-ok="">C · was</div></div>
+      <div class="qitem" data-qn="14"><div class="qt"><span class="qno">11</span>I _____ my friends at a Japanese restaurant last night.</div><div class="qopt" data-q="p40">A · mat</div><div class="qopt" data-q="p40" data-ok="">B · met</div><div class="qopt" data-q="p40">C · meet</div></div>
+      <div class="qitem" data-qn="16"><div class="qt"><span class="qno">12</span>Last night, my mother _____ an old photo of me and my dad.</div><div class="qopt" data-q="p42" data-ok="">A · found</div><div class="qopt" data-q="p42">B · find</div><div class="qopt" data-q="p42">C · fond</div></div>
+    </div>
+  <div class="sub">🔧 <b>After we check</b> ⏱ 4 min &nbsp; Choose TWO questions from the test: wrong, or you were not sure. <span>not graded</span></div>
+  <div class="grid"><input class="win" placeholder="question …"> <input class="win" placeholder="right answer"> <input class="win" placeholder="the words that help me"></div>
+  <div class="grid"><input class="win" placeholder="question …"> <input class="win" placeholder="right answer"> <input class="win" placeholder="the words that help me"></div>
+  <div><details class="tuMo"><summary>👀 Example</summary><div><b>4</b> · Benny, the cat · “my cat, Benny, came out of the jungle. He started talking.”: I look back for one name.<br><b>8</b> · fell · “last night”: it is in the past, so fall → fell.</div></details></div>
+  <div class="sub">🔇 Read your two answers aloud, mic off.</div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="4">
-<div class="phead"><span class="pso">Phần 4/7</span> · Ⓖ Test · Part 2 · four more · câu 13–16</div>
-
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>Ⓖ Test · Part 2 · grammar</div>
-    <h2>Four more sentences 🧩</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
-    <div class="grid">
-      <div class="qitem" data-qn="13"><div class="qt"><span class="qno">13</span>Aaron _____ new sneakers last weekend.</div>
-        <div class="qopt" data-q="p39" data-ok="">A · bought</div><div class="qopt" data-q="p39">B · buys</div><div class="qopt" data-q="p39">C · buy</div>
-      </div>
-      <div class="qitem" data-qn="14"><div class="qt"><span class="qno">14</span>I _____ my friends at a Japanese restaurant last night.</div>
-        <div class="qopt" data-q="p40">A · mat</div><div class="qopt" data-q="p40" data-ok="">B · met</div><div class="qopt" data-q="p40">C · meet</div>
-      </div>
-      <div class="qitem" data-qn="15"><div class="qt"><span class="qno">15</span>I _____ the rules of the game when I was young. But I can’t remember them now.</div>
-        <div class="qopt" data-q="p41">A · know</div><div class="qopt" data-q="p41">B · known</div><div class="qopt" data-q="p41" data-ok="">C · knew</div>
-      </div>
-      <div class="qitem" data-qn="16"><div class="qt"><span class="qno">16</span>Last night, my mother _____ an old photo of me and my dad.</div>
-        <div class="qopt" data-q="p42" data-ok="">A · found</div><div class="qopt" data-q="p42">B · find</div><div class="qopt" data-q="p42">C · fond</div>
-      </div>
-    </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="13" data-p="5">
-<div class="phead"><span class="pso">Phần 5/7</span> · ✍ Test · Part 3 · vocabulary · câu 17–20</div>
-
-<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Test · Part 3 · vocabulary</div>
-    <h2>Choose the best word 💭</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
-    <div class="grid">
-      <div class="qitem" data-qn="17"><span class="qno">17</span>The story is very <span class="qopt inline" data-q="q43" data-ok="">strange</span><span class="qopt inline" data-q="q43">necessary</span><span class="qopt inline" data-q="q43">stressed</span>. It’s not normal.</div>
-      <div class="qitem" data-qn="18"><span class="qno">18</span>I took a taxi to the airport. The <span class="qopt inline" data-q="q44">drive</span><span class="qopt inline" data-q="q44" data-ok="">driver</span><span class="qopt inline" data-q="q44">driving</span> was very nice.</div>
-      <div class="qitem" data-qn="19"><span class="qno">19</span>Doctors and nurses help many <span class="qopt inline" data-q="q45" data-ok="">patients</span><span class="qopt inline" data-q="q45">beginners</span><span class="qopt inline" data-q="q45">climbers</span> every day.</div>
-      <div class="qitem" data-qn="20"><span class="qno">20</span>In my dream, a dog <span class="qopt inline" data-q="q46">bit</span><span class="qopt inline" data-q="q46" data-ok="">chased</span><span class="qopt inline" data-q="q46">ran away</span> me to my house.</div>
-    </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="14" data-p="6">
-<div class="phead"><span class="pso">Phần 6/7</span> · ✍ Test · Part 3 · four more · câu 21–24</div>
-
-<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Test · Part 3 · vocabulary</div>
-    <h2>Four more words 💭</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
-    <div class="grid">
-      <div class="qitem" data-qn="21"><span class="qno">21</span>Café at Night is a famous <span class="qopt inline" data-q="q47">paint</span><span class="qopt inline" data-q="q47">painter</span><span class="qopt inline" data-q="q47" data-ok="">painting</span> by Vincent Van Gogh.</div>
-      <div class="qitem" data-qn="22"><span class="qno">22</span>Some memories <span class="qopt inline" data-q="q48">live on</span><span class="qopt inline" data-q="q48" data-ok="">stay with</span><span class="qopt inline" data-q="q48">represent</span> you for your whole life — you never forget them!</div>
-      <div class="qitem" data-qn="23"><span class="qno">23</span>I try to <span class="qopt inline" data-q="q49" data-ok="">avoid</span><span class="qopt inline" data-q="q49">stay with</span><span class="qopt inline" data-q="q49">run away from</span> eating sweet foods. They aren’t good for your teeth!</div>
-      <div class="qitem" data-qn="24"><span class="qno">24</span>I can’t talk right now. I have a <span class="qopt inline" data-q="q50">meet</span><span class="qopt inline" data-q="q50">meter</span><span class="qopt inline" data-q="q50" data-ok="">meeting</span> with my teacher.</div>
-    </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="19" data-p="7" id="extra">
-<div class="phead"><span class="pso">Phần 7/7 · EXTRA</span> · ⭐ Extra · new words · câu 25–32</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
+<section class="phan" data-si="16" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ⭐ Extra · new words · câu 13–16</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🃏 Your flashcards</summary><div class="kick k-lav"><span class="dot"></span>🃏 Your flashcards · not graded</div>
+  <h2>Can you still remember card 1? 🧠</h2>
+  <div class="vi">Nghĩa viết tiếng Anh hay tiếng Việt đều được. Từ nào làm em sai ở phần đề thì nên lấy làm thẻ. Lúc tự đố: che cột từ, đọc to cả câu và nói luôn chữ còn thiếu, rồi mới bỏ tay ra xem; từ nào quên thì đọc lại thẻ ấy. Ở nhà bỏ bước ④.</div>
+  <div class="sub">① <b>Cover the word.</b> Read your sentence aloud. Say the word. &nbsp; ✓ / ✗ <input class="win" placeholder="…"></div>
+  <div class="sub">② <b>Make TWO more cards</b> ⏱ 5 min &nbsp; <span>hole · avoid → avoided · fear · medicine · sound · slowly · pillow · sneakers · or a word from the test</span></div>
+  <div class="grid"><div class="big">2</div> <input class="win" placeholder="word"> <input class="win" placeholder="meaning"> </div>
+  <div class="grid"><div class="big">3</div> <input class="win" placeholder="word"> <input class="win" placeholder="meaning"> </div>
+  <div class="sub goiY">💡 a thing: jungle · I saw monkeys and tall trees in the ____.   —   a verb: bite → bit · The dog ____ my hand, so I cried.   —   how: quietly · I closed the door ____ because the baby was asleep.</div>
+  <div class="sub">✏️ We check three cards. <b>Then fix one thing in yours.</b> &nbsp; ☐ past &nbsp;☐ ____ &nbsp;☐ a clue</div>
+  <div class="sub">③ <b>Test all three, aloud, mic off.</b> &nbsp; I know <input class="win" placeholder="…"> / 3</div>
+  <div class="sub">④ 🎮 <b>In class:</b> type one sentence in the chat, with <b>____</b>. Guess your friends’ words!</div>
+  <div class="sub">📅 <b>Today is Day 1.</b> &nbsp; <span>Day 2 = <input class="win" placeholder="…"></span> &nbsp; <span>Day 4 = <input class="win" placeholder="…"></span> &nbsp; <span>Day 7 = <input class="win" placeholder="…"></span></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng (chép tay)</div></div>
-  <div class="sub">👋 Next: <span class="glow">Final Review · Listening &amp; Speaking — ôn cuối kỳ Chương 5–8</span></div></details>
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · 8 new words · 8 questions</div>
+  <div class="sub">🃏 <b>Ngày mai là Day 2:</b> che từ, tự đố lại ba thẻ (2 phút) rồi mới làm Extra.</div><div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra: 10 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (1)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div></details><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="sub">👋 Next: <span class="glow">Final Review · Listening &amp; Speaking · Chapters 5–8</span></div></details>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · new words · two words are extra</div>
+  <div class="sub">🃏 <b>First, test yourself with your three cards again.</b> How many do you know?</div>
   <h2>Complete the sentences 🔤</h2>
-  <div class="vi">Bấm chip rồi bấm chỗ trống — mỗi từ dùng một lần. 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ. Có 2 từ thừa.</div>
   <div>
-    <span class="tuchip">pillow</span> <span class="tuchip">color</span> <span class="tuchip">medicine</span> <span class="tuchip">picture</span> <span class="tuchip">slowly</span> <span class="tuchip">example</span> <span class="tuchip">sneakers</span> <span class="tuchip">sound</span>
+    <span class="tuchip">color</span><span class="tuchip">medicine</span><span class="tuchip">picture</span><span class="tuchip">slowly</span><span class="tuchip">example</span><span class="tuchip">sound</span>
   </div>
   <div class="grid">
-    <div class="crow" data-qn="25"><span class="qno">25</span> My aunt is a doctor. She studied <select class="blank" data-w="medicine"><option value="">— chọn —</option><option>pillow</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sneakers</option><option>sound</option></select> at university.</div>
-    <div class="crow" data-qn="26"><span class="qno">26</span> I heard a loud <select class="blank" data-w="sound"><option value="">— chọn —</option><option>pillow</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sneakers</option><option>sound</option></select> in the kitchen last night.</div>
-    <div class="crow" data-qn="27"><span class="qno">27</span> My grandfather walks very <select class="blank" data-w="slowly"><option value="">— chọn —</option><option>pillow</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sneakers</option><option>sound</option></select> because his legs hurt.</div>
-    <div class="crow" data-qn="28"><span class="qno">28</span> Every night, I put my head on my <select class="blank" data-w="pillow"><option value="">— chọn —</option><option>pillow</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sneakers</option><option>sound</option></select> and sleep.</div>
-    <div class="crow" data-qn="29"><span class="qno">29</span> I always wear my <select class="blank" data-w="sneakers"><option value="">— chọn —</option><option>pillow</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sneakers</option><option>sound</option></select> when I go running.</div>
-    <div class="crow" data-qn="30"><span class="qno">30</span> What <select class="blank" data-w="color"><option value="">— chọn —</option><option>pillow</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sneakers</option><option>sound</option></select> is your bag? — It’s blue.</div>
-    <div class="crow" data-qn="31"><span class="qno">31</span> Can you give me an <select class="blank" data-w="example"><option value="">— chọn —</option><option>pillow</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sneakers</option><option>sound</option></select> sentence with the word “happy”? — Sure: “I am happy today.”</div>
-    <div class="crow" data-qn="32"><span class="qno">32</span> She drew a <select class="blank" data-w="picture"><option value="">— chọn —</option><option>pillow</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sneakers</option><option>sound</option></select> of her cat on the flashcard.</div>
+    <div class="crow" data-qn="25"><span class="qno">13</span> My aunt is a doctor. She studied <select class="blank" data-w="medicine"><option value="">— chọn —</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sound</option></select> at university.</div>
+    <div class="crow" data-qn="26"><span class="qno">14</span> I heard a loud <select class="blank" data-w="sound"><option value="">— chọn —</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sound</option></select> in the kitchen last night.</div>
+    <div class="crow" data-qn="27"><span class="qno">15</span> My grandfather walks very <select class="blank" data-w="slowly"><option value="">— chọn —</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sound</option></select> because his legs hurt.</div>
+    <div class="crow" data-qn="32"><span class="qno">16</span> She drew a <select class="blank" data-w="picture"><option value="">— chọn —</option><option>color</option><option>medicine</option><option>picture</option><option>slowly</option><option>example</option><option>sound</option></select> of her cat on the flashcard.</div>
   </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="17" data-p="5">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ✍ Test · Part 2 + 3 · câu 17–22</div>
+
+<div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · Test · Part 2 + 3</div>
+    <h2>Choose the best answer 🧩</h2>
+    <div class="grid twocol">
+      <div class="qitem" data-qn="13"><div class="qt"><span class="qno">17</span>Aaron _____ new sneakers last weekend.</div><div class="qopt" data-q="p39" data-ok="">A · bought</div><div class="qopt" data-q="p39">B · buys</div><div class="qopt" data-q="p39">C · buy</div></div>
+      <div class="qitem" data-qn="15"><div class="qt"><span class="qno">18</span>I _____ the rules of the game when I was young. But I can’t remember them now.</div><div class="qopt" data-q="p41">A · know</div><div class="qopt" data-q="p41">B · known</div><div class="qopt" data-q="p41" data-ok="">C · knew</div></div>
+    </div>
+    <div class="grid">
+    <div class="crow" data-qn="17"><span class="qno">19</span> The story is very <span class="qopt inline" data-q="q43" data-ok="">strange</span><span class="qopt inline" data-q="q43">necessary</span><span class="qopt inline" data-q="q43">stressed</span>. It’s not normal.</div>
+    <div class="crow" data-qn="65"><span class="qno">20</span> I took a taxi to the airport. The <span class="qopt inline" data-q="VC65">drive</span><span class="qopt inline" data-q="VC65">driving</span><span class="qopt inline" data-q="VC65" data-ok="">driver</span> was very nice. He told me funny stories.</div>
+    <div class="crow" data-qn="66"><span class="qno">21</span> I try to <span class="qopt inline" data-q="VC66">represent</span><span class="qopt inline" data-q="VC66" data-ok="">avoid</span><span class="qopt inline" data-q="VC66">stay with</span> eating sweet foods. They aren’t good for your teeth!</div>
+    <div class="crow" data-qn="24"><span class="qno">22</span> I can’t talk right now. I have a <span class="qopt inline" data-q="q50">meet</span><span class="qopt inline" data-q="q50">meter</span><span class="qopt inline" data-q="q50" data-ok="">meeting</span> with my teacher.</div>
+    </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
@@ -473,7 +373,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC8L4', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"p35": {"buoc": ["<b>last night</b> là quá khứ, nên <b>fall asleep</b> (ngủ thiếp đi) đổi thành <b>fell asleep</b>."], "vi_sao_sai": "<b>fall</b> là hiện tại, không đi với <b>last night</b>."}, "TX64": {"buoc": ["<b>usually</b> nói chuyện thường xảy ra nên dùng hiện tại, và <b>I</b> đi với <b>don’t</b>."], "vi_sao_sai": "<b>doesn’t</b> đi với <b>he, she, it</b>, không đi với <b>I</b>."}, "TX71": {"buoc": ["<b>yesterday</b> là quá khứ, và <b>It</b> đi với <b>was</b>."], "vi_sao_sai": "<b>is</b> là hiện tại, không đi với <b>yesterday</b>."}, "p40": {"buoc": ["<b>last night</b> là quá khứ, nên <b>meet</b> đổi thành <b>met</b>."], "vi_sao_sai": "<b>meet</b> là hiện tại, không đi với <b>last night</b>."}, "p42": {"buoc": ["<b>Last night</b> là quá khứ, nên <b>find</b> (tìm thấy) đổi thành <b>found</b>."], "vi_sao_sai": "<b>find</b> là hiện tại, không đi với <b>Last night</b>."}, "p39": {"buoc": ["<b>last weekend</b> là quá khứ, nên <b>buy</b> đổi thành <b>bought</b>."], "vi_sao_sai": "<b>buy</b> là hiện tại, không đi với <b>last weekend</b>."}, "p41": {"buoc": ["<b>when I was young</b> là quá khứ, nên <b>know</b> đổi thành <b>knew</b>."], "vi_sao_sai": "<b>know</b> là bây giờ vẫn biết, trái với câu sau: <b>I can’t remember them now</b>."}, "tb68": {"buoc": ["Người viết nghe tiếng sư tử trước, rồi mới chạy tới mở cửa."], "vi_sao_sai": "Chữ <b>So</b> cho biết: vì nghe tiếng động nên sau đó mới chạy tới mở cửa."}, "tb69": {"buoc": ["Câu trước nhắc <b>my cat, Benny</b>, nên con vật bắt đầu nói chuyện là Benny."], "vi_sao_sai": "Người viết chỉ nghe tiếng sư tử, không có con sư tử nào bước ra."}, "n34": {"buoc": ["<b>setting</b> là nơi xảy ra chuyện, và chuyện này xảy ra trong giấc mơ của người viết."], "vi_sao_sai": "<b>characters</b> là nhân vật, ở đây là người viết và con mèo Benny."}, "tb70": {"buoc": ["Câu cuối viết <b>I should relax more</b>, cùng nghĩa với <b>rest more</b> (nghỉ nhiều hơn)."], "vi_sao_sai": "Cuộc sống của cô ấy đang quá bận, làm thêm việc thì càng mệt."}, "n31": {"buoc": ["Người viết kể giấc mơ rồi hiểu ra nó nói về cuộc sống quá bận của mình."], "vi_sao_sai": "Trong mơ chỉ có một con mèo biết nói, và giấc mơ mới là nửa đầu của bài."}, "SK60": {"buoc": ["Con mèo lông màu xanh là manh mối (<b>clue</b>): đọc câu lên em thấy ngay <b>strange</b> là kỳ lạ."], "vi_sao_sai": "<b>It was a strange day</b> đúng ngữ pháp, nhưng không cho biết ngày ấy lạ ở chỗ nào."}, "SK61": {"buoc": ["Che một mặt rồi tự nói từ ấy ra là tự kiểm tra; nhìn cả hai mặt thì đáp án đã nằm sẵn đó."], "vi_sao_sai": "Đọc hai mươi lần vẫn là đọc, chưa lần nào tự kiểm tra mình."}, "q43": {"buoc": ["<b>not normal</b> (không bình thường) chính là <b>strange</b> (kỳ lạ)."], "vi_sao_sai": "<b>necessary</b> là cần thiết, không có nghĩa là khác thường."}, "VC65": {"buoc": ["Người kể chuyện vui là bác tài: <b>driver</b>, đuôi <b>-er</b> chỉ người."], "vi_sao_sai": "<b>driving</b> là việc lái xe, không kể chuyện được."}, "VC66": {"buoc": ["Đồ ngọt hại răng nên phải <b>avoid eating</b> (tránh ăn)."], "vi_sao_sai": "<b>stay with</b> là ở cùng, trái với ý muốn tránh xa đồ ngọt."}, "q50": {"buoc": ["Sau <b>have a</b> cần danh từ: <b>a meeting</b> (cuộc gặp) với thầy cô."], "vi_sao_sai": "<b>meet</b> là động từ (gặp), không đứng sau <b>have a</b>."}, "#16.13": {"buoc": ["Muốn làm bác sĩ (<b>doctor</b>) thì học <b>medicine</b> (y học)."], "vi_sao_sai": "<b>color</b> là màu sắc, không phải ngành học của bác sĩ."}, "#16.14": {"buoc": ["Thứ em nghe thấy và to (<b>loud</b>) là <b>sound</b> (âm thanh)."], "vi_sao_sai": "<b>picture</b> là bức tranh để nhìn, không nghe được."}, "#16.15": {"buoc": ["Chân đau nên ông đi <b>slowly</b> (chậm)."], "vi_sao_sai": "Sau <b>walks very</b> cần từ tả cách đi, mà <b>sound</b> là âm thanh."}, "#16.16": {"buoc": ["<b>drew</b> (đã vẽ) thì ra <b>picture</b> (bức tranh) con mèo."], "vi_sao_sai": "<b>example</b> là câu ví dụ, để viết chứ không để vẽ."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -626,9 +526,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -637,6 +537,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -659,17 +560,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

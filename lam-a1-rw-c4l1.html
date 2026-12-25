@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C4L1 · Sweet or Spicy? 🌶🍬 · làm bài</title>
+<title>A1 RW Ch4 L1 · Sweet or Spicy? 🌶🍬 · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,37 +217,42 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC4L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C4L1 · Sweet or Spicy? 🌶🍬</h1>
+<h1>A1 RW Ch4 L1 · Sweet or Spicy? 🌶🍬</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="10" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · 📖 Read · Paragraphs 1–2 · câu 1–4</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Three big questions</summary><div class="kick k-lav"><span class="dot"></span>This chapter — how we taste food</div>
-  <h2>Three big questions</h2>
-  <div class="grid">
-    <div class="bigq">👅 Why do some people taste <b>sweet</b> and <b>bitter</b> more strongly?</div>
-    <div class="bigq">🧬 How do our <b>genes</b> change the foods we like?</div>
-    <div class="bigq">🌶 Why do you love <b>spicy</b> food… but your friend doesn't?</div>
-  </div>
-  <div class="sub">You will <b>read</b> about supertasters and food… and <b>write</b> about your food preferences. ✍️</div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Recognizing examples</summary><div class="kick"><span class="dot"></span>Reading skill</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Skill check · find the example · câu 1</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Recognizing examples</summary><div class="kick"><span class="dot"></span>Reading skill</div>
   <h2>Recognizing examples 🔎</h2>
   <div class="sub">Writers use <b>examples</b> to explain ideas. Signal words tell you an example is coming: <b>for example</b> (before a full sentence) and <b>like</b> (before a noun).</div>
   <div class="vi">Từ tín hiệu "for example" và "like" báo hiệu một ví dụ sắp xuất hiện.</div>
   <div class="card">
     <div class="big">💬 "Bitter vegetables, ______ broccoli and spinach, are good for you." — <i>for example</i> or <i>like</i>? Think, then tell the class. </div>
-    <div class="rev">✅ <b>like</b> — use <b>like</b> before a noun or noun phrase (broccoli and spinach).</div>
+    <details class="tuMo"><summary>👀 Open after you try</summary><div>✅ <b>like</b> — use <b>like</b> before a noun or noun phrase (broccoli and spinach).</div></details>
   </div>
     <div>
     <div><div class="sub">Strawberries are <b>sweet</b>.</div></div>
     <div><div class="sub">Kale, spinach &amp; broccoli are <b>bitter</b>.</div></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think on your own</div>
+  </div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · find the example</div>
+  <h2>Read. Which example goes with the idea? ⏱ 1 minute</h2>
+  <div class="vi">Đọc cả đoạn, tìm ví dụ đi với đúng ý được hỏi.</div>
+  <div class="card"><div class="sub">Linh loves salty snacks, like chips and nuts. She eats them after school. But she does not like sweet drinks. For example, she never drinks soda.</div></div>
+  <div class="qitem" data-qn="60"><div class="qt"><span class="qno">1</span>Which is an example of a sweet drink in the text?</div><div class="qopt" data-q="sk60">A · chips</div><div class="qopt" data-q="sk60">B · nuts</div><div class="qopt" data-q="sk60" data-ok="">C · soda</div></div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read · Paragraphs 1–2 · câu 2–4</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think on your own</div>
   <h2>"Supertasters, Genes, and the Foods We Like"</h2>
-  <div class="vi">Xem tiêu đề và tranh, rồi đoán: bài đọc nói về điều gì?</div>
-  <div class="sub">🔮 Look at the title and the pictures. What will the text talk about? Think on your own:</div>
+  <div class="vi">Xem tiêu đề rồi đoán: bài đọc nói về điều gì?</div>
+  <div class="sub">🔮 Look at the title. What will the text talk about? Think on your own:</div>
   <div class="grid">
     <div class="card">a · the meaning of <b>supertasters</b> 👅</div>
     <div class="card">b · where to buy different foods 🛒</div>
@@ -257,23 +263,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="rws-left">
       <div class="rhead">Supertasters, Genes, and the Foods We Like</div>
       <div class="rtext">
-        <div class="rbanner"><div><div class="sub"> Tongue &amp; taste bud</div></div><div><div class="sub">Chocolate cake and ice cream are <b>sweet</b>.</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Christy is a supertaster.</span> <span class="rs">What is a supertaster?</span> <span class="rs">It is a person who has more taste buds than most people.</span> <span class="rs">For a supertaster, all five flavors — sweet, bitter, sour, salty, and umami — are stronger.</span> <span class="rs">So Christy notices the flavors of sweet foods, like chocolate cake and ice cream, more than other people do.</span> <span class="rs">These foods taste too sweet to her.</span> <span class="rs">Christy is a supertaster because of her genes.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes affect the way foods taste to all of us, not just supertasters.</span> <span class="rs">For example, some of us have a special gene that makes us notice bitter flavors.</span> <span class="rs">If you have this gene, bitter foods, like coffee or green tea, taste strong to you.</span> <span class="rs">People with this gene usually do not like bitter foods.</span> <span class="rs">Instead, they prefer sweet foods.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">We all prefer different foods.</span> <span class="rs">Some of us like to eat a lot of meat, like steak or chicken.</span> <span class="rs">Others do not like meat at all.</span> <span class="rs">Some of us love hot, spicy foods, like peppers.</span> <span class="rs">Others do not like spicy food.</span> <span class="rs">What foods do you like?</span></span></p>
+        <div class="rbanner"><div><div class="sub"> Tongue &amp; taste bud</div></div> <div><div class="sub">Chocolate cake and ice cream are <b>sweet</b>.</div></div></div>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Christy is a supertaster.</span> <span class="rs">What is a supertaster?</span> <span class="rs">It is a person who has more taste buds than most people.</span> <span class="rs">For a supertaster, all five <b class="rw" data-nghia="hương vị">flavors</b> — <b class="rw" data-nghia="ngọt">sweet</b>, <b class="rw" data-nghia="đắng">bitter</b>, sour, salty, and umami — are stronger.</span> <span class="rs">So Christy notices the flavors of sweet foods, like chocolate cake and ice cream, more than other people do.</span> <span class="rs">These foods <b class="rw" data-nghia="có vị">taste</b> too sweet to her.</span> <span class="rs">Christy is a supertaster because of her genes.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes affect the way foods taste to all of us, not just supertasters.</span> <span class="rs">For example, some of us have a special gene that makes us notice bitter flavors.</span> <span class="rs">If you have this gene, bitter foods, like coffee or green tea, taste <b class="rw" data-nghia="đậm">strong</b> to you.</span> <span class="rs">People with this gene usually do not like bitter foods.</span> <span class="rs">Instead, they <b class="rw" data-nghia="thích hơn">prefer</b> sweet foods.</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">We all prefer different foods.</span> <span class="rs">Some of us like to eat a lot of meat, like steak or chicken.</span> <span class="rs">Others do not like meat at all.</span> <span class="rs">Some of us love <b class="rw" data-nghia="cay">hot</b>, <b class="rw" data-nghia="nhiều gia vị">spicy</b> foods, like peppers.</span> <span class="rs">Others do not like spicy food.</span> <span class="rs">What foods do you like?</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Read · paragraphs 1–2</div>
+      <div class="rhead">Questions 2–4</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 1–4 · Complete the sentences</div>
+          <div class="qhead">Questions 2–4 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraphs 1–2, then write one word in each gap.</div>
+          <div class="qvi">Read paragraphs 1–2.</div>
           <div class="qvi-vi">👉 Đọc đoạn 1–2 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
-          <div class="qitem" data-qn="41"><div class="qline"><span class="qno">1</span>The five flavors are sweet, bitter, <input class="gap" data-a="sour" placeholder="ONE WORD">, salty and umami.</div></div>
-          <div class="qitem" data-qn="42"><div class="qline"><span class="qno">2</span>Christy’s <input class="gap" data-a="genes" placeholder="ONE WORD"> make her a supertaster.</div></div>
-          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">3</span>Genes affect the way food tastes to all of us, not only to <input class="gap" data-a="supertasters" placeholder="ONE WORD">.</div></div>
+          <div class="qitem" data-qn="41"><div class="qline"><span class="qno">2</span>The five flavors are sweet, bitter, <input class="gap" data-a="sour" placeholder="ONE WORD">, salty and umami.</div></div>
+          <div class="qitem" data-qn="42"><div class="qline"><span class="qno">3</span>Christy’s <input class="gap" data-a="genes" placeholder="ONE WORD"> make her a supertaster.</div></div>
           <div class="qitem" data-qn="44"><div class="qline"><span class="qno">4</span>Coffee and green <input class="gap" data-a="tea" placeholder="ONE WORD"> are examples of bitter foods.</div></div>
         </div>
       </div>
@@ -282,26 +287,26 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read · Paragraph 3 · câu 5–6</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 📖 Read · Paragraph 3 · câu 5–6</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Supertasters, Genes, and the Foods We Like</div>
       <div class="rtext">
         <div class="rbanner"><div><div class="sub">The <b>Carolina Reaper</b></div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Christy is a supertaster.</span> <span class="rs">What is a supertaster?</span> <span class="rs">It is a person who has more taste buds than most people.</span> <span class="rs">For a supertaster, all five flavors — sweet, bitter, sour, salty, and umami — are stronger.</span> <span class="rs">So Christy notices the flavors of sweet foods, like chocolate cake and ice cream, more than other people do.</span> <span class="rs">These foods taste too sweet to her.</span> <span class="rs">Christy is a supertaster because of her genes.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes affect the way foods taste to all of us, not just supertasters.</span> <span class="rs">For example, some of us have a special gene that makes us notice bitter flavors.</span> <span class="rs">If you have this gene, bitter foods, like coffee or green tea, taste strong to you.</span> <span class="rs">People with this gene usually do not like bitter foods.</span> <span class="rs">Instead, they prefer sweet foods.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">We all prefer different foods.</span> <span class="rs">Some of us like to eat a lot of meat, like steak or chicken.</span> <span class="rs">Others do not like meat at all.</span> <span class="rs">Some of us love hot, spicy foods, like peppers.</span> <span class="rs">Others do not like spicy food.</span> <span class="rs">What foods do you like?</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">We all <b class="rw" data-nghia="thích hơn">prefer</b> different foods.</span> <span class="rs">Some of us like to eat a lot of meat, like steak or chicken.</span> <span class="rs">Others do not like meat at all.</span> <span class="rs">Some of us love <b class="rw" data-nghia="cay">hot</b>, <b class="rw" data-nghia="nhiều gia vị">spicy</b> foods, like peppers.</span> <span class="rs">Others do not like spicy food.</span> <span class="rs">What foods do you like?</span></span></p>
+        <details class="gmGoi" data-gm="A1RWCH4L1-DOAN12"><summary class="gmNut">📖 Paragraphs 1–2: read again</summary><p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Christy is a supertaster.</span> <span class="rs">What is a supertaster?</span> <span class="rs">It is a person who has more taste buds than most people.</span> <span class="rs">For a supertaster, all five <b class="rw" data-nghia="hương vị">flavors</b> — <b class="rw" data-nghia="ngọt">sweet</b>, <b class="rw" data-nghia="đắng">bitter</b>, sour, salty, and umami — are stronger.</span> <span class="rs">So Christy notices the flavors of sweet foods, like chocolate cake and ice cream, more than other people do.</span> <span class="rs">These foods <b class="rw" data-nghia="có vị">taste</b> too sweet to her.</span> <span class="rs">Christy is a supertaster because of her genes.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes affect the way foods taste to all of us, not just supertasters.</span> <span class="rs">For example, some of us have a special gene that makes us notice bitter flavors.</span> <span class="rs">If you have this gene, bitter foods, like coffee or green tea, taste <b class="rw" data-nghia="đậm">strong</b> to you.</span> <span class="rs">People with this gene usually do not like bitter foods.</span> <span class="rs">Instead, they <b class="rw" data-nghia="thích hơn">prefer</b> sweet foods.</span></span></p></details>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Read · paragraph 3</div>
+      <div class="rhead">Questions 5–6</div>
       <div class="rqs">
         <div class="qgroup">
           <div class="qhead">Questions 5–6 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraph 3, then fill each gap.</div>
+          <div class="qvi">Read paragraph 3.</div>
           <div class="qvi-vi">👉 Đọc đoạn 3 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
           <div class="qitem" data-qn="45"><div class="qline"><span class="qno">5</span>Steak and <input class="gap" data-a="chicken" placeholder="ONE WORD"> are examples of meat.</div></div>
           <div class="qitem" data-qn="46"><div class="qline"><span class="qno">6</span><input class="gap" data-a="peppers|Peppers" placeholder="ONE WORD"> are examples of hot, spicy foods.</div></div>
@@ -312,70 +317,40 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · ✔ True or False · câu 7–12</div>
+<section class="phan" data-si="11" data-p="4">
+<div class="phead"><span class="pso">Phần 4/5</span> · ✔ True or False + main idea · câu 7–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Supertasters, Genes, and the Foods We Like</div>
       <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Taste buds</div></div><div><div class="sub">Sweet</div></div><div><div class="sub">Hot &amp; spicy</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Christy is a supertaster.</span> <span class="rs">What is a supertaster?</span> <span class="rs">It is a person who has more taste buds than most people.</span> <span class="rs">For a supertaster, all five flavors — sweet, bitter, sour, salty, and umami — are stronger.</span> <span class="rs">So Christy notices the flavors of sweet foods, like chocolate cake and ice cream, more than other people do.</span> <span class="rs">These foods taste too sweet to her.</span> <span class="rs">Christy is a supertaster because of her genes.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes affect the way foods taste to all of us, not just supertasters.</span> <span class="rs">For example, some of us have a special gene that makes us notice bitter flavors.</span> <span class="rs">If you have this gene, bitter foods, like coffee or green tea, taste strong to you.</span> <span class="rs">People with this gene usually do not like bitter foods.</span> <span class="rs">Instead, they prefer sweet foods.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">We all prefer different foods.</span> <span class="rs">Some of us like to eat a lot of meat, like steak or chicken.</span> <span class="rs">Others do not like meat at all.</span> <span class="rs">Some of us love hot, spicy foods, like peppers.</span> <span class="rs">Others do not like spicy food.</span> <span class="rs">What foods do you like?</span></span></p>
+        <div class="rbanner"><div><div class="sub">Taste buds</div></div> <div><div class="sub">Sweet</div></div> <div><div class="sub">Hot &amp; spicy</div></div></div>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Christy is a supertaster.</span> <span class="rs">What is a supertaster?</span> <span class="rs">It is a person who has more taste buds than most people.</span> <span class="rs">For a supertaster, all five <b class="rw" data-nghia="hương vị">flavors</b> — <b class="rw" data-nghia="ngọt">sweet</b>, <b class="rw" data-nghia="đắng">bitter</b>, sour, salty, and umami — are stronger.</span> <span class="rs">So Christy notices the flavors of sweet foods, like chocolate cake and ice cream, more than other people do.</span> <span class="rs">These foods <b class="rw" data-nghia="có vị">taste</b> too sweet to her.</span> <span class="rs">Christy is a supertaster because of her genes.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes affect the way foods taste to all of us, not just supertasters.</span> <span class="rs">For example, some of us have a special gene that makes us notice bitter flavors.</span> <span class="rs">If you have this gene, bitter foods, like coffee or green tea, taste <b class="rw" data-nghia="đậm">strong</b> to you.</span> <span class="rs">People with this gene usually do not like bitter foods.</span> <span class="rs">Instead, they <b class="rw" data-nghia="thích hơn">prefer</b> sweet foods.</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">We all prefer different foods.</span> <span class="rs">Some of us like to eat a lot of meat, like steak or chicken.</span> <span class="rs">Others do not like meat at all.</span> <span class="rs">Some of us love <b class="rw" data-nghia="cay">hot</b>, <b class="rw" data-nghia="nhiều gia vị">spicy</b> foods, like peppers.</span> <span class="rs">Others do not like spicy food.</span> <span class="rs">What foods do you like?</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">✔ True or False</div>
+      <div class="rhead">Questions 7–12</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 7–12 · TRUE / FALSE</div>
+          <div class="qhead">Questions 7–11 · TRUE / FALSE</div>
           <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
           <div class="qvi">TRUE = the text agrees · FALSE = the text says the opposite. Answer on your own first.</div>
-          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Đối chiếu với bài đọc bên trái. Nộp bài xong, bấm vào số câu để xem chỗ chứa đáp án.</div>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Đối chiếu với bài đọc ở trên. Nộp bài xong, bấm vào số câu để xem chỗ chứa đáp án.</div>
           <div class="qitem" data-qn="13"><div class="tfrow tfcheck" data-qn="13"><div class="qt"><span class="qno">7</span>A supertaster has fewer taste buds than most people.</div><div class="tfwrap"><div class="qopt" data-q="tf13">True</div><div class="qopt" data-q="tf13" data-ok="">False</div></div><span class="fix">✎ A supertaster has <b>more</b> taste buds than most people.</span></div></div>
           <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">8</span>Sweet foods can taste too sweet to Christy.</div><div class="tfwrap"><div class="qopt" data-q="tf47" data-ok="">True</div><div class="qopt" data-q="tf47">False</div></div></div></div>
           <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">9</span>Everyone has a special gene that makes them notice bitter flavors.</div><div class="tfwrap"><div class="qopt" data-q="tf48">True</div><div class="qopt" data-q="tf48" data-ok="">False</div></div><span class="fix">✎ <b>Some</b> people have this special gene.</span></div></div>
           <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">10</span>People with the bitter-taste gene usually don’t enjoy bitter foods.</div><div class="tfwrap"><div class="qopt" data-q="tf49" data-ok="">True</div><div class="qopt" data-q="tf49">False</div></div></div></div>
           <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">11</span>Everyone likes to eat meat.</div><div class="tfwrap"><div class="qopt" data-q="tf50">True</div><div class="qopt" data-q="tf50" data-ok="">False</div></div><span class="fix">✎ Some people <b>do not like meat</b> at all.</span></div></div>
-          <div class="qitem" data-qn="51"><div class="tfrow tfcheck" data-qn="51"><div class="qt"><span class="qno">12</span>Some people do not like spicy food.</div><div class="tfwrap"><div class="qopt" data-q="tf51" data-ok="">True</div><div class="qopt" data-q="tf51">False</div></div></div></div>
         </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="13" data-p="4">
-<div class="phead"><span class="pso">Phần 4/5</span> · Main idea + discuss · câu 13</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Supertasters, Genes, and the Foods We Like</div>
-      <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Taste buds</div></div><div><div class="sub">Sweet</div></div><div><div class="sub">Hot &amp; spicy</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Christy is a supertaster.</span> <span class="rs">What is a supertaster?</span> <span class="rs">It is a person who has more taste buds than most people.</span> <span class="rs">For a supertaster, all five flavors — sweet, bitter, sour, salty, and umami — are stronger.</span> <span class="rs">So Christy notices the flavors of sweet foods, like chocolate cake and ice cream, more than other people do.</span> <span class="rs">These foods taste too sweet to her.</span> <span class="rs">Christy is a supertaster because of her genes.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Genes affect the way foods taste to all of us, not just supertasters.</span> <span class="rs">For example, some of us have a special gene that makes us notice bitter flavors.</span> <span class="rs">If you have this gene, bitter foods, like coffee or green tea, taste strong to you.</span> <span class="rs">People with this gene usually do not like bitter foods.</span> <span class="rs">Instead, they prefer sweet foods.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">We all prefer different foods.</span> <span class="rs">Some of us like to eat a lot of meat, like steak or chicken.</span> <span class="rs">Others do not like meat at all.</span> <span class="rs">Some of us love hot, spicy foods, like peppers.</span> <span class="rs">Others do not like spicy food.</span> <span class="rs">What foods do you like?</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">💡 Main idea · Choose A, B or C</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Question 13 · What’s the main idea of the text?</div>
+              <div class="qgroup">
+          <div class="qhead">Question 12 · Main idea</div>
           <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Ý chính của cả bài là gì? Chọn một đáp án.</div>
-          <div class="qitem" data-qn="19"><span class="qno">13</span>
-            <div class="qopt" data-q="mi" data-ok="">a · Our genes change how foods taste to us, so we like different foods.</div>
-            <div class="qopt" data-q="mi">b · Supertasters do not like sweet foods at all.</div>
-            <div class="qopt" data-q="mi">c · Everyone in the world likes exactly the same foods.</div>
+          <div class="qitem" data-qn="19"><div class="qt"><span class="qno">12</span>What is the main idea of the text?</div>
+            <div class="qopt" data-q="mi">A · Some people like hot, spicy food.</div><div class="qopt" data-q="mi" data-ok="">B · Genes can change how food tastes to us.</div><div class="qopt" data-q="mi">C · Coffee and green tea are bitter.</div>
           </div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">💭 Think on your own · 30 seconds</div>
-          <div class="qvi">Do you like sweet or bitter foods? Do you think you are a supertaster?</div>
-          <div class="qvi-vi">👉 Tự nghĩ 30 giây: em thích vị ngọt hay vị đắng? Em có nghĩ mình là supertaster không? Thầy gọi 2–3 em.</div>
         </div>
       </div>
     </div>
@@ -383,26 +358,32 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="5" id="extra">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ✍ Vocabulary review · câu 14–19</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
+<section class="phan" data-si="17" data-p="5" id="extra">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ✍ Vocabulary review · câu 13–18</div>
+<details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>What flavors do you like? 👅</h2>
+  <div class="vi">Viết 2 câu về em, rồi tự soát 3 ô. Em khá đọc thêm câu ⭐.</div>
+  <div class="sub"><b>Give examples of foods.</b></div>
+  <div class="note"><div class="big">I like ___ foods, <b>like</b> ___.</div><div class="big">I don’t like ___ <b>because</b> ___.</div><div class="sub"><b>Example:</b> <i>I like sour foods, like green mangoes. I don’t like ice cream because it is too sweet.</i></div><div class="sub">⭐ I think I am / am not a supertaster because ___.</div></div>
+  <div class="sub">☐ a flavor word + <b>foods</b> &nbsp;☐ <b>like</b> + an example &nbsp;☐ <b>because</b> + a full sentence &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 sweet · bitter · sour · salty · spicy</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 2 · Food Preferences — like, love &amp; hate</span> 🍽</div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · Vocabulary review</div>
   <h2>Complete the sentences</h2>
-  <div class="sub">Tap a word, then tap a gap. (bitter · flavor · prefers · spicy · sweet · tastes)</div>
+  <div class="sub">Choose a word in each gap.</div>
   <div>
     <span class="tuchip">prefers</span><span class="tuchip">spicy</span><span class="tuchip">bitter</span><span class="tuchip">sweet</span><span class="tuchip">tastes</span><span class="tuchip">flavor</span>
   </div>
   <div class="grid">
-    <div class="crow" data-qn="52"><span class="qno">14</span> Sugar, honey and ice cream are all <select class="blank" data-w="sweet"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select>.</div>
-    <div class="crow" data-qn="53"><span class="qno">15</span> Dark chocolate and coffee without sugar are <select class="blank" data-w="bitter"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select>, not sweet.</div>
-    <div class="crow" data-qn="54"><span class="qno">16</span> Chocolate is my favorite ice cream <select class="blank" data-w="flavor"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select>.</div>
-    <div class="crow" data-qn="22"><span class="qno">17</span> This chicken and rice <select class="blank" data-w="tastes"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select> really good.</div>
-    <div class="crow" data-qn="25"><span class="qno">18</span> Kenta doesn’t eat much meat. He <select class="blank" data-w="prefers"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select> fish.</div>
-    <div class="crow" data-qn="55"><span class="qno">19</span> Kimchi has a lot of red pepper and spices. It is very <select class="blank" data-w="spicy"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select>.</div>
+    <div class="crow" data-qn="52"><span class="qno">13</span> Sugar, honey and ice cream are all <select class="blank" data-w="sweet"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select>.</div>
+    <div class="crow" data-qn="53"><span class="qno">14</span> Dark chocolate and coffee without sugar are <select class="blank" data-w="bitter"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select>, not sweet.</div>
+    <div class="crow" data-qn="54"><span class="qno">15</span> Chocolate is my favorite ice cream <select class="blank" data-w="flavor"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select>.</div>
+    <div class="crow" data-qn="22"><span class="qno">16</span> This chicken and rice <select class="blank" data-w="tastes"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select> really good.</div>
+    <div class="crow" data-qn="25"><span class="qno">17</span> Kenta doesn’t eat much meat. He <select class="blank" data-w="prefers"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select> fish.</div>
+    <div class="crow" data-qn="55"><span class="qno">18</span> Kimchi has a lot of red pepper and spices. It is very <select class="blank" data-w="spicy"><option value="">— chọn —</option><option>prefers</option><option>spicy</option><option>bitter</option><option>sweet</option><option>tastes</option><option>flavor</option></select>.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -421,7 +402,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC4L1', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"tf13": {"buoc": ["Bài nói <b>more</b> (nhiều hơn), câu hỏi nói <b>fewer</b> (ít hơn), nên là <b>False</b>."], "vi_sao_sai": "Phần còn lại của câu hỏi giống bài nên trông đúng, chỉ một từ so sánh đã bị đổi."}, "tf47": {"buoc": ["Bánh sô-cô-la và kem <b>taste too sweet to her</b> = quá ngọt với Christy, nên câu hỏi đúng với bài: <b>True</b>."], "vi_sao_sai": "Ở chỗ ấy bài viết <b>her</b> chứ không nhắc lại tên Christy, nên em dễ bỏ sót; hãy xem <b>her</b> đang chỉ ai."}, "tf48": {"buoc": ["Bài nói <b>some of us</b> (một số người), câu hỏi nói <b>Everyone</b> (ai cũng), nên là <b>False</b>."], "vi_sao_sai": "Nửa sau của câu hỏi giống bài nên em dễ chọn True; hãy so cả chữ đầu câu."}, "tf49": {"buoc": ["<b>Don’t enjoy</b> cùng ý với <b>do not like</b> (không thích), nên là <b>True</b>."], "vi_sao_sai": "Câu hỏi gọi gen này bằng tên khác (<b>the bitter-taste gene</b>) nên trông lạ, nhưng vẫn là gen ấy."}, "tf50": {"buoc": ["Có người không thích thịt chút nào (<b>not … at all</b>), nên nói ai cũng thích là <b>False</b>."], "vi_sao_sai": "Câu trước nói có người ăn rất nhiều thịt nên em dễ chọn True, nhưng đó chỉ là một số người."}, "mi": {"buoc": ["Đoạn 1 kể gen làm Christy thấy vị đậm hơn, đoạn 2 nói gen ảnh hưởng tới cách mọi người thấy vị, nên chọn B."], "vi_sao_sai": "Câu A đúng với bài, nhưng chỉ là một chi tiết ở đoạn 3."}, "sk60": {"buoc": ["Câu hỏi hỏi ví dụ về đồ uống ngọt; ngay sau <b>For example</b> là <b>soda</b> (nước ngọt có ga), nên chọn C."], "vi_sao_sai": "<b>Chips</b> và <b>nuts</b> đứng sau chữ <b>like</b> ở câu đầu, là ví dụ của đồ ăn vặt mặn."}, "#9.2": {"buoc": ["Câu hỏi chép lại danh sách năm vị; trong bài, giữa <b>bitter</b> và <b>salty</b> là <b>sour</b> (chua)."], "vi_sao_sai": "<b>Spicy</b> có ở đoạn 3, nhưng không nằm trong danh sách năm vị này."}, "#9.3": {"buoc": ["<b>Because of her genes</b> = nhờ gen của cô ấy, cùng ý với câu hỏi, nên điền <b>genes</b>."], "vi_sao_sai": "Trong câu hỏi, <b>make</b> không có -s, nên chỗ trống phải là số nhiều: <b>genes</b>."}, "#9.4": {"buoc": ["<b>Like coffee or green tea</b> = như cà phê hay trà xanh; câu hỏi đã có <b>green</b> nên em chỉ điền <b>tea</b>."], "vi_sao_sai": "Chữ <b>green</b> đã in sẵn trước chỗ trống, chép cả hai từ là thừa."}, "#10.5": {"buoc": ["Hai ví dụ về thịt đứng sau chữ <b>like</b>: <b>steak</b> (bít tết) và <b>chicken</b> (thịt gà)."], "vi_sao_sai": "<b>Peppers</b> (ớt) cũng đứng sau chữ <b>like</b> trong đoạn 3, nhưng là ví dụ của đồ ăn cay."}, "#10.6": {"buoc": ["Ngay sau <b>hot, spicy foods, like</b> là <b>peppers</b> (ớt), ví dụ về đồ ăn cay."], "vi_sao_sai": "Câu hỏi có <b>are</b> nên phải viết số nhiều: <b>peppers</b>."}, "#17.13": {"buoc": ["Đường, mật ong và kem đều có vị <b>sweet</b> (ngọt)."], "vi_sao_sai": "<b>Bitter</b> (đắng) trái ngược với vị của đường và mật ong."}, "#17.14": {"buoc": ["Sô-cô-la đen và cà phê không đường thì không ngọt mà <b>bitter</b> (đắng)."], "vi_sao_sai": "<b>Spicy</b> là nhiều gia vị, cay; cà phê và sô-cô-la đen không có vị ấy."}, "#17.15": {"buoc": ["<b>Ice cream flavor</b> = vị kem, và sô-cô-la là một vị kem."], "vi_sao_sai": "<b>Tastes</b> trong bài này là động từ (có vị), còn chỗ trống cần một danh từ."}, "#17.16": {"buoc": ["<b>Tastes really good</b> = ăn rất ngon, nói về vị của món ăn."], "vi_sao_sai": "<b>Prefers</b> (thích hơn) là việc của người, còn món ăn thì không «thích hơn» được."}, "#17.17": {"buoc": ["Bạn ấy ít ăn thịt vì thích cá hơn: <b>He prefers fish</b>."], "vi_sao_sai": "<b>He tastes fish</b> nghĩa là bạn ấy nếm cá, chưa nói được ý thích cá hơn thịt."}, "#17.18": {"buoc": ["Món có nhiều ớt đỏ và gia vị (<b>spices</b>) thì rất <b>spicy</b> (nhiều gia vị, cay)."], "vi_sao_sai": "<b>Sweet</b> là ngọt, mà câu trước chỉ kể ớt và gia vị, không kể đường."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -574,9 +555,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -585,6 +566,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -607,17 +589,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

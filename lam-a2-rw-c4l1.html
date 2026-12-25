@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,23 +217,24 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2RWC4L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
 <h1>A2 RW Ch4 L1 · Storytelling Around the World 🎭</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="8" data-p="1">
-<div class="phead"><span class="pso">Phần 1/8</span> · Predict the text · câu —</div>
+<section class="phan" data-si="8">
+<div class="phead">Predict the text · đoán trước khi đọc, không chấm điểm</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Skill · Cause and effect</summary><div class="kick"><span class="dot"></span>Reading skill</div>
   <h2>Cause and effect 🔗</h2>
   <div class="vi">Tìm sự việc, hỏi «Vì sao?», đọc cả câu trước và câu sau.</div>
   <div class="card"><div class="big">1 · Find the event. Ask: <b>Why did it happen?</b></div></div>
   <div class="card"><div class="big">2 · Read the sentence <b>before</b> and <b>after</b>.</div><div class="sub">The cause is not always next to <i>because</i>.</div></div>
-  <div class="card"><div class="sub">Example: <i>It rained all morning. The football match moved to Saturday.</i></div><div class="sub">Why did the match move? <span class="rev"> ✅ It rained all morning. (sentence 1)</span></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · Try it · Nam&#x27;s morning</summary><div class="kick k-coral"><span class="dot"></span>Try it · not graded</div>
-  <h2>Read. Answer my questions. 🔎</h2>
-  <div class="vi">Đọc xem hai ý có thật sự giải thích cho nhau không.</div>
+  <div class="card"><div class="sub">Example: <i>It rained all morning. The soccer game moved to Saturday.</i></div><div class="sub">Why did the game move? <span class="acLop"><b>Type one reason.</b></span> <span class="rev"> ✅ It rained all morning. (sentence 1)</span></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · Try it · Nam&#x27;s morning</summary><div class="kick k-coral"><span class="dot"></span>Try it · not graded</div>
+  <h2>Read. Answer my questions in the chat. 🔎</h2>
+  <div class="vi">Đọc bốn câu rồi trả lời hai câu hỏi. Muốn biết vì sao, đọc cả câu trước và câu sau.</div>
   <div class="card"><div class="sub"><b>1</b> It was raining, but Nam had no umbrella. <b>2</b> He got wet on the way to school. <b>3</b> He felt cold in class. <b>4</b> His teacher gave him a warm drink.</div></div>
   <div class="grid twocol">
     <div class="card"><div class="big">❓ Why did Nam get wet?</div><div class="sub"><span class="rev"> ✅ It was raining, and he had no umbrella. (sentence 1)</span></div></div>
@@ -240,28 +242,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div></details>
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>🔮 Predict · on your own</div>
   <h2>“The Shadow World”</h2>
-<div class="vi">Nhìn tiêu đề, câu đầu và câu cuối mỗi đoạn, tự nghĩ 30 giây rồi ĐOÁN bài nói gì — chưa đọc kỹ.</div>
-  <div>
-    <div class="card">
-      <div class="sub">Look at the <b>title</b> and <b>picture</b>. <b>Make a guess.</b></div>
-    </div>
-    <div>
-      <div class="card">
-        <div class="big">🔮 Guess · Which <b>ideas</b> will be in the article?</div>
-        <div class="grid">
-          <div data-qn="13" class="qopt" data-q="pi1" data-multi="" data-nocham="">a · why shadow plays became popular</div>
-          <div data-qn="14" class="qopt" data-q="pi1" data-multi="" data-nocham="">b · how people use puppets to tell stories</div>
-          <div data-qn="15" class="qopt" data-q="pi1" data-multi="" data-nocham="">c · where shadow plays are popular</div>
-        </div>
-      </div>
-      <div class="pill amber">💡 Remember your prediction — we will check it after reading!</div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+  <div class="vi">Đọc tiêu đề, nhìn ba hình, tự nghĩ 30 giây rồi chọn MỘT hình.</div>
+  <div class="big hdHoi">🔮 Which picture shows a <b>shadow play</b>? Tap your guess. <b>Why?</b> The light is ___ the screen.</div>
+  <div class="hdBa"><div class="hdHinh hdP1" onclick="this.nextElementSibling.click()"><svg class="hdSvg" viewBox="0 0 460 268" role="img" aria-label="Picture A: from left to right: a light, a white screen, a puppet master with a puppet, people watching." xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="460" height="268" fill="#22304a" rx="18"/><rect x="0" y="226" width="460" height="42" fill="#121b2c"/><rect x="0" y="250" width="460" height="18" fill="#121b2c" rx="18"/><path d="M70 92 L229 40 L229 206 Z" fill="#ffe28a" opacity=".38"/><path d="M227 34 L245 24 L245 214 L227 206 Z" fill="#ffffff" stroke="#c9a15a" stroke-width="4"/><line x1="236" y1="206" x2="236" y2="228" stroke="#c9a15a" stroke-width="8"/><line x1="60" y1="0" x2="60" y2="72" stroke="#8fa3bd" stroke-width="4"/><circle cx="60" cy="90" r="17" fill="#ffd04a"/><circle cx="60" cy="90" r="26" fill="#ffd04a" opacity=".3"/><g transform="translate(314 0) scale(-1 1)"><rect x="-22" y="132" width="40" height="94" fill="#b8463a" rx="14"/><circle cx="-2" cy="112" r="20" fill="#f0c79c"/><path d="M-22 110 A20 20 0 0 1 18 110 L12 100 A16 16 0 0 0 -16 100 Z" fill="#2b211b"/><line x1="12" y1="150" x2="40" y2="120" stroke="#f0c79c" stroke-width="9" stroke-linecap="round"/><line x1="40" y1="124" x2="48" y2="80" stroke="#d9b26a" stroke-width="4"/></g><g transform="translate(266 66) scale(0.95)"><path d="M0 -44 L7 -30 L13 -34 L11 -20 L-11 -20 L-13 -34 L-7 -30 Z" fill="#f09a45"/><circle cx="0" cy="-13" r="11" fill="#f09a45"/><path d="M-8 -3 L8 -3 L12 14 L20 34 L-20 34 L-12 14 Z" fill="#f09a45"/><path d="M-9 2 L-24 10 L-20 16 L-8 11 Z M9 2 L24 -6 L20 -12 L7 -3 Z" fill="#f09a45"/></g><g transform="translate(362 176) scale(0.92)"><rect x="-15" y="8" width="30" height="44" fill="#3f8fc0" rx="12"/><circle cx="0" cy="-8" r="15" fill="#f0c79c"/><path d="M-15 -10 A15 15 0 0 1 15 -10 Z" fill="#3b2a20"/><circle cx="-6" cy="-5" r="2.2" fill="#222"/></g><g transform="translate(400 176) scale(0.92)"><rect x="-15" y="8" width="30" height="44" fill="#6aa84f" rx="12"/><circle cx="0" cy="-8" r="15" fill="#f0c79c"/><path d="M-15 -10 A15 15 0 0 1 15 -10 Z" fill="#3b2a20"/><circle cx="-6" cy="-5" r="2.2" fill="#222"/></g><g transform="translate(437 176) scale(0.92)"><rect x="-15" y="8" width="30" height="44" fill="#a567b8" rx="12"/><circle cx="0" cy="-8" r="15" fill="#f0c79c"/><path d="M-15 -10 A15 15 0 0 1 15 -10 Z" fill="#3b2a20"/><circle cx="-6" cy="-5" r="2.2" fill="#222"/></g><text x="60" y="246" font-size="21" fill="#ffe28a" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">light</text><text x="236" y="246" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">screen</text><text x="396" y="246" font-size="21" fill="#cfe3ff" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">people</text><text x="348" y="23" font-size="21" fill="#ffb9a8" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">puppet master</text></svg></div><div data-qn="13" class="qopt hdQ1" data-q="pi1" data-nocham=""><span class="hdChu">Picture </span>A</div><div class="hdHinh hdP2" onclick="this.nextElementSibling.click()"><svg class="hdSvg" viewBox="0 0 460 268" role="img" aria-label="Picture B: from left to right: a light, a puppet master with a puppet, a white screen, people watching." xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="460" height="268" fill="#22304a" rx="18"/><rect x="0" y="226" width="460" height="42" fill="#121b2c"/><rect x="0" y="250" width="460" height="18" fill="#121b2c" rx="18"/><path d="M56 92 L229 40 L229 206 Z" fill="#ffe28a" opacity=".38"/><path d="M227 34 L245 24 L245 214 L227 206 Z" fill="#ffffff" stroke="#c9a15a" stroke-width="4"/><line x1="236" y1="206" x2="236" y2="228" stroke="#c9a15a" stroke-width="8"/><line x1="46" y1="0" x2="46" y2="72" stroke="#8fa3bd" stroke-width="4"/><circle cx="46" cy="90" r="17" fill="#ffd04a"/><circle cx="46" cy="90" r="26" fill="#ffd04a" opacity=".3"/><g transform="translate(146 0) scale(1 1)"><rect x="-22" y="132" width="40" height="94" fill="#b8463a" rx="14"/><circle cx="-2" cy="112" r="20" fill="#f0c79c"/><path d="M-22 110 A20 20 0 0 1 18 110 L12 100 A16 16 0 0 0 -16 100 Z" fill="#2b211b"/><line x1="12" y1="150" x2="40" y2="120" stroke="#f0c79c" stroke-width="9" stroke-linecap="round"/><line x1="40" y1="124" x2="48" y2="80" stroke="#d9b26a" stroke-width="4"/></g><g transform="translate(194 66) scale(0.95)"><path d="M0 -44 L7 -30 L13 -34 L11 -20 L-11 -20 L-13 -34 L-7 -30 Z" fill="#f09a45"/><circle cx="0" cy="-13" r="11" fill="#f09a45"/><path d="M-8 -3 L8 -3 L12 14 L20 34 L-20 34 L-12 14 Z" fill="#f09a45"/><path d="M-9 2 L-24 10 L-20 16 L-8 11 Z M9 2 L24 -6 L20 -12 L7 -3 Z" fill="#f09a45"/></g><g transform="translate(362 176) scale(0.92)"><rect x="-15" y="8" width="30" height="44" fill="#3f8fc0" rx="12"/><circle cx="0" cy="-8" r="15" fill="#f0c79c"/><path d="M-15 -10 A15 15 0 0 1 15 -10 Z" fill="#3b2a20"/><circle cx="-6" cy="-5" r="2.2" fill="#222"/></g><g transform="translate(400 176) scale(0.92)"><rect x="-15" y="8" width="30" height="44" fill="#6aa84f" rx="12"/><circle cx="0" cy="-8" r="15" fill="#f0c79c"/><path d="M-15 -10 A15 15 0 0 1 15 -10 Z" fill="#3b2a20"/><circle cx="-6" cy="-5" r="2.2" fill="#222"/></g><g transform="translate(437 176) scale(0.92)"><rect x="-15" y="8" width="30" height="44" fill="#a567b8" rx="12"/><circle cx="0" cy="-8" r="15" fill="#f0c79c"/><path d="M-15 -10 A15 15 0 0 1 15 -10 Z" fill="#3b2a20"/><circle cx="-6" cy="-5" r="2.2" fill="#222"/></g><text x="46" y="246" font-size="21" fill="#ffe28a" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">light</text><text x="236" y="246" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">screen</text><text x="396" y="246" font-size="21" fill="#cfe3ff" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">people</text><text x="146" y="23" font-size="21" fill="#ffb9a8" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">puppet master</text></svg></div><div data-qn="14" class="qopt hdQ2" data-q="pi1" data-nocham=""><span class="hdChu">Picture </span>B</div><div class="hdHinh hdP3" onclick="this.nextElementSibling.click()"><svg class="hdSvg" viewBox="0 0 460 268" role="img" aria-label="Picture C: from left to right: a puppet master with a puppet, a white screen, a light, people watching." xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="460" height="268" fill="#22304a" rx="18"/><rect x="0" y="226" width="460" height="42" fill="#121b2c"/><rect x="0" y="250" width="460" height="18" fill="#121b2c" rx="18"/><path d="M296 92 L213 40 L213 206 Z" fill="#ffe28a" opacity=".38"/><path d="M197 34 L215 24 L215 214 L197 206 Z" fill="#ffffff" stroke="#c9a15a" stroke-width="4"/><line x1="206" y1="206" x2="206" y2="228" stroke="#c9a15a" stroke-width="8"/><line x1="306" y1="0" x2="306" y2="72" stroke="#8fa3bd" stroke-width="4"/><circle cx="306" cy="90" r="17" fill="#ffd04a"/><circle cx="306" cy="90" r="26" fill="#ffd04a" opacity=".3"/><g transform="translate(96 0) scale(1 1)"><rect x="-22" y="132" width="40" height="94" fill="#b8463a" rx="14"/><circle cx="-2" cy="112" r="20" fill="#f0c79c"/><path d="M-22 110 A20 20 0 0 1 18 110 L12 100 A16 16 0 0 0 -16 100 Z" fill="#2b211b"/><line x1="12" y1="150" x2="40" y2="120" stroke="#f0c79c" stroke-width="9" stroke-linecap="round"/><line x1="40" y1="124" x2="48" y2="80" stroke="#d9b26a" stroke-width="4"/></g><g transform="translate(144 66) scale(0.95)"><path d="M0 -44 L7 -30 L13 -34 L11 -20 L-11 -20 L-13 -34 L-7 -30 Z" fill="#f09a45"/><circle cx="0" cy="-13" r="11" fill="#f09a45"/><path d="M-8 -3 L8 -3 L12 14 L20 34 L-20 34 L-12 14 Z" fill="#f09a45"/><path d="M-9 2 L-24 10 L-20 16 L-8 11 Z M9 2 L24 -6 L20 -12 L7 -3 Z" fill="#f09a45"/></g><g transform="translate(362 176) scale(0.92)"><rect x="-15" y="8" width="30" height="44" fill="#3f8fc0" rx="12"/><circle cx="0" cy="-8" r="15" fill="#f0c79c"/><path d="M-15 -10 A15 15 0 0 1 15 -10 Z" fill="#3b2a20"/><circle cx="-6" cy="-5" r="2.2" fill="#222"/></g><g transform="translate(400 176) scale(0.92)"><rect x="-15" y="8" width="30" height="44" fill="#6aa84f" rx="12"/><circle cx="0" cy="-8" r="15" fill="#f0c79c"/><path d="M-15 -10 A15 15 0 0 1 15 -10 Z" fill="#3b2a20"/><circle cx="-6" cy="-5" r="2.2" fill="#222"/></g><g transform="translate(437 176) scale(0.92)"><rect x="-15" y="8" width="30" height="44" fill="#a567b8" rx="12"/><circle cx="0" cy="-8" r="15" fill="#f0c79c"/><path d="M-15 -10 A15 15 0 0 1 15 -10 Z" fill="#3b2a20"/><circle cx="-6" cy="-5" r="2.2" fill="#222"/></g><text x="306" y="246" font-size="21" fill="#ffe28a" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">light</text><text x="206" y="246" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">screen</text><text x="396" y="246" font-size="21" fill="#cfe3ff" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">people</text><text x="96" y="23" font-size="21" fill="#ffb9a8" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">puppet master</text></svg></div><div data-qn="15" class="qopt hdQ3" data-q="pi1" data-nocham=""><span class="hdChu">Picture </span>C</div></div>
+  <div class="hdDuoi"><div class="pill amber">💡 Check your picture in <b>paragraph 1</b>!</div><details class="hdThat"><summary>📷 After reading: a real show</summary><div class="hdAnh"></div></details></div></div>
 </section>
 <section class="phan" data-si="9" data-p="2">
-<div class="phead"><span class="pso">Phần 2/8</span> · 💡 Main idea · skim first · câu 1</div>
+<div class="phead"><span class="pso">Phần 1/7</span> · 💡 Main idea · skim first · câu 1</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -279,12 +266,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="qgroup">
         <div class="qhead">Question 1 · Multiple choice</div>
         <span class="qrule">Choose the correct letter</span>
-        <div class="qvi">👉 Skim the whole text. Don’t stop at new words. Choose the main idea — was your guess right?</div><div class="qvi-vi">👉 Đọc lướt cả bài (đừng dừng ở từ mới) rồi chọn ý chính — có đúng như em đoán không?</div>
-        <div class="qitem" data-qn="37" data-khoanh="a favorite form of entertainment in China|a long history of shadow plays"><div class="qt"><span class="qno">1</span>What is the <b>main idea</b> of the article?</div><div class="qopt" data-q="q19">a · Shadow plays are only for religious festivals.</div><div class="qopt" data-q="q19" data-ok="">b · Shadow plays were a popular way to tell stories in China and Indonesia.</div><div class="qopt" data-q="q19">c · Emperor Wu invented shadow puppets himself.</div></div>
-      </div>
-      <div class="note">
-        <div class="nlab">📝 Notes for discussion · not graded</div>
-        <div class="sub">1 · Have you ever watched a puppet show? What do you remember?<br>2 · Have you ever learned something from a show? What did you learn?</div>
+        <div class="qvi">👉 Skim the whole text. Don’t stop at new words. Choose the main idea. Then look at paragraph 1 again: was your picture right?</div><div class="qvi-vi">👉 Đọc lướt cả bài (đừng dừng ở từ mới) rồi chọn ý chính. Xong thì nhìn lại đoạn 1: hình em đoán có đúng không?</div>
+        <div class="qitem" data-qn="37" data-khoanh="a favorite form of entertainment in China|a long history of shadow plays"><div class="qt"><span class="qno">1</span>What is the <b>main idea</b> of the article?</div><div class="qopt" data-q="q19">a · Shadow plays are only for weddings and religious festivals in China.</div><div class="qopt" data-q="q19" data-ok="">b · Shadow plays were a popular way to tell stories in China and Indonesia.</div><div class="qopt" data-q="q19">c · Emperor Wu made shadow puppets himself and took them to Indonesia.</div></div>
       </div>
       </div>
     </div>
@@ -293,7 +276,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="10" data-p="3">
-<div class="phead"><span class="pso">Phần 3/8</span> · 📖 Read · Shadow plays in China · câu 2–5</div>
+<div class="phead"><span class="pso">Phần 2/7</span> · 📖 Read · Shadow plays in China · câu 2–5</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -312,15 +295,14 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <div class="qhead">Questions 2–3 · Multiple choice</div>
         <span class="qrule">Choose the correct letter, <b>a</b>, <b>b</b> or <b>c</b></span>
         <div class="qvi">Look for the cause — <i>what</i> made it happen?</div>
-        <div class="qitem" data-qn="19" data-khoanh="a puppet master controls the shape"><div class="qt"><span class="qno">2</span>In a shadow play, what makes the story <b>come to life</b>?</div><div class="qopt" data-q="q1">a · Music fills the room.</div><div class="qopt" data-q="q1" data-ok="">b · A puppet master controls the shape behind the screen.</div><div class="qopt" data-q="q1">c · The room becomes dark.</div></div>
+        <div class="qitem" data-qn="19" data-khoanh="a puppet master controls the shape"><div class="qt"><span class="qno">2</span>In a shadow play, what makes the story <b>come to life</b>?</div><div class="qopt" data-q="q1">a · Music fills the room before the shape appears.</div><div class="qopt" data-q="q1" data-ok="">b · A puppet master controls the shape behind the screen.</div><div class="qopt" data-q="q1">c · The room becomes dark and a light comes on.</div></div>
         <div class="qitem" data-qn="20" data-khoanh="the worker surprised the emperor with a shadow play|As a result, the emperor was very happy"><div class="qt"><span class="qno">3</span>Why was the emperor very happy?</div><div class="qopt" data-q="q2" data-ok="">a · His worker put on a shadow play for him.</div><div class="qopt" data-q="q2">b · He married his wife in a shadow play.</div><div class="qopt" data-q="q2">c · His wife got better after a shadow play.</div></div>
       </div>
       <div class="qgroup">
         <div class="qhead">Questions 4–5 · Complete the sentences</div>
         <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-        <div class="qvi">Read paragraphs 1–2, then write one word in each gap.</div>
         <div class="qitem" data-qn="23"><div class="qline"><span class="qno">4</span>The emperor did not want to lead the country because he felt <input class="gap" data-a="sad" placeholder="adjective">.</div></div>
-        <div class="qitem" data-qn="24"><div class="qline"><span class="qno">5</span>Many Chinese shadow plays tell old stories and <input class="gap" data-a="folktales" placeholder="noun">.</div></div>
+        <div class="qitem" data-qn="24"><div class="qline"><span class="qno">5</span>Many Chinese shadow plays tell old stories and <input class="gap" data-a="folktales|folk tales" placeholder="noun">.</div></div>
       </div>
       </div>
     </div>
@@ -329,7 +311,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="11" data-p="4">
-<div class="phead"><span class="pso">Phần 4/8</span> · 📖 Read · Java &amp; wayang kulit · câu 6–8</div>
+<div class="phead"><span class="pso">Phần 3/7</span> · 📖 Read · Java &amp; wayang kulit · câu 6–8</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -348,13 +330,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <div class="qhead">Questions 6–7 · Multiple choice</div>
         <span class="qrule">Choose the correct letter, <b>a</b>, <b>b</b> or <b>c</b></span>
         <div class="qvi">Paragraph 3 — Indonesia and the island of Java.</div>
-        <div class="qitem" data-qn="25" data-khoanh="to explain the Hindu religion"><div class="qt"><span class="qno">6</span>Why may traders and priests have used shadow plays in Java?</div><div class="qopt" data-q="q7">a · to teach history</div><div class="qopt" data-q="q7" data-ok="">b · to explain the Hindu religion</div><div class="qopt" data-q="q7">c · to teach politics</div></div>
-        <div class="qitem" data-qn="26" data-khoanh="because people today are interested in these topics"><div class="qt"><span class="qno">7</span>Why are most plays in Java now about local events and politics?</div><div class="qopt" data-q="q8" data-ok="">a · People today are interested in these topics.</div><div class="qopt" data-q="q8">b · The old stories were lost.</div><div class="qopt" data-q="q8">c · The puppets are too old.</div></div>
+        <div class="qitem" data-qn="25" data-khoanh="to explain the Hindu religion"><div class="qt"><span class="qno">6</span>Why may traders and priests have used shadow plays in Java?</div><div class="qopt" data-q="q7">a · to teach people local history</div><div class="qopt" data-q="q7" data-ok="">b · to explain the Hindu religion</div><div class="qopt" data-q="q7">c · to talk about local politics</div></div>
+        <div class="qitem" data-qn="26" data-khoanh="because people today are interested in these topics"><div class="qt"><span class="qno">7</span>Why are most plays in Java now about local events and politics?</div><div class="qopt" data-q="q8" data-ok="">a · People today are interested in these topics.</div><div class="qopt" data-q="q8">b · Other religions became common on the island.</div><div class="qopt" data-q="q8">c · Nobody performs the old stories now.</div></div>
       </div>
       <div class="qgroup">
         <div class="qhead">Question 8 · Complete the sentences</div>
         <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-        <div class="qvi">Read paragraph 3, then write one word in each gap.</div>
         <div class="qitem" data-qn="30"><div class="qline"><span class="qno">8</span>When other religions became common, the plays and puppets <input class="gap" data-a="changed" placeholder="verb (past)">.</div></div>
       </div>
       </div>
@@ -364,7 +345,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="12" data-p="5">
-<div class="phead"><span class="pso">Phần 5/8</span> · ✔ True or False · câu 9–12</div>
+<div class="phead"><span class="pso">Phần 4/7</span> · ✔ True or False · câu 9–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -382,10 +363,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="qgroup">
         <div class="qhead">Questions 9–11 · True / False</div>
         <span class="qrule">Do the statements agree with the passage? <b>TRUE</b> — the text agrees · <b>FALSE</b> — the text says the opposite</span>
-        <div class="qvi">Answer on your own device first. Then I will ask two or three students: which sentence in the text helped you?</div>
+        <div class="qvi">Answer first. Then find the sentence in the text that helped you.</div>
         <div class="qvi-vi">👉 TRUE = bài nói đúng vậy · FALSE = bài nói ngược lại. Tìm câu trong bài giúp em.</div>
         <div class="qitem" data-khoanh="Music fills the room, and then" data-qn="32"><div class="tfrow tfcheck"><div class="qt"><span class="qno">9</span>In a shadow play, the music starts before the shadow appears on the screen.</div><div class="tfwrap"><div class="qopt" data-q="tf22" data-ok="">True</div><div class="qopt" data-q="tf22">False</div></div></div></div>
-        <div class="qitem" data-khoanh="first started in China" data-qn="31"><div class="tfrow tfcheck"><div class="qt"><span class="qno">10</span>According to paragraph 2, some people believe shadow puppets first started in Indonesia.</div><div class="tfwrap"><div class="qopt" data-q="tf21">True</div><div class="qopt" data-q="tf21" data-ok="">False</div></div><span class="fix">✎ Paragraph 2: some people believe they started in <b>China</b>.</span></div></div>
+        <div class="qitem" data-khoanh="first started in China" data-qn="31"><div class="tfrow tfcheck"><div class="qt"><span class="qno">10</span>Paragraph 2 says that some people believe shadow puppets first started in Indonesia.</div><div class="tfwrap"><div class="qopt" data-q="tf21">True</div><div class="qopt" data-q="tf21" data-ok="">False</div></div><span class="fix">✎ Paragraph 2: some people believe they started in <b>China</b>.</span></div></div>
         <div class="qitem" data-khoanh="That evening" data-qn="34"><div class="tfrow tfcheck"><div class="qt"><span class="qno">11</span>The worker showed the shadow play to the emperor in the morning.</div><div class="tfwrap"><div class="qopt" data-q="tf24">True</div><div class="qopt" data-q="tf24" data-ok="">False</div></div><span class="fix">✎ The worker showed the play <b>that evening</b>.</span></div></div>
       </div>
       <div class="qgroup">
@@ -400,17 +381,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="18" data-p="6" id="extra">
-<div class="phead"><span class="pso">Phần 6/8 · EXTRA</span> · 🔎 Word Hunt · Round 1 · câu 13–17</div>
+<div class="phead"><span class="pso">Phần 5/7 · EXTRA</span> · 🔎 Word Hunt · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-green"><span class="dot"></span>✍ Use the text · not graded</div>
-  <h2>Use the text to complete your frame.</h2>
-  <div class="spStep"><span class="st xong"><b>✓</b><i>read</i></span><span class="ar">→</span><span class="st xong"><b>✓</b><i>check</i></span><span class="ar">→</span><span class="st on"><b>3</b><i>use the text</i></span></div><div class="spStepTen">use the text</div>
-  <div class="vi">Dùng thông tin trong bài để hoàn thành khung. Chạm một kết quả + một lý do, rồi đọc cả câu.</div>
-  <div class="card"><div class="big"><span class="spO"></span> <b>because</b> <span class="spO"></span>.</div><div class="sub">⭐ Challenge: <b>As a result,</b> <span class="spO"></span>.</div></div>
-  <div class="grid twocol">
-    <div class="card"><div class="nlab">🎯 Result (tap)</div></div>
-    <div class="card"><div class="nlab">❓ Reason (tap)</div></div>
+  <h2>Hide the “because”! 🎭</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>read</i></span> <span class="ar">→</span> <span class="st xong"><b>✓</b> <i>check</i></span> <span class="ar">→</span> <span class="st on"><b>3</b> <i>use the text</i></span></div><div class="spStepTen">use the text</div>
+  <div class="vi">① Viết lý do lấy từ đoạn 3, có because. ② Viết hai câu về chuyện của em, KHÔNG dùng because. Cả lớp nghe rồi tìm nguyên nhân.</div>
+  <div class="note">
+    <div class="sub"><b>Write 3 sentences: 1 from the text, 2 about you.</b> <span>⏱ 3 min</span></div>
+    <div class="utHai">
+      <div class="utThe"><div class="utBadge utB1"><i>1</i>From the text</div><details class="utDoan utTieu"><summary>📖 Read paragraph 3 again ▾</summary><div>Indonesia, especially the island of Java, also has a long history of shadow plays. People there call them wayang kulit. The puppets may have come from India more than 1,000 years ago. Traders and priests may have used shadow plays to explain the Hindu religion. Over the years, other religions, like Islam and Buddhism, became more common on the island, so the plays and puppets changed. People still perform the old stories. However, most plays are now about local events and politics because people today are interested in these topics.</div></details>
+        <div class="big">Most plays in Java are now about local events <b>because</b> <span class="spO"></span>.</div>
+        <div class="ldMo"><div class="utChip"><span>👥 people today</span> · <span>💡 interested in …</span></div></div></div>
+    </div>
+    <div class="utPhai"><div class="utBadge utB2"><i>2</i>Your idea</div><div class="big utThem"><b>A true story:</b> <span class="spO"></span>. <span class="spO"></span>. <b>(No “because”!)</b></div><div class="utIdea"><div class="utIdeaDs"><div class="utChip"><b class="utIdeaNhan">first:</b> <span>I forgot my key</span> · <span>I missed the bus</span> · <span>it rained all night</span> · <span>my phone died</span></div><div class="utChip"><b class="utIdeaNhan">then:</b> <span>I waited outside</span> · <span>I was late for class</span> · <span>our street was wet</span> · <span>I couldn’t call my mom</span></div></div></div></div>
+    <div class="sub rev utHelp">🔑 Sample: ① Most plays in Java are now about local events because people today are interested in these topics. ② I forgot my key. I waited outside for an hour.</div>
   </div>
-  <div class="sub rev utHelp">🔑 Sample answer: <i>The emperor was very happy because his worker put on a shadow play for him.</i> · <i>The plays in Java changed because other religions became common.</i></div></details>
+  <div class="hg3tai">👂 Listen: <b>Why did it happen? Type: because he / she …</b></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Word Hunt · Round 1</div><div class="vgHang"></div>
   <h2>Find it fast 🔎</h2>
 <div class="vi">👀 Từ / cụm từ hiện ở khung vàng → chạm đúng chỗ ấy trong đoạn văn. Nhanh + đúng = nhiều điểm ⏱</div>
@@ -434,7 +420,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="19" data-p="7">
-<div class="phead"><span class="pso">Phần 7/8 · EXTRA</span> · ✍ Vocabulary B · fill the gap · câu 18–22</div>
+<div class="phead"><span class="pso">Phần 6/7 · EXTRA</span> · ✍ Vocabulary B · fill the gap · câu 18–22</div>
 
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Vocabulary · complete the sentences</div>
   <h2>Which word fits? 🎭</h2>
@@ -445,19 +431,19 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="crow" data-qn="87"><span class="qno">19</span>This tale is more than one <select class="gap" data-a="century"><option value="">— choose —</option><option value="culture">culture</option><option value="custom">custom</option><option value="century">century</option><option value="festival">festival</option></select> old — people were telling it in 1900.</div>
     <div class="crow" data-qn="88"><span class="qno">20</span>Rice is a <select class="gap" data-a="common"><option value="">— choose —</option><option value="religious">religious</option><option value="digital">digital</option><option value="modern">modern</option><option value="common">common</option></select> food in Asia; almost every family eats it.</div>
     <div class="crow" data-qn="89"><span class="qno">21</span>The Little Prince is my <select class="gap" data-a="favorite"><option value="">— choose —</option><option value="favorite">favorite</option><option value="common">common</option><option value="religious">religious</option><option value="modern">modern</option></select> book — I have read it five times.</div>
-    <div class="crow" data-qn="90"><span class="qno">22</span>Many old stories have a <select class="gap" data-a="religious"><option value="">— choose —</option><option value="common">common</option><option value="religious">religious</option><option value="favorite">favorite</option><option value="modern">modern</option></select> meaning and are told at the temple.</div>
+    <div class="crow" data-qn="90"><span class="qno">22</span>Many old stories have a <select class="gap" data-a="religious"><option value="">— choose —</option><option value="wooden">wooden</option><option value="religious">religious</option><option value="favorite">favorite</option><option value="digital">digital</option></select> meaning and are told at the temple.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="20" data-p="8">
-<div class="phead"><span class="pso">Phần 8/8 · EXTRA</span> · 🔎 Word Hunt · Round 2 · câu 23–27</div>
+<div class="phead"><span class="pso">Phần 7/7 · EXTRA</span> · 🔎 Word Hunt · Round 2 · câu 23–27</div>
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Word Hunt · Round 2 · ở nhà</div><div class="vgHang"></div>
   <h2>Find it fast 🔎</h2>
 <div class="vi">👀 Đọc nghĩa tiếng Anh → chạm đúng từ / cụm từ có nghĩa ấy trong đoạn văn (đúng dạng chữ: có thể có -s, -ed…) ⏱</div>
   <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
+  <div class="dictGhi">⭐ Bắt buộc ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
   <div class="whCho"></div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">23</span></span>Find the word that means: <i class="whDich">to be seen</i> <input class="gap" data-a="appears" readonly></div>
@@ -478,8 +464,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Trước buổi học sau…</h2>
 <div class="vi">Việc cần làm trước buổi sau — làm ở nhà. Nộp trước hạn: cộng điểm thi đua buổi sau; nộp trễ chỉ được một nửa điểm.</div>
-  <div class="sub">✅ <b>Bắt buộc:</b> làm lại câu sai · đọc lại bài <i>The Shadow World</i> · giữ câu em viết ở slide «Use the text». · làm phần Extra.</div>
-  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>📖 Đọc lại bài · xem lại câu em viết ở «Use the text»</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnNut nv nvBat"><b class="nvSo">5</b>🔎 Word Hunt vòng 2</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
   <div class="sub">👋 Hẹn gặp em ở <span class="glow">Bài 2 — Descriptive Language &amp; Cause–Effect Grammar</span>! ✍️</div>
 </section>
 </main>
@@ -494,7 +479,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2RWC4L1', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"pi1": {"buoc": ["Đọc đoạn 1, tìm chữ chỉ CHỖ: <i>behind</i>.", "<i>«A light comes on behind a white screen»</i> và <i>«Behind the screen, a puppet master controls the shape»</i>: đèn và người điều khiển đều ở SAU màn.", "Người xem ngồi phía bên kia nên chỉ thấy cái bóng. Đó là hình B."], "vi_sao_sai": "Hình <b>A</b>: người điều khiển đứng trước màn, người xem thấy cả người lẫn con rối, không còn là bóng nữa. Hình <b>C</b>: đèn nằm phía người xem, nên họ cũng không thấy bóng. Câu đoán không chấm điểm: đoán trước rồi đọc để soát lại mới là việc chính."}, "tf22": {"buoc": ["Tìm chữ «Music» ở đoạn 1.", "Câu nguồn: «Music fills the room and then a shadowy shape appears on the screen.»", "«and then» = rồi sau đó → nhạc có trước, bóng hiện sau → TRUE."], "vi_sao_sai": "Nhiều em chọn <b>False</b> vì câu trước đó kể đèn bật sau tấm màn trắng, tưởng bóng hiện trước. Nhưng câu về NHẠC và BÓNG có chữ «then» — nhạc trước, bóng sau."}, "q19": {"buoc": ["Ý chính phải trùm cả bài. Xem mỗi đoạn nói gì: đoạn 1 múa rối bóng là gì, đoạn 2 China, đoạn 3 Indonesia.", "Đoạn 2: «a favorite form of entertainment in China». Đoạn 3: «also has a long history of shadow plays».", "Hai nước, cùng một cách kể chuyện được nhiều người thích → b."], "vi_sao_sai": "Nhiều em chọn <b>a</b> vì bài có chữ weddings và festivals. Đó chỉ là một chi tiết ở đoạn 2, và chữ <b>only</b> làm câu sai. <b>c</b> sai: người làm con rối là một người làm việc cho vua, không phải vua."}, "q1": {"buoc": ["Tìm cụm «come to life» ở đoạn 1: «This causes the story to come to life.»", "<b>This</b> chỉ việc ở câu ngay trước: «Behind the screen, a puppet master controls the shape.»", "Có người điều khiển con rối thì câu chuyện mới sống động → b."], "vi_sao_sai": "Nhiều em chọn <b>c</b> vì «The room darkens» là câu đầu tiên của bài. Cả ba việc đều có trong đoạn 1, nhưng «This causes» đứng ngay sau câu nói về puppet master. Ánh đèn và tiếng nhạc (<b>a</b>) tới trước đó."}, "q2": {"buoc": ["Tìm chữ happy ở đoạn 2: «As a result, the emperor was very happy.»", "<b>As a result</b> = kết quả là. Nguyên nhân nằm ở câu trước: «the worker surprised the emperor with a shadow play».", "Người làm việc cho vua diễn múa rối bóng cho vua xem → a."], "vi_sao_sai": "Nhiều em chọn <b>c</b> vì bài có nhắc vợ của vua. Nhưng bà «had died» = đã mất, không thể khoẻ lại. <b>b</b> không có trong bài: con rối chỉ được làm cho giống bà."}, "q7": {"buoc": ["Tìm hai chữ <b>traders</b> và <b>priests</b> ở đoạn 3.", "«Traders and priests may have used shadow plays to explain the Hindu religion.»", "to explain nói mục đích: để giải thích đạo Hindu → b."], "vi_sao_sai": "Nhiều em chọn <b>c</b> vì đoạn 3 có «local events and politics». Câu ấy nói các vở diễn NGÀY NAY, có chữ now. Câu hỏi hỏi chuyện ngày xưa của thương nhân và thầy tu. <b>a</b>: bài không nói dạy lịch sử."}, "q8": {"buoc": ["Câu hỏi có <b>now</b> và <b>local events and politics</b> → tìm ở câu cuối đoạn 3.", "«because people today are interested in these topics». Sau <b>because</b> là lý do.", "Người ngày nay quan tâm tới các chủ đề ấy → a."], "vi_sao_sai": "Nhiều em chọn <b>b</b> vì câu ấy đứng ngay phía trên. Nhưng tôn giáo mới chỉ làm vở diễn và con rối thay đổi; còn vì sao BÂY GIỜ diễn chuyện địa phương thì bài nói rõ sau chữ <b>because</b>. <b>c</b> ngược bài: «People still perform the old stories.»"}, "tf21": {"buoc": ["Câu hỏi chỉ rõ <b>paragraph 2</b> → đọc câu đầu đoạn 2.", "«Some people believe that shadow puppets first started in China about 2,000 years ago.»", "Bài nói China, câu hỏi nói Indonesia → <b>False</b>."], "vi_sao_sai": "Nhiều em chọn <b>True</b> vì Indonesia cũng có trong bài. Nhưng Indonesia nằm ở đoạn 3, không phải đoạn 2. Trong câu True/False, sai một cái tên là cả câu sai."}, "tf24": {"buoc": ["Tìm chỗ <b>the worker</b> diễn cho vua xem ở đoạn 2.", "«That evening, the worker surprised the emperor with a shadow play.»", "evening = buổi tối, câu hỏi nói morning = buổi sáng → <b>False</b>."], "vi_sao_sai": "Nhiều em chọn <b>True</b> vì gần hết câu đều đúng: có người làm, có vở rối, có vua. Chỗ sai nằm ở chữ chỉ thời gian cuối câu. Làm True/False, em soát cả giờ giấc và con số."}, "q20": {"buoc": ["Tìm <b>weddings and religious festivals</b> ở đoạn 2.", "«Because of their popularity, people often watched these plays at weddings and religious festivals.»", "popularity = sự được nhiều người thích, cùng gốc với popular → b."], "vi_sao_sai": "Nhiều em chọn <b>c</b> vì thấy chữ religious. Chữ ấy tả loại lễ hội, không phải lý do. Dùng rối để giảng đạo là chuyện ở Java, đoạn 3. <b>a</b>: bài không nói vua bắt diễn ở đám cưới."}, "#10.4": {"buoc": ["Vì sao vua không muốn trị nước?", "«Because he was <b>sad</b>» → điền sad."], "vi_sao_sai": "Vợ vua mất nên ông buồn. Bài không nói ông mệt."}, "#10.5": {"buoc": ["Kịch bóng Trung Quốc kể truyện gì?", "«old stories and <b>folktales</b>» → điền folktales."], "vi_sao_sai": "Tôn giáo là phần về <b>Java</b>, ở đoạn khác."}, "#11.8": {"buoc": ["Tôn giáo khác tới thì kịch và con rối ra sao?", "«the plays and puppets <b>changed</b>» → điền changed."], "vi_sao_sai": "<b>common</b> là phổ biến, nói về các tôn giáo khác. Kịch và con rối thì <b>thay đổi</b>."}, "#19.18": {"buoc": ["Nửa sau truyện có thêm nhân vật mới.", "Xuất hiện là <b>appear</b> → điền appear."], "vi_sao_sai": "<b>discover</b> là tìm ra, cần một thứ theo sau. Nhân vật mới thì xuất hiện: appear."}, "#19.19": {"buoc": ["Từ 1900 tới nay là hơn 100 năm.", "Một trăm năm là một <b>century</b> → điền century."], "vi_sao_sai": "<b>culture</b> là văn hoá. Ở đây cần chữ chỉ khoảng thời gian: hơn một thế kỷ."}, "#19.20": {"buoc": ["Nhà nào gần như cũng ăn cơm.", "Phổ biến là <b>common</b> → điền common."], "vi_sao_sai": "<b>religious</b> là thuộc về tôn giáo."}, "#19.21": {"buoc": ["Đọc quyển ấy năm lần rồi.", "Yêu thích là <b>favorite</b> → điền favorite."], "vi_sao_sai": "<b>common</b> là phổ biến với nhiều người, còn đây là <b>của mình</b>."}, "#19.22": {"buoc": ["Truyện được kể ở đền chùa.", "Thuộc tôn giáo là <b>religious</b> → điền religious."], "vi_sao_sai": "<b>favorite</b> là yêu thích. Truyện kể ở đền chùa thì mang ý nghĩa tôn giáo: religious."}, "#20.23": {"buoc": ["Cần động từ nghĩa là <b>hiện ra</b>, để người ta nhìn thấy.", "«a shadowy shape <b>appears</b> on the screen» → điền appears, giữ đuôi -s như trong bài."], "vi_sao_sai": "<b>fills</b> là lấp đầy, chủ ngữ là music."}, "#20.24": {"buoc": ["Cần danh từ nghĩa là <b>một trăm năm</b>.", "«the early 20th <b>century</b>» → điền century."], "vi_sao_sai": "<b>After that</b> chỉ nói chuyện xảy ra sau. 20th century là thế kỷ 20, dài một trăm năm."}, "#20.25": {"buoc": ["Cần tính từ nghĩa là <b>thấy ở nhiều nơi</b>.", "«became more <b>common</b> on the island» → điền common."], "vi_sao_sai": "<b>like</b> ở đây là «như là», để kể tên tôn giáo."}, "#20.26": {"buoc": ["Cần tính từ nghĩa là <b>được thích hơn</b>.", "«a <b>favorite</b> wife of Emperor Wu» → điền favorite."], "vi_sao_sai": "Bài không nói bà là vợ thứ mấy."}, "#20.27": {"buoc": ["Cần động từ nghĩa là <b>đứng đầu, điều khiển</b>.", "«not even <b>lead</b> the country» → điền lead."], "vi_sao_sai": "<b>want</b> là muốn. Đứng đầu một nước là <b>lead</b> the country."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -647,9 +632,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -658,6 +643,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -680,17 +666,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

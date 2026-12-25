@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-C2L2 · Describing Places · làm bài</title>
+<title>A1 LS Ch2 L2 · Describing Places · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,121 +217,94 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1LSC2L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-C2L2 · Describing Places</h1>
+<h1>A1 LS Ch2 L2 · Describing Places</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="10" data-p="1">
-<div class="phead"><span class="pso">Phần 1/3</span> · Grammar A · practice · câu 1–7</div>
+<section class="phan" data-si="8" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Grammar A · practice · câu 1–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Skill · Describing places</summary><div class="kick"><span class="dot"></span>Speaking skill</div>
   <h2>Describing <span class="glow">places</span> 📍</h2>
-  <div class="sub">We describe a place so the listener can <b>see it</b> in their mind.</div>
-  <div class="vi">Mô tả nơi chốn để người nghe hình dung được.</div>
-  <div class="grid">
-    <div class="sub"><b>1 · What is in a place?</b> → <b>There is</b> a… · <b>There are</b>… · It <b>has</b>…</div>
-    <div class="sub"><b>2 · Where is it?</b> → Use a <b>preposition</b>: on, in, next to, between, above, under, in front of, behind.</div>
-    <div class="sub"><b>3 · What is it like?</b> → noun + <b>be</b> + adjective: The room <b>is big</b>. The rooms <b>are bright</b>.</div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · describing places</summary><div class="kick k-lav"><span class="dot"></span>Grammar for speaking</div>
-  <h2>Two ways to describe a place 🧩</h2>
-  <div class="vi">Hai khuôn câu: nói có gì (there is/are, has) và nói nó như thế nào (be + tính từ).</div>
-  <div class="gt">
-    <div class="gc">✔ Say what is there — <i>There is a garden. · There are many flowers. · The hotel has a gym. It doesn’t have a pool.</i></div>
-    <div class="gc">✔ Say what it is like — <i>The rooms are big. · The hotel is beautiful.</i></div>
-  </div>
-  <div class="sub">💡 One thing → is · many things → are</div>
-  <details class="gmGoi" data-gm="A1LSCH2L2-NP"><summary class="gmNut">📖 More: examples · quick test</summary><div class="gt"><div class="gc"><b>More examples</b><br>It is near. It is not far.<br>The building is tall.<br>The hotel has many books.</div><div class="gc"><b>Quick test</b><br>Are you saying what is there, or what it is like?</div></div></details></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar A · prepositions</summary><h2>Prepositions of location 📍</h2>
+  <div class="vi">Tả nơi chốn: có gì · ở đâu · trông thế nào — để người nghe hình dung được.</div>
+  <div class="grid"><div class="card"><div class="big">1 · What is there? → <b>There is</b> a garden.</div></div><div class="card"><div class="big">2 · Where is it? → It is <b>next to</b> the gym.</div></div><div class="card"><div class="big">3 · What is it like? → It <b>is big</b>.</div></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar A · prepositions</summary><h2>Prepositions of location 📍</h2>
   <div class="vi">Vị trí: in, on, next to, between, above/over, below/under, in front of, in back of/behind.</div>
-  <div class="grid">
-    <div class="card"><div>📦⬆️</div><div class="big">on</div></div>
-    <div class="card"><div>📦🔲</div><div class="big">in</div></div>
-    <div class="card"><div>⬆️📦</div><div class="big">above / over</div></div>
-    <div class="card"><div>📦⬇️</div><div class="big">below / under</div></div>
-    <div class="card"><div>🔲↔️📦</div><div class="big">next to</div></div>
-    <div class="card"><div>🔲📦🔲</div><div class="big">between</div></div>
-    <div class="card"><div>📦🧍</div><div class="big">in front of</div></div>
-    <div class="card"><div>🧍📦</div><div class="big">in back of / behind</div></div>
-  </div></details>
-<div class="cham"><div class="kick k-green"><span class="dot"></span>Game 1 · which preposition?</div>
+  <div class="grid gioiTu"><div class="card"><div><div class="big">in</div><div class="sub">The students are <b>in</b> the classroom.</div></div></div> <div class="card"><div><div class="big">on</div><div class="sub">The clock is <b>on</b> the wall.</div></div></div> <div class="card"><div><div class="big">above / over</div><div class="sub">The clock is <b>above</b> the desk.</div></div></div> <div class="card"><div><div class="big">below / under</div><div class="sub">The blackboard is <b>under</b> the clock.</div></div></div> <div class="card"><div><div class="big">next to</div><div class="sub">The tree is <b>next to</b> the school.</div></div></div> <div class="card"><div><div class="big">between</div><div class="sub">The tree is <b>between</b> two hotels.</div></div></div> <div class="card"><div><div class="big">in front of</div><div class="sub">The tree is <b>in front of</b> the building.</div></div></div> <div class="card"><div><div class="big">in back of / behind</div><div class="sub">The tree is <b>behind</b> the school.</div></div></div></div></details>
+<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Grammar A · prepositions</div>
   <h2>Complete the sentences</h2>
-  <div class="vi">Đọc cả câu — vế sau cho biết giới từ nào đúng. Bấm chọn — 🔑 mới hiện đáp án.</div>
+  <div class="vi">Đọc cả câu — vế sau cho biết giới từ nào đúng. Bấm chọn — nộp xong mới hiện đáp án.</div>
   <div class="grid twocol">
-    <div class="crow" data-qn="31"><span class="qno">1</span> I can’t see the board. A tall student is … me.
-      <span class="qopt inline" data-q="g31" data-ok="">in front of</span><span class="qopt inline" data-q="g31">under</span><span class="qopt inline" data-q="g31">between</span></div>
-    <div class="crow" data-qn="2"><span class="qno">2</span> There are pictures … the wall.
-      <span class="qopt inline" data-q="g2">in</span><span class="qopt inline" data-q="g2" data-ok="">on</span><span class="qopt inline" data-q="g2">under</span></div>
-    <div class="crow" data-qn="33"><span class="qno">3</span> My bag is … my desk. It is on the floor.
-      <span class="qopt inline" data-q="g33">on</span><span class="qopt inline" data-q="g33">above</span><span class="qopt inline" data-q="g33" data-ok="">under</span></div>
-    <div class="crow" data-qn="4"><span class="qno">4</span> There are 20 students … the classroom.
-      <span class="qopt inline" data-q="g4" data-ok="">in</span><span class="qopt inline" data-q="g4">on</span><span class="qopt inline" data-q="g4">above</span></div>
-    <div class="crow" data-qn="35"><span class="qno">5</span> The light is … the table. Look up and you can see it!
-      <span class="qopt inline" data-q="g35">under</span><span class="qopt inline" data-q="g35" data-ok="">above</span><span class="qopt inline" data-q="g35">in</span></div>
-    <div class="crow" data-qn="36"><span class="qno">6</span> The bank is … the café. They are side by side.
-      <span class="qopt inline" data-q="g36">between</span><span class="qopt inline" data-q="g36">in</span><span class="qopt inline" data-q="g36" data-ok="">next to</span></div>
-    <div class="crow" data-qn="8"><span class="qno">7</span> The classroom is … the office and the music room.
-      <span class="qopt inline" data-q="g8" data-ok="">between</span><span class="qopt inline" data-q="g8">in</span><span class="qopt inline" data-q="g8">on</span></div>
+    <div class="crow" data-qn="2"><span class="qno">1</span> There are pictures … the wall.<i class="xd"></i><span class="qopt inline" data-q="g2">in</span><span class="qopt inline" data-q="g2" data-ok="">on</span><span class="qopt inline" data-q="g2">under</span></div>
+    <div class="crow" data-qn="33"><span class="qno">2</span> My bag is … my desk. It is on the floor.<i class="xd"></i><span class="qopt inline" data-q="g33">on</span><span class="qopt inline" data-q="g33">above</span><span class="qopt inline" data-q="g33" data-ok="">under</span></div>
+    <div class="crow" data-qn="35"><span class="qno">3</span> The light is … the table. Look up and you can see it!<i class="xd"></i><span class="qopt inline" data-q="g35">under</span><span class="qopt inline" data-q="g35" data-ok="">above</span><span class="qopt inline" data-q="g35">in</span></div>
+    <div class="crow" data-qn="8"><span class="qno">4</span> The classroom is … the office and the music room.<i class="xd"></i><span class="qopt inline" data-q="g8" data-ok="">between</span><span class="qopt inline" data-q="g8">in</span><span class="qopt inline" data-q="g8">on</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="2">
-<div class="phead"><span class="pso">Phần 2/3</span> · 🎧 Listen · Campus call · Q8–16 · câu 8–16</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Grammar B · Unscramble</summary><div class="kick k-amber"><span class="dot"></span>Game 2 · 🧩 unscramble</div>
-  <h2>Make the sentence — think for 30 seconds!</h2>
-  <div class="vi">Xếp lại các từ thành câu đúng — em tự xếp, thầy gọi 2–3 em.</div>
-  <div class="grid twocol">
-    <div class="card"><div class="sub">1 · is / a bus stop / there / in front of the hotel <details><summary>✓</summary><div>There is a bus stop in front of the hotel.</div></details></div></div>
-    <div class="card"><div class="sub">2 · tall windows / the classroom / has <details><summary>✓</summary><div>The classroom has tall windows.</div></details></div></div>
-    <div class="card"><div class="sub">3 · are / on the wall / there / many pictures <details><summary>✓</summary><div>There are many pictures on the wall.</div></details></div></div>
-    <div class="card"><div class="sub">4 · a swimming pool / does not have / it <details><summary>✓</summary><div>It does not have a swimming pool.</div></details></div></div>
-    <div class="card"><div class="sub">5 · between / the office / is / the room / and the gym <details><summary>✓</summary><div>The room is between the office and the gym.</div></details></div></div>
-    <div class="card"><div class="sub">6 · big / the rooms / are <details><summary>✓</summary><div>The rooms are big.</div></details></div></div>
-  </div></details>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 🎧 Listen · Junko &amp; Jessica · câu 5–12</div>
+
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · the call</div>
+      <div class="rhead">Audio · Questions 5–12</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_06a.mp3"></audio>
-        <div><div>Play the call</div><div class="lbl">Junko &amp; Jessica</div></div>
+        <div><div>▶ Play the call · 1:19</div><div class="lbl">Junko &amp; Jessica</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to the phone call, then answer the questions.</span> <span class="rs">(dormitory = ký túc xá)</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to the phone call twice.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 8–16</div>
-            <div class="rqs">
+      <div class="rhead">Questions 5–12</div>
+      <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 8 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe lấy ý chính: Jessica đang tả gì?</div>
-          <div class="qitem" data-qn="61" data-loi="4,13" id="cq61"><div class="qt"><span class="qno">8</span>What is Jessica describing?</div>
-            <div class="qopt" data-q="Q61" data-ok="">A · her school and classroom</div><div class="qopt" data-q="Q61">B · her family</div><div class="qopt" data-q="Q61">C · her hometown</div></div>
+          <div class="qhead">Question 5 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="64" data-loi="6" id="cq64" data-cum="6:is very beautiful and" data-cum-t="18.77-24.25"><div class="qt"><span class="qno">5</span>Why does Jessica like her campus?</div>
+            <div class="qopt" data-q="Q64" data-ok="">A · It is very beautiful and has everything.</div><div class="qopt" data-q="Q64">B · It is small and quiet, with few students.</div><div class="qopt" data-q="Q64">C · It is not far from her family’s home.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Questions 9–13 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền một từ.</div>
-          <div class="qitem" data-qn="10" data-loi="8" id="cq10"><div class="qline"><span class="qno">9</span>The campus has a lot of restaurants and <input class="gap" data-a="coffee" placeholder="ONE WORD"> shops.</div></div>
-          <div class="qitem" data-qn="11" data-loi="9" id="cq11"><div class="qline"><span class="qno">10</span>The <input class="gap" data-a="gym" placeholder="ONE WORD"> is next to the dormitory.</div></div>
-          <div class="qitem" data-qn="62" data-loi="10" id="cq62"><div class="qline"><span class="qno">11</span>There are beautiful <input class="gap" data-a="gardens|garden" placeholder="ONE WORD"> in front of every building.</div></div>
-          <div class="qitem" data-qn="63" data-loi="14" id="cq63"><div class="qline"><span class="qno">12</span>At the desks, you can sit or <input class="gap" data-a="stand" placeholder="ONE WORD">.</div></div>
-          <div class="qitem" data-qn="14" data-loi="16" id="cq14"><div class="qline"><span class="qno">13</span>There is a large video <input class="gap" data-a="screen" placeholder="ONE WORD"> on the wall.</div></div>
+          <div class="qhead">Questions 6–8 · Complete the notes</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
+          <div class="qitem" data-qn="10" data-loi="8" id="cq10" data-cum="8:has a lot of restaurants and coffee shops" data-cum-t="25.65-29.39"><div class="qline"><span class="qno">6</span>The campus has a lot of restaurants and <input class="gap" data-a="coffee" placeholder="ONE WORD"> shops.</div></div>
+          <div class="qitem" data-qn="62" data-loi="10" id="cq62" data-cum="10:there are beautiful gardens in front of every building" data-cum-t="34.56-38.7"><div class="qline"><span class="qno">7</span>There are beautiful <input class="gap" data-a="gardens" placeholder="ONE WORD"> in front of every building.</div></div>
+          <div class="qitem" data-qn="63" data-loi="14" id="cq63" data-cum="14:you can sit or stand" data-cum-t="48.68-56.05"><div class="qline"><span class="qno">8</span>At the desks, you can sit or <input class="gap" data-a="stand" placeholder="ONE WORD">.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Questions 14–16 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe lại và chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="64" data-loi="6" id="cq64"><div class="qt"><span class="qno">14</span>Why does Jessica like her campus?</div>
-            <div class="qopt" data-q="Q64" data-ok="">A · It is very beautiful and has everything.</div><div class="qopt" data-q="Q64">B · It is small and quiet.</div><div class="qopt" data-q="Q64">C · It is near her family’s home.</div></div>
-          <div class="qitem" data-qn="65" data-loi="16" id="cq65"><div class="qt"><span class="qno">15</span>Where are the computers in Jessica’s classroom?</div>
-            <div class="qopt" data-q="Q65" data-ok="">A · in the front of the room</div><div class="qopt" data-q="Q65">B · on every desk</div><div class="qopt" data-q="Q65">C · next to the window</div></div>
-          <div class="qitem" data-qn="66" data-loi="18" id="cq66"><div class="qt"><span class="qno">16</span>What does Jessica say at the end of the call?</div>
-            <div class="qopt" data-q="Q66">A · She wants to go to a new school.</div><div class="qopt" data-q="Q66">B · Her classes are not going well.</div><div class="qopt" data-q="Q66" data-ok="">C · She suggests her school to everyone.</div></div>
+          <div class="qhead">Question 9 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="65" data-loi="16" id="cq65" data-cum="16:in the front of the room" data-cum-t="60.59-70.31"><div class="qt"><span class="qno">9</span>Where are the computers in Jessica’s classroom?</div>
+            <div class="qopt" data-q="Q65" data-ok="">A · in the front of the room</div><div class="qopt" data-q="Q65">B · on the desks</div><div class="qopt" data-q="Q65">C · at the back of the room</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 10 · Complete the note</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
+          <div class="qitem" data-qn="14" data-loi="16" id="cq14" data-cum="16:there is a large video screen on the wall" data-cum-t="60.59-70.31"><div class="qline"><span class="qno">10</span>There is a large video <input class="gap" data-a="screen" placeholder="ONE WORD"> on the wall.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 11 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="66" data-loi="18" id="cq66" data-cum="18:school to everyone" data-cum-t="71.92-77.44"><div class="qt"><span class="qno">11</span>What does Jessica say at the end of the call?</div>
+            <div class="qopt" data-q="Q66">A · She likes the gym near her dormitory.</div><div class="qopt" data-q="Q66">B · Her dormitory room is too small.</div><div class="qopt" data-q="Q66" data-ok="">C · She suggests her school to everyone.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Think about the whole call</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài nghe rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="61" data-loi="4,13" id="cq61"><div class="qt"><span class="qno">12</span>What does Jessica mainly talk about?</div>
+            <div class="qopt" data-q="Q61" data-ok="">A · her school and classroom</div><div class="qopt" data-q="Q61">B · the gym and the restaurants</div><div class="qopt" data-q="Q61">C · her dormitory room</div></div>
         </div>
       </div>
     </div>
@@ -338,45 +312,85 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="20" data-p="3" id="extra">
-<div class="phead"><span class="pso">Phần 3/3 · EXTRA</span> · ⭐ Extra · How do you react? · câu 17–22</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🎭 Practice the conversation</summary><h2>Act it out — Junko &amp; Jessica</h2>
-  <div class="dvHuong">Round 1: the teacher reads Jessica, the class reads Junko. Round 2: swap roles and press «Keywords».<span class="vi"> — Lượt 1 thầy đọc vai Jessica, cả lớp đọc vai Junko; lượt 2 đổi vai, bấm «Keywords»: chỉ còn gợi ý.</span></div>
-  <div class="dvThem">🔍 Challenge: find all the <b>describing sentences</b> (There is / There are + a preposition).<span class="vi"> — Em tự tìm các câu mô tả trong hội thoại (30 giây).</span></div>
+<section class="phan" data-si="18" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 1/3 · practice</summary><h2>Act it out — Junko &amp; Jessica</h2>
+  <div class="spStep"><span class="st on"><b>1</b> <i>practice</i></span> <span class="ar">→</span> <span class="st"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">practice</div>
+  <div class="dvHuong">Round 1: the teacher reads Jessica, the class reads Junko. Round 2: swap roles and press «Keywords». At home: play, pause, and say the lines.<span class="vi"> — Lượt 1 thầy đọc vai Jessica, cả lớp đọc vai Junko; lượt 2 đổi vai, bấm «Keywords»: chỉ còn gợi ý.</span></div>
   <div class="dvDau"><span class="dvCap"></span><div class="dvPlay"><span class="dvVach"><span class="dvO" data-dv-toi="01" data-dv-vai="A"></span><span class="dvO" data-dv-toi="02" data-dv-vai="B"></span><span class="dvO" data-dv-toi="03" data-dv-vai="A"></span><span class="dvO" data-dv-toi="04" data-dv-vai="B"></span><span class="dvO" data-dv-toi="05" data-dv-vai="A"></span><span class="dvO" data-dv-toi="06" data-dv-vai="B"></span><span class="dvO" data-dv-toi="07" data-dv-vai="A"></span><span class="dvO" data-dv-toi="08" data-dv-vai="B"></span><span class="dvO" data-dv-toi="09" data-dv-vai="A"></span><span class="dvO" data-dv-toi="10" data-dv-vai="B"></span><span class="dvO" data-dv-toi="11" data-dv-vai="A"></span><span class="dvO" data-dv-toi="12" data-dv-vai="B"></span><span class="dvO" data-dv-toi="13" data-dv-vai="A"></span><span class="dvO" data-dv-toi="14" data-dv-vai="B"></span><span class="dvO" data-dv-toi="15" data-dv-vai="A"></span><span class="dvO" data-dv-toi="16" data-dv-vai="B"></span></span><span class="dvDem">0 / 16</span></div></div>
-  <div class="dvKhung dvDay" data-dv-mode="day"><div class="dvDong" data-dv-so="01" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="0.00" data-dv-den="4.86"><span class="dvAi">Junko</span><span class="dvChu"><span class="dvW">Hello?</span></span><span class="dvGoi">Hello?</span></div><div class="dvDong" data-dv-so="02" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="5.19" data-dv-den="6.27"><span class="dvAi">Jessica</span><span class="dvChu"><span class="dvW">Hi</span> <span class="dvW">Junko.</span> <span class="dvW">It’s</span> <span class="dvW">Jessica.</span></span><span class="dvGoi">Hi … It’s …</span></div><div class="dvDong" data-dv-so="03" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="6.92" data-dv-den="10.76"><span class="dvAi">Junko</span><span class="dvChu"><span class="dvW">Oh,</span> <span class="dvW">hi</span> <span class="dvW">Jessica!</span> <span class="dvW">How</span> <span class="dvW">are</span> <span class="dvW">your</span> <span class="dvW">classes</span> <span class="dvW">going?</span></span><span class="dvGoi">Oh, hi … How are your classes …?</span></div><div class="dvDong" data-dv-so="04" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="11.24" data-dv-den="14.75"><span class="dvAi">Jessica</span><span class="dvChu"><span class="dvW">They’re</span> <span class="dvW">going</span> <span class="dvW">well!</span> <span class="dvW">I</span> <span class="dvW">really</span> <span class="dvW">like</span> <span class="dvW">my</span> <span class="dvW">school.</span></span><span class="dvGoi">… going well … like my school.</span></div><div class="dvDong" data-dv-so="05" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="15.34" data-dv-den="18.31"><span class="dvAi">Junko</span><span class="dvChu"><span class="dvW">That’s</span> <span class="dvW">great!</span> <span class="dvW">What</span> <span class="dvW">do</span> <span class="dvW">you</span> <span class="dvW">like</span> <span class="dvW">about</span> <span class="dvW">it?</span></span><span class="dvGoi">That’s great! What do you like …?</span></div><div class="dvDong" data-dv-so="06" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="18.93" data-dv-den="23.98"><span class="dvAi">Jessica</span><span class="dvChu"><span class="dvW">Well,</span> <span class="dvW">the</span> <span class="dvW">campus</span> <span class="dvW">is</span> <span class="dvW">very</span> <span class="dvW">beautiful,</span> <span class="dvW">and</span> <span class="dvW">it</span> <span class="dvW">has</span> <span class="dvW">everything.</span></span><span class="dvGoi">… campus … beautiful … everything.</span></div><div class="dvDong" data-dv-so="07" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="24.51" data-dv-den="25.20"><span class="dvAi">Junko</span><span class="dvChu"><span class="dvW">Like</span> <span class="dvW">what?</span></span><span class="dvGoi">Like …?</span></div><div class="dvDong" data-dv-so="08" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="25.80" data-dv-den="38.39"><span class="dvAi">Jessica</span><span class="dvChu"><span class="dvW">It</span> <span class="dvW">has</span> <span class="dvW">a</span> <span class="dvW">lot</span> <span class="dvW">of</span> <span class="dvW">restaurants</span> <span class="dvW">and</span> <span class="dvW">coffee</span> <span class="dvW">shops.</span> <span class="dvW">The</span> <span class="dvW">gym</span> <span class="dvW">is</span> <span class="dvW">wonderful,</span> <span class="dvW">and</span> <span class="dvW">it</span> <span class="dvW">is</span> <span class="dvW">next</span> <span class="dvW">to</span> <span class="dvW">my</span> <span class="dvW">dormitory.</span> <span class="dvW">And</span> <span class="dvW">there</span> <span class="dvW">are</span> <span class="dvW">beautiful</span> <span class="dvW">gardens</span> <span class="dvW">in</span> <span class="dvW">front</span> <span class="dvW">of</span> <span class="dvW">every</span> <span class="dvW">building.</span></span><span class="dvGoi">… restaurants … coffee shops. The gym … next to … gardens in front of …</span></div><div class="dvDong" data-dv-so="09" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="38.99" data-dv-den="40.73"><span class="dvAi">Junko</span><span class="dvChu"><span class="dvW">Where</span> <span class="dvW">are</span> <span class="dvW">your</span> <span class="dvW">classrooms?</span></span><span class="dvGoi">Where are …?</span></div><div class="dvDong" data-dv-so="10" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="41.25" data-dv-den="45.92"><span class="dvAi">Jessica</span><span class="dvChu"><span class="dvW">They</span> <span class="dvW">are</span> <span class="dvW">in</span> <span class="dvW">between</span> <span class="dvW">the</span> <span class="dvW">restaurants</span> <span class="dvW">and</span> <span class="dvW">the</span> <span class="dvW">gym.</span> <span class="dvW">It’s</span> <span class="dvW">very</span> <span class="dvW">convenient.</span></span><span class="dvGoi">… in between … and … convenient.</span></div><div class="dvDong" data-dv-so="11" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="46.68" data-dv-den="48.12"><span class="dvAi">Junko</span><span class="dvChu"><span class="dvW">How</span> <span class="dvW">are</span> <span class="dvW">the</span> <span class="dvW">classrooms?</span></span><span class="dvGoi">How are …?</span></div><div class="dvDong" data-dv-so="12" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="48.84" data-dv-den="53.61"><span class="dvAi">Jessica</span><span class="dvChu"><span class="dvW">Really</span> <span class="dvW">nice!</span> <span class="dvW">Every</span> <span class="dvW">desk</span> <span class="dvW">can</span> <span class="dvW">either</span> <span class="dvW">be</span> <span class="dvW">tall</span> <span class="dvW">or</span> <span class="dvW">short.</span> <span class="dvW">You</span> <span class="dvW">can</span> <span class="dvW">sit</span> <span class="dvW">or</span> <span class="dvW">stand.</span></span><span class="dvGoi">Really nice! Every desk … tall or short … sit or stand.</span></div><div class="dvDong" data-dv-so="13" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="54.04" data-dv-den="57.47"><span class="dvAi">Junko</span><span class="dvChu"><span class="dvW">That’s</span> <span class="dvW">interesting.</span> <span class="dvW">Are</span> <span class="dvW">there</span> <span class="dvW">computers</span> <span class="dvW">on</span> <span class="dvW">the</span> <span class="dvW">desks?</span></span><span class="dvGoi">That’s interesting. Are there … on …?</span></div><div class="dvDong" data-dv-so="14" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="57.99" data-dv-den="69.97"><span class="dvAi">Jessica</span><span class="dvChu"><span class="dvW">There</span> <span class="dvW">are</span> <span class="dvW">a</span> <span class="dvW">few</span> <span class="dvW">computers</span> <span class="dvW">in</span> <span class="dvW">the</span> <span class="dvW">front</span> <span class="dvW">of</span> <span class="dvW">the</span> <span class="dvW">room.</span> <span class="dvW">But</span> <span class="dvW">there</span> <span class="dvW">aren’t</span> <span class="dvW">any</span> <span class="dvW">computers</span> <span class="dvW">on</span> <span class="dvW">the</span> <span class="dvW">desks.</span> <span class="dvW">There</span> <span class="dvW">is</span> <span class="dvW">a</span> <span class="dvW">large</span> <span class="dvW">video</span> <span class="dvW">screen</span> <span class="dvW">on</span> <span class="dvW">the</span> <span class="dvW">wall.</span></span><span class="dvGoi">There are a few … in the front … aren’t any … large video screen …</span></div><div class="dvDong" data-dv-so="15" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="70.62" data-dv-den="71.59"><span class="dvAi">Junko</span><span class="dvChu"><span class="dvW">How</span> <span class="dvW">cool!</span></span><span class="dvGoi">How cool!</span></div><div class="dvDong" data-dv-so="16" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="72.08" data-dv-den="77.13"><span class="dvAi">Jessica</span><span class="dvChu"><span class="dvW">Yes,</span> <span class="dvW">I</span> <span class="dvW">love</span> <span class="dvW">it</span> <span class="dvW">here!</span> <span class="dvW">I</span> <span class="dvW">suggest</span> <span class="dvW">this</span> <span class="dvW">school</span> <span class="dvW">to</span> <span class="dvW">everyone!</span></span><span class="dvGoi">… love it here … I suggest …</span></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🎭 Your own conversation</summary><div class="kick k-green"><span class="dot"></span>🎭 Step 3 · describe YOUR campus</div>
-  <h2>Tell a friend about your school! 🏫</h2>
-  <div class="vi">Em tự viết một hội thoại ngắn giữa em và một bạn — em viết cả hai vai, 4–6 dòng, dùng There is/are + giới từ.</div>
-  <div class="grid twocol">
-    <div class="card"><div class="big">📝 Plan (2 minutes)</div>
-      <div class="sub">What is on your campus? · <b>Where</b> is each place? · What is your classroom <b>like</b>? · What do you <b>like</b> about it?</div>
-      </div>
-    <div class="card"><div class="big">🎤 Speaking tips</div>
-      <div class="sub">👀 Look at the camera<br>✂️ Break sentences into small parts<br>😊 Smile and speak naturally</div>
-      <div class="vi">Nhìn vào camera khi nói · ngắt câu thành phần nhỏ · mỉm cười, nói tự nhiên.</div></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 💬 Thảo luận · Interesting places</summary><div class="kick k-green"><span class="dot"></span>💬 Discussion · three questions · not graded</div>
-  <h2>Interesting places 💬</h2>
-  <div class="vi">Mỗi câu: em tự nghĩ 30 giây, rồi thầy gọi 2–3 em. Không ghi chú, không thu âm, không chấm điểm.</div>
-  <div class="grid">
-    <div class="card"><div class="num">1</div><div class="big">Where did you go on your last trip? If you haven't been on a trip, where do you want to go?</div><div class="sub">I went to <b>…</b>. It was <b>great / beautiful</b>. / I want to go to <b>…</b> It looks <b>nice / cool</b>.</div></div>
-    <div class="card"><div class="num">2</div><div class="big">Your friend wants to visit your town this weekend. Choose one place. Tell your friend where you can go and what you can do there.</div><div class="sub">We can go to <b>…</b> It is <b>nice / great</b>. We can <b>…</b> there.</div></div>
-    <div class="card"><div class="num">3</div><div class="big">Do you want to visit this place with your family or with friends? Why?</div><div class="sub">I want to go with my <b>family / friends</b> because we can <b>…</b> together.</div></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
+  <div class="dvKhung dvDay" data-dv-mode="day"><div class="dvDong" data-dv-so="01" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="0.00" data-dv-den="4.86"><span class="dvAi">Junko</span>: <span class="dvChu"><span class="dvW">Hello?</span></span></div><div class="dvDong" data-dv-so="02" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="5.19" data-dv-den="6.27"><span class="dvAi">Jessica</span>: <span class="dvChu"><span class="dvW">Hi</span> <span class="dvW">Junko.</span> <span class="dvW">It’s</span> <span class="dvW">Jessica.</span></span></div><div class="dvDong" data-dv-so="03" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="6.92" data-dv-den="10.76"><span class="dvAi">Junko</span>: <span class="dvChu"><span class="dvW">Oh,</span> <span class="dvW">hi</span> <span class="dvW">Jessica!</span> <span class="dvW">How</span> <span class="dvW">are</span> <span class="dvW">your</span> <span class="dvW">classes</span> <span class="dvW">going?</span></span></div><div class="dvDong" data-dv-so="04" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="11.24" data-dv-den="14.75"><span class="dvAi">Jessica</span>: <span class="dvChu"><span class="dvW">They’re</span> <span class="dvW">going</span> <span class="dvW">well!</span> <span class="dvW">I</span> <span class="dvW">really</span> <span class="dvW">like</span> <span class="dvW">my</span> <span class="dvW">school.</span></span></div><div class="dvDong" data-dv-so="05" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="15.34" data-dv-den="18.31"><span class="dvAi">Junko</span>: <span class="dvChu"><span class="dvW">That’s</span> <span class="dvW">great!</span> <span class="dvW">What</span> <span class="dvW">do</span> <span class="dvW">you</span> <span class="dvW">like</span> <span class="dvW">about</span> <span class="dvW">it?</span></span></div><div class="dvDong" data-dv-so="06" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="18.93" data-dv-den="23.98"><span class="dvAi">Jessica</span>: <span class="dvChu"><span class="dvW">Well,</span> <span class="dvW">the</span> <span class="dvW">campus</span> <span class="dvW">is</span> <span class="dvW">very</span> <span class="dvW">beautiful,</span> <span class="dvW">and</span> <span class="dvW">it</span> <span class="dvW">has</span> <span class="dvW">everything.</span></span></div><div class="dvDong" data-dv-so="07" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="24.51" data-dv-den="25.20"><span class="dvAi">Junko</span>: <span class="dvChu"><span class="dvW">Like</span> <span class="dvW">what?</span></span></div><div class="dvDong" data-dv-so="08" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="25.80" data-dv-den="38.39"><span class="dvAi">Jessica</span>: <span class="dvChu"><span class="dvW">It</span> <span class="dvW">has</span> <span class="dvW">a</span> <span class="dvW">lot</span> <span class="dvW">of</span> <span class="dvW">restaurants</span> <span class="dvW">and</span> <span class="dvW">coffee</span> <span class="dvW">shops.</span> <span class="dvW">The</span> <span class="dvW">gym</span> <span class="dvW">is</span> <span class="dvW">wonderful,</span> <span class="dvW">and</span> <span class="dvW">it</span> <span class="dvW">is</span> <span class="dvW">next</span> <span class="dvW">to</span> <span class="dvW">my</span> <span class="dvW">dormitory.</span> <span class="dvW">And</span> <span class="dvW">there</span> <span class="dvW">are</span> <span class="dvW">beautiful</span> <span class="dvW">gardens</span> <span class="dvW">in</span> <span class="dvW">front</span> <span class="dvW">of</span> <span class="dvW">every</span> <span class="dvW">building.</span></span></div><div class="dvDong" data-dv-so="09" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="38.99" data-dv-den="40.73"><span class="dvAi">Junko</span>: <span class="dvChu"><span class="dvW">Where</span> <span class="dvW">are</span> <span class="dvW">your</span> <span class="dvW">classrooms?</span></span></div><div class="dvDong" data-dv-so="10" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="41.25" data-dv-den="45.92"><span class="dvAi">Jessica</span>: <span class="dvChu"><span class="dvW">They</span> <span class="dvW">are</span> <span class="dvW">in</span> <span class="dvW">between</span> <span class="dvW">the</span> <span class="dvW">restaurants</span> <span class="dvW">and</span> <span class="dvW">the</span> <span class="dvW">gym.</span> <span class="dvW">It’s</span> <span class="dvW">very</span> <span class="dvW">convenient.</span></span></div><div class="dvDong" data-dv-so="11" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="46.68" data-dv-den="48.12"><span class="dvAi">Junko</span>: <span class="dvChu"><span class="dvW">How</span> <span class="dvW">are</span> <span class="dvW">the</span> <span class="dvW">classrooms?</span></span></div><div class="dvDong" data-dv-so="12" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="48.84" data-dv-den="53.61"><span class="dvAi">Jessica</span>: <span class="dvChu"><span class="dvW">Really</span> <span class="dvW">nice!</span> <span class="dvW">Every</span> <span class="dvW">desk</span> <span class="dvW">can</span> <span class="dvW">either</span> <span class="dvW">be</span> <span class="dvW">tall</span> <span class="dvW">or</span> <span class="dvW">short.</span> <span class="dvW">You</span> <span class="dvW">can</span> <span class="dvW">sit</span> <span class="dvW">or</span> <span class="dvW">stand.</span></span></div><div class="dvDong" data-dv-so="13" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="54.04" data-dv-den="57.47"><span class="dvAi">Junko</span>: <span class="dvChu"><span class="dvW">That’s</span> <span class="dvW">interesting.</span> <span class="dvW">Are</span> <span class="dvW">there</span> <span class="dvW">computers</span> <span class="dvW">on</span> <span class="dvW">the</span> <span class="dvW">desks?</span></span></div><div class="dvDong" data-dv-so="14" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="57.99" data-dv-den="69.97"><span class="dvAi">Jessica</span>: <span class="dvChu"><span class="dvW">There</span> <span class="dvW">are</span> <span class="dvW">a</span> <span class="dvW">few</span> <span class="dvW">computers</span> <span class="dvW">in</span> <span class="dvW">the</span> <span class="dvW">front</span> <span class="dvW">of</span> <span class="dvW">the</span> <span class="dvW">room.</span> <span class="dvW">But</span> <span class="dvW">there</span> <span class="dvW">aren’t</span> <span class="dvW">any</span> <span class="dvW">computers</span> <span class="dvW">on</span> <span class="dvW">the</span> <span class="dvW">desks.</span> <span class="dvW">There</span> <span class="dvW">is</span> <span class="dvW">a</span> <span class="dvW">large</span> <span class="dvW">video</span> <span class="dvW">screen</span> <span class="dvW">on</span> <span class="dvW">the</span> <span class="dvW">wall.</span></span></div><div class="dvDong" data-dv-so="15" data-dv-vai="A" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="70.62" data-dv-den="71.59"><span class="dvAi">Junko</span>: <span class="dvChu"><span class="dvW">How</span> <span class="dvW">cool!</span></span></div><div class="dvDong" data-dv-so="16" data-dv-vai="B" data-dv-af="USA1_OC_SB_aud_ARCH_Ch2_06a.mp3" data-dv-t="72.08" data-dv-den="77.13"><span class="dvAi">Jessica</span>: <span class="dvChu"><span class="dvW">Yes,</span> <span class="dvW">I</span> <span class="dvW">love</span> <span class="dvW">it</span> <span class="dvW">here!</span> <span class="dvW">I</span> <span class="dvW">suggest</span> <span class="dvW">this</span> <span class="dvW">school</span> <span class="dvW">to</span> <span class="dvW">everyone!</span></span></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 2/3 · prepare</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <h2>Describe your classroom or your bedroom. ⏱ 2 min</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>practice</i></span> <span class="ar">→</span> <span class="st on"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">prepare</div>
+  <div class="vi">Chuẩn bị 3–4 câu. Ô ghi chú chỉ để em nhìn khi nói — không gửi.</div>
+  <div class="card"><div class="big">There is a <span class="spO"></span> next to / in front of <span class="spO"></span>.<br>There are <span class="spO"></span>. · The <span class="spO"></span> is <span class="spO"></span>.<br>I like it because <span class="spO"></span>.</div></div>
+  <div class="sub goiY">💡 <span class="spChips"><span>a board</span> · <span>a window</span> · <span>a bed</span> · <span>big</span> · <span>bright</span> · <span>quiet</span></span><br>💡 <audio controls preload="none" src="audio/A1_LS_C2L2_mau_v4.mp3"></audio> <i>There is a desk next to my window. There are many books. The room is small. I like it because it is quiet.</i></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 3/3 · speak</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <div>  </div>
+  <h2 class="a1lenh">🎤 Describe your classroom or your bedroom. Listen to one correction. Say that sentence again.</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>practice</i></span> <span class="ar">→</span> <span class="st xong"><b>✓</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st on"><b>3</b> <i>speak</i></span></div><div class="spStepTen">speak</div>
+  <div class="vi">① tả phòng, sửa một lỗi, nói lại · ② đáp lại tin của thầy bằng một câu phản ứng · ③ em muốn đổi gì trong phòng này? Vì sao? · Ở nhà: tự nói, so với mẫu ở slide 1/3, sửa một câu rồi nói lại. · Trong lúc nghe bạn, em gõ một câu vào ô 👂.</div>
+  <div class="sub oNha">🏠 At home: say it, check one sentence, say it again.</div>
+  <div class="card"><div class="big">There is a <span class="spO"></span> next to / in front of <span class="spO"></span>.<br>There are <span class="spO"></span>. · The <span class="spO"></span> is <span class="spO"></span>.<br>I like it because <span class="spO"></span>.</div></div>
+  <div class="sub">👂 <b>While you listen:</b> type one thing in a classmate’s room: <b>There is a ___ in ___’s room.</b></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra, thu bài nói ở nhà. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="sub" data-noia1b1="nhac">🎤 <b>Thu 1 bài nói</b> · <i>Describe your neighbourhood.</i> — đề bài ở slide <b>🎤 Bài nói về nhà</b> (slide cuối).</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
-  <div class="sub">👋 Next: <span class="glow">Lesson 3 · A New Kind of Classroom &amp; Finding Your Way</span></div></details>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎤 <b>Thu 1 bài nói</b> · <i>Describe one place: your bedroom, your classroom or a place near your home.</i> <span class="nvGhi">(đề bài ở slide kế tiếp)</span></div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="sub">👋 Next: <span class="glow">Lesson 3 · A New Kind of Classroom</span></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🎤 Bài nói về nhà</summary><div class="kick k-amber"><span class="dot"></span>🎤 Bài nói về nhà · My place</div>
+  <h2>Speaking homework: describe a place 🎤</h2>
+  <div class="card ytBatBuoc" data-khung="hn:A1LSC2L2" data-bb="Describe ONE place: There is … next to / in front of …, There are …, what it is like, and why you like it.">
+    <div class="bbDau"><span class="bbNhan">Required · Bài bắt buộc</span> <span class="bbTt">Chưa nộp</span></div>
+    <div class="bbViec">Describe <b>one</b> place: your bedroom, your classroom or a place near your home. Make <b>one</b> recording.</div>
+    <ol class="bbKhung"><li><b>There is </b><u data-kh="a">&nbsp;</u><b> next to / in front of </b><u data-kh="b">&nbsp;</u>.</li><li><b>There are </b><u data-kh="c">&nbsp;</u>.</li><li><b>The </b><u data-kh="d">&nbsp;</u><b> is </b><u data-kh="e">&nbsp;</u>.</li><li><b>I like it because </b><u data-kh="f">&nbsp;</u>.</li></ol>
+    <div class="bbVi">Nói cả 4 câu trong MỘT bản thu (10–30 giây). Chỗ trống: em tự nghĩ ý.</div>
+    <div class="bbKiem"><b>Đủ chưa?</b> <span>☐ Có gì</span> · <span>☐ Ở đâu</span> · <span>☐ Vì sao thích</span></div>
+    <div class="bbBuoc">🎙 Thu → ▶ Nghe lại → 📤 Nộp</div>
+  </div>
+  <div id="oThuNoi"></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="120" data-dt-a="8.86" data-dt-b="11.07"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_06a.mp3#t=8.86,11.07"></audio></span>How are your <input class="gap" data-a="classes" placeholder="1 word"> going?</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="18.77" data-dt-b="24.29" data-tu="18.92:19.37,19.63:19.72,19.72:20.36,20.36:20.69,20.69:21.21,21.21:21.93,22.27:22.47,22.47:22.61,22.61:23.02,23.17:23.99"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_06a.mp3#t=18.77,24.29"></audio></span>Well, the <input class="gap" data-a="campus" placeholder="1 word"> is very beautiful, and it has everything.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="50.22" data-dt-b="53.95"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_06a.mp3#t=50.22,53.95"></audio></span>Every desk can either be tall or <input class="gap" data-a="short" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="56.18" data-dt-b="57.77"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_06a.mp3#t=56.18,57.77"></audio></span>That’s <input class="gap" data-a="interesting" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="71.92" data-dt-b="74.25"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_06a.mp3#t=71.92,74.25"></audio></span>Yes, I <input class="gap" data-a="love" placeholder="1 word"> it here!</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="19" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ⭐ Extra · How do you react? · câu 18–22</div>
+
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · how do you react?</div>
   <h2>Read A. Choose B’s reaction. 💬</h2>
   <div class="sub">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>.</div>
-  <div class="vi">Đọc câu của A rồi chọn câu phản ứng hợp cảm xúc. Bấm chọn — 🔑 mới hiện đáp án.</div>
+  <div class="vi">Đọc câu của A rồi chọn câu phản ứng hợp cảm xúc. Bấm chọn — nộp xong mới hiện đáp án.</div>
   <div class="grid">
-    <div class="crow" data-qn="71"><span class="qno">17</span> A: I love my campus.<br><span class="qopt inline" data-q="x71">A · That’s terrible!</span><span class="qopt inline" data-q="x71" data-ok="">B · That’s great!</span><span class="qopt inline" data-q="x71">C · How awful!</span></div>
-    <div class="crow" data-qn="72"><span class="qno">18</span> A: My school is very old. I don’t like it.<br><span class="qopt inline" data-q="x72" data-ok="">A · That’s too bad.</span><span class="qopt inline" data-q="x72">B · How cool!</span><span class="qopt inline" data-q="x72">C · That’s wonderful!</span></div>
-    <div class="crow" data-qn="73"><span class="qno">19</span> A: Our classrooms are very modern. They have new computers.<br><span class="qopt inline" data-q="x73">A · How awful!</span><span class="qopt inline" data-q="x73">B · That’s too bad.</span><span class="qopt inline" data-q="x73" data-ok="">C · That’s wonderful!</span></div>
-    <div class="crow" data-qn="74"><span class="qno">20</span> A: My dormitory has many stairs, but it doesn’t have an elevator.<br><span class="qopt inline" data-q="x74">A · How cool!</span><span class="qopt inline" data-q="x74" data-ok="">B · That’s terrible!</span><span class="qopt inline" data-q="x74">C · That’s great!</span></div>
-    <div class="crow" data-qn="75"><span class="qno">21</span> A: There is a beautiful garden in front of my classroom.<br><span class="qopt inline" data-q="x75" data-ok="">A · How cool!</span><span class="qopt inline" data-q="x75">B · How awful!</span><span class="qopt inline" data-q="x75">C · That’s too bad.</span></div>
-    <div class="crow" data-qn="76"><span class="qno">22</span> A: I can’t find my bag. It is not under my desk.<br><span class="qopt inline" data-q="x76">A · That’s great!</span><span class="qopt inline" data-q="x76">B · That’s wonderful!</span><span class="qopt inline" data-q="x76" data-ok="">C · That’s too bad.</span></div>
+    <div class="crow" data-qn="71"><span class="qno">18</span> A: I love my campus.<br><i class="xd"></i><span class="qopt inline" data-q="x71">A · That’s terrible!</span><span class="qopt inline" data-q="x71" data-ok="">B · That’s great!</span><span class="qopt inline" data-q="x71">C · How awful!</span></div>
+    <div class="crow" data-qn="72"><span class="qno">19</span> A: My school is very old. I don’t like it.<br><i class="xd"></i><span class="qopt inline" data-q="x72" data-ok="">A · That’s too bad.</span><span class="qopt inline" data-q="x72">B · How cool!</span><span class="qopt inline" data-q="x72">C · That’s wonderful!</span></div>
+    <div class="crow" data-qn="73"><span class="qno">20</span> A: Our classrooms are very modern. They have new computers.<br><i class="xd"></i><span class="qopt inline" data-q="x73">A · How awful!</span><span class="qopt inline" data-q="x73">B · That’s too bad.</span><span class="qopt inline" data-q="x73" data-ok="">C · That’s wonderful!</span></div>
+    <div class="crow" data-qn="74"><span class="qno">21</span> A: My dormitory has many stairs, but it doesn’t have an elevator. I’m always tired!<br><i class="xd"></i><span class="qopt inline" data-q="x74">A · How cool!</span><span class="qopt inline" data-q="x74" data-ok="">B · That’s terrible!</span><span class="qopt inline" data-q="x74">C · That’s great!</span></div>
+    <div class="crow" data-qn="75"><span class="qno">22</span> A: There is a beautiful garden in front of my classroom.<br><i class="xd"></i><span class="qopt inline" data-q="x75" data-ok="">A · How cool!</span><span class="qopt inline" data-q="x75">B · How awful!</span><span class="qopt inline" data-q="x75">C · That’s too bad.</span></div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="20" data-p="5">
+<div class="phead"><span class="pso">Phần 5/5</span> · 🎧 Dictation · Round 2 · câu 23–27</div>
+
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="125" data-dt-a="5.42" data-dt-b="9.68"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_0405.mp3#t=5.42,9.68"></audio></span>In my room there is a bed and a small <input class="gap" data-a="desk" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="9.23" data-dt-b="12.17"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_0405.mp3#t=9.23,12.17"></audio></span>It is a <input class="gap" data-a="normal" placeholder="1 word"> hotel.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="15.00" data-dt-b="20.08"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_0405.mp3#t=15.00,20.08"></audio></span>But it has a big <input class="gap" data-a="window" placeholder="1 word">, so there is a lot of light.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="22.27" data-dt-b="25.17"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_0405.mp3#t=22.27,25.17"></audio></span>My <input class="gap" data-a="son" placeholder="1 word"> loves his new school.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="36.34" data-dt-b="40.76"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_ARCH_Ch2_0405.mp3#t=36.34,40.76"></audio></span>The classroom has small <input class="gap" data-a="tables" placeholder="1 word"> where the students sit.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -395,7 +409,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1LSC2L2', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"g2": {"buoc": ["Tranh treo trên mặt tường, mà vật nằm trên một bề mặt thì dùng <b>on</b>: <b>on the wall</b>."], "vi_sao_sai": "<b>In</b> = ở bên trong; bức tranh không nằm bên trong bức tường."}, "g33": {"buoc": ["Câu sau nói cái cặp ở trên sàn nhà, nên so với cái bàn thì nó ở <b>under</b> (bên dưới)."], "vi_sao_sai": "Nếu cặp ở <b>on my desk</b> (trên mặt bàn) thì nó không thể nằm trên sàn nhà."}, "g35": {"buoc": ["Phải nhìn lên (<b>look up</b>) mới thấy đèn, nên đèn ở phía trên cái bàn: <b>above</b>."], "vi_sao_sai": "<b>Under</b> = ở bên dưới; đèn mà ở dưới bàn thì em phải nhìn xuống."}, "g8": {"buoc": ["Câu có hai nơi nối bằng <b>and</b>: văn phòng và phòng nhạc, nên lớp học ở <b>between</b> (giữa) hai nơi ấy."], "vi_sao_sai": "<b>In</b> = ở bên trong; một lớp học không thể nằm bên trong cả hai phòng kia."}, "Q64": {"buoc": ["Junko hỏi bạn thích điều gì ở trường, Jessica đáp trường rất đẹp và có đủ mọi thứ (<b>everything</b>), nên chọn A."], "vi_sao_sai": "Jessica kể trường có rất nhiều nhà hàng và quán cà phê; bạn ấy không nói trường nhỏ hay yên tĩnh."}, "Q65": {"buoc": ["Vài cái máy tính nằm <b>in the front of the room</b> (phía trước phòng), nên chọn A."], "vi_sao_sai": "Junko có hỏi máy tính ở trên bàn, nhưng Jessica đáp ở đó <b>there aren’t any</b> (không có cái nào)."}, "Q66": {"buoc": ["Câu cuối cùng Jessica muốn giới thiệu (<b>suggest</b>) trường mình cho mọi người, nên chọn C."], "vi_sao_sai": "Jessica có khen phòng gym, nhưng ở giữa cuộc gọi, không phải lúc cuối."}, "Q61": {"buoc": ["Jessica tả khuôn viên trường trước, rồi tả lớp học của mình, nên ý chính là trường và lớp: A."], "vi_sao_sai": "Phòng gym và nhà hàng chỉ là vài chi tiết khi bạn ấy tả trường, không phải ý của cả cuộc gọi."}, "x71": {"buoc": ["Bạn kể chuyện vui (yêu trường của mình), nên đáp lại bằng lời khen: <b>That’s great!</b> = Tuyệt quá!"], "vi_sao_sai": "<b>That’s terrible!</b> = Tệ quá, dùng khi nghe chuyện buồn hoặc chuyện xấu."}, "x72": {"buoc": ["Bạn không thích trường của mình, đó là chuyện không vui, nên đáp <b>That’s too bad</b> = Tiếc quá."], "vi_sao_sai": "<b>How cool!</b> = Hay quá, là lời khen, không hợp khi bạn đang kể điều mình không thích."}, "x73": {"buoc": ["Phòng học hiện đại, máy tính mới là tin vui, nên khen <b>That’s wonderful!</b> = Tuyệt vời quá!"], "vi_sao_sai": "<b>How awful!</b> = Tệ quá, trái ngược với tin vui bạn vừa kể."}, "x74": {"buoc": ["Nhà nhiều cầu thang mà không có thang máy nên bạn luôn mệt; nghe chuyện khổ thì đáp <b>That’s terrible!</b> = Tệ quá!"], "vi_sao_sai": "<b>How cool!</b> = Hay quá, là lời khen; bạn đang than mệt nên khen như vậy không hợp."}, "x75": {"buoc": ["Trước lớp có khu vườn đẹp là chuyện đáng thích, nên đáp <b>How cool!</b> = Hay quá!"], "vi_sao_sai": "<b>That’s too bad</b> = Tiếc quá, dùng khi nghe chuyện không vui."}, "#9.6": {"buoc": ["<b>Coffee shops</b> = quán cà phê; chữ <b>shops</b> đã in sẵn nên em chỉ điền <b>coffee</b>."], "vi_sao_sai": "Đề cho đúng MỘT từ, viết cả <b>coffee shops</b> là thừa chữ <b>shops</b>."}, "#9.7": {"buoc": ["Ngay trước <b>in front of every building</b> em nghe thấy <b>gardens</b> (những khu vườn)."], "vi_sao_sai": "Viết <b>garden</b> là thiếu -s: sau <b>There are</b> cần danh từ số nhiều."}, "#9.8": {"buoc": ["Bàn chỉnh được cao hoặc thấp, nên học sinh ngồi hoặc <b>stand</b> (đứng) đều được."], "vi_sao_sai": "Sau <b>can</b>, động từ giữ nguyên dạng, nên viết <b>stand</b>, không thêm -s."}, "#9.10": {"buoc": ["<b>Video screen</b> = màn hình chiếu video, treo trên tường, nên điền <b>screen</b>."], "vi_sao_sai": "Trước chỗ trống có <b>a</b> (một cái), nên viết số ít <b>screen</b>, không thêm -s."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -548,9 +562,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -559,6 +573,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -581,17 +596,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

@@ -151,13 +151,16 @@
          em không biết bài nào vào đâu. */
     var cauY = [].slice.call(vung.querySelectorAll('.ytNoi'))
       .filter(function (o) { return (o.textContent || '').trim(); });
+    /* ==VA-NOIBATBUOC-22-12== bài BẮT BUỘC có ô thu riêng, mã = <BÀI> (không -C<n>); các câu .ytNoi là luyện thêm */
+    var bbT = vung.querySelector('.ytBatBuoc');
+    if (bbT) dungHop(sc, maO, bbT, 0);
     if (cauY.length > 1) {
       cauY.forEach(function (o, i) {
         dungHop(sc, maO + '-C' + (i + 1), cuoiCum(o), i + 1);
       });
       return;
     }
-    dungHop(sc, maO, null, 0);
+    if (!bbT) dungHop(sc, maO, null, 0);
   }
 
   /* ══ VA-CHUANBITRUOC-22-09 · Ô THU ĐỨNG SAU PHẦN CHUẨN BỊ ═══════════
@@ -466,6 +469,7 @@
         var j = null; try { j = JSON.parse(k.t); } catch (e) {}
         if (k.ma === 200 && j && j.ok) {
           duong = j.duong;
+          try { localStorage.setItem('noi:bb:' + em() + ':' + (maO || bai()), String(Date.now())); khungBB(); } catch (eBB) {}   /* ==VA-NOIBATBUOC-22-12== */
           try { localStorage.setItem('noi:nopluc:' + (maO || bai()), String(Date.now())); } catch (eNL) {}   /* ==VA-CHAMLAI2-30-10== em đã nộp bản mới */
           /* ⚠ sổ trượt mà TIẾNG ĐÃ CẤT thì vẫn là nộp XONG. Báo hỏng ở đây
              là bắt em thu lại một bài đã tới nơi. */
@@ -1054,10 +1058,28 @@
       cuoi.parentNode.insertBefore(g, cuoi.nextSibling);
     });
   }
+  /* ==VA-NOIBATBUOC-22-12== khung câu của bài bắt buộc: điền bài em soạn ở slide Prepare (localStorage <data-khung>:<mã em>) + dòng đã nộp */
+  function khungBB() {
+    [].slice.call(D.querySelectorAll('.ytBatBuoc')).forEach(function (b) {
+      var s = null, t = 0;
+      try { s = JSON.parse(localStorage.getItem(b.getAttribute('data-khung') + ':' + (em() || 'x')) || 'null'); } catch (e) {}
+      if (s) [].slice.call(b.querySelectorAll('[data-kh]')).forEach(function (o) {
+        var k = o.getAttribute('data-kh'), v = String(s[k] || '');
+        if (!v) v = o.getAttribute('data-mac') || '\u00a0';   /* ==VA-NOIBATBUOC2-22-12== */
+        if (o.textContent !== v) o.textContent = v;
+        o.classList.toggle('bbCo', !!s[k]);
+      });
+      try { t = +localStorage.getItem('noi:bb:' + em() + ':' + bai()) || 0; } catch (e) {}
+      var tt = b.querySelector('.bbTt'), d = new Date(t), h = function (n) { return (n < 10 ? '0' : '') + n; };
+      if (tt && t) { tt.classList.add('bbXong'); tt.textContent = '✅ Đã nộp ' + h(d.getHours()) + ':' + h(d.getMinutes()) + ' ngày ' + d.getDate() + '/' + (d.getMonth() + 1); }
+    });
+  }
+  try { D.addEventListener('slidedoi', function () { setTimeout(khungBB, 0); }); } catch (e) {}
   function chay() {
     try { mauDuoiCau1(); } catch (e) {}   /* ==VA-MAUCAU1-25-09== trước gan() */
     var ds = oNeo();
     ds.forEach(gan);
+    try { khungBB(); } catch (e) {}   /* ==VA-NOIBATBUOC-22-12== */
     nutMauHet();
     nutY();
     oGhiChu();
@@ -1230,8 +1252,9 @@
        ⚠ ĐẾM TRÊN SLIDE ĐANG CHIẾU, không đếm cả trang: trang có hai
          slide bài nói, và đếm toàn trang thì slide một câu cũng mất
          thanh đáy. */
-    var soHop = s ? s.querySelectorAll('.thuNoi').length : 0;
-    hopNay = (s && soHop === 1) ? s.querySelector('.thuNoi') : null;
+    var hopHien = s ? [].filter.call(s.querySelectorAll('.thuNoi'), function(x){ return !x.closest('details:not([open])'); }) : [];   /* ==VA-NOIBATBUOC-22-12== */
+    var soHop = hopHien.length;
+    hopNay = soHop === 1 ? hopHien[0] : null;
     var dang = !!(hopNay && hopNay.querySelector('.tnNut'));
 
     if (D.body.classList.contains('tnDang') !== dang)

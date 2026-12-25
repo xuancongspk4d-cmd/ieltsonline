@@ -176,6 +176,7 @@ section.phan{ background:#132634; border:1px solid rgba(255,255,255,.14); border
 .phead{ font-weight:800; color:var(--amber); margin-bottom:6px; } .pso{ color:var(--teal); }
 details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; padding:8px 12px; margin:8px 0; }
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
+.giaTag{ display:inline-block; margin:0 8px 4px 0; padding:2px 10px; border-radius:12px; background:rgba(62,232,211,.14); color:#9ff5e8; font-size:14px; line-height:1.45; font-weight:700; }
 /* ==VA-GIA03S5-19-12== khuôn luật «pc» (GIA 03 slide 5): trang nhẹ không có công tắc → dạng đầy đủ + bảng be luôn hiện */
 details.hoc .pcNgan, details.hoc .pcMui, details.hoc .pcSw{ display:none; }
 details.hoc .pcBe{ color:#E5C46F; } details.hoc .pcNot{ color:#E8B18F; } details.hoc .pcV{ color:#8ED5C6; } details.hoc .pcSai{ color:#ff8a80; } details.hoc .pcDung{ color:#6ee7b7; }
@@ -186,8 +187,9 @@ details.hoc .qcNut{ display:none; } details.hoc .sgIng{ color:#E5C46F; } details
 details.hoc .pcVi{ font-size:.85em; color:#AEB9C8; } details.hoc .pcO{ border:1px solid #5D7088; border-radius:8px; padding:4px 8px; } details.hoc .pcVach{ display:inline-block; width:14px; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -202,7 +204,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -224,7 +226,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="GIA07">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -242,7 +245,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="qitem" data-qn="2"><div class="qt"><span class="qno">2</span>She ___ already eaten lunch.</div><div class="qopt" data-q="w2">A · did</div><div class="qopt" data-q="w2">B · is</div><div class="qopt" data-q="w2" data-ok="">C · has</div></div>
     <div class="qitem" data-qn="3"><div class="qt"><span class="qno">3</span>___ you ever been to Huế?</div><div class="qopt" data-q="w3" data-ok="">A · Have</div><div class="qopt" data-q="w3">B · Did</div><div class="qopt" data-q="w3">C · Are</div></div>
     <div class="qitem" data-qn="4"><div class="qt"><span class="qno">4</span>We ___ to Đà Nẵng last summer.</div><div class="qopt" data-q="w4">A · have gone</div><div class="qopt" data-q="w4" data-ok="">B · went</div><div class="qopt" data-q="w4">C · have been</div></div>
-    <div class="qitem" data-qn="5"><div class="qt"><span class="qno">5</span>"Have you finished your project yet?" — "No, not ___."</div><div class="qopt" data-q="w5">A · already</div><div class="qopt" data-q="w5">B · ago</div><div class="qopt" data-q="w5" data-ok="">C · yet</div></div>
+    <div class="qitem" data-qn="5"><div class="qt"><span class="qno">5</span>"Have you finished your project?" — "No, not ___."</div><div class="qopt" data-q="w5">A · already</div><div class="qopt" data-q="w5">B · ago</div><div class="qopt" data-q="w5" data-ok="">C · yet</div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -258,7 +261,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div>
   <div class="card"><div class="sub">💬 <b>Short answers:</b> Have you…? — Yes, I <b>have</b>. / No, I haven't. · Has he / she…? — Yes, … <b>has</b>. / No, … hasn't. · Did you…? — Yes, I <b>did</b>. / No, I didn't.<br>💬 <i>Have you ever been to Huế? — Yes, I have. — When did you go? — I went last year.</i></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · 💡 V2 · V3 + watch out</summary><div class="kick k-lav"><span class="dot"></span>💡 V1 – V2 – V3 + watch out</div>
   <h2>see – saw – seen · eat – ate – eaten</h2>
-  <div class="card"><b>V1 – V2 – V3</b><br><i>see – saw – seen · eat – ate – eaten · do – did – done · write – wrote – written · buy – bought – bought · make – made – made · take – took – taken · meet – met – met · win – won – won</i></div>
+  <div class="card"><b>V1 – V2 – V3</b><br><i class="giaBa"><span>see – saw – seen</span> · <span>eat – ate – eaten</span> · <span>do – did – done</span> · <span>write – wrote – written</span> · <span>buy – bought – bought</span> · <span>make – made – made</span> · <span>take – took – taken</span> · <span>meet – met – met</span> · <span>win – won – won</span></i></div>
   <div class="grid">
     <div class="card"><div class="big">Also remember</div><div class="sub"><i>go → <b>went</b></i> (quá khứ đơn)<br><i>have / has <b>been to</b>…</i> (đã từng đến…)</div></div>
     <div class="card"><div class="big">Regular verbs</div><div class="sub"><i>visit – visit<b>ed</b> – visit<b>ed</b></i><br><span>động từ có quy tắc: V2 = V3</span></div></div>
@@ -271,7 +274,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div></div></details></details>
 <div class="cham"><div class="kick k-coral"><span class="dot"></span>🔍 Spot the mistake</div>
   <h2>Find the mistake 🔍</h2>
-  <div class="sub">Each sentence has ONE mistake or is correct. Keep the subject, the time expression and the intended meaning. Use the present perfect or the past simple. Tap the wrong word, or tap ✓ No mistake.</div>
+  <div class="sub">Each sentence has ONE mistake or is correct. Keep the subject and the time words. Tap the wrong word, or tap ✓ No mistake.</div>
   <div class="vi">Mỗi câu có MỘT lỗi hoặc đúng sẵn. Giữ nguyên chủ ngữ, cụm thời gian và ý câu. Dùng hiện tại hoàn thành hoặc quá khứ đơn: chạm vào từ sai, hoặc bấm ✓ No mistake.</div>
   <div>
     <div class="qitem" data-qn="22"><div class="qt"><span class="qno">S1</span></div><span class="qopt inline" data-q="s1">We</span> <span class="qopt inline" data-q="s1" data-ok="">visit</span> <span class="qopt inline" data-q="s1">our</span> <span class="qopt inline" data-q="s1">grandma</span> <span class="qopt inline" data-q="s1">last</span> <span class="qopt inline" data-q="s1">Sunday.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
@@ -305,7 +308,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Practice B · type</div>
   <h2>Write the correct form ⌨️</h2>
-  <div class="sub">Use the present perfect or the past simple and the words in parentheses. Type only the missing words. Questions 12, 15: write one word. Type up to 3 words in each gap.</div>
+  <div class="sub">Use the present perfect or the past simple and the words in parentheses. Type only the missing words: up to 3 words in each gap (questions 12, 15: one word).</div>
   <div class="vi">Dùng hiện tại hoàn thành hoặc quá khứ đơn với gợi ý trong ngoặc (câu 14: chọn 1 từ). Chỉ gõ phần còn thiếu. Câu 11, 13: đề yêu cầu hiện tại hoàn thành. Câu 12, 15: chỉ gõ MỘT từ.</div>
   <div class="grid">
     <div class="qitem" data-qn="14"><div class="qline"><span class="qno">11</span><span class="giaTag">🟢 present perfect · already between have and V3</span>I <input class="gap" data-a="have already done|'ve already done|’ve already done" placeholder="max 3 words"> my homework. <span class="g5Ngoac">(already / do)</span></div></div>
@@ -320,12 +323,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="12" data-p="5">
 <div class="phead"><span class="pso">Phần 5/5</span> · ✅ Exit ticket · 3 questions · câu 16–18</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 💡 Time words</summary><div class="kick k-lav"><span class="dot"></span>💡 Time words</div>
-  <h2>ever · just · already · yet — yesterday · last week · ago</h2>
-  <div class="vi">Trong các mẫu hôm nay: ever · never · just · already · yet thường đi với present perfect · yesterday · last … · ago · in 2025 thường đi với past simple; hỏi thời điểm của việc đã xong: When did you…?</div>
-  <div class="grid">
-    <div class="card"><div class="big">🟢 present perfect</div><div class="sub"><i>ever · never · just · already · yet</i><br><i>I have <b>just</b> finished.</i> · <i>Have you finished <b>yet</b>?</i></div></div>
-    <div class="card"><div class="big">🔵 past simple</div><div class="sub"><i>yesterday · last week · two days ago · in 2025</i><br><i>I finished it <b>yesterday</b>.</i> · <i><b>When</b> did you go?</i></div></div>
-  </div></details>
+  <h2>What has Linh done? When did she do it?</h2>
+  <div class="vi">Nhìn danh sách việc của Linh lúc 6 giờ chiều: việc nào ĐÃ xong, xong lúc mấy giờ, việc nào CHƯA? Gõ hai câu vào chat.</div>
+  <div class="giaHinh"><div class="ghA"><svg viewBox='0 0 960 600' role='img' aria-label='Linh&#39;s to-do list, Sunday 6 p.m. Done: homework at 9 a.m., email at 11 a.m., card at 3 p.m. Not done: cake, Grandma.'><rect width='960' height='600' rx='22' fill='#b9834e'/><rect x='34' y='30' width='892' height='548' rx='14' fill='#fffdf4'/><rect x='34' y='30' width='892' height='96' rx='14' fill='#2f77e0'/><rect x='34' y='100' width='892' height='26' fill='#2f77e0'/><rect x='110' y='12' width='15' height='42' rx='7' fill='#e9edf6' stroke='#6b7690' stroke-width='3'/><rect x='202' y='12' width='15' height='42' rx='7' fill='#e9edf6' stroke='#6b7690' stroke-width='3'/><rect x='294' y='12' width='15' height='42' rx='7' fill='#e9edf6' stroke='#6b7690' stroke-width='3'/><rect x='386' y='12' width='15' height='42' rx='7' fill='#e9edf6' stroke='#6b7690' stroke-width='3'/><rect x='478' y='12' width='15' height='42' rx='7' fill='#e9edf6' stroke='#6b7690' stroke-width='3'/><rect x='570' y='12' width='15' height='42' rx='7' fill='#e9edf6' stroke='#6b7690' stroke-width='3'/><rect x='662' y='12' width='15' height='42' rx='7' fill='#e9edf6' stroke='#6b7690' stroke-width='3'/><rect x='754' y='12' width='15' height='42' rx='7' fill='#e9edf6' stroke='#6b7690' stroke-width='3'/><rect x='846' y='12' width='15' height='42' rx='7' fill='#e9edf6' stroke='#6b7690' stroke-width='3'/><text x='66' y='98' font-size='42' font-weight='800' fill='#fff' text-anchor='start' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Linh’s to-do list</text><text x='896' y='98' font-size='34' font-weight='800' fill='#ffe08a' text-anchor='end' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>now: 6 p.m.</text><path d='M62 224 H898' stroke='#c9d6ee' stroke-width='3'/><rect x='72' y='159' width='52' height='52' rx='9' fill='#e2f7ea' stroke='#2f9e5b' stroke-width='6'/><path d='M82 184l13 15 26-36' stroke='#2f9e5b' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/><rect x='706' y='158' width='178' height='54' rx='27' fill='#e2f7ea'/><text x='795' y='197' font-size='36' font-weight='800' fill='#1f7a43' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>9 a.m.</text><text x='152' y='200' font-size='42' font-weight='700' fill='#1c2440' text-anchor='start' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>do my homework</text><path d='M62 309 H898' stroke='#c9d6ee' stroke-width='3'/><rect x='72' y='244' width='52' height='52' rx='9' fill='#e2f7ea' stroke='#2f9e5b' stroke-width='6'/><path d='M82 269l13 15 26-36' stroke='#2f9e5b' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/><rect x='706' y='243' width='178' height='54' rx='27' fill='#e2f7ea'/><text x='795' y='282' font-size='36' font-weight='800' fill='#1f7a43' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>11 a.m.</text><text x='152' y='285' font-size='42' font-weight='700' fill='#1c2440' text-anchor='start' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>write an email</text><path d='M62 394 H898' stroke='#c9d6ee' stroke-width='3'/><rect x='72' y='329' width='52' height='52' rx='9' fill='#e2f7ea' stroke='#2f9e5b' stroke-width='6'/><path d='M82 354l13 15 26-36' stroke='#2f9e5b' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/><rect x='706' y='328' width='178' height='54' rx='27' fill='#e2f7ea'/><text x='795' y='367' font-size='36' font-weight='800' fill='#1f7a43' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>3 p.m.</text><text x='152' y='370' font-size='42' font-weight='700' fill='#1c2440' text-anchor='start' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>buy a card</text><path d='M62 479 H898' stroke='#c9d6ee' stroke-width='3'/><rect x='72' y='414' width='52' height='52' rx='9' fill='#fff' stroke='#8a93a8' stroke-width='6'/><text x='152' y='455' font-size='42' font-weight='700' fill='#1c2440' text-anchor='start' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>make a cake</text><path d='M62 564 H898' stroke='#c9d6ee' stroke-width='3'/><rect x='72' y='499' width='52' height='52' rx='9' fill='#fff' stroke='#8a93a8' stroke-width='6'/><text x='152' y='540' font-size='42' font-weight='700' fill='#1c2440' text-anchor='start' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>visit Grandma</text></svg></div><div class="ghC"><div class="card"><div class="ghV">👀 It is 6 p.m. Look at the list. <span class="ghNha">Write</span> <b>two</b> sentences.</div></div>
+    <div class="card"><div class="ghM">Linh <b>has already</b> <span><span class="ghO">&nbsp;</span>.</span><br>She <span class="ghO">&nbsp;</span> it <b>at</b> <span><span class="ghO">&nbsp;</span>.</span></div></div>
+    <div class="card"><div class="ghV">❓ Has she made a cake yet?<br>→ No, she <span class="ghO">&nbsp;</span> it yet.</div></div>
+    <div class="ghK">🧰 ever · never · just · already · yet · yesterday · two days ago</div>
+    <details class="gmGoi"><summary class="gmNut">🏠 Answers</summary><div class="card ghXem">Linh <b>has already done</b> her homework. She <b>did</b> it <b>at</b> 9 a.m.<br>Linh <b>has already written</b> an email. She <b>wrote</b> it <b>at</b> 11 a.m.<br>Linh <b>has already bought</b> a card. She <b>bought</b> it <b>at</b> 3 p.m.<br>❓ No, she <b>hasn’t made</b> it <b>yet</b>.</div></details></div></div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✅ Exit ticket · 3 minutes</div>
   <h2>Show what you learned</h2>
   <div class="vi">Ba câu cuối — xem em đã nắm bài đến đâu.</div>
@@ -353,7 +357,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'GIA07', PRE = 'GI-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"w1": {"buoc": ["<b>yesterday</b> = hôm qua: thời điểm đã qua, nói rõ.", "Việc xong ở một lúc đã qua, nói rõ lúc nào → quá khứ đơn <b>finished</b>."], "vi_sao_sai": "<b>have finished</b> không đi với yesterday."}, "w2": {"buoc": ["Có <b>already</b> và V3 <b>eaten</b>: việc đã xong tính tới giờ.", "She + <b>has</b> + already + V3."], "vi_sao_sai": "<b>did</b> không đi với V3 eaten."}, "w3": {"buoc": ["Có <b>ever</b> và V3 <b>been</b>: hỏi trải nghiệm tới giờ.", "<b>Have</b> you ever been to…?"], "vi_sao_sai": "<b>Did</b> đi với động từ nguyên mẫu, không đi với been."}, "w4": {"buoc": ["<b>last summer</b>: thời điểm đã qua, nói rõ.", "Quá khứ đơn của go → <b>went</b>."], "vi_sao_sai": "<b>have gone</b> không đi với last summer."}, "w5": {"buoc": ["Hỏi đã xong chưa, trả lời <b>No, not</b> … = chưa.", "Chưa là not <b>yet</b>."], "vi_sao_sai": "<b>already</b> nghĩa là rồi, trái với câu trả lời No."}, "s1": {"buoc": ["<b>last Sunday</b>: thời điểm đã qua.", "Quá khứ đơn, visit thêm -ed → <b>visited</b>."], "vi_sao_sai": "<b>last Sunday</b> đúng rồi, và chính nó báo động từ phải ở quá khứ."}, "s2": {"buoc": ["Có <b>has already</b>.", "Sau has already là V3: eat, ate, <b>eaten</b>."], "vi_sao_sai": "<b>already</b> đúng chỗ rồi: đứng giữa has và V3."}, "s3": {"buoc": ["Hỏi <b>you</b>.", "You đi với <b>Have</b>."], "vi_sao_sai": "<b>been</b> đúng rồi: Have you ever been to…?"}, "s4": {"buoc": ["<b>have just finished</b> = vừa làm xong.", "just đứng giữa have và V3. Câu này đúng."], "vi_sao_sai": "<b>just</b> đúng chỗ rồi: have + just + finished."}, "s5": {"buoc": ["Câu hỏi <b>Have you … yet?</b> cần V3.", "take, took, <b>taken</b>."], "vi_sao_sai": "<b>yet</b> đúng rồi: đứng cuối câu hỏi, nghĩa là chưa."}, "s6": {"buoc": ["Câu hỏi mở đầu bằng <b>Did you</b>.", "Trả lời ngắn lặp lại did → Yes, I <b>did</b>."], "vi_sao_sai": "<b>I</b> đúng rồi. Chữ sai là have: have trả lời cho câu hỏi Have you…?"}, "p1": {"buoc": ["<b>last week</b>: thời điểm đã qua, nói rõ.", "Quá khứ đơn của see → <b>saw</b>."], "vi_sao_sai": "<b>have seen</b> không đi với last week."}, "p2": {"buoc": ["Có <b>just</b> và V3 <b>arrived</b>: vừa mới tới.", "Tom + <b>has</b> + just + V3."], "vi_sao_sai": "<b>is</b> không đi với just arrived. Chữ 's trong Tom's just arrived là has."}, "p3": {"buoc": ["<b>last night</b>: hỏi chuyện tối qua; go để nguyên.", "<b>Did</b> you go…?"], "vi_sao_sai": "<b>Have</b> đi với V3 (gone, been). Ở đây là go."}, "p4": {"buoc": ["<b>haven't finished</b> = chưa làm xong.", "Chữ chưa ở cuối câu phủ định là <b>yet</b>."], "vi_sao_sai": "<b>ago</b> phải có khoảng thời gian đứng trước, như two days ago."}, "p5": {"buoc": ["Câu trả lời là <b>In 2024</b>: một năm đã qua; move để nguyên.", "When <b>did</b> she move…?"], "vi_sao_sai": "<b>has</b> đi với V3 (moved). When hỏi một lúc đã qua thì dùng did."}, "e1": {"buoc": ["<b>in 2023</b>: một năm đã qua.", "Quá khứ đơn của go → <b>went</b>."], "vi_sao_sai": "<b>has been</b> kể trải nghiệm mà không nói lúc nào. Có năm 2023 thì dùng went."}, "e2": {"buoc": ["<b>Have you finished…?</b>: hỏi xong chưa.", "Chữ chưa ở cuối câu hỏi là <b>yet</b>."], "vi_sao_sai": "<b>last night</b> đi với Did you finish…?"}, "e3": {"buoc": ["Câu hỏi mở đầu bằng <b>Did you</b>.", "Trả lời ngắn: Yes, I <b>did</b>."], "vi_sao_sai": "<b>have</b> trả lời cho câu hỏi Have you…?"}, "#8.11": {"buoc": ["<b>already</b> và nhãn 🟢: việc đã xong tính tới giờ.", "have + already + V3 của do → <b>have already done</b>."], "vi_sao_sai": "<b>did</b> là V2. Sau have phải là V3: done."}, "#8.12": {"buoc": ["<b>last Sunday</b>: thời điểm đã qua.", "Quá khứ đơn của go → <b>went</b>."], "vi_sao_sai": "<b>have gone</b> không đi với last Sunday."}, "#8.13": {"buoc": ["<b>yet</b> và nhãn 🟢: tới giờ vẫn chưa ăn xong.", "She + has not + V3 → <b>has not finished</b>."], "vi_sao_sai": "<b>finish</b> thiếu -ed. Sau has not phải là V3."}, "#8.14": {"buoc": ["Có <b>ever</b> và V3 <b>met</b>: hỏi trải nghiệm.", "<b>Have</b> you ever met…?"], "vi_sao_sai": "<b>Did</b> đi với động từ nguyên mẫu meet. Ở đây là met."}, "#8.15": {"buoc": ["<b>two weeks ago</b>: thời điểm đã qua.", "Quá khứ đơn của buy → <b>bought</b>."], "vi_sao_sai": "<b>have bought</b> không đi với ago."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -584,9 +588,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -595,6 +599,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -617,17 +622,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

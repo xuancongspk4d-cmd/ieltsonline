@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-C5L2 · Compare Two Stores · làm bài</title>
+<title>A1 LS Ch5 L2 · Compare Two Stores · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,122 +217,77 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1LSC5L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-C5L2 · Compare Two Stores</h1>
+<h1>A1 LS Ch5 L2 · Compare Two Stores</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="9" data-p="1">
-<div class="phead"><span class="pso">Phần 1/4</span> · Grammar A · make it comparative · câu 1–4</div>
+<section class="phan" data-si="8" data-p="1">
+<div class="phead"><span class="pso">Phần 1/6</span> · ✍ Grammar A · comparatives · câu 1–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Skill · Opinions</summary><div class="kick"><span class="dot"></span>Speaking skill</div>
-  <h2>Give an <span class="glow">opinion</span> 💬</h2>
-  <div class="sub">Say what <b>you</b> think — then listen and react.</div>
-  <div class="vi">Nêu ý kiến · đồng ý · không đồng ý (một cách lịch sự).</div>
-  <div class="grid">
-    <div class="card"><div class="big">💭 Give an opinion</div><div class="sub"><i>In my opinion, …</i><br><i>I think …</i><br><i>All in all, …</i></div></div>
-    <div class="card"><div class="big">👍 Agree</div><div class="sub"><i>I agree.</i><br><i>Me too.</i><br><i>That’s true.</i></div></div>
-    <div class="card"><div class="big">👋 Disagree politely</div><div class="sub"><i>I don’t agree.</i><br><i>Really? I think …</i><br><i>Hmm, for me …</i></div></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · comparatives</summary><div class="kick k-lav"><span class="dot"></span>Grammar for speaking</div>
+  <h2>Give your <span class="glow">opinion</span> 💬</h2>
+  <div class="vi">Nêu ý kiến · đồng ý · không đồng ý một cách lịch sự.</div>
+  <div class="grid"><div class="card"><div class="big">💭 <b>In my opinion</b>, … · <b>I think</b> …</div></div><div class="card"><div class="big">👍 <b>I agree.</b> · <b>Me too.</b></div></div><div class="card"><div class="big">👋 <b>I don’t agree.</b> · Really? <b>For me</b>, …</div></div><div class="card"><div class="big">🏁 <b>All in all</b>, … → the last sentence</div></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · comparatives</summary><div class="kick k-lav"><span class="dot"></span>Grammar for speaking</div>
   <h2>Comparative adjectives 📐</h2>
-  <div class="vi">So sánh hai thứ: tính từ ngắn + -er · tính từ dài = more + tính từ · than = hơn.</div>
+  <div class="vi">Một âm tiết: + -er · tận cùng -y: → -ier · tính từ dài: more + tính từ · than đứng ngay trước thứ được so.</div>
   <div class="grid">
-    <div class="card"><div class="big">Short adjective + <b>-er</b></div><div class="sub">big → bigg<b>er</b><br>quiet → quiet<b>er</b><br>easy → eas<b>ier</b></div></div>
-    <div class="card"><div class="big"><b>more</b> + long adjective</div><div class="sub"><b>more</b> expensive<br><b>more</b> fun<br><b>more</b> helpful</div></div>
-    <div class="card"><div class="big">Irregular</div><div class="sub">good → <b>better</b><br>bad → <b>worse</b><br>far → <b>farther</b></div></div>
+    <div class="card"><div class="big">Short + <b>-er</b></div><div class="sub">cheap → cheap<b>er</b><br>big → bigg<b>er</b><br>easy → eas<b>ier</b></div></div>
+    <div class="card"><div class="big"><b>more</b> + long</div><div class="sub"><b>more</b> helpful<br><b>more</b> expensive<br><b>less</b> expensive = cheaper</div></div>
+    <div class="card"><div class="big">Remember</div><div class="sub">good → <b>better</b><br>bad → <b>worse</b><br>fun → <b>more fun</b></div></div>
   </div>
-  <div><div>🔍 Quick test</div><div>Is the adjective <b>short or long</b>? &nbsp;→&nbsp; 1 syllable → <b>-er</b> (big → bigger) · 2 syllables ending in -y → <b>-ier</b> (easy → easier) · other long adjectives → <b>more</b> (more helpful). Often with <b>than</b>.<div class="vi">Tính từ này ngắn hay dài? &nbsp;→&nbsp; 1 âm tiết → -er · 2 âm tiết tận cùng -y → -ier · tính từ dài khác → more. Dùng than khi nêu đối tượng thứ hai.</div></div></div></details>
-<div class="cham"><div class="kick k-lav"><span class="dot"></span>🧩 Grammar A · sách p.113</div>
-  <h2>Part A · Choose the comparative</h2>
-  <div class="vi">Chọn dạng so sánh đúng của tính từ trong ngoặc, xong bấm 🔑.</div>
-    <div class="crow" data-qn="21"><span class="qno">1</span> The ABC Toy store is ___ than our local toy store. (large)<span class="qopt inline" data-q="ga1">more large</span><span class="qopt inline" data-q="ga1" data-ok="">larger</span><span class="qopt inline" data-q="ga1">largest</span></div>
-    <div class="crow" data-qn="22"><span class="qno">2</span> I like this store ___ than that store. (good)<span class="qopt inline" data-q="ga2" data-ok="">better</span><span class="qopt inline" data-q="ga2">gooder</span><span class="qopt inline" data-q="ga2">more good</span></div>
-    <div class="crow" data-qn="23"><span class="qno">3</span> You have to wait a long time in that store. This store has a ___ wait time. (short)<span class="qopt inline" data-q="ga3" data-ok="">shorter</span><span class="qopt inline" data-q="ga3">more short</span><span class="qopt inline" data-q="ga3">shortest</span></div>
-    <div class="crow" data-qn="24"><span class="qno">4</span> We like to shop at that book store. It is ___ than the big book store on Main Street. (quiet)<span class="qopt inline" data-q="ga4">quietest</span><span class="qopt inline" data-q="ga4">quiet</span><span class="qopt inline" data-q="ga4" data-ok="">quieter</span></div></div>
+  <div class="note"><div class="big">This shop is cheaper <b>than</b> that shop.</div><div class="big">✍ Your turn: My phone is ___ than my computer.</div></div></details>
+<div class="cham"><div class="kick k-lav"><span class="dot"></span>✍ Grammar</div>
+  <h2>Choose the comparative</h2>
+  <div class="vi">Chọn dạng so sánh đúng của tính từ trong ngoặc, xong bấm 📤 để nộp.</div>
+    <div class="crow" data-qn="21"><span class="qno">1</span> The ABC Toy store is ___ than our local toy store. (large) <span class="qopt inline" data-q="ga1">more large</span><span class="qopt inline" data-q="ga1" data-ok="">larger</span><span class="qopt inline" data-q="ga1">largest</span></div>
+    <div class="crow" data-qn="22"><span class="qno">2</span> This store is ___ than that store. (good) <span class="qopt inline" data-q="ga2" data-ok="">better</span><span class="qopt inline" data-q="ga2">gooder</span><span class="qopt inline" data-q="ga2">more good</span></div>
+    <div class="crow" data-qn="25"><span class="qno">3</span> Feet First has ___ products than Super Shoes. (beautiful) <span class="qopt inline" data-q="gb1">beautifuler</span><span class="qopt inline" data-q="gb1" data-ok="">more beautiful</span><span class="qopt inline" data-q="gb1">most beautiful</span></div>
+    <div class="crow" data-qn="27"><span class="qno">4</span> The fruit at local grocery stores is ___ than the fruit online. (healthy) <span class="qopt inline" data-q="gb3">healthyer</span><span class="qopt inline" data-q="gb3">more healthier</span><span class="qopt inline" data-q="gb3" data-ok="">healthier</span></div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="10" data-p="2">
-<div class="phead"><span class="pso">Phần 2/4</span> · Grammar B · choose the comparative · câu 5–8</div>
-
-<div class="cham"><div class="kick k-lav"><span class="dot"></span>🧩 Grammar B · sách p.113–114</div>
-  <h2>Part B · Choose the comparative ✍️</h2>
-  <div class="vi">Chọn dạng so sánh đúng của tính từ trong ngoặc, xong bấm 🔑.</div>
-  <div class="crow" data-qn="25"><span class="qno">5</span> Super Shoes has great prices, while Feet First has ___ products. (beautiful)<span class="qopt inline" data-q="gb1">beautifuler</span><span class="qopt inline" data-q="gb1" data-ok="">more beautiful</span><span class="qopt inline" data-q="gb1">most beautiful</span></div>
-    <div class="crow" data-qn="26"><span class="qno">6</span> Super Shoes has nice products, but Feet First has ___ service. (fast)<span class="qopt inline" data-q="gb2" data-ok="">faster</span><span class="qopt inline" data-q="gb2">more fast</span><span class="qopt inline" data-q="gb2">fastest</span></div>
-    <div class="crow" data-qn="27"><span class="qno">7</span> The fruit at local grocery stores is ___ than the fruit online. (healthy)<span class="qopt inline" data-q="gb3">healthyer</span><span class="qopt inline" data-q="gb3">more healthier</span><span class="qopt inline" data-q="gb3" data-ok="">healthier</span></div>
-    <div class="crow" data-qn="28"><span class="qno">8</span> Going to local stores is ___ than shopping online. (fun)<span class="qopt inline" data-q="gb4">more funner</span><span class="qopt inline" data-q="gb4" data-ok="">more fun</span><span class="qopt inline" data-q="gb4">most fun</span></div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="11" data-p="3">
-<div class="phead"><span class="pso">Phần 3/4</span> · 🎧 Listen · Two speakers · Q9–16 · câu 9–16</div>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/6</span> · 🎧 Listen 1 · two stores · câu 5–8</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 9–16</div>
+      <div class="rhead">Audio · Questions 5–8</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_05.mp3"></audio>
-        <div><div>▶ Speaker 1 · 1:07</div>
-             <div class="lbl">two clothing stores</div></div>
-      </div>
-      <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_06.mp3"></audio>
-        <div><div>▶ Speaker 2 · 1:28</div>
-             <div class="lbl">two home websites</div></div>
+        <div><div>▶ Speaker 1 · 1:07</div><div class="lbl">two clothing stores</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Two speakers compare two places.</span> <span class="rs">Listen for the comparative adjectives and the opinion phrases.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Play Speaker 1 twice.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 9–16</div>
+      <div class="rhead">Questions 5–8</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 9 · Multiple choice · Speaker 1</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe Speaker 1 (hai cửa hàng quần áo) rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="29" data-loi="1" id="q29"><div class="qt"><span class="qno">9</span>Which store does the speaker like better?</div>
+          <div class="qhead">Question 5 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="29" data-loi="3" id="q29" data-cum="3:clothing corner|4:clothing corner" data-cum-t="9.56-18.62"><div class="qt"><span class="qno">5</span>Which store does the speaker like better?</div>
             <div class="qopt" data-q="M29" data-ok="">A · Clothing Corner</div><div class="qopt" data-q="M29">B · The Clothes Closet</div><div class="qopt" data-q="M29">C · both the same</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Questions 10–11 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ, viết đúng chính tả.</div>
-          <div class="qitem" data-qn="30" data-loi="1" id="q30"><div class="qline"><span class="qno">10</span>The staff at Clothing Corner are more helpful and more <input class="gap" data-a="hardworking|hard-working" placeholder="ONE WORD"> than the workers at The Clothes Closet.</div></div>
-          <div class="qitem" data-qn="31" data-loi="2" id="q31"><div class="qline"><span class="qno">11</span>The clothing at The Clothes Closet is less <input class="gap" data-a="expensive" placeholder="ONE WORD"> than at Clothing Corner.</div></div>
+          <div class="qhead">Question 6 · Complete the note</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-qn="30" data-loi="6" id="q30" data-cum="6:are more helpful and more hardworking than the workers at the clothes closet" data-cum-t="22.7-28.85"><div class="qline"><span class="qno">6</span>The staff at Clothing Corner are more helpful and more <input class="gap" data-a="hardworking|hard-working|hard working" placeholder="ONE WORD"> than the workers at The Clothes Closet.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 12 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qhead">Questions 7–8 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="32" data-loi="2" id="q32"><div class="qt"><span class="qno">12</span>What does the speaker say about the clothes at The Clothes Closet?</div>
+          <div class="qitem" data-loi="10" data-qn="61" data-cum="10:the clothing there is less expensive" data-cum-t="40.07-44.80"><div class="qt"><span class="qno">7</span>Which store has cheaper clothes?</div><div class="qopt" data-q="CS61">A · Clothing Corner</div><div class="qopt" data-q="CS61" data-ok="">B · The Clothes Closet</div><div class="qopt" data-q="CS61">C · The prices are the same.</div></div>
+          <div class="qitem" data-qn="32" data-loi="12" id="q32" data-cum="12:are cooler" data-cum-t="48.62-54.51"><div class="qt"><span class="qno">8</span>What does the speaker say about the clothes at The Clothes Closet?</div>
             <div class="qopt" data-q="M32" data-ok="">A · They are cooler.</div><div class="qopt" data-q="M32">B · They are more fun.</div><div class="qopt" data-q="M32">C · They are more comfortable.</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Questions 13–14 · Multiple choice · Speaker 2</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe Speaker 2 (hai website đồ gia dụng) rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="33" data-loi="3" id="q33"><div class="qt"><span class="qno">13</span>What is better at YourHome.com?</div>
-            <div class="qopt" data-q="M33">A · the website</div><div class="qopt" data-q="M33" data-ok="">B · the customer service</div><div class="qopt" data-q="M33">C · the delivery</div></div>
-          <div class="qitem" data-qn="34" data-loi="4" id="q34"><div class="qt"><span class="qno">14</span>Which website has more comfortable furniture?</div>
-            <div class="qopt" data-q="M34" data-ok="">A · Homestore.com</div><div class="qopt" data-q="M34">B · YourHome.com</div><div class="qopt" data-q="M34">C · both the same</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 15 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Điền MỘT từ.</div>
-          <div class="qitem" data-qn="35" data-loi="4" id="q35"><div class="qline"><span class="qno">15</span>YourHome.com buys its food from local <input class="gap" data-a="businesses" placeholder="ONE WORD"> .</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 16 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="5" data-loi="4" id="q5"><div class="qt"><span class="qno">16</span>Which website does the speaker usually go to first?</div>
-            <div class="qopt" data-q="M5">A · Homestore.com</div><div class="qopt" data-q="M5" data-ok="">B · YourHome.com</div><div class="qopt" data-q="M5">C · both the same</div></div>
         </div>
       </div>
     </div>
@@ -339,38 +295,112 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="19" data-p="4" id="extra">
-<div class="phead"><span class="pso">Phần 4/4 · EXTRA</span> · ⭐ Extra · Big numbers · câu 17–20</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🎤 Prepare to speak</summary><div class="kick k-sky"><span class="dot"></span>Step 2 · prepare</div>
-  <h2>Choose two places to compare 📝</h2>
-  <div class="vi">Chọn 2 cửa hàng hoặc 2 website em biết. Viết ý so sánh.</div>
-  <div class="grid twocol">
-    <div class="card"><div class="big">Place 1</div></div>
-    <div class="card"><div class="big">Place 2</div></div>
-  </div>
-  <div class="crow">price &nbsp;(cheaper / more expensive) </div>
-  <div class="crow">products &nbsp;(better / nicer) </div>
-  <div class="crow">staff or service &nbsp;(more helpful) </div>
-  <div class="crow">your opinion &nbsp;(all in all) </div></details><details class="hoc"><summary>📘 Học trước khi làm · 🎤 Your turn · speak</summary><div class="kick k-coral"><span class="dot"></span>🎤 Speak · 1 minute each</div>
-  <h1>Compare your two places 🛍</h1>
-  <div class="grid">
-    <div class="bigq">Use: <b>In my opinion, …</b> · <b>First, …</b> · <b>It also has …</b> · <b>However, …</b> · <b>On the other hand, …</b> · <b>All in all, …</b></div>
-    <div class="bigq">👂 Listener: react! <i>I agree because …</i> / <i>I don’t agree — for me …</i></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 💬 Thảo luận · Shops and websites</summary><div class="kick k-green"><span class="dot"></span>💬 Discussion · three questions · not graded</div>
-  <h2>Shops and websites 💬</h2>
-  <div class="vi">Mỗi câu: em tự nghĩ 30 giây, rồi thầy gọi 2–3 em. Không ghi chú, không thu âm, không chấm điểm.</div>
-  <div class="grid">
-    <div class="card"><div class="num">1</div><div class="big">Where do you usually buy clothes?</div><div class="sub">I usually buy clothes <b>at / on …</b></div></div>
-    <div class="card"><div class="num">2</div><div class="big">You want new shoes, but the shop near you is closed. Where can you buy the shoes? Who can help you?</div><div class="sub">I can <b>go to another shop / buy them online</b>. My <b>mum / dad</b> can help me.</div></div>
-    <div class="card"><div class="num">3</div><div class="big">Do you like buying clothes in a shop or online? Why?</div><div class="sub">I like buying clothes <b>in a shop</b> because I can try them on. / <b>online</b> because I can shop at home.</div></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/6</span> · 🎧 Listen 2 · two websites · câu 9–12</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">Audio · Questions 9–12</div>
+      <div class="lws-player">
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_06.mp3"></audio>
+        <div><div>▶ Speaker 2 · 1:28</div><div class="lbl">two websites</div></div>
+      </div>
+      <div class="lws-player">
+      </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Play Speaker 2 twice. Then think about both speakers.</span></span></p>
+      </div>
+    </div>
+    <div class="rws-right">
+      <div class="rhead">Questions 9–12</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 9 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="33" data-loi="19" id="q33" data-cum="19:customer service" data-cum-t="23.83-32.41"><div class="qt"><span class="qno">9</span>What is better at YourHome.com?</div>
+            <div class="qopt" data-q="M33">A · the website</div><div class="qopt" data-q="M33" data-ok="">B · the customer service</div><div class="qopt" data-q="M33">C · the price of the products</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 10 · Complete the note</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-qn="35" data-loi="28" id="q35" data-cum="28:food from local businesses" data-cum-t="74.99-79.98"><div class="qline"><span class="qno">10</span>YourHome.com buys its food from local <input class="gap" data-a="businesses" placeholder="ONE WORD"> .</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 11 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="5" data-loi="29" id="q5" data-cum="29:yourhomecom" data-cum-t="80.35-86.62"><div class="qt"><span class="qno">11</span>Which website does the speaker usually go to first?</div>
+            <div class="qopt" data-q="M5" data-ok="">A · YourHome.com</div><div class="qopt" data-q="M5">B · Homestore.com</div><div class="qopt" data-q="M5">C · both the same</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Think about both speakers</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ HAI người nói rồi chọn câu đúng.</div>
+          <div class="qitem" data-loi="22" data-qn="60"><div class="qt"><span class="qno">12</span>Which two places have more expensive products?</div><div class="qopt" data-q="CS60">A · The Clothes Closet and Homestore.com</div><div class="qopt" data-q="CS60">B · Clothing Corner and Homestore.com</div><div class="qopt" data-q="CS60" data-ok="">C · Clothing Corner and YourHome.com</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="19" data-p="4">
+<div class="phead"><span class="pso">Phần 4/6</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 1/3 · frame</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <h2>Which place is better? 🛍</h2>
+  <div class="spStep"><span class="st on"><b>1</b> <i>frame</i></span> <span class="ar">→</span> <span class="st"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">frame</div>
+  <div class="vi">Nhìn hình: chỗ nào rẻ hơn, sạch hơn, táo tươi hơn? Chọn một chỗ, tự nói đủ bốn câu, xong mới bấm 💡 nghe mẫu để so. ⭐ là câu thêm cho em khá.</div>
+  <div class="sub ahD">👀 Look: prices · fruit · floor. Choose a place and say why. Then open 💡.</div>
+  <div class="ahL ahN"><div class="ahV"><svg viewBox='0 0 960 640' role='img' aria-label='Two places to buy apples: a market and a supermarket, with prices and signs'><rect width='960' height='640' rx='24' fill='#101d3f'/><rect x='14' y='14' width='460' height='612' rx='18' fill='#fdeccf'/><rect x='486' y='14' width='460' height='612' rx='18' fill='#e3eefb'/><rect x='46' y='26' width='396' height='62' rx='31' fill='#1b2745'/><text x='244' y='70' font-size='40' font-weight='800' fill='#ffd77a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>the market</text><rect x='518' y='26' width='396' height='62' rx='31' fill='#1b2745'/><text x='716' y='70' font-size='40' font-weight='800' fill='#ffd77a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>the supermarket</text><path d='M14 486H474V608Q474 626 456 626H32Q14 626 14 608Z' fill='#b99a72'/><path d='M52 112h48v52q-24 20-48 0Z' fill='#e2574c'/><path d='M100 112h48v52q-24 20-48 0Z' fill='#fff'/><path d='M148 112h48v52q-24 20-48 0Z' fill='#e2574c'/><path d='M196 112h48v52q-24 20-48 0Z' fill='#fff'/><path d='M244 112h48v52q-24 20-48 0Z' fill='#e2574c'/><path d='M292 112h48v52q-24 20-48 0Z' fill='#fff'/><path d='M340 112h48v52q-24 20-48 0Z' fill='#e2574c'/><path d='M388 112h48v52q-24 20-48 0Z' fill='#fff'/><path d='M60 170V420M428 170V420' stroke='#7a4a22' stroke-width='11'/><path d='M320 414q-6-74 44-82 50 8 44 82Z' fill='#7a5c86'/><circle cx='364.0' cy='300.0' r='30.0' fill='#f3c9a0'/><path d='M333.0 297.5a31.0 31.0 0 0 1 62.0 0q-15.0-15.0-30.0-12.5T333.0 297.5Z' fill='#2a2330'/><circle cx='354.0' cy='305.0' r='3.5' fill='#2a2330'/><circle cx='374.0' cy='305.0' r='3.5' fill='#2a2330'/><path d='M356.5 315.0q7.5 7.5 15.0 0' stroke='#9a4b3c' stroke-width='3.2' fill='none' stroke-linecap='round'/><path d='M308 288 364 236 420 288Z' fill='#e8c98a' stroke='#b9945a' stroke-width='4' stroke-linejoin='round'/><rect x='40' y='404' width='408' height='96' rx='8' fill='#a8683a'/><path d='M40 432H448M40 464H448' stroke='#8a5430' stroke-width='5'/><circle cx='84' cy='388' r='17' fill='#e2574c'/><path d='M84 373q8-14 20-8-6 12-20 8Z' fill='#2f9a55'/><circle cx='122' cy='388' r='17' fill='#e2574c'/><path d='M122 373q8-14 20-8-6 12-20 8Z' fill='#2f9a55'/><circle cx='160' cy='388' r='17' fill='#e2574c'/><path d='M160 373q8-14 20-8-6 12-20 8Z' fill='#2f9a55'/><circle cx='198' cy='388' r='17' fill='#e2574c'/><path d='M198 373q8-14 20-8-6 12-20 8Z' fill='#2f9a55'/><circle cx='103' cy='358' r='17' fill='#e2574c'/><path d='M103 343q8-14 20-8-6 12-20 8Z' fill='#2f9a55'/><circle cx='141' cy='358' r='17' fill='#e2574c'/><path d='M141 343q8-14 20-8-6 12-20 8Z' fill='#2f9a55'/><circle cx='179' cy='358' r='17' fill='#e2574c'/><path d='M179 343q8-14 20-8-6 12-20 8Z' fill='#2f9a55'/><circle cx='122' cy='328' r='17' fill='#e2574c'/><path d='M122 313q8-14 20-8-6 12-20 8Z' fill='#2f9a55'/><circle cx='160' cy='328' r='17' fill='#e2574c'/><path d='M160 313q8-14 20-8-6 12-20 8Z' fill='#2f9a55'/><rect x='56' y='408' width='262' height='88' rx='8' fill='#fff'/><text x='187' y='440' font-size='32' font-weight='700' fill='#22304f' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>apples · 1 kg</text><text x='187' y='484' font-size='42' font-weight='800' fill='#c23b30' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>20,000đ</text><path d='M176 176v26' stroke='#7a4a22' stroke-width='6'/><rect x='72' y='200' width='212' height='54' rx='10' fill='#2f9a55'/><text x='178' y='239' font-size='35' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>fresh today</text><path d='M96 566q30-32 62-6-30 0-34 26-6-22-28-20Z' fill='#ffd166' stroke='#c99a2e' stroke-width='3'/><path d='M226 590l42-22 20 26-36 18Z' fill='#fff' stroke='#a99a80' stroke-width='3'/><path d='M356 560h26l-6 46h-16Z' fill='#7fc4ff' stroke='#4a86b4' stroke-width='3'/><ellipse cx='410' cy='604' rx='34' ry='9' fill='#8f7653'/><path d='M486 486H946V608Q946 626 928 626H504Q486 626 486 608Z' fill='#cfe0f2'/><path d='M520 520l60 90M640 520l60 90M760 520l60 90M868 520l54 84' stroke='#fff' stroke-width='7' opacity='.9'/><path d='M566 524q4 20 22 22-18 2-22 22-4-20-22-22 18-2 22-22Z' fill='#fff' stroke='#6fb6e4' stroke-width='3'/><path d='M858 540q4 20 22 22-18 2-22 22-4-20-22-22 18-2 22-22Z' fill='#fff' stroke='#6fb6e4' stroke-width='3'/><path d='M716 566q4 20 22 22-18 2-22 22-4-20-22-22 18-2 22-22Z' fill='#fff' stroke='#6fb6e4' stroke-width='3'/><rect x='530' y='104' width='120' height='16' rx='8' fill='#fff' stroke='#b7cbe2' stroke-width='3'/><rect x='656' y='104' width='120' height='16' rx='8' fill='#fff' stroke='#b7cbe2' stroke-width='3'/><rect x='782' y='104' width='120' height='16' rx='8' fill='#fff' stroke='#b7cbe2' stroke-width='3'/><rect x='512' y='140' width='408' height='360' rx='10' fill='#fff' stroke='#9db4cf' stroke-width='6'/><path d='M512 256H920M512 372H920' stroke='#9db4cf' stroke-width='10'/><circle cx='556' cy='228' r='17' fill='#ff9a3c'/><circle cx='588' cy='228' r='17' fill='#ff9a3c'/><circle cx='620' cy='228' r='17' fill='#ff9a3c'/><circle cx='572' cy='200' r='17' fill='#ff9a3c'/><circle cx='604' cy='200' r='17' fill='#ff9a3c'/><rect x='534' y='168' width='112' height='82' rx='9' fill='#bfe4ff' opacity='.38' stroke='#6fa9d6' stroke-width='3'/><path d='M546 200l30-22' stroke='#fff' stroke-width='6' stroke-linecap='round'/><path d='M688 194q6 44 62 40 12-2 10-10-44 0-52-36-2-10-12-6-10 4-8 12Z' fill='#ffd43b' stroke='#c99a2e' stroke-width='3'/><path d='M676 208q6 44 62 40 12-2 10-10-44 0-52-36-2-10-12-6-10 4-8 12Z' fill='#ffd43b' stroke='#c99a2e' stroke-width='3'/><rect x='662' y='168' width='112' height='82' rx='9' fill='#bfe4ff' opacity='.38' stroke='#6fa9d6' stroke-width='3'/><path d='M674 200l30-22' stroke='#fff' stroke-width='6' stroke-linecap='round'/><circle cx='816' cy='192' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><circle cx='836' cy='192' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><circle cx='856' cy='192' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><circle cx='876' cy='192' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><circle cx='826' cy='208' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><circle cx='846' cy='208' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><circle cx='866' cy='208' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><circle cx='836' cy='224' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><circle cx='856' cy='224' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><circle cx='846' cy='238' r='11' fill='#8e5fc2' stroke='#6d43a0' stroke-width='2'/><path d='M846 184q4-12 14-12' stroke='#2f9a55' stroke-width='6' stroke-linecap='round' fill='none'/><rect x='790' y='168' width='112' height='82' rx='9' fill='#bfe4ff' opacity='.38' stroke='#6fa9d6' stroke-width='3'/><path d='M802 200l30-22' stroke='#fff' stroke-width='6' stroke-linecap='round'/><circle cx='556' cy='344' r='17' fill='#d9685c'/><circle cx='588' cy='344' r='17' fill='#d9685c'/><circle cx='620' cy='344' r='17' fill='#d9685c'/><circle cx='572' cy='316' r='17' fill='#d9685c'/><circle cx='604' cy='316' r='17' fill='#d9685c'/><rect x='534' y='284' width='112' height='82' rx='9' fill='#bfe4ff' opacity='.38' stroke='#6fa9d6' stroke-width='3'/><path d='M546 316l30-22' stroke='#fff' stroke-width='6' stroke-linecap='round'/><circle cx='684' cy='344' r='17' fill='#d9685c'/><circle cx='716' cy='344' r='17' fill='#d9685c'/><circle cx='748' cy='344' r='17' fill='#d9685c'/><circle cx='700' cy='316' r='17' fill='#d9685c'/><circle cx='732' cy='316' r='17' fill='#d9685c'/><rect x='662' y='284' width='112' height='82' rx='9' fill='#bfe4ff' opacity='.38' stroke='#6fa9d6' stroke-width='3'/><path d='M674 316l30-22' stroke='#fff' stroke-width='6' stroke-linecap='round'/><circle cx='812' cy='344' r='17' fill='#d9685c'/><circle cx='844' cy='344' r='17' fill='#d9685c'/><circle cx='876' cy='344' r='17' fill='#d9685c'/><circle cx='828' cy='316' r='17' fill='#d9685c'/><circle cx='860' cy='316' r='17' fill='#d9685c'/><rect x='790' y='284' width='112' height='82' rx='9' fill='#bfe4ff' opacity='.38' stroke='#6fa9d6' stroke-width='3'/><path d='M802 316l30-22' stroke='#fff' stroke-width='6' stroke-linecap='round'/><rect x='585' y='384' width='262' height='104' rx='8' fill='#1b2745'/><text x='716' y='424' font-size='32' font-weight='700' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>apples · 1 kg</text><text x='716' y='472' font-size='42' font-weight='800' fill='#ffd77a' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>35,000đ</text><rect x='602' y='303' width='228' height='52' rx='10' fill='#ffd77a' stroke='#c99a2e' stroke-width='3'/><text x='716' y='341' font-size='35' font-weight='800' fill='#4a2f12' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>5 days old</text></svg></div><div><div class="card"><div class="big">In my opinion, <span class="spO"></span> is better than <span class="spO"></span>.<br>First, it is <span class="spO"></span>. ⭐ It also has <span class="spO"></span>.<br>However, <span class="spO"></span> is <span class="spO"></span>.<br>All in all, I like <span class="spO"></span> more.</div></div><div class="sub ahK">🧩 cheap&nbsp;+&nbsp;er · clean&nbsp;+&nbsp;er · fresh&nbsp;+&nbsp;er · more&nbsp;fruit</div></div></div>
+  <div class="sub goiY">💡 <audio controls preload="none" src="audio/A1_LS_C5L2_mau_v4.mp3"></audio><details class="tuMo"><summary>👀 Open after you try</summary><i>In my opinion, the market is better than the supermarket. First, it is cheaper. (⭐ It also has fresher fruit.) However, the supermarket is cleaner. All in all, I like the market more.</i></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 2/3 · prepare</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <h2>Choose two places. Make notes. ⏱ 2 min</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>frame</i></span> <span class="ar">→</span> <span class="st on"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">prepare</div>
+  <div class="vi">Chọn hai chỗ mua hàng em biết, ghi vài từ (ô chỉ để em nhìn khi nói, không gửi). Rồi tắt mic, nói thử trọn bốn câu một lượt.</div>
+  <div class="sub">🔇 Then say your four sentences aloud, mic off. ⏱ 1 min</div>
+  <div class="grid"><div class="card"><div class="big">🏬 Which two places?</div><div class="sub">the market · the supermarket · a small shop · a website</div></div> <div class="card"><div class="big">📐 Compare them</div><div class="sub">It is … cheaper · bigger · cleaner · more fun<br>⭐ It has … better service · fresher food</div></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 3/3 · speak</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <div>  </div>
+  <h2 class="a1lenh">🎤 Everyone speaks once: compare the two places you chose. Listen to one correction. Say that sentence again.</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>frame</i></span> <span class="ar">→</span> <span class="st xong"><b>✓</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st on"><b>3</b> <i>speak</i></span></div><div class="spStepTen">speak</div>
+  <div class="vi">① mỗi em một lượt: so sánh hai chỗ, sửa một lỗi, nói lại câu ấy · ② nghe bạn rồi nói em đồng ý hay không · ③ bạn em ít tiền mà cần giày mới, nên mua ở đâu? Vì sao? · Trong lúc nghe, em gõ một câu đáp lại bạn.</div>
+  <div class="sub oNha">🏠 At home: say it, check one sentence, say it again.</div>
+  <div class="card"><div class="big">In my opinion, <span class="spO"></span> is better than <span class="spO"></span>.<br>First, it is <span class="spO"></span>. ⭐ It also has <span class="spO"></span>.<br>However, <span class="spO"></span> is <span class="spO"></span>.<br>All in all, I like <span class="spO"></span> more.</div></div>  <div class="sub">👂 <b>While you listen:</b> type one sentence: <b>I agree because <span class="spO"></span>.</b> / <b>I don’t agree because <span class="spO"></span>.</b></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra, thu bài nói ở nhà. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="sub" data-noia1b1="nhac">🎤 <b>Thu 1 bài nói</b> · <i>Talk about a shop you like.</i> — đề bài ở slide <b>🎤 Bài nói về nhà</b> (slide cuối).</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
-  <div class="sub">👋 Next: <span class="glow">Lesson 3 · Apply Your Skills</span></div></details>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎤 <b>Thu 1 bài nói</b> · <i>Compare two shops or websites.</i> <span class="nvGhi">(đề bài ở slide kế tiếp)</span></div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="sub">👋 Next: <span class="glow">Lesson 3 · Apply Your Skills</span></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🎤 Bài nói về nhà</summary><div class="kick k-amber"><span class="dot"></span>🎤 Bài nói về nhà · Two shops</div>
+  <h2>Speaking homework: compare two shops 🎤</h2>
+  <div class="card ytBatBuoc" data-khung="hn:A1LSC5L2" data-bb="Compare TWO shops or websites: In my opinion, … is better than …, First + a comparative (cheaper, more …), However, … , All in all, ….">
+    <div class="bbDau"><span class="bbNhan">Required · Bài bắt buộc</span> <span class="bbTt">Chưa nộp</span></div>
+    <div class="bbViec">Compare <b>two</b> shops or websites. Make <b>one</b> recording.</div>
+    <ol class="bbKhung"><li><b>In my opinion, </b><u data-kh="a">&nbsp;</u><b> is better than </b><u data-kh="b">&nbsp;</u>.</li><li><b>First, it is </b><u data-kh="c">&nbsp;</u>.</li><li><b>However, </b><u data-kh="d">&nbsp;</u><b> is </b><u data-kh="e">&nbsp;</u>.</li><li><b>All in all, I like </b><u data-kh="f">&nbsp;</u><b> more.</b></li></ol>
+    <div class="bbVi">Nói cả 4 câu trong MỘT bản thu (10–30 giây). Chỗ trống: em tự nghĩ ý.</div>
+    <div class="bbKiem"><b>Đủ chưa?</b> <span>☐ Ý kiến</span> · <span>☐ 2 điểm so sánh</span> · <span>☐ Kết luận</span></div>
+    <div class="bbBuoc">🎙 Thu → ▶ Nghe lại → 📤 Nộp</div>
+  </div>
+  <div id="oThuNoi"></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="120" data-dt-a="0.05" data-dt-b="3.01"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_05.mp3#t=0.05,3.01"></audio></span>There are two clothing stores in <input class="gap" data-a="town" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="15.57" data-dt-b="18.87"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_05.mp3#t=15.57,18.87"></audio></span>First, Clothing Corner is <input class="gap" data-a="bigger" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="35.63" data-dt-b="39.69"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_05.mp3#t=35.63,39.69"></audio></span>There are some good <input class="gap" data-a="things" placeholder="1 word"> about The Clothes Closet, however.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="45.12" data-dt-b="48.67"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_05.mp3#t=45.12,48.67"></audio></span>The clothes at Clothing Corner are more <input class="gap" data-a="fun" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="54.94" data-dt-b="57.30"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_05.mp3#t=54.94,57.30"></audio></span>The <input class="gap" data-a="staff" placeholder="1 word"> there are nice.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="20" data-p="5" id="extra">
+<div class="phead"><span class="pso">Phần 5/6 · EXTRA</span> · ⭐ Extra · Big numbers · câu 18–21</div>
+
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>🗂 Building vocabulary</div>
   <h2>⭐ Extra · Big numbers 🔢</h2>
-  <div class="vi">Số lớn trong kinh doanh: nghìn · triệu · tỉ · nghìn tỉ. Phát tiếng rồi điền SỐ vào mỗi ô (Write A NUMBER).</div>
+  <div class="vi">Số lớn trong kinh doanh: nghìn · triệu · tỉ · nghìn tỉ. Băng có 6 câu; em điền 4 số cho 4 câu bên dưới.</div>
   <div class="grid">
     <div class="card"><div class="big">thousand</div><div class="sub">1,000<span class="vi"> · <i>nghìn</i></span></div></div>
     <div class="card"><div class="big">million</div><div class="sub">1,000,000<span class="vi"> · <i>triệu</i></span></div></div>
@@ -380,10 +410,28 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div>
     <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_07a.mp3"></audio>
   </div>
-    <div class="crow" data-qn="36" data-loi="5"><span class="qno">17</span> In 2018, there were $<input class="gap" data-a="123" placeholder="A NUMBER"> billion in online sales in the USA.</div>
-    <div class="crow" data-qn="37" data-loi="6"><span class="qno">18</span> By 2019, there will be <input class="gap" data-a="224" placeholder="A NUMBER"> million digital shoppers in the USA.</div>
-    <div class="crow" data-qn="38" data-loi="8"><span class="qno">19</span> There are <input class="gap" data-a="245" placeholder="A NUMBER"> thousand companies with web sales in the United States.</div>
-    <div class="crow" data-qn="39" data-loi="10"><span class="qno">20</span> By 2021, e-commerce sales will be over <input class="gap" data-a="4|four" placeholder="A NUMBER"> trillion dollars.</div></div>
+    <div class="crow" data-qn="36" data-loi="30"><span class="qno">18</span> In 2018, there were $<input class="gap" data-a="123" placeholder="A NUMBER"> billion in online sales in the USA.</div>
+    <div class="crow" data-qn="37" data-loi="31"><span class="qno">19</span> By 2019, there will be <input class="gap" data-a="224" placeholder="A NUMBER"> million digital shoppers in the USA.</div>
+    <div class="crow" data-qn="38" data-loi="33"><span class="qno">20</span> There are <input class="gap" data-a="245" placeholder="A NUMBER"> thousand companies with web sales in the United States.</div>
+    <div class="crow" data-qn="39" data-loi="35"><span class="qno">21</span> By 2021, e-commerce sales will be over <input class="gap" data-a="4|four" placeholder="A NUMBER"> trillion dollars.</div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="21" data-p="6">
+<div class="phead"><span class="pso">Phần 6/6</span> · 🎧 Dictation · Round 2 · câu 22–26</div>
+
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="125" data-dt-a="0.06" data-dt-b="3.41"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_06.mp3#t=0.06,3.41"></audio></span>There are two <input class="gap" data-a="websites" placeholder="1 word"> that I really like.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="18.51" data-dt-b="23.69"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_06.mp3#t=18.51,23.69"></audio></span>In my opinion, they are both good stores, but for different <input class="gap" data-a="reasons" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="32.79" data-dt-b="39.73"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_06.mp3#t=32.79,39.73"></audio></span>When I have a <input class="gap" data-a="question" placeholder="1 word"> about something, someone on YourHome.com is ready to talk to me.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="52.50" data-dt-b="57.04"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_06.mp3#t=52.50,57.04"></audio></span>The furniture on Homestore.com is more <input class="gap" data-a="comfortable" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="62.90" data-dt-b="65.56"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch5_06.mp3#t=62.90,65.56"></audio></span>They have different <input class="gap" data-a="types" placeholder="1 word"> of furniture.</div>
+  </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
@@ -401,7 +449,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1LSC5L2', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"ga1": {"buoc": ["<b>large</b> là tính từ ngắn và câu có <b>than</b> (so hai tiệm), nên thêm đuôi thành <b>larger</b>."], "vi_sao_sai": "Tính từ ngắn như <b>large</b> thêm đuôi <b>-er</b>, không ghép với <b>more</b>."}, "ga2": {"buoc": ["<b>good</b> là từ đặc biệt: dạng so sánh của nó là <b>better</b>, em cần học thuộc."], "vi_sao_sai": "<b>good</b> không thêm <b>-er</b>, nên không có từ <b>gooder</b>."}, "gb1": {"buoc": ["<b>beautiful</b> là tính từ dài nên đặt <b>more</b> ở phía trước: <b>more beautiful</b>."], "vi_sao_sai": "<b>most beautiful</b> là đẹp nhất, còn câu có <b>than</b> nên chỉ nói đẹp hơn."}, "gb3": {"buoc": ["<b>healthy</b> tận cùng là <b>-y</b>, nên đổi <b>y</b> thành <b>i</b> rồi thêm <b>-er</b>, giống <b>easy → easier</b>."], "vi_sao_sai": "<b>healthier</b> đã có nghĩa là tốt cho sức khoẻ hơn, thêm <b>more</b> nữa là thừa."}, "M29": {"buoc": ["Ngay sau <b>In my opinion</b> (theo tôi) là ý của người nói: Clothing Corner <b>is much better</b> (tốt hơn nhiều)."], "vi_sao_sai": "The Clothes Closet cũng được khen vài điểm, nhưng câu cuối bài người nói vẫn chọn Clothing Corner."}, "CS61": {"buoc": ["Quần áo ở The Clothes Closet <b>less expensive</b> (ít đắt hơn), cùng nghĩa với <b>cheaper</b>."], "vi_sao_sai": "Clothing Corner được khen là tiệm tốt hơn, nhưng quần áo ở đó lại đắt hơn."}, "M32": {"buoc": ["Sau <b>on the other hand</b> (mặt khác), người nói khen quần áo ở The Clothes Closet <b>cooler</b> (hợp mốt hơn)."], "vi_sao_sai": "<b>more fun</b> là lời tả quần áo ở Clothing Corner, không phải ở The Clothes Closet."}, "M33": {"buoc": ["Ngay sau <b>but</b>, người nói nêu điểm hơn của YourHome.com: <b>better customer service</b> (chăm sóc khách hàng tốt hơn)."], "vi_sao_sai": "<b>a very good website</b> là lời khen dành cho Homestore.com, không phải YourHome.com."}, "M5": {"buoc": ["Câu cuối bài nói rõ: người ấy thường vào YourHome.com <b>first</b> (trước tiên)."], "vi_sao_sai": "Người nói thích cả hai trang, nhưng câu hỏi là vào trang nào trước."}, "CS60": {"buoc": ["Quần áo ở The Clothes Closet rẻ hơn, tức là Clothing Corner đắt hơn; còn hàng của YourHome.com được nói thẳng là <b>more expensive</b>."], "vi_sao_sai": "Homestore.com là bên rẻ hơn, vì người nói so rằng hàng của YourHome.com đắt hơn hàng ở đó."}, "#9.6": {"buoc": ["Câu khen nhân viên hai điều, và điều thứ hai sau <b>more</b> là <b>hardworking</b> (chăm chỉ)."], "vi_sao_sai": "<b>more beautiful</b> là lời khen hàng hoá (<b>products</b>), không phải nhân viên."}, "#10.10": {"buoc": ["Sau <b>local</b> em nghe được <b>businesses</b>: trang này mua thức ăn từ các nơi kinh doanh ở gần đó."], "vi_sao_sai": "Bài nói nhiều nơi bán nên dùng số nhiều, có đuôi <b>-es</b>: <b>businesses</b>."}, "#20.18": {"buoc": ["<b>One hundred twenty-three</b> là 123: một trăm, rồi hai mươi ba."], "vi_sao_sai": "Chữ <b>billion</b> (tỉ) đã có sẵn sau chỗ trống, em chỉ ghi con số."}, "#20.19": {"buoc": ["<b>Two hundred twenty-four</b> là 224: hai trăm, rồi hai mươi bốn."], "vi_sao_sai": "<b>twenty-four</b> là 24, còn 44 phải đọc là <b>forty-four</b>."}, "#20.20": {"buoc": ["<b>Two hundred forty-five</b> là 245, rồi mới tới chữ <b>thousand</b> (nghìn) có sẵn trong câu."], "vi_sao_sai": "<b>forty-five</b> là 45, còn 54 phải đọc là <b>fifty-four</b>."}, "#20.21": {"buoc": ["Câu hỏi về năm 2021, và năm ấy người đọc nói <b>over four trillion</b> (hơn 4 nghìn tỉ)."], "vi_sao_sai": "<b>three trillion</b> là con số của năm 2017, nói về mua sắm qua điện thoại."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -554,9 +602,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -565,6 +613,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -587,17 +636,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

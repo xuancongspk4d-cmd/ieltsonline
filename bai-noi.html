@@ -1124,6 +1124,7 @@ window.__azGom = gom;
       var m = String(ma || '').match(/^(.*?)-C(\d+)$/), goc = m ? m[1] : String(ma || ''), n = m ? +m[2] : 0, b = B[goc];
       if (!b || !b.y || !b.y.length) return '';
       var q = (n && b.y[n - 1]) ? b.y[n - 1] : b.y.join(' / ');
+      if (!n && b.bb) return ('REQUIRED TASK (one recording): ' + b.bb).slice(0, 400);   /* ==VA-NOIBATBUOC-22-12== */
       var yc = (b.yc || []).map(function (x) { return String(x).replace(/^[^A-Za-z0-9]+/, '').replace(/\s*·\s*you can submit again.*$/i, '').trim(); })
         .filter(Boolean).join(' ');
       var s = q + (n ? ' (homework question ' + n + ' of ' + b.y.length + ')' : '')
@@ -1350,6 +1351,7 @@ window.__azGom = gom;
     var m = String(ma || '').match(/^(.*?)-C(\d+)$/), goc = m ? m[1] : String(ma || ''), n = m ? +m[2] : 0, b = BAI && BAI[goc];
     if (!b || !b.y || !b.y.length) return '';
     if (n && b.y[n - 1]) return '❓ <b>Câu ' + n + '/' + b.y.length + ':</b> ' + th(b.y[n - 1]);
+    if (!n && b.bb) return '⭐ <b>Bài bắt buộc:</b> ' + th(b.bb);   /* ==VA-NOIBATBUOC-22-12== */
     return '❓ <b>' + th(b.de || b.chude || 'Đề') + '</b> — ' + b.y.map(th).join(' · ');
   }
   function dien() {
@@ -1480,5 +1482,5 @@ window.__azGom = gom;
 })();
 </script>
 <!-- ==VA-CHAMGON-26-09== -->
-<script src="/bot-ph.js?v=e9881650" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body>
+<script src="/bot-ph.js?v=c381eed2" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body>
 </html>

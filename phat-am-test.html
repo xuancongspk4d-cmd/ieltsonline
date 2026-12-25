@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="vi"><head><script>/* ==VA-DUPHONGGH-05-12== ban du phong GitHub: tieng -> kho tieng-1/tieng-2 */(function(){var T1="https://xuancongspk4d-cmd.github.io/tieng-1/",T2="https://xuancongspk4d-cmd.github.io/tieng-2/";function map(u){try{if(!u||typeof u!=="string")return u;var x=new URL(u,location.href),k=null;if(x.hostname==="audio.thaycong.com")k=x.pathname.slice(1);else if(x.origin===location.origin&&/^\/audio\//i.test(x.pathname))k=x.pathname.slice(7);if(k===null)return u;var d=decodeURIComponent(k);if(/^(USA1|USA2|USOC|assess)/i.test(d.split("/").pop()))return u;if(d.indexOf("/")<0)return T1+k+x.search;if(d.indexOf("luyen-noi/")===0)return "https://audio.thaycong.com/"+k;return T2+k+x.search;}catch(e){return u;}}window.__duPhongTieng=map;function boc(P){var d=Object.getOwnPropertyDescriptor(P,"src");if(d&&d.set)Object.defineProperty(P,"src",{get:d.get,set:function(v){d.set.call(this,map(v));},configurable:true});}boc(HTMLMediaElement.prototype);boc(HTMLSourceElement.prototype);var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if((this instanceof HTMLMediaElement||this instanceof HTMLSourceElement)&&String(n).toLowerCase()==="src")v=map(v);return sa.call(this,n,v);};var A=window.Audio;if(A){var N=function(s){return arguments.length?new A(map(s)):new A();};N.prototype=A.prototype;window.Audio=N;}var f=window.fetch;if(f)window.fetch=function(i,o){try{if(typeof i==="string")i=map(i);else if(i instanceof URL)i=map(String(i));else if(typeof Request!=="undefined"&&i instanceof Request){var m=map(i.url);if(m!==i.url)i=new Request(m,i);}}catch(_){}return f.call(this,i,o);};var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){arguments[1]=map(u);return xo.apply(this,arguments);};function quet(){try{var e=document.querySelectorAll("audio[src],source[src],video[src]");for(var i=0;i<e.length;i++){var s=e[i].getAttribute("src"),m=map(s);if(m!==s)sa.call(e[i],"src",m);}}catch(_){}}var n=0,t=setInterval(function(){quet();if(++n>40)clearInterval(t);},500);document.addEventListener("DOMContentLoaded",quet);})();</script><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:title" content="Luyện phát âm tiếng Anh · Máy chấm ngay từng âm">
-<meta property="og:description" content="20 cặp âm người Việt hay nhầm nhất — nghe phân biệt, test 20 điểm, shadowing cùng thầy Công. Miễn phí.">
+<meta property="og:description" content="22 cặp âm người Việt hay nhầm nhất — nghe phân biệt, test 20 điểm, shadowing cùng thầy Công. Miễn phí.">
 <meta property="og:image" content="https://ieltsonline.uk/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@ h1{font-size:26px;line-height:1.15;margin-bottom:6px}h1 span{color:#f4c04f}
 .btn.teal{background:#22c1b6;border-color:#22c1b6;color:#08312e}
 .note{font-size:12.5px;color:#9c88b2;margin-top:3px}
 a.back{display:inline-block;margin-top:24px;color:#22c1b6;font-weight:700;text-decoration:none;font-size:15px}
-<style>
+/* ==VA-DUETV4-25-12== bỏ thẻ <style> lạc giữa khối: nó làm trình duyệt bỏ luật .venha, nên link thành xanh đậm */
 /* VA-CUAPHATAM-07-09 · lối về nhà. Đo 07/09: trang này KHÔNG có lối nào về
    trang chủ. Trước đây không sao vì em tới đây qua phat-am.html; nhưng từ nay
    trang chủ đưa em vào THẲNG, và em còn tới từ QR / link Zalo / trang ôn bài
@@ -66,15 +66,15 @@ a.back{display:inline-block;margin-top:24px;color:#22c1b6;font-weight:700;text-d
 <a class="venha" href="./">◂ Trang chủ thaycong.com</a>
 <div class="badge">🎤 Phát âm · Test &amp; Luyện</div>
 <h1>Chọn <span>cặp âm</span> để kiểm tra &amp; luyện</h1>
-<p class="sub">Học theo <b>3 bước</b> cho mỗi cặp âm:<br><b style="color:#22c1b6">① 👂 Tai</b> — nghe phân biệt (chạy mọi máy, cả iPhone) → <b>② 🎧 Đọc câu</b> — máy chấm ngay từng âm → <b style="color:#f4c04f">③ 📝 Test</b> — chấm 20 điểm, làm trước &amp; sau buổi học.<br>Bước ② và ③ chạy tốt nhất trên Chrome (Android) hoặc Edge (máy tính).</p>
+<p class="sub">Học theo <b>3 bước</b> cho mỗi cặp âm:<br><b style="color:#22c1b6">① 👂 Tai</b> — nghe phân biệt (chạy mọi máy, cả iPhone) → <b>② 🎧 Đọc câu</b> — máy chấm ngay từng âm → <b style="color:#f4c04f">③ 📝 Test</b> — chấm 20 điểm (riêng cặp ɔː / ɒ là 12 điểm), làm trước và sau khi luyện.<br>Bước ② và ③ cần Chrome trên Android, hoặc Chrome / Edge trên máy tính, và cho phép micrô.</p>
 
 <!-- VA-MOTCUA-07-09 · dải webinar chép nguyên từ phat-am.html.
      Đây là cái phễu chính của khoá miễn phí — để nó ở trang không ai vào
      thì bằng không. -->
-<a class="live" href="https://zalo.me/g/vfdcbj8eced4iqxyizb2" target="_blank" rel="noopener">
-  <div class="t"><span class="dot"></span>🎙️ Lớp Zoom MIỄN PHÍ · xen kẽ Phát âm và Nghe – Đọc <span class="chip">📅 20:00 · tối Chủ nhật hằng tuần · Zoom</span><!-- ==VA-LOPCN-09-10== --></div>
-  <div class="d">Học trực tiếp với thầy Công, chơi trò chơi, hỏi đáp thoải mái — ai cũng vào được.
-  <b>⚠ Lịch có thể thay đổi theo tuần — bấm vào đây tham gia nhóm Zalo để nhận link Zoom &amp; thông báo lịch học mỗi tuần.</b></div>
+<a class="live" href="/lich-lop-mien-phi">
+  <div class="t"><span class="dot"></span>🎙️ Lớp Zoom MIỄN PHÍ, cách tuần · Phát âm hoặc Ngữ pháp <span class="chip">📅 20:00 · tối Chủ nhật · xem lịch từng tuần · Zoom</span><!-- ==VA-LOPCN-09-10== --></div>
+  <div class="d">Học trực tiếp với thầy Công, chơi trò chơi, hỏi đáp thoải mái.
+  <b>✋ Bấm để xem lịch từng tuần và đăng ký trước 18:00 Chủ nhật. Đủ 6 bạn lớp mới học; link Zoom hiện trên trang đăng ký.</b><div data-lich-cn hidden></div><script src="/lich-cn.js" defer></script></div>
 </a>
 
 <div class="grouphdr">▸ Nguyên âm đơn</div>
@@ -101,7 +101,7 @@ var MONO=[
  ["ɑː","ʌ","kiem-tra-aa-uh.html","cham-aa-uh.html","aa-uh"],
  ["ɔː","ɒ","kiem-tra-aw-o.html","cham-aw-o.html","aw-o"],
  ["uː","ʊ","kiem-tra-uu-u.html","cham-uu-u.html","uu-u"],
- ["ɜː","ə","kiem-tra-er-uh.html","cham-er-uh.html","er-uh"]
+ ["ɜː","ʌ","kiem-tra-er-uh.html","cham-er-uh.html","er-uh"]
 ];
 var DIPH=[
  ["eɪ","e","kiem-tra-ei-e.html","cham-ei-e.html","ei-e"],
@@ -261,4 +261,4 @@ if(/zalo/i.test(navigator.userAgent)){
   });
 })();
 </script>
-<script src="/bot-ph.js?v=e9881650" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body></html>
+<script src="/bot-ph.js?v=c381eed2" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --></body></html>

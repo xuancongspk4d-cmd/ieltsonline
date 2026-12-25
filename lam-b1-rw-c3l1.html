@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B1-RW-C3L1 · Pompeii: a city frozen in time · làm bài</title>
+<title>B1 RW Ch3 L1 · Pompeii: a city frozen in time · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,21 +217,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="B1RWC3L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>B1-RW-C3L1 · Pompeii: a city frozen in time</h1>
+<h1>B1 RW Ch3 L1 · Pompeii: a city frozen in time</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
 <section class="phan" data-si="8" data-p="1">
 <div class="phead"><span class="pso">Phần 1/5</span> · 💡 Skim · match headings to paragraphs · câu 1–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Skill · guess the meaning from context</summary><div class="kick"><span class="dot"></span>Reading skill</div>
   <h2>Guess the meaning from context 🔍</h2>
-  <div class="vi">Gặp từ mới: đọc câu đó và câu ngay sau để tìm gợi ý.</div>
+  <div class="vi">Gặp từ mới: đọc câu đó, rồi câu trước và câu sau để tìm gợi ý. Chưa thấy thì đọc cả đoạn.</div>
   <div class="grid twocol">
     <div class="card"><div class="big">① Meaning right after</div>
-      <div class="sub">a comma or <i>or</i>: <i>I love origami, the art of folding paper.</i></div></div>
+      <div class="sub">after a comma, or after the word “or”: <i>I love origami, the art of folding paper.</i></div></div>
     <div class="card"><div class="big">② Examples</div>
       <div class="sub"><i>Our town has good amenities. There is a park, a pool and a library.</i></div></div>
     <div class="card"><div class="big">③ Reason and result</div>
@@ -320,7 +322,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     </div>
     <div class="rws-right">
       <div class="rhead">🔍 Guess the meaning</div>
-<div class="vi">Đọc các câu quanh mỗi từ. Chọn nghĩa khớp với bài: A, B hoặc C. 🔑 chấm điểm.</div><div class="rqs">
+<div class="vi">Đọc các câu quanh mỗi từ. Chọn nghĩa khớp với bài: A, B hoặc C.</div><div class="rqs">
         <div class="qgroup">
           <div class="qhead">Questions 5–10 · Guess the meaning</div>
           <span class="qrule">Read the sentences around each word. Choose the meaning that fits the text: <b>A</b>, <b>B</b> or <b>C</b>.</span>
@@ -342,13 +344,13 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           </div>
           <div class="qitem" data-qn="8"><div class="qt"><span class="qno">8</span>Paragraph 4 · <i>abandoned</i> — When people <i>abandoned</i> their homes, they…</div>
             <div class="qopt" data-q="r8" data-ok="">A · left their homes and stopped using them</div>
-            <div class="qopt" data-q="r8">B · stayed inside their homes</div>
-            <div class="qopt" data-q="r8">C · made their homes bigger</div>
+            <div class="qopt" data-q="r8">B · stayed inside their homes for many days</div>
+            <div class="qopt" data-q="r8">C · made their homes bigger and stronger</div>
           </div>
           <div class="qitem" data-qn="9"><div class="qt"><span class="qno">9</span>Paragraph 4 · <i>excavate</i> — To <i>excavate</i> a site means to…</div>
-            <div class="qopt" data-q="r9">A · build a new town on it</div>
+            <div class="qopt" data-q="r9">A · build a new town on top of the old one</div>
             <div class="qopt" data-q="r9" data-ok="">B · dig to find what is under the ground</div>
-            <div class="qopt" data-q="r9">C · clean and paint its walls</div>
+            <div class="qopt" data-q="r9">C · clean its walls and paint them again</div>
           </div>
           <div class="qitem" data-qn="10"><div class="qt"><span class="qno">10</span>Paragraph 6 · <i>graffiti</i> — <i>Graffiti</i> is…</div>
             <div class="qopt" data-q="r10">A · large pictures in the houses of rich people</div>
@@ -380,11 +382,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     </div>
     <div class="rws-right">
       <div class="rhead">✔ TRUE / FALSE / NOT GIVEN</div>
-<div class="vi">Đọc đoạn 3–7. Chọn TRUE / FALSE / NOT GIVEN cho mỗi câu. 🔑 chấm điểm.</div><div class="rqs">
+<div class="vi">Đọc đoạn 3–7. Chọn TRUE / FALSE / NOT GIVEN cho mỗi câu.</div><div class="rqs">
         <div class="qgroup">
           <div class="qhead">Questions 11–14 · TRUE / FALSE / NOT GIVEN</div>
           <span class="qrule">Do the statements agree with the text? <b>TRUE</b> — the text agrees · <b>FALSE</b> — the text says the opposite · <b>NOT GIVEN</b> — the text does not tell us</span>
-          <div class="qvi-vi">👉 Đối chiếu với đoạn 3–7. Đánh dấu hết rồi thầy mới bấm 🔑.</div>
+          <div class="qvi-vi">👉 Đối chiếu với đoạn 3–7. Đánh dấu hết rồi bấm nộp.</div>
           <div class="qitem" data-qn="11"><div class="tfrow tfcheck"><div class="qt"><span class="qno">11</span>When Vesuvius erupted, people in Pompeii were still fixing damage from an earlier earthquake.</div><div class="qopt" data-q="tf11" data-ok="">TRUE</div><div class="qopt" data-q="tf11">FALSE</div><div class="qopt" data-q="tf11">NOT GIVEN</div></div></div>
           <div class="qitem" data-qn="12"><div class="tfrow tfcheck"><div class="qt"><span class="qno">12</span>Many everyday objects stayed in their places because ash covered them.</div><div class="qopt" data-q="tf12" data-ok="">TRUE</div><div class="qopt" data-q="tf12">FALSE</div><div class="qopt" data-q="tf12">NOT GIVEN</div></div></div>
           <div class="qitem" data-qn="13"><div class="tfrow tfcheck"><div class="qt"><span class="qno">13</span>Most visitors to Pompeii today come from other European countries.</div><div class="qopt" data-q="tf13">TRUE</div><div class="qopt" data-q="tf13">FALSE</div><div class="qopt" data-q="tf13" data-ok="">NOT GIVEN</div><span class="fix">✎ The text does not say where visitors come from.</span></div></div>
@@ -398,30 +400,31 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" data-si="16" data-p="4" id="extra">
 <div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ✍ Vocabulary · fill the gap · câu 15–20</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🏠 What about you?</summary><div class="kick k-amber"><span class="dot"></span>🗣 Speaking round · 3 students · not graded</div>
-  <h2>An old place in Việt Nam 🏠</h2>
-  <div class="vi">Em tự nghĩ 30 giây: một nơi ở Việt Nam cho thấy người xưa sống thế nào. Thầy gọi 3 em nói 30–40 giây.</div>
-  <div class="grid">
-    <div class="card"><div class="big">📍 The place</div><div class="sub">Where is it?</div></div>
-    <div class="card"><div class="big">👀 What you see</div><div class="sub">Houses? Tools? Walls?</div></div>
-    <div class="card"><div class="big">⏳ Long ago</div><div class="sub">What does it show about life then?</div></div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🔍 Guess a new word</summary><div class="kick k-amber"><span class="dot"></span>🔍 Guess, then speak · 11 minutes · not graded</div>
+  <h2>Your word, your guess 🔍</h2>
+  <div class="vi">Chọn một từ chưa ai hỏi. Đọc những câu quanh từ ấy, tìm gợi ý, viết em đoán thế nào. Đừng mở từ điển. Em được gọi thì đọc từ và gợi ý rồi DỪNG cho cả lớp đoán, sau đó mới nói nghĩa của em.</div>
+  <div class="grid twocol">
+    <div class="card"><div class="big">Watch 👀 &nbsp;vineyards ¶2</div><div class="sub">📍 <span>The word <b>vineyards</b> is in paragraph 2.</span><br>🔍 <span>The clue is “Farmers grew grapes”.</span><br>💡 <span>I think it means fields of grapes.</span></div></div>
+    <div class="card"><div class="big">Your turn ✍ &nbsp;Choose ONE word</div><div class="sub"><span><b>merchants</b> ¶1</span> <span><b>uncovered</b> ¶4</span> <span><b>loaves</b> ¶5</span> <span><b>scratched</b> ¶6</span></div><div class="sub">Write three sentences. No dictionary! 📤</div></div>
   </div>
-  <div class="bigq">🗣 Say it: “… is in … . There you can see … . It shows us how people … long ago.”</div>
-  <div class="card"><div class="big">🏠 Have you been there?</div><div class="sub">If not, would you like to go? Why?</div></div></details>
+  <div class="note"><div class="sub">💡 <b>No idea?</b> Read the sentences <b>before</b> and <b>after</b> it. Look for:</div><div class="sub goiY">the meaning after a comma or “or” · examples · a reason or a result · an opposite idea<br><b>loaves:</b> what comes out of an oven? &nbsp;·&nbsp; <b>scratched:</b> no paint, no pen. So how did they write on a wall?</div></div>
+  <div class="voCho"></div>
+  <div class="sub">⭐ <b>Finished early?</b> Which old place in Việt Nam shows how people lived long ago? What can you see there?</div>
+  <div class="card chiONha"><div class="sub">🏠 <b>On your own?</b> Write your three sentences first. Then compare. <details><summary>👁 One answer</summary>“The word merchants is in paragraph 1. The clue is ‘traded wine, olive oil and fish sauce’. I think it means people who buy and sell things.” · Clues for the others: <b>uncovered</b> → “They removed ash” · <b>loaves</b> → “bread in ovens” · <b>scratched</b> → “messages … on walls”. Those three words are your homework.</details></div></div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Vocabulary · 8 words, 6 gaps</div>
   <h2>Fill the gap 🗂</h2>
-  <div class="sub wbLenh">Tap a word, then tap a gap. Use each word once. 2 words are extra.</div>
-<div class="vi">Điền từ/cụm từ trong khung vào chỗ trống. Mỗi mục dùng một lần; có 2 mục thừa. Bấm một từ rồi bấm vào chỗ trống. 🔑 chấm điểm.</div>
+  <div class="sub wbLenh">Choose a word in each gap. Use each word once. 2 words are extra.</div>
+<div class="vi">Điền từ/cụm từ trong khung vào chỗ trống. Mỗi mục dùng một lần; có 2 mục thừa. Bấm vào chỗ trống, chọn từ.</div>
   <div id="chips">
-    <span class="tuchip">be covered in</span><span class="tuchip">port</span><span class="tuchip">trade</span><span class="tuchip">preserve</span><span class="tuchip">ruins</span><span class="tuchip">bury</span><span class="tuchip">ordinary</span><span class="tuchip">rediscover</span>
+    <span class="tuchip">trade</span><span class="tuchip">preserve</span><span class="tuchip">be covered in</span><span class="tuchip">rediscover</span><span class="tuchip">ruins</span><span class="tuchip">port</span><span class="tuchip">ordinary</span><span class="tuchip">bury</span>
   </div>
   <div class="grid">
-    <div class="qitem card" data-qn="15"><div class="sub"><span class="qno">15</span> In winter, the tops of some mountains can <select class="blank" data-w="be covered in"><option value="">— chọn —</option><option>be covered in</option><option>port</option><option>trade</option><option>preserve</option><option>ruins</option><option>bury</option><option>ordinary</option><option>rediscover</option></select> snow.</div></div>
-    <div class="qitem card" data-qn="16"><div class="sub"><span class="qno">16</span> Every day, big ships bring cars and machines into the <select class="blank" data-w="port"><option value="">— chọn —</option><option>be covered in</option><option>port</option><option>trade</option><option>preserve</option><option>ruins</option><option>bury</option><option>ordinary</option><option>rediscover</option></select> of Hai Phong.</div></div>
-    <div class="qitem card" data-qn="17"><div class="sub"><span class="qno">17</span> Many countries <select class="blank" data-w="trade"><option value="">— chọn —</option><option>be covered in</option><option>port</option><option>trade</option><option>preserve</option><option>ruins</option><option>bury</option><option>ordinary</option><option>rediscover</option></select> with each other: they buy and sell rice, oil and cars.</div></div>
-    <div class="qitem card" data-qn="18"><div class="sub"><span class="qno">18</span> We walked around the <select class="blank" data-w="ruins"><option value="">— chọn —</option><option>be covered in</option><option>port</option><option>trade</option><option>preserve</option><option>ruins</option><option>bury</option><option>ordinary</option><option>rediscover</option></select> of an old castle. Only a few walls were still standing.</div></div>
-    <div class="qitem card" data-qn="19"><div class="sub"><span class="qno">19</span> Dogs sometimes <select class="blank" data-w="bury"><option value="">— chọn —</option><option>be covered in</option><option>port</option><option>trade</option><option>preserve</option><option>ruins</option><option>bury</option><option>ordinary</option><option>rediscover</option></select> bones: they put them in a hole and cover them with soil.</div></div>
-    <div class="qitem card" data-qn="20"><div class="sub"><span class="qno">20</span> It wasn’t a special day — just an <select class="blank" data-w="ordinary"><option value="">— chọn —</option><option>be covered in</option><option>port</option><option>trade</option><option>preserve</option><option>ruins</option><option>bury</option><option>ordinary</option><option>rediscover</option></select> Tuesday at school.</div></div>
+    <div class="qitem card" data-qn="15"><div class="sub"><span class="qno">15</span> If you play football in the rain, your shoes will <select class="blank" data-w="be covered in"><option value="">— chọn —</option><option>trade</option><option>preserve</option><option>be covered in</option><option>rediscover</option><option>ruins</option><option>port</option><option>ordinary</option><option>bury</option></select> mud.</div></div>
+    <div class="qitem card" data-qn="16"><div class="sub"><span class="qno">16</span> Every day, big ships bring cars and machines into the <select class="blank" data-w="port"><option value="">— chọn —</option><option>trade</option><option>preserve</option><option>be covered in</option><option>rediscover</option><option>ruins</option><option>port</option><option>ordinary</option><option>bury</option></select> of Hai Phong.</div></div>
+    <div class="qitem card" data-qn="17"><div class="sub"><span class="qno">17</span> Many countries <select class="blank" data-w="trade"><option value="">— chọn —</option><option>trade</option><option>preserve</option><option>be covered in</option><option>rediscover</option><option>ruins</option><option>port</option><option>ordinary</option><option>bury</option></select> with each other: they buy and sell rice, oil and cars.</div></div>
+    <div class="qitem card" data-qn="18"><div class="sub"><span class="qno">18</span> We walked around the <select class="blank" data-w="ruins"><option value="">— chọn —</option><option>trade</option><option>preserve</option><option>be covered in</option><option>rediscover</option><option>ruins</option><option>port</option><option>ordinary</option><option>bury</option></select> of an old castle. Only a few walls were still standing.</div></div>
+    <div class="qitem card" data-qn="19"><div class="sub"><span class="qno">19</span> Dogs sometimes <select class="blank" data-w="bury"><option value="">— chọn —</option><option>trade</option><option>preserve</option><option>be covered in</option><option>rediscover</option><option>ruins</option><option>port</option><option>ordinary</option><option>bury</option></select> bones: they put them in a hole and cover them with soil.</div></div>
+    <div class="qitem card" data-qn="20"><div class="sub"><span class="qno">20</span> It wasn’t a special day — just an <select class="blank" data-w="ordinary"><option value="">— chọn —</option><option>trade</option><option>preserve</option><option>be covered in</option><option>rediscover</option><option>ruins</option><option>port</option><option>ordinary</option><option>bury</option></select> Tuesday at school.</div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -444,7 +447,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     </div>
     <div class="rws-right">
       <div class="rhead">🔍 Which clue helped you?</div>
-<div class="vi">Nhìn lại từ trong bài. Loại gợi ý nào giúp em đoán nghĩa? Chọn A, B hoặc C. 🔑 chấm điểm.</div><div class="rqs">
+<div class="vi">Nhìn lại từ trong bài. Loại gợi ý nào giúp em đoán nghĩa? Chọn A, B hoặc C.</div><div class="rqs">
         <div class="qgroup">
           <div class="qhead">Questions 21–23 · Which clue helped you?</div>
           <span class="qrule">Look back at the word in the text. What kind of clue helps you guess its meaning? Choose <b>A</b>, <b>B</b> or <b>C</b>.</span>
@@ -455,12 +458,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="r21">C · a reason and a result</div>
           </div>
           <div class="qitem" data-qn="22"><div class="qt"><span class="qno">22</span><i>thriving</i> (paragraph 1)</div>
-            <div class="qopt" data-q="r22">A · the meaning comes right after the word <i>or</i></div>
+            <div class="qopt" data-q="r22">A · the meaning comes right after the word “or”</div>
             <div class="qopt" data-q="r22" data-ok="">B · examples in the next sentence</div>
             <div class="qopt" data-q="r22">C · an opposite idea</div>
           </div>
           <div class="qitem" data-qn="23"><div class="qt"><span class="qno">23</span><i>fertile</i> (paragraph 2)</div>
-            <div class="qopt" data-q="r23">A · the meaning comes right after the word <i>or</i></div>
+            <div class="qopt" data-q="r23">A · the meaning comes right after the word “or”</div>
             <div class="qopt" data-q="r23">B · an opposite idea</div>
             <div class="qopt" data-q="r23" data-ok="">C · a result: what farmers could grow there</div>
           </div>
@@ -474,9 +477,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Trước buổi học sau…</h2>
 <div class="vi">Việc cần làm trước buổi sau — làm ở nhà. Nộp trước hạn: cộng điểm thi đua buổi sau; nộp trễ chỉ được một nửa điểm.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">✍ Kẻ vào vở bảng đoán nghĩa 6 từ</div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnNut">📒 Ghi vào vở: từ vựng (chép tay)</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>✍ Kẻ vào vở bảng đoán nghĩa 3 từ còn lại</div><details class="tuChon"><summary>Tự chọn · Optional (1)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div></details></div>
   <div class="sub">👋 Hẹn gặp em ở <span class="glow">RW2 · A trip with a surprise</span></div>
-  <div class="card btvnViet"><div class="big">✍ Bắt buộc · Bảng đoán nghĩa trong vở</div><div class="sub">Kẻ bảng 3 cột: <b>từ</b> · <b>gợi ý trong câu</b> · <b>nghĩa em đoán</b> cho 6 từ: thriving · fertile · fled · abandoned · excavate · graffiti. Viết vào vở — đầu buổi sau thầy gọi 2–3 em đọc.</div></div>
+  <div class="card btvnViet"><div class="big">✍ Bắt buộc · Bảng đoán nghĩa trong vở</div><div class="sub">Kẻ bảng 3 cột: <b>từ</b> · <b>gợi ý trong câu</b> · <b>nghĩa em đoán</b> cho <b>3 từ em chưa chọn ở lớp</b> (trong bốn từ merchants ¶1 · uncovered ¶4 · loaves ¶5 · scratched ¶6). Đoán xong mới mở từ điển: đúng thì ghi ✓, chưa đúng thì sửa. Viết vào vở — đầu buổi sau thầy gọi 2–3 em đọc.</div></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -490,7 +493,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'B1RWC3L1', PRE = 'B1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {"r1": {"cau": "Paragraph 3", "dung": "C · Two disasters in one town", "nhieu": "A · Why so much survived", "bang_chung": "In AD 62, a strong earthquake damaged many buildings in Pompeii. … Then, in AD 79, Vesuvius erupted.", "buoc": ["Đoạn 3 kể HAI tai hoạ: trận động đất năm 62 và núi lửa phun năm 79.", "Tiêu đề «<b>Two disasters</b> in one town» (hai thảm hoạ ở một thị trấn) → chọn C."], "vi_sao_sai": "A nói vì sao nhiều thứ còn lại — đó là ý của đoạn 5 (tro phủ lên và giữ đồ vật). Đoạn 3 chỉ kể thị trấn bị phá huỷ."}, "r2": {"cau": "Paragraph 4", "dung": "F · A town lost and found", "nhieu": "A · Why so much survived", "bang_chung": "However, ash hid much of the ancient town for centuries … Most people forgot that there was a town under their feet. … they slowly rediscovered Pompeii.", "buoc": ["Đoạn 4: tro che thị trấn hàng thế kỷ, người ta <b>forgot</b> (quên mất) nó — tức là «lost».", "Rồi công nhân đào lên và <b>rediscovered</b> (tìm lại) Pompeii — tức là «found» → chọn F."], "vi_sao_sai": "A (vì sao đồ vật còn nguyên) là đoạn 5. Đoạn 4 kể chuyện thị trấn bị quên rồi được tìm lại, không giải thích vì sao đồ vật còn."}, "r3": {"cau": "Paragraph 5", "dung": "A · Why so much survived", "nhieu": "D · Learning about people who were not famous", "bang_chung": "The ash that destroyed Pompeii also preserved it. The ash quickly covered many buildings and objects, so lots of things stayed in their places", "buoc": ["Câu chủ đề đoạn 5: tro phá huỷ Pompeii nhưng cũng <b>preserved</b> (giữ gìn) nó.", "Nhiều thứ <b>stayed in their places</b> (còn nguyên chỗ) — tức là «survived» → chọn A."], "vi_sao_sai": "D nói về người bình thường — đó là đoạn 6. Đoạn 5 nói về đồ vật được giữ lại (bánh mì, nồi), không nói về cuộc sống con người."}, "r4": {"cau": "Paragraph 6", "dung": "D · Learning about people who were not famous", "nhieu": "A · Why so much survived", "bang_chung": "Pompeii is special because it shows the lives of ordinary people. … In Pompeii, we can also learn about shopkeepers, workers and children", "buoc": ["Đoạn 6 nói Pompeii cho thấy đời sống <b>ordinary people</b> (người bình thường): chủ tiệm, thợ, trẻ em.", "«people who were not famous» = ordinary people → chọn D."], "vi_sao_sai": "A (vì sao còn nhiều thứ) là đoạn 5. Đoạn 6 không giải thích vì sao đồ vật còn lại mà nói ta học được gì về người thường."}, "r5": {"cau": "Paragraph 1 · thriving — In this text, a thriving town is…", "dung": "B · busy and successful", "nhieu": "A · quiet and almost empty", "bang_chung": "Pompeii was a thriving Roman town … Its streets were full of shops, bakeries, workshops and busy markets.", "buoc": ["Phố đầy cửa hàng, tiệm bánh, xưởng và chợ đông đúc; thị trấn hoạt động nhộn nhịp từ sáng tới khuya.", "Vậy thriving = đông đúc, phát đạt → chọn B."], "vi_sao_sai": "A (yên tĩnh, gần như vắng) ngược với «full of shops … busy markets». C: đoạn 1 không nói nhà cửa đổ nát."}, "r6": {"cau": "Paragraph 2 · fertile — In this text, fertile land is…", "dung": "A · good for growing plants", "nhieu": "B · dry and full of stones", "bang_chung": "The land around Pompeii was fertile. Farmers grew grapes, olives and wheat in the rich soil, which produced good harvests year after year.", "buoc": ["Nông dân trồng nho, ô liu và lúa mì trong <b>rich soil</b> (đất giàu dinh dưỡng), thu hoạch tốt năm này qua năm khác. Những chi tiết này giúp hiểu <b>fertile</b> là màu mỡ, tốt cho cây trồng.", "Vậy fertile = tốt cho cây trồng → chọn A."], "vi_sao_sai": "B (khô và đầy đá) ngược với «rich soil» và «good harvests». C nói về núi, trong khi fertile tả đất trồng."}, "r7": {"cau": "Paragraph 3 · fled — When many people fled , they…", "dung": "B · ran away from danger", "nhieu": "A · helped to repair the buildings", "bang_chung": "Many people fled. They left their homes and ran away as fast as they could, carrying only a few things with them.", "buoc": ["Câu ngay sau <b>fled</b> giải nghĩa: họ rời nhà và <b>ran away as fast as they could</b> (chạy đi nhanh hết sức).", "Vậy fled = chạy trốn khỏi nguy hiểm → chọn B."], "vi_sao_sai": "A là việc sửa nhà sau trận động đất ở đầu đoạn 3, không phải nghĩa của <b>fled</b>. C (ở trong nhà chờ) ngược với «left their homes»."}, "r8": {"cau": "Paragraph 4 · abandoned — When people abandoned their homes, they…", "dung": "A · left their homes and stopped using them", "nhieu": "B · stayed inside their homes", "bang_chung": "After the eruption, many people abandoned their homes, leaving the buildings empty.", "buoc": ["Gợi ý ngay sau dấu phẩy: <b>leaving the buildings empty</b> (để lại nhà cửa trống không).", "Vậy abandoned = bỏ đi, không dùng nữa → chọn A."], "vi_sao_sai": "B (ở trong nhà) và C (nới nhà to ra) đều trái với «leaving the buildings empty»."}, "r9": {"cau": "Paragraph 4 · excavate — To excavate a site means to…", "dung": "B · dig to find what is under the ground", "nhieu": "C · clean and paint its walls", "bang_chung": "workers began to excavate the site. They removed ash and uncovered streets, houses and paintings", "buoc": ["Câu sau <b>excavate</b> giải nghĩa: họ <b>removed ash</b> (dọn tro) và <b>uncovered</b> (làm lộ ra) phố, nhà, tranh.", "Vậy excavate = đào để tìm thứ nằm dưới đất → chọn B."], "vi_sao_sai": "C: «paintings» là thứ họ TÌM THẤY khi đào, không phải việc sơn tường. A: họ không xây thị trấn mới nào."}, "r10": {"cau": "Paragraph 6 · graffiti — Graffiti is…", "dung": "B · words or drawings that people put on walls", "nhieu": "A · large pictures in the houses of rich people", "bang_chung": "Many walls are covered in graffiti, messages that people scratched or painted on them.", "buoc": ["Bài giải nghĩa <b>graffiti</b> là «messages that people scratched or painted on them»: những lời nhắn người ta khắc hoặc vẽ lên tường.", "Vậy graffiti = chữ hoặc hình vẽ trên tường → chọn B."], "vi_sao_sai": "A: tranh tường trong nhà người giàu là chuyện đoạn 2. Đoạn 6 nói graffiti do người thường viết lên tường. C (viên đá mang tên thị trấn) là chuyện đoạn 4."}, "tf11": {"cau": "When Vesuvius erupted, people in Pompeii were still fixing damage from an earlier earthquake.", "dung": "TRUE", "nhieu": "FALSE", "bang_chung": "In AD 62, a strong earthquake damaged many buildings in Pompeii. Seventeen years later, people were still repairing some of them", "buoc": ["Năm 62 có động đất; <b>Seventeen years later</b> (17 năm sau, tức năm 79) người ta <b>were still repairing</b> (vẫn đang sửa) nhà.", "Năm 79 cũng là năm núi phun → câu khớp với bài → <b>TRUE</b>."], "vi_sao_sai": "Chọn FALSE là bỏ sót phép cộng 62 + 17 = 79. «fixing damage» (sửa chỗ hư hại) cùng nghĩa với «repairing»."}, "tf12": {"cau": "Many everyday objects stayed in their places because ash covered them.", "dung": "TRUE", "nhieu": "NOT GIVEN", "bang_chung": "The ash quickly covered many buildings and objects, so lots of things stayed in their places", "buoc": ["Bài nói tro <b>covered</b> (phủ lên) nhà cửa, đồ vật, <b>so</b> (nên) nhiều thứ <b>stayed in their places</b>.", "Câu đề nói đúng quan hệ nguyên nhân – kết quả ấy → <b>TRUE</b>."], "vi_sao_sai": "Không phải NOT GIVEN: bài nói rõ cả nguyên nhân (tro phủ) lẫn kết quả (đồ vật còn nguyên chỗ), còn có ví dụ bánh mì trong lò."}, "tf13": {"cau": "Most visitors to Pompeii today come from other European countries.", "dung": "NOT GIVEN", "nhieu": "FALSE", "bang_chung": "Millions of visitors walk along its old streets every year, …", "buoc": ["Đoạn 7 chỉ nói mỗi năm có hàng triệu khách đi dạo phố cổ.", "Bài không nói khách từ nước nào tới → <b>NOT GIVEN</b>."], "vi_sao_sai": "Chọn FALSE thì bài phải nói NGƯỢC lại (vd khách chủ yếu từ châu Á). Bài không có câu nào như vậy — chỉ là không nhắc tới."}, "tf14": {"cau": "Archaeologists have finished all their work at Pompeii.", "dung": "FALSE", "nhieu": "NOT GIVEN", "bang_chung": "Archaeologists are still excavating parts of the town and finding new things", "buoc": ["Bài nói nhà khảo cổ <b>are still excavating</b> (vẫn đang khai quật) và vẫn tìm thấy đồ mới.", "«still» ngược với «have finished all their work» (đã xong hết) → <b>FALSE</b>."], "vi_sao_sai": "Không phải NOT GIVEN: bài có câu nói thẳng điều ngược lại — họ vẫn đang làm việc ở đó."}, "r21": {"cau": "graffiti (paragraph 6)", "dung": "A · the meaning comes right after a comma", "nhieu": "C · a reason and a result", "bang_chung": "covered in graffiti, messages that people scratched or painted on them", "buoc": ["Sau <b>graffiti</b> là dấu phẩy, rồi tới cụm giải nghĩa «messages that people scratched or painted on them».", "Nghĩa đứng ngay sau dấu phẩy → chọn A."], "vi_sao_sai": "Câu không có quan hệ nguyên nhân – kết quả (C), cũng không có ý trái ngược (B); chỉ có lời giải nghĩa sau dấu phẩy."}, "r22": {"cau": "thriving (paragraph 1)", "dung": "B · examples in the next sentence", "nhieu": "A · the meaning comes right after the word or", "bang_chung": "Its streets were full of shops, bakeries, workshops and busy markets.", "buoc": ["Câu NGAY SAU <b>thriving</b> liệt kê ví dụ: cửa hàng, tiệm bánh, xưởng, chợ đông.", "Nhờ các ví dụ này mới đoán được nghĩa → chọn B."], "vi_sao_sai": "Sau <b>thriving</b> không có chữ <b>or</b> (A). Cũng không có ý trái ngược nào (C)."}, "r23": {"cau": "fertile (paragraph 2)", "dung": "C · a result: what farmers could grow there", "nhieu": "A · the meaning comes right after the word or", "bang_chung": "Farmers grew grapes, olives and wheat in the rich soil, which produced good harvests year after year.", "buoc": ["Câu sau <b>fertile</b> nói KẾT QUẢ: nông dân trồng được nho, ô liu, lúa mì, mùa nào cũng tốt.", "Đoán nghĩa nhờ kết quả ấy → chọn C."], "vi_sao_sai": "Sau <b>fertile</b> không có chữ <b>or</b> (A); bài cũng không đưa ý trái ngược (B)."}, "c15": {"cau": "In winter, the tops of some mountains can ____ snow.", "dung": "be covered in", "nhieu": "bury", "bang_chung": "", "buoc": ["Sau <b>can</b> cần động từ nguyên mẫu, rồi tới tân ngữ <b>snow</b>; đỉnh núi phủ đầy tuyết.", "→ điền <b>be covered in</b> (được phủ đầy)."], "vi_sao_sai": "<b>bury snow</b> (chôn tuyết) sai nghĩa: đỉnh núi không chôn tuyết."}, "c16": {"cau": "Every day, big ships bring cars and machines into the ____ of Hai Phong.", "dung": "port", "nhieu": "trade", "bang_chung": "", "buoc": ["<b>ships bring cars … into the ____ of Hai Phong</b> → nơi tàu cập bến.", "→ điền <b>port</b> (cảng)."], "vi_sao_sai": "<b>trade</b> (buôn bán) là việc làm, không phải nơi tàu đi vào."}, "c17": {"cau": "Many countries ____ with each other: they buy and sell rice, oil and cars.", "dung": "trade", "nhieu": "port", "bang_chung": "", "buoc": ["Động từ + <b>with each other</b>, giải thích ngay sau: <b>buy and sell</b> (mua và bán).", "→ điền <b>trade</b> (buôn bán, giao thương)."], "vi_sao_sai": "<b>port</b> trong bài mang nghĩa cảng, không diễn đạt việc các nước mua bán với nhau. Cụm «they buy and sell rice, oil and cars» chỉ rõ nghĩa cần điền là <b>trade</b>."}, "c18": {"cau": "We walked around the ____ of an old castle. Only a few walls were still standing.", "dung": "ruins", "nhieu": "ordinary", "bang_chung": "", "buoc": ["Sau <b>the</b> cần danh từ; «Only a few walls were still standing» (chỉ còn vài bức tường đứng) → phế tích.", "→ điền <b>ruins</b> (tàn tích)."], "vi_sao_sai": "<b>ordinary</b> là tính từ, không đứng một mình sau «the … of an old castle»."}, "c19": {"cau": "Dogs sometimes ____ bones: they put them in a hole and cover them with soil.", "dung": "bury", "nhieu": "rediscover", "bang_chung": "", "buoc": ["Vế sau giải nghĩa: <b>put them in a hole and cover them with soil</b> (cho vào hố rồi lấp đất).", "→ điền <b>bury</b> (chôn)."], "vi_sao_sai": "<b>rediscover</b> là tìm lại, ngược với việc đặt xuống hố và lấp đất. <b>preserve</b> (giữ gìn) cũng không khớp vế sau."}, "c20": {"cau": "It wasn’t a special day — just an ____ Tuesday at school.", "dung": "ordinary", "nhieu": "preserve", "bang_chung": "", "buoc": ["«It wasn't a special day» nghĩa là không có gì đặc biệt → cần <b>ordinary</b> (bình thường) để tả Tuesday. <b>Ordinary</b> bắt đầu bằng ÂM nguyên âm nên dùng <b>an ordinary Tuesday</b>.", "→ điền <b>ordinary</b> (bình thường)."], "vi_sao_sai": "<b>preserve</b> là động từ, không đứng giữa «an» và «Tuesday»."}};
+  var LG = {"r1": {"buoc": ["Đoạn 3 kể HAI tai hoạ: trận động đất năm 62 và núi lửa phun năm 79.", "Tiêu đề «<b>Two disasters</b> in one town» (hai thảm hoạ ở một thị trấn) → chọn C."], "vi_sao_sai": "A nói vì sao nhiều thứ còn lại — đó là ý của đoạn 5 (tro phủ lên và giữ đồ vật). Đoạn 3 chỉ kể thị trấn bị phá huỷ."}, "r2": {"buoc": ["Đoạn 4: tro che thị trấn hàng thế kỷ, người ta <b>forgot</b> (quên mất) nó — tức là «lost».", "Rồi công nhân đào lên và <b>rediscovered</b> (tìm lại) Pompeii — tức là «found» → chọn F."], "vi_sao_sai": "A (vì sao đồ vật còn nguyên) là đoạn 5. Đoạn 4 kể chuyện thị trấn bị quên rồi được tìm lại, không giải thích vì sao đồ vật còn."}, "r3": {"buoc": ["Câu chủ đề đoạn 5: tro phá huỷ Pompeii nhưng cũng <b>preserved</b> (giữ gìn) nó.", "Nhiều thứ <b>stayed in their places</b> (còn nguyên chỗ) — tức là «survived» → chọn A."], "vi_sao_sai": "D nói về người bình thường — đó là đoạn 6. Đoạn 5 nói về đồ vật được giữ lại (bánh mì, nồi), không nói về cuộc sống con người."}, "r4": {"buoc": ["Đoạn 6 nói Pompeii cho thấy đời sống <b>ordinary people</b> (người bình thường): chủ tiệm, thợ, trẻ em.", "«people who were not famous» = ordinary people → chọn D."], "vi_sao_sai": "A (vì sao còn nhiều thứ) là đoạn 5. Đoạn 6 không giải thích vì sao đồ vật còn lại mà nói ta học được gì về người thường."}, "r5": {"buoc": ["Phố đầy cửa hàng, tiệm bánh, xưởng và chợ đông đúc; thị trấn hoạt động nhộn nhịp từ sáng tới khuya.", "Vậy thriving = đông đúc, phát đạt → chọn B."], "vi_sao_sai": "A (yên tĩnh, gần như vắng) ngược với «full of shops … busy markets». C: đoạn 1 không nói nhà cửa đổ nát."}, "r6": {"buoc": ["Nông dân trồng nho, ô liu và lúa mì trong <b>rich soil</b> (đất giàu dinh dưỡng), thu hoạch tốt năm này qua năm khác. Những chi tiết này giúp hiểu <b>fertile</b> là màu mỡ, tốt cho cây trồng.", "Vậy fertile = tốt cho cây trồng → chọn A."], "vi_sao_sai": "B (khô và đầy đá) ngược với «rich soil» và «good harvests». C nói về núi, trong khi fertile tả đất trồng."}, "r7": {"buoc": ["Câu ngay sau <b>fled</b> giải nghĩa: họ rời nhà và <b>ran away as fast as they could</b> (chạy đi nhanh hết sức).", "Vậy fled = chạy trốn khỏi nguy hiểm → chọn B."], "vi_sao_sai": "A là việc sửa nhà sau trận động đất ở đầu đoạn 3, không phải nghĩa của <b>fled</b>. C (ở trong nhà chờ) ngược với «left their homes»."}, "r8": {"buoc": ["Gợi ý ngay sau dấu phẩy: <b>leaving the buildings empty</b> (để lại nhà cửa trống không).", "Vậy abandoned = bỏ đi, không dùng nữa → chọn A."], "vi_sao_sai": "B (ở trong nhà) và C (nới nhà to ra) đều trái với «leaving the buildings empty»."}, "r9": {"buoc": ["Câu sau <b>excavate</b> giải nghĩa: họ <b>removed ash</b> (dọn tro) và <b>uncovered</b> (làm lộ ra) phố, nhà, tranh.", "Vậy excavate = đào để tìm thứ nằm dưới đất → chọn B."], "vi_sao_sai": "C: «paintings» là thứ họ TÌM THẤY khi đào, không phải việc sơn tường. A: họ không xây thị trấn mới nào."}, "r10": {"buoc": ["Bài giải nghĩa <b>graffiti</b> là «messages that people scratched or painted on them»: những lời nhắn người ta khắc hoặc vẽ lên tường.", "Vậy graffiti = chữ hoặc hình vẽ trên tường → chọn B."], "vi_sao_sai": "A: tranh tường trong nhà người giàu là chuyện đoạn 2. Đoạn 6 nói graffiti do người thường viết lên tường. C (viên đá mang tên thị trấn) là chuyện đoạn 4."}, "tf11": {"buoc": ["Năm 62 có động đất; <b>Seventeen years later</b> (17 năm sau, tức năm 79) người ta <b>were still repairing</b> (vẫn đang sửa) nhà.", "Năm 79 cũng là năm núi phun → câu khớp với bài → <b>TRUE</b>."], "vi_sao_sai": "Chọn FALSE là bỏ sót phép cộng 62 + 17 = 79. «fixing damage» (sửa chỗ hư hại) cùng nghĩa với «repairing»."}, "tf12": {"buoc": ["Bài nói tro <b>covered</b> (phủ lên) nhà cửa, đồ vật, <b>so</b> (nên) nhiều thứ <b>stayed in their places</b>.", "Câu đề nói đúng quan hệ nguyên nhân – kết quả ấy → <b>TRUE</b>."], "vi_sao_sai": "Không phải NOT GIVEN: bài nói rõ cả nguyên nhân (tro phủ) lẫn kết quả (đồ vật còn nguyên chỗ), còn có ví dụ bánh mì trong lò."}, "tf13": {"buoc": ["Đoạn 7 chỉ nói mỗi năm có hàng triệu khách đi dạo phố cổ.", "Bài không nói khách từ nước nào tới → <b>NOT GIVEN</b>."], "vi_sao_sai": "Chọn FALSE thì bài phải nói NGƯỢC lại (vd khách chủ yếu từ châu Á). Bài không có câu nào như vậy — chỉ là không nhắc tới."}, "tf14": {"buoc": ["Bài nói nhà khảo cổ <b>are still excavating</b> (vẫn đang khai quật) và vẫn tìm thấy đồ mới.", "«still» ngược với «have finished all their work» (đã xong hết) → <b>FALSE</b>."], "vi_sao_sai": "Không phải NOT GIVEN: bài có câu nói thẳng điều ngược lại — họ vẫn đang làm việc ở đó."}, "r21": {"buoc": ["Sau <b>graffiti</b> là dấu phẩy, rồi tới cụm giải nghĩa «messages that people scratched or painted on them».", "Nghĩa đứng ngay sau dấu phẩy → chọn A."], "vi_sao_sai": "Câu không có quan hệ nguyên nhân – kết quả (C), cũng không có ý trái ngược (B); chỉ có lời giải nghĩa sau dấu phẩy."}, "r22": {"buoc": ["Câu NGAY SAU <b>thriving</b> liệt kê ví dụ: cửa hàng, tiệm bánh, xưởng, chợ đông.", "Nhờ các ví dụ này mới đoán được nghĩa → chọn B."], "vi_sao_sai": "Sau <b>thriving</b> không có chữ <b>or</b> (A). Cũng không có ý trái ngược nào (C)."}, "r23": {"buoc": ["Câu sau <b>fertile</b> nói KẾT QUẢ: nông dân trồng được nho, ô liu, lúa mì, mùa nào cũng tốt.", "Đoán nghĩa nhờ kết quả ấy → chọn C."], "vi_sao_sai": "Sau <b>fertile</b> không có chữ <b>or</b> (A); bài cũng không đưa ý trái ngược (B)."}, "#16.15": {"buoc": ["Sau <b>will</b> cần động từ nguyên mẫu, rồi tới <b>mud</b> (bùn): đá bóng dưới mưa thì giày dính đầy bùn.", "→ điền <b>be covered in</b> (phủ đầy)."], "vi_sao_sai": "<b>bury mud</b> (chôn bùn) sai nghĩa: đôi giày không chôn bùn."}, "#16.16": {"buoc": ["<b>ships bring cars … into the ____ of Hai Phong</b> → nơi tàu cập bến.", "→ điền <b>port</b> (cảng)."], "vi_sao_sai": "<b>trade</b> (buôn bán) là việc làm, không phải nơi tàu đi vào."}, "#16.17": {"buoc": ["Động từ + <b>with each other</b>, giải thích ngay sau: <b>buy and sell</b> (mua và bán).", "→ điền <b>trade</b> (buôn bán, giao thương)."], "vi_sao_sai": "<b>port</b> là cảng, một nơi. Sau <i>Many countries</i> cần một việc làm: trade with each other."}, "#16.18": {"buoc": ["Sau <b>the</b> cần danh từ; «Only a few walls were still standing» (chỉ còn vài bức tường đứng) → phế tích.", "→ điền <b>ruins</b> (tàn tích)."], "vi_sao_sai": "<b>ordinary</b> là tính từ, không đứng một mình sau «the … of an old castle»."}, "#16.19": {"buoc": ["Vế sau giải nghĩa: <b>put them in a hole and cover them with soil</b> (cho vào hố rồi lấp đất).", "→ điền <b>bury</b> (chôn)."], "vi_sao_sai": "<b>rediscover</b> là tìm lại, ngược với việc đặt xuống hố và lấp đất. <b>preserve</b> (giữ gìn) cũng không khớp vế sau."}, "#16.20": {"buoc": ["«It wasn't a special day» nghĩa là không có gì đặc biệt → cần <b>ordinary</b> (bình thường) để tả Tuesday. <b>Ordinary</b> bắt đầu bằng ÂM nguyên âm nên dùng <b>an ordinary Tuesday</b>.", "→ điền <b>ordinary</b> (bình thường)."], "vi_sao_sai": "<b>preserve</b> là động từ, không đứng giữa «an» và «Tuesday»."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -643,9 +646,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -654,6 +657,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -676,17 +680,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

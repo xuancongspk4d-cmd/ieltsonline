@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C6L1 · Step by Step 🪜 · làm bài</title>
+<title>A1 RW Ch6 L1 · Step by Step 🪜 · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,76 +217,67 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC6L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C6L1 · Step by Step 🪜</h1>
+<h1>A1 RW Ch6 L1 · Step by Step 🪜</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="8" data-p="1">
-<div class="phead"><span class="pso">Phần 1/6</span> · Skill · Recognizing steps · câu 1</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Three big questions</summary><div class="kick k-lav"><span class="dot"></span>This chapter — steps and instructions</div>
-  <h2>Three big questions</h2>
-  <div class="grid">
-    <div class="bigq">🛍 What <b>steps</b> do you take when you buy something?</div>
-    <div class="bigq">📋 Do you <b>follow instructions</b> — or do it your own way?</div>
-    <div class="bigq">🔒 How do you keep your information <b>safe</b> online?</div>
-  </div>
-  <div class="sub">You will <b>read</b> about the buyer decision process… and <b>write</b> instructions for creating an online account. ✍️</div></details>
-<div class="cham"><div class="kick"><span class="dot"></span>Reading skill</div>
-  <h2>Recognizing steps in a process 🪜</h2>
-  <div class="sub">A <b>process</b> = how something happens, or how to do something. Every process has <b>steps</b>.</div>
-  <div class="vi">Từ tín hiệu (signal words) cho biết một bước mới bắt đầu.</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Skill check · find the steps · câu 1–2</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Recognizing steps</summary><div class="kick"><span class="dot"></span>Reading skill</div>
+  <h2>Find the <span class="glow">steps</span> 🪜</h2>
+  <div class="vi">Từ tín hiệu giúp em TÌM bước. Một bước có thể gồm HAI việc. Câu KỂ thì có người làm (Lan, she); câu BẢO thì mở bằng động từ (sau First, Then … cũng vậy).</div>
+  <div class="grid"><div class="card"><div class="sub">🟢 First, … Second, …</div></div> <div class="card"><div class="sub">🟡 Next, … Then … After that, …</div></div> <div class="card"><div class="sub">🔴 Finally, … = the last step</div></div></div>
   <div class="grid twocol">
-    <div class="card"><div class="big">📘 Informational text</div><div class="sub">The writer <b>explains how something happens</b>.<br><i>How companies build websites…</i></div></div>
-    <div class="card"><div class="big">📝 Instructional text</div><div class="sub">The writer <b>gives you directions to follow</b>.<br><i>How to connect to WiFi…</i> — often a numbered list.</div></div>
+    <div class="card"><div class="big">📘 It tells you what happens.</div><div class="sub"><i>Lan looks online. Then she buys a bag.</i></div></div>
+    <div class="card"><div class="big">📝 It tells you what to do.</div><div class="sub"><i>Look online. Then buy a bag.</i></div></div>
   </div>
-  <div class="card">
-    <div class="big">🔑 Signal words for steps</div>
-    <div class="sub"><b>first · second · third · next · then · after that · finally / last (of all)</b></div>
-  </div>
-  <div class="card">
-    <div class="big"><span class="qno">1</span>Which text is this? "1. Tap the settings icon. 2. Select WiFi from the menu. 3. Enter the password."</div>
-    <div class="qopt" data-qn="1" data-q="p1">a · informational — it explains how something happens</div>
-    <div class="qopt" data-q="p1" data-ok="">b · instructional — it tells you how to do something</div>
-  </div></div>
+  <div class="sub">☝️ One step can have TWO things: <i>She <b>chooses</b> a bag. She then <b>buys</b> it. That is the <b>second step</b>.</i></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · find the steps</div>
+  <h2>Read. What comes next? ⏱ 2 minutes</h2>
+  <div class="vi">Đọc cả đoạn, để ý từ tín hiệu ở đầu câu.</div>
+  <div class="card"><div class="sub">It is almost her mom’s birthday, so Mai wants to buy a bag. First, she looks at three bags online. Then she checks the prices. After that, she asks her sister. Finally, she goes to a store and buys one.</div></div>
+  <div class="qitem" data-qn="60"><div class="qt"><span class="qno">1</span><span>What does Mai do right after she looks at three bags online?</span></div><div class="qopt" data-q="sk60">A · She thinks about her mom’s birthday.</div><div class="qopt" data-q="sk60">B · She goes to a store.</div><div class="qopt" data-q="sk60" data-ok="">C · She checks the prices.</div></div>
+  <div class="qitem" data-qn="62"><div class="qt"><span class="qno">2</span><span>Which one tells you <b>what to do</b>?</span></div><div class="qopt" data-q="sk62">A · Nam opens the box. Then he reads the card.</div><div class="qopt" data-q="sk62" data-ok="">B · Open the box. Then read the card.</div><div class="qopt" data-q="sk62">C · Nam wants to open the box, but he can’t.</div></div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="10" data-p="2">
-<div class="phead"><span class="pso">Phần 2/6</span> · 📖 Read · Paragraphs 1–2 · câu 2–4</div>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read · Paragraphs 1–2 · câu 3–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think on your own</div>
   <h2>"The Buyer Decision Process"</h2>
   <div class="vi">Xem tiêu đề và ảnh, rồi đoán: người ta làm những bước nào khi mua điện thoại?</div>
   <div class="sub">🔮 Look at the title and the photo. What steps do people take when they buy a phone? Think on your own:</div>
-  <div class="grid">
-    <div class="card">a · they look for information — websites, reviews, friends 🔍</div>
-    <div class="card">b · they call the phone company to ask for a free phone 📞</div>
+  <div>
+    <div class="grid">
+    <div class="card">a · they look for information 🔍</div>
+    <div class="card">b · they try a phone in a store 📱</div>
     <div class="card">c · they compare the options — big screen or small? which color? ⚖️</div>
+  </div>
   </div>
   <div class="sub">💡 Keep your idea in mind — we will check it after reading!</div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">The Buyer Decision Process</div>
       <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Comparing options before buying</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you thinking about buying a new phone?</span> <span class="rs">Maybe you have a phone, but it's old and slow.</span> <span class="rs">So you want a new one.</span> <span class="rs">You see ads for new phones, or you hear about them from friends.</span> <span class="rs">How do you decide which one to buy?</span> <span class="rs">Whether we know it or not, we all take certain steps when we decide to buy a new phone or anything else.</span> <span class="rs">We go through <i>the buyer decision process</i>.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The buyer decision process has five steps.</span> <span class="rs">First, you, the consumer, realize that you have a problem or a need.</span> <span class="rs">For example, you think that your phone is old, and that's a problem for you.</span> <span class="rs">So you need a new phone.</span> <span class="rs">Second, you look for information.</span> <span class="rs">You look at websites, read reviews, or ask your friends.</span> <span class="rs">Third, you compare your options: Is a big screen or a small screen better?</span> <span class="rs">Should I get a black phone, a red phone, or a silver phone?</span> <span class="rs">Apple® or Samsung®?</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">After comparing options, you make a decision: You want a red phone with a big screen.</span> <span class="rs">You then go to the store and buy it.</span> <span class="rs">That is the fourth step: making a decision and buying the product.</span> <span class="rs">Finally, you review the product and the process.</span> <span class="rs">Do you like the phone?</span> <span class="rs">Is it easy to use?</span> <span class="rs">This final step is important.</span> <span class="rs">If you like the product, you will probably buy more products like this.</span> <span class="rs">And you will probably buy from the same company again.</span> <span class="rs">If you don't like the product, it is important to review the process.</span> <span class="rs">Maybe you will make changes the next time you buy something.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you thinking about buying a new phone?</span> <span class="rs">Maybe you have a phone, but it's old and slow.</span> <span class="rs">So you want a new one.</span> <span class="rs">You see ads for new phones, or you hear about them from friends.</span> <span class="rs">How do you decide which one to buy?</span> <span class="rs">Whether we know it or not, we all take certain steps when we decide to buy a new phone or anything else.</span> <span class="rs">We <b class="rw" data-nghia="trải qua">go through</b> <i>the buyer <b class="rw" data-nghia="quyết định">decision</b> process</i>.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The buyer decision process has five steps.</span> <span class="rs">First, you, the <b class="rw" data-nghia="người tiêu dùng">consumer</b>, <b class="rw" data-nghia="nhận ra">realize</b> that you have a problem or a need.</span> <span class="rs">For example, you think that your phone is old, and that's a problem for you.</span> <span class="rs">So you need a new phone.</span> <span class="rs">Second, you <b class="rw" data-nghia="tìm kiếm">look for</b> information.</span> <span class="rs">You look at websites, read reviews, or ask your friends.</span> <span class="rs">Third, you compare your options: Is a big screen or a small screen better?</span> <span class="rs">Should I get a black phone, a red phone, or a silver phone?</span> <span class="rs">Apple® or Samsung®?</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">After comparing options, you make a decision: You want a red phone with a big screen.</span> <span class="rs">You then go to the store and buy it.</span> <span class="rs">That is the fourth step: making a decision and buying the product.</span> <span class="rs">Finally, you review the product and the process.</span> <span class="rs">Do you like the phone?</span> <span class="rs">Is it <b class="rw" data-nghia="dễ dùng">easy to use</b>?</span> <span class="rs">This final step is important.</span> <span class="rs">If you like the product, you will probably buy more products like this.</span> <span class="rs">And you will probably buy from the same company again.</span> <span class="rs">If you don't like the product, it is important to review the process.</span> <span class="rs">Maybe you will make changes the next time you buy something.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Read · paragraphs 1–2</div>
+      <div class="rhead">Questions 3–4</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 2–4 · Complete the sentences</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraphs 1–2, then write one word in each gap.</div>
+          <div class="qhead">Questions 3–4 · Complete the sentences</div>
+          <span class="qrule">Find the matching part of the text. Copy <b>ONE WORD ONLY</b> for each gap</span>
+          <div class="qvi">Read paragraphs 1–2.</div>
           <div class="qvi-vi">👉 Đọc đoạn 1–2 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
-          <div class="qitem" data-qn="41"><div class="qline"><span class="qno">2</span>Maybe your phone is old and <input class="gap" data-a="slow" placeholder="ONE WORD">.</div></div>
-          <div class="qitem" data-qn="42"><div class="qline"><span class="qno">3</span>You see <input class="gap" data-a="ads" placeholder="ONE WORD"> for new phones, or friends tell you about them.</div></div>
-          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">4</span>Before buying, you can look at websites, read <input class="gap" data-a="reviews" placeholder="ONE WORD">, or ask your friends.</div></div>
+          <div class="qitem" data-qn="42"><div class="qline"><span class="qno">3</span>You see <input class="gap" data-a="ads" placeholder="ONE WORD"> for new phones, or friends tell you about them. <span>(paragraph 1)</span></div></div>
+          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">4</span>In Step 2, you look at websites, read <input class="gap" data-a="reviews" placeholder="ONE WORD">, or ask your friends.</div></div>
         </div>
       </div>
     </div>
@@ -293,30 +285,28 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="3">
-<div class="phead"><span class="pso">Phần 3/6</span> · 📖 Read · Paragraph 3 · câu 5–7</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 📖 Read · Paragraph 3 · câu 5–6</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">The Buyer Decision Process</div>
       <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Comparing options before buying</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you thinking about buying a new phone?</span> <span class="rs">Maybe you have a phone, but it's old and slow.</span> <span class="rs">So you want a new one.</span> <span class="rs">You see ads for new phones, or you hear about them from friends.</span> <span class="rs">How do you decide which one to buy?</span> <span class="rs">Whether we know it or not, we all take certain steps when we decide to buy a new phone or anything else.</span> <span class="rs">We go through <i>the buyer decision process</i>.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The buyer decision process has five steps.</span> <span class="rs">First, you, the consumer, realize that you have a problem or a need.</span> <span class="rs">For example, you think that your phone is old, and that's a problem for you.</span> <span class="rs">So you need a new phone.</span> <span class="rs">Second, you look for information.</span> <span class="rs">You look at websites, read reviews, or ask your friends.</span> <span class="rs">Third, you compare your options: Is a big screen or a small screen better?</span> <span class="rs">Should I get a black phone, a red phone, or a silver phone?</span> <span class="rs">Apple® or Samsung®?</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">After comparing options, you make a decision: You want a red phone with a big screen.</span> <span class="rs">You then go to the store and buy it.</span> <span class="rs">That is the fourth step: making a decision and buying the product.</span> <span class="rs">Finally, you review the product and the process.</span> <span class="rs">Do you like the phone?</span> <span class="rs">Is it easy to use?</span> <span class="rs">This final step is important.</span> <span class="rs">If you like the product, you will probably buy more products like this.</span> <span class="rs">And you will probably buy from the same company again.</span> <span class="rs">If you don't like the product, it is important to review the process.</span> <span class="rs">Maybe you will make changes the next time you buy something.</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">After comparing options, you make a <b class="rw" data-nghia="quyết định">decision</b>: You want a red phone with a big screen.</span> <span class="rs">You then go to the store and buy it.</span> <span class="rs">That is the fourth step: making a decision and buying the product.</span> <span class="rs">Finally, you review the product and the process.</span> <span class="rs">Do you like the phone?</span> <span class="rs">Is it <b class="rw" data-nghia="dễ dùng">easy to use</b>?</span> <span class="rs">This final step is important.</span> <span class="rs">If you like the product, you will probably buy more products like this.</span> <span class="rs">And you will probably buy from the same company again.</span> <span class="rs">If you don't like the product, it is important to review the process.</span> <span class="rs">Maybe you will make changes the next time you buy something.</span></span></p>
+        <details class="gmGoi" data-gm="A1RWCH6L1-DOAN12"><summary class="gmNut">📖 Paragraphs 1–2: read again</summary><p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you thinking about buying a new phone?</span> <span class="rs">Maybe you have a phone, but it's old and slow.</span> <span class="rs">So you want a new one.</span> <span class="rs">You see ads for new phones, or you hear about them from friends.</span> <span class="rs">How do you decide which one to buy?</span> <span class="rs">Whether we know it or not, we all take certain steps when we decide to buy a new phone or anything else.</span> <span class="rs">We <b class="rw" data-nghia="trải qua">go through</b> <i>the buyer <b class="rw" data-nghia="quyết định">decision</b> process</i>.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The buyer decision process has five steps.</span> <span class="rs">First, you, the <b class="rw" data-nghia="người tiêu dùng">consumer</b>, <b class="rw" data-nghia="nhận ra">realize</b> that you have a problem or a need.</span> <span class="rs">For example, you think that your phone is old, and that's a problem for you.</span> <span class="rs">So you need a new phone.</span> <span class="rs">Second, you <b class="rw" data-nghia="tìm kiếm">look for</b> information.</span> <span class="rs">You look at websites, read reviews, or ask your friends.</span> <span class="rs">Third, you compare your options: Is a big screen or a small screen better?</span> <span class="rs">Should I get a black phone, a red phone, or a silver phone?</span> <span class="rs">Apple® or Samsung®?</span></span></p></details>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Read · paragraph 3</div>
+      <div class="rhead">Questions 5–6</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 5–7 · Complete the sentences</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraph 3, then write one word in each gap.</div>
+          <div class="qhead">Questions 5–6 · Complete the sentences</div>
+          <span class="qrule">Find the matching part of the text. Copy <b>ONE WORD ONLY</b> for each gap</span>
+          <div class="qvi">Read paragraph 3.</div>
           <div class="qvi-vi">👉 Đọc đoạn 3 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
-          <div class="qitem" data-qn="44"><div class="qline"><span class="qno">5</span>After you make your choice, you go to the <input class="gap" data-a="store" placeholder="ONE WORD"> and buy the phone.</div></div>
-          <div class="qitem" data-qn="12"><div class="qline"><span class="qno">6</span>If you like the product, you will probably buy from the same <input class="gap" data-a="company" placeholder="ONE WORD"> again.</div></div>
-          <div class="qitem" data-qn="45"><div class="qline"><span class="qno">7</span>Maybe you will make <input class="gap" data-a="changes" placeholder="ONE WORD"> the next time you buy something.</div></div>
+          <div class="qitem" data-qn="12"><div class="qline"><span class="qno">5</span>If you like the product, you will probably buy from the same <input class="gap" data-a="company" placeholder="ONE WORD"> again.</div></div>
+          <div class="qitem" data-qn="45"><div class="qline"><span class="qno">6</span>Maybe you will make <input class="gap" data-a="changes" placeholder="ONE WORD"> the next time you buy something.</div></div>
         </div>
       </div>
     </div>
@@ -324,77 +314,37 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="4">
-<div class="phead"><span class="pso">Phần 4/6</span> · ✔ True or False · câu 8–13</div>
+<section class="phan" data-si="11" data-p="4">
+<div class="phead"><span class="pso">Phần 4/5</span> · ✔ True or False + main idea · câu 7–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">The Buyer Decision Process</div>
       <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Comparing options before buying</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you thinking about buying a new phone?</span> <span class="rs">Maybe you have a phone, but it's old and slow.</span> <span class="rs">So you want a new one.</span> <span class="rs">You see ads for new phones, or you hear about them from friends.</span> <span class="rs">How do you decide which one to buy?</span> <span class="rs">Whether we know it or not, we all take certain steps when we decide to buy a new phone or anything else.</span> <span class="rs">We go through <i>the buyer decision process</i>.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The buyer decision process has five steps.</span> <span class="rs">First, you, the consumer, realize that you have a problem or a need.</span> <span class="rs">For example, you think that your phone is old, and that's a problem for you.</span> <span class="rs">So you need a new phone.</span> <span class="rs">Second, you look for information.</span> <span class="rs">You look at websites, read reviews, or ask your friends.</span> <span class="rs">Third, you compare your options: Is a big screen or a small screen better?</span> <span class="rs">Should I get a black phone, a red phone, or a silver phone?</span> <span class="rs">Apple® or Samsung®?</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">After comparing options, you make a decision: You want a red phone with a big screen.</span> <span class="rs">You then go to the store and buy it.</span> <span class="rs">That is the fourth step: making a decision and buying the product.</span> <span class="rs">Finally, you review the product and the process.</span> <span class="rs">Do you like the phone?</span> <span class="rs">Is it easy to use?</span> <span class="rs">This final step is important.</span> <span class="rs">If you like the product, you will probably buy more products like this.</span> <span class="rs">And you will probably buy from the same company again.</span> <span class="rs">If you don't like the product, it is important to review the process.</span> <span class="rs">Maybe you will make changes the next time you buy something.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you thinking about buying a new phone?</span> <span class="rs">Maybe you have a phone, but it's old and slow.</span> <span class="rs">So you want a new one.</span> <span class="rs">You see ads for new phones, or you hear about them from friends.</span> <span class="rs">How do you decide which one to buy?</span> <span class="rs">Whether we know it or not, we all take certain steps when we decide to buy a new phone or anything else.</span> <span class="rs">We <b class="rw" data-nghia="trải qua">go through</b> <i>the buyer <b class="rw" data-nghia="quyết định">decision</b> process</i>.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The buyer decision process has five steps.</span> <span class="rs">First, you, the <b class="rw" data-nghia="người tiêu dùng">consumer</b>, <b class="rw" data-nghia="nhận ra">realize</b> that you have a problem or a need.</span> <span class="rs">For example, you think that your phone is old, and that's a problem for you.</span> <span class="rs">So you need a new phone.</span> <span class="rs">Second, you <b class="rw" data-nghia="tìm kiếm">look for</b> information.</span> <span class="rs">You look at websites, read reviews, or ask your friends.</span> <span class="rs">Third, you compare your options: Is a big screen or a small screen better?</span> <span class="rs">Should I get a black phone, a red phone, or a silver phone?</span> <span class="rs">Apple® or Samsung®?</span></span></p>
+        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">After comparing options, you make a decision: You want a red phone with a big screen.</span> <span class="rs">You then go to the store and buy it.</span> <span class="rs">That is the fourth step: making a decision and buying the product.</span> <span class="rs">Finally, you review the product and the process.</span> <span class="rs">Do you like the phone?</span> <span class="rs">Is it <b class="rw" data-nghia="dễ dùng">easy to use</b>?</span> <span class="rs">This final step is important.</span> <span class="rs">If you like the product, you will probably buy more products like this.</span> <span class="rs">And you will probably buy from the same company again.</span> <span class="rs">If you don't like the product, it is important to review the process.</span> <span class="rs">Maybe you will make changes the next time you buy something.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">✔ True or False</div>
+      <div class="rhead">Questions 7–12</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 8–13 · TRUE / FALSE</div>
+          <div class="qhead">Questions 7–11 · TRUE / FALSE</div>
           <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
           <div class="qvi">TRUE = the text agrees · FALSE = the text says the opposite. Answer on your own first.</div>
-          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Đối chiếu với bài đọc bên trái. Nộp bài xong, bấm vào số câu để xem chỗ chứa đáp án.</div>
-          <div class="qitem" data-qn="13"><div class="tfrow tfcheck" data-qn="13"><div class="qt"><span class="qno">8</span>Only a few people take steps when they decide to buy something.</div><div class="tfwrap"><div class="qopt" data-q="tf13">True</div><div class="qopt" data-q="tf13" data-ok="">False</div></div><span class="fix">✎ <b>We all</b> take certain steps.</span></div></div>
-          <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">9</span>The process starts when you see that you have a problem or a need.</div><div class="tfwrap"><div class="qopt" data-q="tf46" data-ok="">True</div><div class="qopt" data-q="tf46">False</div></div></div></div>
-          <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">10</span>You compare your options before you look for information.</div><div class="tfwrap"><div class="qopt" data-q="tf47">True</div><div class="qopt" data-q="tf47" data-ok="">False</div></div><span class="fix">✎ <b>First</b> you look for information, <b>then</b> you compare your options.</span></div></div>
-          <div class="qitem" data-qn="18"><div class="tfrow tfcheck" data-qn="18"><div class="qt"><span class="qno">11</span>The last step is buying the product.</div><div class="tfwrap"><div class="qopt" data-q="tf18">True</div><div class="qopt" data-q="tf18" data-ok="">False</div></div><span class="fix">✎ The last step is <b>reviewing</b> the product and the process.</span></div></div>
-          <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">12</span>The writer says the final step is important.</div><div class="tfwrap"><div class="qopt" data-q="tf48" data-ok="">True</div><div class="qopt" data-q="tf48">False</div></div></div></div>
-          <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">13</span>If you don't like the product, you should think again about the process.</div><div class="tfwrap"><div class="qopt" data-q="tf49" data-ok="">True</div><div class="qopt" data-q="tf49">False</div></div></div></div>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Đối chiếu với bài đọc ở trên. Nộp bài xong, bấm vào số câu để xem chỗ chứa đáp án.</div>
+          <div class="qitem" data-qn="13"><div class="tfrow tfcheck" data-qn="13"><div class="qt"><span class="qno">7</span>Only a few people take steps when they decide to buy something.</div><div class="tfwrap"><div class="qopt" data-q="tf13">True</div><div class="qopt" data-q="tf13" data-ok="">False</div></div><span class="fix">✎ <b>We all</b> take certain steps.</span></div></div>
+          <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">8</span>The process starts when you see that you have a problem or a need.</div><div class="tfwrap"><div class="qopt" data-q="tf46" data-ok="">True</div><div class="qopt" data-q="tf46">False</div></div></div></div>
+          <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">9</span>You compare your options before you look for information.</div><div class="tfwrap"><div class="qopt" data-q="tf47">True</div><div class="qopt" data-q="tf47" data-ok="">False</div></div><span class="fix">✎ You look for information <b>before</b> you compare your options.</span></div></div>
+          <div class="qitem" data-qn="18"><div class="tfrow tfcheck" data-qn="18"><div class="qt"><span class="qno">10</span>The last step is buying the product.</div><div class="tfwrap"><div class="qopt" data-q="tf18">True</div><div class="qopt" data-q="tf18" data-ok="">False</div></div><span class="fix">✎ The last step is <b>reviewing</b> (= evaluating) the product and the process.</span></div></div>
+          <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">11</span>If you don't like the product, you should think again about the process.</div><div class="tfwrap"><div class="qopt" data-q="tf49" data-ok="">True</div><div class="qopt" data-q="tf49">False</div></div></div></div>
         </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="13" data-p="5">
-<div class="phead"><span class="pso">Phần 5/6</span> · Main idea + discuss · câu 14–15</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">The Buyer Decision Process</div>
-      <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Comparing options before buying</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you thinking about buying a new phone?</span> <span class="rs">Maybe you have a phone, but it's old and slow.</span> <span class="rs">So you want a new one.</span> <span class="rs">You see ads for new phones, or you hear about them from friends.</span> <span class="rs">How do you decide which one to buy?</span> <span class="rs">Whether we know it or not, we all take certain steps when we decide to buy a new phone or anything else.</span> <span class="rs">We go through <i>the buyer decision process</i>.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The buyer decision process has five steps.</span> <span class="rs">First, you, the consumer, realize that you have a problem or a need.</span> <span class="rs">For example, you think that your phone is old, and that's a problem for you.</span> <span class="rs">So you need a new phone.</span> <span class="rs">Second, you look for information.</span> <span class="rs">You look at websites, read reviews, or ask your friends.</span> <span class="rs">Third, you compare your options: Is a big screen or a small screen better?</span> <span class="rs">Should I get a black phone, a red phone, or a silver phone?</span> <span class="rs">Apple® or Samsung®?</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">After comparing options, you make a decision: You want a red phone with a big screen.</span> <span class="rs">You then go to the store and buy it.</span> <span class="rs">That is the fourth step: making a decision and buying the product.</span> <span class="rs">Finally, you review the product and the process.</span> <span class="rs">Do you like the phone?</span> <span class="rs">Is it easy to use?</span> <span class="rs">This final step is important.</span> <span class="rs">If you like the product, you will probably buy more products like this.</span> <span class="rs">And you will probably buy from the same company again.</span> <span class="rs">If you don't like the product, it is important to review the process.</span> <span class="rs">Maybe you will make changes the next time you buy something.</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">💡 Text type + main idea · Choose A, B or C</div>
-      <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 14–15 · Choose the correct answer</div>
+          <div class="qhead">Question 12 · Main idea</div>
           <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Chọn một đáp án cho mỗi câu.</div>
-          <div class="qitem" data-qn="19">
-            <div class="qvi"><b><span class="qno">14</span></b> What kind of text is "The Buyer Decision Process"?</div>
-            <div class="qopt" data-q="mi" data-ok="">a · Informational — it describes how something happens.</div>
-            <div class="qopt" data-q="mi">b · Instructional — it gives directions on how to do something.</div>
-            <div class="qopt" data-q="mi">c · A personal story — it describes one person's shopping day.</div>
-          </div>
-          <div class="qitem" data-qn="20">
-            <div class="qvi"><b><span class="qno">15</span></b> What's the main idea of the text?</div>
-            <div class="qopt" data-q="mi2">a · People should always buy the newest phone.</div>
-            <div class="qopt" data-q="mi2">b · People have a lot of options when they buy a phone.</div>
-            <div class="qopt" data-q="mi2" data-ok="">c · People usually follow five steps when they buy something.</div>
-          </div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">💭 Think on your own · 30 seconds</div>
-          <div class="qvi">What did you buy recently? Did you look for information first? Do you like your choice?</div>
-          <div class="qvi-vi">👉 Tự nghĩ 30 giây: món gần đây em mua là gì? Em có tìm thông tin trước không? Em có thích món ấy không? Thầy gọi 2–3 em.</div>
+          <div class="qvi-vi">👉 Ý chính của cả bài là gì? Chọn một đáp án.</div>
+          <div class="qitem" data-qn="63" data-khoanh="we all take certain steps|The buyer decision process has five steps"><div class="qt"><span class="qno">12</span>What is the main idea of the text?</div><div class="qopt" data-q="mi63">A · People only need to look at ads before they buy.</div><div class="qopt" data-q="mi63" data-ok="">B · People usually follow five steps when they buy something.</div><div class="qopt" data-q="mi63">C · People use five steps to choose the color of a phone.</div></div>
         </div>
       </div>
     </div>
@@ -402,27 +352,41 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="6" id="extra">
-<div class="phead"><span class="pso">Phần 6/6 · EXTRA</span> · ✍ Vocabulary review · câu 16–22</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
+<section class="phan" data-si="18" data-p="5" id="extra">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ✍ Vocabulary review · câu 13–19</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🪜 The five steps · my notes</summary><div class="kick k-amber"><span class="dot"></span>🪜 The five steps · not graded</div>
+  <h2>Write one short line for each step. ⏱ 2 min</h2>
+  <div class="vi">Nhớ lại bài đọc, mỗi bước ghi một dòng ngắn, bắt đầu bằng động từ; quên thì lật về bài đọc. Bước 4 có HAI việc, em ghi đủ cả hai.</div>
+  <div class="card"><div class="grid"><div class="big">1 · First</div> <input class="win" placeholder="realize …"></div></div>
+  <div class="card"><div class="grid"><div class="big">2 · Second</div> <input class="win" placeholder="look for …"></div></div>
+  <div class="card"><div class="grid"><div class="big">3 · Third</div> <input class="win" placeholder="compare …"></div></div>
+  <div class="card"><div class="grid"><div class="big">4 · the fourth step</div> <input class="win" placeholder="two things: … + …"></div></div>
+  <div class="card"><div class="grid"><div class="big">5 · Finally</div> <input class="win" placeholder="review …"></div></div>
+  <div class="card"><details class="tuMo"><summary>Open the five steps</summary><div>1 · realize you need something &nbsp; 2 · look for information &nbsp; 3 · compare your options &nbsp; 4 · <b>choose</b> a phone + <b>buy</b> it (two things, one step) &nbsp; 5 · review (= <b>evaluate</b>) the product and the process</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>What do you do before you buy? 🛍</h2>
+  <div class="vi">Nghĩ về một món em hay mua. Viết 3 việc em làm TRƯỚC khi mua, rồi tự soát 3 ô.</div>
+  <div class="sub"><b>Three things before you buy. Use <i>First</i>, <i>Then</i> and <i>Finally</i>.</b></div>
+  <div class="note"><div class="big">When I want to buy ___, I take three steps.</div><div class="big">First, I ___. Then I ___. Finally, I ___.</div><div class="sub"><b>Example:</b> <i>When I want to buy a birthday gift, I take three steps. First, I think about my friend. Then I look at gifts online. Finally, I go to a shop near my school.</i></div><div class="sub">⭐ I don’t pay before I ___.</div></div>
+  <div class="sub">☐ <b>First, · Then · Finally,</b> in order &nbsp;☐ <b>I</b> + verb &nbsp;☐ capital letter + full stop &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 look online · read the reviews · ask my mom · compare two shops · try it on (a shirt) · try them on (shoes) · go to the store</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 2 · Write Instructions — step by step + my, your, their</span> 📝</div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · Vocabulary review</div>
   <h2>Complete the sentences</h2>
-  <div class="sub">Tap a word, then tap a gap. (consumers · decision · evaluate · go through · look for · easy to use · realize)</div>
+  <div class="sub">Choose a word in each gap. Use each word once.</div>
   <div>
     <span class="tuchip">decision</span><span class="tuchip">look for</span><span class="tuchip">go through</span><span class="tuchip">easy to use</span><span class="tuchip">realize</span><span class="tuchip">consumers</span><span class="tuchip">evaluate</span>
   </div>
   <div class="grid">
-    <div class="crow" data-qn="21"><span class="qno">16</span> Most <select class="blank" data-w="consumers"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> have many options when they shop.</div>
-    <div class="crow" data-qn="50"><span class="qno">17</span> Many new students <select class="blank" data-w="go through"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> a difficult time in their first week at a new school.</div>
-    <div class="crow" data-qn="51"><span class="qno">18</span> At the end of the course, students <select class="blank" data-w="evaluate"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> their teacher: they give her a score from 1 to 5.</div>
-    <div class="crow" data-qn="52"><span class="qno">19</span> I <select class="blank" data-w="look for"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> the best price at different stores, but I can't find a cheap one.</div>
-    <div class="crow" data-qn="25"><span class="qno">20</span> It takes time to make a <select class="blank" data-w="decision"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> about what to buy.</div>
-    <div class="crow" data-qn="26"><span class="qno">21</span> This phone is <select class="blank" data-w="easy to use"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> — even my grandmother can use it!</div>
-    <div class="crow" data-qn="27"><span class="qno">22</span> Sometimes when I <select class="blank" data-w="realize"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> that I don't need something, I return it.</div>
+    <div class="crow" data-qn="21"><span class="qno">13</span> Most <select class="blank" data-w="consumers"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> have many options when they shop.</div>
+    <div class="crow" data-qn="50"><span class="qno">14</span> Many new students <select class="blank" data-w="go through"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> a difficult time in their first week at a new school.</div>
+    <div class="crow" data-qn="51"><span class="qno">15</span> At the end of the course, students <select class="blank" data-w="evaluate"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> their teacher: they give her a score from 1 to 5.</div>
+    <div class="crow" data-qn="52"><span class="qno">16</span> I <select class="blank" data-w="look for"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> a cheap phone at different stores, but the prices are all high.</div>
+    <div class="crow" data-qn="25"><span class="qno">17</span> It takes time to make a <select class="blank" data-w="decision"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> about what to buy.</div>
+    <div class="crow" data-qn="26"><span class="qno">18</span> This phone is <select class="blank" data-w="easy to use"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> — even my grandmother can use it!</div>
+    <div class="crow" data-qn="27"><span class="qno">19</span> Sometimes when I <select class="blank" data-w="realize"><option value="">— chọn —</option><option>decision</option><option>look for</option><option>go through</option><option>easy to use</option><option>realize</option><option>consumers</option><option>evaluate</option></select> that I don't need something, I return it.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -441,7 +405,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC6L1', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"tf13": {"buoc": ["Bài viết <b>we all take certain steps</b>, tức là tất cả chúng ta, ngược với <b>Only a few people</b> (chỉ vài người)."], "vi_sao_sai": "Nhiều người không để ý mình đang làm từng bước, nhưng bài nói ai cũng làm."}, "tf46": {"buoc": ["<b>First</b> báo bước đầu tiên: nhận ra mình có vấn đề hoặc cần một thứ gì đó."], "vi_sao_sai": "Tìm thông tin là việc sau <b>Second</b>, không phải bước mở đầu."}, "tf47": {"buoc": ["So sánh là việc sau <b>Third</b> (thứ ba), còn tìm thông tin là việc sau <b>Second</b> (thứ hai), nên câu hỏi nói ngược thứ tự."], "vi_sao_sai": "Cả hai việc đều có trong bài nên câu hỏi nghe quen, em phải xem việc nào làm trước."}, "tf18": {"buoc": ["Sau <b>Finally</b> là bước cuối: xem lại sản phẩm và xem lại cách mình đã mua."], "vi_sao_sai": "Mua hàng thuộc <b>the fourth step</b> (bước thứ tư), sau nó còn một bước nữa."}, "tf49": {"buoc": ["<b>review the process</b> là xem lại các bước đã làm, cùng ý với <b>think again about the process</b>."], "vi_sao_sai": "Không thích món hàng thì em vẫn nên xem lại, vì bài nói việc này <b>important</b> (quan trọng)."}, "mi63": {"buoc": ["Cả bài kể năm bước, từ lúc thấy cần mua tới lúc xem lại, đúng với câu B."], "vi_sao_sai": "Chọn màu điện thoại chỉ là một ví dụ ở bước so sánh."}, "sk60": {"buoc": ["Ngay sau câu có <b>First</b> là câu có <b>Then</b>: Mai kiểm tra giá."], "vi_sao_sai": "Tới cửa hàng là việc sau <b>Finally</b>, tức là bước cuối cùng."}, "sk62": {"buoc": ["Câu bảo em làm gì thì mở đầu bằng động từ, như <b>Open the box</b> và <b>read the card</b>."], "vi_sao_sai": "Câu A kể việc Nam làm, vì có người làm là <b>Nam</b> và <b>he</b>."}, "#9.3": {"buoc": ["Câu hỏi và bài cùng có <b>You see … for new phones</b>, và từ ở giữa là <b>ads</b> (quảng cáo)."], "vi_sao_sai": "Trong bài từ này có <b>-s</b>, em chép đúng dạng <b>ads</b>."}, "#9.4": {"buoc": ["Ngay sau <b>read</b> trong bài là <b>reviews</b> (các bài đánh giá)."], "vi_sao_sai": "Có nhiều bài đánh giá nên từ này có <b>-s</b>: <b>reviews</b>."}, "#10.5": {"buoc": ["Câu hỏi gần giống câu trong bài, và ngay sau <b>the same</b> là <b>company</b> (công ty)."], "vi_sao_sai": "<b>product</b> đã có sẵn ở nửa đầu câu hỏi, còn sau <b>from the same</b> bài viết <b>company</b>."}, "#10.6": {"buoc": ["Ngay sau <b>make</b> trong bài là <b>changes</b>: lần sau em sẽ thay đổi cách mua."], "vi_sao_sai": "Trong bài từ này có <b>-s</b>, em chép đúng dạng <b>changes</b>."}, "#18.13": {"buoc": ["Những người đi mua sắm (<b>when they shop</b>) là <b>consumers</b> (người tiêu dùng)."], "vi_sao_sai": "<b>decision</b> là quyết định, không phải người."}, "#18.14": {"buoc": ["<b>go through a difficult time</b> nghĩa là trải qua một thời gian khó khăn."], "vi_sao_sai": "<b>look for</b> là tìm kiếm, mà không ai đi tìm một thời gian khó khăn."}, "#18.15": {"buoc": ["Cho cô giáo điểm từ 1 tới 5 là một cách <b>evaluate</b> (đánh giá)."], "vi_sao_sai": "<b>realize</b> là nhận ra một điều, không phải cho điểm ai."}, "#18.16": {"buoc": ["Tới nhiều cửa hàng để tìm điện thoại rẻ là <b>look for a cheap phone</b>."], "vi_sao_sai": "<b>evaluate</b> là đánh giá, mà người này còn chưa tìm ra chiếc điện thoại rẻ nào."}, "#18.17": {"buoc": ["<b>make a decision</b> nghĩa là ra quyết định, hai từ này đi liền với nhau."], "vi_sao_sai": "Sau <b>a</b> cần một danh từ, còn <b>evaluate</b> là động từ."}, "#18.18": {"buoc": ["Bà cũng dùng được, vậy chiếc điện thoại này <b>easy to use</b> (dễ dùng)."], "vi_sao_sai": "Sau <b>is</b> cần từ tả chiếc điện thoại, và trong khung chỉ có <b>easy to use</b> làm được việc này."}, "#18.19": {"buoc": ["Mua về rồi mới nhận ra mình không cần: nhận ra là <b>realize</b>."], "vi_sao_sai": "<b>look for</b> phải đi với một thứ để tìm, còn ở đây phía sau là cả một câu."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -594,9 +558,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -605,6 +569,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -627,17 +592,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

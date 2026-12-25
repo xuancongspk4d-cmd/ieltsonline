@@ -176,10 +176,20 @@ section.phan{ background:#132634; border:1px solid rgba(255,255,255,.14); border
 .phead{ font-weight:800; color:var(--amber); margin-bottom:6px; } .pso{ color:var(--teal); }
 details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; padding:8px 12px; margin:8px 0; }
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
+.giaTag{ display:inline-block; margin:0 8px 4px 0; padding:2px 10px; border-radius:12px; background:rgba(62,232,211,.14); color:#9ff5e8; font-size:14px; line-height:1.45; font-weight:700; }
+/* ==VA-GIA03S5-19-12== khuôn luật «pc» (GIA 03 slide 5): trang nhẹ không có công tắc → dạng đầy đủ + bảng be luôn hiện */
+details.hoc .pcNgan, details.hoc .pcMui, details.hoc .pcSw{ display:none; }
+details.hoc .pcBe{ color:#E5C46F; } details.hoc .pcNot{ color:#E8B18F; } details.hoc .pcV{ color:#8ED5C6; } details.hoc .pcSai{ color:#ff8a80; } details.hoc .pcDung{ color:#6ee7b7; }
+details.hoc .pcCT{ display:inline-block; padding:2px 10px; border:2px solid rgba(229,196,111,.65); border-radius:10px; font-weight:800; }
+details.hoc .pcBe3{ display:inline-grid; grid-template-columns:auto auto auto; border:1px solid #5D7088; border-radius:8px; margin:6px 0 6px 8px; text-align:center; vertical-align:middle; } details.hoc .pcBe3>div{ padding:2px 8px; }
+details.hoc .pc3, details.hoc .pcHop{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin:6px 0; }
+details.hoc .qcNut{ display:none; } details.hoc .sgIng{ color:#E5C46F; } details.hoc .sgBo{ color:#E8B18F; } details.hoc .sgDb{ color:#8ED5C6; text-decoration:underline; } details.hoc .sg3{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; } details.hoc .sgVi{ font-size:.85em; color:#AEB9C8; }   /* VA-GIA03S6-19-12 */
+details.hoc .pcVi{ font-size:.85em; color:#AEB9C8; } details.hoc .pcO{ border:1px solid #5D7088; border-radius:8px; padding:4px 8px; } details.hoc .pcVach{ display:inline-block; width:14px; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +204,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +226,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="GIA22">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -244,7 +255,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="phead"><span class="pso">Phần 2/5</span> · 🔍 Spot the mistake · câu —</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 💡 Rule · the + -est / the most</summary><div class="kick k-lav"><span class="dot"></span>💡 The rule · the + -est / the most</div>
   <h2>Of these three bags, the red one is the cheapest.</h2>
-  <div class="vi">Chọn MỘT cái trong một nhóm → luôn có «the».</div>
+  <div class="vi">Chọn MỘT cái trong một nhóm → có «the» (trừ khi đã có my / your / his: my best friend).</div>
   <div class="card">short → <b>the + -est</b>: <i>cheap → the cheapest · tall → the tallest</i><br><i>thin → the thinnest · happy → the happiest</i><div class="vi">tính từ ngắn: the + -est</div></div>
   <div class="card">long → <b>the most</b> + adjective: <i>the most exciting · the most beautiful</i><div class="vi">tính từ dài: the most + tính từ</div></div>
   <div class="card"><b>good → the best</b> · <b>bad → the worst</b><div class="vi">bất quy tắc</div></div>
@@ -258,10 +269,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div></div></details>
 <div class="cham"><div class="kick k-coral"><span class="dot"></span>🔍 Spot the mistake</div>
   <h2>Find the mistake 🔍</h2>
-  <div class="sub">Each sentence has ONE wrong word or is correct. Keep the group and the meaning. Tap ONE wrong word, or tap ✓ No mistake. Each mistake is fixed by changing one word.</div>
+  <div class="sub">Keep the subject and change ONE word to fix each sentence. Tap that word, or tap ✓ No mistake.</div>
   <div class="vi">Mỗi câu có MỘT từ sai hoặc đúng sẵn. Giữ nguyên nhóm và ý câu. Chạm vào MỘT từ sai, hoặc bấm ✓ No mistake. Mỗi lỗi sửa bằng cách đổi một từ.</div>
   <div>
-    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">S1</span></div><span class="qopt inline" data-q="s1">Of</span> <span class="qopt inline" data-q="s1">these</span> <span class="qopt inline" data-q="s1">three</span> <span class="qopt inline" data-q="s1">bags,</span> <span class="qopt inline" data-q="s1">the</span> <span class="qopt inline" data-q="s1">blue</span> <span class="qopt inline" data-q="s1">one</span> <span class="qopt inline" data-q="s1">is</span> <span class="qopt inline" data-q="s1">the</span> <span class="qopt inline" data-q="s1" data-ok="">bigest.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
+    <div class="qitem" data-qn="22"><div class="qt"><span class="qno">S1</span></div><span class="qopt inline" data-q="s1">Of</span> <span class="qopt inline" data-q="s1">these</span> <span class="qopt inline" data-q="s1">three</span> <span class="qopt inline" data-q="s1">boxes,</span> <span class="qopt inline" data-q="s1">the</span> <span class="qopt inline" data-q="s1">blue</span> <span class="qopt inline" data-q="s1">one</span> <span class="qopt inline" data-q="s1">is</span> <span class="qopt inline" data-q="s1">the</span> <span class="qopt inline" data-q="s1" data-ok="">bigest.</span> <span class="qopt inline" data-q="s1">✓ No mistake</span></div>
     <div class="qitem" data-qn="23"><div class="qt"><span class="qno">S2</span></div><span class="qopt inline" data-q="s2">Of</span> <span class="qopt inline" data-q="s2">these</span> <span class="qopt inline" data-q="s2">three</span> <span class="qopt inline" data-q="s2">cakes,</span> <span class="qopt inline" data-q="s2">the</span> <span class="qopt inline" data-q="s2">chocolate</span> <span class="qopt inline" data-q="s2">one</span> <span class="qopt inline" data-q="s2">is</span> <span class="qopt inline" data-q="s2">the</span> <span class="qopt inline" data-q="s2" data-ok="">goodest.</span> <span class="qopt inline" data-q="s2">✓ No mistake</span></div>
     <div class="qitem" data-qn="24"><div class="qt"><span class="qno">S3</span></div><span class="qopt inline" data-q="s3">In</span> <span class="qopt inline" data-q="s3">my</span> <span class="qopt inline" data-q="s3">class,</span> <span class="qopt inline" data-q="s3">Hoa</span> <span class="qopt inline" data-q="s3">is</span> <span class="qopt inline" data-q="s3">the</span> <span class="qopt inline" data-q="s3">fastest</span> <span class="qopt inline" data-q="s3">runner.</span> <span class="qopt inline" data-q="s3" data-ok="">✓ No mistake</span></div>
     <div class="qitem" data-qn="25"><div class="qt"><span class="qno">S4</span></div><span class="qopt inline" data-q="s4">Of</span> <span class="qopt inline" data-q="s4">these</span> <span class="qopt inline" data-q="s4">three</span> <span class="qopt inline" data-q="s4">notebooks,</span> <span class="qopt inline" data-q="s4">the</span> <span class="qopt inline" data-q="s4">green</span> <span class="qopt inline" data-q="s4">one</span> <span class="qopt inline" data-q="s4">is</span> <span class="qopt inline" data-q="s4">the</span> <span class="qopt inline" data-q="s4" data-ok="">more</span> <span class="qopt inline" data-q="s4">useful.</span> <span class="qopt inline" data-q="s4">✓ No mistake</span></div>
@@ -308,14 +319,12 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="12" data-p="5">
 <div class="phead"><span class="pso">Phần 5/5</span> · ✅ Exit ticket · 3 questions · câu 16–18</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 💡 Choose the best one</summary><div class="kick k-lav"><span class="dot"></span>💡 Choose the best one</div>
-  <h2>Choose the best one</h2>
-  <div class="card"><div class="sub">Of these three ___, ___ is ___. · In my class, ___ is ___.</div></div>
-  <div class="grid giaL2">
-    <div class="card"><div class="big">subjects</div><div class="sub">Math · English · Art · Music</div></div>
-    <div class="card"><div class="big">food</div><div class="sub">pho · chicken rice · noodle soup</div></div>
-    <div class="card"><div class="big">bags</div><div class="sub">red · blue · black</div></div>
-  </div>
-  <div class="card"><i><b>the cheapest</b> · <b>the most useful</b> · <b>the most interesting</b> · <b>the best</b></i></div></details>
+  <h2>You have 250.000đ. Which bag do you choose?</h2>
+  <div class="vi">Nhìn giá, cân nặng, số sao của ba chiếc cặp. Gõ hai câu vào chat.</div>
+  <div class="giaHinh"><div class="ghA"><svg viewBox='0 0 960 600' role='img' aria-label='Three bags. Red: 150,000 dong, 0.9 kilos, four stars. Blue: 320,000 dong, 0.5 kilos, five stars. Black: 240,000 dong, 1.4 kilos, two stars.'><rect width='960' height='600' rx='22' fill='#eef3fb'/><path d='M0 332H960' stroke='#b9c6de' stroke-width='6'/><g transform='translate(165,332) scale(0.92)'><path d='M-22-196q0-30 22-30t22 30' stroke='#a12a24' stroke-width='12' fill='none'/><path d='M-88-12V-122Q-88-200 0-200T88-122V-12Q88 0 76 0H-76Q-88 0-88-12Z' fill='#e2453c'/><rect x='-60' y='-92' width='120' height='74' rx='12' fill='#a12a24'/><path d='M-60-66H60' stroke='#fff' stroke-width='4' opacity='.55'/><path d='M-70-126Q0-150 70-126' stroke='#fff' stroke-width='5' fill='none' opacity='.55'/><rect x='-104' y='-96' width='18' height='72' rx='9' fill='#a12a24'/><rect x='86' y='-96' width='18' height='72' rx='9' fill='#a12a24'/></g><text x='165' y='382' font-size='34' font-weight='800' fill='#1c2440' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>the red one</text><rect x='22' y='398' width='286' height='56' rx='12' fill='#fff'/><text x='165' y='438' font-size='37' font-weight='800' fill='#1c2440' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>150.000đ</text><rect x='22' y='462' width='286' height='56' rx='12' fill='#fff'/><text x='165' y='502' font-size='37' font-weight='800' fill='#1c2440' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>0.9 kg</text><rect x='22' y='526' width='286' height='56' rx='12' fill='#fff'/><path transform='translate(73,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(119,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(165,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(211,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(257,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#d5dbe8'/><g transform='translate(480,332) scale(0.7)'><path d='M-22-196q0-30 22-30t22 30' stroke='#1d4f9c' stroke-width='12' fill='none'/><path d='M-88-12V-122Q-88-200 0-200T88-122V-12Q88 0 76 0H-76Q-88 0-88-12Z' fill='#2f77e0'/><rect x='-60' y='-92' width='120' height='74' rx='12' fill='#1d4f9c'/><path d='M-60-66H60' stroke='#fff' stroke-width='4' opacity='.55'/><path d='M-70-126Q0-150 70-126' stroke='#fff' stroke-width='5' fill='none' opacity='.55'/><rect x='-104' y='-96' width='18' height='72' rx='9' fill='#1d4f9c'/><rect x='86' y='-96' width='18' height='72' rx='9' fill='#1d4f9c'/></g><text x='480' y='382' font-size='34' font-weight='800' fill='#1c2440' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>the blue one</text><rect x='337' y='398' width='286' height='56' rx='12' fill='#fff'/><text x='480' y='438' font-size='37' font-weight='800' fill='#1c2440' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>320.000đ</text><rect x='337' y='462' width='286' height='56' rx='12' fill='#fff'/><text x='480' y='502' font-size='37' font-weight='800' fill='#1c2440' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>0.5 kg</text><rect x='337' y='526' width='286' height='56' rx='12' fill='#fff'/><path transform='translate(388,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(434,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(480,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(526,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(572,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><g transform='translate(795,332) scale(1.18)'><path d='M-22-196q0-30 22-30t22 30' stroke='#1a1e29' stroke-width='12' fill='none'/><path d='M-88-12V-122Q-88-200 0-200T88-122V-12Q88 0 76 0H-76Q-88 0-88-12Z' fill='#343a4a'/><rect x='-60' y='-92' width='120' height='74' rx='12' fill='#1a1e29'/><path d='M-60-66H60' stroke='#fff' stroke-width='4' opacity='.55'/><path d='M-70-126Q0-150 70-126' stroke='#fff' stroke-width='5' fill='none' opacity='.55'/><rect x='-104' y='-96' width='18' height='72' rx='9' fill='#1a1e29'/><rect x='86' y='-96' width='18' height='72' rx='9' fill='#1a1e29'/></g><text x='795' y='382' font-size='34' font-weight='800' fill='#1c2440' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>the black one</text><rect x='652' y='398' width='286' height='56' rx='12' fill='#fff'/><text x='795' y='438' font-size='37' font-weight='800' fill='#1c2440' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>240.000đ</text><rect x='652' y='462' width='286' height='56' rx='12' fill='#fff'/><text x='795' y='502' font-size='37' font-weight='800' fill='#1c2440' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>1.4 kg</text><rect x='652' y='526' width='286' height='56' rx='12' fill='#fff'/><path transform='translate(703,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(749,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#f2a900'/><path transform='translate(795,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#d5dbe8'/><path transform='translate(841,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#d5dbe8'/><path transform='translate(887,554)' d='M0-20 6-6 21-6 9 4 14 18 0 9-14 18-9 4-21-6-6-6Z' fill='#d5dbe8'/></svg></div><div class="ghC"><div class="card"><div class="ghV">👀 Look at the three bags. <span class="ghNha">Write</span> <b>two</b> sentences.</div></div>
+    <div class="card"><div class="ghM">Of these three bags, the <span class="ghO">&nbsp;</span> one is <b>the</b> <span><span class="ghO">&nbsp;</span>.</span><br>I choose the <span class="ghO">&nbsp;</span> one because it is <b>the</b> <span><span class="ghO">&nbsp;</span>.</span></div></div>
+    <div class="ghK">🧰 cheap · expensive · big · small · heavy · good · bad</div>
+    <details class="gmGoi"><summary class="gmNut">🏠 Answers</summary><div class="card ghXem">Of these three bags, the red one is <b>the cheapest</b>.<br>Of these three bags, the blue one is <b>the smallest</b> / <b>the most expensive</b> / <b>the best</b>.<br>Of these three bags, the black one is <b>the biggest</b> / <b>the heaviest</b> / <b>the worst</b>.<br>I choose the red one because it is <b>the cheapest</b>.</div></details></div></div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✅ Exit ticket · 3 minutes</div>
   <h2>Show what you learned</h2>
   <div class="sub">Read the whole sentence, then choose.</div>
@@ -344,7 +353,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'GIA22', PRE = 'GI-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"w1": {"buoc": ["<b>Of these three pens</b>: chọn một trong ba cây. cheap là tính từ ngắn.", "Tính từ ngắn: the + -est → <b>the cheapest</b>."], "vi_sao_sai": "<b>the most cheapest</b> so sánh hai lần: đã có -est thì bỏ most."}, "w2": {"buoc": ["<b>in my class</b>: một người trong cả lớp.", "Tính từ ngắn: the + -est → <b>the tallest</b>."], "vi_sao_sai": "<b>tallest</b> thiếu the."}, "w3": {"buoc": ["<b>difficult</b> là tính từ dài.", "Tính từ dài: the most + tính từ → <b>the most difficult</b>."], "vi_sao_sai": "<b>the difficultest</b> sai: tính từ dài không thêm -est."}, "w4": {"buoc": ["<b>In our school</b>: nhất trong cả trường, tính từ là good.", "good → <b>the best</b>."], "vi_sao_sai": "Tiếng Anh không có chữ <b>the goodest</b>. Học thuộc: good, better, best."}, "w5": {"buoc": ["Có <b>than</b>: so hai cái với nhau.", "small + -er → <b>smaller</b>."], "vi_sao_sai": "<b>smallest</b> dùng khi chọn một trong cả nhóm, không đi với than."}, "s1": {"buoc": ["<b>big</b> tận cùng là i + g.", "Nhân đôi g rồi thêm -est → <b>biggest</b>."], "vi_sao_sai": "<b>the</b> đúng rồi: the biggest. Chữ sai thiếu một chữ g."}, "s2": {"buoc": ["<b>good</b> có dạng đặc biệt.", "good → the <b>best</b>."], "vi_sao_sai": "<b>the</b> đúng rồi: the best."}, "s3": {"buoc": ["<b>In my class</b>: nhất trong lớp.", "fast + -est → <b>the fastest</b>. Câu này đúng."], "vi_sao_sai": "<b>the</b> đúng rồi: the fastest runner."}, "s4": {"buoc": ["<b>Of these three notebooks</b>: nhất trong ba quyển.", "useful là tính từ dài → the <b>most</b> useful."], "vi_sao_sai": "<b>useful</b> đúng rồi. Chữ sai là more: more dùng để so hai thứ."}, "s5": {"buoc": ["<b>the tallest</b>: cao nhất trong nhóm.", "Cao nhất trong số các bạn nam → <b>of</b> all the boys."], "vi_sao_sai": "<b>tallest</b> đúng rồi. Chữ sai là than: than đi với taller."}, "s6": {"buoc": ["<b>Of the three sandwiches</b>: tệ nhất trong ba cái.", "bad → the <b>worst</b>."], "vi_sao_sai": "<b>the</b> đúng rồi. Chữ sai là worse: worse là tệ hơn, dùng khi so hai thứ."}, "p1": {"buoc": ["<b>heavy</b> tận cùng là y.", "Đổi y thành i rồi thêm -est → <b>the heaviest</b>."], "vi_sao_sai": "<b>the heavyest</b> quên đổi y thành i."}, "p2": {"buoc": ["<b>popular</b> là tính từ dài; in my class là cả lớp.", "the most + tính từ → <b>the most popular</b>."], "vi_sao_sai": "<b>more</b> dùng để so hai người. Nhất trong lớp thì dùng most."}, "p3": {"buoc": ["<b>hot</b> tận cùng là o + t.", "Nhân đôi t rồi thêm -est → <b>the hottest</b>."], "vi_sao_sai": "<b>the hotest</b> thiếu một chữ t."}, "p4": {"buoc": ["<b>Of the three tests</b>: tệ nhất trong ba bài.", "bad → <b>the worst</b>."], "vi_sao_sai": "Tiếng Anh không có chữ <b>the badest</b>. Học thuộc: bad, worse, worst."}, "p5": {"buoc": ["<b>long</b> là tính từ ngắn.", "the + -est → <b>the longest</b>."], "vi_sao_sai": "<b>the longgest</b> thừa một chữ g: long tận cùng hai phụ âm n, g nên không nhân đôi."}, "e1": {"buoc": ["<b>expensive</b> là tính từ dài; chọn một trong ba cặp.", "the most + tính từ → <b>the most expensive</b>."], "vi_sao_sai": "<b>more</b> dùng để so hai cái. Ở đây có ba cái."}, "e2": {"buoc": ["<b>In my class</b>: giỏi nhất lớp; tính từ là good.", "good → <b>the best</b>."], "vi_sao_sai": "<b>the most best</b> so sánh hai lần: best đã nghĩa là nhất."}, "e3": {"buoc": ["<b>sweet</b> là tính từ ngắn; chọn một trong ba quả.", "the + -est → <b>the sweetest</b>."], "vi_sao_sai": "<b>the most sweet</b> sai: tính từ ngắn như sweet thì thêm -est."}, "#8.11": {"buoc": ["Trước ô có <b>the</b>; big tận cùng là i + g.", "Nhân đôi g rồi thêm -est → <b>biggest</b>."], "vi_sao_sai": "<b>bigest</b> thiếu một chữ g."}, "#8.12": {"buoc": ["<b>funny</b> tận cùng là y.", "Đổi y thành i rồi thêm -est → <b>funniest</b>."], "vi_sao_sai": "<b>funnyest</b> quên đổi y thành i."}, "#8.13": {"buoc": ["<b>useful</b> là tính từ dài, trước ô có the.", "most + tính từ → <b>most useful</b>."], "vi_sao_sai": "<b>usefulest</b> sai: tính từ dài không thêm -est."}, "#8.14": {"buoc": ["<b>Of all my subjects</b>: nhất trong các môn; tính từ là good.", "good → <b>best</b>."], "vi_sao_sai": "Tiếng Anh không có chữ <b>goodest</b>. Học thuộc: good, better, best."}, "#8.15": {"buoc": ["<b>delicious</b> là tính từ dài, trước ô có the.", "most + tính từ → <b>most delicious</b>."], "vi_sao_sai": "<b>more delicious</b> là ngon hơn, dùng khi so hai món."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -575,9 +584,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -586,6 +595,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -608,17 +618,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

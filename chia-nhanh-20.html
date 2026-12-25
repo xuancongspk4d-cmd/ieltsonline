@@ -301,7 +301,7 @@ function ve(){
         : ST.xem ? (da.ok ? '<span class="dung">✓ Correct: ' + esc(x.d) + '</span>' : '<span class="sai">✗ You typed «' + esc(da.a) + '» — answer: <b>' + esc(x.d) + '</b></span><div class="luat">📌 ' + esc(x.luat) + '</div>')
         : '📨 Submitted «' + esc(da.a) + '» — wait for your teacher…') + '</div>'
       : ST.xem ? '<div class="kq"><span class="sai">⏰ No answer — answer: <b>' + esc(x.d) + '</b></span><div class="luat">📌 ' + esc(x.luat) + '</div></div>'
-      : '<input id="sTl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"' + (ST.dung ? ' disabled placeholder="⏸ Paused — wait for your teacher…"' : ' placeholder="to + verb"') + '><div class="ghi" style="text-align:center;margin-top:4px">' + (ST.dung ? '⏸ Thầy đang tạm dừng — chờ thầy bấm tiếp nhé.' : 'Chỉ gõ động từ, không gõ lại chủ ngữ.') + '</div><div style="margin-top:10px;text-align:center"><button id="sNop"' + (ST.dung ? ' disabled style="opacity:.5;cursor:not-allowed"' : '') + '>📤 Submit</button></div><div class="ghi sai" id="sLoi" style="text-align:center"></div>');
+      : '<input id="sTl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"' + (ST.dung ? ' disabled placeholder="⏸ Paused — wait for your teacher…"' : ' placeholder="to + all the words"') + '><div class="ghi" style="text-align:center;margin-top:4px">' + (ST.dung ? '⏸ Thầy đang tạm dừng — chờ thầy bấm tiếp nhé.' : 'Chỉ gõ động từ, không gõ lại chủ ngữ.') + '</div><div style="margin-top:10px;text-align:center"><button id="sNop"' + (ST.dung ? ' disabled style="opacity:.5;cursor:not-allowed"' : '') + '>📤 Submit</button></div><div class="ghi sai" id="sLoi" style="text-align:center"></div>');
   var o = $('sTl'); if (!o) return;
   if (giu) o.value = giu;
   if (!ST.dung) o.focus();
@@ -328,7 +328,7 @@ var LUOTCHOI = [], i = 0, KQ = [], hen = 0, batGio = 0;
 function batDau(){
   LUOTCHOI = rut(); i = 0; KQ = [];
   $('man').innerHTML = '<div class="the"><div style="font-size:20px;font-weight:800">' + (TEN ? 'Chào ' + esc(TEN) + '! ' : '') + 'Sẵn sàng?</div>' + (NANG ? '<div class="ghi" style="color:#f8c95c;font-weight:800">⭐ Đang ở lượt nâng cao</div>' : '')   /* VA-GIASOI4-29-11 */
-    + '<div style="margin:8px 0">20 từ · mỗi từ <b>' + GIAY + ' giây</b> · gõ <b>to + động từ</b> (to draw) rồi bấm Enter. V-ing viết đúng cũng được.</div>'
+    + '<div style="margin:8px 0">20 từ · mỗi từ <b>' + GIAY + ' giây</b> · gõ <b>to + đủ chữ trên thẻ</b> (to draw · to play games) rồi bấm Enter. V-ing viết đúng cũng được.</div>'
     + '<div class="ghi">' + (LOP ? 'Lượt trên lớp ' + LUOT + ' — cả lớp cùng 20 từ.' : 'Luyện ở nhà — từ em sai lượt trước được ưu tiên.') + (MA ? '' : ' · Chơi thử: không lưu kết quả.') + '</div>'
     + '<div style="margin-top:14px"><button id="bDi">▶ Bắt đầu</button></div>'
     + (LOP || !coNang() ? '' : '<div style="margin-top:10px"><a id="bNang" href="#" style="color:#f8c95c;font-weight:800">' + (NANG ? '↩ Về lượt thường' : '⭐ Lượt nâng cao') + '</a></div>')   /* VA-GIASOI3FIX-29-11 */
@@ -343,7 +343,7 @@ function hoi(){
   $('man').innerHTML = '<div class="the"><div class="dem"><span>Từ ' + (i + 1) + ' / 20</span><span>Đúng ' + KQ.filter(function(k){ return k.ok; }).length + '</span></div>'
     + '<div class="thanh"><i id="tg"></i></div>'
     + '<div class="de">' + esc(x.c) + ' / <b>' + esc(x.v) + '</b> → ___</div>'
-    + '<input id="oTl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="to + động từ">'
+    + '<input id="oTl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="to + đủ chữ trên thẻ">'
     + '<div class="kq" id="kq"></div></div>';
   var o = $('oTl'); o.focus(); batGio = Date.now(); var xong = false;
   function chot(hetGio){

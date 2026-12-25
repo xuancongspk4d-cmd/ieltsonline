@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C7L1 · Get into the Routine ⏰ · làm bài</title>
+<title>A1 RW Ch7 L1 · Get into the Routine ⏰ · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,146 +217,70 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC7L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C7L1 · Get into the Routine ⏰</h1>
+<h1>A1 RW Ch7 L1 · Get into the Routine ⏰</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="8" data-p="1">
-<div class="phead"><span class="pso">Phần 1/6</span> · Skill · Numbers in a text · câu 1</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Three big questions</summary><div class="kick k-lav"><span class="dot"></span>This chapter — daily routines</div>
-  <h2>Three big questions</h2>
-  <div class="grid">
-    <div class="bigq">😴 How many hours of sleep is <b>enough</b>?</div>
-    <div class="bigq">⏰ What do you do <b>every day</b> — your routine?</div>
-    <div class="bigq">🏊 Do great athletes have <b>special</b> routines?</div>
-  </div>
-  <div class="sub">You will <b>read</b> about sleep, Olympic swimmers, and a pilot… and <b>write</b> about your own <b>daily routine</b>. ✍️</div></details>
-<div class="cham"><div class="kick"><span class="dot"></span>Reading skill</div>
-  <h2>Understanding numbers in a text 🔢</h2>
-  <div class="sub">Numbers give information about <b>amounts</b>. Four ways to show an amount:</div>
-  <div class="vi">Con số trong bài cho biết số lượng — có 4 cách diễn đạt.</div>
-  <div class="grid">
-    <div class="card"><div class="big">📊 average</div><div class="sub"><b>on average</b> · <b>an average of</b><br><i>an average of 7 hours</i></div></div>
-    <div class="card"><div class="big">↔️ range</div><div class="sub"><b>7 to 9</b> · <b>7–9</b><br><i>7 to 9 hours</i></div></div>
-    <div class="card"><div class="big">% percentage</div><div class="sub"><b>30 percent (30%)</b><br><i>Thirty percent of…</i></div></div>
-    <div class="card"><div class="big">⅓ fraction</div><div class="sub"><b>one in three</b> · <b>one third</b><br><i>One in three adults…</i></div></div>
-  </div>
-  <div class="card">
-    <div class="sub"><b>How many</b> + count nouns (hours, years) · <b>How much</b> + noncount nouns (time, sleep)</div>
-  </div>
-  <div class="card">
-    <div class="big"><span class="qno">1</span>“Most cats sleep <b>12 to 16</b> hours a day.” What kind of amount is this?</div>
-    <div><div class="qopt" data-qn="41" data-q="p1">a · an average</div><div class="qopt" data-q="p1" data-ok="">b · a range</div><div class="qopt" data-q="p1">c · a fraction</div></div>
-  </div></div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/4</span> · ✍ Skill check · read the numbers · câu 1–2</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Numbers in a text</summary><div class="kick"><span class="dot"></span>Reading skill</div>
+  <h2>What does the <span class="glow">number</span> tell you? 🔢</h2>
+  <div class="vi">Gặp con số thì tự hỏi: số này nói về AI, về CÁI GÌ? Đọc cả chữ đứng quanh nó. (6.8 viết bằng dấu chấm = 6,8.)</div>
+  <div class="grid"><div class="card"><div class="big">12 <b>to</b> 16 hours</div><div class="sub">from 12 up to 16</div><div class="vi">từ 12 đến 16 tiếng</div></div> <div class="card"><div class="big">30 <b>percent</b></div><div class="sub">30 of every 100</div><div class="vi">30 phần trăm</div></div> <div class="card"><div class="big"><b>one in</b> four</div><div class="sub">1 of every 4 people</div><div class="vi">cứ bốn người thì có một</div></div> <div class="card"><div class="big"><b>more than</b> 6 · <b>fewer than</b> 6</div><div class="sub">over 6 · under 6</div><div class="vi">nhiều hơn 6 · ít hơn 6</div></div></div>
+  <div class="note"><div class="big">❓ <i><b>One in four</b> cats is black.</i> &nbsp; 4 cats are black ❌ &nbsp; 1 of every 4 cats is black ✅<br>8 cats → <b>2</b> black cats &nbsp;·&nbsp; 20 cats → <b>5</b> black cats</div></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · read the numbers</div>
+  <h2>Read. What do the numbers say? ⏱ 2 minutes</h2>
+  <div class="vi">Đọc cả đoạn, tìm con số rồi đọc kỹ chữ đứng quanh nó.</div>
+  <div class="card"><div class="sub">Our school has 400 students. One in four students walks to school. The other students take the bus. The bus trip takes 20 to 30 minutes, and 10 percent of the students sleep on the bus!</div></div>
+  <div class="qitem" data-qn="60"><div class="qt"><span class="qno">1</span><span>How many students walk to school?</span></div><div class="qopt" data-q="nb60">A · 4</div><div class="qopt" data-q="nb60" data-ok="">B · 100</div><div class="qopt" data-q="nb60">C · 400</div></div>
+  <div class="qitem" data-qn="61"><div class="qt"><span class="qno">2</span><span>How long is the bus trip?</span></div><div class="qopt" data-q="nb61" data-ok="">A · between 20 and 30 minutes</div><div class="qopt" data-q="nb61">B · exactly 20 minutes</div><div class="qopt" data-q="nb61">C · 50 minutes</div></div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="10" data-p="2">
-<div class="phead"><span class="pso">Phần 2/6</span> · 📖 Read · Paragraphs 1–2 · câu 2–4</div>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/4</span> · 📖 Read 1 · paragraphs 1–2 · câu 3–7</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think on your own</div>
   <h2>"Sleep: Make Sure You Get Enough"</h2>
-  <div class="vi">Xem tiêu đề và ảnh, rồi đoán: bài đọc sẽ có những loại con số nào?</div>
-  <div class="sub">Look at the title and the photos. What kinds of numbers will you see? Think on your own for 30 seconds:</div>
+  <div class="vi">Xem tiêu đề rồi đoán: bài đọc sẽ có những loại con số nào?</div>
+  <div class="sub">The text has a lot of numbers. What will they tell you? Think on your own for 30 seconds:</div>
   <div class="grid">
-    <div class="card">⏰ hours</div>
-    <div class="card">📊 averages</div>
-    <div class="card">📅 dates</div>
-    <div class="card">↔️ ranges</div>
-    <div class="card">🎂 years</div>
-    <div class="card">% percentages</div>
-    <div class="card">⏱ minutes</div>
-    <div class="card">⅓ fractions</div>
+    <div class="card">⏰ hours of sleep</div>
+    <div class="card">🎂 people’s ages</div>
+    <div class="card">💰 prices</div>
+    <div class="card">🚗 accidents</div>
+    <div class="card">🏠 houses</div>
+    <div class="card">% percent</div>
   </div>
   <div class="sub">💡 Keep your idea in mind — we will check it after reading!</div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Sleep: Make Sure You Get Enough</div>
       <div class="rtext">
-        <div class="rbanner"></div>
         <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Everybody sleeps.</span> <span class="rs">It’s part of our daily <b class="rw" data-nghia="the things you do regularly, in the same order">routine</b>.</span> <span class="rs">Some people sleep for 3 hours.</span> <span class="rs">Some people sleep for 10 hours.</span> <span class="rs">How much sleep is <b class="rw" data-nghia="the right amount of something; as much as you need or want">enough</b>?</span> <span class="rs">Are there problems when we don’t sleep enough?</span> <span class="rs">Scientists are trying to answer these questions.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">How much sleep do we need?</span> <span class="rs">The answer is different for people of different ages.</span> <span class="rs">Young children (1–5 years old) need to spend at least 40 percent of their time sleeping: 10 to 14 hours every day.</span> <span class="rs">School-age children (6–12 years old) need 9 to 12 hours of sleep, and teenagers (13–19 years old) need 8 to 10 hours.</span> <span class="rs"><b class="rw" data-nghia="people over 18 years old">Adults</b> should get about 7 to 9 hours, but older adults (65 and older) need a little less.</span> <span class="rs">However, the <b class="rw" data-nghia="typical, usual, like most other people of its kind">average</b> adult gets just 6.8 hours of sleep, and many get fewer than 6 hours.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">One in three adults in the United States is sleep-deprived (does not get enough sleep at night), and this can be <b class="rw" data-nghia="not safe">dangerous</b>.</span> <span class="rs">One danger is <b class="rw" data-nghia="starting to sleep">falling asleep</b> <b class="rw" data-nghia="at the same time as">while</b> driving.</span> <span class="rs">According to a government study, in 2013, sleepy driving was the reason for more than 70,000 <b class="rw" data-nghia="when someone is hurt or something is damaged by a mistake">accidents</b>.</span> <span class="rs">The government says that people died in about 8 percent of these accidents.</span> <span class="rs">Being tired also makes it difficult to learn and remember new things.</span> <span class="rs">And, as we all know, when people don’t sleep enough, they can become angry easily.</span> <span class="rs">So make sure you get enough sleep.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Read · paragraphs 1–2</div>
+      <div class="rhead">Questions 3–7</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 2–4 · Complete the sentences</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraphs 1–2, then write one word in each gap.</div>
-          <div class="qvi-vi">👉 Đọc đoạn 1–2 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
-          <div class="qitem" data-qn="5"><div class="qline"><span class="qno">2</span>Sleeping is part of our daily <input class="gap" data-a="routine" placeholder="ONE WORD">.</div></div>
-          <div class="qitem" data-qn="42"><div class="qline"><span class="qno">3</span><input class="gap" data-a="scientists" placeholder="ONE WORD"> are trying to find answers to these questions about sleep.</div></div>
-          <div class="qitem" data-qn="6"><div class="qline"><span class="qno">4</span>Young children (1–5 years old) need to spend at least 40 <input class="gap" data-a="percent" placeholder="ONE WORD"> of their time sleeping.</div></div>
+          <div class="qhead">Questions 3–4 · Complete the sentences</div>
+          <span class="qrule">Write <b>ONE WORD OR A NUMBER</b> from the text</span>
+          <div class="qvi-vi">👉 Chép đúng MỘT từ hoặc MỘT số trong bài.</div>
+          <div class="qitem" data-qn="5"><div class="qline"><span class="qno">3</span>Sleeping is part of our daily <input class="gap" data-a="routine" placeholder="WORD / NUMBER">.</div></div>
+          <div class="qitem" data-qn="62" data-khoanh="at least 40 percent of their time sleeping"><div class="qline"><span class="qno">4</span>Young children need to sleep for at least <input class="gap" data-a="40|forty" placeholder="WORD / NUMBER"> percent of the time.</div></div>
         </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="11" data-p="3">
-<div class="phead"><span class="pso">Phần 3/6</span> · 📖 Read · Paragraph 3 · câu 5–7</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Sleep: Make Sure You Get Enough</div>
-      <div class="rtext">
-        <div class="rbanner"></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Everybody sleeps.</span> <span class="rs">It’s part of our daily <b class="rw" data-nghia="the things you do regularly, in the same order">routine</b>.</span> <span class="rs">Some people sleep for 3 hours.</span> <span class="rs">Some people sleep for 10 hours.</span> <span class="rs">How much sleep is <b class="rw" data-nghia="the right amount of something; as much as you need or want">enough</b>?</span> <span class="rs">Are there problems when we don’t sleep enough?</span> <span class="rs">Scientists are trying to answer these questions.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">How much sleep do we need?</span> <span class="rs">The answer is different for people of different ages.</span> <span class="rs">Young children (1–5 years old) need to spend at least 40 percent of their time sleeping: 10 to 14 hours every day.</span> <span class="rs">School-age children (6–12 years old) need 9 to 12 hours of sleep, and teenagers (13–19 years old) need 8 to 10 hours.</span> <span class="rs"><b class="rw" data-nghia="people over 18 years old">Adults</b> should get about 7 to 9 hours, but older adults (65 and older) need a little less.</span> <span class="rs">However, the <b class="rw" data-nghia="typical, usual, like most other people of its kind">average</b> adult gets just 6.8 hours of sleep, and many get fewer than 6 hours.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">One in three adults in the United States is sleep-deprived (does not get enough sleep at night), and this can be <b class="rw" data-nghia="not safe">dangerous</b>.</span> <span class="rs">One danger is <b class="rw" data-nghia="starting to sleep">falling asleep</b> <b class="rw" data-nghia="at the same time as">while</b> driving.</span> <span class="rs">According to a government study, in 2013, sleepy driving was the reason for more than 70,000 <b class="rw" data-nghia="when someone is hurt or something is damaged by a mistake">accidents</b>.</span> <span class="rs">The government says that people died in about 8 percent of these accidents.</span> <span class="rs">Being tired also makes it difficult to learn and remember new things.</span> <span class="rs">And, as we all know, when people don’t sleep enough, they can become angry easily.</span> <span class="rs">So make sure you get enough sleep.</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Read · paragraph 3</div>
-      <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 5–7 · Complete the sentences</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraph 3, then write one word in each gap.</div>
-          <div class="qvi-vi">👉 Đọc đoạn 3 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
-          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">5</span>It is dangerous to fall asleep while you are <input class="gap" data-a="driving" placeholder="ONE WORD">.</div></div>
-          <div class="qitem" data-qn="44"><div class="qline"><span class="qno">6</span>When you are tired, it is difficult to learn and <input class="gap" data-a="remember" placeholder="ONE WORD"> new things.</div></div>
-          <div class="qitem" data-qn="12"><div class="qline"><span class="qno">7</span>People who don’t sleep enough can become <input class="gap" data-a="angry" placeholder="ONE WORD"> easily.</div></div>
-        </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="12" data-p="4">
-<div class="phead"><span class="pso">Phần 4/6</span> · ✔ True or False · câu 8–13</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Sleep: Make Sure You Get Enough</div>
-      <div class="rtext">
-        <div class="rbanner"></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Everybody sleeps.</span> <span class="rs">It’s part of our daily <b class="rw" data-nghia="the things you do regularly, in the same order">routine</b>.</span> <span class="rs">Some people sleep for 3 hours.</span> <span class="rs">Some people sleep for 10 hours.</span> <span class="rs">How much sleep is <b class="rw" data-nghia="the right amount of something; as much as you need or want">enough</b>?</span> <span class="rs">Are there problems when we don’t sleep enough?</span> <span class="rs">Scientists are trying to answer these questions.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">How much sleep do we need?</span> <span class="rs">The answer is different for people of different ages.</span> <span class="rs">Young children (1–5 years old) need to spend at least 40 percent of their time sleeping: 10 to 14 hours every day.</span> <span class="rs">School-age children (6–12 years old) need 9 to 12 hours of sleep, and teenagers (13–19 years old) need 8 to 10 hours.</span> <span class="rs"><b class="rw" data-nghia="people over 18 years old">Adults</b> should get about 7 to 9 hours, but older adults (65 and older) need a little less.</span> <span class="rs">However, the <b class="rw" data-nghia="typical, usual, like most other people of its kind">average</b> adult gets just 6.8 hours of sleep, and many get fewer than 6 hours.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">One in three adults in the United States is sleep-deprived (does not get enough sleep at night), and this can be <b class="rw" data-nghia="not safe">dangerous</b>.</span> <span class="rs">One danger is <b class="rw" data-nghia="starting to sleep">falling asleep</b> <b class="rw" data-nghia="at the same time as">while</b> driving.</span> <span class="rs">According to a government study, in 2013, sleepy driving was the reason for more than 70,000 <b class="rw" data-nghia="when someone is hurt or something is damaged by a mistake">accidents</b>.</span> <span class="rs">The government says that people died in about 8 percent of these accidents.</span> <span class="rs">Being tired also makes it difficult to learn and remember new things.</span> <span class="rs">And, as we all know, when people don’t sleep enough, they can become angry easily.</span> <span class="rs">So make sure you get enough sleep.</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">✔ True or False</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Questions 8–13 · TRUE / FALSE</div>
+          <div class="qhead">Questions 5–7 · TRUE / FALSE</div>
           <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
-          <div class="qvi">TRUE = the text agrees · FALSE = the text says the opposite. Answer on your own first.</div>
-          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Đối chiếu với bài đọc bên trái. Nộp bài xong, bấm vào số câu để xem chỗ chứa đáp án.</div>
-          <div class="qitem" data-qn="45"><div class="tfrow tfcheck" data-qn="45"><div class="qt"><span class="qno">8</span>Teenagers need more sleep than school-age children.</div><div class="tfwrap"><div class="qopt" data-q="tf45">True</div><div class="qopt" data-q="tf45" data-ok="">False</div></div><span class="fix">✎ Teenagers need 8–10 hours; school-age children need 9–12.</span></div></div>
-          <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">9</span>Older adults (65 and older) need a little less sleep than younger adults.</div><div class="tfwrap"><div class="qopt" data-q="tf46" data-ok="">True</div><div class="qopt" data-q="tf46">False</div></div></div></div>
-          <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">10</span>The average adult gets more than 7 hours of sleep.</div><div class="tfwrap"><div class="qopt" data-q="tf47">True</div><div class="qopt" data-q="tf47" data-ok="">False</div></div><span class="fix">✎ The average adult gets just 6.8 hours.</span></div></div>
-          <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">11</span>One in three adults in the US does not get enough sleep.</div><div class="tfwrap"><div class="qopt" data-q="tf48" data-ok="">True</div><div class="qopt" data-q="tf48">False</div></div></div></div>
-          <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">12</span>In 2013, fewer than 7,000 accidents happened because people were sleepy.</div><div class="tfwrap"><div class="qopt" data-q="tf49">True</div><div class="qopt" data-q="tf49" data-ok="">False</div></div><span class="fix">✎ More than 70,000 accidents happened because of sleepy driving.</span></div></div>
-          <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">13</span>The writer wants readers to get enough sleep.</div><div class="tfwrap"><div class="qopt" data-q="tf50" data-ok="">True</div><div class="qopt" data-q="tf50">False</div></div></div></div>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="45"><div class="tfrow tfcheck" data-qn="45"><div class="qt"><span class="qno">5</span>Teenagers need more sleep than school-age children.</div><div class="tfwrap"><div class="qopt" data-q="tf45">True</div><div class="qopt" data-q="tf45" data-ok="">False</div></div><span class="fix">✎ Teenagers need 8–10 hours; school-age children need 9–12.</span></div></div>
+          <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">6</span>Older adults (65 and older) need a little less sleep than younger adults.</div><div class="tfwrap"><div class="qopt" data-q="tf46" data-ok="">True</div><div class="qopt" data-q="tf46">False</div></div></div></div>
+          <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">7</span>The average adult gets more than 7 hours of sleep.</div><div class="tfwrap"><div class="qopt" data-q="tf47">True</div><div class="qopt" data-q="tf47" data-ok="">False</div></div><span class="fix">✎ The average adult gets just 6.8 hours.</span></div></div>
         </div>
       </div>
     </div>
@@ -363,35 +288,38 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="13" data-p="5">
-<div class="phead"><span class="pso">Phần 5/6</span> · Main idea · match · câu 14–16</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/4</span> · 📖 Read 2 · paragraph 3 + the main idea · câu 8–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Sleep: Make Sure You Get Enough</div>
       <div class="rtext">
-        <div class="rbanner"></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Everybody sleeps.</span> <span class="rs">It’s part of our daily <b class="rw" data-nghia="the things you do regularly, in the same order">routine</b>.</span> <span class="rs">Some people sleep for 3 hours.</span> <span class="rs">Some people sleep for 10 hours.</span> <span class="rs">How much sleep is <b class="rw" data-nghia="the right amount of something; as much as you need or want">enough</b>?</span> <span class="rs">Are there problems when we don’t sleep enough?</span> <span class="rs">Scientists are trying to answer these questions.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">How much sleep do we need?</span> <span class="rs">The answer is different for people of different ages.</span> <span class="rs">Young children (1–5 years old) need to spend at least 40 percent of their time sleeping: 10 to 14 hours every day.</span> <span class="rs">School-age children (6–12 years old) need 9 to 12 hours of sleep, and teenagers (13–19 years old) need 8 to 10 hours.</span> <span class="rs"><b class="rw" data-nghia="people over 18 years old">Adults</b> should get about 7 to 9 hours, but older adults (65 and older) need a little less.</span> <span class="rs">However, the <b class="rw" data-nghia="typical, usual, like most other people of its kind">average</b> adult gets just 6.8 hours of sleep, and many get fewer than 6 hours.</span></span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">One in three adults in the United States is sleep-deprived (does not get enough sleep at night), and this can be <b class="rw" data-nghia="not safe">dangerous</b>.</span> <span class="rs">One danger is <b class="rw" data-nghia="starting to sleep">falling asleep</b> <b class="rw" data-nghia="at the same time as">while</b> driving.</span> <span class="rs">According to a government study, in 2013, sleepy driving was the reason for more than 70,000 <b class="rw" data-nghia="when someone is hurt or something is damaged by a mistake">accidents</b>.</span> <span class="rs">The government says that people died in about 8 percent of these accidents.</span> <span class="rs">Being tired also makes it difficult to learn and remember new things.</span> <span class="rs">And, as we all know, when people don’t sleep enough, they can become angry easily.</span> <span class="rs">So make sure you get enough sleep.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 14–16 · Main idea</div>
+      <div class="rhead">Questions 8–12</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 14–16 · Match each paragraph with its main idea</div>
-          <span class="qrule">Choose the correct main idea, <b>A–D</b>, for each paragraph. There is <b>ONE</b> extra idea.</span>
-          <div class="qvi-vi">👉 Ghép mỗi đoạn với ý chính của nó; có MỘT ý thừa.</div>
-          <div class="sub"><b>A ·</b> There are problems with not sleeping enough. &nbsp; <b>B ·</b> Sleep needs are different at different ages. &nbsp; <b>C ·</b> Sleep is something that we all do differently. &nbsp; <b>D ·</b> Only young children need a lot of sleep.</div>
-          <div class="qitem" data-qn="19"><div class="qmatch"><span class="qno">14</span><span class="qlbl">Paragraph 1</span><span class="qopt lt" data-q="m15">A</span><span class="qopt lt" data-q="m15">B</span><span class="qopt lt" data-q="m15" data-ok="">C</span><span class="qopt lt" data-q="m15">D</span></div></div>
-          <div class="qitem" data-qn="20"><div class="qmatch"><span class="qno">15</span><span class="qlbl">Paragraph 2</span><span class="qopt lt" data-q="m16">A</span><span class="qopt lt" data-q="m16" data-ok="">B</span><span class="qopt lt" data-q="m16">C</span><span class="qopt lt" data-q="m16">D</span></div></div>
-          <div class="qitem" data-qn="21"><div class="qmatch"><span class="qno">16</span><span class="qlbl">Paragraph 3</span><span class="qopt lt" data-q="m17" data-ok="">A</span><span class="qopt lt" data-q="m17">B</span><span class="qopt lt" data-q="m17">C</span><span class="qopt lt" data-q="m17">D</span></div></div>
+          <div class="qhead">Questions 8–9 · Complete the sentences</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b> from the text</span>
+          <div class="qvi-vi">👉 Chép đúng MỘT từ trong bài.</div>
+          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">8</span>It is dangerous to fall asleep while you are <input class="gap" data-a="driving" placeholder="ONE WORD">.</div></div>
+          <div class="qitem" data-qn="44"><div class="qline"><span class="qno">9</span>When you are tired, it is difficult to learn and <input class="gap" data-a="remember" placeholder="ONE WORD"> new things.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">💭 Think on your own · 30 seconds</div>
-          <div class="qvi">Do you sleep enough? When you don’t sleep enough, how are you different the next day?</div>
-          <div class="qvi-vi">👉 Tự nghĩ 30 giây: em ngủ đủ chưa? Thiếu ngủ thì hôm sau em thế nào? Thầy gọi 2–3 em.</div>
+          <div class="qhead">Questions 10–11 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">10</span>One in three adults in the US does not get enough sleep.</div><div class="tfwrap"><div class="qopt" data-q="tf48" data-ok="">True</div><div class="qopt" data-q="tf48">False</div></div></div></div>
+          <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">11</span>In 2013, fewer than 70,000 accidents happened because people were sleepy.</div><div class="tfwrap"><div class="qopt" data-q="tf49">True</div><div class="qopt" data-q="tf49" data-ok="">False</div></div><span class="fix">✎ More than 70,000 accidents happened because people were sleepy.</span></div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Main idea</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="63" data-khoanh="many get fewer than 6 hours|does not get enough sleep at night|make sure you get enough sleep"><div class="qt"><span class="qno">12</span>What is the main idea of the text?</div><div class="qopt" data-q="mi63">A · Many accidents happen because people are sleepy.</div><div class="qopt" data-q="mi63" data-ok="">B · We all need enough sleep, but many people don’t get it.</div><div class="qopt" data-q="mi63">C · Young children need 10 to 14 hours of sleep a day.</div></div>
         </div>
       </div>
     </div>
@@ -399,27 +327,42 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="6" id="extra">
-<div class="phead"><span class="pso">Phần 6/6 · EXTRA</span> · ✍ Vocabulary review · câu 17–23</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
+<section class="phan" data-si="17" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/4 · EXTRA</span> · ✍ Vocabulary review · câu 13–19</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🔢 What do the numbers say? · my notes</summary><div class="kick k-amber"><span class="dot"></span>🔢 Number notes · not graded</div>
+  <h2>Find these numbers in the text. What do they tell you? ⏱ 4 min</h2>
+  <div class="vi">Lần này không có lựa chọn. Lật lại hai slide đọc, mỗi con số ghi 3–6 từ: số ấy nói về AI, về CÁI GÌ. Dòng đầu là mẫu.</div>
+  <div class="card"><div class="grid"><div class="big">9 to 12 hours</div> <div class="sub">school-age children need this much</div></div></div>
+  <div class="card"><div class="grid"><div class="big">8 to 10 hours</div> <input class="win" placeholder="… need …"></div></div>
+  <div class="card"><div class="grid"><div class="big">6.8 hours</div> <input class="win" placeholder="the average adult …"></div></div>
+  <div class="card"><div class="grid"><div class="big">one in three</div> <input class="win" placeholder="…"></div></div>
+  <div class="card"><div class="grid"><div class="big">more than 70,000</div> <input class="win" placeholder="…"></div></div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div><b>8 to 10 hours:</b> teenagers need this much &nbsp;·&nbsp; <b>6.8 hours:</b> the average adult sleeps this much &nbsp;·&nbsp; <b>one in three:</b> US adults without enough sleep &nbsp;·&nbsp; <b>more than 70,000:</b> sleepy driving accidents in 2013</div></details></div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>My sleep in numbers 😴</h2>
+  <div class="vi">Viết 3 câu, câu nào cũng có con số. Tra tuổi ở bài đọc để biết em cần mấy tiếng. (so = nên) Rồi tự soát 3 ô.</div>
+  <div class="sub"><b>Write numbers about you.</b></div>
+  <div class="note"><div class="big">On school nights, I sleep about ___ hours <b>because</b> ___.</div><div class="big">People my age need ___ to ___ hours, <b>so</b> I get / don’t get enough sleep.</div><div class="big"><b>One in</b> ___ of my friends ___.</div><div class="sub"><b>Example:</b> <i>I exercise about 20 minutes a day because I have a lot of homework. People my age need 60 minutes, so I don’t get enough exercise. One in four of my friends plays tennis.</i></div><div class="sub">⭐ On weekends, I sleep ___ to ___ hours.</div></div>
+  <div class="sub">🔧 <b>Now fix this</b> (2 mistakes): <i>My brother sleep about 5 hour a night, so he is always tired.</i> <details class="tuMo"><summary>👀 Open after you try</summary><div>✅ My brother <b>sleeps</b> about 5 <b>hours</b> a night, so he is always tired.</div></details></div>
+  <div class="sub">☐ a number in every sentence &nbsp;☐ <b>because</b> + a reason &nbsp;☐ <b>One in</b> … + verb + <b>s</b> (one friend play<b>s</b>) &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 <b>Look at paragraph 2:</b> how old are you? &nbsp;—&nbsp; bed at ten, up at six = 8 hours &nbsp;—&nbsp; <b>because:</b> I have a lot of homework · my school starts at seven &nbsp;—&nbsp; <b>one in …:</b> think of 3–6 friends, only one does it: takes a nap every day · gets up before six</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 2 · Write About Your Routine</span></div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · Vocabulary review</div>
   <h2>Complete the sentences</h2>
-  <div class="sub">Tap a word, then tap a gap. (accident · adults · average · dangerous · enough · fall asleep · while)</div>
+  <div class="sub">Choose a word in each gap. Use each word once.</div>
   <div>
     <span class="tuchip">while</span><span class="tuchip">enough</span><span class="tuchip">fall asleep</span><span class="tuchip">adults</span><span class="tuchip">average</span><span class="tuchip">accident</span><span class="tuchip">dangerous</span>
   </div>
   <div class="grid">
-    <div class="crow" data-qn="22"><span class="qno">17</span> Reggie is still hungry. He didn't eat <select class="blank" data-w="enough"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select>.</div>
-    <div class="crow" data-qn="23"><span class="qno">18</span> Focus on the road and the other drivers <select class="blank" data-w="while"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select> you are driving.</div>
-    <div class="crow" data-qn="24"><span class="qno">19</span> In the past, many people died on long boat trips. The trips were <select class="blank" data-w="dangerous"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select>.</div>
-    <div class="crow" data-qn="25"><span class="qno">20</span> Many people were hurt in the <select class="blank" data-w="accident"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select>.</div>
-    <div class="crow" data-qn="26"><span class="qno">21</span> Children need more sleep than <select class="blank" data-w="adults"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select>.</div>
-    <div class="crow" data-qn="27"><span class="qno">22</span> Train trips are so boring. I <select class="blank" data-w="fall asleep"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select> on trains sometimes.</div>
-    <div class="crow" data-qn="28"><span class="qno">23</span> The <select class="blank" data-w="average"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select> adult needs less sleep than a child or a teenager.</div>
+    <div class="crow" data-qn="22"><span class="qno">13</span> Reggie is still hungry. He didn't eat <select class="blank" data-w="enough"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select>.</div>
+    <div class="crow" data-qn="23"><span class="qno">14</span> Focus on the road and the other drivers <select class="blank" data-w="while"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select> you are driving.</div>
+    <div class="crow" data-qn="24"><span class="qno">15</span> In the past, many people died on long boat trips. The trips were <select class="blank" data-w="dangerous"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select>.</div>
+    <div class="crow" data-qn="25"><span class="qno">16</span> Many people were hurt in the <select class="blank" data-w="accident"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select>.</div>
+    <div class="crow" data-qn="26"><span class="qno">17</span> Children need more sleep than <select class="blank" data-w="adults"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select>.</div>
+    <div class="crow" data-qn="27"><span class="qno">18</span> Train trips are so boring. I <select class="blank" data-w="fall asleep"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select> on trains sometimes.</div>
+    <div class="crow" data-qn="28"><span class="qno">19</span> The <select class="blank" data-w="average"><option value="">— chọn —</option><option>while</option><option>enough</option><option>fall asleep</option><option>adults</option><option>average</option><option>accident</option><option>dangerous</option></select> adult needs less sleep than a child or a teenager.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -438,7 +381,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC7L1', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"tf45": {"buoc": ["Thiếu niên cần 8 tới 10 giờ, trẻ 6–12 tuổi cần 9 tới 12 giờ, nên thiếu niên cần ít hơn."], "vi_sao_sai": "Theo bài, lớn hơn thì cần ngủ ít hơn, không phải nhiều hơn."}, "tf46": {"buoc": ["Bài viết người từ 65 tuổi <b>need a little less</b>, tức là cần ngủ ít hơn một chút."], "vi_sao_sai": "<b>but</b> báo điểm khác: người từ 65 tuổi không cần ngủ nhiều bằng người trẻ hơn."}, "tf47": {"buoc": ["6.8 giờ chưa tới 7 giờ, nên <b>more than 7 hours</b> là sai."], "vi_sao_sai": "7 tới 9 giờ là số giờ người lớn nên ngủ (<b>should get</b>), không phải số giờ họ ngủ thật."}, "tf48": {"buoc": ["Bài giải thích <b>sleep-deprived</b> là không ngủ đủ, và ở Mỹ cứ ba người lớn thì có một người như vậy."], "vi_sao_sai": "<b>sleep-deprived</b> là từ lạ, nhưng em không phải đoán vì bài giải thích ngay trong ngoặc."}, "tf49": {"buoc": ["Bài viết <b>more than 70,000</b> (hơn), còn câu hỏi nói <b>fewer than</b> (ít hơn)."], "vi_sao_sai": "Con số và năm đều giống nhau, nên em phải đọc cả chữ đứng ngay trước con số."}, "mi63": {"buoc": ["Bài nói mỗi tuổi cần ngủ bao nhiêu, nhiều người ngủ thiếu, rồi câu cuối khuyên hãy ngủ đủ."], "vi_sao_sai": "Tai nạn vì buồn ngủ chỉ là một điều được kể ở đoạn 3."}, "nb60": {"buoc": ["<b>One in four</b> là cứ bốn học sinh thì có một, nên lấy 400 chia 4 được 100."], "vi_sao_sai": "Số 4 chỉ cho biết cứ mấy bạn thì có một bạn đi bộ, không phải số bạn đi bộ của cả trường."}, "nb61": {"buoc": ["<b>20 to 30 minutes</b> nghĩa là từ 20 tới 30 phút, đúng với <b>between 20 and 30 minutes</b>."], "vi_sao_sai": "Em đừng cộng hai số lại, vì <b>to</b> ở đây nghĩa là «tới»."}, "#9.3": {"buoc": ["Bài viết <b>It’s part of our daily routine</b>, mà <b>It</b> là việc ngủ; <b>routine</b> nghĩa là nếp sinh hoạt."], "vi_sao_sai": "Trong bài từ này không có <b>-s</b>, em chép đúng dạng <b>routine</b>."}, "#9.4": {"buoc": ["Con số đứng ngay trước <b>percent</b> (phần trăm) là 40."], "vi_sao_sai": "10 và 14 đi với <b>hours</b> (số giờ), không phải phần trăm."}, "#10.8": {"buoc": ["<b>while</b> là trong khi, và ngay sau nó trong bài là <b>driving</b> (lái xe)."], "vi_sao_sai": "Trước chỗ trống có <b>are</b>, nên cần dạng có <b>-ing</b>: <b>driving</b>."}, "#10.9": {"buoc": ["Câu hỏi và bài cùng có <b>difficult to learn and</b>, và từ đứng ngay sau là <b>remember</b> (nhớ)."], "vi_sao_sai": "<b>learn</b> đã có sẵn trong câu hỏi, đứng trước <b>and</b>."}, "#17.13": {"buoc": ["Reggie vẫn còn đói, tức là bạn ấy ăn chưa <b>enough</b> (đủ)."], "vi_sao_sai": "<b>average</b> là trung bình, không nói ăn no hay chưa."}, "#17.14": {"buoc": ["<b>while you are driving</b> nghĩa là trong khi đang lái xe."], "vi_sao_sai": "<b>enough</b> là đủ, không nối được hai phần của câu này."}, "#17.15": {"buoc": ["Nhiều người chết trên đường đi, vậy những chuyến đi ấy <b>dangerous</b> (nguy hiểm)."], "vi_sao_sai": "<b>accident</b> là danh từ (tai nạn), còn sau <b>were</b> ở đây cần từ tả chuyến đi."}, "#17.16": {"buoc": ["Nhiều người bị thương (<b>hurt</b>) trong một vụ <b>accident</b> (tai nạn)."], "vi_sao_sai": "Sau <b>the</b> cần một danh từ, còn <b>dangerous</b> là tính từ."}, "#17.17": {"buoc": ["Câu này so trẻ em với <b>adults</b> (người lớn): trẻ em cần ngủ nhiều hơn."], "vi_sao_sai": "Sau <b>than</b> là nhóm người thứ hai để so, và trong khung chỉ có <b>adults</b> là người."}, "#17.18": {"buoc": ["Đi tàu chán quá nên người này đôi khi <b>fall asleep</b> (ngủ thiếp đi)."], "vi_sao_sai": "Sau <b>I</b> cần một động từ, và trong khung chỉ có <b>fall asleep</b> là động từ."}, "#17.19": {"buoc": ["<b>the average adult</b> là một người lớn bình thường, giống phần lớn người khác."], "vi_sao_sai": "<b>dangerous</b> là nguy hiểm, còn câu này chỉ nói người lớn cần ngủ bao nhiêu."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -591,9 +534,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -602,6 +545,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -624,17 +568,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

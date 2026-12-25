@@ -15,7 +15,7 @@ h1{font-size:26px;line-height:1.15;margin-bottom:8px}h1 span{color:#f4c04f}
 .sub{color:#c9b6d8;font-size:14.5px;line-height:1.6;margin-bottom:20px}
 .card{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 17px;margin-bottom:14px}
 label{display:block;font-size:14px;color:#c9b6d8;margin-bottom:6px}
-textarea{width:100%;min-height:96px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.22);border-radius:14px;color:#f7f2ea;padding:12px 14px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5;resize:vertical}
+textarea{width:100%;min-height:96px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.22);border-radius:14px;color:#f7f2ea;padding:12px 14px;font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5;resize:vertical}
 .btn{border:2px solid rgba(255,255,255,.25);background:transparent;color:#f7f2ea;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
 .btn.gold{background:#f4c04f;border-color:#f4c04f;color:#3b2a05}
 .btn.teal{background:#22c1b6;border-color:#22c1b6;color:#08312e}
@@ -185,7 +185,7 @@ function show(d, line){
     : '💪 Chưa cao, nhưng em NỘP là đội đã có điểm tham gia rồi. Luyện thêm rồi nộp lại nhé!';
   try{localStorage.setItem('hs-ten',d.name);}catch(_){}
   if(ENDPOINT) sendToSheet(d, line); else {
-    $('sent').innerHTML='✅ Đã chấm xong! Em <b>chụp màn hình này gửi vào nhóm Zalo</b> để thầy cộng điểm cho đội nhé.';
+    $('sent').innerHTML='✅ Đã chấm xong! Em chụp màn hình này để giữ lại nhé.';
     $('sent').style.display='block';
   }
 }
@@ -226,9 +226,9 @@ function sendToSheet(d, line){
    .then(function(r){return r.json();})
    .then(function(j){
       if(j&&j.ok){$('sent').innerHTML='✅ Đã nộp cho thầy! Điểm của em đã cộng cho đội.';loadBoard(d.name);}
-      else{$('sent').innerHTML='⚠ Chưa gửi được — em chụp màn hình gửi nhóm Zalo giúp thầy nhé.';}
+      else{$('sent').innerHTML='⚠ Chưa gửi được. Em bấm Nộp lại sau ít phút nhé.';}
    })
-   .catch(function(){$('sent').innerHTML='⚠ Mạng yếu nên chưa gửi được — em chụp màn hình gửi nhóm Zalo nhé.';});
+   .catch(function(){$('sent').innerHTML='⚠ Mạng yếu nên chưa gửi được. Em bấm Nộp lại sau ít phút nhé.';});
 }
 function loadBoard(me){
   fetch(ENDPOINT).then(function(r){return r.json();}).then(function(j){

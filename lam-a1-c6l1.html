@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-C6L1 · Changing with the Times · làm bài</title>
+<title>A1 LS Ch6 L1 · Changing with the Times · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,60 +217,44 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1LSC6L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-C6L1 · Changing with the Times</h1>
+<h1>A1 LS Ch6 L1 · Changing with the Times</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="9" data-p="1">
-<div class="phead"><span class="pso">Phần 1/6</span> · Practice A · headphones · Q1–2 · câu 1–2</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Big questions</summary><div class="kick"><span class="dot"></span>This chapter</div>
-  <h2>Three big questions</h2>
-  <div class="grid">
-    <div class="bigq">🖨 How is <b>technology changing</b> the way we make things?</div>
-    <div class="bigq">🗣 How do you <b>give clear instructions</b> for a process?</div>
-    <div class="bigq">💼 What <b>skills</b> do you need to get a good job?</div>
-  </div>
-  <div class="sub">This chapter: <b>changing with the times</b> — new machines, new skills. <span class="vi">(thay đổi theo thời đại)</span></div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Listening for steps</summary><div class="kick"><span class="dot"></span>Listening skill</div>
-  <h2>Listen for <span class="glow">instructions &amp; steps</span> 🔢</h2>
-  <div class="sub">Instructions are a list of <b>steps</b> — and the steps come in <b>order</b>.</div>
-  <div class="vi">Người nói dùng "từ tín hiệu" để báo một bước mới. Nghe những từ này để theo đúng thứ tự.</div>
-  <div class="grid">
-    <div class="card"><div class="big">Beginning</div><div class="sub">to begin · first</div></div>
-    <div class="card"><div class="big">Middle</div><div class="sub">second · third · next · then · after · later</div></div>
-    <div class="card"><div class="big">End</div><div class="sub">last · finally</div></div>
-  </div>
-  <div class="sub"><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_01.mp3"></audio> 🔊 Listen: we stress the signal word and pause after it — "<b>FIRST</b>, | press the power button."</div></details>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/8</span> · ✍ Skill check · headphones · câu 1</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Listening for steps</summary><div class="kick"><span class="dot"></span>Listening skill</div>
+  <h2>Listen for <span class="glow">steps</span> 🔢</h2>
+  <div class="vi">Từ tín hiệu báo một BƯỚC MỚI. Nghe được nó là theo đúng thứ tự. Người nói nhấn từ ấy rồi ngắt một chút.</div>
+  <div class="grid"><div class="card"><div class="big"><b>First,</b> press the power button.</div></div><div class="card"><div class="big"><b>Next,</b> enter the information on the computer.</div></div><div class="card"><div class="big"><b>Then,</b> wait until the green light turns on.</div></div><div class="card"><div class="big"><b>Last,</b> click “start.”</div></div></div>
+  <div class="sub"><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_01.mp3"></audio> &nbsp; also: <b>second</b> · <b>after that</b> · <b>finally</b></div>
+  <div class="note"><div class="big">❓ What is step 2? &nbsp;👂 <b>Next,</b> … &nbsp;✅ enter the information</div></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 1–2</div>
+      <div class="rhead">Audio · Question 1</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_02.mp3"></audio>
-        <div><div>▶ Play the instructions · 0:38</div>
-             <div class="lbl">instructions for headphones 🎧</div></div>
+        <div><div>▶ Headphones · 0:38</div><div class="lbl">how to use them</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to the instructions for headphones.</span> <span class="rs">Then choose A, B or C.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">📋</span><span><span class="rs">a · Click the "play" button on the computer.</span><br><span class="rs">b · Wait for the blue light to come on.</span><br><span class="rs">c · Find the on / off button.</span><br><span class="rs">d · Push the button for five seconds.</span><br><span class="rs">e · Raise your hand if you need help.</span><br><span class="rs">f · Connect them to the computer.</span></span></p>
-      </div>
-      <div>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A teacher gives instructions. Listen for the words that start a new step.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 1–2</div>
+      <div class="rhead">Question 1</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 1–2 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe rồi chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="36" data-loi="5" id="q36"><div class="qt"><span class="qno">1</span>When do you connect the headphones to the computer?</div>
+          <div class="qhead">Question 1 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="36" data-loi="4,5" id="q36" data-cum="4:the blue light|5:comes on" data-cum-t="13.12-26.77"><div class="qt"><span class="qno">1</span>When do you connect the headphones to the computer?</div>
             <div class="qopt" data-q="Q36" data-ok="">A · after the blue light comes on</div><div class="qopt" data-q="Q36">B · first, before you turn them on</div><div class="qopt" data-q="Q36">C · after you click "play"</div></div>
-          <div class="qitem" data-qn="37" data-loi="3" id="q37"><div class="qt"><span class="qno">2</span>Where is the on / off button?</div>
-            <div class="qopt" data-q="Q37">A · on the top</div><div class="qopt" data-q="Q37">B · on the back</div><div class="qopt" data-q="Q37" data-ok="">C · on the side</div></div>
         </div>
       </div>
     </div>
@@ -277,36 +262,30 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="10" data-p="2">
-<div class="phead"><span class="pso">Phần 2/6</span> · Practice B · copy machine · Q3–4 · câu 3–4</div>
+<section class="phan" data-si="8" data-p="2">
+<div class="phead"><span class="pso">Phần 2/8</span> · ✍ Skill check · copy machine · câu 2</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 3–4</div>
+      <div class="rhead">Audio · Question 2</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_03.mp3"></audio>
-        <div><div>▶ Play the instructions · 0:47</div>
-             <div class="lbl">instructions for a copy machine 🖨</div></div>
+        <div><div>▶ Copy machine · 0:47</div><div class="lbl">how to use it</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen to the instructions for a copy machine.</span> <span class="rs">Then choose A, B or C.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">📋</span><span><span class="rs">a · Type the number of copies you want to make.</span><br><span class="rs">b · Put your original document in the top tray.</span><br><span class="rs">c · Take your document off the top tray.</span><br><span class="rs">d · Wait for the green light.</span><br><span class="rs">e · Pick up your copies on the side.</span><br><span class="rs">f · Turn the machine on.</span><br><span class="rs">g · Be sure there is paper in the paper drawer.</span><br><span class="rs">h · Press the "start" button.</span></span></p>
-      </div>
-      <div>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Someone shows a new copy machine. Listen for the word that starts the LAST step.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 3–4</div>
+      <div class="rhead">Question 2</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 3–4 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe rồi chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="38" data-loi="11" id="q38"><div class="qt"><span class="qno">3</span>What do you do right after you turn the machine on?</div>
-            <div class="qopt" data-q="Q38">A · Be sure there is paper in the paper drawer.</div><div class="qopt" data-q="Q38">B · Put your original document in the top tray.</div><div class="qopt" data-q="Q38" data-ok="">C · Wait for the green light.</div></div>
-          <div class="qitem" data-qn="39" data-loi="17" id="q39"><div class="qt"><span class="qno">4</span>What is the LAST step?</div>
+          <div class="qhead">Question 2 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (copies = bản sao · document = tờ gốc · tray = khay)</div>
+          <div class="qitem" data-qn="39" data-loi="17" id="q39" data-cum="17:take your document off the top tray" data-cum-t="39.78-45.04"><div class="qt"><span class="qno">2</span>What is the LAST step?</div>
             <div class="qopt" data-q="Q39">A · Press the "start" button.</div><div class="qopt" data-q="Q39">B · Pick up your copies on the side.</div><div class="qopt" data-q="Q39" data-ok="">C · Take your document off the top tray.</div></div>
         </div>
       </div>
@@ -315,8 +294,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="3">
-<div class="phead"><span class="pso">Phần 3/6</span> · 🎧 Listen · Part 1 · Q5–7 · câu 5–7</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/8</span> · 🎧 Listen 1 · Section 1 · câu 3–5</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the sales talk</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think for 30 seconds</div>
   <h2>What will you hear? 🖨</h2>
   <div class="vi">Em tự nghĩ 30 giây — thầy gọi 2–3 em rồi gõ ý vào các ô.</div>
@@ -329,76 +308,37 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div><details><summary>💡 Show ideas</summary><div>Possible ideas: two people at work · a meeting about a new machine · 3-D printers · <i>print, material, machine…</i></div></details></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Questions 5–7</div>
-      <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04a.mp3"></audio>
-        <div><div>Play the whole talk · 3:53</div>
-             <div class="lbl">one continuous play</div></div>
-      </div>
-      <div class="lws-player">
-      </div>
-      <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">First: were your predictions correct? 👍</span> <span class="rs">Listen to the whole conversation once, then complete the notes.</span></span></p>
-      </div>
-      <div>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 5–7</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Question 5 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe cả bài một lượt rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="40" data-loi="32,40" id="q40"><div class="qt"><span class="qno">5</span>Which topic do the speakers NOT talk about?</div>
-            <div class="qopt" data-q="Q40">A · the steps to use a 3-D printer</div><div class="qopt" data-q="Q40" data-ok="">B · different types of 3-D printers</div><div class="qopt" data-q="Q40">C · materials for 3-D printing</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Questions 6–7 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD OR A NUMBER</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền từ còn thiếu. Mỗi ô chỉ MỘT từ hoặc một số.</div>
-          <div class="qitem" data-qn="3" data-loi="29" id="q3"><div class="qline"><span class="qno">6</span>It prints <input class="gap" data-a="layers|layer" placeholder="ONE WORD"> of material on top of each other.</div></div>
-          <div class="qitem" data-qn="41" data-loi="37" id="q41"><div class="qline"><span class="qno">7</span>The object is about <input class="gap" data-a="4|four" placeholder="A NUMBER"> centimeters high.</div></div>
-        </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="13" data-p="4">
-<div class="phead"><span class="pso">Phần 4/6</span> · 🎧 Listen · Section 1 · Q8–10 · câu 8–10</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Audio · Section 1</div>
+      <div class="rhead">Audio · Questions 3–5</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04b.mp3"></audio>
-        <div><div>▶ Section 1 · 1:10</div></div>
+        <div><div>▶ Section 1 · 1:10</div><div class="lbl">Luis &amp; Helga</div></div>
       </div>
       <div class="lws-player">
       </div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Listen for <b>who</b> each person is.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Luis visits Helga at her office. Play Section 1 twice.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 8–10</div>
+      <div class="rhead">Questions 3–5</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 8–9 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Nghe Section 1 rồi chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="42" data-loi="56,57" id="q42"><div class="qt"><span class="qno">8</span>Who are the two speakers?</div>
-            <div class="qopt" data-q="Q42">A · Luis works at ABC Toys; Helga works at 3-D Plus Printers.</div><div class="qopt" data-q="Q42" data-ok="">B · Luis works at 3-D Plus Printers; Helga is the owner of ABC Toys.</div><div class="qopt" data-q="Q42">C · Luis and Helga both work at 3-D Plus Printers.</div></div>
-          <div class="qitem" data-qn="43" data-loi="60,61" id="q43"><div class="qt"><span class="qno">9</span>How much does Helga know about 3-D printers?</div>
-            <div class="qopt" data-q="Q43">A · a lot</div><div class="qopt" data-q="Q43" data-ok="">B · not very much</div><div class="qopt" data-q="Q43">C · nothing at all</div></div>
+          <div class="qhead">Question 3 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (own = làm chủ)</div>
+          <div class="qitem" data-loi="24" data-qn="60"><div class="qt"><span class="qno">3</span>What is Helga’s job?</div><div class="qopt" data-q="PR60">A · She sells 3-D printers.</div><div class="qopt" data-q="PR60" data-ok="">B · She owns a toy company.</div><div class="qopt" data-q="PR60">C · She designs new toys.</div></div>
         </div>
         <div class="qgroup">
-          <div class="qhead">Question 10 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe rồi điền MỘT từ.</div>
-          <div class="qitem" data-qn="44" data-loi="61,63" id="q44"><div class="qline"><span class="qno">10</span>Helga asks: "Are they like <input class="gap" data-a="regular" placeholder="ONE WORD"> printers?"</div></div>
+          <div class="qhead">Question 4 · Write the word</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-loi="34" data-qn="61" id="q61" data-cum="34:a regular printer prints words or pictures on paper" data-cum-t="39.08-43.26"><div class="qline"><span class="qno">4</span>A regular printer prints words or <input class="gap" data-a="pictures" placeholder="ONE WORD"> on paper.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 5 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (layer = lớp · material = vật liệu)</div>
+          <div class="qitem" data-loi="39" data-qn="62" data-cum="39:layer after" data-cum-t="63.78-68.69"><div class="qt"><span class="qno">5</span>How does a 3-D printer make an object?</div><div class="qopt" data-q="PR62">A · It cuts a big piece of material.</div><div class="qopt" data-q="PR62" data-ok="">B · It adds one layer after another.</div><div class="qopt" data-q="PR62">C · It prints the object on paper.</div></div>
         </div>
       </div>
     </div>
@@ -406,64 +346,43 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="14" data-p="5">
-<div class="phead"><span class="pso">Phần 5/6</span> · 🎧 Listen · Sections 2–3 · Q11–15 · câu 11–15</div>
+<section class="phan" data-si="11" data-p="4">
+<div class="phead"><span class="pso">Phần 4/8</span> · 🎧 Listen 2 · Section 2 · câu 6–8</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">Audio · Sections 2 &amp; 3</div>
+      <div class="rhead">Audio · Questions 6–8</div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04c.mp3"></audio>
-        <div><div>▶ Section 2 · 1:26</div></div>
+        <div><div>▶ Section 2 · 1:26</div><div class="lbl">how to use the printer</div></div>
       </div>
       <div class="lws-player">
-        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04d.mp3"></audio>
-        <div><div>▶ Section 3 · 1:27</div></div>
       </div>
-      <div class="lws-player">
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Luis shows Helga how to use the machine. Play Section 2 twice. Listen for <b>first · second · third · next · last</b>.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 11–15</div>
+      <div class="rhead">Questions 6–8</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 11 · Multiple choice · Section 2</div>
-          <span class="qrule">Choose the correct letter(s), <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Section 2 · chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="45" data-loi="73" id="q45"><div class="qt"><span class="qno">11</span>What is the SECOND step?</div>
-            <div class="qopt" data-q="Q45">A · Choose the object you want to make.</div><div class="qopt" data-q="Q45" data-ok="">B · Enter the design code on the computer.</div><div class="qopt" data-q="Q45">C · Put the printing material into the printer.</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 12 · Choose FOUR answers</div>
-          <span class="qrule">Which <b>FOUR</b> materials does Luis talk about?</span>
-          <div class="qvi-vi">👉 Chọn BỐN vật liệu Luis nhắc đến.</div>
-          <div class="qitem" data-qn="14" data-loi="78" id="q14"><span class="qno">12</span>
-            <div class="qopt" data-q="Q14m" data-ok="" data-multi="">A · plastic</div>
-            <div class="qopt" data-q="Q14m" data-multi="">B · paper</div>
-            <div class="qopt" data-q="Q14m" data-ok="" data-multi="">C · metal</div>
-            <div class="qopt" data-q="Q14m" data-ok="" data-multi="">D · concrete</div>
-            <div class="qopt" data-q="Q14m" data-multi="">E · wood</div>
-            <div class="qopt" data-q="Q14m" data-ok="" data-multi="">F · ceramic</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 13 · Multiple choice · Section 3</div>
-          <span class="qrule">Choose the correct letter(s), <b>A</b>, <b>B</b> or <b>C</b></span>
-          <div class="qvi-vi">👉 Section 3 · chọn MỘT đáp án.</div>
-          <div class="qitem" data-qn="46" data-loi="85" id="q46"><div class="qt"><span class="qno">13</span>3-D printers are good for …</div>
-            <div class="qopt" data-q="Q46" data-ok="">A · companies, customers, and the environment</div><div class="qopt" data-q="Q46">B · companies, customers, and workers</div><div class="qopt" data-q="Q46">C · customers, workers, and the environment</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 14 · Complete the notes</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Điền MỘT từ.</div>
-          <div class="qitem" data-qn="15" data-loi="87" id="q15"><div class="qline"><span class="qno">14</span>With 3-D printing, the company only makes the number of products the customer <input class="gap" data-a="orders|order" placeholder="ONE WORD"> .</div></div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">Question 15 · Multiple choice</div>
-          <span class="qrule">Choose the correct letter(s), <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qhead">Question 6 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
-          <div class="qitem" data-qn="47" data-loi="91" id="q47"><div class="qt"><span class="qno">15</span>With 3-D printers, a customer …</div>
-            <div class="qopt" data-q="Q47" data-ok="">A · can get what he or she wants</div><div class="qopt" data-q="Q47">B · is always correct</div><div class="qopt" data-q="Q47">C · pays less money</div></div>
+          <div class="qitem" data-qn="45" data-loi="51" id="q45" data-cum="51:enter the design code on the computer" data-cum-t="30.78-35.11"><div class="qt"><span class="qno">6</span>What is the SECOND step?</div>
+            <div class="qopt" data-q="Q45">A · Choose the object you want to make.</div><div class="qopt" data-q="Q45" data-ok="">B · Enter the design code on the computer.</div><div class="qopt" data-q="Q45">C · Turn the printer on.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 7 · Write the word</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-loi="52" data-qn="68" id="q68" data-cum="52:third get the printer ready for the object size" data-cum-t="37.73-42.28"><div class="qline"><span class="qno">7</span>Third, get the printer ready for the object <input class="gap" data-a="size" placeholder="ONE WORD">.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 8 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (right before = ngay trước khi)</div>
+          <div class="qitem" data-loi="56" data-qn="64" data-cum="56:put the printing material into the printer" data-cum-t="48.51-52.51"><div class="qt"><span class="qno">8</span>What do you do right before you turn the printer on?</div><div class="qopt" data-q="PR64">A · Choose the object you want to make.</div><div class="qopt" data-q="PR64" data-ok="">B · Put the printing material into the printer.</div><div class="qopt" data-q="PR64">C · Take the object off the printer.</div></div>
         </div>
       </div>
     </div>
@@ -471,36 +390,128 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="20" data-p="6" id="extra">
-<div class="phead"><span class="pso">Phần 6/6 · EXTRA</span> · ✍ Vocabulary review · câu 16–25</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 💬 Your opinion</summary><div class="kick k-coral"><span class="dot"></span>💬 Your opinion · think for 30 seconds</div>
-  <h1>Would you buy a 3-D printer? 🖨</h1>
-  <div class="grid">
-    <div class="bigq">A: Would you buy a 3-D printer for your company?<br>B: Yes, I would / No, I wouldn't.<br>A: Why?</div>
-    <div class="bigq">👍 it saves money · it saves time · no waste · customers get what they want<br>👎 it costs a lot to buy · we don't need it · workers may lose jobs</div>
+<section class="phan" data-si="12" data-p="5">
+<div class="phead"><span class="pso">Phần 5/8</span> · 🎧 Listen 3 · Section 3 + the main idea · câu 9–12</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">Audio · Questions 9–12</div>
+      <div class="lws-player">
+        <audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04d.mp3"></audio>
+        <div><div>▶ Section 3 · 1:27</div><div class="lbl">why companies use it</div></div>
+      </div>
+      <div class="lws-player">
+      </div>
+      <div class="rtext">
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Play Section 3 twice. Then think about the whole talk.</span></span></p>
+      </div>
+    </div>
+    <div class="rws-right">
+      <div class="rhead">Questions 9–12</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 9 · Write the word</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b></span>
+          <div class="qvi-vi">👉 Điền đúng MỘT từ em nghe được.</div>
+          <div class="qitem" data-qn="15" data-loi="77" id="q15" data-cum="77:with 3d printing the company only makes the number of products the customer orders" data-cum-t="30.37-36.55"><div class="qline"><span class="qno">9</span>With 3-D printing, the company only makes the number of products the customer <input class="gap" data-a="orders" placeholder="ONE WORD"> .</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 10–11 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C. (waste = đồ bỏ đi)</div>
+          <div class="qitem" data-loi="78,79" data-qn="65" data-cum="78:companies don't cut the materials" data-cum-t="36.8-40.17"><div class="qt"><span class="qno">10</span>Why is there no waste with a 3-D printer?</div><div class="qopt" data-q="PR65" data-ok="">A · Companies don’t cut the materials.</div><div class="qopt" data-q="PR65">B · The printer uses old materials.</div><div class="qopt" data-q="PR65">C · The designs are on the computer.</div></div>
+          <div class="qitem" data-loi="86,87" data-qn="66"><div class="qt"><span class="qno">11</span>A customer wants a toy in a different color. What does Luis say?</div><div class="qopt" data-q="PR66">A · The customer has to pay more.</div><div class="qopt" data-q="PR66">B · The customer has to wait a long time.</div><div class="qopt" data-q="PR66" data-ok="">C · The company can make it quickly.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Think about the whole talk</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài nghe rồi chọn ý chính.</div>
+          <div class="qitem" data-loi="70" data-qn="67"><div class="qt"><span class="qno">12</span>What is the main idea of the whole talk?</div><div class="qopt" data-q="PR67">A · A 3-D printer can print pencils, cups and shoes.</div><div class="qopt" data-q="PR67">B · A 3-D printer can use four different materials.</div><div class="qopt" data-q="PR67" data-ok="">C · A 3-D printer is easy to use and helps companies.</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="19" data-p="6">
+<div class="phead"><span class="pso">Phần 6/8</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🔢 Order the steps · listen again</summary><div class="kick k-amber"><span class="dot"></span>🔢 Order the steps · not graded</div>
+  <h2>Listen again. Number these six steps 1–6. ⏱ 3 min</h2>
+  <div class="vi">Nghe lại phần 2 một lượt, chưa mở Transcript. Chờ từ tín hiệu (first, second, next …) rồi mới ghi số. Xong mới mở đáp án.</div>
+  <div class="sub"><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04c.mp3"></audio> &nbsp;📜 Don’t open the transcript yet.</div>
+  <div class="grid twocol">
+  <div>
+    <div class="crow"><input class="win" placeholder="#"> Turn the printer on.</div>
+    <div class="crow"><input class="win" placeholder="#"> Enter the design code.</div>
+    <div class="crow"><input class="win" placeholder="#"> Take the object off the printer.</div>
+    <div class="crow"><input class="win" placeholder="#"> Choose an object.</div>
+    <div class="crow"><input class="win" placeholder="#"> Put in the printing material.</div>
+    <div class="crow"><input class="win" placeholder="#"> Get the printer ready for the object size.</div>
   </div>
-  <div class="vi">Em tự nghĩ 30 giây rồi nói 1–2 câu, có một lý do.</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div>1 · <b>First,</b> choose an object.<br>2 · <b>Second,</b> enter the design code.<br>3 · <b>Third,</b> get the printer ready for the object size.<br>4 · <b>Next,</b> put in the printing material.<br>5 · <b>Next,</b> turn the printer on and start printing. Now just wait.<br>6 · <b>Last,</b> take the object off the printer.</div></details></div>
+  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
+  <h2>How do you use it? 🔌</h2>
+  <div class="vi">Chọn một cái máy ở nhà em. Viết 3 bước dùng nó: sau First, · Next, · Last, là một động từ (press, add, choose), không cần chữ you. Rồi tự soát 3 ô.</div>
+  <div class="sub"><b>Use the signal words from today.</b></div>
+  <div class="note"><div class="big">How to use a ___:</div><div class="big">First, ___. Next, ___. Last, ___.</div><div class="sub"><b>Example:</b> <i>How to use a TV: First, press the red button. Next, choose a movie. Last, press play.</i></div><div class="sub">⭐ I use it every ___.</div></div>
+  <div class="sub">☐ three steps in order &nbsp;☐ a verb after <b>First, · Next, · Last,</b> &nbsp;☐ capital letter + full stop &nbsp;🔇 Then read them aloud, mic off.<br>✏️ <b>We check two examples. Then look at yours again and fix one thing.</b></div>
+  <div class="sub goiY">💡 rice cooker: wash the rice · add water · push the button — phone camera: open the camera · hold the phone · touch the button — washing machine: put the clothes in · add soap · push the button</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 2 · Give Instructions for a Process</span></div></details>
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>✍ Extra · vocabulary</div>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 1</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="120" data-dt-a="3.79" data-dt-b="7.35"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04d.mp3#t=3.79,7.35"></audio></span>Do many <input class="gap" data-a="companies" placeholder="1 word"> use 3-D printers now?</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="24.29" data-dt-b="27.82"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04d.mp3#t=24.29,27.82"></audio></span>But customers don’t <input class="gap" data-a="buy" placeholder="1 word"> all the products.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="55.48" data-dt-b="59.32"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04d.mp3#t=55.48,59.32"></audio></span>Is 3-D printing <input class="gap" data-a="better" placeholder="1 word"> for customers, too?</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="51.84" data-dt-b="55.05"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04d.mp3#t=51.84,55.05"></audio></span>Then they can start making the product <input class="gap" data-a="faster" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="81.93" data-dt-b="84.99"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04d.mp3#t=81.93,84.99"></audio></span>Please <input class="gap" data-a="call" placeholder="1 word"> me if you have any more questions.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="20" data-p="7" id="extra">
+<div class="phead"><span class="pso">Phần 7/8 · EXTRA</span> · ✍ Vocabulary review · câu 18–25</div>
+
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>✍ Extra · vocabulary · two words are extra</div>
   <h2>⭐ Extra · Complete the sentences </h2>
-  <div class="vi">Bấm chọn từ, rồi bấm vào chỗ trống. Đặt đủ các từ → 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ. Đặt đủ 8 chỗ trống (2 từ thừa) → bấm 📤 để nộp.</div>
   <div id="chips">
     <span class="tuchip">save time</span><span class="tuchip">save money</span><span class="tuchip">size</span><span class="tuchip">begin</span><span class="tuchip">works</span><span class="tuchip">steps</span><span class="tuchip">objects</span><span class="tuchip">like</span><span class="tuchip">correct</span><span class="tuchip">cut</span>
   </div>
   <div class="grid" id="mrows">
-    <div class="sub"><span class="qno">16</span>Make sure you put the paper in the <select class="blank" data-qn="26" data-w="correct"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> place.</div>
-    <div class="sub"><span class="qno">17</span>This computer is <select class="blank" data-qn="27" data-w="like"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> the computer at my house.</div>
-    <div class="sub"><span class="qno">18</span>3-D printers can make many kinds of <select class="blank" data-qn="28" data-w="objects"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> .</div>
-    <div class="sub"><span class="qno">19</span>I don't think this machine <select class="blank" data-qn="29" data-w="works"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> . I need to fix it.</div>
-    <div class="sub"><span class="qno">20</span>Martin knows how to use the machine. He can teach us the <select class="blank" data-qn="30" data-w="steps"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> .</div>
-    <div class="sub"><span class="qno">21</span>I didn't hear the first step. Can you <select class="blank" data-qn="31" data-w="begin"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> again, please?</div>
+    <div class="sub"><span class="qno">18</span>Make sure you put the paper in the <select class="blank" data-qn="26" data-w="correct"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> place.</div>
+    <div class="sub"><span class="qno">19</span>This computer is <select class="blank" data-qn="27" data-w="like"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> the computer at my house.</div>
+    <div class="sub"><span class="qno">20</span>I don't think this machine <select class="blank" data-qn="29" data-w="works"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> . I need to fix it.</div>
+    <div class="sub"><span class="qno">21</span>Martin knows how to use the machine. He can teach us the <select class="blank" data-qn="30" data-w="steps"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> .</div>
     <div class="sub"><span class="qno">22</span>What is the <select class="blank" data-qn="32" data-w="size"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> of the machine?</div>
     <div class="sub"><span class="qno">23</span>Companies <select class="blank" data-qn="48" data-w="save money"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> . They don't pay for things they don't need.</div>
     <div class="sub"><span class="qno">24</span>Please <select class="blank" data-qn="34" data-w="cut"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> the paper into two pieces.</div>
     <div class="sub"><span class="qno">25</span>I <select class="blank" data-qn="49" data-w="save time"><option value="">— chọn —</option><option>save time</option><option>save money</option><option>size</option><option>begin</option><option>works</option><option>steps</option><option>objects</option><option>like</option><option>correct</option><option>cut</option></select> . I finish my homework in 20 minutes, not one hour.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="21" data-p="8">
+<div class="phead"><span class="pso">Phần 8/8</span> · 🎧 Dictation · Round 2 · câu 26–30</div>
+
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Dictation · Round 2</div><div class="vgHang"></div>
+  <h2>Listen twice and fill the gap 🎧</h2>
+<div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
+  <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="grid">
+    <div class="crow dictRow" data-qn="125" data-dt-a="8.27" data-dt-b="10.54"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04b.mp3#t=8.27,10.54"></audio></span>Thank you for <input class="gap" data-a="coming" placeholder="1 word"> today.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="16.12" data-dt-b="17.73"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04b.mp3#t=16.12,17.73"></audio></span>Nice to <input class="gap" data-a="meet" placeholder="1 word"> you.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="28.02" data-dt-b="31.61"><span class="dictDau"><span class="qno">28</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04b.mp3#t=28.02,31.61"></audio></span>And how much do you <input class="gap" data-a="know" placeholder="1 word"> about 3-D printers?</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="43.52" data-dt-b="46.88"><span class="dictDau"><span class="qno">29</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04b.mp3#t=43.52,46.88"></audio></span>A 3-D printer can print <input class="gap" data-a="objects" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="56.95" data-dt-b="59.46"><span class="dictDau"><span class="qno">30</span><audio controls preload="none" src="audio/USA1_OC_SB_aud_BUS_Ch6_04b.mp3#t=56.95,59.46"></audio></span>How does the machine <input class="gap" data-a="work" placeholder="1 word">?</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -519,7 +530,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1LSC6L1', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"Q36": {"buoc": ["Bài nói <b>After it comes on</b>, và <b>it</b> là đèn xanh dương: đèn sáng lên rồi em mới nối tai nghe với máy tính."], "vi_sao_sai": "Bấm <b>play</b> là bước cuối cùng (<b>Last</b>), làm sau khi đã nối máy."}, "Q39": {"buoc": ["<b>Finally</b> (cuối cùng) báo bước cuối: lấy tờ giấy gốc ra khỏi khay phía trên."], "vi_sao_sai": "Lấy các bản sao ở bên cạnh là việc ngay trước đó, sau nó còn một bước nữa."}, "PR60": {"buoc": ["Helga nói mình là <b>the owner of ABC Toys</b>, tức là chủ một công ty đồ chơi."], "vi_sao_sai": "Người bán máy in 3-D là Luis, vì anh ấy tới từ công ty 3-D Plus Printers."}, "PR62": {"buoc": ["<b>layer after layer</b> nghĩa là hết lớp này tới lớp khác, đúng với <b>one layer after another</b>."], "vi_sao_sai": "In lên giấy là cách của máy in thường, còn máy 3-D xếp các lớp vật liệu chồng lên nhau."}, "Q45": {"buoc": ["Nghe từ <b>Second</b> (thứ hai): ngay sau đó là việc nhập mã thiết kế vào máy tính."], "vi_sao_sai": "Chọn đồ vật muốn làm là bước <b>First</b> (đầu tiên)."}, "PR64": {"buoc": ["Cho vật liệu in vào máy xong, tới câu <b>Next</b> kế tiếp Luis mới bật máy."], "vi_sao_sai": "Lấy đồ vật ra là bước <b>last</b>, làm sau khi máy đã in xong."}, "PR65": {"buoc": ["<b>So</b> (vì vậy) nối lý do với kết quả: không cắt vật liệu nên không có phần thừa bỏ đi."], "vi_sao_sai": "Bài nói thiết kế trên máy tính giúp làm hàng nhanh hơn, không phải lý do hết phần thừa."}, "PR66": {"buoc": ["<b>quickly</b> nghĩa là nhanh: khách muốn màu khác thì máy in 3-D vẫn làm nhanh được."], "vi_sao_sai": "Phải chờ lâu là trái với <b>quickly</b>, và Luis không nói như vậy."}, "PR67": {"buoc": ["Luis chỉ cách dùng máy qua từng bước rồi kể máy có ích cho công ty, nên câu C bao được cả bài."], "vi_sao_sai": "Các đồ vật máy in được chỉ là ví dụ ở phần đầu, không phải ý của cả bài."}, "#10.4": {"buoc": ["Máy in thường (<b>regular printer</b>) in chữ hoặc <b>pictures</b> (hình) lên giấy."], "vi_sao_sai": "<b>objects</b> (đồ vật) là thứ máy in 3-D in được, Luis nói ở câu tiếp theo."}, "#11.7": {"buoc": ["Bước ba là chỉnh máy cho hợp với <b>object size</b>, tức là kích cỡ của đồ vật."], "vi_sao_sai": "<b>design code</b> là thứ em nhập ở bước hai, không phải bước ba."}, "#12.9": {"buoc": ["Khách đặt bao nhiêu thì công ty làm bấy nhiêu, và <b>orders</b> nghĩa là đặt hàng."], "vi_sao_sai": "<b>the customer</b> là một người (số ít), nên động từ có <b>-s</b>: <b>orders</b>."}, "#20.18": {"buoc": ["Giấy phải nằm đúng chỗ, và <b>correct</b> nghĩa là đúng."], "vi_sao_sai": "<b>size</b> là kích cỡ, không ghép với <b>place</b> để nói chỗ đúng."}, "#20.19": {"buoc": ["Câu này so hai cái máy tính với nhau: <b>is like</b> nghĩa là giống như."], "vi_sao_sai": "<b>correct</b> là đúng, không dùng để nói hai thứ giống nhau."}, "#20.20": {"buoc": ["Câu sau nói cần sửa máy (<b>fix it</b>), tức là máy không hoạt động được, nên chọn <b>works</b>."], "vi_sao_sai": "<b>this machine</b> là số ít nên động từ cần <b>-s</b>, và <b>begin</b> chỉ có nghĩa là bắt đầu."}, "#20.21": {"buoc": ["Muốn dùng máy, em phải biết làm gì trước, làm gì sau, đó là <b>the steps</b> (các bước)."], "vi_sao_sai": "<b>objects</b> là đồ vật, không phải điều Martin dạy để dùng máy."}, "#20.22": {"buoc": ["<b>the size of the machine</b> là kích cỡ của cái máy: máy to hay nhỏ."], "vi_sao_sai": "<b>steps</b> là số nhiều, muốn hỏi thì phải dùng <b>What are the steps</b>."}, "#20.23": {"buoc": ["Câu sau nói công ty không trả tiền cho thứ không cần, tức là <b>save money</b> (tiết kiệm tiền)."], "vi_sao_sai": "<b>save time</b> là tiết kiệm thời gian, còn câu này nói tới việc trả tiền (<b>pay</b>)."}, "#20.24": {"buoc": ["<b>into two pieces</b> là thành hai mảnh, nên việc cần làm là <b>cut</b> (cắt) tờ giấy."], "vi_sao_sai": "<b>begin</b> là bắt đầu, không làm tờ giấy thành hai mảnh được."}, "#20.25": {"buoc": ["Làm bài trong 20 phút thay vì một giờ là <b>save time</b> (tiết kiệm thời gian)."], "vi_sao_sai": "<b>save money</b> là tiết kiệm tiền, còn câu này nói tới số phút."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -672,9 +683,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -683,6 +694,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -705,17 +717,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

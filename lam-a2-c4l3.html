@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2LSC4L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -238,22 +240,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   </div>
   <div class="sub vBuffer">⏳ Buffer: 3&nbsp;min</div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Main idea or detail</summary><div class="kick"><span class="dot"></span>Listening skill</div>
   <h2>Main idea or detail? 🎯</h2>
-  <div class="vi">Ý chính là ý lớn. Chi tiết là ví dụ, tên, con số. Người nói thường nói ý chính trước.</div>
+  <div class="vi">Ý chính là ý lớn, người nói thường nói trước. Chi tiết (ví dụ, tên, con số) giải thích cho ý lớn ấy.</div>
   <div class="grid twocol">
-    <div class="card"><div class="sub">The <b>main idea</b> is the big point.</div></div>
-    <div class="card"><div class="sub"><b>Details</b> are examples, names, and numbers.</div></div>
+    <div class="card"><div class="sub">The <b>main idea</b> is the big point. Speakers often say it first.</div></div>
+    <div class="card"><div class="sub"><b>Details</b> explain it: examples, names, numbers.</div></div>
   </div>
-  <div class="sub">Speakers often say the main idea first.</div>
+  <div class="card miVd"><div class="sub"><b>👂 One short talk. Which sentence is the main idea?</b> Type <b>1, 2 or 3</b>.</div><div class="sub miD"><span class="cheMo">main idea</span> <b>1 ·</b> “Many students read comics online.</div><div class="sub miD"><span class="cheMo">detail</span> <b>2 ·</b> My sister reads three every night.</div><div class="sub miD"><span class="cheMo">detail</span> <b>3 ·</b> Her favorite is about a blue cat.”</div></div>
   <div class="card"><div class="sub">🌏 An online “story” is a short slideshow of photos, videos, and text.</div></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>Skill check · 3 questions</div>
   <h2>Main idea or detail? ✍</h2>
-  <div class="vi">Đọc từng câu: câu nào là ý lớn, câu nào là ví dụ / tên / con số? Chọn rồi nộp. 🔑 chấm điểm.</div>
+  <div class="vi">Đọc từng câu: câu nào là ý lớn, câu nào là ví dụ / tên / con số? Chọn rồi nộp.</div>
   <div class="rqs">
         <div class="qgroup">
           <div class="qhead">Questions 1–3 · Multiple choice</div>
           <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qitem" data-qn="21" id="rq1"><div class="qt"><span class="qno">1</span>Which sentence is a <b>main idea</b>?</div>
-            <div class="qopt" data-q="y6">A · A boy posts three videos on Sunday.</div>
+            <div class="qopt" data-q="y6">A · A boy in my class posts three videos every Sunday.</div>
             <div class="qopt" data-q="y6" data-ok="">B · People use phones to share their daily lives.</div>
             <div class="qopt" data-q="y6">C · My cousin has 200 photos of her dog.</div></div>
           <div class="qitem" data-qn="24" id="rq2"><div class="qt"><span class="qno">2</span>Which sentence is a <b>main idea</b>?</div>
@@ -261,7 +263,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="y7">B · Mai shared five photos from her school trip.</div>
             <div class="qopt" data-q="y7" data-ok="">C · Online videos can teach us about other countries.</div></div>
           <div class="qitem" data-qn="162" id="rq3"><div class="qt"><span class="qno">3</span>Which sentence is a <b>detail</b>?</div>
-            <div class="qopt" data-q="y8">A · Stories help us understand people.</div>
+            <div class="qopt" data-q="y8">A · Stories help us understand people and places.</div>
             <div class="qopt" data-q="y8" data-ok="">B · A chef posted a photo of his noodle soup.</div>
             <div class="qopt" data-q="y8">C · Food shows a country’s culture.</div></div>
         </div>
@@ -297,17 +299,17 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           <span class="qrule">Listen. Choose the best answer.</span>
           <div class="qvi-vi">👉 Nghe liền mạch cả bài, nghe Ý CHÍNH. <span>Ở nhà: bấm ▶ nghe lại bao nhiêu lần cũng được.</span></div>
           <div class="qitem" data-qn="13" id="rq4" data-loi="4" data-cum="4:online stories are still stories, and they can teach us about people everywhere" data-cum-t="79.33-87.26"><div class="qt"><span class="qno">4</span>What is the talk <b>mainly</b> about?</div>
-            <div class="qopt" data-q="n1">A · how people told stories before the internet</div>
-            <div class="qopt" data-q="n1" data-ok="">B · how online stories have changed storytelling, and what researchers learn from them</div>
-            <div class="qopt" data-q="n1">C · how a small bakery in Da Lat became famous</div></div>
-          <div class="qitem" data-qn="17" id="rq5" data-loi="1" data-cum="1:the digital world has changed the way we tell stories" data-cum-t="0.0-22.78"><div class="qt"><span class="qno">5</span>What has <b>changed</b> the way we tell stories?</div>
-            <div class="qopt" data-q="n2">A · books and libraries</div>
-            <div class="qopt" data-q="n2" data-ok="">B · the digital world</div>
-            <div class="qopt" data-q="n2">C · schools and teachers</div></div>
-          <div class="qitem" data-qn="19" id="rq6" data-loi="3" data-cum="3:why do researchers care about these stories? Because they can learn about culture from them." data-cum-t="56.21-79.16"><div class="qt"><span class="qno">6</span>Who <b>studies</b> online stories to learn about culture?</div>
-            <div class="qopt" data-q="n3" data-ok="">A · researchers</div>
-            <div class="qopt" data-q="n3">B · bakery owners</div>
-            <div class="qopt" data-q="n3">C · fashion models</div></div>
+            <div class="qopt" data-q="n1">A · how people told stories to each other before the internet</div>
+            <div class="qopt" data-q="n1" data-ok="">B · what online stories are like, and what they can teach us</div>
+            <div class="qopt" data-q="n1">C · how a small bakery in Da Lat became famous with one story</div></div>
+          <div class="qitem" data-qn="17" id="rq5" data-loi="1" data-cum="1:the digital world has changed the way we tell stories" data-cum-t="0.0-22.78"><div class="qt"><span class="qno">5</span>What has <b>the digital world</b> changed?</div>
+            <div class="qopt" data-q="n2">A · the reasons we tell stories</div>
+            <div class="qopt" data-q="n2" data-ok="">B · the way we tell stories</div>
+            <div class="qopt" data-q="n2">C · the people we tell stories about</div></div>
+          <div class="qitem" data-qn="19" id="rq6" data-loi="3" data-cum="3:why do researchers care about these stories? Because they can learn about culture from them." data-cum-t="56.21-79.16"><div class="qt"><span class="qno">6</span><b>Why</b> do researchers study online stories?</div>
+            <div class="qopt" data-q="n3" data-ok="">A · to learn about culture</div>
+            <div class="qopt" data-q="n3">B · to learn which apps people like best</div>
+            <div class="qopt" data-q="n3">C · to learn how businesses sell more</div></div>
         </div>
       </div>
     </div>
@@ -327,11 +329,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=0,56.32"></audio>
-        <div><div>Part 1 · Questions 7–10 · the bakery</div><div class="lbl">0:00 – 0:56</div></div>
+        <div><div>Part 1 · Q7–10 · the bakery</div><div class="lbl">0:00 – 0:56</div></div>
       </div>
       <div class="lws-player">
         <audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=56.32,87.2"></audio>
-        <div><div>Part 2 · Questions 11–12 · researchers</div><div class="lbl">0:56 – 1:27</div></div>
+        <div><div>Part 2 · Q11–12 · researchers</div><div class="lbl">0:56 – 1:27</div></div>
       </div>
       <div class="lws-player">
       </div>
@@ -349,9 +351,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           <div class="qitem" data-qn="34" id="rq7" data-loi="1" data-cum="1:a whole month" data-cum-t="0.0-22.78"><div class="qline"><span class="qno">7</span>Your story can show one day, one week, or a whole <input class="gap" data-a="month" placeholder="word">.</div></div>
           <div class="qitem" data-qn="163" id="rq8" data-loi="2" data-cum="2:the owner&#x27;s grandmother" data-cum-t="22.93-56.04"><div class="qline"><span class="qno">8</span>The bakery’s story starts with the owner’s <input class="gap" data-a="grandmother" placeholder="word">.</div></div>
           <div class="qitem" data-qn="164" id="rq9" data-loi="2" data-cum="2:fifty years ago" data-cum-t="22.93-56.04"><div class="qline"><span class="qno">9</span>She opened the bakery <input class="gap" data-a="50|fifty" placeholder="number"> years ago.</div></div>
-          <div class="qitem" data-qn="165" id="rq10" data-loi="2" data-cum="2:the same bread" data-cum-t="22.93-56.04"><div class="qline"><span class="qno">10</span>Today her granddaughter bakes the same <input class="gap" data-a="bread" placeholder="word"> every morning.</div></div>
+          <div class="qitem" data-qn="165" id="rq10" data-loi="2" data-cum="2:the same bread" data-cum-t="22.93-56.04"><div class="qline"><span class="qno">10</span>Today the family still bakes the same <input class="gap" data-a="bread" placeholder="word"> every morning.</div></div>
           <div class="qitem" data-qn="166" id="rq11" data-loi="3" data-cum="3:forty-four cities" data-cum-t="56.21-79.16"><div class="qline"><span class="qno">11</span>Researchers studied photos from <input class="gap" data-a="44|forty-four" placeholder="number"> cities.</div></div>
-          <div class="qitem" data-qn="167" id="rq12" data-loi="3" data-cum="3:in many places" data-cum-t="56.21-79.16"><div class="qline"><span class="qno">12</span>They found the same fashion trends in many <input class="gap" data-a="places" placeholder="word">.</div></div>
+          <div class="qitem" data-qn="167" id="rq12" data-loi="3" data-cum="3:in many places" data-cum-t="56.21-79.16"><div class="qline"><span class="qno">12</span>They found the same fashion trends in many <input class="gap" data-a="places|cities" placeholder="word">.</div></div>
         </div>
       </div>
     </div>
@@ -362,27 +364,27 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="16" data-p="4" id="extra">
 <div class="phead"><span class="pso">Phần 4/6 · EXTRA</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ✍ Use what you heard</summary><div class="kick k-amber"><span class="dot"></span>✍ Use what you heard · not graded</div>
-  <div class="uwHang"><h2>Stories online 📱</h2><div class="uwBuoc"><span data-b="1"><b>①</b>Think</span><span data-b="2"><b>②</b>Write</span><span data-b="3"><b>③</b>Listen</span><span data-b="4"><b>④</b>Speak</span></div></div>
+  <div class="uwHang"><h2>Stories online 📱</h2><div class="uwBuoc"><span data-b="1"><b>①</b>Think</span> · <span data-b="2"><b>②</b>Write</span> · <span data-b="3"><b>③</b>Listen</span> · <span data-b="4"><b>④</b>Speak</span></div></div>
   <div class="uwThe">
     <div>
-      <div class="uwKhung l3Khung"><span class="uwNhan">Use your notes:</span><span class="l3Mau">Online stories are still stories <b>because</b> ___. <b>For example,</b> ___.</span></div>
+      <div class="uwKhung l3Khung"><span class="uwNhan">Use your notes:</span> <span class="l3Mau">Online stories are still stories <b>because</b> ___. <b>For example,</b> ___.</span></div><div class="uwVd"><b>Example, comics:</b> <i>Comics are good for English because they have short sentences. For example, my sister learned “brave” last week.</i></div>
     </div>
     <div class="uwPhai">
       <div class="note uwMeo">Need ideas?</div>
-      <div class="goiY"><span class="uwY">💡 they have characters and events</span><span class="uwY">💡 they have a happy ending</span><span class="uwY">📌 the bakery’s story</span><span class="uwY">📌 researchers learn about cultures</span><span class="uwRieng">You can use your own ideas, too.</span></div>
+      <div class="goiY"><span class="uwY">💡 they have characters and events</span><br><span class="uwY">💡 they can teach us about people</span><br><span class="uwY">📌 the bakery’s story: a happy ending</span><br><span class="uwY">📌 researchers learn about cultures</span> <span class="uwRieng">You can use your own ideas, too.</span></div>
     </div>
   </div>
-  <div class="uwDuoi l3Duoi"><div class="uwNoiDong">🎤 <b>Try to say it in your own words!</b> One main idea + one example.</div></div></details>
+  <div class="uwDuoi l3Duoi"><div class="uwNoiDong">🎤 <b>Say it in your own words.</b> One main idea + one example.</div><div class="uwNoiDong chuoiHoi">💬 Then ask: <b>“What do you think, ___?”</b> <span class="chDap">→ “That’s a good point.” + your idea</span></div></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 End-of-lesson game · Dictation</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
     <div class="crow dictRow" data-qn="120" data-dt-a="0.00" data-dt-b="1.31"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=0.00,1.31"></audio></span>Good morning, <input class="gap" data-a="class" placeholder="1 word">.</div>
     <div class="crow dictRow" data-qn="121" data-dt-a="26.47" data-dt-b="27.71"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=26.47,27.71"></audio></span>Here's an <input class="gap" data-a="example" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="122" data-dt-a="42.39" data-dt-b="46.48"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=42.39,46.48"></audio></span>Now her <input class="gap" data-a="granddaughter" placeholder="1 word"> bakes the same bread every morning.</div>
-    <div class="crow dictRow" data-qn="123" data-dt-a="46.57" data-dt-b="50.17"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=46.57,50.17"></audio></span>The story has characters, events, and a happy <input class="gap" data-a="ending" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="15.45" data-dt-b="18.48" data-tu="15.60:15.70,15.76:16.00,16.10:16.34,16.56:16.70,16.78:17.10,17.16:17.26,17.28:17.40,17.46:17.50,17.56:18.18"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=15.45,18.48"></audio></span>On many <input class="gap" data-a="apps" placeholder="1 word">, your story is like a slideshow.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="46.57" data-dt-b="50.17"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=46.57,50.17"></audio></span>The story has <input class="gap" data-a="characters" placeholder="1 word">, events, and a happy ending.</div>
     <div class="crow dictRow" data-qn="124" data-dt-a="75.87" data-dt-b="79.11"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=75.87,79.11"></audio></span>In other words, the world is getting <input class="gap" data-a="smaller" placeholder="1 word">.</div>
   </div></div>
 <div class="ket"></div>
@@ -395,9 +397,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="125" data-dt-a="1.29" data-dt-b="4.67"><span class="dictDau"><span class="qno">18</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=1.29,4.67"></audio></span>Today we're talking about stories on social <input class="gap" data-a="media" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="125" data-dt-a="1.29" data-dt-b="4.67"><span class="dictDau"><span class="qno">18</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=1.29,4.67"></audio></span>Today we're <input class="gap" data-a="talking" placeholder="1 word"> about stories on social media.</div>
     <div class="crow dictRow" data-qn="126" data-dt-a="22.93" data-dt-b="26.42"><span class="dictDau"><span class="qno">19</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=22.93,26.42"></audio></span>People tell stories online, and <input class="gap" data-a="businesses" placeholder="1 word"> do, too.</div>
     <div class="crow dictRow" data-qn="127" data-dt-a="56.21" data-dt-b="59.55"><span class="dictDau"><span class="qno">20</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=56.21,59.55"></audio></span>Now, why do researchers <input class="gap" data-a="care" placeholder="1 word"> about these stories?</div>
     <div class="crow dictRow" data-qn="128" data-dt-a="51.65" data-dt-b="55.99"><span class="dictDau"><span class="qno">21</span><audio controls preload="none" src="audio/a2/a2-c4l3-nghe.mp3#t=51.65,55.99"></audio></span>Only the <input class="gap" data-a="tools" placeholder="1 word"> are different: a phone, a camera, and a computer.</div>
@@ -424,7 +426,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
-<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🗣 Say your two sentences aloud (Use what you heard).</div><div class="btvnNut nv nvBat"><b class="nvSo">2</b>🎧 Dictation Round 1 (5 câu, cuối bài) · Round 2 tự chọn</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
+<div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnNut nv nvBat"><b class="nvSo">1</b>🗣 Nói to hai câu của em (Use what you heard)</div><div class="btvnNut nv nvBat"><b class="nvSo">2</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -438,7 +440,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2LSC4L3', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"n1": {"buoc": ["Ý chính hay được nhắc lại ở cuối bài.", "Câu cuối: «So, remember the main idea: online stories are still stories, and they can teach us about people everywhere.»", "online stories + teach us → B."], "vi_sao_sai": "Nhiều em chọn <b>C</b> vì tiệm bánh được kể khá dài. Nhưng trước đó cô nói «Here’s an example.», vậy tiệm bánh chỉ là ví dụ. <b>A</b> nói chuyện trước khi có internet, còn bài nói chuyện bây giờ."}, "n2": {"buoc": ["Dò cụm <b>the digital world</b> (thế giới số): nó nằm ngay đầu bài.", "«First, the big idea: the digital world has changed the way we tell stories.»", "→ <b>the way we tell stories</b> (cách kể chuyện), B."], "vi_sao_sai": "Nhiều em chọn <b>C</b> vì bài kể về một gia đình có thật. Nhưng cô nói truyện trên mạng vẫn có nhân vật, sự kiện như trong sách: «Only the tools are different». Chỉ CÁCH KỂ là khác. <b>A</b> (lý do kể chuyện) bài không nói."}, "n3": {"buoc": ["Dò chữ <b>researchers</b> (nhà nghiên cứu): «Now, why do researchers care about these stories?»", "Cô trả lời ngay: «Because they can learn about culture from them.»", "→ <b>to learn about culture</b>, A."], "vi_sao_sai": "Nhiều em chọn <b>C</b> vì nhớ tiệm bánh ở Đà Lạt. Tiệm bánh là người KỂ chuyện, không phải nhà nghiên cứu. <b>B</b>: họ xem quần áo trong ảnh, không hỏi về ứng dụng. Cô nói rõ: «they can learn about culture from them»."}, "y6": {"buoc": ["Ý chính nói chuyện CHUNG. Chi tiết nói về một người, một vật, một con số.", "A có một cậu bé và ba video. C có 200 tấm ảnh con chó.", "B nói về mọi người (People) và cuộc sống hằng ngày → B là ý chính."], "vi_sao_sai": "Nhiều em chọn <b>C</b> vì con số trông quan trọng. Con số thường là dấu hiệu của chi tiết. Thử hỏi: câu nào gom được hai câu kia vào? Chỉ có B."}, "y7": {"buoc": ["Tìm câu nói chung, không có tên riêng hay con số.", "A có 500 lượt thích. B có tên Mai và năm tấm ảnh. Cả hai là chi tiết.", "C nói các video trên mạng nói chung dạy ta điều gì → ý chính."], "vi_sao_sai": "Nhiều em chọn <b>A</b> vì 500 likes nghe rất đáng chú ý. Nhưng đó chỉ là chuyện của MỘT video. Ý chính phải nói được về nhiều video."}, "y8": {"buoc": ["Đọc kỹ đề: lần này hỏi <b>a detail</b> (chi tiết), không hỏi ý chính.", "A và C nói chung: truyện giúp ta hiểu người khác, món ăn cho thấy văn hoá một nước.", "B kể một đầu bếp, một tấm ảnh, một món mì → chi tiết."], "vi_sao_sai": "Nhiều em chọn <b>C</b> vì hai câu trước đều hỏi main idea nên quen tay. C là một ý chung về món ăn. Đọc lại đề trước khi bấm nhé."}, "#10.7": {"buoc": ["Cô kể ba khoảng thời gian: one day, one week, …", "«a whole <b>month</b> of your life» → điền month."], "vi_sao_sai": "<b>a whole year</b> nghe cũng hợp, nhưng cô chỉ kể tới tháng."}, "#10.8": {"buoc": ["Truyện của tiệm bánh bắt đầu bằng ai?", "«It starts with the owner’s <b>grandmother</b>» → điền grandmother."], "vi_sao_sai": "<b>son</b> và granddaughter tới <b>sau</b> trong câu chuyện."}, "#10.9": {"buoc": ["Nghe câu có <b>She opened the bakery</b>.", "«<b>fifty</b> years ago» → điền 50."], "vi_sao_sai": "<b>fifteen</b> (15) có âm n ở cuối, <b>fifty</b> (50) thì không."}, "#10.10": {"buoc": ["Cô cháu gái bây giờ làm gì mỗi sáng?", "«bakes the same <b>bread</b> every morning» → điền bread."], "vi_sao_sai": "Tiệm bánh bán nhiều thứ, nhưng bài nói đúng chữ bread."}, "#10.11": {"buoc": ["Nghe câu có <b>One group studied photos from</b>.", "«<b>forty-four</b> cities» → điền 44."], "vi_sao_sai": "Nghe hết cả hai phần: forty rồi four."}, "#10.12": {"buoc": ["Nghe câu có <b>the same fashion trends</b>.", "«in many <b>places</b>» → điền places."], "vi_sao_sai": "<b>clothes</b> là quần áo. Câu này nói họ thấy cùng xu hướng ở <b>nhiều nơi</b>."}, "#18.23": {"buoc": ["Ai nghiên cứu trẻ em dùng điện thoại suốt một năm?", "Nhà nghiên cứu là <b>researchers</b> → điền researchers."], "vi_sao_sai": "<b>characters</b> là nhân vật trong truyện, không đi tìm hiểu trẻ em ngoài đời."}, "#18.24": {"buoc": ["Vế sau: từ Nhật Bản tới Brazil.", "Khắp thế giới là <b>across the world</b> → điền across."], "vi_sao_sai": "<b>between</b> là ở giữa. Khắp thế giới là <b>across the world</b>."}, "#18.25": {"buoc": ["Vế trước: hai truyện giống nhau, <b>nhưng</b> …", "Điểm khác là <b>differences</b> → điền differences."], "vi_sao_sai": "<b>researchers</b> là người nghiên cứu. Hai truyện giống nhau (alike), <b>nhưng</b> có ba điểm khác."}, "#18.26": {"buoc": ["Vế sau: phim chỉ có hình và tiếng.", "Không có chữ là no <b>text</b> → điền text."], "vi_sao_sai": "<b>sound</b> là âm thanh để nghe, và vế sau nói video có sound rồi."}, "#18.27": {"buoc": ["Quần ống rộng những năm 1990.", "Mốt là <b>fashion</b>: be the fashion → điền fashion."], "vi_sao_sai": "<b>character</b> là nhân vật. Kiểu quần ai cũng mặc một thời là thời trang."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -591,9 +593,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -602,6 +604,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -624,17 +627,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

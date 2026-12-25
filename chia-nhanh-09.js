@@ -30,7 +30,8 @@
       var ngoai = sau.filter(function(t){ return TRONG_BAI.indexOf(t[0]) < 0; }), trong = sau.filter(function(t){ return TRONG_BAI.indexOf(t[0]) >= 0; });
       dau.concat(ngoai, trong).slice(0, ty[n.so]).forEach(function(t){ chon.push({ v: t[0], d: t[1], so: n.so, luat: n.luat }); });
     });
-    return tron(chon, r).map(function(x){ var s = CHU[Math.floor(r() * CHU.length)], M = x.so === 1 ? MOC1 : MOC2, m = M[Math.floor(r() * M.length)]; x.c = m + ' · ' + s; x.d = (x.so === 1 ? 'will ' : "won't ") + x.v; return x; });   /* VA-CHIANHANH09-23-11: đáp án will / won't + V */
+    return tron(chon, r).map(function(x){ var s = CHU[Math.floor(r() * CHU.length)], M = x.so === 1 ? MOC1 : MOC2, m = M[Math.floor(r() * M.length)]; if (x.v === 'rain' || x.v === 'snow') s = 'it';   /* VA-SUAGIA-23-12: chỉ trời mưa / tuyết, không ghép với người */
+      x.c = m + ' · ' + s; x.d = (x.so === 1 ? 'will ' : "won't ") + x.v; return x; });   /* VA-CHIANHANH09-23-11: đáp án will / won't + V */
   }
   function chuan(s){ return String(s || '').trim().toLowerCase().replace(/[\u2018\u2019\u02BC\u00B4\u0060\u2032\uFF07]/g, "'").replace(/[.,!?;:]+$/, '').replace(/\s+/g, ' ').trim().replace(/^'ll /, 'will ').replace(/^will not /, "won't "); }   /* VA-CHIANHANH09-23-11: nhận 'll · will not */
   W.ChiaNhanh = { KHO: KHO, TRONG_BAI: TRONG_BAI, TY: TY, GIAY: 15, rut: rut, tronMix: tronMix, chuan: chuan, ngayVN: ngayVN,

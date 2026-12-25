@@ -554,7 +554,7 @@ details.thuMicGap>summary{ cursor:pointer; color:var(--mo); font-weight:700; min
       + '<p class="sub">Dấu ✅ trên trang tiến bộ hiện sau khi máy chủ cộng điểm (khoảng 15 phút). Nộp lại bao nhiêu lần cũng được — thầy lấy bản mới nhất.</p>';
     hanNop(); thuMic();
     gonNoi();   /* VA-NOIGON-17-12 */
-    var sc = document.createElement('script'); sc.src = 'bai-ve-nha-noi.js?v=127a8599'; document.body.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = 'bai-ve-nha-noi.js?v=19fd9449'; document.body.appendChild(sc);
   }
   /* ==VA-NOIGON-17-12== gọn phần nói: khung hướng dẫn EN|VI + gợi ý gập dưới mỗi câu (đợi máy thu dựng xong các khối .thuNoi) */
   function gonNoi(){   /* ==VA-NOIGON2-17-12== */
@@ -569,7 +569,7 @@ details.thuMicGap>summary{ cursor:pointer; color:var(--mo); font-weight:700; min
     var lan = 0, xongHd = false, t = setInterval(function(){
       var sec = document.querySelector('#page section.slide'); lan++;
       if (!sec) { if (lan > 60) clearInterval(t); return; }
-      if (!xongHd && sec.querySelector('.hdNoi')) xongHd = true;   /* VA-NOIGON3: gonNoi gọi lần 2 → không dựng khung thứ hai */
+      if (!xongHd && (sec.querySelector('.hdNoi') || sec.querySelector('.ytBatBuoc'))) xongHd = true;   /* ==VA-NOIBATBUOC-22-12== đã có lời dặn trên thẻ */   /* VA-NOIGON3: gonNoi gọi lần 2 → không dựng khung thứ hai */
       if (!xongHd) { xongHd = true; datGio(sec);   /* khung «Cách làm» dựng NGAY — không chờ máy thu, không chờ json */
         var hd = el('div', 'hdNoi'); hd.innerHTML = '<div class="deDau"><b>Cách làm</b><span class="ngu"><button type="button" data-ngu="en">EN</button><button type="button" data-ngu="vi">VI</button></span></div><div class="hdNoiChu"></div>';
         var h2 = sec.querySelector(':scope > h2'); if (h2) h2.insertAdjacentElement('afterend', hd); else sec.insertBefore(hd, sec.firstChild);
@@ -640,7 +640,7 @@ details.thuMicGap>summary{ cursor:pointer; color:var(--mo); font-weight:700; min
 
 <!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
 <div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
-<script src="/bot-ph.js?v=e9881650" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><script data-va="VA-C1L2NOIMUC-02-12">/* VA-BVNMUC-02-12 */
+<script src="/bot-ph.js?v=c381eed2" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><script data-va="VA-C1L2NOIMUC-02-12">/* VA-BVNMUC-02-12 */
 /* ==VA-C1L2NOIMUC-02-12== bài nói về nhà: một mức cho cả bài */
 (function () {
   if (window.__nmMuc) return; window.__nmMuc = 1;

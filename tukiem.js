@@ -1148,7 +1148,11 @@
               /* ==VA-TUKIEMGUITRUNG-16-12== hai nút Send to teacher trên một slide (thầy bắt 16/12) */
               pGuiTrung,
               /* ==VA-TUKIEMNGOAIKHUNG-17-12== slide rơi ra ngoài khung #page — trang em kẹt «12 / 12» (thầy bắt 16/12) */
-              pNgoaiKhung];
+              pNgoaiKhung,
+              /* ==VA-TUKIEMLOIVO-23-12== lời thoại 📜 bị gạch ngang · mã lòi thành chữ (4 deck LS, 23/12) */
+              pLoiVo,
+              /* ==VA-TUKIEMDIEMDE-24-12== tỉ số hai đội in đè nút trên thanh công cụ (#329) */
+              pDiemDe];
 
   /* ══ ĐỢT 5 (VA-TUKIEM10-23-09) · BÀI NGHE ══════════════════════════
      Bốn phép, mỗi phép sinh từ MỘT lần thầy tự mắt bắt lỗi ngày 23/09
@@ -1392,6 +1396,47 @@
       var ngoai = all.filter(function (s) { return !pg.contains(s); });
       if (!ngoai.length) return { ten: TEN, tt: 'ok', vi: all.length + ' slide đều trong khung' };
       return { ten: TEN, tt: 'xau', vi: ngoai.length + '/' + all.length + ' slide nằm NGOÀI khung (bộ đếm không thấy) — đầu tiên «' + (ngoai[0].getAttribute('data-label') || '').slice(0, 24) + '»: thẻ <div> lệch (thiếu mở / thừa đóng) ở slide ngay trước' };
+    });
+  }
+
+  /* ==VA-TUKIEMLOIVO-23-12== thẻ script bị cắt đôi lúc chèn khối: nửa đầu «<s» thành thẻ gạch ngang ôm hết lời thoại, nửa sau thành chữ */
+  function pLoiVo() {
+    var TEN = 'Lời thoại không bị gạch ngang, mã không lòi ra màn';
+    return anToan(TEN, function () {
+      var S = D.getElementById('script'), x = [];
+      var p = S ? [].slice.call(S.querySelectorAll('p[data-t]')) : [];
+      var g = p.filter(function (e) { return e.closest('s,strike,del'); }).length;
+      if (g) x.push(g + '/' + p.length + ' dòng lời thoại 📜 bị GẠCH NGANG');
+      var w = D.createTreeWalker(D.body, 4, null, false), n, lo = 0, mau = '';
+      while ((n = w.nextNode())) {
+        var c = n.parentNode, v = n.nodeValue || '';
+        if (v.length < 9 || !c || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|TEMPLATE|PRE|CODE)$/i.test(c.nodeName)) continue;
+        if (!/^\s*cript>|\/\*\s*==VA-[A-Z0-9]+-\d\d-\d\d==/.test(v) || (c.closest && c.closest('#tkHop'))) continue;
+        lo++; if (!mau) mau = (/VA-[A-Z0-9]+-\d\d-\d\d/.exec(v) || [v.trim().slice(0, 24)])[0];
+      }
+      if (lo) x.push(lo + ' chỗ MÃ lòi thành chữ (khối ' + mau + ' không chạy)');
+      if (!x.length) return { ten: TEN, tt: 'ok', vi: p.length ? p.length + ' dòng lời thoại đều sạch' : 'bài này không có lời thoại 📜' };
+      return { ten: TEN, tt: 'xau', vi: x.join(' · ') + ' — có thẻ bị cắt đôi khi chèn khối' };
+    });
+  }
+
+  /* ==VA-TUKIEMDIEMDE-24-12== chữ nổi (tỉ số hai đội, chip 👥…) nằm đè nút trên thanh công cụ của slide nghe / đọc */
+  function pDiemDe() {
+    var TEN = 'Không chữ nào in đè nút trên thanh công cụ';
+    return anToan(TEN, function () {
+      var sl = khSlide(), bar = sl && sl.querySelector('.rws-bar'), nut = bar ? [].filter.call(bar.querySelectorAll('.rb,.sw'), khThay) : [];
+      if (!nut.length) return { ten: TEN, tt: 'ok', vi: 'slide này không có thanh công cụ' };
+      var B = bar.getBoundingClientRect(), o = nut.map(function (n) { return n.getBoundingClientRect(); }), x = [];
+      [].forEach.call(D.body.querySelectorAll('*'), function (e) {
+        if (x.length > 3 || sl.contains(e) || e.contains(sl) || e.closest('#tkHop,#tkNut')) return;
+        var r = e.getBoundingClientRect(); if (r.width < 2 || r.bottom <= B.top || r.top >= B.bottom) return;
+        if (![].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); }) || !khThay(e)) return;
+        o.forEach(function (q, i) {
+          var w = Math.min(r.right, q.right) - Math.max(r.left, q.left), h = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
+          if (w > 3 && h > 3 && x.length < 4) x.push('«' + e.textContent.trim().slice(0, 12) + '» đè nút «' + (nut[i].textContent || nut[i].title || '').trim().slice(0, 14) + '» ' + Math.round(w) + '×' + Math.round(h) + 'px');
+        });
+      });
+      return { ten: TEN, tt: x.length ? 'xau' : 'ok', vi: x.length ? x.join(' · ') + ' — VA-DIEMDOINGHE' : nut.length + ' nút đều thấy trọn' };
     });
   }
 

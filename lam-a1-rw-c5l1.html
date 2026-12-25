@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C5L1 · Mobile-First Design 📱💻 · làm bài</title>
+<title>A1 RW Ch5 L1 · Mobile-First Design 📱💻 · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,52 +217,38 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC5L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C5L1 · Mobile-First Design 📱💻</h1>
+<h1>A1 RW Ch5 L1 · Mobile-First Design 📱💻</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="8" data-p="1">
-<div class="phead"><span class="pso">Phần 1/6</span> · Skill · Connections between ideas · câu 1</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Three big questions</summary><div class="kick k-lav"><span class="dot"></span>This chapter — business &amp; technology</div>
-  <h2>Three big questions</h2>
-  <div class="grid">
-    <div class="bigq">📱 Why do companies design for <b>small screens first</b>?</div>
-    <div class="bigq">🖥 What is different on a <b>desktop</b> web page?</div>
-    <div class="bigq">⭐ What makes an app or a website <b>easy to use</b>?</div>
-  </div>
-  <div class="sub">You will <b>read</b> about mobile-first design… and <b>write</b> about smartphones, computers, and apps. ✍️</div></details>
-<div class="cham"><div class="kick"><span class="dot"></span>Reading skill</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Skill check · finish the sentence · câu 1–2</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Connections between ideas</summary><div class="kick"><span class="dot"></span>Reading skill</div>
   <h2>Connections between ideas 🔗</h2>
-  <div class="vi">Một từ nhỏ cũng cho biết ý phía sau là <b>trái ngược</b> hay <b>thêm vào</b>.</div>
+  <div class="vi">Một từ nhỏ cho biết ý phía sau là <b>trái ngược</b> hay <b>thêm vào</b>.</div>
   <div class="grid twocol">
-    <div class="card">
-      <div class="big">but → contrast ⚖️</div>
-      <div class="sub">Desktop computers are big, <b>but</b> smartphones are small.<br>I have a smartphone, <b>but</b> I don't have a desktop computer.</div>
-      <div class="vi">Thấy <b>but</b> → đoán ý sau sẽ <b>khác/ngược</b> với ý trước.</div>
-    </div>
-    <div class="card">
-      <div class="big">and · too · also → add ➕</div>
-      <div class="sub">My smartphone is fun <b>and</b> easy to use.<br>My smartphone is fun. It's easy to use, <b>too</b>. / It's <b>also</b> easy to use.</div>
-      <div class="vi">Thấy <b>and / too / also</b> → đoán ý sau <b>cùng loại</b>, hoặc cho thấy hai thứ <b>giống nhau</b>.</div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="big"><span class="qno">1</span>Which word fits? "A laptop is larger than a smartphone ______ smaller than a desktop computer."</div>
-    <div class="qopt" data-qn="1" data-q="p1" data-ok="">a · but</div>
-    <div class="qopt" data-q="p1">b · also</div>
-  </div></div>
+    <div class="card"><div class="big">⚖️ but → different</div><div class="sub"><i>Computers are big, <b>but</b> phones are small.</i></div></div>
+    <div class="card"><div class="big">➕ and · too · also → add</div><div class="sub"><i>My phone is fun. It’s <b>also</b> small, and it’s easy to use, <b>too</b>.</i></div></div>
+  </div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · finish the sentence</div>
+  <h2>Read. What comes next? ⏱ 2 minutes</h2>
+  <div class="vi">Đọc cả đoạn, để ý từ đứng ngay trước chỗ trống.</div>
+  <div class="card"><div class="sub">Nam’s phone is old. The screen is small, and the phone is slow, too. Nam wants a new phone, but ______.</div></div>
+  <div class="qitem" data-qn="60"><div class="qt"><span class="qno">1</span>Which idea can come after “<b>but</b>”?</div><div class="qopt" data-q="sk60">A · his phone is very old</div><div class="qopt" data-q="sk60" data-ok="">B · new phones are expensive</div><div class="qopt" data-q="sk60">C · he likes new phones</div></div>
+  <div class="qitem" data-qn="62"><div class="qt"><span class="qno">2</span>Add one more good thing: “I love my new app. It is fast, and it is <b>also</b> ______.”</div><div class="qopt" data-q="sk62">A · too slow</div><div class="qopt" data-q="sk62" data-ok="">B · easy to use</div><div class="qopt" data-q="sk62">C · very bad</div></div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="10" data-p="2">
-<div class="phead"><span class="pso">Phần 2/6</span> · 📖 Read · Paragraphs 1–2 · câu 2–4</div>
+<section class="phan" data-si="9" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read · Paragraphs 1–2 · câu 3–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict · think on your own</div>
   <h2>"Start Small, Then Build Bigger: Mobile-First Design"</h2>
-  <div class="vi">Xem tiêu đề và tranh, rồi đoán: bài đọc nói về điều gì?</div>
-  <div class="sub">🔮 Look at the title and the pictures. What will the text talk about? Think on your own:</div>
+  <div class="vi">Xem tiêu đề rồi đoán: bài đọc nói về điều gì?</div>
+  <div class="sub">🔮 Look at the title. What will the text talk about? Think on your own:</div>
   <div class="grid">
     <div class="card">a · how companies design websites for phones 📱</div>
     <div class="card">b · where to buy a new smartphone 🛒</div>
@@ -273,23 +260,22 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="rws-left">
       <div class="rhead">Start Small, Then Build Bigger: Mobile-First Design</div>
       <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Web page A · on a smartphone</div></div><div><div class="sub">Web page B · on a desktop computer</div></div></div>
-                <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you one of the billions of people around the world who use smartphones?</span> <span class="rs">Is your smartphone the main way you access the Internet?</span> <span class="rs">Just a few years ago, people used big desktop computers to shop online, check email, or watch videos.</span> <span class="rs">But now, you can use your smartphone to do all those things, and much more.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The way people use smartphones is changing the way companies design their websites.</span> <span class="rs">In the past, companies designed websites for big desktop screens.</span> <span class="rs">They put a lot of information on a company's homepage because you could see a lot on the big screen.</span> <span class="rs">But all that information does not fit on a small screen.</span> <span class="rs">So today, companies focus on designing simple websites for smartphones.</span> <span class="rs">They put only the most useful and important information on their mobile websites.</span> <span class="rs">After they make a good site for a smartphone, they make one for a bigger screen.</span> <span class="rs">This process is called <i>mobile-first design</i>.</span></span></p>
+                <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you one of the <b class="rw" data-nghia="hàng tỷ">billions</b> of people around the world who use smartphones?</span> <span class="rs">Is your smartphone the main way you <b class="rw" data-nghia="truy cập">access</b> the Internet?</span> <span class="rs">Just a few years ago, people used big desktop computers to shop online, check email, or watch videos.</span> <span class="rs">But now, you can use your smartphone to do all those things, and much more.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The way people use smartphones is changing the way companies <b class="rw" data-nghia="thiết kế">design</b> their websites.</span> <span class="rs">In the past, companies designed websites for big desktop <b class="rw" data-nghia="màn hình">screens</b>.</span> <span class="rs">They put a lot of information on a company's homepage because you could see a lot on the big screen.</span> <span class="rs">But all that information does not <b class="rw" data-nghia="vừa (chứa được)">fit</b> on a small screen.</span> <span class="rs">So today, companies <b class="rw" data-nghia="tập trung vào">focus on</b> designing <b class="rw" data-nghia="đơn giản">simple</b> websites for smartphones.</span> <span class="rs">They put only the most <b class="rw" data-nghia="hữu ích">useful</b> and important information on their mobile websites.</span> <span class="rs">After they make a good site for a smartphone, they make one for a bigger screen.</span> <span class="rs">This process is called <i>mobile-first design</i>.</span></span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Look at the two examples below.</span> <span class="rs">Web page A shows an e-commerce site on a smartphone.</span> <span class="rs">There are just a few words.</span> <span class="rs">There are also just a few pictures.</span> <span class="rs">The design for the site is simple, and the site looks easy to use.</span> <span class="rs">Web page B shows the website for the same company but on a desktop computer.</span> <span class="rs">It has more words and more pictures, but it looks easy to use, too.</span></span></p>
+        <div class="rbanner"><div><div class="sub">Web page A · on a smartphone</div></div> <div><div class="sub">Web page B · on a desktop computer</div></div></div>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Read · paragraphs 1–2</div>
+      <div class="rhead">Questions 3–4</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 2–4 · Complete the sentences</div>
+          <div class="qhead">Questions 3–4 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraphs 1–2, then write one word in each gap.</div>
+          <div class="qvi">Read paragraphs 1–2.</div>
           <div class="qvi-vi">👉 Đọc đoạn 1–2 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
-          <div class="qitem" data-qn="41"><div class="qline"><span class="qno">2</span>For many people, a smartphone is the main way to get on the <input class="gap" data-a="Internet|internet" placeholder="ONE WORD">.</div></div>
           <div class="qitem" data-qn="42"><div class="qline"><span class="qno">3</span>A few years ago, people watched <input class="gap" data-a="videos" placeholder="ONE WORD"> on big desktop computers.</div></div>
-          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">4</span>The <input class="gap" data-a="homepage" placeholder="ONE WORD"> of a company website had a lot of information on it.</div></div>
+          <div class="qitem" data-qn="43"><div class="qline"><span class="qno">4</span>In the past, there was a lot of information on the <input class="gap" data-a="homepage|home page" placeholder="ONE WORD"> of a website.</div></div>
         </div>
       </div>
     </div>
@@ -297,28 +283,28 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="3">
-<div class="phead"><span class="pso">Phần 3/6</span> · 📖 Read · Paragraph 3 · câu 5–6</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 📖 Read · Paragraph 3 · câu 5–6</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Start Small, Then Build Bigger: Mobile-First Design</div>
       <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Web page A · on a smartphone</div></div><div><div class="sub">Web page B · on a desktop computer</div></div></div>
-                <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you one of the billions of people around the world who use smartphones?</span> <span class="rs">Is your smartphone the main way you access the Internet?</span> <span class="rs">Just a few years ago, people used big desktop computers to shop online, check email, or watch videos.</span> <span class="rs">But now, you can use your smartphone to do all those things, and much more.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The way people use smartphones is changing the way companies design their websites.</span> <span class="rs">In the past, companies designed websites for big desktop screens.</span> <span class="rs">They put a lot of information on a company's homepage because you could see a lot on the big screen.</span> <span class="rs">But all that information does not fit on a small screen.</span> <span class="rs">So today, companies focus on designing simple websites for smartphones.</span> <span class="rs">They put only the most useful and important information on their mobile websites.</span> <span class="rs">After they make a good site for a smartphone, they make one for a bigger screen.</span> <span class="rs">This process is called <i>mobile-first design</i>.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Look at the two examples below.</span> <span class="rs">Web page A shows an e-commerce site on a smartphone.</span> <span class="rs">There are just a few words.</span> <span class="rs">There are also just a few pictures.</span> <span class="rs">The design for the site is simple, and the site looks easy to use.</span> <span class="rs">Web page B shows the website for the same company but on a desktop computer.</span> <span class="rs">It has more words and more pictures, but it looks easy to use, too.</span></span></p>
+                <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Look at the two examples below.</span> <span class="rs">Web page A shows an e-commerce site on a smartphone.</span> <span class="rs">There are just a few words.</span> <span class="rs">There are also just a few pictures.</span> <span class="rs">The <b class="rw" data-nghia="thiết kế">design</b> for the site is <b class="rw" data-nghia="đơn giản">simple</b>, and the site looks easy to use.</span> <span class="rs">Web page B shows the website for the same company but on a desktop computer.</span> <span class="rs">It has more words and more pictures, but it looks easy to use, too.</span></span></p>
+        <details class="gmGoi" data-gm="A1RWCH5L1-DOAN12"><summary class="gmNut">📖 Paragraphs 1–2: read again</summary><p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you one of the <b class="rw" data-nghia="hàng tỷ">billions</b> of people around the world who use smartphones?</span> <span class="rs">Is your smartphone the main way you <b class="rw" data-nghia="truy cập">access</b> the Internet?</span> <span class="rs">Just a few years ago, people used big desktop computers to shop online, check email, or watch videos.</span> <span class="rs">But now, you can use your smartphone to do all those things, and much more.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The way people use smartphones is changing the way companies <b class="rw" data-nghia="thiết kế">design</b> their websites.</span> <span class="rs">In the past, companies designed websites for big desktop <b class="rw" data-nghia="màn hình">screens</b>.</span> <span class="rs">They put a lot of information on a company's homepage because you could see a lot on the big screen.</span> <span class="rs">But all that information does not <b class="rw" data-nghia="vừa (chứa được)">fit</b> on a small screen.</span> <span class="rs">So today, companies <b class="rw" data-nghia="tập trung vào">focus on</b> designing <b class="rw" data-nghia="đơn giản">simple</b> websites for smartphones.</span> <span class="rs">They put only the most <b class="rw" data-nghia="hữu ích">useful</b> and important information on their mobile websites.</span> <span class="rs">After they make a good site for a smartphone, they make one for a bigger screen.</span> <span class="rs">This process is called <i>mobile-first design</i>.</span></span></p></details>
+        <div class="rbanner"><div><div class="sub">Web page A · on a smartphone</div></div> <div><div class="sub">Web page B · on a desktop computer</div></div></div>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Read · paragraph 3</div>
+      <div class="rhead">Questions 5–6</div>
       <div class="rqs">
         <div class="qgroup">
           <div class="qhead">Questions 5–6 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraph 3, then write one word in each gap.</div>
+          <div class="qvi">Read paragraph 3.</div>
           <div class="qvi-vi">👉 Đọc đoạn 3 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
-          <div class="qitem" data-qn="44"><div class="qline"><span class="qno">5</span>Web page A has just a few words and a few <input class="gap" data-a="pictures" placeholder="ONE WORD">.</div></div>
+          <div class="qitem" data-qn="61"><div class="qline"><span class="qno">5</span>The writer gives two <input class="gap" data-a="examples" placeholder="ONE WORD"> of mobile-first design.</div></div>
           <div class="qitem" data-qn="45"><div class="qline"><span class="qno">6</span>Web page B is the website of the same <input class="gap" data-a="company" placeholder="ONE WORD">, but on a desktop computer.</div></div>
         </div>
       </div>
@@ -327,70 +313,40 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="4">
-<div class="phead"><span class="pso">Phần 4/6</span> · ✔ True or False · câu 7–12</div>
+<section class="phan" data-si="11" data-p="4">
+<div class="phead"><span class="pso">Phần 4/5</span> · ✔ True or False + main idea · câu 7–12</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Start Small, Then Build Bigger: Mobile-First Design</div>
       <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Web page A · on a smartphone</div></div><div><div class="sub">Web page B · on a desktop computer</div></div></div>
-                <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you one of the billions of people around the world who use smartphones?</span> <span class="rs">Is your smartphone the main way you access the Internet?</span> <span class="rs">Just a few years ago, people used big desktop computers to shop online, check email, or watch videos.</span> <span class="rs">But now, you can use your smartphone to do all those things, and much more.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The way people use smartphones is changing the way companies design their websites.</span> <span class="rs">In the past, companies designed websites for big desktop screens.</span> <span class="rs">They put a lot of information on a company's homepage because you could see a lot on the big screen.</span> <span class="rs">But all that information does not fit on a small screen.</span> <span class="rs">So today, companies focus on designing simple websites for smartphones.</span> <span class="rs">They put only the most useful and important information on their mobile websites.</span> <span class="rs">After they make a good site for a smartphone, they make one for a bigger screen.</span> <span class="rs">This process is called <i>mobile-first design</i>.</span></span></p>
+                <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you one of the <b class="rw" data-nghia="hàng tỷ">billions</b> of people around the world who use smartphones?</span> <span class="rs">Is your smartphone the main way you <b class="rw" data-nghia="truy cập">access</b> the Internet?</span> <span class="rs">Just a few years ago, people used big desktop computers to shop online, check email, or watch videos.</span> <span class="rs">But now, you can use your smartphone to do all those things, and much more.</span></span></p>
+        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The way people use smartphones is changing the way companies <b class="rw" data-nghia="thiết kế">design</b> their websites.</span> <span class="rs">In the past, companies designed websites for big desktop <b class="rw" data-nghia="màn hình">screens</b>.</span> <span class="rs">They put a lot of information on a company's homepage because you could see a lot on the big screen.</span> <span class="rs">But all that information does not <b class="rw" data-nghia="vừa (chứa được)">fit</b> on a small screen.</span> <span class="rs">So today, companies <b class="rw" data-nghia="tập trung vào">focus on</b> designing <b class="rw" data-nghia="đơn giản">simple</b> websites for smartphones.</span> <span class="rs">They put only the most <b class="rw" data-nghia="hữu ích">useful</b> and important information on their mobile websites.</span> <span class="rs">After they make a good site for a smartphone, they make one for a bigger screen.</span> <span class="rs">This process is called <i>mobile-first design</i>.</span></span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Look at the two examples below.</span> <span class="rs">Web page A shows an e-commerce site on a smartphone.</span> <span class="rs">There are just a few words.</span> <span class="rs">There are also just a few pictures.</span> <span class="rs">The design for the site is simple, and the site looks easy to use.</span> <span class="rs">Web page B shows the website for the same company but on a desktop computer.</span> <span class="rs">It has more words and more pictures, but it looks easy to use, too.</span></span></p>
+        <div class="rbanner"><div><div class="sub">Web page A · on a smartphone</div></div> <div><div class="sub">Web page B · on a desktop computer</div></div></div>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">✔ True or False</div>
+      <div class="rhead">Questions 7–12</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 7–12 · TRUE / FALSE</div>
+          <div class="qhead">Questions 7–11 · TRUE / FALSE</div>
           <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
           <div class="qvi">TRUE = the text agrees · FALSE = the text says the opposite. Answer on your own first.</div>
-          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Đối chiếu với bài đọc bên trái. Nộp bài xong, bấm vào số câu để xem chỗ chứa đáp án.</div>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Đối chiếu với bài đọc ở trên. Nộp bài xong, bấm vào số câu để xem chỗ chứa đáp án.</div>
           <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">7</span>There are billions of smartphone users around the world.</div><div class="tfwrap"><div class="qopt" data-q="tf46" data-ok="">True</div><div class="qopt" data-q="tf46">False</div></div></div></div>
-          <div class="qitem" data-qn="47"><div class="tfrow tfcheck" data-qn="47"><div class="qt"><span class="qno">8</span>Today people can do only a few things on their smartphones.</div><div class="tfwrap"><div class="qopt" data-q="tf47">True</div><div class="qopt" data-q="tf47" data-ok="">False</div></div><span class="fix">✎ You can use your smartphone to do <b>all those things, and much more</b>.</span></div></div>
-          <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">9</span>In the past, companies designed websites for small phone screens.</div><div class="tfwrap"><div class="qopt" data-q="tf48">True</div><div class="qopt" data-q="tf48" data-ok="">False</div></div><span class="fix">✎ They designed websites for <b>big desktop screens</b>.</span></div></div>
-          <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">10</span>A lot of information can fit on a small phone screen.</div><div class="tfwrap"><div class="qopt" data-q="tf49">True</div><div class="qopt" data-q="tf49" data-ok="">False</div></div><span class="fix">✎ All that information <b>does not fit</b> on a small screen.</span></div></div>
-          <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">11</span>The design of Web page A is simple.</div><div class="tfwrap"><div class="qopt" data-q="tf50" data-ok="">True</div><div class="qopt" data-q="tf50">False</div></div></div></div>
-          <div class="qitem" data-qn="51"><div class="tfrow tfcheck" data-qn="51"><div class="qt"><span class="qno">12</span>Web page B looks easy to use, too.</div><div class="tfwrap"><div class="qopt" data-q="tf51" data-ok="">True</div><div class="qopt" data-q="tf51">False</div></div></div></div>
+          <div class="qitem" data-qn="48"><div class="tfrow tfcheck" data-qn="48"><div class="qt"><span class="qno">8</span>In the past, companies designed websites for small phone screens.</div><div class="tfwrap"><div class="qopt" data-q="tf48">True</div><div class="qopt" data-q="tf48" data-ok="">False</div></div><span class="fix">✎ They designed websites for <b>big desktop screens</b>.</span></div></div>
+          <div class="qitem" data-qn="49"><div class="tfrow tfcheck" data-qn="49"><div class="qt"><span class="qno">9</span>All the information from a desktop homepage can fit on a small phone screen.</div><div class="tfwrap"><div class="qopt" data-q="tf49">True</div><div class="qopt" data-q="tf49" data-ok="">False</div></div><span class="fix">✎ All that information <b>does not fit</b> on a small screen.</span></div></div>
+          <div class="qitem" data-qn="50"><div class="tfrow tfcheck" data-qn="50"><div class="qt"><span class="qno">10</span>The design of Web page A is simple.</div><div class="tfwrap"><div class="qopt" data-q="tf50" data-ok="">True</div><div class="qopt" data-q="tf50">False</div></div></div></div>
+          <div class="qitem" data-qn="63"><div class="tfrow tfcheck" data-qn="63"><div class="qt"><span class="qno">11</span>Web page B has more words and pictures, so it looks difficult to use.</div><div class="tfwrap"><div class="qopt" data-q="tf63">True</div><div class="qopt" data-q="tf63" data-ok="">False</div></div><span class="fix">✎ It has more words and pictures, <b>but</b> it looks easy to use, too.</span></div></div>
         </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="13" data-p="5">
-<div class="phead"><span class="pso">Phần 5/6</span> · Main idea + discuss · câu 13</div>
-
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Start Small, Then Build Bigger: Mobile-First Design</div>
-      <div class="rtext">
-        <div class="rbanner"><div><div class="sub">Web page A · on a smartphone</div></div><div><div class="sub">Web page B · on a desktop computer</div></div></div>
-                <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Are you one of the billions of people around the world who use smartphones?</span> <span class="rs">Is your smartphone the main way you access the Internet?</span> <span class="rs">Just a few years ago, people used big desktop computers to shop online, check email, or watch videos.</span> <span class="rs">But now, you can use your smartphone to do all those things, and much more.</span></span></p>
-        <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">The way people use smartphones is changing the way companies design their websites.</span> <span class="rs">In the past, companies designed websites for big desktop screens.</span> <span class="rs">They put a lot of information on a company's homepage because you could see a lot on the big screen.</span> <span class="rs">But all that information does not fit on a small screen.</span> <span class="rs">So today, companies focus on designing simple websites for smartphones.</span> <span class="rs">They put only the most useful and important information on their mobile websites.</span> <span class="rs">After they make a good site for a smartphone, they make one for a bigger screen.</span> <span class="rs">This process is called <i>mobile-first design</i>.</span></span></p>
-        <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Look at the two examples below.</span> <span class="rs">Web page A shows an e-commerce site on a smartphone.</span> <span class="rs">There are just a few words.</span> <span class="rs">There are also just a few pictures.</span> <span class="rs">The design for the site is simple, and the site looks easy to use.</span> <span class="rs">Web page B shows the website for the same company but on a desktop computer.</span> <span class="rs">It has more words and more pictures, but it looks easy to use, too.</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">💡 Main idea · Choose A, B or C</div>
-      <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 13 · What’s the main idea of the text?</div>
+          <div class="qhead">Question 12 · Main idea</div>
           <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Ý chính của cả bài là gì? Chọn một đáp án.</div>
-          <div class="qitem" data-qn="17"><span class="qno">13</span>
-            <div class="qopt" data-q="mi" data-ok="">a · Companies design simple websites for small screens first, then for bigger screens.</div>
-            <div class="qopt" data-q="mi">b · Desktop computers are better than smartphones.</div>
-            <div class="qopt" data-q="mi">c · Nobody uses websites on a computer today.</div>
+          <div class="qitem" data-qn="17"><div class="qt"><span class="qno">12</span>What is the main idea of the text?</div>
+            <div class="qopt" data-q="mi">A · A shopping site on a phone has only a few words.</div><div class="qopt" data-q="mi" data-ok="">B · Companies now design websites for small screens first.</div><div class="qopt" data-q="mi">C · People can shop and check email on a smartphone.</div>
           </div>
-        </div>
-        <div class="qgroup">
-          <div class="qhead">💭 Think on your own · 30 seconds</div>
-          <div class="qvi">Do you use a smartphone, a laptop, or a desktop? Which screen do you prefer? Why?</div>
-          <div class="qvi-vi">👉 Tự nghĩ 30 giây: em hay dùng điện thoại, laptop hay máy bàn? Em thích màn hình nào, vì sao? Thầy gọi 2–3 em.</div>
         </div>
       </div>
     </div>
@@ -398,28 +354,34 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="6" id="extra">
-<div class="phead"><span class="pso">Phần 6/6 · EXTRA</span> · ✍ Vocabulary review · câu 14–21</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
+<section class="phan" data-si="17" data-p="5" id="extra">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ✍ Vocabulary review · câu 13–20</div>
+<details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>What makes a good app? 📱</h2>
+  <div class="vi">Viết 2 câu về một ứng dụng em biết, rồi tự soát 3 ô. Em khá đọc thêm câu ⭐.</div>
+  <div class="sub"><b>Use <i>too</i> and <i>but</i>.</b></div>
+  <div class="note"><div class="big">___ is ___, and it is ___, <b>too</b>.</div><div class="big">I like it, <b>but</b> ___.</div><div class="sub"><b>Example:</b> <i>Zalo is simple, and it is useful, too. I like it, but I get too many messages.</i></div><div class="sub">⭐ On a small screen, ___ is difficult to ___.</div></div>
+  <div class="sub">☐ <b>and</b> it is …, <b>too</b> &nbsp;☐ <b>but</b> + a different idea &nbsp;☐ capital letter + full stop &nbsp;🔇 Then read them aloud, mic off.</div>
+  <div class="sub goiY">💡 simple · useful · fun · easy to use → but it is slow · but it has a lot of ads</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + kỹ năng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + kỹ năng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 2 · Compare Things — and, but, also, too + can</span> 📱</div></details>
 <div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · Vocabulary review</div>
   <h2>Complete the sentences</h2>
-  <div class="sub">Tap a word, then tap a gap. (access · billions · design · fit · focus on · screens · simple · useful)</div>
+  <div class="sub">Choose a word in each gap. Use each word once.</div>
   <div>
     <span class="tuchip">simple</span><span class="tuchip">billions</span><span class="tuchip">design</span><span class="tuchip">useful</span><span class="tuchip">focus on</span><span class="tuchip">screens</span><span class="tuchip">access</span><span class="tuchip">fit</span>
   </div>
   <div class="grid">
-    <div class="crow" data-qn="18"><span class="qno">14</span> Only a few pictures can <select class="blank" data-w="fit"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> on the homepage of a mobile website.</div>
-    <div class="crow" data-qn="52"><span class="qno">15</span> A good map app is very <select class="blank" data-w="useful"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> when you are lost in a new city.</div>
-    <div class="crow" data-qn="20"><span class="qno">16</span> You can <select class="blank" data-w="access"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> the Internet anywhere in the building through WiFi.</div>
-    <div class="crow" data-qn="21"><span class="qno">17</span> The <select class="blank" data-w="screens"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> on laptops are small. I prefer to watch shows on my TV.</div>
-    <div class="crow" data-qn="22"><span class="qno">18</span> Today, <select class="blank" data-w="billions"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> of people use the Internet every day.</div>
-    <div class="crow" data-qn="23"><span class="qno">19</span> The company homepage is very <select class="blank" data-w="simple"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select>. There are only a few words on it.</div>
-    <div class="crow" data-qn="53"><span class="qno">20</span> Can you <select class="blank" data-w="design"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> a logo for our new company? You are good at drawing.</div>
-    <div class="crow" data-qn="25"><span class="qno">21</span> Stop playing on your phone! We have to <select class="blank" data-w="focus on"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> our project.</div>
+    <div class="crow" data-qn="18"><span class="qno">13</span> Only a few pictures can <select class="blank" data-w="fit"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> on the homepage of a mobile website.</div>
+    <div class="crow" data-qn="52"><span class="qno">14</span> A map app is very <select class="blank" data-w="useful"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> when you are lost. It helps you find your hotel.</div>
+    <div class="crow" data-qn="20"><span class="qno">15</span> You can <select class="blank" data-w="access"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> the Internet anywhere in the building through WiFi.</div>
+    <div class="crow" data-qn="21"><span class="qno">16</span> The <select class="blank" data-w="screens"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> on laptops are small. I prefer to watch shows on my TV.</div>
+    <div class="crow" data-qn="22"><span class="qno">17</span> Today, <select class="blank" data-w="billions"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> of people use the Internet every day.</div>
+    <div class="crow" data-qn="23"><span class="qno">18</span> The company homepage is very <select class="blank" data-w="simple"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select>. There are only a few words on it.</div>
+    <div class="crow" data-qn="53"><span class="qno">19</span> Can you <select class="blank" data-w="design"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> a logo for our new company? You are good at drawing.</div>
+    <div class="crow" data-qn="25"><span class="qno">20</span> Stop playing on your phone! Please <select class="blank" data-w="focus on"><option value="">— chọn —</option><option>simple</option><option>billions</option><option>design</option><option>useful</option><option>focus on</option><option>screens</option><option>access</option><option>fit</option></select> what the teacher is saying.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -438,7 +400,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC5L1', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"tf46": {"buoc": ["<b>billions of people … who use smartphones</b> nghĩa là có hàng tỉ người dùng điện thoại thông minh."], "vi_sao_sai": "Ý này nằm trong một câu hỏi ở đầu bài nên em dễ đọc lướt qua."}, "tf48": {"buoc": ["Trước đây các công ty làm trang web cho màn hình máy tính lớn, không phải cho điện thoại nhỏ."], "vi_sao_sai": "Làm trang cho điện thoại là chuyện của hôm nay (<b>today</b>), còn câu hỏi nói <b>In the past</b>."}, "tf49": {"buoc": ["Bài viết <b>does not fit</b> (không vừa), ngược với <b>can fit</b> trong câu hỏi."], "vi_sao_sai": "Câu hỏi dùng gần đủ các từ của bài, nên em phải để ý chữ <b>not</b>."}, "tf50": {"buoc": ["Đoạn 3 tả trang A và viết rõ thiết kế của trang <b>is simple</b> (đơn giản)."], "vi_sao_sai": "Trang có nhiều chữ, nhiều hình hơn là trang B, không phải trang A."}, "tf63": {"buoc": ["Sau <b>but</b>, bài nói trang B vẫn <b>easy to use</b> (dễ dùng), ngược với <b>difficult</b>."], "vi_sao_sai": "Nửa đầu câu hỏi đúng (nhiều chữ, nhiều hình hơn), nhưng nửa sau thì sai."}, "mi": {"buoc": ["Cả bài kể các công ty nay làm trang web cho màn hình nhỏ trước, rồi mới làm cho màn hình lớn."], "vi_sao_sai": "Câu A đúng với trang A ở đoạn 3, nhưng chỉ là một chi tiết nhỏ của bài."}, "sk60": {"buoc": ["Sau <b>but</b> là một ý trái ngược: Nam muốn mua máy mới, nhưng máy mới lại đắt."], "vi_sao_sai": "Máy cũ là lý do Nam muốn đổi máy, không phải ý trái ngược với việc muốn mua."}, "sk62": {"buoc": ["<b>also</b> thêm một ý cùng chiều, nên sau <b>fast</b> (nhanh) là một điểm tốt nữa: <b>easy to use</b>."], "vi_sao_sai": "<b>too slow</b> là quá chậm, trái với <b>fast</b> và trái với lời khen ở đầu câu."}, "#9.3": {"buoc": ["Câu hỏi có <b>watched</b> (đã xem), nên em tìm từ đứng ngay sau <b>watch</b> ở đoạn 1: <b>videos</b>."], "vi_sao_sai": "Trong bài từ này có <b>-s</b>, em chép đúng dạng <b>videos</b>."}, "#9.4": {"buoc": ["Câu hỏi và bài cùng có <b>a lot of information on</b>, và phần đứng sau là <b>a company's homepage</b> (trang chủ)."], "vi_sao_sai": "<b>screen</b> nằm ở cuối câu, là màn hình của máy tính, không phải một trang của trang web."}, "#10.5": {"buoc": ["Bài mời em xem <b>two examples</b> (hai ví dụ), đúng với <b>gives two</b> trong câu hỏi."], "vi_sao_sai": "Sau <b>two</b> là danh từ số nhiều, nên từ này có <b>-s</b>: <b>examples</b>."}, "#10.6": {"buoc": ["Ngay sau <b>the same</b> trong bài là <b>company</b>: trang A và trang B là của cùng một công ty."], "vi_sao_sai": "<b>smartphone</b> là nơi hiện trang A, không phải thứ hai trang có chung."}, "#17.13": {"buoc": ["Trang chủ trên điện thoại rất nhỏ, nên chỉ vài tấm hình <b>fit</b> (vừa chỗ)."], "vi_sao_sai": "<b>access</b> là truy cập, việc của người dùng chứ không phải của tấm hình."}, "#17.14": {"buoc": ["Câu sau nói ứng dụng giúp em tìm khách sạn, vậy nó rất <b>useful</b> (hữu ích)."], "vi_sao_sai": "<b>simple</b> là đơn giản, chỉ nói ứng dụng trông thế nào, không nói nó giúp được gì."}, "#17.15": {"buoc": ["<b>access the Internet</b> là vào mạng, ở đây là vào bằng WiFi của toà nhà."], "vi_sao_sai": "<b>focus on</b> là tập trung vào, không có nghĩa là vào mạng."}, "#17.16": {"buoc": ["Người này thích xem phim trên TV, vì <b>screens</b> (màn hình) của máy xách tay nhỏ."], "vi_sao_sai": "<b>billions</b> là hàng tỉ, không phải một bộ phận của máy xách tay."}, "#17.17": {"buoc": ["<b>billions of people</b> là hàng tỉ người, đúng với số người dùng Internet mỗi ngày."], "vi_sao_sai": "Trước <b>of people</b> cần một từ chỉ số lượng, mà <b>screens</b> là màn hình."}, "#17.18": {"buoc": ["Câu sau nói trang chỉ có vài chữ, vậy trang ấy rất <b>simple</b> (đơn giản)."], "vi_sao_sai": "<b>useful</b> là hữu ích, mà ít chữ thì chưa cho biết trang ấy có ích hay không."}, "#17.19": {"buoc": ["Người vẽ giỏi thì làm được logo, nên việc được nhờ là <b>design a logo</b> (thiết kế logo)."], "vi_sao_sai": "<b>access</b> là truy cập, không phải việc tạo ra một cái logo."}, "#17.20": {"buoc": ["Đừng chơi điện thoại nữa mà hãy <b>focus on</b> (tập trung vào) lời thầy cô nói."], "vi_sao_sai": "Sau <b>Please</b> cần một động từ, và trong các thẻ chỉ <b>focus on</b> có nghĩa là chú ý vào."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -591,9 +553,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -602,6 +564,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -624,17 +587,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

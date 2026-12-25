@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2RWC1L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -230,7 +232,6 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="rws-left">
       <div class="rhead">In China, Your Phone Is Your Wallet</div><div class="sub">📅 Textbook article — facts and numbers are as in the book, not today's data.</div>
       <div class="rtext">
-        <div class="rbanner"></div>
         <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">China <b class="rw" data-nghia="to imagine and make something for the first time">invented</b> paper, printing, the compass, and paper money.</span> <span class="rs">So it’s no surprise that China is now leading the world in cashless banking.</span> <span class="rs">In China, mobile payment apps are very popular.</span> <span class="rs">People think they’re great, and they’re here to stay.</span> <span class="rs">People like to use these apps to buy food in stores and restaurants, to pay bills and taxes, and more.</span> <span class="rs">They even use them to <b class="rw" data-nghia="(n) extra money you give for good service · (v) to give someone this extra money">tip</b> street performers, such as musicians and singers.</span> <span class="rs">They also use them to schedule and pay for taxis, air and train travel, and doctor’s <b class="rw" data-nghia="a time you agree to meet someone, e.g. a doctor">appointments</b>.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">In 2017, China spent $12.8 trillion using mobile payment apps.</span> <span class="rs">Compare that to $49.3 billion spent by users in the United States.</span> <span class="rs">China is home to 1.4 billion people.</span> <span class="rs">So it’s <b class="rw" data-nghia="normal and expected">natural</b> that the market is much larger.</span> <span class="rs">But why do Chinese people like the apps so much?</span></span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">First, to make a mobile payment, a person must have a smartphone.</span> <span class="rs">There are many smartphones in China.</span> <span class="rs">In 2017, around 663 million Chinese owned one.</span> <span class="rs">Second, Chinese people enjoy the <b class="rw" data-nghia="the quality of being useful, helpful, or easy">convenience</b> of mobile payments.</span> <span class="rs">For example, people don’t need to go to the bank to get money.</span> <span class="rs">Their money is always on their phone.</span> <span class="rs">Also, many Chinese dislike <b class="rw" data-nghia="to have to pay money back to someone">owing</b> money with credit cards.</span> <span class="rs">Most mobile payments take money from a bank account, not from a credit card.</span> <span class="rs">Like all people, Chinese people want their money to be safe.</span> <span class="rs">Using a mobile wallet is like using cash, but there is no <b>worry</b> about losing your money.</span> <span class="rs">A mobile wallet also helps Chinese people when they travel <b class="rw" data-nghia="in or to a foreign country">abroad</b>.</span> <span class="rs">They don’t need to change their yuan (Chinese money) into <b>local</b> money.</span> <span class="rs">They can just use their mobile wallet.</span></span></p>
@@ -281,9 +282,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">In China, Your Phone Is Your Wallet</div><div class="sub">📅 Textbook article — facts and numbers are as in the book, not today's data.</div>
+      <div class="rhead">In China, Your Phone Is Your Wallet</div>
       <div class="rtext">
-        <div class="rbanner"></div>
         <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">China <b class="rw" data-nghia="to imagine and make something for the first time">invented</b> paper, printing, the compass, and paper money.</span> <span class="rs">So it’s no surprise that China is now leading the world in cashless banking.</span> <span class="rs">In China, mobile payment apps are very popular.</span> <span class="rs">People think they’re great, and they’re here to stay.</span> <span class="rs">People like to use these apps to buy food in stores and restaurants, to pay bills and taxes, and more.</span> <span class="rs">They even use them to <b class="rw" data-nghia="(n) extra money you give for good service · (v) to give someone this extra money">tip</b> street performers, such as musicians and singers.</span> <span class="rs">They also use them to schedule and pay for taxis, air and train travel, and doctor’s <b class="rw" data-nghia="a time you agree to meet someone, e.g. a doctor">appointments</b>.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">In 2017, China spent $12.8 trillion using mobile payment apps.</span> <span class="rs">Compare that to $49.3 billion spent by users in the United States.</span> <span class="rs">China is home to 1.4 billion people.</span> <span class="rs">So it’s <b class="rw" data-nghia="normal and expected">natural</b> that the market is much larger.</span> <span class="rs">But why do Chinese people like the apps so much?</span></span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">First, to make a mobile payment, a person must have a smartphone.</span> <span class="rs">There are many smartphones in China.</span> <span class="rs">In 2017, around 663 million Chinese owned one.</span> <span class="rs">Second, Chinese people enjoy the <b class="rw" data-nghia="the quality of being useful, helpful, or easy">convenience</b> of mobile payments.</span> <span class="rs">For example, people don’t need to go to the bank to get money.</span> <span class="rs">Their money is always on their phone.</span> <span class="rs">Also, many Chinese dislike <b class="rw" data-nghia="to have to pay money back to someone">owing</b> money with credit cards.</span> <span class="rs">Most mobile payments take money from a bank account, not from a credit card.</span> <span class="rs">Like all people, Chinese people want their money to be safe.</span> <span class="rs">Using a mobile wallet is like using cash, but there is no <b>worry</b> about losing your money.</span> <span class="rs">A mobile wallet also helps Chinese people when they travel <b class="rw" data-nghia="in or to a foreign country">abroad</b>.</span> <span class="rs">They don’t need to change their yuan (Chinese money) into <b>local</b> money.</span> <span class="rs">They can just use their mobile wallet.</span></span></p>
@@ -297,7 +297,6 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <div class="qgroup">
           <div class="qhead">Questions 5–6 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraphs 1–2, then write one word in each gap.</div>
           <div class="qitem" data-qn="22"><div class="qline"><span class="qno">5</span>According to the article, China is the world leader in <input class="gap" data-a="cashless" placeholder="adjective"> banking.</div></div>
           <div class="qitem" data-qn="23"><div class="qline"><span class="qno">6</span>People also use the apps to give tips to street <input class="gap" data-a="performers" placeholder="plural noun">, like musicians and singers.</div></div>
         </div>
@@ -312,9 +311,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">In China, Your Phone Is Your Wallet</div><div class="sub">📅 Textbook article — facts and numbers are as in the book, not today's data.</div>
+      <div class="rhead">In China, Your Phone Is Your Wallet</div>
       <div class="rtext">
-        <div class="rbanner"></div>
         <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">China <b class="rw" data-nghia="to imagine and make something for the first time">invented</b> paper, printing, the compass, and paper money.</span> <span class="rs">So it’s no surprise that China is now leading the world in cashless banking.</span> <span class="rs">In China, mobile payment apps are very popular.</span> <span class="rs">People think they’re great, and they’re here to stay.</span> <span class="rs">People like to use these apps to buy food in stores and restaurants, to pay bills and taxes, and more.</span> <span class="rs">They even use them to <b class="rw" data-nghia="(n) extra money you give for good service · (v) to give someone this extra money">tip</b> street performers, such as musicians and singers.</span> <span class="rs">They also use them to schedule and pay for taxis, air and train travel, and doctor’s <b class="rw" data-nghia="a time you agree to meet someone, e.g. a doctor">appointments</b>.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">In 2017, China spent $12.8 trillion using mobile payment apps.</span> <span class="rs">Compare that to $49.3 billion spent by users in the United States.</span> <span class="rs">China is home to 1.4 billion people.</span> <span class="rs">So it’s <b class="rw" data-nghia="normal and expected">natural</b> that the market is much larger.</span> <span class="rs">But why do Chinese people like the apps so much?</span></span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">First, to make a mobile payment, a person must have a smartphone.</span> <span class="rs">There are many smartphones in China.</span> <span class="rs">In 2017, around 663 million Chinese owned one.</span> <span class="rs">Second, Chinese people enjoy the <b class="rw" data-nghia="the quality of being useful, helpful, or easy">convenience</b> of mobile payments.</span> <span class="rs">For example, people don’t need to go to the bank to get money.</span> <span class="rs">Their money is always on their phone.</span> <span class="rs">Also, many Chinese dislike <b class="rw" data-nghia="to have to pay money back to someone">owing</b> money with credit cards.</span> <span class="rs">Most mobile payments take money from a bank account, not from a credit card.</span> <span class="rs">Like all people, Chinese people want their money to be safe.</span> <span class="rs">Using a mobile wallet is like using cash, but there is no <b>worry</b> about losing your money.</span> <span class="rs">A mobile wallet also helps Chinese people when they travel <b class="rw" data-nghia="in or to a foreign country">abroad</b>.</span> <span class="rs">They don’t need to change their yuan (Chinese money) into <b>local</b> money.</span> <span class="rs">They can just use their mobile wallet.</span></span></p>
@@ -328,8 +326,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <div class="qgroup">
           <div class="qhead">Questions 7–9 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraphs 3–5, then write one word in each gap.</div>
-          <div class="qitem" data-qn="27"><div class="qline"><span class="qno">7</span>About 663 million people in China had a <input class="gap" data-a="smartphone" placeholder="noun"> in 2017.</div></div>
+          <div class="qitem" data-qn="27"><div class="qline"><span class="qno">7</span>About 663 million people in China had a <input class="gap" data-a="smartphone|smart phone" placeholder="noun"> in 2017.</div></div>
           <div class="qitem" data-qn="29"><div class="qline"><span class="qno">8</span>Many people in China do not like <input class="gap" data-a="owing" placeholder="verb (-ing)"> money on credit cards.</div></div>
           <div class="qitem" data-qn="30"><div class="qline"><span class="qno">9</span>The two Chinese payment apps have <input class="gap" data-a="expanded" placeholder="verb (past participle)"> into markets outside China.</div></div>
         </div>
@@ -344,9 +341,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">In China, Your Phone Is Your Wallet</div><div class="sub">📅 Textbook article — facts and numbers are as in the book, not today's data.</div>
+      <div class="rhead">In China, Your Phone Is Your Wallet</div>
       <div class="rtext">
-        <div class="rbanner"></div>
         <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">China <b class="rw" data-nghia="to imagine and make something for the first time">invented</b> paper, printing, the compass, and paper money.</span> <span class="rs">So it’s no surprise that China is now leading the world in cashless banking.</span> <span class="rs">In China, mobile payment apps are very popular.</span> <span class="rs">People think they’re great, and they’re here to stay.</span> <span class="rs">People like to use these apps to buy food in stores and restaurants, to pay bills and taxes, and more.</span> <span class="rs">They even use them to <b class="rw" data-nghia="(n) extra money you give for good service · (v) to give someone this extra money">tip</b> street performers, such as musicians and singers.</span> <span class="rs">They also use them to schedule and pay for taxis, air and train travel, and doctor’s <b class="rw" data-nghia="a time you agree to meet someone, e.g. a doctor">appointments</b>.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">In 2017, China spent $12.8 trillion using mobile payment apps.</span> <span class="rs">Compare that to $49.3 billion spent by users in the United States.</span> <span class="rs">China is home to 1.4 billion people.</span> <span class="rs">So it’s <b class="rw" data-nghia="normal and expected">natural</b> that the market is much larger.</span> <span class="rs">But why do Chinese people like the apps so much?</span></span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">First, to make a mobile payment, a person must have a smartphone.</span> <span class="rs">There are many smartphones in China.</span> <span class="rs">In 2017, around 663 million Chinese owned one.</span> <span class="rs">Second, Chinese people enjoy the <b class="rw" data-nghia="the quality of being useful, helpful, or easy">convenience</b> of mobile payments.</span> <span class="rs">For example, people don’t need to go to the bank to get money.</span> <span class="rs">Their money is always on their phone.</span> <span class="rs">Also, many Chinese dislike <b class="rw" data-nghia="to have to pay money back to someone">owing</b> money with credit cards.</span> <span class="rs">Most mobile payments take money from a bank account, not from a credit card.</span> <span class="rs">Like all people, Chinese people want their money to be safe.</span> <span class="rs">Using a mobile wallet is like using cash, but there is no <b>worry</b> about losing your money.</span> <span class="rs">A mobile wallet also helps Chinese people when they travel <b class="rw" data-nghia="in or to a foreign country">abroad</b>.</span> <span class="rs">They don’t need to change their yuan (Chinese money) into <b>local</b> money.</span> <span class="rs">They can just use their mobile wallet.</span></span></p>
@@ -373,12 +369,19 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="16" data-p="5" id="extra">
 <div class="phead"><span class="pso">Phần 5/7 · EXTRA</span> · 🔎 Word Hunt · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-green"><span class="dot"></span>✍ Use the text · not graded</div>
-  <h2>Choose one reason from paragraph 3. Complete the sentence.</h2>
-  <div class="spStep"><span class="st xong"><b>✓</b><i>read</i></span><span class="ar">→</span><span class="st xong"><b>✓</b><i>check</i></span><span class="ar">→</span><span class="st on"><b>3</b><i>use the text</i></span></div><div class="spStepTen">use the text</div>
-  <div class="vi">Chọn một lý do ở đoạn 3, hoàn thành câu.</div>
-  <div class="card"><div class="big">According to the article, people in China like mobile payments <b>because</b> <span class="spO"></span>.</div></div>
-  <div class="card"><div class="nlab">📖 Reasons from paragraph 3 (tap)</div><div class="ldMo"><div class="sub"><span class="rev"> <i>According to the article, people in China like mobile payments because they don't need to go to the bank.</i></span></div></div></div>
-  <div class="sub"><span class="rev"> I think a small shop <b>should / shouldn't</b> accept both cash and mobile payments because <span class="spO"></span>.</span></div></details>
+  <h2>Why do people in China like mobile payments?</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>read</i></span> <span class="ar">→</span> <span class="st xong"><b>✓</b> <i>check</i></span> <span class="ar">→</span> <span class="st on"><b>3</b> <i>use the text</i></span></div><div class="spStepTen">use the text</div>
+  <div class="vi">Viết 2 câu: ① lý do lấy từ đoạn 3 · ② ý của em.</div>
+  <div class="note">
+    <div class="sub"><b>Write 2 sentences.</b> <span>⏱ 3 min</span></div>
+    <div class="utHai">
+      <div class="utThe"><div class="utBadge utB1"><i>1</i>From the text</div><details class="utDoan utTieu"><summary>📖 Read paragraph 3 again ▾</summary><div>First, to make a mobile payment, a person must have a smartphone. There are many smartphones in China. In 2017, around 663 million Chinese owned one. Second, Chinese people enjoy the convenience of mobile payments. For example, people don’t need to go to the bank to get money. Their money is always on their phone. Also, many Chinese dislike owing money with credit cards. Most mobile payments take money from a bank account, not from a credit card. Like all people, Chinese people want their money to be safe. Using a mobile wallet is like using cash, but there is no worry about losing your money. A mobile wallet also helps Chinese people when they travel abroad. They don’t need to change their yuan (Chinese money) into local money. They can just use their mobile wallet.</div></details>
+        <div class="big">People in China like mobile payments <b>because</b> <span class="spO"></span>.</div>
+        <div class="ldMo"><div class="utChip"><span>📱 many people · smartphones</span><br><span>🏦 no need · go to the bank</span><br><span>💳 dislike · owing money (credit cards)</span><br><span>🌍 travel abroad · no need to change money</span></div></div></div>
+    </div>
+    <div class="utPhai"><div class="utBadge utB2"><i>2</i>Your idea</div><div class="big utThem">A small shop <b>should / shouldn't</b> accept mobile payments <b>because</b> <span class="spO"></span>.</div><div class="utIdea"><div class="utIdeaDs"><div class="utChip"><b class="utIdeaNhan">👍 should:</b> <span>more customers</span><br><span>many people don't carry cash</span><br><span>faster to pay</span><br><span>no need to give change</span></div><div class="utChip"><b class="utIdeaNhan">👎 shouldn't:</b> <span>extra fees for the shop</span><br><span>internet problems</span><br><span>some older people only use cash</span></div></div></div></div>
+    <div class="sub rev utHelp">🔑 Sample: ① People in China like mobile payments because they don't need to go to the bank. ② A small shop should accept mobile payments because many customers don't carry cash.</div>
+  </div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 Game cuối buổi · Word Hunt · Round 1</div><div class="vgHang"></div>
   <h2>Find it fast 🔎</h2>
 <div class="vi">👀 Từ / cụm từ hiện ở khung vàng → chạm đúng chỗ ấy trong đoạn văn. Nhanh + đúng = nhiều điểm ⏱</div>
@@ -406,7 +409,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Vocabulary · complete the sentences</div>
   <h2>Which word fits? 🌏</h2>
-  <div class="sub">Choose the word that best completes each sentence. Mỗi câu chọn một đáp án phù hợp nhất với ngữ cảnh.</div>
+  <div class="sub">Choose the word that best completes each sentence.</div>
   <div class="grid">
     <div class="crow" data-qn="86"><span class="qno">18</span>My sister moved <select class="gap" data-a="abroad"><option value="">— choose —</option><option value="often">often</option><option value="abroad">abroad</option><option value="locally">locally</option><option value="naturally">naturally</option></select> last year, from Vietnam to Japan.</div>
     <div class="crow" data-qn="87"><span class="qno">19</span>People <select class="gap" data-a="invent"><option value="">— choose —</option><option value="arrive">arrive</option><option value="owe">owe</option><option value="invent">invent</option><option value="purchase">purchase</option></select> new tools to solve problems — they design and make something for the first time.</div>
@@ -425,7 +428,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Find it fast 🔎</h2>
 <div class="vi">👀 Đọc nghĩa tiếng Anh → chạm đúng từ / cụm từ có nghĩa ấy trong đoạn văn (đúng dạng chữ: có thể có -s, -ed…) ⏱</div>
   <div class="dictBar"><span class="dictSo">Câu tiếp: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
+  <div class="dictGhi">⭐ Bắt buộc ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
   <div class="whCho"></div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">24</span></span>Find the word that means: <i class="whDich">in or to a foreign country</i> <input class="gap" data-a="abroad" readonly></div>
@@ -446,7 +449,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Trước buổi học sau…</h2>
 <div class="vi">Việc cần làm trước buổi sau — làm ở nhà. Nộp trước hạn: cộng điểm thi đua buổi sau; nộp trễ chỉ được một nửa điểm.</div>
-  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Extra · Vocabulary B (18–23)</div><div class="btvnNut nv nvBat"><b class="nvSo">4</b>🔎 Word Hunt vòng 1 <span class="nvGhi">(nếu chưa nộp trên lớp)</span></div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: 8 từ hôm nay + 2 câu ví dụ</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Extra · Vocabulary B (18–23)</div><div class="btvnNut nv nvBat"><b class="nvSo">4</b>🔎 Word Hunt vòng 2</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: 8 từ hôm nay + 2 câu ví dụ</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
   <div class="sub">👋 Hẹn gặp em ở <span class="glow">Lesson 4 — Chapter Review &amp; Making a Budget</span>! ✍️</div>
 </section>
 </main>
@@ -461,7 +464,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2RWC1L3', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"m4": {"buoc": ["Ý chính CẢ BÀI phải bao được mọi đoạn: phổ biến · lý do · dùng được ở nước ngoài.", "Câu c nói đủ cả hai: phổ biến vì nhiều lý do (¶1–4), và nước khác có thể làm theo (¶5).", "Chọn c."], "vi_sao_sai": "Nhiều em chọn <b>b</b> vì nó gộp được hai đoạn đầu. Nhưng nó bỏ mất đoạn cuối (dùng được ở nhiều nước) và bỏ luôn cái kết luận. Ý chính cả bài luôn rộng hơn ý chính của một đoạn."}, "m1": {"buoc": ["Xem ý nào kéo dài suốt đoạn 1: ứng dụng trả tiền trên điện thoại.", "«In China, mobile payment apps are very popular.» Các câu sau kể dùng để mua đồ ăn, trả hoá đơn, đi lại.", "Cả đoạn nói chuyện trả tiền bằng điện thoại hằng ngày → c."], "vi_sao_sai": "Nhiều em chọn <b>a</b> vì câu ĐẦU kể những thứ Trung Quốc phát minh. Câu ấy chỉ để dẫn vào bài. <b>b</b> có thật nhưng hẹp: taxi và vé tàu chỉ là vài ví dụ trong nhiều thứ."}, "m2": {"buoc": ["Đoạn 2 kết bằng một câu hỏi: «But why do Chinese people like the apps so much?» Đoạn 3 trả lời.", "Đoạn 3 kể từng lý do, mở bằng First, Second, Also: có điện thoại, tiện, an toàn.", "Toàn đoạn là lý do → a."], "vi_sao_sai": "Nhiều em chọn <b>b</b> vì đoạn 3 có con số 663 million. Đó chỉ là chi tiết cho lý do thứ nhất. <b>c</b> cũng là một chi tiết ở cuối đoạn. Ý chính phải trùm mọi câu trong đoạn."}, "m3": {"buoc": ["Câu đầu đoạn 4: «people can use these apps in many places around the world».", "Các câu sau kể tên nước: «Malaysia, Russia, France, the United States, and South Africa».", "Dùng ứng dụng Trung Quốc ở nước khác → b."], "vi_sao_sai": "Nhiều em chọn <b>a</b> vì thấy tên Alipay và WeChat Pay. Tên chỉ được giới thiệu trong một câu, cả đoạn nói chúng dùng được ở đâu. <b>c</b>: đoạn này không nói cửa hàng chỉ nhận tiền mặt."}, "tf23": {"buoc": ["taxes = tiền thuế. Tìm chữ này ở đoạn 1.", "Người ta dùng ứng dụng để mua đồ ăn, và «to pay bills and taxes».", "Trong danh sách có taxes → <b>True</b>."], "vi_sao_sai": "Nhiều em chọn <b>False</b> vì câu trong bài dài, đọc tới chỗ mua đồ ăn là dừng, mà taxes nằm gần cuối câu. Cũng đừng lẫn <b>taxes</b> (thuế) với <b>taxis</b> (xe taxi), hai chữ đều có trong đoạn 1."}, "tf24": {"buoc": ["Tìm hai con số ở đoạn 2.", "China: «$12.8 trillion». United States: «$49.3 billion».", "trillion = nghìn tỉ, billion = tỉ → China chi nhiều hơn hẳn → <b>False</b>."], "vi_sao_sai": "Nhiều em chọn <b>True</b> vì thấy 12.8 nhỏ hơn 49.3. Phải đọc cả chữ phía sau: 1 trillion = 1,000 billion, nên 12.8 trillion = 12,800 billion. Gặp số tiền lớn thì nhìn đơn vị trước."}, "tf201": {"buoc": ["Tìm Alipay và một con số ở đoạn 4.", "«about 70 countries now accept Alipay»", "Khoảng 70, ít hơn 100 → <b>False</b>."], "vi_sao_sai": "Nhiều em chọn <b>True</b> vì đoạn 4 nói ứng dụng này dùng được ở nhiều nơi trên thế giới. Nhiều nơi thì đúng, nhưng con số phải khớp với bài. Thấy số trong câu hỏi thì đi tìm số trong bài."}, "#8.5": {"buoc": ["Trung Quốc dẫn đầu thế giới về ngân hàng kiểu gì?", "«leading the world in <b>cashless</b> banking» → điền cashless."], "vi_sao_sai": "<b>paper</b> money là thứ họ phát minh từ xưa, nằm ở câu trước."}, "#8.6": {"buoc": ["Người ta cho ai tiền boa trên đường phố?", "«tip street <b>performers</b>» → điền performers."], "vi_sao_sai": "musicians và singers là <b>ví dụ</b> của performers, đã có sau chữ like."}, "#9.7": {"buoc": ["663 triệu người có thứ gì? Chữ <b>one</b> thay cho gì?", "one = a <b>smartphone</b> ở hai câu trước → điền smartphone."], "vi_sao_sai": "Muốn trả bằng điện thoại thì phải có điện thoại trước."}, "#9.8": {"buoc": ["Người Trung Quốc không thích điều gì với thẻ tín dụng?", "«dislike <b>owing</b> money» → điền owing."], "vi_sao_sai": "<b>owing</b> là mắc nợ. Tiêu tiền thì họ vẫn tiêu."}, "#9.9": {"buoc": ["Hai ứng dụng ấy đã sang nước khác.", "«both have <b>expanded</b> into other countries» → điền expanded."], "vi_sao_sai": "<b>been</b> chưa nói rõ đã làm gì. Mở rộng sang nước khác là expanded into."}, "#17.18": {"buoc": ["Từ Việt Nam sang Nhật Bản.", "Ra nước ngoài là <b>abroad</b> → điền abroad."], "vi_sao_sai": "<b>locally</b> là ở gần đây. Từ Việt Nam sang Nhật là đi nước ngoài."}, "#17.19": {"buoc": ["Làm ra một thứ <b>lần đầu tiên</b>.", "Phát minh là <b>invent</b> → điền invent."], "vi_sao_sai": "<b>owe</b> là nợ tiền. Nghĩ ra và làm lần đầu là invent."}, "#17.20": {"buoc": ["Hẹn gặp nha sĩ thứ Ba tới.", "Cuộc hẹn là <b>appointment</b> → điền appointment."], "vi_sao_sai": "<b>experiment</b> là thí nghiệm. Hẹn gặp nha sĩ là make an appointment."}, "#17.21": {"buoc": ["Sắp thi mà hồi hộp thì cũng thường thôi.", "Bình thường là <b>natural</b> → điền natural."], "vi_sao_sai": "<b>valuable</b> là có giá trị. Hồi hộp trước khi thi là chuyện bình thường."}, "#17.22": {"buoc": ["Mượn 100.000 đồng thì mình … bạn 100.000 đồng.", "Nợ là <b>owe</b> → điền owe."], "vi_sao_sai": "<b>purchase</b> là mua một món đồ. Mượn mà chưa trả thì là owe."}, "#17.23": {"buoc": ["Phục vụ dễ thương nên cho thêm tiền ngoài hoá đơn.", "Tiền boa là <b>tip</b> → điền tip."], "vi_sao_sai": "<b>receipt</b> là hoá đơn, do quán đưa cho mình. Tiền cho thêm người phục vụ là tip."}, "#18.24": {"buoc": ["Cần chữ nghĩa là <b>ở nước ngoài</b>.", "«when they travel <b>abroad</b>» → điền abroad."], "vi_sao_sai": "<b>online</b> là trên mạng. Đi nước ngoài là <b>travel abroad</b>, không có to ở giữa."}, "#18.25": {"buoc": ["Cần động từ nghĩa là <b>nghĩ ra và làm lần đầu</b>.", "«China <b>invented</b> paper, printing …» → điền invented, giữ đuôi -ed như trong bài."], "vi_sao_sai": "<b>used</b> là dùng, còn làm ra thì phải là invented."}, "#18.26": {"buoc": ["Cần danh từ nghĩa là <b>giờ hẹn gặp ai đó</b>.", "«doctor’s <b>appointments</b>» → điền appointments, giữ đuôi -s như trong bài."], "vi_sao_sai": "<b>doctor</b> là người mình gặp, không phải giờ hẹn."}, "#18.27": {"buoc": ["Cần tính từ nghĩa là <b>chuyện thường, dễ hiểu</b>.", "«So it’s <b>natural</b> that the market is much larger» → điền natural."], "vi_sao_sai": "<b>larger</b> là lớn hơn, đứng ở vế sau câu."}, "#18.28": {"buoc": ["Cần động từ nghĩa là <b>cho thêm tiền</b> vì phục vụ tốt.", "«to <b>tip</b> street performers» → điền tip."], "vi_sao_sai": "<b>pay</b> là trả tiền. Cho thêm tiền vì được phục vụ tốt là tip."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -614,9 +617,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -625,6 +628,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -647,17 +651,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

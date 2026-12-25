@@ -428,7 +428,7 @@ var lnMP=(function(){
 
   <!-- ==VA-GPT5-12-11== Lối tắt thiết lập gọn một dòng. --><div class="kkBan hidden" id="kkBan">Chấm phát âm: <button type="button" id="kkMo" class="nhe">Xem thiết lập</button></div>
 
-  <div class="goiy" id="goiy"><div class="goiyDau"><b id="gyTD">💡 Gợi ý</b><span class="gyNut"><button id="gyDoi" type="button">↻ Đổi gợi ý</button> <button id="gyAn" type="button">Ẩn</button></span></div><small class="gyChu" title="==VA-GOIY32-23-10== ==VA-GOIYGON-24-10==">theo thứ tự nói · chọn ý hợp mình, không cần dùng hết</small><div id="gyDs" class="gyDs"></div></div>
+  <div class="goiy" id="goiy"><div class="goiyDau"><b id="gyTD">💡 Gợi ý</b><span class="gyNut"><button id="gyDoi" type="button">↻ Đổi gợi ý</button> <button id="gyAn" type="button">Ẩn</button></span></div><!-- ==VA-GOIY32-23-10== ==VA-GOIYGON-24-10== --><small class="gyChu">theo thứ tự nói · chọn ý hợp mình, không cần dùng hết</small><div id="gyDs" class="gyDs"></div></div>
   <button id="toP3" class="hidden phu rong">Sang Part 3 cùng chủ đề →</button>
 
   <!-- ==VA-GPT5-12-11== Diễn đạt tuỳ chọn chép lời theo việc học sinh nhìn thấy. --><details class="tuychon"><summary>Tuỳ chọn</summary>
@@ -1445,7 +1445,7 @@ $("kkMo").onclick=()=>{const st=$("setup");st.open=true;st.scrollIntoView&&st.sc
    var ten=ls('dd:ten')||'', m=cua.filter(function(x){ return x.ten.toLowerCase()===ten.trim().toLowerCase(); })[0];
    o.innerHTML='<b>✋ Đăng ký buổi học Zoom</b> <span class="mute">· chốt '+new Date(b.han_chot).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',weekday:'short',day:'2-digit',month:'2-digit'})+
      ' · đã có '+(b.so_co||0)+'/'+b.nguong+' bạn</span>'+
-     (b.trang_thai==='nghi'?'<div>🚫 Buổi này nghỉ — chưa đủ người. Hẹn buổi sau!</div>':'')+
+     (b.trang_thai==='nghi'?'<div>🚫 Buổi này nghỉ'+(b.ghi_de==='nghi'?'':' — chưa đủ người')+'. Hẹn buổi sau!</div>':'')+
      '<div style="margin-top:6px"><input id="ddTen" maxlength="40" placeholder="Họ và tên" value="'+ten.replace(/"/g,'&quot;')+'" style="width:100%;max-width:280px"></div>'+
      '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">'+['co','khong','chua'].map(function(c){ return '<button type="button" data-dd="'+c+'"'+(het||b.trang_thai==='nghi'?' disabled':'')+
        (m&&m.chon===c?' style="outline:2px solid #f4c04f"':'')+'>'+CHU[c]+'</button>'; }).join('')+'</div><div id="ddBao" class="mute" style="margin-top:4px"></div>';
@@ -2687,7 +2687,7 @@ window.__LNBUOI={"buoi": {"IESPL01": {"ten": "Describing", "part": 1, "cau": [{"
      var s0=SAN; SAN=false; try{ show(); }finally{ SAN=s0; } } }   /* vẽ như lần vẽ đầu (SAN=false): khỏi tải kho mẫu khi chưa mở câu mẫu */
 }catch(e){} })();
 /* /VA-SOILN4B */</script>
-<script src="/bot-ph.js?v=e9881650" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><script>window.GT_CAU={sp:'ielts',phien:'ln_goi_phien',link:'https://ieltsonline.uk/luyen-noi-ielts',dat:function(o){ var g=document.getElementById('goiThe'); if(g&&g.parentNode) g.parentNode.insertBefore(o,g.nextSibling); else document.body.appendChild(o); },hs:function(){ return (window.__veLop&&window.__veLop.ma)||''; },sauGan:function(){ try{ window.__goi&&window.__goi.nap(); }catch(e){} }};   /* ==VA-GIOITHIEU-06-11== */
+<script src="/bot-ph.js?v=c381eed2" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><script>window.GT_CAU={sp:'ielts',phien:'ln_goi_phien',link:'https://ieltsonline.uk/luyen-noi-ielts',dat:function(o){ var g=document.getElementById('goiThe'); if(g&&g.parentNode) g.parentNode.insertBefore(o,g.nextSibling); else document.body.appendChild(o); },hs:function(){ return (window.__veLop&&window.__veLop.ma)||''; },sauGan:function(){ try{ window.__goi&&window.__goi.nap(); }catch(e){} }};   /* ==VA-GIOITHIEU-06-11== */
 /* ==VA-GIOITHIEU-06-11== MỜI BẠN — dùng chung cho app Luyện Nói IELTS · app Tập Đọc · trang mua gói (SQL 277).
    Trang đặt trước khối này: window.GT_CAU = { sp:'ielts'|'tapdoc', phien:'<khoá localStorage phiên>', link:'<URL app>',
      dat:function(the){ ...đặt thẻ vào trang... }, hs:function(){ return '<mã xem học sinh>' || ''; }, moApp:true|false }
@@ -2829,7 +2829,7 @@ window.__LNBUOI={"buoi": {"IESPL01": {"ten": "Describing", "part": 1, "cau": [{"
  function daDN(){ try{ var g=window.__goi; if(!g) return false; if(g.tkNgay&&g.tkNgay()) return true; return !!(g.co&&g.co()); }catch(e){ return false; } }
  async function rpc(t,x,dung){ var k=dung?await tk():''; var r=await fetch(SBU+'/rest/v1/rpc/'+t,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+(k||K),'Content-Type':'application/json'},body:JSON.stringify(x||{})});
    if(!r.ok) throw new Error(r.status); return r.json(); }
- if(!D.getElementById('vaGoBuoiIe')){ var stG=D.createElement('style'); stG.id='vaGoBuoiIe'; stG.textContent='html:not(.hiCo) #hiNut,html:not(.hiCo) #hocIelts{display:none!important}'; (D.head||D.documentElement).appendChild(stG); }   /* VA-GOBUOIIELTS-27-11 */
+ if(!D.getElementById('vaGoBuoiIe')){ var stG=D.createElement('style'); stG.id='vaGoBuoiIe'; stG.textContent='html:not(.hiCo) #hiNut,html:not(.hiCo) #hocIelts,html:not(.hiCo) #lnHocGon{display:none!important}'; (D.head||D.documentElement).appendChild(stG); }   /* VA-GOBUOIIELTS-27-11 */
  function the(){ var t=D.getElementById('hocIelts'); if(t) return t;
    t=D.createElement('div'); t.className='card'; t.id='hocIelts';
    var moc=D.getElementById('buoiIelts')||D.getElementById('goiThe'); if(moc&&moc.parentNode) moc.parentNode.insertBefore(t,moc); else D.body.appendChild(t);
@@ -2842,8 +2842,8 @@ window.__LNBUOI={"buoi": {"IESPL01": {"ten": "Describing", "part": 1, "cau": [{"
    a.onclick=function(){ var t=the(); try{ t.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ t.scrollIntoView(); } };
    ll.parentNode.insertBefore(a,ll.nextSibling); }
  function dongBuoi(b){
-   var j=S.j||{}, toi=S.toi||{}, h='<div class="hiDong" data-ngay="'+esc(b.ngay)+'" style="padding:8px 0;border-top:1px solid rgba(127,127,127,.2)"><b>📅 '+esc(ngayVN(b.luc))+'</b> ';
-   var mo=toi.co_buoi&&toi.loai==='ielts'&&String(toi.ngay)===String(b.ngay)&&Date.now()<Date.parse(toi.han_chot);
+   var j=S.j||{}, toi=S.toi||{}, h='<div class="hiDong" data-ngay="'+esc(b.ngay)+'" style="padding:8px 0;border-top:1px solid rgba(127,127,127,.2)"><b>📅 '+esc(ngayVN(b.luc))+'</b> '+(toi.ten&&String(toi.ngay)===String(b.ngay)?'· '+esc(String(toi.ten))+' ':'');   /* ==VA-GOIIELTSTUANRIENG-24-12== tuần riêng nay là bài Ngữ pháp */
+   var mo=toi.co_buoi&&(toi.loai==='ielts'||toi.rieng_tq)&&String(toi.ngay)===String(b.ngay)&&Date.now()<Date.parse(toi.han_chot);
    if(b.nghi) return h+'<span class="mute">· 🚫 buổi này nghỉ</span></div>';
    if(b.mua) return h+'· ✅ <b>bạn đã mua buổi này</b> <span class="mute">— link Zoom hiện sau 12:00 Chủ Nhật nếu lớp đủ người</span></div>';
    if(b.dang_ky) return h+'· ✅ <b>đã đăng ký</b> <span class="mute">— link Zoom hiện sau 12:00 Chủ Nhật nếu lớp đủ người</span>'
@@ -2867,7 +2867,7 @@ window.__LNBUOI={"buoi": {"IESPL01": {"ten": "Describing", "part": 1, "cau": [{"
    if(!j.dang_nhap&&!j.tq) h+='<div style="margin-top:8px"><button type="button" id="hiDangNhap">👤 Đăng nhập email để đăng ký / mua buổi</button></div>';
    /* ==VA-HOCIELTSTEN-08-11== thầy 08/11: «tự nhiên có hộp điền tên … chưa biết mục đích» → chỉ hiện ô tên khi CÓ buổi đang mở đăng ký
       (đúng điều kiện hiện nút ✋ trong dongBuoi), kèm nhãn nói rõ để làm gì. */
-   var toi0=S.toi||{}, coMo=ds.some(function(b){ return !b.nghi&&!b.mua&&!b.dang_ky&&(j.tq||b.gia===0)&&toi0.co_buoi&&toi0.loai==='ielts'&&String(toi0.ngay)===String(b.ngay)&&Date.now()<Date.parse(toi0.han_chot); });
+   var toi0=S.toi||{}, coMo=ds.some(function(b){ return !b.nghi&&!b.mua&&!b.dang_ky&&(j.tq||b.gia===0)&&toi0.co_buoi&&(toi0.loai==='ielts'||toi0.rieng_tq)&&String(toi0.ngay)===String(b.ngay)&&Date.now()<Date.parse(toi0.han_chot); });
    if((j.dang_nhap||j.tq)&&coMo)
      h+='<div style="margin-top:8px"><label for="hiTen" style="display:block;font-size:14px;margin-bottom:4px">✍ Họ và tên người học — để thầy biết ai vào buổi (điền rồi bấm «✋ Đăng ký» ở buổi bên dưới)</label><input id="hiTen" maxlength="40" placeholder="Họ và tên người học" value="'+esc(tenSan())+'" style="width:100%;max-width:300px"><div class="mute" id="hiCho" style="font-size:13px;margin-top:2px">'+(tenSan()?'Đăng ký cho: <b>'+esc(tenSan())+'</b> — không phải bạn thì sửa ô trên':'')+'</div></div>';
    if(j.tin_dung>0) h+='<div style="margin-top:6px">🎟 Bạn có <b>'+j.tin_dung+'</b> buổi tặng (gói 3 tháng / 1 năm) hoặc buổi đã mua bị nghỉ — bấm «Dùng 1 buổi tặng/đổi cho buổi này» ở một buổi bên dưới (miễn phí).</div>';
@@ -3019,7 +3019,7 @@ window.__LNBUOI={"buoi": {"IESPL01": {"ten": "Describing", "part": 1, "cau": [{"
     + '#llDai .llViec{margin-top:6px;padding:8px 10px;border-radius:12px;background:#fff4c7;color:#3a2c05;font-size:16px;font-weight:700;line-height:1.4}'
     + '#llDai .llViec small{display:block;font-weight:500;font-size:13px;margin-top:3px}#llDai .llViec button{margin-top:8px;border-color:#3a2c05!important;color:#3a2c05!important;background:#ffe08a!important}';
   D.head.appendChild(st);
-  var nut = D.createElement('button'); nut.type = 'button'; nut.id = 'llNut'; nut.textContent = '🏫 Vào lớp với thầy';
+  var nut = D.createElement('button'); nut.type = 'button'; nut.id = 'llNut'; nut.textContent = '🏫 Vào lớp với thầy'; if (!/[?&]lop=/.test(location.search)) nut.style.display = 'none';   /* ==VA-DUETV4-25-12== ẩn ngay từ đầu, khỏi nháy một hai giây rồi mất */
   var dai = D.createElement('div'); dai.id = 'llDai'; dai.hidden = true;
   function gan(){ var tabs = D.getElementById('tabs'); if (!tabs) return false; tabs.parentNode.insertBefore(nut, tabs); tabs.parentNode.insertBefore(dai, tabs);
     try { tabs.parentNode.insertBefore(the, tabs); } catch(_){} return true; }   /* VA-IELTSLOP2: + thẻ câu buổi học */

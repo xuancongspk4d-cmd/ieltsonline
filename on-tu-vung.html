@@ -337,6 +337,7 @@
         co.push({ bai:bai, w:x.w, hien:x.hien||x.w, em:x.em||'',
                   en:x.en||'', vi:x.vi||'', ipa:x.ipa||'',
                   loai:x.loai||'',
+                  nhieu:x.nhieu||null,   /* VA-NHIEUKHAI-23-12 · thẻ hiếm từ loại khai sẵn nhiễu trong kho */
                   /* ══ VA-GOPNP-08-09 · KHOÁ SỔ THÀNH MỘT TRƯỜNG.
                      Từ nay sổ giãn cách chứa cả mục ngữ pháp, nên chỗ ghi và
                      chỗ đọc phải dùng CHUNG một khoá do chính mục mang theo.
@@ -366,11 +367,22 @@
      cho tới khi đủ, và chỉ khi hết đường mới đành lấy khác loại. */
   function nhieu(dung, daHoc, KHO, n){
     var la = dung.loai || '';
+    /* ══ VA-NHIEUKHAI-23-12 · NHIỄU ĐÃ ĐỌC TỪNG TỪ (thầy duyệt 23/12) ══════
+       Cùng từ loại chưa đủ: «This clothing store does not ___ digital
+       payments.» khoá accept, mà collect, include, return bốc từ bài khác
+       cũng đúng. Câu nào trong cau-dien-tq.json có trường `nhieu` thì chỉ
+       bốc trong danh sách ấy, mỗi từ đã thử vào câu và sai rõ.
+       ⚠ Không lọc từ loại lần nữa ở đây. «quality of life» là cụm danh từ,
+         cả kho chỉ có bốn cụm như thế nên danh sách phải lấy danh từ.
+       ⚠ Kho đổi chữ làm danh sách còn dưới ba từ thì đi tiếp ba bước cũ
+         bên dưới, đừng để câu thiếu nút. t_nhieukhai.js canh cả hai. */
+    var khai = (dung.nhieu && dung.nhieu.length) ? dung.nhieu : null;
     function gom(bais, cungLoai){
       var p = [];
       bais.forEach(function(b){
         (KHO[b] || []).forEach(function(x){
           if (x.w === dung.w) return;
+          if (khai && khai.indexOf(x.hien || x.w) < 0) return;
           if (cungLoai && (x.loai || '') !== la) return;
           p.push(x.hien || x.w);
         });
@@ -385,6 +397,12 @@
       }
     }
     var moiBai = Object.keys(KHO);
+    if (khai) {             /* VA-NHIEUKHAI-23-12 · cùng bài → bài đã học → cả kho */
+      [[dung.bai], daHoc || [], moiBai].forEach(function(bs){
+        if (ra.length < n) nhat(gom(bs, false));
+      });
+      khai = null;
+    }
     if (la) {
       nhat(gom([dung.bai], true));                    /* ① cùng loại · cùng bài */
       if (ra.length < n) nhat(gom(daHoc || [], true));/* ② cùng loại · bài đã học */
@@ -475,7 +493,8 @@
   function docMay(t){
     try { if (__aTV) { __aTV.pause(); __aTV = null; } } catch (e) {}
     if (!window.speechSynthesis) return;
-    var u = new SpeechSynthesisUtterance(String(t == null ? '' : t));
+    /* VA-NHIEUKHAI-23-12 · gợi ý trong ngoặc «(my sister’s phone)» để đọc bằng mắt, không đọc thành tiếng */
+    var u = new SpeechSynthesisUtterance(String(t == null ? '' : t).replace(/\s*\([^()]*\)/g, ''));
     u.lang = 'en-US'; u.rate = .9;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
@@ -574,7 +593,7 @@
       var ds2 = (CAU && CAU[x.bai]) || [];
       for (var i2 = 0; i2 < ds2.length; i2++) {
         if (String(ds2[i2].dung).toLowerCase() === String(x.w).toLowerCase()) {
-          x.cau = ds2[i2].cau;
+          x.cau = String(ds2[i2].cau || '').replace(/^[\s·•]+/, '');   /* ==VA-TB99-25-12== câu rút từ slide còn dính dấu đầu dòng «· » */
           /* VA-NGHECAU-08-09 · mang theo LUÔN chuỗi đọc. `chuan_bi_giong_
              caudien.py` quyết định chuỗi ấy một lần rồi ghi vào dữ liệu; trang
              và bộ sinh audio cùng đọc một trường, không bên nào tự ghép lại.
@@ -582,6 +601,7 @@
                chép `loai`, làm cả một luật không chạy suốt hai ngày. Trường
                nào cần dùng về sau thì chép NGAY tại chỗ gắn nó. */
           x.nghe = ds2[i2].nghe || '';
+          x.nhieu = ds2[i2].nhieu || null;   /* VA-NHIEUKHAI-23-12 · xem `nhieu()` */
           break;
         }
       }

@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C6L4 · Soft Skills &amp; Chapter Test Review 🔤🎯 · làm bài</title>
+<title>A1 RW Ch6 L4 · Soft Skills &amp; Chapter Test Review 🔤🎯 · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,74 +217,36 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC6L4">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C6L4 · Soft Skills &amp; Chapter Test Review 🔤🎯</h1>
+<h1>A1 RW Ch6 L4 · Soft Skills &amp; Chapter Test Review 🔤🎯</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="10" data-p="1">
-<div class="phead"><span class="pso">Phần 1/7</span> · 📖 Test · Part 1A · câu 1–4</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🔤 Tech phrasal verbs</summary><div class="kick k-green"><span class="dot"></span>🔤 Building vocabulary · phrasal verbs</div>
-  <h2>verb + particle = new meaning! 🧩</h2>
-  <div class="vi">Động từ + tiểu từ (up, out, off…) tạo nghĩa MỚI, khác với động từ đứng một mình.</div>
-  <div>
-    <span class="chip">give up = stop doing something</span>
-    <span class="chip">work out = exercise</span>
-    <span class="chip">come up with = think of (a new idea)</span>
-  </div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/6</span> · ✍ Skill check · which words? · câu 1–3</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🔤 Tech phrasal verbs</summary><div class="kick k-green"><span class="dot"></span>🔤 Words that go together</div>
+  <h2>turn <span class="glow">on</span> · turn <span class="glow">off</span> 🔌</h2>
+  <div class="vi">Đổi chữ nhỏ (on, off, up, in, out) là đổi nghĩa. Học cả cụm, đừng học lẻ từng chữ.</div>
   <div class="grid twocol">
-    <div class="card">
-      <div class="big">💾 Your files &amp; devices</div>
-      <div class="sub"><b>back up</b> — save a copy of information on another device<br><b>set up</b> — make ready to use<br><b>turn on</b> — make a device start working<br><b>turn off</b> — make a device stop working</div>
-    </div>
-    <div class="card">
-      <div class="big">🔑 Your accounts</div>
-      <div class="sub"><b>sign up</b> — give information to create an account<br><b>sign in</b> — put your name and password in so you can use it<br><b>sign out</b> — leave a website or account you signed in to<br><b>log in</b> — connect to a system using special information</div>
-    </div>
+    <div class="card"><div class="big">💾 Your phone or computer</div><div class="sub"><b>set up</b> → make it ready<br><b>turn on</b> → start it<br><b>back up</b> → keep a copy<br><b>turn off</b> → stop it</div></div>
+    <div class="card"><div class="big">🔑 Your account</div><div class="sub"><b>sign up (for)</b> → join: a new account, a class<br><b>sign in</b> = <b>log in</b> → open it<br><b>sign out</b> → leave it</div></div>
   </div>
-  <div class="pill amber">💡 <b>TIP:</b> write a short story with the new words — <i>“After school, I turn on my computer. I sign in to my email… Then I sign out and turn off my computer.”</i></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🔤 Phrasal verbs · practice</summary><div class="kick k-amber"><span class="dot"></span>✍ Practice · complete the sentences</div>
-  <h2>Which phrasal verb? 🔤</h2>
-  <div class="vi">Chú ý: đôi khi tân ngữ nằm GIỮA động từ và tiểu từ — <i>set it up</i>, <i>turn it on</i>.</div>
-  <div class="vi">Tự nghĩ 30 giây — thầy gọi 2–3 em, đúng +1 cho đội.</div>
-  <div class="grid twocol">
-    <div class="card"><div class="sub">1 · If you have a new computer, you have to ______ it ______ before you can use it.</div><details><summary>Reveal</summary><div><b>set</b> it <b>up</b></div></details></div>
-    <div class="card"><div class="sub">2 · You should ______ your computer often so copies of your files are stored safely.</div><details><summary>Reveal</summary><div><b>back up</b></div></details></div>
-    <div class="card"><div class="sub">3 · Lan is new to this music app. First, she has to ______ for a free account.</div><details><summary>Reveal</summary><div><b>sign up</b></div></details></div>
-    <div class="card"><div class="sub">4 · It’s late. Please ______ the TV ______ and go to bed.</div><details><summary>Reveal</summary><div><b>turn</b> the TV <b>off</b></div></details></div>
-    <div class="card"><div class="sub">5 · To check your email, you have to ______ first with your user name and password.</div><details><summary>Reveal</summary><div><b>sign in</b></div></details></div>
-    <div class="card"><div class="sub">6 · Always ______ of an account when you finish using it. That protects your information.</div><details><summary>Reveal</summary><div><b>sign out</b></div></details></div>
-    <div class="card"><div class="sub">7 · Do you want to watch TV? Use the power button to ______ it ______ .</div><details><summary>Reveal</summary><div><b>turn</b> it <b>on</b></div></details></div>
-    <div class="card"><div class="sub">8 · Computers at libraries are locked. You must ______ with your information or a password.</div><details><summary>Reveal</summary><div><b>log in</b></div></details></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Assignment · write instructions</summary><div class="kick k-coral"><span class="dot"></span>✍ Assignment · choose a process</div>
-  <h2>Write instructions for YOUR process 📝</h2>
-  <div class="vi">Chọn một việc em làm hằng ngày rồi viết hướng dẫn từng bước.</div>
-  <div>
-    <div class="card">
-      <div class="big">Example: How to Make Coffee ☕</div>
-      <div class="sub"><b>First step:</b> Get the right amount of coffee.<br><b>Next steps:</b> Put the coffee into the coffee maker’s filter. Pour water into the coffee maker. Turn on the coffee maker.<br><b>Final step:</b> Pour the coffee into a cup, and drink it.</div>
-    </div>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="big">1 · Choose 🧠</div><div class="sub">What do you do every day that has steps? make coffee · cook rice · take the bus · start a car</div></div>
-    <div class="card"><div class="big">2 · Write ✍️</div><div class="sub">A title (<i>How to …</i>) + one instruction per line. Use <b>numbers</b> or <b>signal words</b>.</div></div>
-    <div class="card"><div class="big">3 · Check ✅</div><div class="sub">Imperatives? possessive adjectives? spelling? Read it again and add <i>first · next · finally</i>.</div></div>
-  </div>
-  <div class="pill amber">✅ <b>Check your own work:</b> Is it about a process? Clear and complete? Imperatives correct? Signal words correct? Any spelling mistakes?</div></details><details class="hoc"><summary>📘 Học trước khi làm · 💪 Soft skill · explaining your steps</summary><div class="kick k-green"><span class="dot"></span>💪 Soft skill · explain and give feedback</div>
-  <h2>Explain your steps — then listen 👂</h2>
-  <div class="vi">Kỹ năng mềm của chương: giải thích một quy trình cho người khác hiểu, rồi nghe bạn và góp ý có ích.</div>
-  <div>
-    <div class="card">
-      <div class="big">🗣 When you explain</div>
-      <div class="sub">Signal every step: <b>first</b> · <b>second</b> · <b>next</b> · <b>finally</b>.<br>Say it slowly. Do not skip a step.</div>
-    </div>
-    <div class="card">
-      <div class="big">👂 When you listen · ask yourself</div>
-      <div class="sub">1 · What are the instructions for?<br>2 · Are they easy to understand?<br>3 · Does the speaker signal the steps?<br>4 · Did the speaker forget a step?</div>
-    </div>
-  </div>
-  <div class="sub">🙋 2–3 students read their instructions. Everyone listens, then types in the chat: one thing that was clear, one thing to add.<div class="vi">Thầy gọi 2–3 em đọc hướng dẫn của mình. Cả lớp nghe, rồi gõ vào chat: một điều rõ, một điều cần thêm.</div></div></details>
+  <div class="note"><div class="big">It’s dark. <b>Turn on</b> the light. = <b>Turn</b> the light <b>on</b>.</div></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>✍ Skill check · which words?</div>
+  <h2>Read. Choose A, B or C. ⏱ 2 minutes</h2>
+  <div class="vi">Đọc cả hai câu rồi mới chọn.</div>
+  <div class="qitem" data-qn="60"><div class="qt"><span class="qno">1</span><span>Your photos are only on your phone. Please _____ your phone every week.</span></div><div class="qopt" data-q="pv60">A · turn off</div><div class="qopt" data-q="pv60">B · set up</div><div class="qopt" data-q="pv60" data-ok="">C · back up</div></div>
+  <div class="qitem" data-qn="61"><div class="qt"><span class="qno">2</span><span>Lan is new to this music app. First, she has to _____ for a free account.</span></div><div class="qopt" data-q="pv61" data-ok="">A · sign up</div><div class="qopt" data-q="pv61">B · sign out</div><div class="qopt" data-q="pv61">C · back up</div></div>
+  <div class="qitem" data-qn="62"><div class="qt"><span class="qno">3</span><span>This is a school computer. When you finish, always _____ of your account.</span></div><div class="qopt" data-q="pv62">A · set up</div><div class="qopt" data-q="pv62" data-ok="">B · sign out</div><div class="qopt" data-q="pv62">C · sign in</div></div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="8" data-p="2">
+<div class="phead"><span class="pso">Phần 2/6</span> · 📖 Test · Part 1A · câu 4–6</div>
+
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Take Online Classes at MSU</div>
@@ -294,22 +257,20 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 1–4</div>
+      <div class="rhead">Questions 4–6</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 1–4 · choose the best answer</div>
-          <div class="qvi-vi">👉 Đọc bài bên trái rồi chọn. Bấm số ở dưới để nhảy tới câu.</div>
-            <div class="qitem" data-qn="1" id="rq1"><div class="qt"><span class="qno">1</span>The main idea of this text is to tell students _____.</div>
+          <div class="qhead">Questions 4–5 · Choose the best answer</div>
+          <div class="qvi-vi">👉 Đọc bài ở trên rồi chọn.</div>
+        <div class="qitem" data-qn="63" data-khoanh="we offer more than 100 online classes"><div class="qt"><span class="qno">4</span>How many online classes does the university have?</div><div class="qopt" data-q="ts63">A · six</div><div class="qopt" data-q="ts63">B · about 50</div><div class="qopt" data-q="ts63" data-ok="">C · more than 100</div></div>
+            <div class="qitem" data-qn="64" data-khoanh="Click on the class that you want"><div class="qt"><span class="qno">5</span>What do you do in step 4?</div><div class="qopt" data-q="ts64">A · Enter your student ID number.</div><div class="qopt" data-q="ts64" data-ok="">B · Click on the class you want.</div><div class="qopt" data-q="ts64">C · Sign in to your student account.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 6 · Main idea</div>
+          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="1" id="rq1"><div class="qt"><span class="qno">6</span>The main idea of this text is to tell students _____.</div>
               <div class="qopt" data-q="f25" data-ok="">A · how to sign up for online classes</div><div class="qopt" data-q="f25">B · why online classes are useful</div><div class="qopt" data-q="f25">C · about signing up for a student account</div>
-            </div>
-            <div class="qitem" data-qn="2" id="rq2"><div class="qt"><span class="qno">2</span>According to the text, which of the following is true?</div>
-              <div class="qopt" data-q="f26">A · Many students at Midline State take online classes.</div><div class="qopt" data-q="f26" data-ok="">B · There are many online courses at Midline State.</div><div class="qopt" data-q="f26">C · Students can only take business classes online.</div>
-            </div>
-            <div class="qitem" data-qn="3" id="rq3"><div class="qt"><span class="qno">3</span>If you only want information about an online course, you must finish step _____.</div>
-              <div class="qopt" data-q="f27">A · 2</div><div class="qopt" data-q="f27">B · 3</div><div class="qopt" data-q="f27" data-ok="">C · 4</div>
-            </div>
-            <div class="qitem" data-qn="4" id="rq4"><div class="qt"><span class="qno">4</span>Before you choose <i>Sign Up for Class</i>, you must _____.</div>
-              <div class="qopt" data-q="f28" data-ok="">A · visit courses.midlinestate.edu/register</div><div class="qopt" data-q="f28">B · read about the class</div><div class="qopt" data-q="f28">C · put in your student ID number</div>
             </div>
         </div>
       </div>
@@ -318,8 +279,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="2">
-<div class="phead"><span class="pso">Phần 2/7</span> · 📖 Test · Part 1B · câu 5–8</div>
+<section class="phan" data-si="9" data-p="3">
+<div class="phead"><span class="pso">Phần 3/6</span> · 📖 Test · Part 1B · câu 7–9</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -331,22 +292,24 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 5–8</div>
+      <div class="rhead">Questions 7–9</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 5–8 · choose the best answer</div>
-          <div class="qvi-vi">👉 Đọc bài bên trái rồi chọn. Bấm số ở dưới để nhảy tới câu.</div>
-            <div class="qitem" data-qn="5" id="rq5"><div class="qt"><span class="qno">5</span>What is the main idea of the blog?</div>
-              <div class="qopt" data-q="f29">A · The writer thinks it is easy to buy cheap phones.</div><div class="qopt" data-q="f29" data-ok="">B · The writer explains how she chooses a new phone.</div><div class="qopt" data-q="f29">C · The writer describes important details about smartphones.</div>
-            </div>
-            <div class="qitem" data-qn="6" id="rq6"><div class="qt"><span class="qno">6</span>Why does Megan like big screens?</div>
+          <div class="qhead">Questions 7–8 · Choose the best answer</div>
+          <div class="qvi-vi">👉 Đọc bài ở trên rồi chọn.</div>
+            <div class="qitem" data-qn="6" id="rq6"><div class="qt"><span class="qno">7</span>Why does Megan like big screens?</div>
               <div class="qopt" data-q="f30">A · She likes to read on her phone.</div><div class="qopt" data-q="f30">B · Big phones usually have more memory.</div><div class="qopt" data-q="f30" data-ok="">C · She likes to watch movies.</div>
-            </div>
-            <div class="qitem" data-qn="7" id="rq7"><div class="qt"><span class="qno">7</span>The writer will NOT buy a phone with _____ GB of memory.</div>
-              <div class="qopt" data-q="f31" data-ok="">A · 16</div><div class="qopt" data-q="f31">B · 32</div><div class="qopt" data-q="f31">C · 64</div>
             </div>
             <div class="qitem" data-qn="8" id="rq8"><div class="qt"><span class="qno">8</span>Talking to friends about their phones is step _____ in Megan’s process.</div>
               <div class="qopt" data-q="f32">A · 2</div><div class="qopt" data-q="f32" data-ok="">B · 3</div><div class="qopt" data-q="f32">C · 4</div>
+            </div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 9 · Main idea</div>
+          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="5" id="rq5"><div class="qt"><span class="qno">9</span>What is the main idea of the blog?</div>
+              <div class="qopt" data-q="f29">A · The writer thinks new phones are too expensive.</div><div class="qopt" data-q="f29" data-ok="">B · The writer explains how she chooses a new phone.</div><div class="qopt" data-q="f29">C · The writer asks her friends about their phones.</div>
             </div>
         </div>
       </div>
@@ -355,112 +318,79 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="3">
-<div class="phead"><span class="pso">Phần 3/7</span> · Ⓖ Test · Part 2 · possessives · câu 9–12</div>
+<section class="phan" data-si="10" data-p="4">
+<div class="phead"><span class="pso">Phần 4/6</span> · Ⓖ Test · Part 2 · possessives · câu 10–12</div>
 
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>Ⓖ Test · Part 2 · grammar</div>
-    <h2>my · your · his · her · their 🧩</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
+    <h2>Which word is correct? 🧩</h2>
+    <div class="sub">Choose the best answer, then tap 📤 to submit.</div>
     <div class="grid">
-      <div class="qitem" data-qn="9"><div class="qt"><span class="qno">9</span><b>A:</b> Where’s my brother’s phone? &nbsp;<b>B:</b> _____ phone is on the desk.</div>
-        <div class="qopt" data-q="g33">A · My</div><div class="qopt" data-q="g33">B · Your</div><div class="qopt" data-q="g33" data-ok="">C · His</div>
+      <div class="qitem" data-qn="11"><div class="qt"><span class="qno">10</span><b>A:</b> Do you want to hang out this weekend? &nbsp;<b>B:</b> No. I’m going to my sister’s apartment. It’s _____ birthday.</div>
+        <div class="qopt" data-q="g35">A · his</div><div class="qopt" data-q="g35" data-ok="">B · her</div><div class="qopt" data-q="g35">C · hers</div>
       </div>
-      <div class="qitem" data-qn="10"><div class="qt"><span class="qno">10</span><b>A:</b> Where’s _____ bag? &nbsp;<b>B:</b> Your bag is on the table.</div>
-        <div class="qopt" data-q="g34" data-ok="">A · my</div><div class="qopt" data-q="g34">B · its</div><div class="qopt" data-q="g34">C · your</div>
-      </div>
-      <div class="qitem" data-qn="11"><div class="qt"><span class="qno">11</span><b>A:</b> Do you want to hang out this weekend? &nbsp;<b>B:</b> No. I’m going to my sister’s apartment. It’s _____ birthday.</div>
-        <div class="qopt" data-q="g35">A · his</div><div class="qopt" data-q="g35" data-ok="">B · her</div><div class="qopt" data-q="g35">C · their</div>
-      </div>
-      <div class="qitem" data-qn="12"><div class="qt"><span class="qno">12</span><b>A:</b> Do you live alone? &nbsp;<b>B:</b> No. I live with my husband and _____ cat, Frankie.</div>
-        <div class="qopt" data-q="g36">A · its</div><div class="qopt" data-q="g36">B · their</div><div class="qopt" data-q="g36" data-ok="">C · our</div>
-      </div>
-    </div>
-    <div class="pill amber">📌 Đọc câu của A trước — xem ai là người sở hữu.<div class="vi">📌 <i>its</i> (của nó) khác <i>it’s</i> (= it is).</div></div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="13" data-p="4">
-<div class="phead"><span class="pso">Phần 4/7</span> · Ⓖ Test · Part 2 · four more · câu 13–16</div>
-
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>Ⓖ Test · Part 2 · grammar</div>
-    <h2>Four more conversations 🧩</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
-    <div class="grid">
-      <div class="qitem" data-qn="13"><div class="qt"><span class="qno">13</span><b>A:</b> That’s a really nice phone. Is it new? &nbsp;<b>B:</b> Yeah. It’s really good and _____ screen is huge.</div>
-        <div class="qopt" data-q="g37" data-ok="">A · its</div><div class="qopt" data-q="g37">B · our</div><div class="qopt" data-q="g37">C · their</div>
-      </div>
-      <div class="qitem" data-qn="14"><div class="qt"><span class="qno">14</span><b>A:</b> Can I have your credit card number? &nbsp;<b>B:</b> No! I won’t give it to you. Why do you need _____ credit card number?</div>
-        <div class="qopt" data-q="g38">A · your</div><div class="qopt" data-q="g38" data-ok="">B · my</div><div class="qopt" data-q="g38">C · their</div>
-      </div>
-      <div class="qitem" data-qn="15"><div class="qt"><span class="qno">15</span><b>A:</b> How do I turn on this computer? &nbsp;<b>B:</b> _____ easy. Just push the power button!</div>
+      <div class="qitem" data-qn="15"><div class="qt"><span class="qno">11</span><b>A:</b> How do I turn on this computer? &nbsp;<b>B:</b> _____ easy. Just push the power button!</div>
         <div class="qopt" data-q="g39">A · It</div><div class="qopt" data-q="g39">B · Its</div><div class="qopt" data-q="g39" data-ok="">C · It’s</div>
       </div>
-      <div class="qitem" data-qn="16"><div class="qt"><span class="qno">16</span><b>A:</b> Do Peter and Fred live together? &nbsp;<b>B:</b> Yes. _____ apartment is really nice.</div>
-        <div class="qopt" data-q="g40" data-ok="">A · Their</div><div class="qopt" data-q="g40">B · Its</div><div class="qopt" data-q="g40">C · Our</div>
+      <div class="qitem" data-qn="16"><div class="qt"><span class="qno">12</span><b>A:</b> Do Peter and Fred live together? &nbsp;<b>B:</b> Yes. _____ apartment is really nice.</div>
+        <div class="qopt" data-q="g40" data-ok="">A · Their</div><div class="qopt" data-q="g40">B · Its</div><div class="qopt" data-q="g40">C · Theirs</div>
       </div>
     </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="14" data-p="5">
-<div class="phead"><span class="pso">Phần 5/7</span> · ✍ Test · Part 3 · new customers · câu 17–20</div>
-
-<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Test · Part 3 · vocabulary</div>
-    <h2>Make an account 🖥</h2>
-    <div class="sub">Tap a chip, then tap the gap. Three chips are extra. 🔑 checks your answers.</div>
-    <div id="chips">
-      <span class="tuchip">customers</span><span class="tuchip">sign up</span><span class="tuchip">drop-down menu</span><span class="tuchip">sign in</span><span class="tuchip">criminals</span><span class="tuchip">label</span><span class="tuchip">sign out</span>
-    </div>
-    <div class="grid">
-      <div class="crow"><span class="qno">17</span>New <span data-qn="17" class="blank" data-w="customers">______</span> cannot buy things from our website without an account.</div>
-      <div class="crow"><span class="qno">18</span>To <span data-qn="18" class="blank" data-w="sign up">______</span> for an account, follow these directions:</div>
-      <div class="crow"><span class="qno">19</span>1. Click on the <span data-qn="19" class="blank" data-w="drop-down menu">______</span> at the top of the homepage. You will see many options.</div>
-      <div>2. Click on the <i>New Account</i> option.</div>
-      <div>3. Enter your information.</div>
-      <div>4. Click on <i>Finished</i> after entering your information.</div>
-      <div class="crow"><span class="qno">20</span>5. You can <span data-qn="20" class="blank" data-w="sign in">______</span> to your account right away.</div>
-    </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="15" data-p="6">
-<div class="phead"><span class="pso">Phần 6/7</span> · ✍ Test · Part 3 · four more · câu 21–24</div>
-
-<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Test · Part 3 · vocabulary</div>
-    <h2>Choose the best word 🖥</h2>
-    <div class="sub">Choose the best answer. 🔑 checks your answers.</div>
-    <div class="grid">
-      <div class="qitem" data-qn="21"><span class="qno">21</span>There is a problem with my new sneakers. So I want a(n) <span class="qopt inline" data-q="h45">order</span><span class="qopt inline" data-q="h45" data-ok="">refund</span><span class="qopt inline" data-q="h45">decision</span>.</div>
-      <div class="qitem" data-qn="22"><span class="qno">22</span>I can’t turn <span class="qopt inline" data-q="h46" data-ok="">on</span><span class="qopt inline" data-q="h46">up</span><span class="qopt inline" data-q="h46">off</span> my computer. I want to use it, but I can’t!</div>
-      <div class="qitem" data-qn="23"><span class="qno">23</span>Our teacher dislikes phones in class. So, she has a rule: turn <span class="qopt inline" data-q="h47">on</span><span class="qopt inline" data-q="h47">up</span><span class="qopt inline" data-q="h47" data-ok="">off</span> phones during class.</div>
-      <div class="qitem" data-qn="24"><span class="qno">24</span>The professor is very sick today. So, she is <span class="qopt inline" data-q="h48">locking</span><span class="qopt inline" data-q="h48" data-ok="">canceling</span><span class="qopt inline" data-q="h48">deleting</span> class this afternoon.</div>
-    </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="20" data-p="7" id="extra">
-<div class="phead"><span class="pso">Phần 7/7 · EXTRA</span> · ⭐ Extra · new words · câu 25–32</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
+<section class="phan" data-si="17" data-p="5" id="extra">
+<div class="phead"><span class="pso">Phần 5/6 · EXTRA</span> · ⭐ Extra · new words · câu 13–18</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🔧 Fix these instructions</summary><div class="kick k-coral"><span class="dot"></span>🔧 Fix these instructions</div>
+  <h2>Look at the pictures. Find 4 problems. 🔎</h2>
+  <div class="vi">Năm hình là cách làm ĐÚNG. Đọc bản hướng dẫn, so với hình. Có 4 chỗ chưa ổn: hai chỗ sai chữ, một chỗ sai thứ tự, một bước còn thiếu. Viết hai câu vào ô, xong mới mở phần sửa.</div>
+  <div class="ahL ahN ahM"><div class="ahV"><svg viewBox='0 0 960 560' role='img' aria-label='Five pictures of a computer: a finger on the power button, a sign in page, a lesson, a sign out button, a turn off button'><rect width='960' height='560' rx='24' fill='#101d3f'/><rect x='12' y='12' width='300' height='260' rx='16' fill='#fdeccf'/><rect x='330' y='12' width='300' height='260' rx='16' fill='#dceffa'/><rect x='648' y='12' width='300' height='260' rx='16' fill='#dff1e6'/><rect x='172' y='288' width='300' height='260' rx='16' fill='#ffe9ef'/><rect x='490' y='288' width='300' height='260' rx='16' fill='#e4e6fb'/><rect x='26' y='24' width='272' height='178' rx='12' fill='#22304f'/><rect x='38' y='36' width='248' height='142' rx='4' fill='#2f5fc0'/><text x='162' y='104' font-size='50' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Hello!</text><circle cx='134' cy='142' r='8' fill='#fff' opacity='1'/><circle cx='162' cy='142' r='8' fill='#fff' opacity='0.7'/><circle cx='190' cy='142' r='8' fill='#fff' opacity='0.4'/><circle cx='278' cy='190' r='8' fill='#38e07a'/><path d='M136 202h52l10 30h-72Z' fill='#4a5674'/><rect x='92' y='230' width='140' height='12' rx='6' fill='#4a5674'/><path d='M292 176l12-16M298 190h20' stroke='#38b36b' stroke-width='7' stroke-linecap='round'/><g transform='translate(280,188) scale(.8)'><path d='M0 0q-12-6-14 8l2 34-14-8q-14-2-10 12l26 42h52q12-20 8-44l-4-24q-8-10-16-2-6-12-16-4-6-10-14-2Z' fill='#f3c9a0' stroke='#b98a5e' stroke-width='3'/></g><rect x='344' y='24' width='272' height='178' rx='12' fill='#22304f'/><rect x='356' y='36' width='248' height='142' rx='4' fill='#eaf2ff'/><rect x='374' y='48' width='212' height='34' rx='6' fill='#fff' stroke='#9aa7bd' stroke-width='3'/><text x='386' y='74' font-size='26' font-weight='700' fill='#22304f' text-anchor='start' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Hoa</text><rect x='374' y='90' width='212' height='34' rx='6' fill='#fff' stroke='#9aa7bd' stroke-width='3'/><circle cx='394' cy='107' r='6' fill='#22304f'/><circle cx='414' cy='107' r='6' fill='#22304f'/><circle cx='434' cy='107' r='6' fill='#22304f'/><circle cx='454' cy='107' r='6' fill='#22304f'/><circle cx='474' cy='107' r='6' fill='#22304f'/><circle cx='494' cy='107' r='6' fill='#22304f'/><rect x='418' y='134' width='124' height='36' rx='9' fill='#38b36b'/><text x='480' y='161' font-size='27' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Sign in</text><circle cx='596' cy='190' r='8' fill='#2a3a5c'/><path d='M454 202h52l10 30h-72Z' fill='#4a5674'/><rect x='410' y='230' width='140' height='12' rx='6' fill='#4a5674'/><rect x='662' y='24' width='272' height='178' rx='12' fill='#22304f'/><rect x='674' y='36' width='248' height='142' rx='4' fill='#eaf2ff'/><rect x='674' y='36' width='248' height='42' fill='#3f6fd2'/><text x='798' y='68' font-size='32' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Lesson 1</text><rect x='692' y='96' width='206' height='11' rx='5' fill='#b7c3da'/><rect x='692' y='118' width='180' height='11' rx='5' fill='#b7c3da'/><rect x='692' y='140' width='120' height='11' rx='5' fill='#b7c3da'/><path d='M862 128l34 20-34 20Z' fill='#e2574c'/><circle cx='914' cy='190' r='8' fill='#2a3a5c'/><path d='M772 202h52l10 30h-72Z' fill='#4a5674'/><rect x='728' y='230' width='140' height='12' rx='6' fill='#4a5674'/><rect x='186' y='300' width='272' height='178' rx='12' fill='#22304f'/><rect x='198' y='312' width='248' height='142' rx='4' fill='#eaf2ff'/><rect x='198' y='312' width='248' height='42' fill='#3f6fd2'/><text x='322' y='344' font-size='32' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Lesson 1</text><rect x='244' y='380' width='158' height='48' rx='11' fill='#e2574c'/><text x='323' y='415' font-size='34' font-weight='800' fill='#fff' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Sign out</text><circle cx='438' cy='466' r='8' fill='#2a3a5c'/><path d='M296 478h52l10 30h-72Z' fill='#4a5674'/><rect x='252' y='506' width='140' height='12' rx='6' fill='#4a5674'/><path d='M380 414l8 46 11-13 15 24 11-7-15-24 17-2Z' fill='#fff' stroke='#22304f' stroke-width='4' stroke-linejoin='round'/><rect x='504' y='300' width='272' height='178' rx='12' fill='#22304f'/><rect x='516' y='312' width='248' height='142' rx='4' fill='#8b97b4'/><rect x='538' y='338' width='204' height='92' rx='12' fill='#fff'/><g transform='translate(570,384) scale(.62)'><circle cx='0' cy='0' r='34' fill='none' stroke='#d94f4f' stroke-width='9' stroke-dasharray='160 54' transform='rotate(-58 0 0)'/><path d='M0 -4v-40' stroke='#d94f4f' stroke-width='9' stroke-linecap='round'/></g><text x='666' y='396' font-size='34' font-weight='800' fill='#c23b30' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>Turn off</text><circle cx='756' cy='466' r='8' fill='#2a3a5c'/><path d='M614 478h52l10 30h-72Z' fill='#4a5674'/><rect x='570' y='506' width='140' height='12' rx='6' fill='#4a5674'/><path d='M712 410l8 46 11-13 15 24 11-7-15-24 17-2Z' fill='#fff' stroke='#22304f' stroke-width='4' stroke-linejoin='round'/><circle cx='50' cy='234' r='29' fill='#ffd77a' stroke='#1b2745' stroke-width='4'/><text x='50' y='246.18' font-size='36' font-weight='800' fill='#1b2745' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>1</text><circle cx='368' cy='234' r='29' fill='#ffd77a' stroke='#1b2745' stroke-width='4'/><text x='368' y='246.18' font-size='36' font-weight='800' fill='#1b2745' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>2</text><circle cx='686' cy='234' r='29' fill='#ffd77a' stroke='#1b2745' stroke-width='4'/><text x='686' y='246.18' font-size='36' font-weight='800' fill='#1b2745' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>3</text><circle cx='210' cy='510' r='29' fill='#ffd77a' stroke='#1b2745' stroke-width='4'/><text x='210' y='522.18' font-size='36' font-weight='800' fill='#1b2745' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>4</text><circle cx='528' cy='510' r='29' fill='#ffd77a' stroke='#1b2745' stroke-width='4'/><text x='528' y='522.18' font-size='36' font-weight='800' fill='#1b2745' text-anchor='middle' font-family='Noto Sans,Segoe UI,Roboto,Arial,sans-serif'>5</text></svg></div><div class="ahP"><div class="card"><div class="big">How to Use the School Computer</div><div class="sub ahT">1. Sign in with you password.<br>2. Turn on the computer.<br>3. Opening your lesson.<br>4. Turn off the computer.</div><div class="ahH ahHm"><div class="big">✍ The first step:</div><input class="win" placeholder="…"></div><div class="ahH ahHm"><div class="big">✍ The missing step:</div><input class="win" placeholder="…"></div></div><div class="card"><div class="big">🔎 Problems</div>
+        <details class="tuMo"><summary>👀 Open after you try</summary><div>1 · Order: <b>turn on</b> comes first (pictures 1, 2)<br>2 · you password → <b>your</b> password<br>3 · Opening → <b>Open</b><br>4 · A step is missing: <b>sign out</b> (picture 4)</div></details></div></div><div class="ahQ"><div class="card"><div class="big">✅ Better instructions</div>
+        <details class="tuMo"><summary>👀 Open after you try</summary><div><b>First, turn on</b> the computer. <b>Next, sign in</b> with your password. <b>After that, open</b> your lesson. <b>Finally, sign out</b> and turn off the computer.</div></details></div></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · 💬 Your ideas</summary><div class="kick k-green"><span class="dot"></span>💬 Your ideas · not graded</div>
+  <h2>Help a new student! 🙋</h2>
+  <div class="vi">Chọn MỘT việc, viết hướng dẫn bốn bước cho bạn mới, dùng ít nhất HAI cụm của hôm nay (turn on, sign in, back up …). Tự soát 4 ô rồi đọc to.</div>
+  <div class="card"><div class="sub">🎥 Join our online class &nbsp;·&nbsp; 💾 Back up your photos &nbsp;·&nbsp; 📺 Watch a movie on TV</div><div class="big">How to ___<br>First, ___. Next, ___. After that, ___. Finally, ___.</div></div>
+  <div class="sub">☐ two phrases from today &nbsp;☐ a verb first &nbsp;☐ <b>your</b> phone, not you phone &nbsp;☐ steps in order &nbsp;🔇 Then read it aloud, mic off.<br>✏️ <b>After the comments, fix one step in yours.</b></div>
+  <div class="sub goiY">💡 <b>class:</b> turn on your computer · click on the class link · log in with your name · turn on your camera &nbsp;—&nbsp; <b>photos:</b> turn on your computer · connect your phone · choose your photos · back them up &nbsp;—&nbsp; <b>movie:</b> turn on the TV · sign in to a movie app · choose a movie · press Play</div>
+  <div class="sub">👂 <b>In class:</b> while a classmate reads, type one comment: <b>Step ___ is clear. / Before step ___, add: ___. / Change ___ to ___.</b> &nbsp;<i>Example: Before step 2, add: sign in.</i></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 4</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Listening &amp; Speaking · Chapter 7 · Lesson 1 · On Time</span></div></details>
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · 8 new words · 8 questions</div>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · new words · two words are extra</div>
   <h2>Complete the sentences 🔤</h2>
-  <div class="vi">Bấm chip rồi bấm chỗ trống — mỗi từ dùng một lần. 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ — có 2 từ thừa. Xong bấm 📤 để nộp.</div>
   <div>
     <span class="tuchip">back up</span><span class="tuchip">copy</span><span class="tuchip">enter</span><span class="tuchip">log in</span><span class="tuchip">pour</span><span class="tuchip">set up</span><span class="tuchip">sign out</span><span class="tuchip">university</span>
   </div>
   <div class="grid">
-    <div class="crow" data-qn="25"><span class="qno">25</span> <select class="blank" data-w="back up"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> your phone every week. Then you always have your photos on your computer, too.</div>
-    <div class="crow" data-qn="26"><span class="qno">26</span> I need help to <select class="blank" data-w="set up"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> my new laptop. It is not ready to use yet.</div>
-    <div class="crow" data-qn="27"><span class="qno">27</span> You are using a computer at the library. When you finish, always <select class="blank" data-w="sign out"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> of your email.</div>
-    <div class="crow" data-qn="28"><span class="qno">28</span> Students must <select class="blank" data-w="log in"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> to the school computer with a password before they can use it.</div>
-    <div class="crow" data-qn="29"><span class="qno">29</span> Go to the website and <select class="blank" data-w="enter"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> your name and age in the boxes.</div>
-    <div class="crow" data-qn="30"><span class="qno">30</span> Can I have a <select class="blank" data-w="copy"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> of your notes? I was sick yesterday.</div>
-    <div class="crow" data-qn="31"><span class="qno">31</span> First, boil the water. Then <select class="blank" data-w="pour"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> it into a cup with the tea.</div>
-    <div class="crow" data-qn="32"><span class="qno">32</span> My sister studies business at a <select class="blank" data-w="university"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> in Hanoi.</div>
+    <div class="crow" data-qn="26"><span class="qno">13</span> I need help to <select class="blank" data-w="set up"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> my new laptop. It is not ready to use yet.</div>
+    <div class="crow" data-qn="28"><span class="qno">14</span> Students must <select class="blank" data-w="log in"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> to the school computer with a password before they can use it.</div>
+    <div class="crow" data-qn="29"><span class="qno">15</span> Use the keyboard to <select class="blank" data-w="enter"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> your name and age in the boxes.</div>
+    <div class="crow" data-qn="30"><span class="qno">16</span> Can I have a <select class="blank" data-w="copy"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> of your notes? I was sick yesterday.</div>
+    <div class="crow" data-qn="31"><span class="qno">17</span> First, boil the water. Then <select class="blank" data-w="pour"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> it into a cup with the tea.</div>
+    <div class="crow" data-qn="32"><span class="qno">18</span> My sister studies business at a <select class="blank" data-w="university"><option value="">— chọn —</option><option>back up</option><option>copy</option><option>enter</option><option>log in</option><option>pour</option><option>set up</option><option>sign out</option><option>university</option></select> in Hanoi.</div>
   </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="18" data-p="6">
+<div class="phead"><span class="pso">Phần 6/6 · EXTRA</span> · ✍ Test · Part 3 · new customers · câu 19–22</div>
+
+<div class="cham"><div class="kick k-green"><span class="dot"></span>✍ Test · Part 3 · vocabulary</div>
+    <h2>Make an account 🖥</h2>
+    <div class="sub">Choose a word in each gap. Three words are extra. Then tap 📤 to submit.</div>
+    <div id="chips">
+      <span class="tuchip">label</span><span class="tuchip">sign in</span><span class="tuchip">sign up</span><span class="tuchip">criminals</span><span class="tuchip">customers</span><span class="tuchip">sign out</span><span class="tuchip">drop-down menu</span>
+    </div>
+    <div class="grid">
+      <div class="crow"><span class="qno">19</span>New <select class="blank" data-qn="17" data-w="customers"><option value="">— chọn —</option><option>label</option><option>sign in</option><option>sign up</option><option>criminals</option><option>customers</option><option>sign out</option><option>drop-down menu</option></select> cannot buy things from our website without an account.</div>
+      <div class="crow"><span class="qno">20</span>To <select class="blank" data-qn="18" data-w="sign up"><option value="">— chọn —</option><option>label</option><option>sign in</option><option>sign up</option><option>criminals</option><option>customers</option><option>sign out</option><option>drop-down menu</option></select> for an account, follow these directions:</div>
+      <div class="crow"><span class="qno">21</span>1. Click on the <select class="blank" data-qn="19" data-w="drop-down menu"><option value="">— chọn —</option><option>label</option><option>sign in</option><option>sign up</option><option>criminals</option><option>customers</option><option>sign out</option><option>drop-down menu</option></select> at the top of the homepage. You will see many options.</div>
+      <div>2. Click on the <i>New Account</i> option.</div>
+      <div>3. Enter your information.</div>
+      <div>4. Click on <i>Finished</i> after entering your information.</div>
+      <div class="crow"><span class="qno">22</span>5. You can <select class="blank" data-qn="20" data-w="sign in"><option value="">— chọn —</option><option>label</option><option>sign in</option><option>sign up</option><option>criminals</option><option>customers</option><option>sign out</option><option>drop-down menu</option></select> to your account right away.</div>
+    </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
@@ -478,7 +408,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC6L4', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"g35": {"buoc": ["Đây là sinh nhật của chị gái (<b>my sister</b>), nên dùng <b>her birthday</b>."], "vi_sao_sai": "<b>hers</b> đứng một mình, còn ở đây phía sau có danh từ <b>birthday</b>."}, "g39": {"buoc": ["<b>It’s easy</b> là <b>It is easy</b> (việc này dễ), và câu cần có động từ <b>is</b>."], "vi_sao_sai": "<b>Its</b> nghĩa là «của nó», nên <b>Its easy</b> bị thiếu động từ."}, "g40": {"buoc": ["Peter và Fred là hai người (<b>they</b>), nên căn hộ của họ là <b>their apartment</b>."], "vi_sao_sai": "<b>Theirs</b> đứng một mình, còn ở đây phía sau có danh từ <b>apartment</b>."}, "ts63": {"buoc": ["Con số đi với <b>online classes</b> của trường này là <b>more than 100</b> (hơn 100)."], "vi_sao_sai": "Sáu là số bước trong phần hướng dẫn, không phải số lớp học."}, "ts64": {"buoc": ["Em nhìn dòng số 4: danh sách lớp hiện ra và em bấm vào lớp mình muốn."], "vi_sao_sai": "Nhập mã số sinh viên là bước 6, bước cuối cùng."}, "f25": {"buoc": ["Bài viết <b>Follow these instructions to sign up for an online class</b>, nên cả bài là cách đăng ký một lớp học trên mạng."], "vi_sao_sai": "Bước 1 là đăng nhập vào tài khoản sinh viên đã có, bài không dạy cách tạo tài khoản."}, "f30": {"buoc": ["Sau <b>because</b> là lý do: cô ấy xem rất nhiều phim."], "vi_sao_sai": "Bộ nhớ (<b>memory</b>) là một chi tiết khác cô ấy xem xét, không phải lý do thích màn hình lớn."}, "f32": {"buoc": ["Câu <b>Next, I ask my friends</b> đứng sau <b>First</b> và <b>Second</b>, nên là bước 3."], "vi_sao_sai": "Bước 4 là việc sau <b>Finally</b>: ra cửa hàng mua điện thoại."}, "f29": {"buoc": ["<b>my decision process</b> là cách cô ấy ra quyết định, và cả bài kể từng bước chọn điện thoại."], "vi_sao_sai": "Điện thoại mới đắt chỉ là một ý ở bước đầu tiên."}, "pv60": {"buoc": ["Ảnh chỉ có trong điện thoại, nên phải <b>back up</b> (sao lưu) để khỏi mất."], "vi_sao_sai": "<b>set up</b> là cài đặt cho máy sẵn sàng dùng, thường chỉ làm lúc máy còn mới."}, "pv61": {"buoc": ["Lan là người mới, nên phải <b>sign up for</b> (đăng ký) một tài khoản."], "vi_sao_sai": "<b>sign out</b> là thoát ra, mà Lan còn chưa có tài khoản để thoát."}, "pv62": {"buoc": ["Dùng xong máy của trường thì phải <b>sign out of</b> (thoát khỏi) tài khoản của mình."], "vi_sao_sai": "<b>sign in</b> là đăng nhập, làm lúc bắt đầu chứ không phải lúc dùng xong."}, "#17.13": {"buoc": ["Câu sau nói máy chưa sẵn sàng để dùng, nên phải <b>set up</b> (cài đặt) nó."], "vi_sao_sai": "<b>back up</b> là sao lưu dữ liệu, mà máy này còn mới, chưa có gì để sao lưu."}, "#17.14": {"buoc": ["Dùng mật khẩu để vào máy của trường là <b>log in</b> (đăng nhập)."], "vi_sao_sai": "<b>sign out</b> là thoát ra, còn câu này nói việc phải làm trước khi dùng máy."}, "#17.15": {"buoc": ["Dùng bàn phím để <b>enter</b> (nhập) tên và tuổi vào các ô."], "vi_sao_sai": "<b>copy</b> ở bài này là một bản sao, không phải việc gõ chữ vào ô."}, "#17.16": {"buoc": ["Hôm qua nghỉ học vì ốm, nên bạn ấy xin <b>a copy of your notes</b> (một bản sao vở ghi)."], "vi_sao_sai": "Sau <b>a</b> cần một danh từ, còn <b>enter</b> là động từ."}, "#17.17": {"buoc": ["Nước sôi rồi thì <b>pour</b> (rót) vào tách có trà."], "vi_sao_sai": "<b>set up</b> là cài đặt máy cho sẵn sàng, không dùng cho nước."}, "#17.18": {"buoc": ["Nơi chị ấy học ngành kinh doanh là <b>university</b> (trường đại học)."], "vi_sao_sai": "Hỏi: chị ấy học ngành kinh doanh ở đâu? Trong khung chỉ có <b>university</b> là nơi học."}, "#18.19": {"buoc": ["Người mua hàng trên trang web là <b>customers</b> (khách hàng)."], "vi_sao_sai": "<b>criminals</b> là tội phạm, không phải người tới mua hàng."}, "#18.20": {"buoc": ["Khách mới chưa có tài khoản, nên việc đầu tiên là <b>sign up for an account</b> (đăng ký)."], "vi_sao_sai": "<b>sign in</b> là vào một tài khoản đã có sẵn."}, "#18.21": {"buoc": ["Bấm vào thì hiện ra nhiều lựa chọn (<b>many options</b>), đó là <b>drop-down menu</b> (danh sách thả xuống)."], "vi_sao_sai": "<b>label</b> là nhãn dán trên hộp hay chai, không có gì để bấm."}, "#18.22": {"buoc": ["Làm xong các bước là em đã có tài khoản, nên <b>sign in to your account</b> (đăng nhập) được ngay."], "vi_sao_sai": "<b>sign out</b> là thoát ra và đi với <b>of</b>, còn ở đây sau chỗ trống là <b>to</b>."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -631,9 +561,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -642,6 +572,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -664,17 +595,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

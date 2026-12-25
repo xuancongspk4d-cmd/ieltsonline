@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2RWC1L1">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -240,8 +242,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="rws-left">
       <div class="rhead">The Evolution of Money</div><div class="sub">📅 Textbook reading — answer according to the passage.</div>
       <div class="rtext">
-        <div class="rbanner"></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Shells, salt, coins, credit cards—these have all been used as forms of money.</span> <span class="rs">As times change, so does how people pay for things.</span> <span class="rs">Therefore, it’s not surprising that a new form of money has <b class="rw" data-nghia="to get to a place, or to appear for the first time">arrived</b>.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Shells, salt, coins, credit cards—these have all been used as forms of money.</span> <span class="rs">As times change, so does how people pay for things.</span> <span class="rs">Therefore, it’s not surprising that a new form of money has <b class="rw" data-nghia="to appear for the first time">arrived</b>.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Hundreds of years ago, people used cowry shells as money.</span> <span class="rs">They were a popular form of <b>payment</b> in areas <b class="rw" data-nghia="near">close</b> to the Indian and Pacific Oceans.</span> <span class="rs">People used these shells to decorate clothing and <b class="rw" data-nghia="things such as rings and necklaces that people wear as decoration">jewelry</b>. They also traded the shells around the world.</span> <span class="rs">In countries where cowry shells were not common—China, for example—they were even more <b class="rw" data-nghia="worth a lot of money">valuable</b>.</span> </span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Salt was very valuable in the past, for example in Roman times.</span> <span class="rs">People used it to make food taste better and to make it last longer.</span> <span class="rs">They also used it for health reasons and traded it for silk, spices, and even gold.</span></span></p>
         <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Next came coins.</span> <span class="rs">Some of the earliest coins were made around 650 BCE in what is now Turkey.</span> <span class="rs">The <b class="rw" data-nghia="things used to make other things">material</b> for coins depended on the place.</span> <span class="rs">In Turkey, for instance, early coins were made of a mix of gold and silver.</span> <span class="rs">In China, bronze was <b class="rw" data-nghia="many times">often</b> used.</span></span></p>
@@ -253,10 +254,10 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       <div class="rhead">⚡ Skim · check your prediction</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Question 1 · What’s the main idea of the text?</div>
+          <div class="qhead">Question 1 · Main idea</div>
           <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
           <div class="qvi-vi">👉 Đọc lướt cả bài (đừng dừng ở từ mới) rồi chọn ý chính — có đúng như em đoán không?</div>
-          <div class="qitem" data-qn="43"><span class="qno">1</span>
+          <div class="qitem" data-qn="43"><div class="qt"><span class="qno">1</span>What’s the main idea of the text?</div>
             <div class="qopt nobox" data-q="mi" data-ok="">a · Forms of payment have changed over time.</div>
             <div class="qopt nobox" data-q="mi">b · People used shells and salt as money in the past.</div>
             <div class="qopt nobox" data-q="mi">c · Credit and debit cards are the most popular now.</div>
@@ -273,10 +274,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">The Evolution of Money</div><div class="sub">📅 Textbook reading — answer according to the passage.</div>
+      <div class="rhead">The Evolution of Money</div>
       <div class="rtext">
-        <div class="rbanner"><div><div>shells · salt · coins · cards · phone apps</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Shells, salt, coins, credit cards—these have all been used as forms of money.</span> <span class="rs">As times change, so does how people pay for things.</span> <span class="rs">Therefore, it’s not surprising that a new form of money has <b class="rw" data-nghia="to get to a place, or to appear for the first time">arrived</b>.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Shells, salt, coins, credit cards—these have all been used as forms of money.</span> <span class="rs">As times change, so does how people pay for things.</span> <span class="rs">Therefore, it’s not surprising that a new form of money has <b class="rw" data-nghia="to appear for the first time">arrived</b>.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Hundreds of years ago, people used cowry shells as money.</span> <span class="rs">They were a popular form of <b>payment</b> in areas <b class="rw" data-nghia="near">close</b> to the Indian and Pacific Oceans.</span> <span class="rs">People used these shells to decorate clothing and <b class="rw" data-nghia="things such as rings and necklaces that people wear as decoration">jewelry</b>. They also traded the shells around the world.</span> <span class="rs">In countries where cowry shells were not common—China, for example—they were even more <b class="rw" data-nghia="worth a lot of money">valuable</b>.</span> </span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Salt was very valuable in the past, for example in Roman times.</span> <span class="rs">People used it to make food taste better and to make it last longer.</span> <span class="rs">They also used it for health reasons and traded it for silk, spices, and even gold.</span></span></p>
         <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Next came coins.</span> <span class="rs">Some of the earliest coins were made around 650 BCE in what is now Turkey.</span> <span class="rs">The <b class="rw" data-nghia="things used to make other things">material</b> for coins depended on the place.</span> <span class="rs">In Turkey, for instance, early coins were made of a mix of gold and silver.</span> <span class="rs">In China, bronze was <b class="rw" data-nghia="many times">often</b> used.</span></span></p>
@@ -290,7 +290,6 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <div class="qgroup">
           <div class="qhead">Questions 2–5 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD ONLY</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraphs 2–4, then write one word in each gap.</div>
           <div class="qvi-vi">👉 Đọc đoạn 2–4 rồi điền mỗi chỗ trống <b>một từ</b> lấy trong bài.</div>
           <div class="qitem" data-qn="25"><div class="qline"><span class="qno">2</span>In China, cowry shells were more valuable because they were not <input class="gap" data-a="common" placeholder="adjective"> there.</div></div>
           <div class="qitem" data-qn="27"><div class="qline"><span class="qno">3</span>People used salt to make <input class="gap" data-a="food" placeholder="noun"> last longer.</div></div>
@@ -308,10 +307,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">The Evolution of Money</div><div class="sub">📅 Textbook reading — answer according to the passage.</div>
+      <div class="rhead">The Evolution of Money</div>
       <div class="rtext">
-        <div class="rbanner"><div><div>Roman times · salt was valuable</div></div><div><div>Early Chinese coins</div></div><div><div>Paying with a phone</div></div></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Shells, salt, coins, credit cards—these have all been used as forms of money.</span> <span class="rs">As times change, so does how people pay for things.</span> <span class="rs">Therefore, it’s not surprising that a new form of money has <b class="rw" data-nghia="to get to a place, or to appear for the first time">arrived</b>.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Shells, salt, coins, credit cards—these have all been used as forms of money.</span> <span class="rs">As times change, so does how people pay for things.</span> <span class="rs">Therefore, it’s not surprising that a new form of money has <b class="rw" data-nghia="to appear for the first time">arrived</b>.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Hundreds of years ago, people used cowry shells as money.</span> <span class="rs">They were a popular form of <b>payment</b> in areas <b class="rw" data-nghia="near">close</b> to the Indian and Pacific Oceans.</span> <span class="rs">People used these shells to decorate clothing and <b class="rw" data-nghia="things such as rings and necklaces that people wear as decoration">jewelry</b>. They also traded the shells around the world.</span> <span class="rs">In countries where cowry shells were not common—China, for example—they were even more <b class="rw" data-nghia="worth a lot of money">valuable</b>.</span> </span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Salt was very valuable in the past, for example in Roman times.</span> <span class="rs">People used it to make food taste better and to make it last longer.</span> <span class="rs">They also used it for health reasons and traded it for silk, spices, and even gold.</span></span></p>
         <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Next came coins.</span> <span class="rs">Some of the earliest coins were made around 650 BCE in what is now Turkey.</span> <span class="rs">The <b class="rw" data-nghia="things used to make other things">material</b> for coins depended on the place.</span> <span class="rs">In Turkey, for instance, early coins were made of a mix of gold and silver.</span> <span class="rs">In China, bronze was <b class="rw" data-nghia="many times">often</b> used.</span></span></p>
@@ -325,10 +323,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <div class="qgroup">
           <div class="qhead">Questions 6–8 · Complete the sentences</div>
           <span class="qrule">Write <b>ONE WORD OR A NUMBER</b> from the passage for each answer</span>
-          <div class="qvi">Read paragraphs 4–6, then fill each gap.</div>
           <div class="qvi-vi">👉 Đọc đoạn 4–6 rồi điền mỗi chỗ trống một từ hoặc một số.</div>
           <div class="qitem" data-qn="34"><div class="qline"><span class="qno">6</span>In China, coins were often made of <input class="gap" data-a="bronze" placeholder="noun">.</div></div>
-          <div class="qitem" data-qn="35"><div class="qline"><span class="qno">7</span>Credit cards and debit cards first appeared in the <input class="gap" data-a="1950s" placeholder="number"> and 1960s.</div></div>
+          <div class="qitem" data-qn="35"><div class="qline"><span class="qno">7</span>Credit cards and debit cards first appeared in the <input class="gap" data-a="1950s|1950's" placeholder="number"> and 1960s.</div></div>
           <div class="qitem" data-qn="36"><div class="qline"><span class="qno">8</span>Some people predict we are moving toward a <input class="gap" data-a="cashless" placeholder="adjective"> world.</div></div>
         </div>
       </div>
@@ -342,10 +339,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
-      <div class="rhead">The Evolution of Money</div><div class="sub">📅 Textbook reading — answer according to the passage.</div>
+      <div class="rhead">The Evolution of Money</div>
       <div class="rtext">
-        <div class="rbanner"></div>
-        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Shells, salt, coins, credit cards—these have all been used as forms of money.</span> <span class="rs">As times change, so does how people pay for things.</span> <span class="rs">Therefore, it’s not surprising that a new form of money has <b class="rw" data-nghia="to get to a place, or to appear for the first time">arrived</b>.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Shells, salt, coins, credit cards—these have all been used as forms of money.</span> <span class="rs">As times change, so does how people pay for things.</span> <span class="rs">Therefore, it’s not surprising that a new form of money has <b class="rw" data-nghia="to appear for the first time">arrived</b>.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">Hundreds of years ago, people used cowry shells as money.</span> <span class="rs">They were a popular form of <b>payment</b> in areas <b class="rw" data-nghia="near">close</b> to the Indian and Pacific Oceans.</span> <span class="rs">People used these shells to decorate clothing and <b class="rw" data-nghia="things such as rings and necklaces that people wear as decoration">jewelry</b>. They also traded the shells around the world.</span> <span class="rs">In countries where cowry shells were not common—China, for example—they were even more <b class="rw" data-nghia="worth a lot of money">valuable</b>.</span> </span></p>
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">Salt was very valuable in the past, for example in Roman times.</span> <span class="rs">People used it to make food taste better and to make it last longer.</span> <span class="rs">They also used it for health reasons and traded it for silk, spices, and even gold.</span></span></p>
         <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Next came coins.</span> <span class="rs">Some of the earliest coins were made around 650 BCE in what is now Turkey.</span> <span class="rs">The <b class="rw" data-nghia="things used to make other things">material</b> for coins depended on the place.</span> <span class="rs">In Turkey, for instance, early coins were made of a mix of gold and silver.</span> <span class="rs">In China, bronze was <b class="rw" data-nghia="many times">often</b> used.</span></span></p>
@@ -375,20 +371,20 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="phead"><span class="pso">Phần 5/7 · EXTRA</span> · 🔎 Word Hunt · Round 1 · câu 13–16</div>
 <details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-green"><span class="dot"></span>✍ Use the text · not graded</div>
   <h2>Then and now</h2>
-  <div class="spStep"><span class="st xong"><b>✓</b><i>read</i></span><span class="ar">→</span><span class="st xong"><b>✓</b><i>check</i></span><span class="ar">→</span><span class="st on"><b>3</b><i>use the text</i></span></div><div class="spStepTen">use the text</div>
-  <div class="vi">Dùng ý trong bài, viết 2 câu về cách trả tiền ngày xưa và hôm nay. Viết thêm câu +1 nếu kịp.</div>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>read</i></span> <span class="ar">→</span> <span class="st xong"><b>✓</b> <i>check</i></span> <span class="ar">→</span> <span class="st on"><b>3</b> <i>use the text</i></span></div><div class="spStepTen">use the text</div>
+  <div class="vi">Viết 3 câu: ① ② ngày xưa – hôm nay (lấy từ bài) · ③ ý của em.</div>
   <div class="note">
-    <div class="sub"><b>Use the text to write sentences 1 and 2.</b></div>
+    <div class="sub"><b>Write 3 sentences.</b> <span>⏱ 3 min</span></div>
     <div class="utHai">
-      <div class="utThe"><div class="utTieu">🐚 Then</div>
-        <div class="big"><span class="utSo">1</span><span class="utMoc">In the past,</span> people used <span class="spO"></span> to pay.</div>
-        <div class="utChip goiY"><span>cowry shells</span><span>salt</span></div></div>
-      <div class="utThe"><div class="utTieu">📱 Now</div>
-        <div class="big"><span class="utSo">2</span><span class="utMoc">Today,</span> people use <span class="spO"></span> to pay.</div>
-        <div class="utChip goiY"><span>coins</span><span>cards</span><span>phone apps</span></div></div>
+      <div class="utThe"><div class="utBadge utB1"><i>1</i>🐚 Then</div>
+        <div class="big"><span class="utMoc">In the past,</span> people used <span class="spO"></span> to pay.</div>
+        <div class="ldMo"><div class="utChip"><span>cowry shells</span> · <span>salt</span></div></div></div>
+      <div class="utThe"><div class="utBadge utB2"><i>2</i>📱 Now</div>
+        <div class="big"><span class="utMoc">Today,</span> people use <span class="spO"></span> to pay.</div>
+        <div class="ldMo"><div class="utChip"><span>coins</span> · <span>cards</span> · <span>phone apps</span></div></div></div>
     </div>
-    <div class="big utThem"><span class="utSo utSoPhu">+1</span>Optional: I think paying with <span class="spO"></span> is <span class="spO"></span> <b>because</b> <span class="spO"></span>.</div>
-    <div class="sub rev utHelp">🔑 Sample answer: In the past, people used salt to pay. Today, people use phone apps to pay.</div>
+    <div class="utPhai"><div class="utBadge utB3"><i>3</i>💬 Your idea</div><div class="big utThem">I think paying with <span class="spO"></span> is <span class="spO"></span> <b>because</b> <span class="spO"></span>.</div><div class="utIdea"><div class="utIdeaDs"><div class="utChip"><b class="utIdeaNhan">paying with:</b> <span>cash</span> · <span>cards</span> · <span>phone apps</span></div><div class="utChip"><b class="utIdeaNhan">is:</b> <span>easy</span> · <span>fast</span> · <span>safe</span> · <span>convenient</span></div><div class="utChip"><b class="utIdeaNhan">because:</b> <span>you don't need to carry money</span><br><span>you can lose cash</span><br><span>it's quick at the shop</span></div></div></div></div>
+    <div class="sub rev utHelp">🔑 Sample answer: In the past, people used salt to pay. Today, people use phone apps to pay. ③ I think paying with phone apps is easy because you don't need to carry money.</div>
   </div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 End-of-lesson game · Word Hunt</div><div class="vgHang"></div>
   <h2>Find it fast 🔎</h2>
@@ -421,7 +417,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="crow" data-qn="90"><span class="qno">18</span>Scientists use weather data to <select class="gap" data-a="predict"><option value="">— choose —</option><option value="purchase">purchase</option><option value="decorate">decorate</option><option value="predict">predict</option><option value="owe">owe</option></select> how much rain will fall next week.</div>
     <div class="crow" data-qn="92"><span class="qno">19</span>Gold is <select class="gap" data-a="valuable"><option value="">— choose —</option><option value="local">local</option><option value="natural">natural</option><option value="close">close</option><option value="valuable">valuable</option></select>, so people keep it in a safe place.</div>
     <div class="crow" data-qn="107"><span class="qno">20</span>The shop sells <select class="gap" data-a="jewelry"><option value="">— choose —</option><option value="furniture">furniture</option><option value="equipment">equipment</option><option value="clothing">clothing</option><option value="jewelry">jewelry</option></select> such as silver bracelets and gold necklaces.</div>
-    <div class="crow" data-qn="108"><span class="qno">21</span>Before you <select class="gap" data-a="purchase"><option value="">— choose —</option><option value="arrive">arrive</option><option value="close">close</option><option value="purchase">purchase</option><option value="payment">payment</option></select> a new bike, compare the prices in two or three shops.</div>
+    <div class="crow" data-qn="108"><span class="qno">21</span>Before you <select class="gap" data-a="purchase"><option value="">— choose —</option><option value="arrive">arrive</option><option value="close">close</option><option value="purchase">purchase</option><option value="predict">predict</option></select> a new bike, compare the prices in two or three shops.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -433,7 +429,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Find it fast 🔎</h2>
 <div class="vi">👀 Đọc nghĩa tiếng Anh → chạm đúng từ / cụm từ có nghĩa ấy trong đoạn văn (đúng dạng chữ: có thể có -s, -ed…) ⏱</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
+  <div class="dictGhi">⭐ Bắt buộc ở nhà: làm xong cả 5 từ / cụm từ rồi bấm 📤 Nộp bài.</div>
   <div class="whCho"></div>
   <div class="grid">
     <div class="crow dictRow" data-qn="125" data-dt-a="0.00" data-dt-b="1.00"><span class="dictDau"><span class="qno">22</span></span>Find the word that means: <i class="whDich">near (adj.)</i> <input class="gap" data-a="close" readonly></div>
@@ -454,7 +450,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 1</div>
   <h2>Trước buổi học sau…</h2>
 <div class="vi">Việc cần làm trước buổi sau — làm ở nhà. Nộp trước hạn: cộng điểm thi đua buổi sau; nộp trễ chỉ được một nửa điểm.</div>
-  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại câu sai rồi nộp lại</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Extra · Vocabulary B (5 câu)</div><div class="btvnNut nv nvBat"><b class="nvSo">4</b>🔎 Word Hunt vòng 1 <span class="nvGhi">(nếu chưa nộp trên lớp)</span></div><details class="tuChon"><summary>Tự chọn · Optional (3)</summary><div class="btvnDong nv nvTu">🔎 Word Hunt · Round 2</div><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại câu sai rồi nộp lại</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>⭐ Extra · Vocabulary B (5 câu)</div><div class="btvnNut nv nvBat"><b class="nvSo">4</b>🔎 Word Hunt vòng 2</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
   <div class="sub">👋 Hẹn gặp em ở <span class="glow">Bài 2 — Likes, Dislikes &amp; Connectors</span>! ✍️</div>
 </section>
 </main>
@@ -469,7 +465,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2RWC1L1', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"mi": {"buoc": ["Ý chính phải đúng với cả bài, từ vỏ sò tới thẻ ngân hàng.", "Bài kể một chuỗi: vỏ sò → muối → tiền xu → thẻ.", "Câu nguồn: «Shells, salt, coins, credit cards—these have all been used as forms of money.»"], "vi_sao_sai": "Nhiều em chọn <b>b · People used shells and salt as money in the past</b> vì câu ấy đúng và dễ nhớ. Nhưng nó chỉ nói phần ĐẦU của chuỗi; ý chính phải bao cả chuỗi, tức là chuyện <i>thay đổi theo thời gian</i>."}, "tf26": {"buoc": ["Tìm <b>cowry shells</b> (vỏ ốc) ở đoạn 2. Câu hỏi có HAI việc: làm tiền và trang trí.", "Làm tiền: «people used cowry shells as money». Trang trí: «People used these shells to decorate clothing and jewelry».", "Cả hai việc đều có trong bài → <b>True</b>."], "vi_sao_sai": "Nhiều em chọn <b>False</b> vì tìm được một việc rồi dừng. Hai việc ấy nằm ở hai câu khác nhau trong đoạn 2. Câu hỏi có <b>and</b> thì kiểm đủ cả hai vế."}, "tf27": {"buoc": ["Tìm nơi người ta dùng vỏ ốc làm tiền ở đoạn 2.", "«They were a popular form of payment in areas close to the Indian and Pacific Oceans.»", "Nhiều vùng gần hai đại dương, không phải chỉ một nước → <b>False</b>."], "vi_sao_sai": "Nhiều em chọn <b>True</b> vì đoạn 2 có nhắc China. Nhưng China là ví dụ về nơi vỏ ốc ít gặp nên càng quý: «they were even more valuable». Chữ <b>only</b> trong câu hỏi là chỗ cần soi."}, "tf29": {"buoc": ["Tìm Turkey và China ở đoạn 4.", "Turkey: «a mix of gold and silver» = vàng và bạc. «In China, bronze was often used.» bronze = đồng.", "Hai nơi dùng kim loại khác nhau → <b>False</b>."], "vi_sao_sai": "Nhiều em chọn <b>True</b> vì hai nước đứng cạnh nhau trong cùng một đoạn. Câu ngay trước đã báo: «The material for coins depended on the place.» = chất liệu tuỳ từng nơi."}, "tf30": {"buoc": ["Tìm chữ <b>card</b> ở đoạn 5.", "«Instead of having to carry heavy coins and dirty bills, many people started to use a card.»", "Instead of = thay vì. Có thẻ thì khỏi mang tiền xu, tiền giấy → <b>True</b>."], "vi_sao_sai": "Nhiều em chọn <b>False</b> vì thấy «carry heavy coins» trong bài rồi nghĩ vẫn phải mang. Chữ <b>Instead of</b> đứng trước mới quyết định: việc sau nó là việc KHÔNG phải làm nữa."}, "#9.2": {"buoc": ["Vì sao ở Trung Quốc vỏ sò quý hơn?", "«where cowry shells were not <b>common</b>» → điền common."], "vi_sao_sai": "<b>valuable</b> là quý. Vỏ sò quý vì ở đó <b>hiếm</b>: not common."}, "#9.3": {"buoc": ["Muối làm thứ gì giữ được lâu hơn?", "«make <b>food</b> taste better and … last longer» → điền food."], "vi_sao_sai": "<b>silk</b> là thứ người ta đổi muối để lấy."}, "#9.4": {"buoc": ["Đổi muối lấy ba thứ: lụa, gia vị, và …", "«even <b>gold</b>» → điền gold."], "vi_sao_sai": "Tiền xu tới sau, ở đoạn 4."}, "#9.5": {"buoc": ["Một số đồng xu cổ nhất được làm ở đâu?", "«in what is now <b>Turkey</b>» → điền Turkey."], "vi_sao_sai": "Trung Quốc là nơi tiền xu làm bằng đồng, ở câu dưới."}, "#10.6": {"buoc": ["Tiền xu Trung Quốc làm bằng gì?", "«In China, <b>bronze</b> was often used» → điền bronze."], "vi_sao_sai": "Vàng và bạc là ở <b>Turkey</b>, nằm trong câu ngay trước."}, "#10.7": {"buoc": ["Hai loại thẻ ra đời khi nào?", "«in the <b>1950s</b> and 60s» → điền 1950s."], "vi_sao_sai": "Đề đã có «and 1960s», nên phần còn thiếu là chữ đứng trước."}, "#10.8": {"buoc": ["Có người đoán ta sẽ sống trong một thế giới thế nào?", "«living in a <b>cashless</b> world» → điền cashless."], "vi_sao_sai": "<b>phone</b> là cái điện thoại. Thế giới không dùng tiền mặt nữa thì gọi là cashless."}, "#18.17": {"buoc": ["Tiền giấy khác tiền xu ở chỗ làm bằng gì?", "Chất liệu là <b>material</b> → điền material."], "vi_sao_sai": "<b>payment</b> là việc trả tiền. Câu so metal với paper, tức là so chất liệu."}, "#18.18": {"buoc": ["Dùng số liệu thời tiết để <b>đoán</b> tuần tới.", "Dự đoán là <b>predict</b> → điền predict."], "vi_sao_sai": "<b>purchase</b> là mua, không ai mua lượng mưa."}, "#18.19": {"buoc": ["Vế sau: cất ở chỗ an toàn.", "Có giá trị là <b>valuable</b> → điền valuable."], "vi_sao_sai": "<b>close</b> là gần, không giải thích vì sao phải cất kỹ."}, "#18.20": {"buoc": ["Vòng tay bạc và dây chuyền vàng là gì?", "Đồ trang sức là <b>jewelry</b> → điền jewelry."], "vi_sao_sai": "<b>clothing</b> là quần áo. Vòng tay bạc, dây chuyền vàng là đồ trang sức."}, "#18.21": {"buoc": ["So giá ở hai ba tiệm trước khi làm gì?", "Mua là <b>purchase</b> → điền purchase."], "vi_sao_sai": "<b>payment</b> là danh từ. Sau you cần động từ: purchase a new bike."}, "#19.22": {"buoc": ["Cần tính từ nghĩa là <b>gần</b>.", "«in areas <b>close</b> to the Indian and Pacific Oceans» → điền close."], "vi_sao_sai": "<b>common</b> là phổ biến, nằm ở câu khác."}, "#19.23": {"buoc": ["Cần tính từ nghĩa là <b>đáng giá</b>.", "«they were even more <b>valuable</b>» → điền valuable."], "vi_sao_sai": "<b>popular</b> là được nhiều người thích, chưa chắc đắt tiền."}, "#19.24": {"buoc": ["Cần chữ nghĩa là <b>nhiều lần</b>.", "«bronze was <b>often</b> used» → điền often."], "vi_sao_sai": "<b>next</b> là tiếp theo, nói thứ tự. <b>often</b> nói làm nhiều lần."}, "#19.25": {"buoc": ["Cần động từ nghĩa là <b>mua</b>.", "«they could <b>purchase</b> items» → điền purchase."], "vi_sao_sai": "<b>carry</b> là mang theo, nói về tiền xu nặng."}, "#19.26": {"buoc": ["Cần động từ nghĩa là <b>nói trước điều sẽ xảy ra</b>.", "«Some people <b>predict</b> that …» → điền predict."], "vi_sao_sai": "<b>use</b> là dùng. Nói trước điều sẽ xảy ra là predict."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -622,9 +618,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -633,6 +629,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -655,17 +652,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

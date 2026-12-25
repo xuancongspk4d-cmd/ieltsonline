@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2RWC6L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -225,23 +227,27 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div id="vao"></div>
 <section class="phan" data-si="7" data-p="1">
 <div class="phead"><span class="pso">Phần 1/6</span> · Grammar B · sequence words · câu 1–4</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Skill · Describing a process</summary><div class="kick"><span class="dot"></span>Writing skill</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Skill · Describing a process</summary><div class="kick"><span class="dot"></span>Writing skill · use the pictures</div>
   <h2>Describing a process 🔧</h2>
-  <div class="vi">Giới thiệu quy trình · các bước theo thứ tự · kết bằng kết quả. Bài hướng dẫn dùng câu mệnh lệnh.</div>
-  <div class="card"><div class="sub">To describe a process: <b>1</b> Introduce what you will explain. <b>2</b> Give the steps in order: <i>First · Next · Then · After that · Finally</i>. <b>3</b> End with the result. Use imperatives for instructions.</div></div></details>
-<div class="cham"><div class="kick k-sky"><span class="dot"></span>Game 2 · put the steps in order</div>
+  <div class="vi">Giới thiệu quy trình · các bước theo thứ tự · kết bằng kết quả. Bài hướng dẫn dùng câu mệnh lệnh: động từ đứng ngay sau First, Next, Then.</div>
+  <div class="h6To" onclick="var b=event.target.closest('.rev-btn');if(b)b.nextElementSibling.classList.toggle('on')"><div class="h6Luat"><b>Introduce it</b> → <b>give the steps</b>: <i>First · Next · Then · After that · Finally</i> + a <b>verb</b> → <b>end with the result</b>.</div>
+  <div class="h6G h6G4"><span role="img" aria-label="planting a tree, one step, not in order"><svg width="48%" viewBox="0 0 340 254" aria-hidden="true"><clipPath id="h6tcA"><rect width="340" height="254" rx="16"/></clipPath><g clip-path="url(#h6tcA)"><rect width="340" height="254" fill="#dcebf7"/><rect y="154" width="340" height="100" fill="#c79a6b"/><path d="M0 154 H112 M232 154 H340" stroke="#5fae4f" stroke-width="13"/><path d="M112 154 Q112 228 172 228 Q232 228 232 154 Z" fill="#5d4024"/><path d="M113 178 Q122 228 172 228 Q222 228 231 178 Z" fill="#8a5f36"/><g transform="translate(172 160) scale(0.92)"><path d="M0 4 V-62 M0 -34 L-17 -54 M0 -42 L17 -62" fill="none" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round"/><circle cx="-23" cy="-72" r="24" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="23" cy="-72" r="24" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="0" cy="-96" r="28" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="-23" cy="-72" r="24" fill="#57b35c"/><circle cx="23" cy="-72" r="24" fill="#57b35c"/><circle cx="0" cy="-96" r="28" fill="#57b35c"/><path d="M-30 0 H30 Q30 34 0 36 Q-30 34 -30 0 Z" fill="#7a5230" stroke="#26324a" stroke-width="4" stroke-linejoin="round"/><path d="M-16 12 l8 10 M2 10 l-3 14 M16 12 l-6 11" stroke="#d9b98a" stroke-width="3.4" stroke-linecap="round"/></g><path d="M270 150 Q292 92.8 314 150 Z" fill="#8a5f36" stroke="#26324a" stroke-width="4" stroke-linejoin="round"/><g transform="translate(246 104) rotate(62)"><path d="M0 -20 V-112" stroke="#a5673f" stroke-width="9"/><path d="M-15 -114 H15" stroke="#a5673f" stroke-width="10" stroke-linecap="round"/><path d="M-18 -24 H18 V4 Q18 22 0 32 Q-18 22 -18 4 Z" fill="#b9c3cf" stroke="#26324a" stroke-width="4" stroke-linejoin="round"/><path d="M-15 8 Q-21 -20 0 -21 Q21 -20 15 8 Q0 18 -15 8 Z" fill="#8a5f36" stroke="#26324a" stroke-width="3"/></g><circle cx="206" cy="146" r="5.5" fill="#8a5f36" stroke="#26324a" stroke-width="2"/><circle cx="194" cy="164" r="5.5" fill="#8a5f36" stroke="#26324a" stroke-width="2"/><circle cx="214" cy="166" r="5.5" fill="#8a5f36" stroke="#26324a" stroke-width="2"/><path d="M312 112 Q306 54 242 62" fill="none" stroke="#d9480f" stroke-width="8" stroke-linecap="round"/><path d="M260 42 l-22 20 l24 17" fill="none" stroke="#d9480f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="34" cy="34" r="25" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><text x="34" y="45.5" font-family="Arial, sans-serif" font-weight="700" font-size="32" fill="#26324a" text-anchor="middle">A</text></svg></span> <span role="img" aria-label="planting a tree, one step, not in order"><svg width="48%" viewBox="0 0 340 254" aria-hidden="true"><clipPath id="h6tcB"><rect width="340" height="254" rx="16"/></clipPath><g clip-path="url(#h6tcB)"><rect width="340" height="254" fill="#dcebf7"/><rect y="154" width="340" height="100" fill="#c79a6b"/><path d="M0 154 H112 M232 154 H340" stroke="#5fae4f" stroke-width="13"/><path d="M112 154 Q112 228 172 228 Q232 228 232 154 Z" fill="#5d4024"/><path d="M252 150 Q292 46 332 150 Z" fill="#8a5f36" stroke="#26324a" stroke-width="4" stroke-linejoin="round"/><g transform="translate(78 122) scale(0.52)"><path d="M0 4 V-62 M0 -34 L-17 -54 M0 -42 L17 -62" fill="none" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round"/><circle cx="-23" cy="-72" r="24" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="23" cy="-72" r="24" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="0" cy="-96" r="28" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="-23" cy="-72" r="24" fill="#57b35c"/><circle cx="23" cy="-72" r="24" fill="#57b35c"/><circle cx="0" cy="-96" r="28" fill="#57b35c"/></g><path d="M52 122 H104 L96 150 H60 Z" fill="#d9480f" stroke="#26324a" stroke-width="4" stroke-linejoin="round"/><g transform="translate(172 192) rotate(0)"><path d="M0 -20 V-112" stroke="#a5673f" stroke-width="9"/><path d="M-15 -114 H15" stroke="#a5673f" stroke-width="10" stroke-linecap="round"/><path d="M-18 -24 H18 V4 Q18 22 0 32 Q-18 22 -18 4 Z" fill="#b9c3cf" stroke="#26324a" stroke-width="4" stroke-linejoin="round"/></g><path d="M206 126 Q222 72 262 84" fill="none" stroke="#d9480f" stroke-width="8" stroke-linecap="round"/><path d="M244 64 l22 21 l-25 17" fill="none" stroke="#d9480f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="214" cy="142" r="5.5" fill="#8a5f36" stroke="#26324a" stroke-width="2"/><circle cx="240" cy="116" r="5.5" fill="#8a5f36" stroke="#26324a" stroke-width="2"/></g><circle cx="34" cy="34" r="25" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><text x="34" y="45.5" font-family="Arial, sans-serif" font-weight="700" font-size="32" fill="#26324a" text-anchor="middle">B</text></svg></span> <span role="img" aria-label="planting a tree, one step, not in order"><svg width="48%" viewBox="0 0 340 254" aria-hidden="true"><clipPath id="h6tcC"><rect width="340" height="254" rx="16"/></clipPath><g clip-path="url(#h6tcC)"><rect width="340" height="254" fill="#dcebf7"/><rect y="154" width="340" height="100" fill="#c79a6b"/><path d="M0 154 H340" stroke="#5fae4f" stroke-width="13"/><path d="M118 160 Q172 128 226 160 Q172 172 118 160 Z" fill="#8a5f36" stroke="#26324a" stroke-width="3"/><g transform="translate(150 146) scale(0.98)"><path d="M0 4 V-62 M0 -34 L-17 -54 M0 -42 L17 -62" fill="none" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round"/><circle cx="-23" cy="-72" r="24" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="23" cy="-72" r="24" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="0" cy="-96" r="28" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="-23" cy="-72" r="24" fill="#57b35c"/><circle cx="23" cy="-72" r="24" fill="#57b35c"/><circle cx="0" cy="-96" r="28" fill="#57b35c"/></g><g transform="translate(272 84) rotate(-24)"><path d="M30 -20 Q64 -26 58 10 Q54 26 30 22" fill="none" stroke="#3b78c4" stroke-width="9"/><path d="M-28 14 L-66 -14" stroke="#3b78c4" stroke-width="12" stroke-linecap="round"/><path d="M-78 -8 L-60 -26" stroke="#3b78c4" stroke-width="13" stroke-linecap="round"/><rect x="-32" y="-28" width="64" height="56" rx="8" fill="#4c8fdb" stroke="#26324a" stroke-width="4"/></g><path d="M196 96 q-7 11 0 15 q7 -4 0 -15 Z" fill="#4dabf7" stroke="#1c6bb0" stroke-width="2"/><path d="M184 114 q-7 11 0 15 q7 -4 0 -15 Z" fill="#4dabf7" stroke="#1c6bb0" stroke-width="2"/><path d="M204 118 q-7 11 0 15 q7 -4 0 -15 Z" fill="#4dabf7" stroke="#1c6bb0" stroke-width="2"/><path d="M192 134 q-7 11 0 15 q7 -4 0 -15 Z" fill="#4dabf7" stroke="#1c6bb0" stroke-width="2"/><path d="M212 136 q-7 11 0 15 q7 -4 0 -15 Z" fill="#4dabf7" stroke="#1c6bb0" stroke-width="2"/></g><circle cx="34" cy="34" r="25" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><text x="34" y="45.5" font-family="Arial, sans-serif" font-weight="700" font-size="32" fill="#26324a" text-anchor="middle">C</text></svg></span> <span role="img" aria-label="planting a tree, one step, not in order"><svg width="48%" viewBox="0 0 340 254" aria-hidden="true"><clipPath id="h6tcD"><rect width="340" height="254" rx="16"/></clipPath><g clip-path="url(#h6tcD)"><rect width="340" height="254" fill="#dcebf7"/><rect y="154" width="340" height="100" fill="#c79a6b"/><path d="M0 154 H112 M232 154 H340" stroke="#5fae4f" stroke-width="13"/><path d="M112 154 Q112 228 172 228 Q232 228 232 154 Z" fill="#5d4024"/><path d="M252 150 Q292 46 332 150 Z" fill="#8a5f36" stroke="#26324a" stroke-width="4" stroke-linejoin="round"/><g transform="translate(172 112) scale(0.8)"><path d="M0 4 V-62 M0 -34 L-17 -54 M0 -42 L17 -62" fill="none" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round"/><circle cx="-23" cy="-72" r="24" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="23" cy="-72" r="24" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="0" cy="-96" r="28" fill="#57b35c" stroke="#2f7d3a" stroke-width="7"/><circle cx="-23" cy="-72" r="24" fill="#57b35c"/><circle cx="23" cy="-72" r="24" fill="#57b35c"/><circle cx="0" cy="-96" r="28" fill="#57b35c"/><path d="M-30 0 H30 Q30 34 0 36 Q-30 34 -30 0 Z" fill="#7a5230" stroke="#26324a" stroke-width="4" stroke-linejoin="round"/><path d="M-16 12 l8 10 M2 10 l-3 14 M16 12 l-6 11" stroke="#d9b98a" stroke-width="3.4" stroke-linecap="round"/></g><path d="M104 82 L104 134 M115.0 118.6 L104 134 L93.0 118.6" fill="none" stroke="#d9480f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 82 L240 134 M251.0 118.6 L240 134 L229.0 118.6" fill="none" stroke="#d9480f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="34" cy="34" r="25" fill="#ffd45c" stroke="#26324a" stroke-width="3"/><text x="34" y="45.5" font-family="Arial, sans-serif" font-weight="700" font-size="32" fill="#26324a" text-anchor="middle">D</text></svg></span></div>
+  <div class="h6Viec"><b>①</b> Put the pictures in order. Type four letters. <details><summary>Reveal</summary><div> ✅ B → D → A → C</div></details></div>
+  <div class="card h6K"><span class="h6B">②</span> <b>Choose one gap. Type the step:</b> This is how to plant a tree. <b>First, dig</b> a hole. <b>Next,</b> ___. <b>Then</b> ___. <b>Finally,</b> ___. Now our street is greener! <details><summary>Reveal</summary><div> ✅ Next, put the tree in the hole. Then put the soil back. Finally, water the tree.</div></details></div>
+  <div class="sub goiY">💡 put · water &nbsp;|&nbsp; the tree · the hole · the soil · back</div></div></details>
+<div class="cham"><div class="kick k-sky"><span class="dot"></span>Practice · put the steps in order</div>
   <div></div>
   <h2>“Steps to Becoming a Civil Engineer”</h2>
-  <div class="sub">Tap a word, then tap a gap.<span class="vi">Bấm từ rồi bấm chỗ trống.</span></div>
+  <div class="sub">Choose a word in each gap.<span class="vi">Bấm vào chỗ trống, chọn từ.</span></div>
   <div id="chips2">
-    <span class="tuchip">First,</span><span class="tuchip">Next,</span>
-    <span class="tuchip">Then</span><span class="tuchip">Finally,</span>
+    <span class="tuchip">Next,</span><span class="tuchip">Finally,</span>
+    <span class="tuchip">Then</span><span class="tuchip">First,</span>
   </div>
   <div class="grid">
-    <div class="sub" data-qn="23"><span class="qno">1</span>• <select class="blank" data-w="First,"><option value="">— chọn —</option><option>First,</option><option>Next,</option><option>Then</option><option>Finally,</option></select> do some research. Read about what civil engineers do and what skills they need.</div>
-    <div class="sub" data-qn="24"><span class="qno">2</span>• <select data-doicho="dc1" class="blank" data-w="Next,"><option value="">— chọn —</option><option>First,</option><option>Next,</option><option>Then</option><option>Finally,</option></select> think about your own skills and interests. Do you enjoy math and science?</div>
-    <div class="sub" data-qn="25"><span class="qno">3</span>• <select data-doicho="dc1" class="blank" data-w="Then"><option value="">— chọn —</option><option>First,</option><option>Next,</option><option>Then</option><option>Finally,</option></select> talk to people who work as civil engineers. They can give you valuable advice.</div>
-    <div class="sub" data-qn="26"><span class="qno">4</span>• <select class="blank" data-w="Finally,"><option value="">— chọn —</option><option>First,</option><option>Next,</option><option>Then</option><option>Finally,</option></select> if you decide that civil engineering is for you, find a school with a civil engineering program.</div>
+    <div class="sub" data-qn="23"><span class="qno">1</span><select class="blank" data-w="First,"><option value="">— chọn —</option><option>Next,</option><option>Finally,</option><option>Then</option><option>First,</option></select> do some research. Read about what civil engineers do and what skills they need.</div>
+    <div class="sub" data-qn="24"><span class="qno">2</span><select data-doicho="dc1" class="blank" data-w="Next,"><option value="">— chọn —</option><option>Next,</option><option>Finally,</option><option>Then</option><option>First,</option></select> think about your own skills and interests. Do you enjoy math and science?</div>
+    <div class="sub" data-qn="25"><span class="qno">3</span><select data-doicho="dc1" class="blank" data-w="Then"><option value="">— chọn —</option><option>Next,</option><option>Finally,</option><option>Then</option><option>First,</option></select> talk to people who work as civil engineers. They can give you valuable advice.</div>
+    <div class="sub" data-qn="26"><span class="qno">4</span><select class="blank" data-w="Finally,"><option value="">— chọn —</option><option>Next,</option><option>Finally,</option><option>Then</option><option>First,</option></select> if you decide that civil engineering is for you, find a school with a civil engineering program.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -287,14 +293,14 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="gc">✔ Most 2+ syllable adjectives → more — <i>common → more common</i></div>
     <div class="gc">⚠ Irregular — <i>good → better · bad → worse · far → farther</i></div>
   </div>
-  <details class="gmGoi" data-gm="A2RWCH6L2-NP"><summary class="gmNut">📖 More: examples · less</summary><div class="gt"><div class="gc"><b>More examples</b><br>high → higher · cold → colder<br>deadly → deadlier<br>important → more important<br>far → farther / <b>further</b></div><div class="gc"><b>The opposite of more is less</b> — syllables do not matter:<br>less cold · less common · less difficult</div></div></details></details>
-<div class="cham"><div class="kick k-green"><span class="dot"></span>Game 1 · circle the correct comparative</div>
+  <details class="gmGoi" data-gm="A2RWCH6L2-NP"><summary class="gmNut">📖 More: examples · less</summary><div class="gt"><div class="gc"><b>More examples</b><br>high → higher · cold → colder<br>deadly → deadlier<br>important → more important<br>far → farther / <b>further</b></div> <div class="gc"><b>The opposite of more is less</b> — syllables do not matter:<br>less cold · less common · less difficult</div></div></details></details>
+<div class="cham"><div class="kick k-green"><span class="dot"></span>Practice · choose the correct comparative</div>
   <h2>One syllable, or more? 🧩</h2>
   <div class="sub">Count the syllables, then choose <b>A</b>, <b>B</b> or <b>C</b>.<span class="vi">Đếm âm tiết rồi chọn A, B hay C.</span></div>
   <div class="grid">
     <div class="crow" data-qn="13"><span class="qno">7</span>The Golden Gate Bridge is <span class="qopt inline" data-q="a2">A · famous than</span><span class="qopt inline" data-q="a2" data-ok="">B · more famous than</span><span class="qopt inline" data-q="a2">C · famouser than</span> the Chesapeake Bay Bridge.</div>
     <div class="crow" data-qn="15"><span class="qno">8</span>Building the Channel Tunnel was <span class="qopt inline" data-q="a4" data-ok="">A · more complicated than</span><span class="qopt inline" data-q="a4">B · complicated than</span><span class="qopt inline" data-q="a4">C · complicateder than</span> building the Holland Tunnel.</div>
-    <div class="crow" data-qn="16"><span class="qno">9</span>Getting an engineering license is <span class="qopt inline" data-q="a5">A · more long than</span><span class="qopt inline" data-q="a5">B · long than</span><span class="qopt inline" data-q="a5" data-ok="">C · longer than</span> getting a driver’s license.</div>
+    <div class="crow" data-qn="16"><span class="qno">9</span>Getting an engineering license takes <span class="qopt inline" data-q="a5">A · more long than</span><span class="qopt inline" data-q="a5">B · long than</span><span class="qopt inline" data-q="a5" data-ok="">C · longer than</span> getting a driver’s license.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
@@ -302,32 +308,25 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <section class="phan" data-si="11" data-p="4">
 <div class="phead"><span class="pso">Phần 4/6</span> · Grammar C · what is compared? · câu 10–12</div>
 
-<div class="cham"><div class="kick k-amber"><span class="dot"></span>Game 3 · 🔍 what is being compared?</div>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>🔍 Practice · what is being compared?</div>
   <h2>The Seven Wonders of the Modern World</h2>
 <div class="vi">Chọn hai thứ đang được so sánh trong mỗi câu.</div>
   <div>
-    <div><div>
-      <div>
+    <div><div class="sd4"><div>
         <div>1. First,</div>
         <div>they determined which structures were completed. Were some structures marvelous but unfinished?</div>
-      </div>
-      <div>→</div>
-      <div>
+      </div> <div class="mt">→</div> <div>
         <div>2. Then</div>
-        <div>they thought about the design. Was one project’s design <b>more unique</b> than other designs?</div>
-      </div>
-      <div>
-        <div>4. Finally,</div>
-        <div>they considered how the structure has benefitted society. For example, has it helped people or made life <b>easier</b>?</div>
-      </div>
-      <div>←</div>
-      <div>
+        <div>they thought about the design. Was one project’s design <b>more unusual</b> than other designs?</div>
+      </div> <div class="mt mtD">→</div> <div class="o3">
         <div>3. Next,</div>
         <div>they looked at the engineering challenges. Was one project <b>more difficult</b> than another project?</div>
-      </div>
-    </div></div>
+      </div> <div class="mt oL">←</div> <div class="o4">
+        <div>4. Finally,</div>
+        <div>they considered how the structure has benefitted society. For example, has it helped people or made life <b>easier</b>?</div>
+      </div></div></div>
     <div>
-      <div class="card"><div class="sub"><b>Step 2</b> · “Was one project’s design <b>more unique</b> than other designs?”</div>
+      <div class="card"><div class="sub"><b>Step 2</b> · “Was one project’s design <b>more unusual</b> than other designs?”</div>
         <div class="crow" data-qn="86"><span class="qno">10</span><select class="gap" data-a="one project’s design vs other designs"><option value="">— choose —</option><option value="one country vs another country">one country vs another country</option><option value="one project’s design vs other designs">one project’s design vs other designs</option><option value="life before vs life after the structure">life before vs life after the structure</option><option value="the cost vs the benefit">the cost vs the benefit</option></select></div></div>
       <div class="card"><div class="sub"><b>Step 3</b> · “Was one project <b>more difficult</b> than another project?”</div>
         <div class="crow" data-qn="87"><span class="qno">11</span><select class="gap" data-a="one project’s challenges vs another project’s"><option value="">— choose —</option><option value="a design vs other designs">a design vs other designs</option><option value="the listed structures vs newer ones">the listed structures vs newer ones</option><option value="one project’s challenges vs another project’s">one project’s challenges vs another project’s</option><option value="life before vs life after">life before vs life after</option></select></div></div>
@@ -341,24 +340,24 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 </section>
 <section class="phan" data-si="18" data-p="5" id="extra">
 <div class="phead"><span class="pso">Phần 5/6 · EXTRA</span> · 📖 Earthquakes · read to write · câu 13–15</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🗺 Plan + write</summary><div class="kick k-green"><span class="dot"></span>🗺 Plan + write · two sentences now, the paragraph at home</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🗺 Plan + write</summary><div class="kick k-green"><span class="dot"></span>🗺 Plan + write · two sentences</div>
   <h2>Explain how to do something 🔧</h2>
-<div class="vi">Ở lớp: lập bảng hỏi–đáp rồi viết MỘT câu mở đầu. Đoạn văn làm ở nhà.</div>
+<div class="vi">Ở lớp: lập bảng hỏi–đáp rồi viết HAI câu: một câu giới thiệu + một câu «First, …». Đoạn văn làm ở nhà.</div>
   <div class="sub">What are you great at doing or making? Teach your reader, <b>step by step</b>.</div>
   <div class="grid twocol">
     <div class="card"><div class="big">1 · Q&amp;A chart 🧠</div>
-      <div class="sub">Model — <i>how to create good study habits:</i> manage time → form study groups → take notes and review → talk with professors</div>
+      <div class="sub">Model — <i>how to create good study habits:</i> manage time → form study groups → take notes and review → talk with teachers</div>
       <div>
       </div>
     </div>
     <div class="card"><div class="big">2 · Write TWO sentences ✍️</div>
-      <div class="sub">Introduce the process first: <i>What is the difference between a good student and a better one? The answer is simply study skills. First, …</i></div>
-      <div class="wcount"><span class="n">0</span><span class="tgt">/ 15–45 words</span></div></div>
+      <div class="sub">Introduce the process first: <i>Good study habits make you a better student. First, manage your time: make a plan for the week.</i></div>
+      <div class="wcount"><span class="n">0</span> <span class="tgt">/ 15–45 words</span></div></div>
   </div>
-  <div class="pill amber">✅ Check: indented ✔ · <b>instructional process</b> ✔ · <b>sequence words</b> ✔ · <b>comparative adjectives</b> ✔ · capital letter + period ✔</div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Read – correct – rewrite</summary><div class="kick k-green"><span class="dot"></span>✍ Read – correct – rewrite</div>
+  <div class="pill amber">✅ Check: <b>introduces the process</b> ✔ · <b>sequence word</b> ✔ · <b>one comparative</b> in the right form ✔ · capital letter + period ✔</div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Read – correct – rewrite</summary><div class="kick k-green"><span class="dot"></span>✍ Read – correct – rewrite</div>
   <h2>Check your two sentences ✅</h2>
-  <div class="vi">Đọc nhỏ hai câu, kiểm 4 ô, sửa MỘT chỗ, đọc lại. Câu đúng, rõ thì không tìm lỗi cho đủ bước.</div>
-  <div class="card"><div class="sub">1 · Read your sentences quietly.<br>2 · Check: ☐ introduces the process ☐ sequence word ☐ one comparative in the right form ☐ capital letter + full stop<br>3 · Fix one thing.<br>4 · Read it again.</div></div></details>
+  <div class="vi">Đọc nhỏ hai câu, kiểm 4 ô, sửa MỘT chỗ, đọc lại. Nếu hai câu đã đúng và rõ thì giữ nguyên, không cần cố tìm lỗi.</div>
+  <div class="card"><div class="sub">1 · Read your sentences quietly.<br>2 · Check: ☐ introduces the process ☐ sequence word ☐ one comparative in the right form ☐ capital letter + period<br>3 · Fix one thing if you need to.<br>4 · Read them again. &nbsp; 👂 <b>While you listen:</b> what is the first step? Type it.</div></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">In Need of Earthquake-Resistant Buildings</div>
@@ -366,6 +365,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <div class="rbanner"></div>
         <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">In January 2010, there was an <b class="rw" data-nghia="a strong and sudden shaking of the ground">earthquake</b> in Haiti.</span> <span class="rs">Buildings fell, bridges and roads were destroyed, and more than 200,000 people died.</span> <span class="rs">Measuring 7.0 on the Richter scale, it was the <b class="rw" data-nghia="most likely to cause death">deadliest</b> earthquake the Caribbean island had experienced.</span> <span class="rs">A month later, there was a <b>more powerful</b> earthquake in the South American country of Chile.</span> <span class="rs">It measured 8.8.</span> <span class="rs">Again there was <b class="rw" data-nghia="harm that has been done to something">damage</b>, but this time, 700 people died.</span> <span class="rs">How was a <b>smaller</b> earthquake <b>deadlier</b> than a <b>larger</b> one?</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">For one thing, the Haitian earthquake was close to its capital, Port-au-Prince, where about 2.5 million people live and work.</span> <span class="rs">Also, the capital is near a fault—an area where earthquakes are more likely.</span> <span class="rs">But the main reason was poor construction—most buildings were not earthquake-resistant.</span> <span class="rs">In other words, they weren’t built to <b class="rw" data-nghia="to continue to live after an accident, illness, etc.">survive</b> an earthquake.</span> <span class="rs">Many Haitians earn less than $2 a day and have little to spend on housing.</span> <span class="rs">In Chile, however, a <b>richer</b> country with <b>stricter</b> building rules, most of the buildings remained standing, resulting in <b>fewer</b> deaths.</span></span></p>
+        <div class="soNay" data-va="VA-DUETV10-25-12">📌 The book uses an early number. Later, Chile checked again: 525 people died.</div>
       </div>
     </div>
     <div class="rws-right">
@@ -380,8 +380,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
           <div class="qopt" data-q="w1">C · buildings</div></div>
         <div class="qitem" data-qn="32"><div class="qt"><span class="qno">14</span>There were fewer deaths in Chile because ___ .</div>
           <div class="qopt" data-q="w2" data-ok="">A · the buildings were more earthquake-resistant</div>
-          <div class="qopt" data-q="w2">B · people had better jobs</div>
-          <div class="qopt" data-q="w2">C · the civil engineers are trained better</div></div>
+          <div class="qopt" data-q="w2">B · the earthquake there was smaller</div>
+          <div class="qopt" data-q="w2">C · the civil engineers were trained better</div></div>
       </div>
       <div class="qgroup">
         <div class="qhead">Question 15 · Find the comparative</div>
@@ -419,11 +419,11 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>✍️ Viết bài về nhà rồi bấm nộp</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
   <div class="grid btvnViet"><div class="card">
       <div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div>
-      <div class="sub">✍️ Hoàn thành <b>đoạn văn hướng dẫn</b> — giải thích cách làm một việc em giỏi, có đủ từ chỉ thứ tự (First, Next, Then, Finally) và ít nhất một tính từ so sánh hơn.</div>
+      <div class="sub">✍️ Hoàn thành <b>đoạn văn hướng dẫn</b> (6–8 câu) — giải thích cách làm một việc em giỏi, có đủ từ chỉ thứ tự (First, Next, Then, Finally) và ít nhất một tính từ so sánh hơn.</div>
     </div></div>
   <div class="sub">👋 Hẹn gặp em ở <span class="glow">Bài 3 — Apply Your Skills: A Greener Olympics</span>! ✍️</div>
 <div class="vnNha"><div class="big">Viết đoạn văn của em ở đây rồi bấm nộp</div><textarea id="vnDoan" placeholder="Write your paragraph here… · Viết đoạn văn của em ở đây"></textarea>
-<div id="vnDem" class="vi" data-can="từ 40 chữ được cộng học bổng">0 câu · 0 chữ (từ 40 chữ được cộng học bổng)</div><button type="button" class="vnNut" id="vnNop">📤 Nộp bài về nhà</button> <span id="vnBao"></span></div></section>
+<div id="vnDem" class="vi" data-can="cần 6–8 câu · từ 40 chữ được cộng học bổng">0 câu · 0 chữ (cần 6–8 câu · từ 40 chữ được cộng học bổng)</div><button type="button" class="vnNut" id="vnNop">📤 Nộp bài về nhà</button> <span id="vnBao"></span></div></section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
 <script>
@@ -436,7 +436,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2RWC6L2', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {"a2": {"cau": "The Golden Gate Bridge is ___ the Chesapeake Bay Bridge.", "dung": "B · more famous than", "nhieu": "A · famous than", "buoc": ["<b>famous</b> — 2 âm tiết, không đuôi -y → từ dài.", "Từ dài → more + tính từ + than.", "→ more famous than."], "vi_sao_sai": "Chọn <b>famous than</b> là thiếu hẳn dấu hiệu so sánh — than không đủ một mình. <b>famouser</b> gắn -er vào từ dài — không có dạng này."}, "a4": {"cau": "Building the Channel Tunnel was ___ building the Holland Tunnel.", "dung": "A · more complicated than", "nhieu": "C · complicateder than", "buoc": ["<b>complicated</b> — 4 âm tiết (com-pli-ca-ted) → từ dài.", "Từ dài → more … than.", "→ more complicated than."], "vi_sao_sai": "Chọn <b>complicateder</b> vì nhớ luật -er nhưng quên đếm âm tiết: -er chỉ cho từ MỘT âm tiết. <b>complicated than</b> thiếu more — so sánh cần HAI phần: đổi tính từ + than."}, "a5": {"cau": "Getting an engineering license is ___ getting a driver’s license.", "dung": "C · longer than", "nhieu": "A · more long than", "buoc": ["<b>long</b> — 1 âm tiết.", "1 âm tiết → -er.", "→ longer than."], "vi_sao_sai": "Chọn <b>more long</b> vì quen dùng more. Từ ngắn không dùng more. <b>long than</b> thiếu -er nên chưa phải so sánh."}, "v1": {"cau": "Steel is ___ concrete in an earthquake.", "dung": "B · stronger than", "nhieu": "A · more strong than", "buoc": ["<b>strong</b> — 1 âm tiết.", "1 âm tiết → -er.", "→ stronger than."], "vi_sao_sai": "Chọn <b>more strong</b> vì quen dùng more. Từ ngắn không dùng more. <b>strongger</b> nhân đôi phụ âm sai — chỉ nhân đôi khi từ kết thúc bằng nguyên âm + phụ âm (big → bigger)."}, "v2": {"cau": "This new sofa is ___ the old one.", "dung": "C · more comfortable than", "nhieu": "A · comfortabler than", "buoc": ["<b>comfortable</b> — 3–4 âm tiết → từ dài.", "Từ dài → more … than.", "→ more comfortable than."], "vi_sao_sai": "Chọn <b>comfortabler</b> vì gắn -er theo thói quen. Từ dài không thêm -er. <b>comfortable than</b> thiếu more."}, "v3": {"cau": "A small house is ___ to heat.", "dung": "A · easier", "nhieu": "B · more easier", "buoc": ["<b>easy</b> — đuôi -y.", "y → i + -er.", "→ easier (câu này không có «than» vì không nêu vế so sánh)."], "vi_sao_sai": "Chọn <b>more easier</b> — đã có -er thì không thêm more. <b>easyer</b> quên đổi y → i."}, "v4": {"cau": "Insulated windows are ___ old ones.", "dung": "C · better than", "nhieu": "A · gooder than", "buoc": ["<b>good</b> là từ BẤT QUY TẮC.", "good → better (không -er, không more).", "→ better than."], "vi_sao_sai": "Chọn <b>gooder</b> hay <b>more good</b> là áp luật thường vào từ bất quy tắc. Ba từ cần thuộc lòng: good → better, bad → worse, far → farther."}, "v5": {"cau": "Air quality in a big city is often ___ in the countryside.", "dung": "A · worse than", "nhieu": "B · badder than", "buoc": ["<b>bad</b> — bất quy tắc.", "bad → worse.", "→ worse than."], "vi_sao_sai": "Chọn <b>badder</b> hay <b>more bad</b> — cả hai đều không đúng. bad → worse, cùng nhóm với good → better."}, "v6": {"cau": "Recycling glass is ___ than recycling plastic.", "dung": "B · less difficult", "nhieu": "C · less difficulter", "buoc": ["So sánh «ít hơn»: <b>less</b> + tính từ GIỮ NGUYÊN.", "Với less, số âm tiết không quan trọng.", "→ less difficult."], "vi_sao_sai": "Chọn <b>less difficulter</b> là so sánh hai lần — less đã đủ, tính từ giữ nguyên. <b>difficulter</b> gắn -er vào từ 3 âm tiết — không có dạng này."}, "x1": {"cau": "“Was one project’s design more unique than other designs?” — what is being compared?", "dung": "one project’s design vs other designs", "nhieu": "one country vs another country", "buoc": ["Tìm cụm in đậm: <b>more unique</b>.", "Hỏi: cái gì «unique hơn»? → <b>one project’s design</b>.", "Hơn cái gì? → <b>other designs</b>."], "vi_sao_sai": "Chọn <b>one country vs another country</b> vì nghĩ tới các nước có công trình. Câu không nhắc nước nào — hai vế so sánh đều là THIẾT KẾ."}, "x2": {"cau": "“Was one project more difficult than another project?” — what is being compared?", "dung": "one project’s challenges vs another project’s", "nhieu": "a design vs other designs", "buoc": ["Cụm in đậm: <b>more difficult</b> — khó hơn.", "Bước 3 nói về «the engineering challenges» — thử thách kỹ thuật.", "→ thử thách của dự án này so với thử thách của dự án kia."], "vi_sao_sai": "Chọn <b>a design vs other designs</b> vì nhớ câu trước (bước 2). Bước 3 không nói về thiết kế mà về độ KHÓ — thử thách kỹ thuật của từng dự án."}, "x3": {"cau": "“has it made life easier?” → so với cái gì?", "dung": "life before the structure", "nhieu": "life in another country", "buoc": ["\"it\" = công trình. Câu hỏi: nó làm đời sống dễ hơn — dễ hơn SO VỚI lúc nào?", "Có công trình rồi so với chưa có công trình.", "→ life before the structure."], "vi_sao_sai": "<b>life in another country</b> — bài không so hai nước. So sánh ở đây là TRƯỚC và SAU khi xây, cùng một nơi."}};
+  var LG = {"a2": {"buoc": ["<b>famous</b> — 2 âm tiết, không đuôi -y → từ dài.", "Từ dài → more + tính từ + than.", "→ more famous than."], "vi_sao_sai": "Chọn <b>famous than</b> là thiếu hẳn dấu hiệu so sánh — than không đủ một mình. <b>famouser</b> gắn -er vào từ dài — không có dạng này."}, "a4": {"buoc": ["<b>complicated</b> — 4 âm tiết (com-pli-ca-ted) → từ dài.", "Từ dài → more … than.", "→ more complicated than."], "vi_sao_sai": "Chọn <b>complicateder</b> vì nhớ -er mà quên đếm âm tiết: -er dùng cho từ ngắn như tall, hay từ hai âm tiết đuôi -y như busy. complicated có bốn âm tiết nên dùng more. <b>complicated than</b> thiếu more."}, "a5": {"buoc": ["<b>long</b> — 1 âm tiết.", "1 âm tiết → -er.", "→ longer than."], "vi_sao_sai": "Chọn <b>more long</b> vì quen dùng more. long chỉ có một âm tiết nên thêm -er: longer. <b>long than</b> thiếu -er nên chưa phải so sánh."}, "v1": {"buoc": ["<b>strong</b> — 1 âm tiết.", "1 âm tiết → -er.", "→ stronger than."], "vi_sao_sai": "Chọn <b>more strong</b> vì quen dùng more. Từ ngắn thì thêm -er. <b>strongger</b> gấp đôi chữ g là thừa: chỉ gấp đôi khi cuối từ là một nguyên âm + một phụ âm, như big → bigger."}, "v2": {"buoc": ["<b>comfortable</b> — 3–4 âm tiết → từ dài.", "Từ dài → more … than.", "→ more comfortable than."], "vi_sao_sai": "Chọn <b>comfortabler</b> vì gắn -er theo thói quen. Từ dài không thêm -er. <b>comfortable than</b> thiếu more."}, "v3": {"buoc": ["<b>easy</b> — đuôi -y.", "y → i + -er.", "→ easier (câu này không có «than» vì không nêu vế so sánh)."], "vi_sao_sai": "Chọn <b>more easier</b> — đã có -er thì không thêm more. <b>easyer</b> quên đổi y → i."}, "v4": {"buoc": ["<b>good</b> là từ BẤT QUY TẮC.", "good → better (không -er, không more).", "→ better than."], "vi_sao_sai": "Chọn <b>gooder</b> hay <b>more good</b> là áp luật thường vào từ bất quy tắc. Ba từ cần thuộc lòng: good → better, bad → worse, far → farther."}, "v5": {"buoc": ["<b>bad</b> — bất quy tắc.", "bad → worse.", "→ worse than."], "vi_sao_sai": "Chọn <b>badder</b> hay <b>more bad</b> — cả hai đều không đúng. bad → worse, cùng nhóm với good → better."}, "v6": {"buoc": ["So sánh «ít hơn»: <b>less</b> + tính từ GIỮ NGUYÊN.", "Với less, số âm tiết không quan trọng.", "→ less difficult."], "vi_sao_sai": "Chọn <b>less difficulter</b> là so sánh hai lần — less đã đủ, tính từ giữ nguyên. <b>difficulter</b> gắn -er vào từ 3 âm tiết — không có dạng này."}, "g2": {"buoc": ["Nhớ TIP của bài: nói <b>quy trình gì</b> TRƯỚC khi vào các bước.", "Tìm câu báo «sắp có các bước» — câu có chữ <b>follow these steps</b>.", "→ câu thứ tư của đoạn mở: C."], "vi_sao_sai": "Chọn <b>B</b> vì câu ấy giải thích green home là gì. Nhưng giải thích một khái niệm chưa phải là giới thiệu quy trình — chỉ câu C mới báo cho người đọc rằng các bước sắp tới. <b>A</b> nói lý do mọi người quan tâm, cũng chưa nói tới bước nào."}, "g5": {"buoc": ["Đọc câu kết của bài mẫu.", "«Following these steps will not only help save the environment, but also help you save money.»", "<b>not only … but also</b> = CẢ HAI cái lợi → A."], "vi_sao_sai": "Chọn <b>B</b> vì tiết kiệm tiền là cái lợi cụ thể nhất. Nhưng «not only … but also» nói có cả hai — và chính việc giúp môi trường là lý do bài mang tên «Green Home». <b>C</b> là một BƯỚC (bước 5), không phải kết quả."}, "w1": {"buoc": ["Hỏi: HAI thứ được đặt cạnh nhau trong đoạn 1 là gì?", "«A month later, there was a more powerful earthquake in … Chile.» · «How was a smaller earthquake deadlier than a larger one?»", "Đoạn so hai TRẬN động đất — ở Haiti và ở Chile."], "vi_sao_sai": "Chọn <b>cities</b> vì có tên nơi chốn. Nhưng Haiti và Chile là hai nước, và chúng chỉ là nơi xảy ra; thứ được đem so (mạnh hơn, chết nhiều hơn) là hai trận động đất. <b>buildings</b> là chuyện của đoạn 2."}, "w2": {"buoc": ["Câu hỏi <b>Why</b> — chờ chữ \"because\" hoặc cụm chỉ nguyên nhân.", "Câu nguồn: «In Chile, however, a richer country with stricter building rules, most of the buildings remained standing, resulting in fewer deaths.»", "Nhà đứng vững vì luật xây dựng chặt hơn."], "vi_sao_sai": "Nhiều em chọn <b>B</b> vì nghĩ động đất nhỏ thì ít người chết. Bài nói ngược lại: trận ở Chile mạnh hơn, 8.8 so với 7.0. <b>C</b> nghe hợp lý, nhưng bài chỉ nói về luật xây dựng, không nói kỹ sư được đào tạo ra sao."}, "#7.1": {"buoc": ["Đây là việc <b>đầu tiên</b>: tìm hiểu nghề.", "Mở đầu dùng First → điền First,"], "vi_sao_sai": "<b>Finally</b> dành cho bước cuối cùng."}, "#7.2": {"buoc": ["Đã tìm hiểu rồi, giờ nghĩ về mình.", "Bước tiếp theo là Next → điền Next,"], "vi_sao_sai": "<b>First</b> dùng cho bước một. Next, và Then đổi chỗ cho nhau vẫn đúng."}, "#7.3": {"buoc": ["Bước thứ ba: nói chuyện với người trong nghề.", "Tiếp nữa là Then → điền Then"], "vi_sao_sai": "<b>Finally</b> để dành cho bước cuối. Next, và Then đổi chỗ cho nhau vẫn đúng."}, "#7.4": {"buoc": ["Câu này nói tới việc <b>chọn trường</b>, sau khi đã quyết.", "Bước cuối là Finally → điền Finally,"], "vi_sao_sai": "<b>Next</b> là bước tiếp theo. Đây là bước cuối trong bốn bước nên dùng Finally."}, "#11.10": {"buoc": ["Đọc hai bên chữ <b>than</b>.", "«one project’s <b>design</b> … than <b>other designs</b>» → điền one project’s design vs other designs."], "vi_sao_sai": "Câu này so <b>thiết kế</b>, không so trước với sau."}, "#11.11": {"buoc": ["Có chữ <b>difficult</b>: so độ khó của hai dự án.", "«one project … than <b>another project</b>» → điền one project’s challenges vs another project’s."], "vi_sao_sai": "Câu nói về độ <b>khó</b>, không nói về thiết kế nữa."}, "#11.12": {"buoc": ["Có chữ <b>easier</b>: cuộc sống dễ hơn so với lúc nào?", "Dễ hơn so với <b>trước khi có công trình</b> → điền life before the structure vs life after it."], "vi_sao_sai": "Đọc kỹ: câu hỏi về <b>cuộc sống</b>, không hỏi về hai công trình."}, "#18.15": {"buoc": ["Chile có quy định xây dựng thế nào?", "«a richer country with <b>stricter</b> building rules» → điền stricter."], "vi_sao_sai": "<b>richer</b> tả <b>nước</b> Chile, còn đề hỏi về <b>rules</b>."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -589,9 +589,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -600,6 +600,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -622,17 +623,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

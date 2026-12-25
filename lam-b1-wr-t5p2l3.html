@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; }</style></head>
 <body data-lesson="B1WRT5P2L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -242,8 +244,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Read the table before you write 🔍</h2>
   <div>Table 1: Number of Large- and Medium-Sized Tanker Spills by Decade</div>
   <div>
-    <div><div>Decade</div><div>Number of medium spills<br>(7.7–771 tons)</div><div>Number of large spills<br>(&gt;771 tons)</div><div>Quantity of oil spilled<br>(‘000 tons)</div></div>
-    <div><div>1970 – 1979</div><div>543</div><div>245</div><div>3518</div></div><div><div>1980 – 1989</div><div>360</div><div>94</div><div>1294</div></div><div><div>1990 – 1999</div><div>281</div><div>77</div><div>1248</div></div><div><div>2000 – 2009</div><div>149</div><div>32</div><div>216</div></div><div><div>2010 – 2016*</div><div>35</div><div>12</div><div>43</div></div>
+    <div><div>Decade</div> <div>Number of medium spills<br>(7.7–771 tons)</div> <div>Number of large spills<br>(&gt;771 tons)</div> <div>Quantity of oil spilled<br>(‘000 tons)</div></div>
+    <div><div>1970 – 1979</div> <div>543</div> <div>245</div> <div>3518</div></div><div><div>1980 – 1989</div> <div>360</div> <div>94</div> <div>1294</div></div><div><div>1990 – 1999</div> <div>281</div> <div>77</div> <div>1248</div></div><div><div>2000 – 2009</div> <div>149</div> <div>32</div> <div>216</div></div><div><div>2010 – 2016*</div> <div>35</div> <div>12</div> <div>43</div></div>
   </div>
   <div class="sub">*Incomplete decade</div>
   <div class="grid">
@@ -264,8 +266,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div>
       <div>Table 2: Pipeline Spills, 1997–2003</div>
       <div>
-    <div><div>Year</div><div>Number of spills</div></div>
-    <div><div>1997</div><div>161</div></div><div><div>1998</div><div>141</div></div><div><div>1999</div><div>160</div></div><div><div>2000</div><div>138</div></div><div><div>2001</div><div>128</div></div><div><div>2002</div><div>451</div></div><div><div>2003</div><div>430</div></div>
+    <div><div>Year</div> <div>Number of spills</div></div>
+    <div><div>1997</div> <div>161</div></div><div><div>1998</div> <div>141</div></div><div><div>1999</div> <div>160</div></div><div><div>2000</div> <div>138</div></div><div><div>2001</div> <div>128</div></div><div><div>2002</div> <div>451</div></div><div><div>2003</div> <div>430</div></div>
   </div>
       <div class="card"><div class="sub"><b>Short summary — the trend only</b><br><i>“Table 2 shows that there was a dramatic increase in the number of pipeline spills between 1997 and 2003.”</i></div></div>
       <div class="card"><div class="sub"><b>Longer summary — add the details</b><br>the overall trend · increases and decreases · the largest and smallest numbers · anything else that stands out</div></div>
@@ -323,16 +325,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
         <p class="rp" data-p="5"><span class="pn">5</span><span><span class="rs">In the popular imagination, the phrase “oil spill” is often associated with tanker-related disasters.</span> <span class="rs">Despite some high-profile incidents decades ago, the actual number of tanker-related spill incidents has decreased in recent decades, as can be seen in Table 1.</span> <span class="rs">Between 1970 and 2016, there has been a dramatic decrease in the tons of oil spilled from 3.5 million tons to 43,000 tons.</span> <span class="rs">Even today, there is still an unusually high amount of oil at the site of disasters which occurred decades ago.</span> <span class="rs">Clear and complete safety guidelines must remain the standard practice among oil companies.</span></span></p>
         <div>Table 1: Number of Large and Medium-Sized Tanker Spills by Decade</div>
         <div>
-    <div><div>Decade</div><div>Medium spills<br>(7.7–771 tons)</div><div>Large spills<br>(&gt;771 tons)</div><div>Oil spilled<br>(‘000 tons)</div></div>
-    <div><div>1970 – 1979</div><div>543</div><div>245</div><div>3518</div></div><div><div>1980 – 1989</div><div>360</div><div>94</div><div>1294</div></div><div><div>1990 – 1999</div><div>281</div><div>77</div><div>1248</div></div><div><div>2000 – 2009</div><div>149</div><div>32</div><div>216</div></div><div><div>2010 – 2016*</div><div>35</div><div>12</div><div>43</div></div>
+    <div><div>Decade</div> <div>Medium spills<br>(7.7–771 tons)</div> <div>Large spills<br>(&gt;771 tons)</div> <div>Oil spilled<br>(‘000 tons)</div></div>
+    <div><div>1970 – 1979</div> <div>543</div> <div>245</div> <div>3518</div></div><div><div>1980 – 1989</div> <div>360</div> <div>94</div> <div>1294</div></div><div><div>1990 – 1999</div> <div>281</div> <div>77</div> <div>1248</div></div><div><div>2000 – 2009</div> <div>149</div> <div>32</div> <div>216</div></div><div><div>2010 – 2016*</div> <div>35</div> <div>12</div> <div>43</div></div>
   </div>
         <div class="sub">*Incomplete decade</div>
         <div>More Pipelines, Growing Risk</div>
         <p class="rp" data-p="6"><span class="pn">6</span><span><span class="rs">Pipelines were originally seen as a safer alternative to oil tankers.</span> <span class="rs">While much safer overall, the pipeline network must be <b>maintained</b> at <b>considerable</b> ongoing cost.</span> <span class="rs">As the pipeline network ages, it will become important to maintain and replace aging pipelines.</span> <span class="rs">As Table 2 shows, the number of incidents since 1997 has dramatically increased.</span> <span class="rs">The highest number of incidents occurred in 2015, when there were 458.</span> <span class="rs">However, it is not clear if the increase is due entirely to the increase in the length of pipelines <b>in operation</b>.</span></span></p>
         <div>Table 2: Pipeline Spills, 1997–2015</div>
         <div>
-    <div><div>Year</div><div>Number of spills</div><div>Miles of pipeline*</div></div>
-    <div><div>1997</div><div>161</div><div>—</div></div><div><div>1998</div><div>141</div><div>—</div></div><div><div>1999</div><div>160</div><div>—</div></div><div><div>2000</div><div>138</div><div>—</div></div><div><div>2001</div><div>128</div><div>—</div></div><div><div>2002</div><div>451</div><div>—</div></div><div><div>2003</div><div>430</div><div>—</div></div><div><div>2004</div><div>363</div><div>166,669</div></div><div><div>2005</div><div>345</div><div>166,760</div></div><div><div>2006</div><div>343</div><div>166,719</div></div><div><div>2007</div><div>329</div><div>169,846</div></div><div><div>2008</div><div>368</div><div>173,789</div></div><div><div>2009</div><div>336</div><div>175,965</div></div><div><div>2010</div><div>346</div><div>181,986</div></div><div><div>2011</div><div>342</div><div>183,580</div></div><div><div>2012</div><div>363</div><div>186,221</div></div><div><div>2013</div><div>400</div><div>192,412</div></div><div><div>2014</div><div>451</div><div>199,659</div></div><div><div>2015</div><div>458</div><div>208,616</div></div>
+    <div><div>Year</div> <div>Number of spills</div> <div>Miles of pipeline*</div></div>
+    <div><div>1997</div> <div>161</div> <div>—</div></div><div><div>1998</div> <div>141</div> <div>—</div></div><div><div>1999</div> <div>160</div> <div>—</div></div><div><div>2000</div> <div>138</div> <div>—</div></div><div><div>2001</div> <div>128</div> <div>—</div></div><div><div>2002</div> <div>451</div> <div>—</div></div><div><div>2003</div> <div>430</div> <div>—</div></div><div><div>2004</div> <div>363</div> <div>166,669</div></div><div><div>2005</div> <div>345</div> <div>166,760</div></div><div><div>2006</div> <div>343</div> <div>166,719</div></div><div><div>2007</div> <div>329</div> <div>169,846</div></div><div><div>2008</div> <div>368</div> <div>173,789</div></div><div><div>2009</div> <div>336</div> <div>175,965</div></div><div><div>2010</div> <div>346</div> <div>181,986</div></div><div><div>2011</div> <div>342</div> <div>183,580</div></div><div><div>2012</div> <div>363</div> <div>186,221</div></div><div><div>2013</div> <div>400</div> <div>192,412</div></div><div><div>2014</div> <div>451</div> <div>199,659</div></div><div><div>2015</div> <div>458</div> <div>208,616</div></div>
   </div>
         <div class="sub">*Data available from 2004</div>
         <div>Oil Rigs, Big Profits, New Hazards</div>

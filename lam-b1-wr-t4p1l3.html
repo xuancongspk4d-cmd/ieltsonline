@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; }</style></head>
 <body data-lesson="B1WRT4P1L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -276,16 +278,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <details class="hoc"><summary>📘 Học trước khi làm · ⏱ Time signals</summary><div class="kick k-sky"><span class="dot"></span>Sequencing language · time signals</div>
   <h2>Words that carry time ⏱</h2>
   <div class="grid">
-    <div><div>in</div><div><b>In</b> the Mesolithic age …</div></div>
-    <div><div>at</div><div><b>At</b> 10:00 a.m. …</div></div>
-    <div><div>on</div><div><b>On</b> Tuesday …</div></div>
-    <div><div>after</div><div><b>After</b> the Mesolithic people built houses …</div></div>
-    <div><div>before</div><div><b>Before</b> the Neolithic people arrived …</div></div>
-    <div><div>by the time</div><div>A community was established <b>by the time</b> Neolithic people arrived.</div></div>
-    <div><div>during</div><div>Stonehenge was built <b>during</b> the Neolithic period.</div></div>
-    <div><div>when</div><div>He was working for the university <b>when</b> his team discovered the site.</div></div>
-    <div><div>the following …</div><div>The team released details <b>the following</b> day.</div></div>
-    <div><div>verb tenses</div><div>Mesolithic people <b>had established</b> a community before people <b>arrived</b>.</div></div>
+    <div><div>in</div> <div><b>In</b> the Mesolithic age …</div></div>
+    <div><div>at</div> <div><b>At</b> 10:00 a.m. …</div></div>
+    <div><div>on</div> <div><b>On</b> Tuesday …</div></div>
+    <div><div>after</div> <div><b>After</b> the Mesolithic people built houses …</div></div>
+    <div><div>before</div> <div><b>Before</b> the Neolithic people arrived …</div></div>
+    <div><div>by the time</div> <div>A community was established <b>by the time</b> Neolithic people arrived.</div></div>
+    <div><div>during</div> <div>Stonehenge was built <b>during</b> the Neolithic period.</div></div>
+    <div><div>when</div> <div>He was working for the university <b>when</b> his team discovered the site.</div></div>
+    <div><div>the following …</div> <div>The team released details <b>the following</b> day.</div></div>
+    <div><div>verb tenses</div> <div>Mesolithic people <b>had established</b> a community before people <b>arrived</b>.</div></div>
   </div>
   <div class="note"><div class="sub">💡 The last row is the one students forget: a <b>verb tense</b> is a time signal too. <i>had established</i> comes before <i>arrived</i> — no year needed.</div></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗿 Earliest to latest</summary><div class="kick k-teal"><span class="dot"></span>The same article, later on</div>
   <h2>Now it runs forwards 🗿</h2>
@@ -343,16 +345,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   <h2>Build the chronology 🔢</h2>
   <div class="vi">Bấm 🔑 để so đáp án của sách. Mốc 4 có tới <b>bốn</b> việc cùng một năm.</div>
   <div class="grid">
-    <div><b>2600 BCE</b><span class="rev">Minoans inhabiting Crete</span></div>
-    <div><b>2600–1620 BCE</b><span class="rev">Thera was a grand city</span></div>
-    <div><b>Just before 1620 BCE</b><span class="rev">Residents flee from a series of earthquakes</span></div>
-    <div><b>1620 BCE</b><span class="rev">Volcano erupts · Thera destroyed · Tidal wave decimates Minoan fleet · Chinese crops fail</span></div>
-    <div><b>1520 BCE</b><span class="rev">Minoan empire ends</span></div>
-    <div><b>360 BCE</b><span class="rev">Plato writes about Atlantis</span></div>
-    <div><b>120 BCE</b><span class="rev">Romans develop indoor plumbing</span></div>
-    <div><b>Late 1800s–early 1900s</b><span class="rev">Digs conducted on Santorini</span></div>
-    <div><b>1967</b><span class="rev">Marinatos discovers Thera in Akrotiri</span></div>
-    <div><b>This fall</b><span class="rev">Exhibit opens</span></div>
+    <div><b>2600 BCE</b> <span class="rev">Minoans inhabiting Crete</span></div>
+    <div><b>2600–1620 BCE</b> <span class="rev">Thera was a grand city</span></div>
+    <div><b>Just before 1620 BCE</b> <span class="rev">Residents flee from a series of earthquakes</span></div>
+    <div><b>1620 BCE</b> <span class="rev">Volcano erupts · Thera destroyed · Tidal wave decimates Minoan fleet · Chinese crops fail</span></div>
+    <div><b>1520 BCE</b> <span class="rev">Minoan empire ends</span></div>
+    <div><b>360 BCE</b> <span class="rev">Plato writes about Atlantis</span></div>
+    <div><b>120 BCE</b> <span class="rev">Romans develop indoor plumbing</span></div>
+    <div><b>Late 1800s–early 1900s</b> <span class="rev">Digs conducted on Santorini</span></div>
+    <div><b>1967</b> <span class="rev">Marinatos discovers Thera in Akrotiri</span></div>
+    <div><b>This fall</b> <span class="rev">Exhibit opens</span></div>
   </div>
   <div class="note"><div class="sub">🗣 The whole article runs <b>earliest → most recent</b>. But it jumps back and forth — the time signals are what keep the reader from getting lost.</div></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🧩 Affixes</summary><div class="kick k-lav"><span class="dot"></span>Vocabulary strategy · understanding affixes</div>
   <h2>Break the word apart 🧩</h2>

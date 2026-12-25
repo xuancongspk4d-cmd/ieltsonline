@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C3L3 · The Environment Affects Appearance · làm bài</title>
+<title>A1 RW Ch3 L3 · The Environment Affects Appearance · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,15 +217,16 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC3L3">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C3L3 · The Environment Affects Appearance</h1>
+<h1>A1 RW Ch3 L3 · The Environment Affects Appearance</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="10" data-p="1">
-<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Read again · Workspace · câu 1–6</div>
+<section class="phan" data-si="7" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · 🏷 Main ideas · the rabbit · câu 1–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Predict the text</summary><div class="kick k-lav"><span class="dot"></span>🔮 Predict — use your Lesson 1 skill!</div>
   <h2>“The Environment Affects Appearance, Too”</h2>
   <div class="vi">Xem tiêu đề + ảnh rồi đoán: bài đọc nói về điều gì?</div>
@@ -235,21 +237,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="card">a · how the world around us changes the way living things look 🌍</div>
     <div class="card">b · how to keep a rabbit as a pet 🐇</div>
   </div>
-  <div class="sub">💡 Vote first — we come back to this slide <b>after reading</b> to check.</div>
-  <div class="vi">Không tính điểm — giơ tay bầu a / b; đọc xong quay lại xem em đoán đúng không.</div></details><details class="hoc"><summary>📘 Học trước khi làm · 📖 Read · Paragraphs 1–2</summary><div class="kick k-sky"><span class="dot"></span>📖 Read · paragraphs 1–2</div>
-  <h2>Genes… and the world around us 🌍</h2>
-  <div></div>
-  <div class="grid">
-    <div class="card"><div class="sub"><b>1</b> &nbsp;We know that genes <b>affect</b> how we look. They affect our eye color, height, and hair, for example. Genes do not do this only in people. They also affect the appearance of animals and plants.</div></div>
-    <div class="card"><div class="sub"><b>2</b> &nbsp;The <b>environment</b> can affect how we look, too. That is because it can affect how genes work. A good example of this is an animal — the Himalayan rabbit. <b>Normally</b>, this rabbit lives in cold places. In a cold environment, it has mostly white <b>fur</b>, but its feet, face, and ears have black fur. As in people, the genes and melanin in the rabbit make the different colors of hair. But when Himalayan rabbits <b>are born</b> and live in <b>warm</b> places (above 30°C), they <b>grow up</b> to be <i>all</i> white, with no black fur at all.</div></div>
-  </div>
-  <div class="pill amber">🔮 Check your prediction — a or b?</div></details><details class="hoc"><summary>📘 Học trước khi làm · 📖 Read · Paragraphs 3–4</summary><div class="kick k-sky"><span class="dot"></span>📖 Read · paragraphs 3–4</div>
-  <h2>Paragraphs 3–4 🐇</h2>
-  <div></div>
-  <div class="grid">
-    <div class="card"><div class="sub"><b>3</b> &nbsp;Why are the Himalayan rabbits’ feet, face, and ears white in warm environments? It is because the warm weather affects the genes in the cells of these body parts. In warm weather, these cells make a different melanin. It is the same melanin as in the parts of the rabbit’s body with white fur. So the rabbit’s fur is all white.</div></div>
-    <div class="card"><div class="sub"><b>4</b> &nbsp;The Himalayan rabbit is one example of how the environment can affect appearance. This example shows how an animal’s genes can be affected by the world around it. Similar things can happen to the genes of plants and people. So our environment can affect how we look, too.</div></div>
-  </div></details>
+  <div class="sub">💡 Raise your hand for <b>a</b> or <b>b</b>. We check after reading.</div>
+  <div class="vi">Không tính điểm — giơ tay bầu a / b; đọc xong quay lại xem em đoán đúng không.</div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">The Environment Affects Appearance, Too</div>
@@ -261,18 +250,20 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 1–6</div>
+      <div class="rhead">Questions 1–4</div>
       <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Questions 1–6 · True or False</div>
-          <span class="qrule">Write <b>T</b> if the statement agrees with the text, <b>F</b> if it does not</span>
-          <div class="qvi-vi">👉 T = bài nói đúng như vậy · F = bài nói ngược lại. Nếu F, em tự sửa lại câu cho đúng.</div>
-          <div class="qitem" data-qn="41"><div class="tfrow tfcheck" data-qn="41"><div class="qt"><span class="qno">1</span>Genes affect how animals and plants look, too.</div><div class="tfwrap"><div class="qopt" data-q="tf41" data-ok="">True</div><div class="qopt" data-q="tf41">False</div></div><span class="fix"></span></div></div>
-          <div class="qitem" data-qn="3"><div class="tfrow tfcheck" data-qn="3"><div class="qt"><span class="qno">2</span>The Himalayan rabbit usually lives in warm places.</div><div class="tfwrap"><div class="qopt" data-q="tf3">True</div><div class="qopt" data-q="tf3" data-ok="">False</div></div><span class="fix">✓ Normally it lives in <b>cold</b> places.</span></div></div>
-          <div class="qitem" data-qn="4"><div class="tfrow tfcheck" data-qn="4"><div class="qt"><span class="qno">3</span>In a cold environment, the rabbit has black fur only on its face and ears.</div><div class="tfwrap"><div class="qopt" data-q="tf4">True</div><div class="qopt" data-q="tf4" data-ok="">False</div></div><span class="fix">✓ Its <b>feet</b>, face, and ears have black fur.</span></div></div>
-          <div class="qitem" data-qn="5"><div class="tfrow tfcheck" data-qn="5"><div class="qt"><span class="qno">4</span>Himalayan rabbits that are born and live in places above 30°C grow up to be all white.</div><div class="tfwrap"><div class="qopt" data-q="tf5" data-ok="">True</div><div class="qopt" data-q="tf5">False</div></div><span class="fix"></span></div></div>
-          <div class="qitem" data-qn="6"><div class="tfrow tfcheck" data-qn="6"><div class="qt"><span class="qno">5</span>Melanin affects the hair of both people and Himalayan rabbits.</div><div class="tfwrap"><div class="qopt" data-q="tf6" data-ok="">True</div><div class="qopt" data-q="tf6">False</div></div><span class="fix"></span></div></div>
-          <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">6</span>The environment can only affect the genes of animals.</div><div class="tfwrap"><div class="qopt" data-q="tf46">True</div><div class="qopt" data-q="tf46" data-ok="">False</div></div><span class="fix">✓ It can affect the genes of animals, <b>plants, and people</b>.</span></div></div>
+        <div class="qgroup" data-va="VA-LON10-24-12">
+          <div class="qhead">Questions 1–4 · Main ideas</div>
+          <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Cả đoạn chủ yếu nói về điều gì? Chọn một đáp án.</div>
+          <div class="qitem" data-qn="47"><div class="qt"><span class="qno">1</span>What is paragraph <b>1</b> mainly about?</div>
+            <div class="qopt" data-q="mh47">A · how to change your eye color</div><div class="qopt" data-q="mh47" data-ok="">B · what genes do</div><div class="qopt" data-q="mh47">C · what animals eat</div></div>
+          <div class="qitem" data-qn="48"><div class="qt"><span class="qno">2</span>What is paragraph <b>2</b> mainly about?</div>
+            <div class="qopt" data-q="mh48">A · how to make a good home for a pet rabbit</div><div class="qopt" data-q="mh48">B · people who live in cold or warm places</div><div class="qopt" data-q="mh48" data-ok="">C · a rabbit that looks different in warm places</div></div>
+          <div class="qitem" data-qn="49"><div class="qt"><span class="qno">3</span>What is paragraph <b>3</b> mainly about?</div>
+            <div class="qopt" data-q="mh49" data-ok="">A · why the rabbit’s fur is white in warm weather</div><div class="qopt" data-q="mh49">B · why rabbits in warm places have big ears</div><div class="qopt" data-q="mh49">C · why people and animals like warm weather</div></div>
+          <div class="qitem" data-qn="50"><div class="qt"><span class="qno">4</span>What is paragraph <b>4</b> mainly about?</div>
+            <div class="qopt" data-q="mh50">A · how to help a sick rabbit</div><div class="qopt" data-q="mh50" data-ok="">B · what the rabbit example shows us</div><div class="qopt" data-q="mh50">C · where to see a Himalayan rabbit</div></div>
         </div>
       </div>
     </div>
@@ -280,8 +271,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="11" data-p="2">
-<div class="phead"><span class="pso">Phần 2/5</span> · 🧩 Match the paragraphs · câu 7–10</div>
+<section class="phan" data-si="8" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 The rabbit · TRUE / FALSE · câu 5–9</div>
 
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
@@ -294,21 +285,17 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 7–10</div>
+      <div class="rhead">Questions 5–9</div>
       <div class="rqs">
         <div class="qgroup">
-          <div class="qhead">Questions 7–10 · Matching headings</div>
-          <span class="qrule">Choose ONE heading for each paragraph, <b>A–F</b>. Some headings are extra. Do not use the same heading twice.</span>
-          <div class="qvi-vi">👉 Chọn tiêu đề đúng cho mỗi đoạn — có 2 tiêu đề thừa.</div>
-          <div class="qlegend">A · Why warm weather makes the fur white<br>B · The best food for rabbits<br>C · What genes do<br>D · Genes we get from our parents<br>E · What the rabbit example shows us<br>F · One rabbit, two looks: cold places and warm places</div>
-          <div class="qitem qmatch" data-qn="47"><div class="qt"><span class="qno">7</span>Paragraph 1</div>
-            <input class="gap letter" data-a="C" maxlength="1" placeholder="?"></div>
-          <div class="qitem qmatch" data-qn="48"><div class="qt"><span class="qno">8</span>Paragraph 2</div>
-            <input class="gap letter" data-a="F" maxlength="1" placeholder="?"></div>
-          <div class="qitem qmatch" data-qn="49"><div class="qt"><span class="qno">9</span>Paragraph 3</div>
-            <input class="gap letter" data-a="A" maxlength="1" placeholder="?"></div>
-          <div class="qitem qmatch" data-qn="50"><div class="qt"><span class="qno">10</span>Paragraph 4</div>
-            <input class="gap letter" data-a="E" maxlength="1" placeholder="?"></div>
+          <div class="qhead">Questions 5–9 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> if the statement agrees with the text, <b>FALSE</b> if it does not</span>
+          <div class="qvi-vi">👉 T = bài nói đúng như vậy · F = bài nói ngược lại. Nếu F, em tự sửa lại câu cho đúng.</div>
+          <div class="qitem" data-qn="41"><div class="tfrow tfcheck" data-qn="41"><div class="qt"><span class="qno">5</span>Genes affect how animals and plants look, too.</div><div class="tfwrap"><div class="qopt" data-q="tf41" data-ok="">True</div><div class="qopt" data-q="tf41">False</div></div><span class="fix"></span></div></div>
+          <div class="qitem" data-qn="3"><div class="tfrow tfcheck" data-qn="3"><div class="qt"><span class="qno">6</span>The Himalayan rabbit usually lives in warm places.</div><div class="tfwrap"><div class="qopt" data-q="tf3">True</div><div class="qopt" data-q="tf3" data-ok="">False</div></div><span class="fix">✓ Normally it lives in <b>cold</b> places.</span></div></div>
+          <div class="qitem" data-qn="4"><div class="tfrow tfcheck" data-qn="4"><div class="qt"><span class="qno">7</span>In a cold environment, the rabbit has black fur only on its face and ears.</div><div class="tfwrap"><div class="qopt" data-q="tf4">True</div><div class="qopt" data-q="tf4" data-ok="">False</div></div><span class="fix">✓ Its <b>feet</b>, face, and ears have black fur.</span></div></div>
+          <div class="qitem" data-qn="5"><div class="tfrow tfcheck" data-qn="5"><div class="qt"><span class="qno">8</span>Himalayan rabbits that are born and live in places above 30°C grow up to be all white.</div><div class="tfwrap"><div class="qopt" data-q="tf5" data-ok="">True</div><div class="qopt" data-q="tf5">False</div></div><span class="fix"></span></div></div>
+          <div class="qitem" data-qn="46"><div class="tfrow tfcheck" data-qn="46"><div class="qt"><span class="qno">9</span>The environment can only affect the genes of animals.</div><div class="tfwrap"><div class="qopt" data-q="tf46">True</div><div class="qopt" data-q="tf46" data-ok="">False</div></div><span class="fix">✓ It can affect the genes of animals, <b>plants, and people</b>.</span></div></div>
         </div>
       </div>
     </div>
@@ -316,87 +303,79 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="13" data-p="3">
-<div class="phead"><span class="pso">Phần 3/5</span> · 🧩 Grammar · have &amp; be · câu 11–16</div>
+<section class="phan" data-si="10" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 🧩 Grammar · have &amp; be · câu 10–12</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 📊 Think visually · Eye colour</summary><div class="kick k-sky"><span class="dot"></span>📊 Think visually · read the graph</div>
   <h2>How Common Is Each Eye Color?</h2>
   <div class="vi">Xem đồ thị rồi tả lại: màu mắt nào phổ biến nhất? Ít gặp nhất?</div>
   <div>
     <div class="card">
-      <div>
-        <div><span>60%</span><span>40%</span><span>20%</span><span>0</span></div>
-        <div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
-      </div>
-      <div>
-        <span>Brown</span><span>Blue</span><span>Green</span><span>Hazel</span><span>Amber</span><span>Other</span>
-      </div>
+      <svg class="bdCot" viewBox="0 0 340 212" role="img" aria-label="Bar chart: brown about 60%, blue 10%, green 2%, hazel 10%, amber 5%, other 14%" width="100%" fill="currentColor"><line x1="46" y1="188.0" x2="338" y2="188.0" stroke="rgba(255,255,255,.45)" stroke-width="1"/><text x="39" y="193.0" text-anchor="end" font-size="15">0</text><line x1="46" y1="129.3" x2="338" y2="129.3" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="39" y="134.3" text-anchor="end" font-size="15">20%</text><line x1="46" y1="70.7" x2="338" y2="70.7" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="39" y="75.7" text-anchor="end" font-size="15">40%</text><line x1="46" y1="12.0" x2="338" y2="12.0" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="39" y="17.0" text-anchor="end" font-size="15">60%</text><line x1="46" y1="12" x2="46" y2="188" stroke="rgba(255,255,255,.45)" stroke-width="1"/><rect x="55.0" y="12.0" width="30.7" height="176.0" rx="3" fill="#8a6040"/><text x="70.3" y="208.0" text-anchor="middle" font-size="15">Brown</text><rect x="103.7" y="158.7" width="30.7" height="29.3" rx="3" fill="#4a80c0"/><text x="119.0" y="208.0" text-anchor="middle" font-size="15">Blue</text><rect x="152.3" y="182.1" width="30.7" height="5.9" rx="3" fill="#5f9e57"/><text x="167.7" y="208.0" text-anchor="middle" font-size="15">Green</text><rect x="201.0" y="158.7" width="30.7" height="29.3" rx="3" fill="#9c8352"/><text x="216.3" y="208.0" text-anchor="middle" font-size="15">Hazel</text><rect x="249.7" y="173.3" width="30.7" height="14.7" rx="3" fill="#d0a03c"/><text x="265.0" y="208.0" text-anchor="middle" font-size="15">Amber</text><rect x="298.3" y="146.9" width="30.7" height="41.1" rx="3" fill="#8d8d8d"/><text x="313.7" y="208.0" text-anchor="middle" font-size="15">Other</text></svg>
     </div>
     <div class="card">
       <div class="big">💬 Think for 30 seconds — the teacher will call 2–3 students.</div>
-      <div class="sub"><b>1</b> · Describe the graph. Which eye color is <b>most</b> common? Which is <b>least</b> common? Does anything surprise you?<br><br><b>2</b> · Think about people in <b>your country</b>. Which eye colors are common? Which are rare?</div>
-      <details><summary>Show the answer</summary><div>✅ <b>Brown</b> is the most common (about 60%). <b>Green</b> is the rarest (only about 2%). Blue and hazel are each about 10%.</div></details>
+      <div class="sub"><b>1</b> · Describe the graph. Which eye color is <b>most</b> common? Which is <b>least</b> common? Does anything surprise you?<br><i>hazel = green-brown · amber = yellow-brown</i><br><br><b>2</b> · Think about people in <b>your country</b>. Which eye colors are common? Which are rare?</div>
+      <details class="tuMo"><summary>👀 Open after you try</summary><div>✅ <b>Brown</b> is the most common (about 60%). <b>Green</b> is the rarest (only about 2%). Blue and hazel are each about 10%.</div></details>
     </div>
   </div></details>
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>🧩 Grammar check · <i>have</i> &amp; <i>be</i></div>
-  <h2>Circle the correct words</h2>
-  <div class="vi">Chọn từ đúng rồi bấm 🔑.</div>
+  <h2>Choose the correct words</h2>
+  <div class="vi">Chọn từ đúng rồi bấm nộp.</div>
   <div class="grid">
-    <div class="crow"><span class="qno">11</span>Some of the rabbits <span class="qopt inline" data-qn="19" data-q="g1" data-ok="">have</span><span class="qopt inline" data-q="g1">are</span> black and white fur, and others are brown.</div>
-    <div class="crow"><span class="qno">12</span>My parents <span class="qopt inline" data-qn="20" data-q="g2">don’t have</span><span class="qopt inline" data-q="g2" data-ok="">aren’t</span> tall people. They’re short.</div>
-    <div class="crow"><span class="qno">13</span>Peter <span class="qopt inline" data-qn="21" data-q="g3" data-ok="">doesn’t have</span><span class="qopt inline" data-q="g3">isn’t</span> small hands. His hands are big.</div>
-    <div class="crow"><span class="qno">14</span>Dan’s hair <span class="qopt inline" data-qn="22" data-q="g4">doesn’t have</span><span class="qopt inline" data-q="g4" data-ok="">isn’t</span> curly. It’s straight.</div>
-    <div class="crow"><span class="qno">15</span>My cat’s fur <span class="qopt inline" data-qn="23" data-q="g5" data-ok="">is</span><span class="qopt inline" data-q="g5">has</span> black. I love black cats.</div>
-    <div class="crow"><span class="qno">16</span>Aliya <span class="qopt inline" data-qn="24" data-q="g6">is</span><span class="qopt inline" data-q="g6" data-ok="">has</span> brown eyes. They are big and pretty.</div>
+    <div class="crow"><span class="qno">10</span>Some of the rabbits <span class="qopt inline" data-qn="19" data-q="g1" data-ok="">have</span><span class="qopt inline" data-q="g1">are</span> black and white fur, and others are brown.</div>
+    <div class="crow"><span class="qno">11</span>Peter <span class="qopt inline" data-qn="21" data-q="g3" data-ok="">doesn’t have</span><span class="qopt inline" data-q="g3">isn’t</span> small hands. His hands are big.</div>
+    <div class="crow"><span class="qno">12</span>Dan’s hair <span class="qopt inline" data-qn="22" data-q="g4">doesn’t have</span><span class="qopt inline" data-q="g4" data-ok="">isn’t</span> curly. It’s straight.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="4" id="extra">
-<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ✍ Vocabulary review · câu 17–23</div>
-<details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
+<section class="phan" data-si="16" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ✍ Vocabulary review · câu 13–19</div>
+<details class="hoc"><summary>📘 Học trước khi làm · ✍ Use the text</summary><div class="kick k-amber"><span class="dot"></span>✍ Use the text · not graded</div>
+  <h2>Make a new animal 🐾</h2>
+  <div class="vi">Chạm chọn MỘT nơi. Nghĩ ra con vật sống được ở đó rồi viết ba câu. Bạn nghe và đoán nơi ấy.</div>
+  <div class="hgB"><span>① Choose one place.</span><br><span>② ✍ Write about your animal.</span><br><span class="hgNha">③ 🏠 Read it aloud.</span><br><span class="hgNha">④ 🏠 Draw your animal from your words.</span></div>
+  <div class="hgG hgP" onclick="var c=event.target.closest('.hgC');if(!c)return;var g=this,on=c.classList.contains('hgOn');[].forEach.call(g.children,function(x){x.classList.remove('hgOn')});if(!on)c.classList.add('hgOn');g.classList.toggle('hgDa',!on);"><div class="card hgC"><div class="hgA">❄️</div><b>A cold place</b> <span class="hgN">very cold · snow</span></div><div class="card hgC"><div class="hgA">☀️</div><b>A hot place</b> <span class="hgN">very hot · dry</span></div><div class="card hgC"><div class="hgA">🌊</div><b>The deep sea</b> <span class="hgN">very dark · cold</span></div></div>
+  <div class="card hgK">It <b>has</b> ___ and ___. It <b>is</b> ___. It <b>lives in</b> ___.</div>
+  <div class="sub hgE"><b>Example, a dark forest:</b> <i>It has big eyes and brown fur. It is small and quick. It lives in a dark forest.</i></div>
+  <div class="sub hgS"><span>☐ has + a body part</span> <span>☐ is + an adjective</span> <span>☐ a good body for this place</span> <span>✏️ Fix one thing.</span></div>
+  <div class="sub goiY hgS">⭐ It has ___ because the place is ___.<br>💡 thick fur · long ears · big feet · a long tail · no eyes — white · brown · blue — big · slow · fast</div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 3</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 3 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 4 · Soft Skills &amp; Review</span></div></details>
 <div class="cham"><div class="kick k-amber"><span class="dot"></span>⭐ Extra · Vocabulary review · 7 questions</div>
   <h2>Complete the sentences </h2>
-  <div class="vi">Bấm chọn từ, rồi bấm vào chỗ trống. 🔑 chấm điểm.</div>
+  <div class="vi">Bấm vào chỗ trống, chọn từ.</div>
   <div id="chips">
     <span class="tuchip">affect</span><span class="tuchip">grows up</span><span class="tuchip">warm</span><span class="tuchip">environment</span><span class="tuchip">fur</span><span class="tuchip">body parts</span><span class="tuchip">normally</span>
   </div>
   <div class="grid" id="mrows">
-    <div class="sub"><span class="qno">17</span>The heart and the brain are two important <select class="blank" data-qn="54" data-w="body parts"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> .</div>
-    <div class="sub"><span class="qno">18</span>That animal’s <select class="blank" data-qn="13" data-w="fur"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> is long and brown.</div>
-    <div class="sub"><span class="qno">19</span>Children should live in a safe, loving <select class="blank" data-qn="14" data-w="environment"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> .</div>
-    <div class="sub"><span class="qno">20</span>The weather is nice and <select class="blank" data-qn="15" data-w="warm"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> today. Let’s go to the beach!</div>
-    <div class="sub"><span class="qno">21</span>Johan’s daughter wants to be a teacher when she <select class="blank" data-qn="16" data-w="grows up"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> .</div>
-    <div class="sub"><span class="qno">22</span>I <select class="blank" data-qn="17" data-w="normally"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> go to sleep at 11 p.m.</div>
-    <div class="sub"><span class="qno">23</span>Many things in our environment <select class="blank" data-qn="18" data-w="affect"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> us: the food, the air, and the people.</div>
+    <div class="sub"><span class="qno">13</span>The heart and the brain are two important <select class="blank" data-qn="54" data-w="body parts"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> .</div>
+    <div class="sub"><span class="qno">14</span>That animal’s <select class="blank" data-qn="13" data-w="fur"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> is long and brown.</div>
+    <div class="sub"><span class="qno">15</span>Children should live in a safe, loving <select class="blank" data-qn="14" data-w="environment"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> .</div>
+    <div class="sub"><span class="qno">16</span>The weather is nice and <select class="blank" data-qn="15" data-w="warm"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> today. Let’s go to the beach!</div>
+    <div class="sub"><span class="qno">17</span>Johan’s daughter wants to be a teacher when she <select class="blank" data-qn="16" data-w="grows up"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> .</div>
+    <div class="sub"><span class="qno">18</span>I <select class="blank" data-qn="17" data-w="normally"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> go to sleep at 11 p.m.</div>
+    <div class="sub"><span class="qno">19</span>Many things in our environment <select class="blank" data-qn="18" data-w="affect"><option value="">— chọn —</option><option>affect</option><option>grows up</option><option>warm</option><option>environment</option><option>fur</option><option>body parts</option><option>normally</option></select> us: the food, the air, and the people.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="19" data-p="5">
-<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ⭐ Extra · have &amp; be · câu 24–26</div>
+<section class="phan" data-si="17" data-p="5">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · ⭐ Extra · have &amp; be · câu 20–22</div>
 
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>⭐ Extra · have &amp; be · 3 questions</div>
   <h2>Choose the best answer 🧩</h2>
-  <div class="vi">Chọn từ đúng: <b>have</b> + danh từ · <b>be</b> + tính từ. 🔑 chấm điểm.</div>
+  <div class="vi">Chọn từ đúng: <b>have</b> + danh từ · <b>be</b> + tính từ.</div>
   <div class="grid">
-      <div class="qitem" data-qn="51"><div class="qt"><span class="qno">24</span>My brother _____ tall. He is 1.8 metres.</div>
+      <div class="qitem" data-qn="51"><div class="qt"><span class="qno">20</span>My brother _____ tall. He is 1.8 meters.</div>
         <div class="qopt" data-q="x51" data-ok="">A · is</div><div class="qopt" data-q="x51">B · has</div><div class="qopt" data-q="x51">C · have</div>
       </div>
-      <div class="qitem" data-qn="52"><div class="qt"><span class="qno">25</span>Rabbits _____ long ears.</div>
+      <div class="qitem" data-qn="52"><div class="qt"><span class="qno">21</span>Rabbits _____ long ears.</div>
         <div class="qopt" data-q="x52">A · are</div><div class="qopt" data-q="x52">B · has</div><div class="qopt" data-q="x52" data-ok="">C · have</div>
       </div>
-      <div class="qitem" data-qn="53"><div class="qt"><span class="qno">26</span>Our cat _____ a short tail.</div>
+      <div class="qitem" data-qn="53"><div class="qt"><span class="qno">22</span>Our cat _____ a short tail.</div>
         <div class="qopt" data-q="x53">A · is</div><div class="qopt" data-q="x53" data-ok="">B · has</div><div class="qopt" data-q="x53">C · have</div>
       </div>
   </div></div>
@@ -417,7 +396,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC3L3', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"g1": {"buoc": ["<b>Black and white fur</b> (bộ lông đen trắng) là thứ con thỏ có, nên dùng <b>have</b>."], "vi_sao_sai": "<b>Are</b> đi với từ tả, như <b>others are brown</b> ở vế sau; còn sau chỗ trống này là danh từ <b>fur</b>."}, "g3": {"buoc": ["<b>Small hands</b> (bàn tay nhỏ) là thứ người ta có, nên muốn nói không có thì dùng <b>doesn’t have</b>."], "vi_sao_sai": "<b>Peter isn’t small hands</b> nghĩa là «Peter không phải là đôi tay nhỏ», sai nghĩa."}, "g4": {"buoc": ["<b>Curly</b> (xoăn) là tính từ tả mái tóc, nên dùng <b>isn’t</b>: tóc Dan không xoăn."], "vi_sao_sai": "<b>Doesn’t have</b> cần một danh từ đi sau, mà <b>curly</b> là tính từ."}, "x51": {"buoc": ["<b>Tall</b> là tính từ, nên dùng <b>is</b>: <b>My brother is tall</b> (anh trai mình cao)."], "vi_sao_sai": "<b>Has</b> đi với danh từ, như <b>has long hair</b>, mà <b>tall</b> không phải danh từ."}, "x52": {"buoc": ["<b>Long ears</b> (đôi tai dài) là thứ con thỏ có, và <b>rabbits</b> là số nhiều, nên dùng <b>have</b>."], "vi_sao_sai": "<b>Rabbits are long ears</b> nghĩa là «thỏ là đôi tai dài», sai nghĩa."}, "x53": {"buoc": ["<b>Our cat</b> là một con mèo (it), nên dùng <b>has</b>: con mèo có cái đuôi ngắn."], "vi_sao_sai": "<b>Have</b> đi với <b>I, you, we, they</b> và danh từ số nhiều, còn ở đây chỉ có một con mèo."}, "tf41": {"buoc": ["<b>Appearance</b> = vẻ ngoài, cùng ý với <b>how … look</b> trong câu hỏi, nên là <b>True</b>."], "vi_sao_sai": "Câu hỏi không dùng chữ <b>appearance</b> nên trông khác bài, nhưng nghĩa thì giống."}, "tf3": {"buoc": ["<b>Normally</b> và <b>usually</b> cùng nghĩa, nhưng bài nói nơi lạnh, câu hỏi nói nơi ấm, nên là <b>False</b>."], "vi_sao_sai": "Cụm <b>warm places</b> cũng có trong đoạn 2, nhưng để kể trường hợp thỏ sinh ra ở nơi ấm, không phải chỗ ở thường ngày."}, "tf4": {"buoc": ["Bài kể ba chỗ có lông đen: chân, mặt và tai; câu hỏi bỏ sót chân (<b>feet</b>) mà lại nói <b>only</b>, nên là <b>False</b>."], "vi_sao_sai": "Mặt và tai đúng là có lông đen nên em dễ chọn True; gặp chữ <b>only</b> (chỉ) thì phải đếm cho đủ."}, "tf5": {"buoc": ["Trên 30°C là nơi ấm; thỏ sinh ra và sống ở đó lớn lên trắng toàn thân (<b>all white</b>), nên là <b>True</b>."], "vi_sao_sai": "Ngay trước đó bài nói thỏ có lông đen nên em dễ chọn False, nhưng đó là ở nơi lạnh."}, "tf46": {"buoc": ["Gen của cây và của người cũng có thể bị ảnh hưởng như vậy, nên chữ <b>only</b> (chỉ) làm câu sai: <b>False</b>."], "vi_sao_sai": "Đoạn 2 và 3 chỉ kể về con thỏ nên em dễ nghĩ chỉ có động vật; tới đoạn 4 bài mới nói cây và người cũng vậy."}, "mh47": {"buoc": ["Đoạn 1 kể việc gen làm: ảnh hưởng tới màu mắt, chiều cao, mái tóc, ở người, con vật và cây, nên chọn B."], "vi_sao_sai": "Màu mắt (<b>eye color</b>) là một ví dụ; bài không chỉ cách đổi màu mắt."}, "mh48": {"buoc": ["Đoạn 2 tả cùng một loài thỏ ở hai nơi: chỗ lạnh thì có vài chỗ lông đen, chỗ ấm thì trắng toàn thân, nên chọn C."], "vi_sao_sai": "Nơi lạnh trong đoạn này là nơi con THỎ sống, không phải người."}, "mh49": {"buoc": ["Đoạn 3 mở đầu bằng <b>Why</b> rồi trả lời <b>It is because</b>: giải thích vì sao trời ấm làm lông trắng, nên chọn A."], "vi_sao_sai": "Tai (<b>ears</b>) có trong đoạn 3, nhưng bài hỏi vì sao tai màu TRẮNG, không hỏi vì sao tai to."}, "mh50": {"buoc": ["<b>This example shows</b> = ví dụ này cho thấy: đoạn 4 rút ra điều học được từ con thỏ, nên chọn B."], "vi_sao_sai": "Đoạn 4 không chỉ chỗ nào để đi xem thỏ."}, "#16.13": {"buoc": ["Tim và não là hai <b>body parts</b> (bộ phận cơ thể)."], "vi_sao_sai": "<b>Fur</b> là lông thú, không phải tên gọi chung của tim và não."}, "#16.14": {"buoc": ["Thứ dài và màu nâu trên mình con vật là <b>fur</b> (bộ lông)."], "vi_sao_sai": "<b>Environment</b> là môi trường, không tả bằng dài và màu nâu."}, "#16.15": {"buoc": ["Mọi người và mọi thứ quanh trẻ em là <b>environment</b> (môi trường), nên cần an toàn và đầy yêu thương."], "vi_sao_sai": "<b>Body parts</b> là số nhiều mà câu có <b>a</b>, và trẻ em không thể «sống trong» bộ phận cơ thể."}, "#16.16": {"buoc": ["Thời tiết đẹp và <b>warm</b> (ấm) thì mới rủ nhau ra biển."], "vi_sao_sai": "<b>Normally</b> nghĩa là «thường thì», không phải từ tả thời tiết."}, "#16.17": {"buoc": ["Bạn ấy muốn làm cô giáo khi lớn lên: <b>when she grows up</b>."], "vi_sao_sai": "<b>Affect</b> (ảnh hưởng) cần một người hay vật đi sau, và cũng thiếu -s để đi với <b>she</b>."}, "#16.18": {"buoc": ["Chuyện lặp lại mỗi tối thì dùng <b>normally</b> (thường thì), đứng trước động từ <b>go</b>."], "vi_sao_sai": "<b>Warm</b> (ấm) là tính từ, không đứng giữa <b>I</b> và <b>go</b>."}, "#16.19": {"buoc": ["Đồ ăn, không khí và mọi người đều <b>affect</b> (ảnh hưởng tới) chúng ta."], "vi_sao_sai": "<b>Grows up</b> (lớn lên) không có người hay vật đi ngay sau nó như chữ <b>us</b> ở đây."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -570,9 +549,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -581,6 +560,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -603,17 +583,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

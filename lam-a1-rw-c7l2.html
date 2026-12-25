@@ -146,7 +146,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A1-RW-C7L2 · Write About Your Routine · làm bài</title>
+<title>A1 RW Ch7 L2 · Write About Your Routine · làm bài</title>
 <style>
 :root{ --teal:#3ee8d3; --amber:#f8c95c; --green:#4fdd80; --red:#ff5f6d; --bg:#10202b; --card:#172c3a; }
 *{ box-sizing:border-box; }
@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,195 +217,173 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A1RWC7L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
-<h1>A1-RW-C7L2 · Write About Your Routine</h1>
+<h1>A1 RW Ch7 L2 · Write About Your Routine</h1>
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
-<section class="phan" data-si="9" data-p="1">
-<div class="phead"><span class="pso">Phần 1/3</span> · Grammar A · Circle it · câu 1–6</div>
+<section class="phan" data-si="8" data-p="1">
+<div class="phead"><span class="pso">Phần 1/5</span> · ✍ Grammar A · always, usually, every · câu 1–5</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Skill · Write a routine</summary><div class="kick"><span class="dot"></span>Writing skill</div>
-  <h2>Write about a routine ⏰</h2>
-  <div class="vi">Viết đoạn 5+ câu về một routine của em — dùng từ chỉ trình tự và trạng từ tần suất.</div>
-  <div class="grid twocol">
-    <div class="card">
-      <div class="big">✅ 4 rules</div>
-      <div class="sub">1 · Do NOT give a time for everything — use <b>before, then, next, after, finally</b>.<br>2 · Use <b>adverbs of frequency</b> and <b>every</b>.<br>3 · Start with a sentence that <b>introduces the topic</b>.<br>4 · Give the paragraph a <b>title</b>.<div class="vi">1 · KHÔNG ghi giờ của mọi việc — dùng before, then, next, after, finally.<br>2 · Dùng adverbs of frequency và every.<br>3 · Mở đầu bằng câu giới thiệu chủ đề.<br>4 · Đặt tiêu đề cho đoạn văn.</div></div>
-    </div>
-    <div class="card">
-      <div class="big">📋 Sample opening sentence<span class="vi"> · Câu mở đầu mẫu</span></div>
-      <div class="sub">I have a simple morning routine.<br>I do the same things every Friday night.<br>Here is my weekday routine.</div>
-      <div class="sub">⚠ A paragraph is <b>not</b> a list of sentences — a new sentence continues on the same line.<div class="vi">⚠ Đoạn văn không phải danh sách câu — câu mới viết tiếp trên cùng dòng.</div></div>
-    </div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · always &amp; every</summary><div class="kick k-lav"><span class="dot"></span>Grammar for writing</div>
+  <h2>Write about a routine 📝</h2>
+  <div class="vi">Bài em viết: tiêu đề · câu mở đầu nói đó là nếp sinh hoạt nào · các việc theo thứ tự · always, usually hoặc never trong hai câu · một câu có every. Viết liền thành MỘT đoạn, không ghi giờ cho mọi việc.</div>
+  <div class="card"><div class="big">My Saturday Morning Routine</div><div class="sub"><b>I have a simple Saturday morning routine.</b> <b>First,</b> I <b>always</b> water the plants. <b>Then</b> I eat breakfast with my sister. <b>After that,</b> we <b>usually</b> go to the park. <b>Every Saturday,</b> we are home before lunch.</div></div>
+  <div class="sub"><b>■ opening sentence</b> &nbsp; <b>■ order words</b> &nbsp; <b>■ how often</b></div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar · always &amp; every</summary><div class="kick k-lav"><span class="dot"></span>Grammar for writing</div>
   <h2>Adverbs of frequency + <i>every</i> 🧩</h2>
-  <div class="vi">Trạng từ tần suất (always … never) và every + thời gian.</div>
-  <div class="sub">always · usually · often · sometimes · never</div>
+  <div class="vi">Chấm sáng = làm mấy ngày trong năm ngày đi học (một tuần ví dụ). every + thời gian: every night. Sau he, she, một người: động từ thêm -s, -es (eats, does).</div>
+  <div class="sub"><b>always</b>&nbsp;<span>●●●●●<span></span></span>&nbsp;<span>5/5</span> &nbsp;<b>usually</b>&nbsp;<span>●●●●<span>●</span></span>&nbsp;<span>4/5</span> &nbsp;<b>often</b>&nbsp;<span>●●●<span>●●</span></span>&nbsp;<span>3/5</span> &nbsp;<b>sometimes</b>&nbsp;<span>●●<span>●●●</span></span>&nbsp;<span>2/5</span> &nbsp;<b>never</b>&nbsp;<span><span>●●●●●</span></span>&nbsp;<span>0/5</span></div>
   <div class="gt">
     <div class="gc">✔ After be — <i>Brent is never late.</i></div>
     <div class="gc">✔ Before other verbs — <i>Lee always eats breakfast.</i></div>
   <div class="gc">✔ Start of a sentence — <i>Sometimes I meet friends. · Every night, I study.</i></div>
     <div class="gc">✔ <b>every</b> + time — <i>Kara studies every night.</i></div>
   </div>
-  <details class="gmGoi" data-gm="A1RWCH7L2-NP"><summary class="gmNut">📖 More: rules · examples · How often?</summary><div class="gt"><div class="gc"><b>Start of a sentence</b>: usually · often · sometimes<br>In statements, don’t start with always or never.<br><b>More examples</b><br>Classes are <b>always</b> between 9 and 6.<br>Paul <b>never</b> studies.</div><div class="gc"><b>every</b> + time<br>Take the medicine once <b>every</b> 8 hours.<br>How often do you go to the movies? — I go almost <b>every</b> weekend.</div></div></details></details>
-<div class="cham"><div class="kick k-green"><span class="dot"></span>Game 1 · circle the correct word</div>
-  <h2>always, usually, often, sometimes, never — or <i>every</i>? 🤔</h2>
-  <div class="vi">Bấm chọn từ đúng — 🔑 mới hiện đáp án.</div>
+  <details class="gmGoi" data-gm="A1RWCH7L2-NP"><summary class="gmNut">📖 More: rules · examples · How often?</summary><div class="gt"><div class="gc"><b>Start of a sentence</b>: usually · often · sometimes<br>In statements, don’t start with always or never.<br><b>More examples</b><br>Classes are <b>always</b> between 9 and 6.<br>Paul <b>never</b> studies.</div> <div class="gc"><b>every</b> + time<br>Take the medicine once <b>every</b> 8 hours.<br>How often do you go to the movies? — I go almost <b>every</b> weekend.</div></div></details></details>
+<div class="cham"><div class="kick k-amber"><span class="dot"></span>✍ Grammar · choose the correct words</div>
+  <h2>How often? Where does the word go? 🤔</h2>
+  <div class="vi">Câu 1–2: đọc cả hai câu rồi chọn chữ hợp nghĩa. Câu 3–5: chọn chữ hoặc cụm đúng chỗ.</div>
   <div class="grid">
-    <div class="crow"><span class="qno">1</span>How <span class="qopt inline" data-qn="1" data-q="a1" data-ok="">often</span><span class="qopt inline" data-q="a1">usually</span> do you go to the gym during the week?</div>
-    <div class="crow"><span class="qno">2</span>Sheryl <span class="qopt inline" data-qn="2" data-q="a2">often</span><span class="qopt inline" data-q="a2" data-ok="">never</span> exercises. She says that she doesn’t have time.</div>
-    <div class="crow"><span class="qno">3</span><span class="qopt inline" data-qn="3" data-q="a3" data-ok="">Sometimes</span><span class="qopt inline" data-q="a3">Always</span> Paul goes running after school. Other days, he plays basketball outside.</div>
-    <div class="crow"><span class="qno">4</span>Tim <span class="qopt inline" data-qn="4" data-q="a4">usually</span><span class="qopt inline" data-q="a4" data-ok="">always</span> goes swimming after he finishes classes. He never misses a day.</div>
-    <div class="crow"><span class="qno">5</span>Asma and Ayesha <span class="qopt inline" data-qn="5" data-q="a5">never</span><span class="qopt inline" data-q="a5" data-ok="">usually</span> walk home after school. But on Tuesdays, they take the bus.</div>
-    <div class="crow"><span class="qno">6</span><span class="qopt inline" data-qn="6" data-q="a6" data-ok="">Every</span><span class="qopt inline" data-q="a6">Sometimes</span> Monday and Wednesday night, Ismael and his team play football.</div>
+    <div class="crow" data-qn="2"><span class="qno">1</span>Sheryl <span class="qopt inline" data-q="a2">always</span><span class="qopt inline" data-q="a2">usually</span><span class="qopt inline" data-q="a2" data-ok="">never</span> exercises. She exercises zero days a week.</div>
+    <div class="crow" data-qn="5"><span class="qno">2</span>Asma and Ayesha <span class="qopt inline" data-q="a5">never</span><span class="qopt inline" data-q="a5" data-ok="">usually</span><span class="qopt inline" data-q="a5">always</span> walk home. They walk four days a week. On Tuesdays, they take the bus.</div>
+    <div class="crow" data-qn="6"><span class="qno">3</span><span class="qopt inline" data-q="a6" data-ok="">Every</span><span class="qopt inline" data-q="a6">Always</span><span class="qopt inline" data-q="a6">Never</span> Monday night, Ismael and his team play football.</div>
+    <div class="crow" data-qn="60"><span class="qno">4</span>I <span class="qopt inline" data-q="a60">be always</span><span class="qopt inline" data-q="a60" data-ok="">am always</span><span class="qopt inline" data-q="a60">always</span> hungry after school.</div>
+    <div class="crow" data-qn="61"><span class="qno">5</span>My brother <span class="qopt inline" data-q="a61">gets up always</span><span class="qopt inline" data-q="a61">always get up</span><span class="qopt inline" data-q="a61" data-ok="">always gets up</span> early.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="12" data-p="2">
-<div class="phead"><span class="pso">Phần 2/3</span> · 🏊 Olympic Swimmers · routine · câu 7–15</div>
-<details class="hoc"><summary>📘 Học trước khi làm · Grammar B · Word order</summary><div class="kick k-sky"><span class="dot"></span>Game 2 · put the words in order</div>
-  <h2>Where does the adverb go? 🧩</h2>
-  <div class="vi">Không chấm. Em tự xếp 30 giây, thầy gọi 2–3 em. 🔑 mới hiện đáp án.</div>
-  <div class="grid">
-    <div class="qa crow">1 · around 8 a.m. / My mom / wakes up / often <span class="rev-btn">🔑</span><span class="rev">My mom <b>often wakes up</b> around 8 a.m.</span></div>
-    <div class="qa crow">2 · at 10 a.m. / My brother / usually / and I / get up <span class="rev-btn">🔑</span><span class="rev">My brother and I <b>usually get up</b> at 10 a.m.</span></div>
-    <div class="qa crow">3 · always / We / are / hungry / in the morning <span class="rev-btn">🔑</span><span class="rev">We <b>are always</b> hungry in the morning. <span>(be → after)</span></span></div>
-    <div class="qa crow">4 · Our family / eats / on Saturdays / never / breakfast at home <span class="rev-btn">🔑</span><span class="rev">Our family <b>never eats</b> breakfast at home on Saturdays.</span></div>
-    <div class="qa crow">5 · we go to / our favorite / Every / restaurant / Saturday <span class="rev-btn">🔑</span><span class="rev"><b>Every Saturday</b> we go to our favorite restaurant. <span>(also OK: We go to our favorite restaurant <b>every Saturday</b>.)</span></span></div>
-    <div class="qa crow">6 · grandparents / our / we / Sometimes / also invite <span class="rev-btn">🔑</span><span class="rev"><b>Sometimes</b> we also invite our grandparents. <span>(also OK: We also <b>sometimes</b> invite our grandparents.)</span></span></div>
-    <div class="qa crow">7 · do you / often / for breakfast / How / go out <span class="rev-btn">🔑</span><span class="rev"><b>How often</b> do you go out for breakfast?</span></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · Grammar C · Mistake hunt</summary><div class="kick k-amber"><span class="dot"></span>Game 3 · 🕵️ mistake hunt — find all 5!</div>
-  <h2>Samuel’s week… 😅</h2>
-  <div class="vi">Tìm 1 lỗi ngữ pháp và 4 thông tin không khớp lịch. Em tự tìm, thầy gọi từng em nêu một lỗi = +1 cho đội của em.</div>
-  <div class="grid twocol">
-    <div class="card">
-      <div class="big">🗓 Samuel’s schedule</div>
-      <div class="sub">
-        <b>School</b> — Mon Tue Wed Thu Fri<br>
-        <b>Math class</b> — Mon Wed<br>
-        <b>English class</b> — Mon Wed<br>
-        <b>Study</b> — Sun Tue Thu Fri Sat<br>
-        <b>Exercise</b> — every day (all 7)<span class="vi"> · mỗi ngày (cả 7)</span></div>
-    </div>
-    <div class="card">
-      <div class="sub">Samuel <b>are</b> busy. He goes to school <b>two</b> days a week. He goes to school <b>on Sundays</b>. He takes math and English classes <b>every Tuesday</b>. He <b>never exercises</b>.</div>
-    </div>
-  </div>
-  <div><details><summary>Reveal all 5</summary><div>1 Samuel <b>is</b> busy · 2 <b>five</b> days a week · 3 <b>Monday to Friday</b> (not Sundays) · 4 <b>every Monday and Wednesday</b> · 5 he <b>exercises every day</b></div></details></div></details>
+<section class="phan" data-si="10" data-p="2">
+<div class="phead"><span class="pso">Phần 2/5</span> · 📖 Read 1 · Olympic swimmers · câu 6–9</div>
+<details class="hoc"><summary>📘 Học trước khi làm · Grammar C · Mistake hunt</summary><div class="kick k-coral"><span class="dot"></span>🕵️ Mistake hunt · not graded</div>
+  <h2>Fix five mistakes 🔎</h2>
+  <div class="vi">Một bạn viết về anh trai mình. Năm chỗ in đậm đều sai. Tự sửa trong 2 phút, rồi thầy gọi lần lượt, mỗi lượt sửa một chỗ.</div>
+  <div class="card"><div class="big">My Brother’s Evening Routine</div><div class="sub">My brother has a simple evening routine. First, he <b>takes always</b> a shower. Then he <b>do</b> his homework. He <b>is late never</b> for dinner. After that, we usually <b>watching</b> TV. <b>Every nights</b>, he reads in bed.</div></div>
+  <div class="card"><details class="tuMo"><summary>👀 Open after you try</summary><div>1 · <b>always takes</b> a shower &nbsp; 2 · he <b>does</b> his homework &nbsp; 3 · he <b>is never</b> late &nbsp; 4 · we usually <b>watch</b> TV &nbsp; 5 · <b>Every night</b></div></details></div></details>
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">🏊 Everyday Routines: Olympic Swimmers</div>
       <div class="rtext">
-        <div class="rbanner"></div>
         <p class="rp" data-p="1"><span class="pn">1</span><span><span class="rs">Olympic swimmers start their day early.</span> <span class="rs">Most <b class="rw" data-nghia="stop sleeping">wake up</b> at around 6:30 a.m. and eat a really big breakfast.</span> <span class="rs"><b>Next</b>, they go to the pool and swim for a few hours.</span> <span class="rs"><b>After swimming</b>, they eat a big lunch.</span> <span class="rs">In fact, Olympic swimmers eat more than 10,000 <b class="rw" data-nghia="a measure of the amount of energy in food">calories</b> a day.</span> <span class="rs">Compared to most Americans, this is a lot.</span> <span class="rs">The average American eats about 3,500 calories a day.</span></span></p>
         <p class="rp" data-p="2"><span class="pn">2</span><span><span class="rs">In the afternoon, many swimmers take a <b class="rw" data-nghia="a short sleep during the daytime">nap</b>.</span> <span class="rs"><b>After napping</b>, they go to the <b class="rw" data-nghia="a place to exercise">gym</b> to—you guessed it!—exercise some more.</span> <span class="rs">Amazingly, the average Olympic swimmer exercises 4–6 hours every day.</span></span></p>
+      </div>
+    </div>
+    <div class="rws-right">
+      <div class="rhead">Questions 6–9</div>
+      <div class="rqs">
+        <div class="qgroup">
+          <div class="qhead">Question 6 · Multiple choice</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Chọn A, B hoặc C.</div>
+          <div class="qitem" data-qn="7"><div class="qt"><span class="qno">6</span>How many calories does an Olympic swimmer eat in a day?</div>
+          <div class="qopt" data-q="d1">A · about 3,500</div><div class="qopt" data-q="d1" data-ok="">B · more than 10,000</div><div class="qopt" data-q="d1">C · between 4,000 and 6,000</div>
+        </div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Questions 7–8 · Complete the sentences</div>
+          <span class="qrule">Write <b>ONE WORD ONLY</b> from the text</span>
+          <div class="qvi-vi">👉 Chép đúng MỘT từ trong bài.</div>
+          <div class="qitem" data-qn="53"><div class="qline"><span class="qno">7</span>Next, they swim in the <input class="gap" data-a="pool" placeholder="ONE WORD"> for a few hours.</div></div>
+          <div class="qitem" data-qn="11" data-khoanh="they go to the"><div class="qline"><span class="qno">8</span>Many swimmers take a nap after lunch. Where do they go next? To the <input class="gap" data-a="gym" placeholder="ONE WORD">.</div></div>
+        </div>
+        <div class="qgroup">
+          <div class="qhead">Question 9 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="51"><div class="tfrow tfcheck" data-qn="51"><div class="qt"><span class="qno">9</span>The average Olympic swimmer exercises for less than 2 hours a day.</div><div class="tfwrap"><div class="qopt" data-q="tf51">True</div><div class="qopt" data-q="tf51" data-ok="">False</div></div><span class="fix">✎ They exercise 4–6 hours every day.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="11" data-p="3">
+<div class="phead"><span class="pso">Phần 3/5</span> · 📖 Read 2 · the evening + the main idea · câu 10–12</div>
+
+<div class="cham"><div class="rws-body">
+    <div class="rws-left">
+      <div class="rhead">🏊 Everyday Routines: Olympic Swimmers</div>
+      <div class="rtext">
         <p class="rp" data-p="3"><span class="pn">3</span><span><span class="rs">At night, they swim for another hour or two and <b>then</b> eat a big dinner.</span> <span class="rs"><b>Finally</b>, after a long day of exercise, they go to sleep between 10 and 11 p.m.</span> <span class="rs">In all, Olympic swimmers sleep 9–10 hours a day.</span></span></p>
         <p class="rp" data-p="4"><span class="pn">4</span><span><span class="rs">Olympic swimmers need a lot of food, exercise, and sleep.</span> <span class="rs">Their daily routines make their bodies strong and prepare them well for their <b class="rw" data-nghia="events where athletes or teams play against each other">competitions</b>.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
-      <div class="rhead">Questions 7–15</div>
+      <div class="rhead">Questions 10–12</div>
       <div class="rqs">
-      <div class="qgroup">
-        <div class="qhead">Questions 7–8 · Multiple choice</div>
-        <span class="qrule">Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b></span>
-        <div class="qvi">Click the circle next to your answer. Choose <b>one</b> answer only.</div>
-        <div class="qvi-vi">👉 Bấm vào ô tròn trước câu trả lời. Chỉ chọn <b>một</b> đáp án.</div>
-        <div class="qitem" data-qn="7"><div class="qt"><span class="qno">7</span>How many calories does an Olympic swimmer eat in a day?</div>
-          <div class="qopt" data-q="d1" data-ok="">A · more than 10,000</div><div class="qopt" data-q="d1">B · about 3,500</div><div class="qopt" data-q="d1">C · less than 2,000</div>
+        <div class="qgroup">
+          <div class="qhead">Questions 10–11 · TRUE / FALSE</div>
+          <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
+          <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, em tự sửa câu cho đúng.</div>
+          <div class="qitem" data-qn="13"><div class="tfrow tfcheck" data-qn="13"><div class="qt"><span class="qno">10</span>Olympic swimmers sleep 9–10 hours a day.</div><div class="tfwrap"><div class="qopt" data-q="tf13" data-ok="">True</div><div class="qopt" data-q="tf13">False</div></div><span class="fix"></span></div></div>
+          <div class="qitem" data-qn="52"><div class="tfrow tfcheck" data-qn="52"><div class="qt"><span class="qno">11</span>Olympic swimmers go to sleep before 10 p.m.</div><div class="tfwrap"><div class="qopt" data-q="tf52">True</div><div class="qopt" data-q="tf52" data-ok="">False</div></div><span class="fix">✎ They go to sleep between 10 and 11 p.m.</span></div></div>
         </div>
-        <div class="qitem" data-qn="8"><div class="qt"><span class="qno">8</span>Why do swimmers follow this routine?</div>
-          <div class="qopt" data-q="d2">A · to eat less food than other people</div><div class="qopt" data-q="d2" data-ok="">B · to make their bodies strong for competitions</div><div class="qopt" data-q="d2">C · to have more free time in the afternoon</div>
+        <div class="qgroup">
+          <div class="qhead">Question 12 · Main idea</div>
+          <span class="qrule">Choose <b>A</b>, <b>B</b> or <b>C</b></span>
+          <div class="qvi-vi">👉 Nghĩ về CẢ bài rồi chọn ý chính.</div>
+          <div class="qitem" data-qn="62" data-khoanh="Their daily routines make their bodies strong"><div class="qt"><span class="qno">12</span>What is the main idea of the text?</div><div class="qopt" data-q="sw62">A · Olympic swimmers eat a big dinner at night.</div><div class="qopt" data-q="sw62" data-ok="">B · Olympic swimmers follow a daily routine to be strong.</div><div class="qopt" data-q="sw62">C · Many Olympic swimmers take a nap in the afternoon.</div></div>
         </div>
-      </div>
-      <div class="qgroup">
-        <div class="qhead">Questions 9–12 · Complete the sentences</div>
-        <span class="qrule">Write <b>ONE WORD ONLY</b> from the text for each answer</span>
-        <div class="qvi">Scan the text for the exact words. Copy them exactly.</div>
-        <div class="qvi-vi">👉 Đọc quét tìm đúng chữ trong bài rồi chép lại nguyên văn.</div>
-        <div class="qitem" data-qn="9"><div class="qline"><span class="qno">9</span>Most swimmers wake up at around 6:30 a.m. and eat a really big <input class="gap" data-a="breakfast" placeholder="ONE WORD">.</div></div>
-        <div class="qitem" data-qn="53"><div class="qline"><span class="qno">10</span>Next, they swim in the <input class="gap" data-a="pool" placeholder="ONE WORD"> for a few hours.</div></div>
-        <div class="qitem" data-qn="11"><div class="qline"><span class="qno">11</span>After their nap, they go to the <input class="gap" data-a="gym" placeholder="ONE WORD"> to exercise some more.</div></div>
-        <div class="qitem" data-qn="12"><div class="qline"><span class="qno">12</span>At night, they swim again and then eat a big <input class="gap" data-a="dinner" placeholder="ONE WORD">.</div></div>
-      </div>
-      <div class="qgroup">
-        <div class="qhead">Questions 13–15 · TRUE / FALSE</div>
-        <span class="qrule">Choose <b>TRUE</b> or <b>FALSE</b></span>
-        <div class="qvi">TRUE = the text agrees · FALSE = the text says the opposite. If it is false, say the correct sentence.</div>
-        <div class="qvi-vi">👉 TRUE = bài nói đúng như vậy · FALSE = bài nói ngược lại. Nếu FALSE, nói câu đúng.</div>
-        <div class="qitem" data-qn="13"><div class="tfrow tfcheck" data-qn="13"><div class="qt"><span class="qno">13</span>Olympic swimmers sleep 9–10 hours a day.</div><div class="tfwrap"><div class="qopt" data-q="tf13" data-ok="">True</div><div class="qopt" data-q="tf13">False</div></div><span class="fix"></span></div></div>
-        <div class="qitem" data-qn="51"><div class="tfrow tfcheck" data-qn="51"><div class="qt"><span class="qno">14</span>The average Olympic swimmer exercises for less than 2 hours a day.</div><div class="tfwrap"><div class="qopt" data-q="tf51">True</div><div class="qopt" data-q="tf51" data-ok="">False</div></div><span class="fix">✎ They exercise 4–6 hours every day.</span></div></div>
-        <div class="qitem" data-qn="52"><div class="tfrow tfcheck" data-qn="52"><div class="qt"><span class="qno">15</span>Olympic swimmers go to sleep before 10 p.m.</div><div class="tfwrap"><div class="qopt" data-q="tf52">True</div><div class="qopt" data-q="tf52" data-ok="">False</div></div><span class="fix">✎ They go to sleep between 10 and 11 p.m.</span></div></div>
-      </div>
       </div>
     </div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="20" data-p="3" id="extra">
-<div class="phead"><span class="pso">Phần 3/3 · EXTRA</span> · 🧩 play / do / go · complete · câu 16–20</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 📖 Read again · put in order</summary><div class="kick k-green"><span class="dot"></span>📖 Read again · put the day in order</div>
-  <h2>A day in the life of an Olympic swimmer</h2>
-  <div class="vi">Không chấm. Em tự xếp 9 việc theo thứ tự (1–9), thầy gọi 2–3 em. 🔑 mới hiện đáp án.</div>
-  <div class="grid">
-    <div class="qa crow">___ swims for a few hours <span class="rev-btn">🔑</span><span class="rev"><b>3</b></span></div>
-    <div class="qa crow">___ eats lunch <span class="rev-btn">🔑</span><span class="rev"><b>4</b></span></div>
-    <div class="crow"><b>1</b> wakes up at 6:30 a.m. <span>(given)</span></div>
-    <div class="qa crow">___ goes to the gym <span class="rev-btn">🔑</span><span class="rev"><b>6</b></span></div>
-    <div class="qa crow">___ eats breakfast <span class="rev-btn">🔑</span><span class="rev"><b>2</b></span></div>
-    <div class="crow"><b>9</b> goes to bed around 10–11 p.m. <span>(given)</span></div>
-    <div class="qa crow">___ eats dinner <span class="rev-btn">🔑</span><span class="rev"><b>8</b></span></div>
-    <div class="qa crow">___ swims for another hour or two <span class="rev-btn">🔑</span><span class="rev"><b>7</b></span></div>
-    <div class="qa crow">___ takes a nap <span class="rev-btn">🔑</span><span class="rev"><b>5</b></span></div>
-  </div>
-  <div class="card">
-    <div class="sub">🌏 <b>Culture note:</b> Most doctors say men should eat about <b>2,300</b> calories a day, women about <b>1,800</b>.<div class="vi">🌏 Phần lớn bác sĩ nói nam nên ăn khoảng 2,300 calo mỗi ngày, nữ khoảng 1,800.</div></div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗂 Prepare to write · My Routine</summary><div class="kick k-sky"><span class="dot"></span>🗂 Step 2 · Prepare to write</div>
-  <h2>My Routine — notes before writing</h2><div class="vi">My Routine — ghi chú trước khi viết</div>
-  <div class="grid twocol">
-    <div class="card">
-      <div class="big">💭 Think on your own · 30 seconds<span class="vi"> · Tự nghĩ 30 giây</span></div>
-      <div class="sub">1 · Do you have a <b>morning routine</b>? (between waking up and leaving home)<br>2 · Do you have a routine at <b>school</b>?<br>3 · Do you have a <b>nighttime routine</b>? (between coming home and going to bed)<br>4 · Any other routine — studying? exercise?<div class="vi">1 · Em có morning routine không? (giữa lúc thức dậy và ra khỏi nhà)<br>2 · Em có routine ở trường?<br>3 · Em có nighttime routine? (giữa lúc về nhà và đi ngủ)<br>4 · Routine khác — học bài? tập thể dục?</div></div>
-    </div>
-    <div class="card">
-      <div class="big">📝 My Routine</div>
-      <table>
-        <tbody><tr><th>Time</th><th>Event</th></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-        <tr><td></td><td></td></tr>
-      </tbody></table>
-    </div>
-  </div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
+<section class="phan" data-si="18" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/5 · EXTRA</span> · ⭐ Extra · how often? · câu 13–15</div>
+<details class="hoc"><summary>📘 Học trước khi làm · 🗺 Plan + write · five sentences</summary><div class="kick k-green"><span class="dot"></span>🗺 Plan + write · five sentences now, more at home</div>
+  <h2>My routine ⏰</h2>
+  <div class="vi">Chọn MỘT nếp: after-school, bedtime, Sunday morning … Viết tiêu đề và NĂM câu liền thành một đoạn. Tự đặt always, usually hoặc never vào HAI câu: sau am / is / are, trước động từ khác.</div>
+  <div class="note"><div class="big">My ___ Routine</div><div class="big">I have a simple ___ routine. First, I ___. Then I ___. After that, I ___. Every ___, I ___.</div><div class="sub">👉 Put <b>always</b>, <b>usually</b> or <b>never</b> in <b>two</b> sentences.</div><div class="sub"><b>Example:</b> <i>My Football Day. I have a busy Sunday routine. First, I pack my football shoes. Then I always eat a big breakfast. After that, I usually ride my bike to the park. Every Sunday, I play with the same team.</i></div><div class="sub">⭐ I never ___ before ___.</div></div>
+  <div class="sub">☐ a title &nbsp;☐ an opening sentence &nbsp;☐ First · Then · After that &nbsp;☐ always / usually / never in 2 sentences &nbsp;☐ every + one time word: every <b>day</b>, every Sunday</div>
+  <div class="sub goiY">💡 <b>after-school:</b> take a shower · do my homework · help my mom · play badminton &nbsp;—&nbsp; <b>bedtime:</b> pack my bag · brush my teeth · read a book · turn off my phone &nbsp;—&nbsp; <b>Sunday morning:</b> wake up late · clean my room · visit my grandma</div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Read – correct – rewrite</summary><div class="kick k-amber"><span class="dot"></span>✍ Read – correct – rewrite</div>
+  <h2>Check your five sentences. ✅</h2>
+  <div class="vi">Đọc thầm bài mình và soát · nghe bạn đọc, gõ một câu về bạn (nhớ thêm s: reads, goes, does) · sửa MỘT chỗ trong bài mình · đọc lại.</div>
+  <div class="spRow"><b>1 ·</b> Read your paragraph quietly. Are the actions in order?</div>  <div class="spRow"><b>2 ·</b> Check: ☐ I <b>always eat</b>, not I eat always &nbsp;☐ I <b>am always</b> …, not I always am &nbsp;☐ <b>every day</b>, not every days &nbsp;☐ one paragraph, no list</div>  <div class="spRow"><b>3 ·</b> Friends read aloud. 👂 Listen for <b>always</b>, <b>usually</b>, <b>never</b>. Type one sentence about your friend: <i>My friend <b>never watches</b> TV.</i> · <i>My friend <b>is always</b> early.</i> Then rewrite one sentence in yours. Already correct? Add one detail.</div>  <div class="spRow"><b>4 ·</b> Read it again, aloud, mic off.</div>
+  <input class="win" placeholder="My friend never …">
+  <div class="note"><div class="sub"><b>🏠 Model for your homework · 7 sentences · 55 words</b><br><i><b>My Morning Before School</b><br>I have a busy morning routine. First, I wake up at six and wash my face. Then I always make my bed. Next, I eat breakfast with my dad. After that, I pack my school bag. I usually walk to school with my friend Nam. Every Monday, we leave early because we clean our classroom.</i></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · ㉚ Bài tập về nhà</summary><div class="kick k-amber"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Bài tập về nhà 📚</h2>
   <div class="vi">Trước buổi sau: làm lại các câu sai, hoàn thành Extra, viết bài về nhà. Em có thể xem trước từ vựng bài mới ở phần Tùy chọn. Việc hoàn thành sau hạn ⏰ chỉ được tính một nửa số điểm tương ứng; nếu thầy đã duyệt gia hạn, em làm theo hạn mới.</div>
-  <div class="btvnDs"><div class="btvnTieu">📚 Bắt buộc · Required</div><div class="btvnDong">🔁 Làm lại các câu em làm sai</div><div class="btvnDong">⭐ Làm phần Extra</div><div class="btvnDong">✍️ Viết bài về nhà</div><div class="btvnDong">🎯 Bài riêng của em: 5 câu</div><div class="btvnBao" aria-live="polite"></div><div class="btvnTieu">Tự chọn · Optional</div><div class="btvnDong">📒 Ghi vào vở: từ vựng + ngữ pháp (chép tay)</div><div class="btvnDong">🃏 Xem trước từ vựng bài mới</div></div>
-  <div class="grid btvnViet"><div class="card"><div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div><div class="sub">✍️ Write <b>6–8 sentences</b> (at least <b>40 words</b>) about <b>your morning or after-school routine</b>. Give it a title. Use sequence words (<b>before, then, next, after, finally</b>) and adverbs of frequency (<b>always, usually, sometimes</b>). Do not give a time for every step.</div><div class="vi">Viết 6–8 câu (tối thiểu 40 từ) về thói quen buổi sáng hoặc sau giờ học, có tiêu đề: dùng từ chỉ trình tự (before, then, next, after, finally) và trạng từ tần suất; không cần ghi giờ cho mọi việc.</div></div></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>✍️ Viết bài về nhà</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Xem trước từ vựng bài mới</div></details><div class="btvnBao" aria-live="polite"></div></div>
+  <div class="grid btvnViet"><div class="card"><div class="big">✍️ Bài viết về nhà · bắt buộc ⭐</div><div class="sub">✍️ Write <b>6–8 sentences</b> (at least <b>40 words</b>) about <b>your morning or after-school routine</b>. Give it a title. Use sequence words (<b>First, Then, Next, After that</b>) and adverbs of frequency (<b>always, usually, never</b>). Do not give a time for every step.</div><div class="vi">Viết 6–8 câu (tối thiểu 40 từ) về thói quen buổi sáng hoặc sau giờ học, có tiêu đề: dùng từ chỉ trình tự (First, Then, Next, After that) và trạng từ tần suất; không cần ghi giờ cho mọi việc.</div></div></div>
   <div class="sub">👋 Next: <span class="glow">Lesson 3 · A Pilot’s Life</span></div></details>
+<div class="cham"><div class="kick k-green"><span class="dot"></span>⭐ Extra · how often?</div>
+  <h2>Choose the correct word</h2>
+  <div class="vi">Đọc hết từng mục rồi mới chọn.</div>
+  <div class="grid">
+    <div class="crow" data-qn="1"><span class="qno">13</span>How <span class="qopt inline" data-q="a1" data-ok="">often</span><span class="qopt inline" data-q="a1">usually</span><span class="qopt inline" data-q="a1">always</span> do you go to the gym?</div>
+    <div class="crow" data-qn="3"><span class="qno">14</span><span class="qopt inline" data-q="a3" data-ok="">Sometimes</span><span class="qopt inline" data-q="a3">Always</span><span class="qopt inline" data-q="a3">Never</span> Paul goes running after school. Other days, he plays basketball.</div>
+    <div class="crow" data-qn="4"><span class="qno">15</span>Tim <span class="qopt inline" data-q="a4">usually</span><span class="qopt inline" data-q="a4">sometimes</span><span class="qopt inline" data-q="a4" data-ok="">always</span> goes swimming after class. He never misses a day.</div>
+  </div></div>
+<div class="ket"></div>
+<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
+</section>
+<section class="phan" data-si="19" data-p="5">
+<div class="phead"><span class="pso">Phần 5/5 · EXTRA</span> · 🧩 play / do / go · complete · câu 16–20</div>
+
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>⭐ Extra · play, do, or go? · daily activities</div>
   <h2><i>play</i>, <i>do</i>, or <i>go</i>? 🏀</h2>
-  <div class="vi">Bấm chip rồi bấm chỗ trống. 🔑 chấm điểm.</div>
+  <div class="vi">Mỗi từ dùng một lần. Bấm vào chỗ trống, chọn từ. Xong bấm 📤 để nộp.</div>
   <div class="grid">
-    <div class="card"><div class="big">play +</div><div class="sub">team sports · instruments · video games</div></div>
-    <div class="card"><div class="big">do +</div><div class="sub">martial arts · yoga</div></div>
-    <div class="card"><div class="big">go + verb-ing</div><div class="sub">running · swimming</div></div>
+    <div class="card"><div class="big">play +</div><div class="sub">team sports · instruments · games</div></div>
+    <div class="card"><div class="big">do +</div><div class="sub">judo · karate · exercise</div></div>
+    <div class="card"><div class="big">go + verb-ing</div><div class="sub">swimming · skating</div></div>
   </div>
   <div id="chips2">
     <span class="tuchip">plays</span><span class="tuchip">go</span><span class="tuchip">play</span><span class="tuchip">do</span><span class="tuchip">playing</span>
   </div>
   <div class="grid">
-    <div class="crow">Ben likes to <span class="qno">16</span><select class="blank" data-qn="14" data-w="do"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> yoga every morning.</div>
-    <div class="crow">Aisha and Sara <span class="qno">17</span><select class="blank" data-qn="15" data-w="play"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> video games every night.</div>
-    <div class="crow">What time do you want to <span class="qno">18</span><select class="blank" data-qn="16" data-w="go"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> running?</div>
-    <div class="crow">Rob is really good at <span class="qno">19</span><select class="blank" data-qn="17" data-w="playing"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> the saxophone.</div>
-    <div class="crow">My brother <span class="qno">20</span><select class="blank" data-qn="18" data-w="plays"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> basketball every weekend.</div>
+    <div class="crow"><span class="qno">16</span>Ben likes to <select class="blank" data-qn="14" data-w="do"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> yoga every morning.</div>
+    <div class="crow"><span class="qno">17</span>Aisha and Sara <select class="blank" data-qn="15" data-w="play"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> video games every night.</div>
+    <div class="crow"><span class="qno">18</span>What time do you want to <select class="blank" data-qn="16" data-w="go"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> running?</div>
+    <div class="crow"><span class="qno">19</span>Rob is really good at <select class="blank" data-qn="17" data-w="playing"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> the saxophone.</div>
+    <div class="crow"><span class="qno">20</span>My brother <select class="blank" data-qn="18" data-w="plays"><option value="">— chọn —</option><option>plays</option><option>go</option><option>play</option><option>do</option><option>playing</option></select> basketball every weekend.</div>
   </div>
-  <div class="sub">💡 <b>hang out</b> = spend time with friends: <i>They hang out between classes.</i> · 🌏 In the US and Canada it is <i>soccer</i>, elsewhere <i>football</i>.<div class="vi">🌏 Ở Mỹ/Canada gọi soccer, nơi khác gọi football.</div></div></div>
+  <div class="sub">💡 <b>hang out</b> = spend time with friends: <i>They hang out between classes.</i> · <b>good at</b> + verb-ing: <i>She is good at drawing.</i> · 🌏 In the US and Canada, people say <i>soccer</i>. In the UK, people say <i>football</i>.<div class="vi">🌏 Ở Mỹ và Canada gọi là soccer, ở Anh gọi là football.</div></div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
@@ -422,7 +401,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A1RWC7L2', PRE = 'A1-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {};
+  var LG = {"a2": {"buoc": ["<b>zero days a week</b> là không ngày nào, nên dùng <b>never</b> (không bao giờ)."], "vi_sao_sai": "<b>always</b> là luôn luôn, ngược hẳn với không ngày nào."}, "a5": {"buoc": ["Bốn trong năm ngày là <b>usually</b> (thường), vì còn một ngày hai bạn đi xe buýt."], "vi_sao_sai": "<b>always</b> là cả năm ngày, mà thứ Ba hai bạn không đi bộ."}, "a6": {"buoc": ["<b>every</b> đi với từ chỉ thời gian: <b>Every Monday night</b> là mỗi tối thứ Hai."], "vi_sao_sai": "<b>Always</b> không ghép với từ chỉ thời gian như <b>Monday night</b>."}, "a60": {"buoc": ["<b>always</b> đứng sau <b>be</b>: <b>I am always hungry</b> (tôi lúc nào cũng đói)."], "vi_sao_sai": "<b>hungry</b> là tính từ, nên câu <b>I always hungry</b> còn thiếu động từ <b>am</b>."}, "a61": {"buoc": ["<b>always</b> đứng trước động từ thường, và <b>My brother</b> là he nên động từ có <b>-s</b>: <b>always gets up</b>."], "vi_sao_sai": "<b>always</b> đã đứng đúng chỗ, nhưng <b>get</b> còn thiếu <b>-s</b>."}, "a1": {"buoc": ["<b>How often</b> là cụm để hỏi «bao lâu một lần»."], "vi_sao_sai": "<b>usually</b> nghĩa là thường, và không ghép với <b>How</b> để hỏi bao lâu một lần."}, "a3": {"buoc": ["Có ngày Paul chạy bộ, có ngày chơi bóng rổ, nên dùng <b>Sometimes</b> (đôi khi)."], "vi_sao_sai": "<b>Always</b> là ngày nào cũng vậy, mà có những ngày Paul không chạy bộ."}, "a4": {"buoc": ["<b>He never misses a day</b> là không bỏ ngày nào, tức là <b>always</b> (luôn luôn)."], "vi_sao_sai": "<b>usually</b> là thường, tức là vẫn có ngày nghỉ, còn Tim thì không nghỉ ngày nào."}, "d1": {"buoc": ["Bài viết <b>Olympic swimmers eat more than 10,000 calories a day</b>, tức là hơn 10.000."], "vi_sao_sai": "3,500 là số ca-lo của một người Mỹ bình thường (<b>The average American</b>)."}, "tf51": {"buoc": ["Họ tập 4 tới 6 giờ mỗi ngày, nhiều hơn 2 giờ."], "vi_sao_sai": "<b>less than</b> là ít hơn, nên câu hỏi nói ngược với bài."}, "tf13": {"buoc": ["<b>In all</b> là tổng cộng, và số giờ ngủ trong bài giống hệt câu hỏi."], "vi_sao_sai": "10 và 11 trong bài là giờ đi ngủ buổi tối, không phải số giờ ngủ."}, "tf52": {"buoc": ["<b>between 10 and 11 p.m.</b> là trong khoảng 10 tới 11 giờ tối, không phải trước 10 giờ."], "vi_sao_sai": "Số 10 có trong cả bài lẫn câu hỏi, nhưng chữ <b>before</b> làm nghĩa khác đi."}, "sw62": {"buoc": ["Câu cuối tóm lại cả bài: nếp sinh hoạt mỗi ngày giúp cơ thể họ khoẻ."], "vi_sao_sai": "Ngủ trưa chỉ là một việc trong ngày của họ."}, "#10.7": {"buoc": ["Câu hỏi và bài cùng mở đầu bằng <b>Next</b>, và nơi họ bơi là <b>the pool</b> (hồ bơi)."], "vi_sao_sai": "<b>gym</b> là phòng tập, họ tới đó vào buổi chiều."}, "#10.8": {"buoc": ["<b>After napping</b> là sau khi ngủ trưa, và nơi họ tới tiếp theo là <b>the gym</b> (phòng tập)."], "vi_sao_sai": "Họ tới <b>pool</b> (hồ bơi) vào buổi sáng, trước bữa trưa."}, "#19.16": {"buoc": ["Các môn tập như <b>yoga</b>, <b>judo</b>, <b>karate</b> đi với <b>do</b>."], "vi_sao_sai": "<b>play</b> đi với môn thể thao đồng đội, trò chơi và nhạc cụ."}, "#19.17": {"buoc": ["<b>video games</b> là trò chơi nên đi với <b>play</b>."], "vi_sao_sai": "<b>Aisha and Sara</b> là hai người, nên động từ không có <b>-s</b>."}, "#19.18": {"buoc": ["<b>go</b> đi với động từ có <b>-ing</b>: <b>go running</b> là đi chạy bộ."], "vi_sao_sai": "<b>do</b> đi với tên môn tập như <b>judo</b>, còn <b>running</b> là động từ có đuôi <b>-ing</b>."}, "#19.19": {"buoc": ["Sau <b>good at</b> là động từ có <b>-ing</b>, nên dùng <b>playing the saxophone</b>."], "vi_sao_sai": "<b>play</b> đúng nghĩa, nhưng đứng sau <b>at</b> thì phải thêm <b>-ing</b>."}, "#19.20": {"buoc": ["<b>My brother</b> là he, nên động từ có <b>-s</b>: <b>plays basketball</b>."], "vi_sao_sai": "<b>play</b> không có <b>-s</b> thì đi với <b>I, you, we</b> hoặc <b>they</b>."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -575,9 +554,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -586,6 +565,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -608,17 +588,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;

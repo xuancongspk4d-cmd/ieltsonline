@@ -178,8 +178,9 @@ details.hoc{ background:#0f2d2a; border:1px solid #2b6a58; border-radius:12px; p
 details.hoc > summary{ font-weight:800; color:#9ff5e8; cursor:pointer; }
 details summary{ cursor:pointer; color:var(--teal); font-weight:700; }
 .rhead{ font-weight:800; margin:8px 0 4px; } .rtext{ background:#f6f1e6; color:#1d2a33; border-radius:12px; padding:10px 14px; }
+/* ==VA-LAMTHE-23-12== thẻ .card trong bài đọc: nền kem, chữ tối (trước đây nền tối + chữ tối = không đọc được) */ .rtext .card{ background:rgba(29,42,51,.05); border-color:rgba(29,42,51,.22); color:inherit; }
 .rtext .pn{ display:inline-block; min-width:1.6em; font-weight:800; color:#b0721a; } .rp{ margin:8px 0; }
-b.rw{ color:#0c7a55; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#555; font-size:.9em; }
+/* ==VA-LAMRW-23-12== từ có chú nghĩa: trong bài đọc (nền kem) xanh đậm, chỗ khác (nền tối) xanh sáng — trước đây xanh đậm trên nền tối, tương phản 2,7 */ b.rw{ color:#6fe3c1; text-decoration:underline dotted; cursor:pointer; } b.rw.mo::after{ content:" (" attr(data-nghia) ")"; font-weight:400; color:#c6d3de; font-size:.9em; } .rtext b.rw{ color:#0c7a55; } .rtext b.rw.mo::after{ color:#555; }
 .qgroup{ margin:10px 0; } .qhead{ font-weight:800; } .qrule{ display:block; font-size:15px; opacity:.9; } .qvi{ font-size:15px; opacity:.85; }
 .qitem,.crow{ background:rgba(255,255,255,.04); border-radius:10px; padding:8px 10px; margin:8px 0; }
 .qno{ display:inline-block; min-width:1.8em; padding:0 6px; margin-right:6px; border-radius:999px; background:var(--amber); color:#241a00; font-weight:800; text-align:center; }
@@ -194,7 +195,7 @@ audio{ width:100%; margin:6px 0; }
 input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ border-color:var(--red); background:#ffe9eb; }
 .dapan{ color:var(--green); font-weight:700; margin-left:6px; }
 .fix{ display:none; color:#ffd77a; font-size:15px; margin-top:4px; } .daCham .fix{ display:block; }
-.lgiai{ font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
+.lgiai{ grid-column:1 / -1; flex-basis:100%; font-size:15px; color:#d9f2ff; background:rgba(0,0,0,.2); border-left:3px solid var(--teal); padding:6px 10px; margin-top:6px; border-radius:6px; }
 .ket{ font-weight:800; margin-top:8px; } .ket.tot{ color:var(--green); } .ket.chua{ color:var(--amber); }
 #tong{ position:fixed; left:0; right:0; bottom:0; background:#0b1820; border-top:1px solid #2b4a58; padding:8px 14px; font-weight:800; text-align:center; }
 .vnNha textarea{ width:100%; min-height:12em; font-size:17px; padding:8px; border-radius:10px; }
@@ -216,7 +217,8 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 .phan .quyTrinh span{ padding:2px 10px; border-radius:999px; background:rgba(62,232,211,.12); border:1px solid rgba(62,232,211,.45); color:#d8fbf3; } .phan .quyTrinh i{ font-style:normal; color:var(--teal); font-weight:800; }
 .phan ol.vBuoc{ list-style:none; margin:6px 0; padding:0; } .phan ol.vBuoc li{ display:block; padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
 .phan ol.vBuoc .vNhan{ display:block; color:var(--amber); font-weight:700; font-size:14px; } .phan ol.vBuoc .vMau{ display:block; color:#fff; font-weight:700; }
-.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }</style></head>
+.phan .dvCheck{ color:#d9e4ea; font-size:15px; } .phan .henGap{ margin-top:12px; color:#d9e4ea; }
+/* ==VA-LAMHINH-24-12== hình em phải dùng để làm bài (gói 23-30): một cột, không quá 520px; bản ghi chú deck ẩn */ .phan svg[role="img"]{ display:block; width:100%; max-width:520px; height:auto; margin:6px auto; } .hdThat{ display:none; } .gap:disabled:not(.dung):not(.sai), select.blank:disabled:not(.dung):not(.sai){ background:#cfdde3; color:#10262e; -webkit-text-fill-color:#10262e; opacity:1; }</style></head>
 <body data-lesson="A2LSC4L2">
 <main>
 <div class="kick">Làm bài · bản nhẹ</div>
@@ -224,7 +226,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="vi">Trang này dùng khi trang học trên máy không mở được. Số câu giống hệt trang học. Làm xong phần nào bấm «📤 Nộp phần này» — biết điểm ngay.</div>
 <div id="vao"></div>
 <section class="phan" data-si="8" data-p="1">
-<div class="phead"><span class="pso">Phần 1/7</span> · ✍ Grammar A2 · because or because of? · câu 1–4</div>
+<div class="phead"><span class="pso">Phần 1/6</span> · ✍ Grammar A2 · because or because of? · câu 1–4</div>
 <details class="hoc"><summary>📘 Học trước khi làm · Today&#x27;s plan</summary><div class="kick k-sky"><span class="dot"></span>Lesson 2 · Speaking</div>
   <h2>Today’s plan · 60 minutes</h2>
   <div class="road">
@@ -234,123 +236,114 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
     <div class="stop"><div class="ic">✍</div><div class="lb">Useful language</div><div class="n">4 questions · 5&nbsp;min</div></div>
     <div class="stop"><div class="ic">🗣</div><div class="lb">Speak</div><div class="n">Your opinion · 23&nbsp;min</div></div>
   </div>
-  <div class="sub vBuffer">⏳ Buffer: 10&nbsp;min</div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Give your opinion</summary><div class="kick"><span class="dot"></span>Speaking skill · give your opinion</div>
+  <div class="sub vBuffer">🏁 Start + wrap-up: 10&nbsp;min</div></details><details class="hoc"><summary>📘 Học trước khi làm · Skill · Give your opinion</summary><div class="kick"><span class="dot"></span>Speaking skill</div>
   <h2>Give your opinion 💬</h2>
-  <div class="vi">Nói ý kiến, hai lý do, rồi hỏi lại bạn.</div>
-  <div class="card"><div class="sub"><span class="pill">Opinion</span> <i>I like this story app.</i><audio controls preload="none" src="audio/A2_LS_C4L2_op1_v4.mp3"></audio><br><span class="pill">Reason</span> <i><b>First,</b> it is easy to use.</i><audio controls preload="none" src="audio/A2_LS_C4L2_op2_v4.mp3"></audio><br><span class="pill">Reason</span> <i><b>Also,</b> the pictures are clear.</i><audio controls preload="none" src="audio/A2_LS_C4L2_op3_v4.mp3"></audio><br><span class="pill amber">Ask</span> <i><b>What do you think?</b></i><audio controls preload="none" src="audio/A2_LS_C4L2_op4_v4.mp3"></audio></div></div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Grammar · because / because of</summary><div class="kick k-lav"><span class="dot"></span>Grammar for speaking</div>
-  <h2><span class="glow">because</span> or <span class="glow">because of</span>? ✍</h2>
-  <div class="vi">because + mệnh đề (chủ ngữ + động từ). because of + danh từ hoặc cụm danh từ.</div>
-  <div class="grid">
-    <div class="card">
-      <div class="big">because</div>
-      <div class="sub">+ subject + verb</div></div>
-    <div class="card">
-      <div class="big">because of</div>
-      <div class="sub">+ noun / noun phrase</div></div>
-  </div>
-  <div class="gt">
-    <div class="gc"><div class="lbl">BECAUSE</div>I like social media <b>because</b> <u>it’s fun</u>.</div>
-    <div class="gc"><div class="lbl">BECAUSE OF</div>Companies advertise on social media <b>because of</b> <u>its many users</u>.</div>
-  </div>
-  <div class="card"><div class="big">📝 Grammar note · noun phrase</div>
-    <div class="sub">A <b>noun phrase</b> acts like a noun: “<u>the game of Minecraft</u>”.</div></div></details>
-<div class="cham"><div class="kick k-lav"><span class="dot"></span>Game · clause or noun phrase?</div>
+  <div class="vi">Nghe, nhắc lại, rồi ẩn bài mẫu và tự nói câu của em.</div>
+  <div class="skBuoc">① Listen <u>→</u> ② Repeat <u>→</u> ③ Try it yourself</div>
+  <div class="skBang"><div data-tc="A2_LS_C4L2_op1_v4.mp3" class="skHang" data-n="1"><div class="skNhan"><i>1</i> <span>Opinion <em>nêu ý kiến</em></span></div><div class="skCau"><b><span class="tcW" data-w0="0.00" data-w1="0.20">I</span> <span class="tcW" data-w0="0.20" data-w1="0.57">like</span></b><span class="skChu"> <span class="tcW" data-w0="0.57" data-w1="0.79">this</span> <span class="tcW" data-w0="0.79" data-w1="1.18">story</span> <span class="tcW" data-w0="1.18" data-w1="1.53">app.</span></span></div><audio controls preload="none" src="audio/A2_LS_C4L2_op1_v4.mp3"></audio></div><div data-tc="A2_LS_C4L2_op2_v4.mp3" class="skHang" data-n="2"><div class="skNhan"><i>2</i> <span>Reason 1 <em>lý do 1</em></span></div><div class="skCau"><b><span class="tcW" data-w0="0.12" data-w1="0.69">First,</span></b><span class="skChu"> <span class="tcW" data-w0="0.86" data-w1="1.00">it</span> <span class="tcW" data-w0="1.00" data-w1="1.15">is</span> <span class="tcW" data-w0="1.36" data-w1="1.61">easy</span> <span class="tcW" data-w0="1.61" data-w1="1.74">to</span> <span class="tcW" data-w0="1.74" data-w1="2.33">use.</span></span></div><audio controls preload="none" src="audio/A2_LS_C4L2_op2_v4.mp3"></audio></div><div data-tc="A2_LS_C4L2_op3_v4.mp3" class="skHang" data-n="3"><div class="skNhan"><i>3</i> <span>Reason 2 <em>lý do 2</em></span></div><div class="skCau"><b><span class="tcW" data-w0="0.12" data-w1="0.67">Also,</span></b><span class="skChu"> <span class="tcW" data-w0="0.88" data-w1="0.99">the</span> <span class="tcW" data-w0="0.99" data-w1="1.48">pictures</span> <span class="tcW" data-w0="1.48" data-w1="1.58">are</span> <span class="tcW" data-w0="1.58" data-w1="2.28">clear.</span></span></div><audio controls preload="none" src="audio/A2_LS_C4L2_op3_v4.mp3"></audio></div><div data-tc="A2_LS_C4L2_op4_v4.mp3" class="skHang skHoi" data-n="4"><div class="skNhan"><i>4</i> <span>Ask <em>hỏi lại bạn</em></span></div><div class="skCau"><b><span class="tcW" data-w0="0.15" data-w1="0.33">What</span> <span class="tcW" data-w0="0.33" data-w1="0.40">do</span> <span class="tcW" data-w0="0.40" data-w1="0.53">you</span> <span class="tcW" data-w0="0.53" data-w1="1.05">think?</span></b></div><audio controls preload="none" src="audio/A2_LS_C4L2_op4_v4.mp3"></audio></div></div>
+  <div class="skNut"></div></details><details class="hoc"><summary>📘 Học trước khi làm · ✍ Grammar · because / because of</summary><div class="kick k-lav"><span class="dot"></span>Grammar for speaking</div>
   <h2>because or because of? ✍</h2>
-  <div class="vi">Sau chỗ trống là mệnh đề hay danh từ? 🔑 chấm điểm.</div>
+  <div class="vi">Cả hai đều nghĩa là «vì». Khác nhau ở phần đứng sau.</div>
+  <div class="bqHai"><div class="bqThe bq1"><div class="bqCong"><b>because</b> + subject + verb</div><div class="bqVi">vì + chủ ngữ + động từ</div><div class="bqVd">I like this game <b>because</b> <u><span class="bqN">it<em>subject</em></span> <span class="bqN">has<em>verb</em></span> great music</u>.</div><div class="bqVd">I like this app <b>because</b> <u>the pictures are clear</u>.</div><div class="bqSai" role="button" tabindex="0" onclick="this.classList.toggle('bqDung');"><span class="bqX">❌ <s>because of</s> it is fun</span> <span class="bqV">✅ <b>because</b> it is fun</span></div></div><div class="bqThe bq2"><div class="bqCong"><b>because of</b> + noun phrase</div><div class="bqVi">vì + cụm danh từ</div><div class="bqVd">I like this game <b>because of</b> <u><span class="bqN">its great music<em>noun phrase</em></span></u>.</div><div class="bqVd">I like this app <b>because of</b> <u>its clear pictures</u>.</div><div class="bqSai" role="button" tabindex="0" onclick="this.classList.toggle('bqDung');"><span class="bqX">❌ <s>because</s> its good stories</span> <span class="bqV">✅ <b>because of</b> its good stories</span></div></div></div>
+  <div class="bqNut"></div></details>
+<div class="cham"><div class="kick k-lav"><span class="dot"></span>Grammar practice · clause or noun phrase?</div>
+  <h2>Choose <i>because</i> or <i>because of</i> ✍</h2>
+  <div class="vi">Sau chỗ trống là mệnh đề hay danh từ?</div>
   <div class="grid">
-    <div class="crow tight" data-qn="7"><span class="qno">1</span> We stayed at home ___ the heavy rain.<span class="qopt inline" data-q="bc2">because</span><span class="qopt inline" data-q="bc2" data-ok="">because of</span></div>
-    <div class="crow tight" data-qn="8"><span class="qno">2</span> Many people watch Bear 71 ___ they want to learn about bears.<span class="qopt inline" data-q="bc3" data-ok="">because</span><span class="qopt inline" data-q="bc3">because of</span></div>
-    <div class="crow tight" data-qn="9"><span class="qno">3</span> I disagree ___ the bear had no choice.<span class="qopt inline" data-q="bc4" data-ok="">because</span><span class="qopt inline" data-q="bc4">because of</span></div>
-    <div class="crow tight" data-qn="10"><span class="qno">4</span> People remember the story ___ its sad ending.<span class="qopt inline" data-q="bc5">because</span><span class="qopt inline" data-q="bc5" data-ok="">because of</span></div>
+    <div class="crow tight" data-qn="7"><span class="qno">1</span> We stayed at home ___ the heavy rain.<br class="dnNgat"><span class="qopt inline" data-q="bc2">because</span><span class="qopt inline" data-q="bc2" data-ok="">because of</span></div>
+    <div class="crow tight" data-qn="8"><span class="qno">2</span> Many people watch short videos ___ they are funny.<br class="dnNgat"><span class="qopt inline" data-q="bc3" data-ok="">because</span><span class="qopt inline" data-q="bc3">because of</span></div>
+    <div class="crow tight" data-qn="9"><span class="qno">3</span> I don’t like this app ___ it is difficult to use.<br class="dnNgat"><span class="qopt inline" data-q="bc4" data-ok="">because</span><span class="qopt inline" data-q="bc4">because of</span></div>
+    <div class="crow tight" data-qn="10"><span class="qno">4</span> People remember the story ___ its sad ending.<br class="dnNgat"><span class="qopt inline" data-q="bc5">because</span><span class="qopt inline" data-q="bc5" data-ok="">because of</span></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="9" data-p="2">
-<div class="phead"><span class="pso">Phần 2/7</span> · 🗣 Model · listen &amp; label · câu 5–8</div>
+<div class="phead"><span class="pso">Phần 2/6</span> · 🗣 Model · listen &amp; label · câu 5–8</div>
 
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🗣 Model · listen &amp; label · graded</div>
   <h2>Listen once. Match each numbered line with a label.</h2>
   <div class="vi">Nghe một lượt. Mỗi dòng có số: chọn nhãn A, B hoặc C.</div>
   <div><audio controls preload="none" src="audio/a2/a2-c4l2-mau.mp3"></audio></div>
-  <div class="card"><div class="sub"><span class="s10Nhan"><b>A · Opinion</b> I like / I don't like</span><span class="s10Nhan"><b>B · Reason</b> why</span><span class="s10Nhan"><b>C · Question</b> ask your friend</span></div></div>
-  <div><span class="pill mlPill" data-t0="0.00" data-t1="5.87">Linh</span><span class="pill mlPill mlSo" data-t0="5.87" data-t1="7.60">Minh ①</span><span class="pill mlPill mlSo" data-t0="7.60" data-t1="10.86">Minh ②</span><span class="pill mlPill" data-t0="10.86" data-t1="14.55">Minh</span><span class="pill mlPill mlSo" data-t0="14.55" data-t1="16.53">Minh ③</span><span class="pill mlPill mlSo" data-t0="16.53" data-t1="19.25">Linh ④</span><span class="pill mlPill" data-t0="19.25" data-t1="25.28">Linh</span><span class="pill mlPill" data-t0="25.28" data-t1="29.44">Minh</span></div>
+  <div class="card"><div class="sub"><span class="s10Nhan"><b>A · Opinion</b> I like / I don't like</span><br><span class="s10Nhan"><b>B · Reason</b> why</span><br><span class="s10Nhan"><b>C · Question</b> ask your friend</span></div></div>
+  <div><span class="pill mlPill" data-t0="0.00" data-t1="5.87">Linh</span> · <span class="pill mlPill mlSo" data-t0="5.87" data-t1="7.60">Minh ①</span> · <span class="pill mlPill mlSo" data-t0="7.60" data-t1="10.86">Minh ②</span> · <span class="pill mlPill" data-t0="10.86" data-t1="14.55">Minh</span> · <span class="pill mlPill mlSo" data-t0="14.55" data-t1="16.53">Minh ③</span> · <span class="pill mlPill mlSo" data-t0="16.53" data-t1="19.25">Linh ④</span> · <span class="pill mlPill" data-t0="19.25" data-t1="25.28">Linh</span> · <span class="pill mlPill" data-t0="25.28" data-t1="29.44">Minh</span></div>
   <div class="grid">
     <div class="crow tight" data-qn="141"><span class="qno">5</span> <span class="s10Line">Line ① <i>(Minh)</i></span> <span class="qopt inline" data-q="c4m1" data-ok="">A · Opinion</span><span class="qopt inline" data-q="c4m1">B · Reason</span><span class="qopt inline" data-q="c4m1">C · Question</span></div>
     <div class="crow tight" data-qn="142"><span class="qno">6</span> <span class="s10Line">Line ② <i>(Minh)</i></span> <span class="qopt inline" data-q="c4m2">A · Opinion</span><span class="qopt inline" data-q="c4m2" data-ok="">B · Reason</span><span class="qopt inline" data-q="c4m2">C · Question</span></div>
     <div class="crow tight" data-qn="143"><span class="qno">7</span> <span class="s10Line">Line ③ <i>(Minh)</i></span> <span class="qopt inline" data-q="c4m3">A · Opinion</span><span class="qopt inline" data-q="c4m3">B · Reason</span><span class="qopt inline" data-q="c4m3" data-ok="">C · Question</span></div>
-    <div class="crow tight" data-qn="144"><span class="qno">8</span> <span class="s10Line">Line ④ <i>(Linh)</i></span> <span class="qopt inline" data-q="c4m4" data-ok="">A · Opinion</span><span class="qopt inline" data-q="c4m4">B · Reason</span><span class="qopt inline" data-q="c4m4">C · Question</span></div><div class="s10Dau"><span></span><span></span><span class="s10Nhan"><b>A · Opinion</b> I like / I don't like</span><span class="s10Nhan"><b>B · Reason</b> why</span><span class="s10Nhan"><b>C · Question</b> ask your friend</span></div>
+    <div class="crow tight" data-qn="144"><span class="qno">8</span> <span class="s10Line">Line ④ <i>(Linh)</i></span> <span class="qopt inline" data-q="c4m4" data-ok="">A · Opinion</span><span class="qopt inline" data-q="c4m4">B · Reason</span><span class="qopt inline" data-q="c4m4">C · Question</span></div> <div class="s10Dau"><span></span><span></span><span class="s10Nhan"><b>A · Opinion</b> I like / I don't like</span><br><span class="s10Nhan"><b>B · Reason</b> why</span><br><span class="s10Nhan"><b>C · Question</b> ask your friend</span></div>
   </div>
   <div class="sub">📜 Transcript </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="10" data-p="3">
-<div class="phead"><span class="pso">Phần 3/7</span> · ✍ Useful language · câu 9–12</div>
+<div class="phead"><span class="pso">Phần 3/6</span> · ✍ Useful language · câu 9–12</div>
 
 <div class="cham"><div class="kick k-lav"><span class="dot"></span>✍ Useful language · graded</div>
-  <h2>Choose the phrase that fits. 💬</h2>
-  <div class="vi">Chọn cụm hợp chỗ trống — đọc cả lượt nói, đừng đoán từ một tính từ.</div>
-  <div class="grid">
-    <div class="crow tight" data-qn="145"><span class="qno">9</span> <b>Choose an opinion that matches both reasons.</b> ____ First, the story is boring. Also, it is too long. <span class="qopt inline" data-q="c4u1">A · I like this video.</span><span class="qopt inline" data-q="c4u1" data-ok="">B · I don't like this video.</span><span class="qopt inline" data-q="c4u1">C · I watched this video.</span></div>
-    <div class="crow tight" data-qn="146"><span class="qno">10</span> <b>Choose a reason for disliking the game.</b> I don't like this game. First, ____. Also, the levels are too difficult. <span class="qopt inline" data-q="c4u2" data-ok="">A · the characters are too scary for me</span><span class="qopt inline" data-q="c4u2">B · the story is interesting</span><span class="qopt inline" data-q="c4u2">C · the pictures are clear</span></div>
-    <div class="crow tight" data-qn="147"><span class="qno">11</span> I like this app. First, it is easy to use. ____, the stories are funny. <span class="qopt inline" data-q="c4u3">A · But</span><span class="qopt inline" data-q="c4u3">B · Because</span><span class="qopt inline" data-q="c4u3" data-ok="">C · Also</span></div>
-    <div class="crow tight" data-qn="148"><span class="qno">12</span> <b>Choose the question that asks for your friend's opinion.</b> I like this video. First, the pictures are clear. Also, the story is funny. ____ <span class="qopt inline" data-q="c4u4">A · Where is the video?</span><span class="qopt inline" data-q="c4u4" data-ok="">B · What do you think?</span><span class="qopt inline" data-q="c4u4">C · I like it too.</span></div>
+  <h2>Choose the best answer. 💬</h2>
+  <div class="vi">Đọc cả lượt nói rồi mới chọn, đừng đoán từ một tính từ.</div>
+  <div class="grid ulLuoi">
+    <div class="crow tight ulThe" data-qn="145"><div class="ulDau"><span class="qno">9</span> <span class="ulNhan">Opinion <em>nêu ý kiến</em></span></div> <div class="ulCau"><span class="ulO">____</span> First, the story is boring. Also, it is too long.</div> <div class="ulPa"><span class="qopt inline" data-q="c4u1">A · I really like this video.</span><span class="qopt inline" data-q="c4u1" data-ok="">B · I don't like this video.</span><span class="qopt inline" data-q="c4u1">C · I think this video is exciting.</span></div></div>
+    <div class="crow tight ulThe" data-qn="146"><div class="ulDau"><span class="qno">10</span> <span class="ulNhan">Reason <em>lý do</em></span></div> <div class="ulCau">I don't like this game. First, <span class="ulO">____</span>. Also, the levels are too difficult.</div> <div class="ulPa"><span class="qopt inline" data-q="c4u2" data-ok="">A · the characters are too scary for me</span><span class="qopt inline" data-q="c4u2">B · the story is never boring for me</span><span class="qopt inline" data-q="c4u2">C · the pictures are clear and colorful</span></div></div>
+    <div class="crow tight ulThe" data-qn="147"><div class="ulDau"><span class="qno">11</span> <span class="ulNhan">Link word <em>từ nối</em></span></div> <div class="ulCau">I like this app. First, it is easy to use. <span class="ulO">____</span>, the stories are funny.</div> <div class="ulPa"><span class="qopt inline" data-q="c4u3">A · However</span><span class="qopt inline" data-q="c4u3">B · For example</span><span class="qopt inline" data-q="c4u3" data-ok="">C · Also</span></div></div>
+    <div class="crow tight ulThe" data-qn="148"><div class="ulDau"><span class="qno">12</span> <span class="ulNhan">Ask for an opinion <em>hỏi ý kiến bạn</em></span></div> <div class="ulCau">I like this video. First, the pictures are clear. Also, the story is funny. <span class="ulO">____</span></div> <div class="ulPa"><span class="qopt inline" data-q="c4u4">A · What is the video about?</span><span class="qopt inline" data-q="c4u4" data-ok="">B · What do you think?</span><span class="qopt inline" data-q="c4u4">C · What happens next?</span></div></div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
-<section class="phan" data-si="18" data-p="4" id="extra">
-<div class="phead"><span class="pso">Phần 4/7 · EXTRA</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
+<section class="phan" data-si="19" data-p="4" id="extra">
+<div class="phead"><span class="pso">Phần 4/6 · EXTRA</span> · 🎧 Dictation · Round 1 · câu 13–17</div>
 <details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 1/3 · frame</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
-  <h2>Give your opinion and two reasons. 🗣</h2>
-  <div class="spStep"><span class="st on"><b>1</b><i>frame</i></span><span class="ar">→</span><span class="st"><b>2</b><i>prepare</i></span><span class="ar">→</span><span class="st"><b>3</b><i>speak</i></span></div><div class="spStepTen">frame</div>
-  <div class="vi">Nói ý kiến và hai lý do — thầy đọc mẫu, lớp tắt mic đọc theo.</div>
-  <div class="card"><div class="big">I like / don't like <b><span class="spO"></span></b>.<br>First, <b><span class="spO"></span></b>. Also, <b><span class="spO"></span></b>.<br>What do you think?</div></div>
-  <div class="sub">📦 funny · boring · clear · scary · difficult · level · interesting · character · story</div>
-  <div class="sub">⭐ Challenge: <i>I like it <b>because of</b> <span class="spO"></span>.</i></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 2/3 · prepare</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
-  <h2>Choose one card. Complete your frame. ⏱ 2 min</h2>
-  <div class="spStep"><span class="st xong"><b>✓</b><i>frame</i></span><span class="ar">→</span><span class="st on"><b>2</b><i>prepare</i></span><span class="ar">→</span><span class="st"><b>3</b><i>speak</i></span></div><div class="spStepTen">prepare</div>
-  <div class="vi">Chọn một thẻ, bấm 👍 hoặc 👎 — thẻ hiện cặp lý do khớp lựa chọn. Lý do phải hợp với ý kiến của em.</div>
-  <div class="grid">
-    <div class="card c4the"><div class="big">🎬 A story video</div><div></div><div class="c4ly sub" data-ly="like" hidden>funny story · clear pictures</div><div class="c4ly sub" data-ly="dont" hidden>boring story · too long</div></div>
-    <div class="card c4the"><div class="big">🎮 A story game</div><div></div><div class="c4ly sub" data-ly="like" hidden>many levels · scary characters</div><div class="c4ly sub" data-ly="dont" hidden>scary characters · too difficult</div></div>
-    <div class="card c4the"><div class="big">📱 A story app</div><div></div><div class="c4ly sub" data-ly="like" hidden>easy to use · interesting stories</div><div class="c4ly sub" data-ly="dont" hidden>difficult to use · boring stories</div></div>
+  <h2>How to give your opinion 💬</h2>
+  <div class="spStep"><span class="st on"><b>1</b> <i>learn</i></span> <span class="ar">→</span> <span class="st"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">learn</div>
+  <div class="hnVi">Nhớ lại bốn phần của bài nói. Bí thì bấm 👁.</div>
+  <div class="skBang lkBang"><div data-tc="A2_LS_C4L2_op1_v4.mp3" class="skHang"><div class="skNhan"><span>Opinion <em>ý kiến</em></span></div><div class="skCau"><b><span class="tcW" data-w0="0.00" data-w1="0.20">I</span> <span class="tcW" data-w0="0.20" data-w1="0.57">like</span></b><span class="lkCho"><b> / don't like</b></span><span class="skChu"> <span class="tcW" data-w0="0.57" data-w1="0.79">this</span> <span class="tcW" data-w0="0.79" data-w1="1.18">story</span> <span class="tcW" data-w0="1.18" data-w1="1.53">app.</span></span></div><audio controls preload="none" src="audio/A2_LS_C4L2_op1_v4.mp3"></audio></div><div data-tc="A2_LS_C4L2_op2_v4.mp3" class="skHang"><div class="skNhan"><span>Reason 1 <em>lý do 1</em></span></div><div class="skCau"><b><span class="tcW" data-w0="0.12" data-w1="0.69">First,</span></b><span class="skChu"> <span class="tcW" data-w0="0.86" data-w1="1.00">it</span> <span class="tcW" data-w0="1.00" data-w1="1.15">is</span> <span class="tcW" data-w0="1.36" data-w1="1.61">easy</span> <span class="tcW" data-w0="1.61" data-w1="1.74">to</span> <span class="tcW" data-w0="1.74" data-w1="2.33">use.</span></span></div><audio controls preload="none" src="audio/A2_LS_C4L2_op2_v4.mp3"></audio></div><div data-tc="A2_LS_C4L2_op3_v4.mp3" class="skHang"><div class="skNhan"><span>Reason 2 <em>lý do 2</em></span></div><div class="skCau"><b><span class="tcW" data-w0="0.12" data-w1="0.67">Also,</span></b><span class="skChu"> <span class="tcW" data-w0="0.88" data-w1="0.99">the</span> <span class="tcW" data-w0="0.99" data-w1="1.48">pictures</span> <span class="tcW" data-w0="1.48" data-w1="1.58">are</span> <span class="tcW" data-w0="1.58" data-w1="2.28">clear.</span></span></div><audio controls preload="none" src="audio/A2_LS_C4L2_op3_v4.mp3"></audio></div><div data-tc="A2_LS_C4L2_op4_v4.mp3" class="skHang skHoi"><div class="skNhan"><span>Ask <em>hỏi lại</em></span></div><div class="skCau"><b><span class="tcW" data-w0="0.15" data-w1="0.33">What</span> <span class="tcW" data-w0="0.33" data-w1="0.40">do</span> <span class="tcW" data-w0="0.40" data-w1="0.53">you</span> <span class="tcW" data-w0="0.53" data-w1="1.05">think?</span></b></div><audio controls preload="none" src="audio/A2_LS_C4L2_op4_v4.mp3"></audio></div></div>
+  <div class="skNut"></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 2/3 · prepare</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <h2>Choose a topic and 👍 / 👎. Give two reasons. ⏱ 2 min</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>learn</i></span> <span class="ar">→</span> <span class="st on"><b>2</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st"><b>3</b> <i>speak</i></span></div><div class="spStepTen">prepare</div>
+  <div class="hnVi">Chọn chủ đề → 👍 hoặc 👎 → gõ hai lý do. Bí thì bấm 💡.</div>
+  <div class="hnSoan">
+    <div class="hnChon"><span class="hnNgan"></span></div>
+    <div class="hnKhung"><div class="hnD"><b class="hnY">I like / don't like</b><input class="hnO hnTen" data-hno="ten" data-khong-giu="1" maxlength="90" autocomplete="off" autocapitalize="none" placeholder="this game / Minecraft"></div><div class="hnD"><b>First,</b><input class="hnO" data-hno="l1" data-khong-giu="1" maxlength="90" autocomplete="off" autocapitalize="none" placeholder="it is … / it has …"></div><div class="hnD"><b>Also,</b><input class="hnO" data-hno="l2" data-khong-giu="1" maxlength="90" autocomplete="off" autocapitalize="none" placeholder="it is … / it has …"></div><div class="hnD hnHoi"><b>What do you think?</b></div></div>
+    <div class="hnDuoi"><span class="hnDem">0/2 reasons</span></div>
+    <div class="hnGoi" hidden></div>
   </div>
-  <div class="sub goiY">💡 <i>I like this story video. First, the pictures are clear. Also, the story is funny. What do you think?</i><br>💡 <i>I don't like this story app. First, the stories are boring. Also, it is difficult to use. What do you think?</i></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 3/3 · speak</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
-  <div></div>
-  <h2 class="c4lenh">Read aloud. Listen to one correction. Say it again.</h2>
-  <div class="spStep"><span class="st xong"><b>✓</b><i>frame</i></span><span class="ar">→</span><span class="st xong"><b>✓</b><i>prepare</i></span><span class="ar">→</span><span class="st on"><b>3</b><i>speak</i></span></div><div class="spStepTen">speak</div>
-  <div class="vi">Mỗi lúc một lệnh: ① đọc – sửa một lỗi – nói lại câu vừa sửa · ② đổi một chi tiết · ③ không nhìn khung.</div>
-  <div class="card c4khung"><div class="big">I like / don't like <span class="spO"></span>.<br>First, <span class="spO"></span>. Also, <span class="spO"></span>.<br>What do you think?</div></div></details>
+  <div class="hnGiau"></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🗣 Speaking 3/3 · speak</summary><div class="kick k-amber"><span class="dot"></span>Speaking practice</div>
+  <h2 class="c4lenh">Tell your friend what you think. 🗣</h2>
+  <div class="spStep"><span class="st xong"><b>✓</b> <i>learn</i></span> <span class="ar">→</span> <span class="st xong"><b>✓</b> <i>prepare</i></span> <span class="ar">→</span> <span class="st on"><b>3</b> <i>speak</i></span></div><div class="spStepTen">speak</div>
+  <div class="hnVi">Chọn một mức rồi nói. Nghe bạn nói: thầy có thể gọi em đáp lại.</div>
+  <div class="sgBa"><div class="sgThe sg1 sgOn" data-hn="muc" data-v="1" role="button" tabindex="0"><div class="sgNhan"><span class="sgIc">📖</span> Full sentence</div><div class="sgChu">Look and say.</div></div><div class="sgThe sg2" data-hn="muc" data-v="2" role="button" tabindex="0"><div class="sgNhan"><span class="sgIc">💡</span> Keywords</div><div class="sgChu">Look at keywords.</div></div><div class="sgThe sg3" data-hn="muc" data-v="3" role="button" tabindex="0"><div class="sgNhan"><span class="sgIc">🎤</span> Speak freely</div><div class="sgChu">No notes. Just talk.</div></div></div>
+  <div class="hnXem"></div>
+  <div class="sgDap"><span class="sgDapN">💬 Answer your friend</span> <span class="sgDy">👍 <u>I agree.</u> <i>/</i> <u>That's a good point.</u> <i>/</i> <u>I feel the same way.</u></span> <span class="sgKo">👎 <u>I don't agree.</u> <i>/</i> <u>I'm not sure about that.</u></span></div></details><details class="hoc"><summary>📘 Học trước khi làm · 🎤 Bài nói về nhà</summary><div class="kick k-amber"><span class="dot"></span>🎤 Bài nói về nhà · Videos and posts</div>
+  <h2>Speaking homework: give your opinion 🎤</h2>
+  <div class="card ytBatBuoc" data-khung="hn:A2LSC4L2" data-bb="Give your opinion about ONE video, game or app: I like / I don't like …, give two reasons (First, … Also, …), then ask: What do you think?">
+    <div class="bbDau"><span class="bbNhan">Required · Bài bắt buộc</span> <span class="bbTt">Chưa nộp</span></div>
+    <div class="bbViec">Talk about <b>one</b> video, game or app. Make <b>one</b> recording.</div>
+    <ol class="bbKhung"><li><b data-kh="y" data-mac="I like / I don't like">I like / I don't like</b> <u data-kh="ten">&nbsp;</u>.</li><li><b>First,</b> <u data-kh="l1">&nbsp;</u>.</li><li><b>Also,</b> <u data-kh="l2">&nbsp;</u>.</li><li><b class="bbHoi">What do you think?</b></li></ol>
+    <div class="bbVi">Nói cả 4 câu trong MỘT bản thu (10–30 giây). Chỗ trống: em tự nghĩ ý.</div>
+    <div class="bbKiem"><b>Đủ chưa?</b> <span>☐ Ý kiến</span> · <span>☐ 2 lý do</span> · <span>☐ Câu hỏi</span></div>
+    <div class="bbBuoc">🎙 Thu → ▶ Nghe lại → 📤 Nộp</div>
+  </div>
+  <div id="oThuNoi"></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 End-of-lesson game · Dictation</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
+  <div class="dictGhi">🎮 Chơi trên lớp (5 câu · 1 từ). Vắng hoặc chưa nộp thì tự làm rồi nộp — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="120" data-dt-a="31.23" data-dt-b="34.67" data-tu="31.39:31.54,31.60:31.85,31.92:32.08,32.15:32.63,33.14:33.58,33.64:34.36"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=31.23,34.67"></audio></span>We call these stories digital <input class="gap" data-a="narratives" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="121" data-dt-a="34.79" data-dt-b="41.71" data-tu="34.95:35.73,35.79:36.00,36.06:36.17,36.25:36.46,36.53:36.93,37.35:37.77,38.17:38.59,38.78:39.05,39.12:39.96,40.02:40.15,40.23:40.51,40.57:40.76,40.82:41.39"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=34.79,41.71"></audio></span>Storytellers like to use <input class="gap" data-a="video" placeholder="1 word">, audio, text, and pictures to tell these stories.</div>
-    <div class="crow dictRow" data-qn="122" data-dt-a="42.16" data-dt-b="49.07" data-tu="42.32:42.82,42.91:43.09,43.20:43.47,43.62:44.34,44.42:44.51,44.59:44.69,44.76:45.22,45.45:45.85,45.96:46.69,46.80:47.01,47.07:47.16,47.26:47.62,47.68:47.87,47.94:48.76"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=42.16,49.07"></audio></span>“Welcome to Pine Point” is a popular digital story about a town that <input class="gap" data-a="disappeared" placeholder="1 word">.</div>
-    <div class="crow dictRow" data-qn="123" data-dt-a="49.46" data-dt-b="52.38" data-tu="49.62:49.92,49.98:50.36,50.48:50.63,50.74:50.91,50.97:51.05,51.12:51.56,51.64:52.06"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=49.46,52.38"></audio></span>Pine Point was once a <input class="gap" data-a="mining" placeholder="1 word"> town.</div>
-    <div class="crow dictRow" data-qn="124" data-dt-a="52.64" data-dt-b="55.50" data-tu="52.80:52.91,52.97:53.14,53.28:53.54,53.62:53.73,53.83:54.19,54.27:54.59,54.65:55.18"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=52.64,55.50"></audio></span>It was once a very <input class="gap" data-a="busy" placeholder="1 word"> place.</div>
+    <div class="crow dictRow" data-qn="120" data-dt-a="0.00" data-dt-b="3.29" data-tu="0.00:0.36,0.36:0.88,0.88:1.37,1.37:1.67,1.67:2.03,2.03:2.39,2.39:2.57,2.57:2.99"><span class="dictDau"><span class="qno">13</span><audio controls preload="none" src="audio/a2/a2-c4l2-mau.mp3#t=0.00,3.29"></audio></span>Minh, we <input class="gap" data-a="watched" placeholder="1 word"> this story video in class.</div>
+    <div class="crow dictRow" data-qn="121" data-dt-a="10.71" data-dt-b="13.76" data-tu="10.86:11.31,11.31:11.74,11.74:12.19,12.19:12.41,12.41:12.94,12.94:13.46"><span class="dictDau"><span class="qno">14</span><audio controls preload="none" src="audio/a2/a2-c4l2-mau.mp3#t=10.71,13.76"></audio></span>Also, the story is <input class="gap" data-a="really" placeholder="1 word"> funny.</div>
+    <div class="crow dictRow" data-qn="122" data-dt-a="19.10" data-dt-b="21.60" data-tu="19.25:19.88,19.88:20.15,20.15:20.42,20.42:20.77,20.77:21.31"><span class="dictDau"><span class="qno">15</span><audio controls preload="none" src="audio/a2/a2-c4l2-mau.mp3#t=19.10,21.60"></audio></span>First, it is too <input class="gap" data-a="long" placeholder="1 word">.</div>
+    <div class="crow dictRow" data-qn="123" data-dt-a="21.74" data-dt-b="24.73" data-tu="21.89:22.42,22.42:22.91,22.91:23.44,23.44:23.71,23.71:24.43"><span class="dictDau"><span class="qno">16</span><audio controls preload="none" src="audio/a2/a2-c4l2-mau.mp3#t=21.74,24.73"></audio></span>Also, the <input class="gap" data-a="music" placeholder="1 word"> is boring.</div>
+    <div class="crow dictRow" data-qn="124" data-dt-a="26.02" data-dt-b="29.42" data-tu="26.17:26.40,26.40:26.62,26.62:26.87,26.87:27.26,27.26:27.70,27.70:27.82,27.82:28.20,28.20:28.45,28.45:28.70,28.70:29.13"><span class="dictDau"><span class="qno">17</span><audio controls preload="none" src="audio/a2/a2-c4l2-mau.mp3#t=26.02,29.42"></audio></span>Next time, you can <input class="gap" data-a="choose" placeholder="1 word"> a video for the class!</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="20" data-p="5">
-<div class="phead"><span class="pso">Phần 5/7 · EXTRA</span> · 🎧 At home · Required listening · Pine Point · câu 18–21</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 📌 Pine Point words · listen first</summary><div class="kick k-lav"><span class="dot"></span>Pine Point · 6 words — read before you listen</div>
-  <h2>Vocabulary preview 📁</h2>
-  <div class="vi">Bấm vào thẻ để xem nghĩa. Bấm 🔊 để nghe cách đọc.</div>
-  <div class="grid">
-    <div class="card vcard vc1" data-w="collar"><div class="big"><span class="em">🐻</span>collar </div><div class="sub vdef">/ˈkɑːlər/ &nbsp;a band worn around an animal’s neck<span class="viNghia">vòng cổ</span></div></div>
-    <div class="card vcard vc2" data-w="documentary"><div class="big"><span class="em">🎬</span>documentary </div><div class="sub vdef">/ˌdɑːkjəˈmentəri/ &nbsp;a film that gives you information about a subject<span class="viNghia">phim tài liệu</span></div></div>
-    <div class="card vcard vc3" data-w="business"><div class="big"><span class="em">📝</span>business </div><div class="sub vdef">/ˈbɪznəs/ &nbsp;a company that sells things or services<span class="viNghia">doanh nghiệp</span></div></div>
-    <div class="card vcard vc4" data-w="disappeared"><div class="big"><span class="em">🌫</span>disappeared </div><div class="sub vdef">/ˌdɪsəˈpɪrd/ &nbsp;stopped being there; was gone<span class="viNghia">biến mất</span></div></div>
-    <div class="card vcard vc5" data-w="mining"><div class="big"><span class="em">⛏</span>mining </div><div class="sub vdef">/ˈmaɪnɪŋ/ &nbsp;digging a deep hole to bring out coal, silver or gold<span class="viNghia">khai mỏ</span></div></div>
-    <div class="card vcard vc6" data-w="destroyed"><div class="big"><span class="em">💥</span>destroyed </div><div class="sub vdef">/dɪˈstrɔɪd/ &nbsp;broken or damaged completely<span class="viNghia">bị phá huỷ</span></div></div>
-  </div></details>
+<div class="phead"><span class="pso">Phần 5/6 · EXTRA</span> · 🎧 At home · Required listening · Pine Point · câu 18–21</div>
+
 <div class="cham"><div class="rws-body">
     <div class="rws-left">
       <div class="rhead">Audio · a short lecture</div>
@@ -362,7 +355,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       </div>
       <div class="card"></div>
       <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A lecturer talks about technology and a digital story called “Welcome to Pine Point”.</span></span></p>
+        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">A lecturer talks about technology and a digital story called “Welcome to Pine Point”.</span> <span class="rs">Read questions 18–21 first. Then listen.</span></span></p>
       </div>
     </div>
     <div class="rws-right">
@@ -385,9 +378,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
             <div class="qopt" data-q="pp3">B · It was sold to a new company.</div>
             <div class="qopt" data-q="pp3" data-ok="">C · It was flattened.</div></div>
           <div class="qitem" data-qn="30" id="rq24" data-loi="14" data-cum="14:how the people who once lived there feel about their town" data-cum-t="69.34-75.77"><div class="qt"><span class="qno">21</span>What is the digital story about?</div>
-            <div class="qopt" data-q="pp4">A · how the mine was built</div>
+            <div class="qopt" data-q="pp4">A · how people built the mine many years ago</div>
             <div class="qopt" data-q="pp4" data-ok="">B · the feelings of people who once lived in the town</div>
-            <div class="qopt" data-q="pp4">C · why companies use social media</div></div>
+            <div class="qopt" data-q="pp4">C · why companies use social media to sell things</div></div>
         </div>
       </div>
     </div>
@@ -396,76 +389,26 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" data-si="21" data-p="6">
-<div class="phead"><span class="pso">Phần 6/7 · EXTRA</span> · ✅ How do they feel? · câu 22–25</div>
+<div class="phead"><span class="pso">Phần 6/6 · EXTRA</span> · 🎧 Dictation · Round 2 · câu 22–26</div>
 
-<div class="cham"><div class="rws-body">
-    <div class="rws-left">
-      <div class="rhead">Audio · a short lecture</div>
-      <div class="lws-player">
-        <audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3"></audio>
-        <div><div>Play the lecture</div><div class="lbl">digital narratives · Pine Point</div></div>
-      </div>
-      <div class="lws-player">
-      </div>
-      <div class="rtext">
-        <p class="rp" data-p="1"><span class="pn">💡</span><span><span class="rs">Two groups of people: the people of the old town, and the people who watch the story.</span> <span class="rs">How do they feel?</span></span></p>
-      </div>
-    </div>
-    <div class="rws-right">
-      <div class="rhead">Questions 22–25</div>
-      <div class="rqs">
-        <div class="qgroup">
-          <div class="qhead">Questions 22–25 · Table completion</div>
-          <span class="qrule">Write <b>ONE WORD ONLY</b> for each answer</span>
-          <div class="qvi-vi">👉 Nghe lại rồi điền MỘT từ vào mỗi chỗ trống. Chú ý chính tả.</div>
-          <div class="qvi">🏚 How people of the old town feel</div>
-          <div class="qitem" data-qn="31" id="rq25" data-loi="15" data-loi-tay="1" data-cum="15:Many people love having the history of their town told" data-cum-t="76.35-83.92"><div class="qline"><span class="qno">22</span>Many love having the <input class="gap" data-a="history" placeholder="noun"> of their town told.</div></div>
-          <div class="qitem" data-qn="32" id="rq26" data-loi="16" data-loi-tay="1" data-cum="16:Others hate feeling the sadness because of their memories" data-cum-t="84.14-90.53"><div class="qline"><span class="qno">23</span>Others hate feeling the <input class="gap" data-a="sadness" placeholder="noun"> because of their memories.</div></div>
-          <div class="qvi">👀 How people who see the story feel</div>
-          <div class="qitem" data-qn="34" id="rq28" data-loi="18" data-loi-tay="1" data-cum="18:They enjoy hearing the stories" data-cum-t="97.17-102.46"><div class="qline"><span class="qno">24</span>They enjoy hearing the <input class="gap" data-a="stories|story" placeholder="noun"> of the people who once lived there.</div></div>
-          <div class="qitem" data-qn="35" id="rq29" data-loi="19" data-loi-tay="1" data-cum="19:most people dislike learning that the town was destroyed." data-cum-t="102.75-108.55"><div class="qline"><span class="qno">25</span>In the end, most people <input class="gap" data-a="dislike" placeholder="verb"> learning that the town was destroyed.</div></div>
-        </div>
-      </div>
-    </div>
-  </div></div>
-<div class="ket"></div>
-<div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
-</section>
-<section class="phan" data-si="23" data-p="7">
-<div class="phead"><span class="pso">Phần 7/7 · EXTRA</span> · 🎧 Dictation · Round 2 · câu 26–30</div>
-<details class="hoc"><summary>📘 Học trước khi làm · 🎤 Bài nói về nhà</summary><div class="kick k-amber"><span class="dot"></span>🎤 Bài nói về nhà · Videos and posts</div>
-  <h2>Record and submit each answer separately 🎤<span class="note gyCho"></span></h2>
-  <div class="card"><div class="big">✅ Required: Record your opinion and two reasons. Use your corrected sentences.</div><div class="vi">Thu âm ý kiến và hai lý do. Dùng câu đã sửa trên lớp.</div><div class="sub">☐ I gave my opinion. &nbsp;☐ I gave two reasons. &nbsp;☐ I asked "What do you think?"</div></div>
-  <div class="sub">⭐ Optional: the three questions below.</div>
-  <div class="sub nhXich"><span><b class="nhSo">1</b>🎙 Tap Record</span><i>→</i><span><b class="nhSo">2</b>🔊 Play the question</span><i>→</i><span><b class="nhSo">3</b>🗣 Answer in English</span></div>
-  <div class="card">
-    <div class="ytNoi">① What kinds of videos do you usually watch on your phone?</div>
-    <div class="ytNoi">② Where do you usually find them — on YouTube, on TikTok, or from friends?</div>
-    <div class="ytNoi">③ What was the last video you really liked? Why did you like it?</div>
-  </div>
-  <div class="sub goiY">💬 Sample answer <span class="vi">— dùng khung này rồi THAY bằng thông tin của em, đừng đọc y nguyên</span></div>
-  <div class="cauNoiMau goiY">“I usually watch funny short videos on my phone because they make me laugh.”</div>
-  <div class="sub"><span class="nhGio">⏱ more than 10 seconds per answer · you can submit again — the latest one counts.</span></div>
-  <div id="oThuNoi"></div></details>
 <div class="cham"><div class="kick k-sky"><span class="dot"></span>🎮 End-of-lesson game · Dictation</div><div class="vgHang"></div>
   <h2>Listen twice and fill the gap 🎧</h2>
 <div class="vi">Nghe câu 2 lần, rồi điền 1 từ còn thiếu trước khi hết giờ ⏱. Không phân biệt chữ hoa, chữ thường.</div>
   <div class="dictBar"><span class="dictSo">Next: 1/5</span><span class="dictDem"></span></div>
-  <div class="dictGhi">⭐ Tự chọn ở nhà (5 câu · 1 từ) — Thử thách thêm để luyện nghe, không giới hạn thời gian.</div>
+  <div class="dictGhi">📌 Bắt buộc ở nhà (5 câu · 1 từ) — Bấm ▶ ở từng câu để nghe lại thoải mái, không giới hạn thời gian.</div>
   <div class="grid">
-    <div class="crow dictRow" data-qn="125" data-dt-a="0.33" data-dt-b="3.02" data-tu="0.48:0.65,0.74:0.93,0.97:1.05,1.12:1.22,1.28:1.58,1.64:1.75,1.83:2.72"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=0.33,3.02"></audio></span>We live in a <input class="gap" data-a="world" placeholder="1 word"> of technology.</div>
-    <div class="crow dictRow" data-qn="126" data-dt-a="3.22" data-dt-b="7.37" data-tu="3.37:3.49,3.56:3.79,3.85:4.65,4.72:4.88,5.01:5.49,5.54:5.64,5.71:5.89,5.96:6.15,6.21:6.42,6.51:7.07"><span class="dictDau"><span class="qno">27</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=3.22,7.37"></audio></span>And this technology is <input class="gap" data-a="changing" placeholder="1 word"> the way we do things.</div>
-    <div class="crow dictRow" data-qn="127" data-dt-a="17.70" data-dt-b="21.69" data-tu="17.85:17.96,18.04:18.40,18.48:18.84,18.93:19.03,19.07:19.24,19.35:19.79,19.87:20.06,20.15:20.48,20.55:21.39"><span class="dictDau"><span class="qno">28</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=17.70,21.69"></audio></span>It doesn’t <input class="gap" data-a="matter" placeholder="1 word"> if you love or hate computers.</div>
-    <div class="crow dictRow" data-qn="128" data-dt-a="27.62" data-dt-b="30.38" data-tu="27.77:27.98,28.04:28.42,28.46:28.59,28.65:28.91,28.99:29.56,29.60:30.08"><span class="dictDau"><span class="qno">29</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=27.62,30.38"></audio></span>More stories are told <input class="gap" data-a="online" placeholder="1 word"> today.</div>
-    <div class="crow dictRow" data-qn="129" data-dt-a="90.97" data-dt-b="96.89" data-tu="91.12:91.43,91.47:91.64,91.71:92.00,92.06:92.17,92.27:92.99,93.18:93.45,93.54:93.85,93.89:94.02,94.08:94.17,94.25:94.61,94.72:95.01,95.07:95.22,95.28:95.66,95.75:96.00,96.06:96.59"><span class="dictDau"><span class="qno">30</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=90.97,96.89"></audio></span>People who watch the story love seeing what a <input class="gap" data-a="great" placeholder="1 word"> town it was long ago.</div>
+    <div class="crow dictRow" data-qn="125" data-dt-a="0.33" data-dt-b="3.02" data-tu="0.48:0.65,0.74:0.93,0.97:1.05,1.12:1.22,1.28:1.58,1.64:1.75,1.83:2.72"><span class="dictDau"><span class="qno">22</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=0.33,3.02"></audio></span>We live in a <input class="gap" data-a="world" placeholder="1 word"> of technology.</div>
+    <div class="crow dictRow" data-qn="126" data-dt-a="3.22" data-dt-b="7.37" data-tu="3.37:3.49,3.56:3.79,3.85:4.65,4.72:4.88,5.01:5.49,5.54:5.64,5.71:5.89,5.96:6.15,6.21:6.42,6.51:7.07"><span class="dictDau"><span class="qno">23</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=3.22,7.37"></audio></span>And this technology is <input class="gap" data-a="changing" placeholder="1 word"> the way we do things.</div>
+    <div class="crow dictRow" data-qn="127" data-dt-a="17.70" data-dt-b="21.69" data-tu="17.85:17.96,18.04:18.40,18.48:18.84,18.93:19.03,19.07:19.24,19.35:19.79,19.87:20.06,20.15:20.48,20.55:21.39"><span class="dictDau"><span class="qno">24</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=17.70,21.69"></audio></span>It doesn’t <input class="gap" data-a="matter" placeholder="1 word"> if you love or hate computers.</div>
+    <div class="crow dictRow" data-qn="128" data-dt-a="27.62" data-dt-b="30.38" data-tu="27.77:27.98,28.04:28.42,28.46:28.59,28.65:28.91,28.99:29.56,29.60:30.08"><span class="dictDau"><span class="qno">25</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=27.62,30.38"></audio></span>More stories are told <input class="gap" data-a="online" placeholder="1 word"> today.</div>
+    <div class="crow dictRow" data-qn="129" data-dt-a="90.97" data-dt-b="96.89" data-tu="91.12:91.43,91.47:91.64,91.71:92.00,92.06:92.17,92.27:92.99,93.18:93.45,93.54:93.85,93.89:94.02,94.08:94.17,94.25:94.61,94.72:95.01,95.07:95.22,95.28:95.66,95.75:96.00,96.06:96.59"><span class="dictDau"><span class="qno">26</span><audio controls preload="none" src="audio/USA2_OC_SB_aud_STY_CH4_03_cham.mp3#t=90.97,96.89"></audio></span>People who watch the story love seeing what a <input class="gap" data-a="great" placeholder="1 word"> town it was long ago.</div>
   </div></div>
 <div class="ket"></div>
 <div class="nutp"><button type="button" class="nop">📤 Nộp phần này</button><button type="button" class="lai" hidden>↺ Làm lại phần này</button></div>
 </section>
 <section class="phan" id="btvn"><div class="phead">✍️ Bài về nhà</div><div class="kick k-green"><span class="dot"></span>📚 Bài tập về nhà · Lesson 2</div>
   <h2>Bài tập về nhà 📚</h2>
-  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 4 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎤 Thu bài nói ở nhà</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
-  <div class="sub">💬 <b>Exit ticket (chat):</b> one opinion with <i>because</i> or <i>because of</i>. 👋 Next: <span class="glow">Lesson 3 · Apply and Soft Skills</span></div>
+  <div class="btvnDs"><div class="btvnTieu nvTieu">📚 Bắt buộc · 5 việc</div><div class="btvnDong nv nvBat"><b class="nvSo">1</b>🔁 Làm lại các câu em làm sai</div><div class="btvnDong nv nvBat"><b class="nvSo">2</b>⭐ Làm phần Extra</div><div class="btvnDong nv nvBat"><b class="nvSo">3</b>🎤 Thu bài nói ở nhà</div><div class="btvnDong nv nvBat"><b class="nvSo">4</b>🎯 Bài riêng của em: 5 câu</div><div class="btvnDong nv nvBat"><b class="nvSo">5</b>🎧 Dictation Round 2 (5 câu, cuối bài)</div><details class="tuChon"><summary>Tự chọn · Optional (2)</summary><div class="btvnDong nv nvTu">📒 Ghi vào vở: từ vựng + ngữ pháp</div><div class="btvnDong nv nvTu">🃏 Học từ vựng bài mới</div></details></div>
 </section>
 </main>
 <div id="tong">Chưa nộp phần nào</div>
@@ -479,7 +422,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
   var MA = 'A2LSC4L2', PRE = 'A2-';
   var NHA = /[?&]nha=1\b/.test(location.search);
   var LESSON = MA + (NHA ? '-NHA' : '');
-  var LG = {"bc2": {"cau": "We stayed at home ___ the heavy rain.", "dung": "because of", "nhieu": "because", "buoc": ["Sau chỗ trống: \"the heavy rain\" — một cụm danh từ, không có động từ.", "Danh từ → because of.", "→ because of the heavy rain."], "vi_sao_sai": "<b>because the heavy rain</b> thiếu động từ — mệnh đề bị cụt. Muốn dùng because thì phải có động từ: \"because it rained heavily\"."}, "bc3": {"cau": "Many people watch Bear 71 ___ they want to learn about bears.", "dung": "because", "nhieu": "because of", "buoc": ["Sau chỗ trống: \"they want to learn…\" — có chủ ngữ <b>they</b> + động từ <b>want</b>.", "Mệnh đề → because (không of).", "→ because they want to learn about bears."], "vi_sao_sai": "<b>because of they want</b> — because of chỉ đi với danh từ; ở đây sau nó là cả một mệnh đề có động từ \"want\" → hai luật chọi nhau."}, "bc4": {"cau": "I disagree ___ the bear had no choice.", "dung": "because", "nhieu": "because of", "buoc": ["Sau chỗ trống: \"the bear had no choice\" — có chủ ngữ (the bear) + động từ (had).", "Mệnh đề → because.", "→ because the bear had no choice."], "vi_sao_sai": "<b>because of</b> bị chọn vì ngay sau là \"the bear\" — một danh từ. Nhưng phải đọc tiếp: \"the bear HAD\" — có động từ → cả cụm là mệnh đề. Đừng dừng ở chữ đầu tiên."}, "bc5": {"cau": "People remember the story ___ its sad ending.", "dung": "because of", "nhieu": "because", "buoc": ["Sau chỗ trống: \"its sad ending\" — danh từ (cái kết buồn), không có động từ.", "Danh từ → because of.", "→ because of its sad ending."], "vi_sao_sai": "<b>because its sad ending</b> thiếu động từ (cái kết buồn… làm sao?). Nếu muốn dùng because thì phải viết \"because its ending is sad\"."}};
+  var LG = {"bc2": {"buoc": ["Sau chỗ trống: \"the heavy rain\" — một cụm danh từ, không có động từ.", "Danh từ → because of.", "→ because of the heavy rain."], "vi_sao_sai": "<b>because the heavy rain</b> thiếu động từ, câu bị cụt. Muốn dùng because thì phải có động từ: because it rained heavily."}, "bc3": {"buoc": ["Sau chỗ trống: \"they are funny\" — có chủ ngữ <b>they</b> + động từ <b>are</b>.", "Mệnh đề → because (không of).", "→ because they are funny."], "vi_sao_sai": "<b>because of</b> đi với danh từ: because of the jokes. Ở đây sau chỗ trống là cả câu they are funny nên dùng because."}, "bc4": {"buoc": ["Sau chỗ trống: \"it is difficult to use\" — có chủ ngữ <b>it</b> + động từ <b>is</b>.", "Mệnh đề → because.", "→ because it is difficult to use."], "vi_sao_sai": "<b>because of</b> không đi với cả câu it is difficult to use. Muốn dùng because of thì đổi thành cụm danh từ: because of its difficult menu."}, "bc5": {"buoc": ["Sau chỗ trống: \"its sad ending\" — danh từ (cái kết buồn), không có động từ.", "Danh từ → because of.", "→ because of its sad ending."], "vi_sao_sai": "<b>because its sad ending</b> thiếu động từ (cái kết buồn… làm sao?). Nếu muốn dùng because thì phải viết \"because its ending is sad\"."}, "c4u1": {"buoc": ["Đọc hai lý do phía sau: boring (chán), too long (quá dài).", "Cả hai đều là chê → ý kiến mở đầu phải là không thích.", "→ <b>I don’t like this video.</b>, B."], "vi_sao_sai": "Nhiều em chọn <b>C</b> hoặc <b>A</b> vì chưa đọc phần sau. exciting (hấp dẫn) trái hẳn với boring. Gặp câu này, đọc lý do trước rồi mới chọn ý kiến."}, "c4u2": {"buoc": ["Ý kiến là I don’t like this game → lý do phải là chê.", "Soi từng câu: A quá đáng sợ (chê), B không bao giờ chán (khen), C hình rõ, nhiều màu (khen).", "Chỉ có A là chê → A."], "vi_sao_sai": "Nhiều em chọn <b>B</b> vì thấy chữ boring là nghĩ tới chê. Nhưng đứng trước nó là <b>never</b> (không bao giờ): never boring là khen. Đọc cả cụm, đừng đoán từ một chữ."}, "c4u3": {"buoc": ["Lý do 1: easy to use (dễ dùng). Lý do 2: the stories are funny (truyện vui).", "Hai lý do cùng một hướng: đều khen.", "Thêm một ý cùng hướng → <b>Also</b> (ngoài ra), C."], "vi_sao_sai": "Nhiều em chọn <b>A · However</b> vì từ ấy hay đứng đầu câu. However = tuy nhiên, dùng khi ý sau TRÁI ý trước. <b>For example</b> để đưa ví dụ, mà truyện vui không phải ví dụ của dễ dùng."}, "c4u4": {"buoc": ["Việc cần làm: <b>Ask for an opinion</b> = hỏi ý kiến bạn.", "Người nói đã nêu ý kiến và hai lý do. Giờ tới lượt bạn.", "Bạn nghĩ sao? → <b>What do you think?</b>, B."], "vi_sao_sai": "Nhiều em chọn <b>A</b> vì cũng là câu hỏi về video. Nhưng A hỏi NỘI DUNG, <b>C</b> hỏi chuyện gì xảy ra tiếp. Người nói đã xem video rồi, điều cần hỏi là ý kiến của bạn."}, "pp1": {"buoc": ["Câu hỏi ở đầu bài giảng — nghe phần nói về máy tính.", "Chú ý cụm \"changing the ways we…\".", "Nghe lại: «It is important to see that they are changing the ways we tell stories.»"], "vi_sao_sai": "Nhiều em chọn <b>C · the ways we find work</b> vì câu thứ hai nói công nghệ \"is changing the way we do things\" — nghe na ná \"làm việc\". Nhưng câu có đáp án nói rõ <i>tell stories</i>: cả bài giảng là về kể chuyện."}, "pp2": {"buoc": ["Câu hỏi <b>Why</b> — nghe phần kể về thị trấn mỏ.", "Chú ý từ \"because\" ngay trước chữ \"people began to leave\".", "Nghe lại: «Then, because there was nothing left to mine, people began to leave.»"], "vi_sao_sai": "Nhiều em chọn <b>C · A new city was built nearby</b> vì đó là lý do hợp lý cho việc dân bỏ đi. Nhưng bài nói về một thị trấn mỏ: hết quặng thì hết việc, hết việc thì hết người."}, "pp3": {"buoc": ["Câu hỏi tìm kết cục của thị trấn.", "Nghe phần sau khi dân và doanh nghiệp đã rời đi.", "Nghe lại: «Since people and businesses left, the town was flattened; everything was destroyed.»"], "vi_sao_sai": "Nhiều em chọn <b>A · It became a national park</b> vì đó là kết cục \"đẹp\" mà nhiều nơi bỏ hoang có được. Nhưng băng dùng chữ rất mạnh: <i>flattened</i>, <i>destroyed</i> — san phẳng, không giữ lại gì."}, "pp4": {"buoc": ["Câu hỏi hỏi CHỦ ĐỀ của câu chuyện số — nghe câu có \"The digital narrative is about…\".", "Nghe lại: «The digital narrative is about how the people who once lived there feel about their town.»", "\"how … feel\" = cảm xúc của họ → B."], "vi_sao_sai": "Nhiều em chọn <b>A · how people built the mine many years ago</b> vì bài nhắc nhiều tới mỏ. Nhưng mỏ chỉ là bối cảnh; câu chuyện kể về <i>cảm xúc</i> của người từng sống ở đó."}, "c4m1": {"buoc": ["Linh hỏi Minh: «What do you think of it?»", "Dòng ①: «I like it.» nói thích hay không thích.", "I like / I don’t like = nêu ý kiến → <b>Opinion</b>, A."], "vi_sao_sai": "Nhiều em chọn <b>B · Reason</b> vì câu này đi liền với câu sau. Nhưng «I like it.» chưa nói VÌ SAO thích. Lý do nằm ở câu kế: «First, the pictures are clear.»"}, "c4m2": {"buoc": ["Dòng ②: «First, the pictures are clear.»", "Hỏi thử: vì sao Minh thích video? Vì hình rõ.", "Câu trả lời cho câu hỏi vì sao = <b>Reason</b> → B. <b>First</b> mở lý do thứ nhất."], "vi_sao_sai": "Nhiều em chọn <b>A · Opinion</b> vì câu này cũng là lời khen. Ở bài này, Opinion là câu nói thích hay không thích (I like it). Câu mở bằng First, Also là lý do cho ý kiến ấy."}, "c4m3": {"buoc": ["Dòng ③: «What do you think, Linh?» mở đầu bằng What, gọi tên Linh.", "Minh nói xong ý mình, giờ hỏi bạn.", "Hỏi và chờ bạn trả lời = <b>Question</b> → C."], "vi_sao_sai": "Nhiều em chọn <b>A · Opinion</b> vì thấy chữ think (nghĩ). Nhưng Minh không nói mình nghĩ gì, Minh hỏi Linh nghĩ gì. Đây cũng là cách nhường lượt cho bạn."}, "c4m4": {"buoc": ["Dòng ④: «I don’t like it very much.» = mình không thích lắm.", "Nói thích hay không thích = nêu ý kiến.", "→ <b>Opinion</b>, A. Lý do nằm ở câu sau: «First, it is too long.»"], "vi_sao_sai": "Nhiều em chọn <b>B · Reason</b> vì thấy Linh chê. Mới chê mà chưa nói vì sao thì vẫn là ý kiến. too long (quá dài) và boring (chán) mới là lý do."}};
   function sbHead(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }; }
   function lay(k){ try{ return localStorage.getItem(k) || ''; }catch(_){ return ''; } }
   function ghi(k, v){ try{ if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(_){} }
@@ -632,9 +575,9 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       if (ok === null){ g.classList.add('trong'); return; }   /* ==VA-LAMHOINOP-15-11== thầy: «câu 16 em chưa làm nhưng bấm nộp là thấy đáp án luôn» → câu trống không hiện đáp án */
       g.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s = D.createElement('span'); s.className = 'dapan'; s.textContent = '→ ' + (g.getAttribute('data-a') || '').split('|')[0]; g.parentNode.insertBefore(s, g.nextSibling); }
-      ghiGiai(g, g.closest('.qitem'));
+      ghiGiai(g);
     });
-    var bn = 0, si = +sec.getAttribute('data-si');
+    var bn = 0, si = +sec.getAttribute('data-si'); doiCho(sec);
     [].forEach.call(sec.querySelectorAll('select.blank[data-w]'), function(bl){   /* ==VA-LAMNHE2== ô xếp chữ (P) — luật trang học */
       bn++;
       var got = (bl.value || '').trim(), ok = got === '' ? null : (norm(got) === norm(bl.getAttribute('data-w')));
@@ -643,6 +586,7 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       bl.disabled = true; if (ok === null){ bl.classList.add('trong'); return; }   /* VA-LAMHOINOP */
       bl.classList.add(ok ? 'dung' : 'sai');
       if (!ok){ var s2 = D.createElement('span'); s2.className = 'dapan'; s2.textContent = '→ ' + bl.getAttribute('data-w'); bl.parentNode.insertBefore(s2, bl.nextSibling); }
+      ghiGiai(bl);
     });
     var groups = {}, thu = [];
     [].forEach.call(sec.querySelectorAll('.qopt[data-q]'), function(o){
@@ -665,17 +609,33 @@ input.gap.dung{ border-color:var(--green); background:#e7fbef; } input.gap.sai{ 
       items.push({ t: 'M', q: khoaQ(opts[0], host ? host.getAttribute('data-qn') : ''), a: letter, ok: ok });
       if (ok === null){ opts.forEach(function(o){ o.classList.add('trong'); }); return; }   /* VA-LAMHOINOP: bỏ trống → không tô đáp án, không lời giải */
       opts.forEach(function(o){ if (o.hasAttribute('data-ok')) o.classList.add('dung'); else if (o.classList.contains('sel')) o.classList.add('sai'); });
-      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh); }
+      if (ok !== true){ var kh = opts[0].closest('.qitem, .crow, .tfrow'); lgCho(k, kh, opts[opts.length - 1]); }
     });
     return { items: items, right: right, total: total };
   }
-  function lgCho(q, kh){
-    var L = LG[q]; if (!L || !kh || kh.querySelector('.lgiai')) return;
-    var d = D.createElement('div'); d.className = 'lgiai';
+  function lgCho(q, kh, cuoi){
+    var L = LG[q]; if (!L || (kh ? kh.querySelector('.lgiai') : !cuoi)) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', q);
     d.innerHTML = '💡 ' + (L.buoc || []).map(function(x){ return x; }).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
+    if (kh) kh.appendChild(d); else cuoi.parentNode.insertBefore(d, cuoi.nextSibling);
+  }
+  /* VA-LAMLGDIEN-24-12 · ô cùng nhóm data-doicho nhận mọi thứ tự, y như trang học (VA-DOICHO): gán lại data-w theo chữ em chọn trước khi chấm */
+  function doiCho(sec){
+    var nh = {}; [].forEach.call(sec.querySelectorAll('select.blank[data-doicho]'), function(b){ if (!b.hasAttribute('data-w0')) b.setAttribute('data-w0', b.getAttribute('data-w')); var k = b.getAttribute('data-doicho'); (nh[k] = nh[k] || []).push(b); });
+    Object.keys(nh).forEach(function(k){ var o = nh[k], con = o.map(function(b){ return b.getAttribute('data-w0'); }), gan = [];
+      o.forEach(function(b, i){ for (var t = 0; t < con.length; t++) if (con[t] !== null && norm(con[t]) === norm((b.value || '').trim())){ gan[i] = con[t]; con[t] = null; break; } });
+      o.forEach(function(b, i){ if (gan[i] == null) for (var t = 0; t < con.length; t++) if (con[t] !== null){ gan[i] = con[t]; con[t] = null; break; } b.setAttribute('data-w', gan[i]); }); });
+  }
+  /* ==VA-LAMLGDIEN-24-12== ô gõ, ô thả, ô xếp chữ làm SAI → lời giải trong kho, y như câu chọn (bỏ trống thì không hiện gì) */
+  function soCua(sec, e){ var so = ''; [].some.call(sec.querySelectorAll('.qno, .gap[data-a], select.blank[data-w]'), function(x){ if (x === e) return true; if (x.classList.contains('qno')) so = x.textContent.trim(); return false; }); return so; }
+  function ghiGiai(g){
+    if (!g.classList.contains('sai')) return;
+    var sec = g.closest('section.phan'), so = soCua(sec, g), L = LG['#' + sec.getAttribute('data-si') + '.' + so]; if (!L) return;
+    var kh = g.closest('.qitem, .crow, .tfrow') || g.closest('p, li') || g.parentNode.closest('div'); if (!kh || kh.querySelector('.lgiai[data-so="' + so + '"]')) return;
+    var d = D.createElement('div'); d.className = 'lgiai'; d.setAttribute('data-so', so);
+    d.innerHTML = '💡 ' + (kh.querySelectorAll('.qno').length > 1 ? '<b>' + so + '.</b> ' : '') + (L.buoc || []).join(' ') + (L.vi_sao_sai ? '<br>' + L.vi_sao_sai : '');
     kh.appendChild(d);
   }
-  function ghiGiai(g, kh){ /* ô điền: lời giải theo nhóm data-q nếu có (ít bài có) */ }
   var diem = {};
   function veTong(){
     var ks = Object.keys(diem), r = 0, t = 0;
