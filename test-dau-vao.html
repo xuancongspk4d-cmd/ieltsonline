@@ -236,6 +236,13 @@ section.part{background:#fff;border:1px solid var(--line);border-radius:14px;pad
 .tnLoi{width:100%;font-size:.86rem;color:var(--muted);margin-top:2px}
 .tnLoi b{color:var(--ink)}
 .tnXong{color:var(--good);font-weight:700}
+/* ==VA-TEST100-27-12== phần viết */
+.vietO{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.vietDe{font-size:.95rem;line-height:1.55}.vietDe .lv{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef;color:#5340a8;margin-bottom:5px}
+.vietDe,.vietDe *{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}.vietVi{color:#4a5578;display:block}.vietY{margin:8px 0;padding-left:20px}.vietY li{margin:5px 0}.vietDe b{font-weight:700}
+.vietO textarea{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:1rem;line-height:1.6;resize:vertical;background:#fff;color:inherit}
+.vietO textarea:focus{outline:2px solid #9db6ef;outline-offset:1px}
+.vietDuoi{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:.86rem;color:#4a5578}.vietDem.du{color:#12734a;font-weight:700}.vietBao{color:#b3261e;font-weight:700}
 </style><!-- VA-NUTNOP2-18-09 · nút nộp báo thiếu ngay cạnh nút -->
 <!-- VA-ONOPNHAP-18-09 · bài làm dở: trả 4 ô về header trước khi gỡ tấm phủ -->
 </head><!-- VA-XEPLOP-09-09 · 09/09/2026 · bỏ lời thoại khỏi mã · đếm lượt nghe · nháp localStorage · khoá Finish · SĐT đếm chữ số · Text A bậc B1 (payload v:2) · trộn phương án giữ chỉ số gốc -->
@@ -246,7 +253,7 @@ section.part{background:#fff;border:1px solid var(--line);border-radius:14px;pad
 <body>
 
 <div class="wrap">
-<header><h1>English Placement Test</h1><p>Bài kiểm tra xếp lớp · Find your English class (A1 → C1)</p>
+<header><h1>English Placement Test</h1><p>Bài kiểm tra xếp lớp · Find your English class (A1 → B2)</p>
 <div class="student">
 <div><label>Họ và tên học sinh *</label><input id="sname" type="text" placeholder="Nhập họ và tên học sinh"></div>
 <div><label>Lớp đang học ở trường *</label><select id="sgrade"><option value="">— Chọn lớp đang học —</option><option>Lớp 1</option><option>Lớp 2</option><option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option><option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option><option>Khác / Người lớn</option></select></div>
@@ -256,12 +263,12 @@ section.part{background:#fff;border:1px solid var(--line);border-radius:14px;pad
      mẹ vào ô của mình — đến lúc thầy cần nhắn cho con thì không biết số
      nào là của ai. Hỏi tách ra thì không phải đoán. -->
 <div><label>Họ và tên phụ huynh (không bắt buộc)</label><input id="pname" type="text" placeholder="Nhập họ và tên phụ huynh"></div>
-<div><label>Số điện thoại dùng Zalo của phụ huynh *</label><input id="pphone" type="tel" placeholder="09xx xxx xxx"></div>
+<div><label>Số điện thoại phụ huynh (có Zalo thì tốt hơn) *</label><input id="pphone" type="tel" placeholder="09xx xxx xxx"></div>
 <div><label>Email (không bắt buộc)</label><input id="semail" type="email" placeholder="name@example.com"></div>
 </div></header>
 <div class="instr"><b>Please read.</b> Answer every question. The questions get harder — try every one and do
 not skip. <b>Do not use a dictionary or translator.</b> If you are not sure, choose your best guess. It takes
-about 55 minutes — time limit <b>60 minutes</b> (see the timer at the top right). When you finish, press <b>📤 Nộp bài cho thầy</b> (Submit) — your answers go to your teacher automatically. If the network fails, the page will show you a code to send on Zalo.<!-- VA-XLGEM2TRANG-26-11 --><span class="instrVi" style="display:block;margin-top:7px;padding-top:7px;border-top:1px dashed #c9d3ea;color:#4a5578">Em làm <b>hết mọi câu</b>, càng về sau càng khó — chưa chắc thì chọn đáp án em thấy hợp lý nhất, đừng bỏ trống. <b>Không dùng từ điển hay Google Dịch.</b> Bài làm khoảng 55 phút, tối đa <b>60 phút</b> (đồng hồ ở góc trên bên phải). Làm xong bấm <b>📤 Nộp bài cho thầy</b>; nếu mạng lỗi, trang sẽ hiện một mã để em gửi Zalo cho thầy.</span></div>
+about 45 minutes — time limit <b>60 minutes</b> (see the timer at the top right). When you finish, press <b>📤 Nộp bài cho thầy</b> (Submit) — your answers go to your teacher automatically. If the network fails, the page will show you a code to send on Zalo.<!-- VA-XLGEM2TRANG-26-11 --><span class="instrVi" style="display:block;margin-top:7px;padding-top:7px;border-top:1px dashed #c9d3ea;color:#4a5578">Em làm <b>hết mọi câu</b>, càng về sau càng khó — chưa chắc thì chọn đáp án em thấy hợp lý nhất, đừng bỏ trống. <b>Không dùng từ điển hay Google Dịch.</b> Bài làm khoảng 45 phút, tối đa <b>60 phút</b> (đồng hồ ở góc trên bên phải). Làm xong bấm <b>📤 Nộp bài cho thầy</b>; nếu mạng lỗi, trang sẽ hiện một mã để em gửi Zalo cho thầy.</span></div>
 <section class="part"><div class="part-head"><h2>Part 1 · Level A1</h2></div>
 <p class="part-sub">Questions get harder with each part. Do every question — choose your best guess if unsure.<br><span style="color:#4a5578">Câu hỏi khó dần qua từng phần. Em làm hết, chưa chắc thì chọn đáp án hợp lý nhất.</span></p>
 <div id="b_A1_GV"></div>
@@ -292,9 +299,20 @@ about 55 minutes — time limit <b>60 minutes</b> (see the timer at the top righ
 <p class="part-sub" style="margin-top:14px">📖 <b>Reading.</b> Read about Elena, then answer. <span style="color:#4a5578">— Đọc bài về Elena rồi trả lời.</span></p>
 <div class="passage"><div class="pt">Text B</div>Elena Rossi opened her first bakery fifteen years ago in a small town in the north of Italy. At the beginning, business was painfully slow. She had borrowed money from the bank to buy her ovens, and some months she could barely pay the loan back. After the first year, she seriously considered closing the shop and returning to her old job in a factory. <br><br>But Elena did not give up. One winter evening, while looking through her late grandmother's notebooks, she found an old family recipe for bread made with olive oil, honey, and wild herbs. She began baking it the next morning, mostly out of curiosity. Within a few months, word had spread, and soon people were travelling from other towns just to buy the bread before it sold out. <br><br>Today, Elena owns four bakeries and employs more than thirty people, many of whom are young bakers that she has trained herself. She believes that passing on her skills is just as important as making a profit. Elena says the most important thing is quality, not speed. “Good bread takes time,” she explains. “We make everything fresh every morning, and we never use cheap ingredients, even when prices go up.” <br><br>Although several larger companies have offered to buy her business — some of them offering very generous sums — Elena has always refused, often without even reading the full proposal. She wants the bakeries to stay in her family. Her daughter now manages one of the shops, and Elena hopes that one day her grandchildren will continue the business. “Money comes and goes,” she says, “but a family name on a shop window — that is something you cannot buy.”</div>
 <div id="b_READ_B"></div></section>
-<section class="part"><div class="part-head"><h2>Part 5 · Level C1</h2></div>
-<p class="part-sub">Advanced questions — for very strong learners. Do not worry if these feel hard!<br><span style="color:#4a5578">Câu nâng cao, dành cho bạn rất giỏi — thấy khó cũng đừng lo, cứ chọn đáp án hợp lý nhất.</span></p>
-<div id="b_C1_GV"></div></section>
+<!-- ==VA-TEST100-27-12== phần viết thay cho 10 câu C1 (31 bài thật đúng 24%, bằng đoán) -->
+<section class="part" id="phanViet"><div class="part-head"><h2>Part 5 · Writing</h2></div>
+<p class="part-sub">Write two short texts in English. Spend about 10 minutes on both. Do it yourself: no translation app, no AI, no help from others. If you don’t know a word, use an easier one.<br><span style="color:#4a5578">Em tự viết hai bài ngắn bằng tiếng Anh, khoảng 10 phút cho cả hai. <b>Không dùng app dịch, AI hay nhờ người khác giúp</b>, để thầy xếp em đúng lớp vừa sức. Chưa biết từ nào thì dùng từ dễ hơn. Chưa đủ số câu, số từ vẫn nộp được. Nhớ chuyển sang bàn phím tiếng Anh (tắt Unikey, Telex) trước khi gõ.</span></p>
+<div class="vietO" data-w="1">
+<div class="vietDe"><span class="lv">1</span> <b>Someone you live with</b><br>Write <b>three or more sentences</b> about someone you live with. <span class="vietVi">Viết <b>từ 3 câu trở lên</b> về một người sống cùng nhà với em.</span><ul class="vietY"><li>Who is this person? <span class="vietVi">Người ấy là ai?</span></li><li>What does he or she usually do on Sunday mornings? <span class="vietVi">Sáng Chủ nhật người ấy thường làm gì?</span></li><li>What doesn’t he or she like? <span class="vietVi">Người ấy không thích gì?</span></li></ul></div>
+<textarea id="viet1" rows="4" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false" aria-label="Writing 1" placeholder="Type your answer here…"></textarea>
+<div class="vietDuoi"><span class="vietDem" data-dai="3 câu" data-can="3">0 câu · 0 từ · mục tiêu 3 câu</span><span class="vietBao" role="status"></span></div>
+</div>
+<div class="vietO" data-w="2">
+<div class="vietDe"><span class="lv">2</span> <b>A message to Minh</b><br>Imagine you were at school yesterday. Your friend Minh was sick and did not go to school. Write a message to Minh, <b>40 words or more</b>. <span class="vietVi">Hãy tưởng tượng hôm qua em đi học, còn bạn Minh bị ốm nên nghỉ. Viết tin nhắn cho Minh, <b>từ 40 từ trở lên</b>.</span><ul class="vietY"><li>What did you do at school? <span class="vietVi">Ở trường em làm gì?</span></li><li>What was the best or worst part of your school day? Why? <span class="vietVi">Điều vui nhất hoặc tệ nhất trong buổi học là gì? Vì sao?</span></li><li>What should Minh do or bring tomorrow? <span class="vietVi">Ngày mai Minh nên làm gì hoặc mang gì?</span></li></ul>You can make up the details. <span class="vietVi">Em có thể tự nghĩ ra các chi tiết.</span></div>
+<textarea id="viet2" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false" aria-label="Writing 2" placeholder="Type your answer here…"></textarea>
+<div class="vietDuoi"><span class="vietDem" data-dai="40 từ" data-can="40">0 câu · 0 từ · mục tiêu 40 từ</span><span class="vietBao" role="status"></span></div>
+</div>
+</section>
 <section class="part"><div class="part-head"><h2>Part 6 · Speaking</h2></div>
 <p class="part-sub">Trả lời ba câu dưới đây <b>ngay trên trang</b>: bấm 🔊 nghe câu hỏi, bấm 🎙 để thu, thu xong các câu rồi bấm «📤 Nộp bài cho thầy» ở cuối trang để gửi cả bài. Mỗi câu tối đa 2 phút — nói được bao nhiêu cứ nói bấy nhiêu.<br><span style="color:#66708c">Máy không thu được? Không sao — em vẫn nộp bài bình thường, rồi dùng nút 📋 ở cuối phần này để chép ba câu và gửi Zalo cho thầy sau.</span></p>
 <div class="noiO" data-q="1" data-tieng="xeplop01-y1">
@@ -324,9 +342,9 @@ about 55 minutes — time limit <b>60 minutes</b> (see the timer at the top righ
 <p class="footnote">Bấm nút là bài gửi thẳng cho thầy — em không cần chép mã. Thầy nhắn kết quả cho bố mẹ qua Zalo trong 24 giờ. Máy không báo đúng/sai; chỉ thầy đọc được kết quả.<br>Your answers are sent to your teacher; they are not shown as correct or wrong.</p>
 </div>
 <script>
-var DATA={"A1_GV": [["My name ___ Anna.", ["am", "are", "be", "is"]], ["They ___ from Brazil.", ["is", "are", "am", "be"]], ["I have two ___.", ["sister", "sisters", "sisteres", "sister's"]], ["___ you like coffee?", ["Do", "Does", "Are", "Is"]], ["He ___ to school every day.", ["go", "going", "is go", "goes"]], ["Monday, Tuesday, ___, Thursday.", ["Wednesday", "Weekend", "January", "Morning"]]], "LIS_A": [["What food does the customer order?", ["a chicken sandwich", "a cheese sandwich", "a pizza"]], ["What does the customer want to drink?", ["coffee", "apple juice", "orange juice"]], ["How much is the total?", ["$5.60", "$6.15", "$6.50"]], ["What is the table number?", ["nine", "nineteen", "ninety"]]], "A2_GV": [["Yesterday, I ___ to the park with my friends.", ["go", "goed", "went", "gone"]], ["This phone is ___ than that one.", ["cheap", "cheaper", "cheapest", "more cheap"]], ["Be quiet, please. We ___ TV right now.", ["watch", "watching", "watches", "are watching"]], ["The train was late, ___ I missed my meeting.", ["so", "because", "although", "or"]], ["These shoes are too expensive. I can't ___ them.", ["afford", "offer", "borrow", "arrive"]], ["I need to ___ an appointment with the dentist.", ["make", "do", "put", "take"]]], "LIS_B": [["Why is Sarah calling Daniel?", ["To invite him to a meeting with a client", "To tell him the meeting has been changed", "To ask him to fix the lift"]], ["When will the meeting be held?", ["Thursday at ten o'clock", "Friday at ten o'clock", "Thursday at twelve o'clock"]], ["Where will the meeting take place?", ["In Room 12 on the third floor", "In Room 3 on the twelfth floor", "In the usual meeting room"]], ["What will Daniel probably do after the call?", ["Tell the manager about the meeting", "Pass on Sarah's message to Mark", "Write the sales report"]]], "B1_GV": [["I ___ Sarah since we were at university.", ["know", "knew", "have known", "am knowing"]], ["If I ___ more time, I would travel more.", ["have", "will have", "would have", "had"]], ["The old bridge ___ more than 100 years ago.", ["built", "was built", "has built", "has been built"]], ["The company decided to ___ the meeting until next week.", ["put off", "put out", "put up", "put down"]], ["You ___ have seen Tom yesterday — he was abroad all week.", ["mustn't", "shouldn't", "can't", "needn't"]]], "READ_A": [["Why did Lan take a job at the pharmacy?", ["She had always wanted to work with medicine", "Her aunt asked her to help there", "Her family could not pay for medical training", "It was the only shop hiring that year"]], ["What surprised Lan about her customers?", ["Many of them did not understand their own medicine instructions", "Most of them came from villages far away", "They asked her for advice instead of seeing a doctor", "They preferred the cheapest medicine on the shelf"]], ["Why did people travel further to Lan's pharmacy?", ["Her prices were lower than elsewhere", "It was the only pharmacy in the area", "She sold medicine that other shops did not have", "Someone there took the time to explain things"]], ["In the text, “Word spread” is closest in meaning to…", ["The shop put up a larger sign", "People began telling one another about it", "Her notes were printed in the local paper", "She wrote to customers in other villages"]], ["What does Lan's final comment suggest she values most?", ["Staying with patients over a long time", "Earning a higher salary than a nurse", "Making quick decisions under pressure", "Working shorter hours than a doctor"]]], "B2_GV": [["If I had known about the meeting, I ___ earlier.", ["came", "would come", "would have come", "had come"]], ["By the time we arrived, the film ___.", ["already started", "had already started", "has already started", "has been starting"]], ["I'm not used ___ up early.", ["to getting", "to get", "getting", "get"]], ["He asked me where ___.", ["do I live", "I lived", "did I live", "am I living"]], ["It took her a long time to ___ the death of her cat.", ["get on", "get up to", "get away", "get over"]]], "READ_B": [["Why did Elena almost close her bakery after the first year?", ["She could hardly pay back her bank loan", "She lost her grandmother's notebooks", "She wanted to return to university", "Her ovens were too old to use"]], ["How did Elena discover the special recipe?", ["A customer gave it to her", "She learned it at the factory", "Her daughter created it", "She found it in her grandmother's notebooks"]], ["What does Elena think is just as important as making a profit?", ["Opening new shops quickly", "Buying modern ovens", "Training young bakers", "Selling bread in other towns"]], ["What can we infer about the offers from the larger companies?", ["They were too low for Elena to consider", "Elena rejected some without studying them in detail", "Elena's daughter persuaded her to refuse them", "The companies wanted to change the recipe"]], ["Which sentence best summarizes Elena's attitude?", ["Success means growing as fast as possible", "Tradition and family matter more than money", "Modern methods make the best bread", "A good business should be sold at the right time"]]], "C1_GV": [["___ had the meeting started when the fire alarm went off.", ["No sooner", "Hardly", "Only when", "Not until"]], ["The results were ___ different from what we had expected.", ["strongly", "heavily", "bitterly", "entirely"]], ["She remained ___ unaware that anything had gone wrong.", ["blissfully", "gracefully", "favourably", "approvingly"]], ["___ his early failures, he went on to build a successful company.", ["Nevertheless", "However", "Notwithstanding", "Albeit"]], ["The minister refused to ___ on the ongoing investigation.", ["discuss", "mention", "refer", "comment"]], ["___ I known about the traffic, I would have left home earlier.", ["Should", "Had", "Were", "Did"]], ["His argument, ___ convincing at first, fell apart under closer examination.", ["despite", "whereas", "albeit", "notwithstanding"]], ["The two studies produced ___ contradictory results.", ["seemingly", "fluently", "eagerly", "faithfully"]], ["It was only after the war ended ___ the full extent of the damage became clear.", ["when", "which", "then", "that"]], ["New employees are expected to ___ themselves with the safety procedures.", ["accustom", "introduce", "familiarize", "adapt"]]], "READ_0": [["Why will Linh be late for the party?", ["She has to work in the evening.", "She has a swimming lesson.", "Her mum cannot drive her.", "She lives far from Mai."]], ["What time does Linh expect to arrive?", ["At half past four.", "At about five o'clock.", "At about six o'clock.", "After the party finishes."]], ["What does Linh ask Mai's dad to do?", ["Drive her home after the party.", "Pick her up from swimming.", "Buy a present for Mai.", "Call her mum."]], ["Why does Linh ask Mai to reply before Friday?", ["To help her choose a book for Mai.", "To arrange a different swimming lesson.", "To change the time of the party.", "To find out where Mai lives."]]], "LIS_C": [["Why will the coach leave earlier than planned?", ["The museum tour starts earlier than expected.", "Road repairs may delay the journey.", "The driver needs to return to school earlier."]], ["What do students need to bring?", ["Money to buy lunch at the museum café.", "Their own lunch.", "Drinking water for everyone."]], ["How can students get a photo of their group in the space exhibition?", ["Take one with their own phones.", "Ask the teacher to take one.", "Let a museum guide take one."]], ["When must students hand in their permission forms?", ["By Wednesday afternoon.", "By Wednesday morning.", "On Friday morning."]]]};
+var DATA={"A1_GV": [["My name ___ Anna.", ["am", "are", "be", "is"]], ["They ___ from Brazil.", ["is", "are", "am", "be"]], ["I have two ___.", ["sister", "sisters", "sisteres", "sister's"]], ["___ you like coffee?", ["Do", "Does", "Are", "Is"]], ["He ___ to school every day.", ["go", "going", "is go", "goes"]], ["Monday, Tuesday, ___, Thursday.", ["Wednesday", "Weekend", "January", "Morning"]]], "LIS_A": [["What food does the customer order?", ["a chicken sandwich", "a cheese sandwich", "a pizza"]], ["What does the customer want to drink?", ["coffee", "apple juice", "orange juice"]], ["How much is the total?", ["$5.60", "$6.15", "$6.50"]], ["What is the table number?", ["nine", "nineteen", "ninety"]]], "A2_GV": [["Yesterday, I ___ to the park with my friends.", ["go", "goed", "went", "gone"]], ["This phone is ___ than that one.", ["cheap", "cheaper", "cheapest", "more cheap"]], ["Be quiet, please. We ___ TV right now.", ["watch", "watching", "watches", "are watching"]], ["The train was late, ___ I missed my meeting.", ["so", "because", "although", "or"]], ["These shoes are too expensive. I can't ___ them.", ["afford", "offer", "borrow", "arrive"]], ["I need to ___ an appointment with the dentist.", ["make", "do", "put", "take"]]], "LIS_B": [["Why is Sarah calling Daniel?", ["To invite him to a meeting with a client", "To tell him the meeting has been changed", "To ask him to fix the lift"]], ["When will the meeting be held?", ["Thursday at ten o'clock", "Friday at ten o'clock", "Thursday at twelve o'clock"]], ["Where will the meeting take place?", ["In Room 12 on the third floor", "In Room 3 on the twelfth floor", "In the usual meeting room"]], ["What will Daniel probably do after the call?", ["Tell the manager about the meeting", "Pass on Sarah's message to Mark", "Write the sales report"]]], "B1_GV": [["I ___ Sarah since we were at university.", ["know", "knew", "have known", "am knowing"]], ["If I ___ more time, I would travel more.", ["have", "will have", "would have", "had"]], ["The old bridge ___ more than 100 years ago.", ["built", "was built", "has built", "has been built"]], ["The company decided to ___ the meeting until next week.", ["put off", "put out", "put up", "put down"]], ["You ___ have seen Tom yesterday — he was abroad all week.", ["mustn't", "shouldn't", "can't", "needn't"]]], "READ_A": [["Why did Lan take a job at the pharmacy?", ["She had always wanted to work with medicine", "Her aunt asked her to help there", "Her family could not pay for medical training", "It was the only shop hiring that year"]], ["What surprised Lan about her customers?", ["Many of them did not understand their own medicine instructions", "Most of them came from villages far away", "They asked her for advice instead of seeing a doctor", "They preferred the cheapest medicine on the shelf"]], ["Why did people travel further to Lan's pharmacy?", ["Her prices were lower than elsewhere", "It was the only pharmacy in the area", "She sold medicine that other shops did not have", "Someone there took the time to explain things"]], ["In the text, “Word spread” is closest in meaning to…", ["The shop put up a larger sign", "People began telling one another about it", "Her notes were printed in the local paper", "She wrote to customers in other villages"]], ["What does Lan's final comment suggest she values most?", ["Staying with patients over a long time", "Earning a higher salary than a nurse", "Making quick decisions under pressure", "Working shorter hours than a doctor"]]], "B2_GV": [["If I had known about the meeting, I ___ earlier.", ["came", "would come", "would have come", "had come"]], ["By the time we arrived, the film ___.", ["already started", "had already started", "has already started", "has been starting"]], ["I'm not used ___ up early.", ["to getting", "to get", "getting", "get"]], ["He asked me where ___.", ["do I live", "I lived", "did I live", "am I living"]], ["It took her a long time to ___ the death of her cat.", ["get on", "get up to", "get away", "get over"]]], "READ_B": [["Why did Elena almost close her bakery after the first year?", ["She could hardly pay back her bank loan", "She lost her grandmother's notebooks", "She wanted to return to university", "Her ovens were too old to use"]], ["How did Elena discover the special recipe?", ["A customer gave it to her", "She learned it at the factory", "Her daughter created it", "She found it in her grandmother's notebooks"]], ["What does Elena think is just as important as making a profit?", ["Opening new shops quickly", "Buying modern ovens", "Training young bakers", "Selling bread in other towns"]], ["What can we infer about the offers from the larger companies?", ["They were too low for Elena to consider", "Elena rejected some without studying them in detail", "Elena's daughter persuaded her to refuse them", "The companies wanted to change the recipe"]], ["Which sentence best summarizes Elena's attitude?", ["Success means growing as fast as possible", "Tradition and family matter more than money", "Modern methods make the best bread", "A good business should be sold at the right time"]]], "READ_0": [["Why will Linh be late for the party?", ["She has to work in the evening.", "She has a swimming lesson.", "Her mum cannot drive her.", "She lives far from Mai."]], ["What time does Linh expect to arrive?", ["At half past four.", "At about five o'clock.", "At about six o'clock.", "After the party finishes."]], ["What does Linh ask Mai's dad to do?", ["Drive her home after the party.", "Pick her up from swimming.", "Buy a present for Mai.", "Call her mum."]], ["Why does Linh ask Mai to reply before Friday?", ["To help her choose a book for Mai.", "To arrange a different swimming lesson.", "To change the time of the party.", "To find out where Mai lives."]]], "LIS_C": [["Why will the coach leave earlier than planned?", ["The museum tour starts earlier than expected.", "Road repairs may delay the journey.", "The driver needs to return to school earlier."]], ["What do students need to bring?", ["Money to buy lunch at the museum café.", "Their own lunch.", "Drinking water for everyone."]], ["How can students get a photo of their group in the space exhibition?", ["Take one with their own phones.", "Ask the teacher to take one.", "Let a museum guide take one."]], ["When must students hand in their permission forms?", ["By Wednesday afternoon.", "By Wednesday morning.", "On Friday morning."]]]};
 var TEACHER_EMAIL="xuancongspk4d@gmail.com";
-var ORDER=["A1_GV", "LIS_A", "A2_GV", "READ_0", "LIS_B", "B1_GV", "LIS_C", "READ_A", "B2_GV", "READ_B", "C1_GV"];   /* ==VA-XLBUOC3-20-11== 58 câu */
+var ORDER=["A1_GV", "LIS_A", "A2_GV", "READ_0", "LIS_B", "B1_GV", "LIS_C", "READ_A", "B2_GV", "READ_B"];   /* ==VA-XLBUOC3-20-11== 58 câu · ==VA-TEST100-27-12== bỏ 10 câu C1, còn 48 */
 var LETTERS=["A","B","C","D"];
 /* ══ VA-CHONGCHEP-09-09 · CHỐNG CHÉP ĐỀ + ĐẾM LƯỢT RỜI TRANG ══════════
    Thầy 09/09: em bôi đen đề, dán vào Google, lấy đáp án — bài xếp lớp
@@ -338,7 +356,7 @@ var LETTERS=["A","B","C","D"];
    CHẶN (trên) — nó bắt được cả cách chụp màn hình. */
 /* VA-NOISPEAKING-09-09 · `.speak` đã ra khỏi đây — xem lời chú ở
    khối CSS. Vùng cấm chỉ còn chỗ THẬT SỰ có đáp án để tra. */
-var VUNG_DE = ".q, .passage";
+var VUNG_DE = ".q, .passage, .vietDe";   /* ==VA-TEST100-27-12== */
 function trongVungDe(el){
   while(el && el.nodeType===3) el=el.parentNode;          /* nút chữ → thẻ cha */
   return !!(el && el.closest && el.closest(VUNG_DE));
@@ -478,13 +496,40 @@ var PLC_DON = '';
   }catch(e){}
 })();
 
+/* ══ ==VA-TEST100-27-12== · PHẦN VIẾT ══════════════════════════════════
+   Thầy 27/12: «phần viết áp dụng chống cheating kiểu giống như bài viết về nhà … Không cho chép đề và không cho dán bài chép từ ở ngoài».
+   Cùng luật VA-BVNGON-17-12 (bai-ve-nha.html): đề không bôi, không chép (VUNG_DE gồm .vietDe) · ô viết không nhận dán, kéo thả · chữ em vừa cắt
+   trong chính ô ấy thì dán lại được · đếm số lần thử dán, gửi kèm bài. Thêm một cửa bàn phím điện thoại: chèn một cụm dài nhiều từ trong một nhịp. */
+var VIET={dan:0};
+function oViet(i){return document.getElementById("viet"+i);}
+function chuViet(){return [1,2].map(function(i){var o=oViet(i);return o?String(o.value||"").replace(/\s+$/,""):"";});}
+(function(){
+ function tu(s){s=String(s||"").trim();return s?s.split(/\s+/).length:0;}
+ function cau(s){return (String(s||"").match(/[^.!?\n]*[A-Za-z][^.!?\n]*/g)||[]).length;}
+ function dem(o){var d=o.parentNode.querySelector(".vietDem"),n=tu(o.value),c=cau(o.value),dai=d.getAttribute("data-dai");d.textContent=c+" câu · "+n+" từ · mục tiêu "+dai;d.classList.toggle("du",(/câu/.test(dai)?c:n)>=+d.getAttribute("data-can"));}
+ function bao(o,s){var b=o.parentNode.querySelector(".vietBao");b.textContent=s;clearTimeout(o.__tBao);o.__tBao=setTimeout(function(){b.textContent="";},6000);}
+ function chan(o,ev,s){ev.preventDefault();VIET.dan++;bao(o,s);try{luuNhap();}catch(e){}}
+ function gon(s){return String(s||"").replace(/\s+/g," ").trim();}
+ [1,2].forEach(function(i){var o=oViet(i);if(!o)return;
+  ["copy","cut"].forEach(function(t){o.addEventListener(t,function(){try{o.__tuCat=o.value.slice(o.selectionStart,o.selectionEnd);}catch(e){}});});
+  o.addEventListener("paste",function(ev){var d="";try{d=(ev.clipboardData||window.clipboardData).getData("text");}catch(e){}
+   if(d&&o.__tuCat&&gon(d)===gon(o.__tuCat))return;
+   chan(o,ev,"✋ Ô viết không nhận dán. Em tự gõ bài của mình nhé.");});
+  o.addEventListener("drop",function(ev){chan(o,ev,"✋ Ô viết không nhận chữ kéo vào. Em tự gõ nhé.");});
+  o.addEventListener("beforeinput",function(ev){var d=ev.data||"";if(ev.isComposing)return;   /* bộ gõ đang ghép chữ: không đụng */
+   if(ev.inputType==="insertFromPaste"&&o.__tuCat&&d&&gon(d)===gon(o.__tuCat))return;
+   if(ev.inputType==="insertText"&&d.length>=25&&/\s\S+\s/.test(d)&&gon(d)!==gon(o.__tuCat))chan(o,ev,"✋ Em gõ từng từ nhé, đừng chèn cả đoạn hay đọc cho máy viết.");});
+  o.addEventListener("input",function(){dem(o);});dem(o);
+  o.addEventListener("change",function(){luuNhap();});});
+ window.__demViet=function(){[1,2].forEach(function(i){if(oViet(i))dem(oViet(i));});};
+})();
 var KHOA_NHAP="PLC-nhap-v2";
 function oNhap(id){var el=document.getElementById(id);return el?el.value:"";}
 function luuNhap(){if(window.__dangXoaBai)return;   /* VA-XOABAIDO2-06-11: đang xoá bài → không tự lưu lại lúc trang dỡ */
 try{
   var d={n:oNhap("sname"),c:oNhap("sgrade"),p:oNhap("sphone"),e:oNhap("semail"),
          pn:oNhap("pname"),pp:oNhap("pphone"),   /* ==VA-PHUHUYNH-12-09== */
-         t0:T_START,pl:{A:plays.A,B:plays.B,C:plays.C},a:{},
+         t0:T_START,pl:{A:plays.A,B:plays.B,C:plays.C},a:{},w:chuViet(),wd:VIET.dan,   /* ==VA-TEST100-27-12== */
          /* VA-CHONGCHEP-09-09 · giữ số đếm qua một lần F5 — trang này
             vốn đã khôi phục bài làm dở, nên tải lại là chuyện thường;
             không giữ thì bấm tải lại là xoá sạch dấu vết. */
@@ -508,6 +553,8 @@ function doNhap(){try{
      thiếu hai khoá này (đời trước), `||0` lo chỗ ấy. */
   window.__roiTrang=(window.__roiTrang||0)+(d.rt||0);
   window.__giayNgoai=(window.__giayNgoai||0)+(d.gn||0);
+  if(d.w)[1,2].forEach(function(i){var o=oViet(i);if(o&&d.w[i-1]){o.value=d.w[i-1];n++;}});   /* ==VA-TEST100-27-12== */
+  VIET.dan=(VIET.dan||0)+(d.wd||0);if(window.__demViet)window.__demViet();
   if(typeof d.t0==="number")T_START=d.t0;
   return n;
 }catch(e){return 0;}}
@@ -604,9 +651,10 @@ ovl.innerHTML='<div style="background:#fff;max-width:560px;width:100%;margin:aut
  +'<p style="margin:0 0 14px;color:#66708c;font-size:.9rem">B\u00e0i ki\u1ec3m tra tr\u00ecnh \u0111\u1ed9 \u0111\u1ec3 x\u1ebfp l\u1edbp ti\u1ebfng Anh</p>'
  +'<ol style="margin:0 0 16px;padding-left:22px;line-height:1.65;font-size:.95rem">'
  /* VA-XLGEM2TRANG-26-11 (Gemini lần 2 · 4a1): đề 58 câu — số câu từng mức đếm từ DATA/ORDER lúc vá */
- +'<li><b>B\u00e0i g\u1ed3m 58 c\u00e2u tr\u1eafc nghi\u1ec7m, t\u1eeb A1 \u0111\u1ebfn C1</b> (A1: 10 c\u00e2u \u00b7 A2: 14 c\u00e2u \u00b7 B1: 14 c\u00e2u \u00b7 B2: 10 c\u00e2u \u00b7 C1: 10 c\u00e2u), c\u00f3 3 b\u00e0i nghe v\u00e0 3 b\u00e0i \u0111\u1ecdc. C\u00e1c c\u00e2u h\u1ecfi s\u1ebd kh\u00f3 d\u1ea7n. Cu\u1ed1i b\u00e0i c\u00f3 th\u00eam 3 c\u00e2u n\u00f3i ng\u1eafn \u2014 m\u00e1y kh\u00f4ng thu \u00e2m \u0111\u01b0\u1ee3c th\u00ec em v\u1eabn n\u1ed9p b\u00e0i b\u00ecnh th\u01b0\u1eddng.</li>'
+ +'<li><b>Bài gồm 48 câu trắc nghiệm, từ A1 đến B2</b> (A1: 10 câu · A2: 14 câu · B1: 14 câu · B2: 10 câu), <b>2 câu viết</b> và <b>3 câu nói</b>. Có 3 bài nghe và 3 bài đọc. Các câu hỏi khó dần. Làm được ít câu đầu cũng không sao: khi ấy thầy xếp lớp vừa sức cho em.</li>'   /* ==VA-TEST100-27-12== */
  +'<li><b>Th\u1eddi gian l\u00e0m b\u00e0i: 60 ph\u00fat.</b> Em c\u00f3 th\u1ec3 theo d\u00f5i \u0111\u1ed3ng h\u1ed3 \u0111\u1ebfm ng\u01b0\u1ee3c \u1edf g\u00f3c tr\u00ean b\u00ean ph\u1ea3i. H\u1ebft gi\u1edd v\u1eabn n\u1ed9p \u0111\u01b0\u1ee3c b\u00e0i, nh\u01b0ng em h\u00e3y c\u1ed1 g\u1eafng ho\u00e0n th\u00e0nh trong th\u1eddi gian quy \u0111\u1ecbnh.</li>'
  +'<li><b>T\u1ef1 l\u00e0m b\u00e0i, kh\u00f4ng d\u00f9ng t\u1eeb \u0111i\u1ec3n, Google D\u1ecbch hay nh\u1edd ng\u01b0\u1eddi kh\u00e1c l\u00e0m gi\u00fap.</b> K\u1ebft qu\u1ea3 s\u1ebd gi\u00fap th\u1ea7y ch\u1ecdn l\u1edbp ph\u00f9 h\u1ee3p v\u1edbi tr\u00ecnh \u0111\u1ed9 hi\u1ec7n t\u1ea1i c\u1ee7a em.</li>'
+ +'<li><b>Phần viết và phần nói tính 40 trên 100 điểm.</b> Em tự viết, tự nói, không nhờ máy dịch hay AI. Thiếu một phần thì thầy chưa xếp lớp cho em được.</li>'   /* ==VA-TEST100-27-12== */
  +'<li><b>G\u1eb7p c\u00e2u kh\u00f3, em \u0111\u1eebng lo.</b> N\u1ebfu ch\u01b0a ch\u1eafc, h\u00e3y ch\u1ecdn \u0111\u00e1p \u00e1n em th\u1ea5y h\u1ee3p l\u00fd nh\u1ea5t r\u1ed3i ti\u1ebfp t\u1ee5c.</li>'
  +'<li><b>Ph\u1ea7n nghe c\u1ea7n loa ho\u1eb7c tai nghe.</b> M\u1ed7i b\u00e0i nghe \u0111\u01b0\u1ee3c ph\u00e1t t\u1ed1i \u0111a <b>2 l\u1ea7n</b>.</li>'
  +'<li>L\u00e0m xong, b\u1ea5m <b>\ud83d\udce4 N\u1ed9p b\u00e0i cho th\u1ea7y</b> \u0111\u1ec3 g\u1eedi b\u00e0i tr\u1ef1c ti\u1ebfp. Em kh\u00f4ng c\u1ea7n sao ch\u00e9p hay g\u1eedi m\u00e3 k\u1ebft qu\u1ea3 \u2014 ch\u1ec9 khi m\u1ea1ng l\u1ed7i, trang m\u1edbi hi\u1ec7n m\u1ed9t m\u00e3 \u0111\u1ec3 em g\u1eedi Zalo cho th\u1ea7y.</li>'
@@ -638,7 +686,7 @@ document.body.appendChild(ovl);
   tieu.innerHTML = '<div style="font-weight:800;margin:0 0 6px">'
     + 'Th\u00f4ng tin h\u1ecdc sinh</div>'
     + '<div style="color:#6b7590;font-size:.86rem;margin:0 0 8px">'
-    + 'Vui l\u00f2ng \u0111i\u1ec1n th\u00f4ng tin d\u01b0\u1edbi \u0111\u00e2y \u0111\u1ec3 th\u1ea7y ghi nh\u1eadn b\u00e0i l\u00e0m. Th\u1ea7y d\u00f9ng <b>s\u1ed1 Zalo c\u1ee7a ph\u1ee5 huynh</b> \u0111\u1ec3 b\u00e1o k\u1ebft qu\u1ea3 x\u1ebfp l\u1edbp.</div>';
+    + 'Vui l\u00f2ng \u0111i\u1ec1n th\u00f4ng tin d\u01b0\u1edbi \u0111\u00e2y \u0111\u1ec3 th\u1ea7y ghi nh\u1eadn b\u00e0i l\u00e0m. Th\u1ea7y d\u00f9ng <b>s\u1ed1 \u0111i\u1ec7n tho\u1ea1i ph\u1ee5 huynh</b> \u0111\u1ec3 b\u00e1o k\u1ebft qu\u1ea3 x\u1ebfp l\u1edbp.</div>';
   kho.appendChild(tieu);
   kho.appendChild(st);          /* DỜI node, không chép */
 })();
@@ -653,7 +701,7 @@ document.getElementById("startbtn").addEventListener("click",function(){
     của học sinh không bắt buộc". Người thầy cần gọi để báo kết
     quả xếp lớp là BỐ MẸ — số của em chỉ là tiện thêm. */
  if(!_v("pphone"))
-   _thieu.push("s\u1ed1 Zalo c\u1ee7a ph\u1ee5 huynh");
+   _thieu.push("s\u1ed1 \u0111i\u1ec7n tho\u1ea1i ph\u1ee5 huynh");
  var _oL = document.getElementById("infoLoi");
  if(_thieu.length){
    if(_oL){
@@ -661,7 +709,7 @@ document.getElementById("startbtn").addEventListener("click",function(){
        + "</b>. \u0110i\u1ec1n gi\u00fap th\u1ea7y r\u1ed3i b\u1ea5m l\u1ea1i nh\u00e9.";
      _oL.style.display = "";
    }
-   var _o1 = document.getElementById(_thieu[0].indexOf("l\u1edbp")===0 ? "sgrade" : (_thieu[0].indexOf("Zalo")>=0 ? "pphone" : "sname"));   /* VA-XLBUOC3 */
+   var _o1 = document.getElementById(_thieu[0].indexOf("l\u1edbp")===0 ? "sgrade" : (_thieu[0].indexOf("\u0111i\u1ec7n tho\u1ea1i")>=0 ? "pphone" : "sname"));   /* VA-XLBUOC3 */
    try{ _o1.focus(); }catch(e){}
    return;                      /* ⚠ RETURN: đồng hồ CHƯA chạy */
  }
@@ -691,6 +739,7 @@ document.getElementById("startbtn").addEventListener("click",function(){
       nơi nó còn kịp làm việc. */
    var rs=document.querySelectorAll('input[type="radio"]');
    for(var i=0;i<rs.length;i++)rs[i].checked=false;
+   [1,2].forEach(function(i){var o=oViet(i);if(o)o.value="";});VIET.dan=0;if(window.__demViet)window.__demViet();   /* ==VA-TEST100-27-12== */
    /* Hai nút nghe: mỗi lượt được nghe lại từ đầu, đừng bắt bạn mới chịu
       hạn mức của bạn trước. */
    plays.A=0;plays.B=0;plays.C=0;
@@ -986,6 +1035,7 @@ function guiSupabase(payload, code){
                  ph_ten:(payload.ph_ten || null), ph_sdt:(payload.ph_sdt || null),
                  roi_trang:payload.roi_trang, giay_ngoai:payload.giay_ngoai}];
      payload.a.forEach(function(v,i){ items.push({q:i+1, a:v, ok:null}); });
+     (payload.w||[]).forEach(function(v,i){ if(v) items.push({q:'V'+(i+1), a:v, ok:null}); });   /* ==VA-TEST100-27-12== */
      var trong=payload.a.filter(function(v){ return v===-1; }).length;
      return fetch(SB_URL+'/rest/v1/submissions',{method:'POST',headers:sbHead(),
        body:JSON.stringify({student_id:id, class_id:SB_LOP, lesson:SB_BAI,
@@ -1086,7 +1136,7 @@ document.getElementById("finish").addEventListener("click",function(){
  var soSo=function(x){return (String(x).match(/[0-9]/g)||[]).length;};
  var dangSo=function(x){return /^[0-9+ .()-]{9,20}$/.test(x);};
  /* Số của BỐ MẸ — bắt buộc, vì đây là đường thầy báo kết quả xếp lớp. */
- if(soSo(phSdt)<9||soSo(phSdt)>11||!dangSo(phSdt)){nhacThieu("Please enter a valid Zalo number for the parent (9\u201311 digits) \u2014 Vui l\u00f2ng nh\u1eadp S\u0110T Zalo c\u1ee7a B\u1ed0 M\u1eb8.","pphone");return;}
+ if(soSo(phSdt)<9||soSo(phSdt)>11||!dangSo(phSdt)){nhacThieu("Please enter a valid phone number for the parent (9\u201311 digits) \u2014 Vui l\u00f2ng nh\u1eadp S\u0110T c\u1ee7a B\u1ed0 M\u1eb8.","pphone");return;}
  /* Số của CON — không bắt buộc. Chỉ soi khi em CÓ gõ vào. */
  if(phone&&(soSo(phone)<9||soSo(phone)>11||!dangSo(phone))){nhacThieu("Please check the student\u2019s Zalo number \u2014 S\u0110T Zalo c\u1ee7a H\u1eccC SINH ch\u01b0a \u0111\u00fang. \u0110\u1ec3 tr\u1ed1ng c\u0169ng \u0111\u01b0\u1ee3c.","sphone");return;}
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){nhacThieu("Please check your email address \u2014 Vui l\u00f2ng xem l\u1ea1i email.","semail");return;}
@@ -1111,6 +1161,10 @@ document.getElementById("finish").addEventListener("click",function(){
       VA-NUTNOP2-18-09 vừa chữa hôm qua; thêm một hộp thoại nữa là mời nó
       quay lại. (Dòng `confirm` ngay trên là nợ cũ, để lượt khác.)
     ⚠ HỎI ĐÚNG MỘT LẦN: bấm "Nộp luôn" đặt cờ, lần bấm sau đi thẳng. */
+ /* ==VA-TEST100-27-12== · phần viết còn trống thì nhắc một lần rồi cho nộp (y luật phần nói) */
+ var bv=chuViet(), trongV=[1,2].filter(function(i){return !bv[i-1].trim();});
+ if(trongV.length&&!window.__boQuaViet){window.__boQuaViet=1;
+   nhacThieu("Em chưa viết "+(trongV.length===2?"phần Writing":"câu Writing "+trongV[0])+". Phần viết tính 20 trên 100 điểm, viết vài câu ngắn cũng được. Bấm «Nộp bài cho thầy» lần nữa để nộp luôn.","viet"+trongV[0]);return;}
  var soNoi = 0;
  try { soNoi = (window.__noiDaGui ? window.__noiDaGui() : 0) || 0; } catch(e){}
  if(soNoi < 3 && !window.__boQuaNoi){
@@ -1127,7 +1181,7 @@ document.getElementById("finish").addEventListener("click",function(){
     thầy đọc `obj.v===2 ? KEY50B : KEY50` — `v:3` rơi vào bảng đáp án
     ĐỜI CŨ và chấm sai cả bài, im lặng. JSON vốn tương thích ngược:
     khoá lạ thì file chấm bỏ qua. Chỉ THÊM, không đổi, không nâng. */
- var payload={v:3,n:name,c:grade,p:phone,e:email,ph_ten:phTen,ph_sdt:phSdt,t:Math.round((Date.now()-(T_START||Date.now()))/1000),a:answers,roi_trang:window.__roiTrang,giay_ngoai:window.__giayNgoai};
+ var payload={v:4,w:bv,wd:VIET.dan,n:name,c:grade,p:phone,e:email,ph_ten:phTen,ph_sdt:phSdt,t:Math.round((Date.now()-(T_START||Date.now()))/1000),a:answers,roi_trang:window.__roiTrang,giay_ngoai:window.__giayNgoai};
  var code="PLC-"+btoa(encodeURIComponent(JSON.stringify(payload)));
  var mail="mailto:"+TEACHER_EMAIL+"?subject="+encodeURIComponent("Placement test - "+name)+"&body="+encodeURIComponent("Here is my code:\n\n"+code+"\n\n(I will also send my speaking recording.)");
  DA_XONG=true;   /* khoá nộp trùng trong LƯỢT MỞ TRANG này */
@@ -1138,7 +1192,7 @@ document.getElementById("finish").addEventListener("click",function(){
  khoaNutNop(name);   /* ==VA-MOTLANNOP-12-09== · một chỗ khoá nút, không hai */
  /* VA-XLBUOC3: KHÔNG xoá nháp ở đây — chỉ xoá khi baoGui(true) (mất mạng + F5 vẫn còn bài) */
  var d=document.getElementById("done");
- d.innerHTML='<div class="done-card"><h2>✓ Đã nộp bài — cảm ơn con, '+esc(name)+'!</h2>'
+ d.innerHTML='<div class="done-card"><h2>✓ Đã nộp bài, cảm ơn em '+esc(name)+'!</h2>'
   +'<p id="sendstate">⏳ Đang gửi bài cho thầy…</p>'
   +'<div class="zalo-box" id="zalobox">'
   +'  <div class="zalo-t">Xem kết quả &amp; tư vấn lộ trình</div>'
@@ -1559,8 +1613,8 @@ function nhacNoiThieu(thieu){
     + "background:#fff8ec;border-radius:10px;color:#6b4a12;line-height:1.5";
   var p = document.createElement("div");
   p.innerHTML = "🎤 <b>Em còn " + thieu + " câu nói chưa thu.</b> "
-    + "Phần nói giúp thầy xếp lớp đúng hơn — em cuộn lên phần <b>Speaking</b> "
-    + "thu nốt nhé. Không thu được thì vẫn nộp bài bình thường.";
+    + "Phần nói tính 20 trên 100 điểm, thiếu thì thầy chưa xếp lớp cho em được. Em cuộn lên phần <b>Speaking</b> "
+    + "thu nốt nhé. Máy không thu được thì em cứ nộp bài, rồi gửi ba câu nói qua Zalo cho thầy.";
   hop.appendChild(p);
   var hang = document.createElement("div");
   hang.style.cssText = "margin-top:10px;display:flex;gap:8px;flex-wrap:wrap";

@@ -640,7 +640,7 @@ details.thuMicGap>summary{ cursor:pointer; color:var(--mo); font-weight:700; min
 
 <!-- VA-CHANTRANG-12-09 · chân trang bản quyền. Sửa câu chữ ở _Chung/ma nguon (deck Tong Quat)/chan_trang.py, ĐỪNG sửa tay từng trang: có 405 trang và 292 trang trong số đó do dây chuyền sinh lại. -->
 <div class="chan-bq" style="text-align:center;padding:18px 12px 22px;font-size:12px;line-height:1.5;opacity:.55">© 2026 Thầy Công · thaycong.com</div>
-<script src="/bot-ph.js?v=c381eed2" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><script data-va="VA-C1L2NOIMUC-02-12">/* VA-BVNMUC-02-12 */
+<script src="/bot-ph.js?v=a5332b74" defer data-che-do="khach"></script><!-- VA-BOTPH-24-10 --><script data-va="VA-C1L2NOIMUC-02-12">/* VA-BVNMUC-02-12 */
 /* ==VA-C1L2NOIMUC-02-12== bài nói về nhà: một mức cho cả bài */
 (function () {
   if (window.__nmMuc) return; window.__nmMuc = 1;
@@ -663,6 +663,40 @@ details.thuMicGap>summary{ cursor:pointer; color:var(--mo); font-weight:700; min
     window.addEventListener(ev, function (e) { var t = e.target; if (t && t.closest && t.closest('[data-nmuc], .nmGiup')) e.stopPropagation(); }, true);
   });
   window.__nmVe = ve; setInterval(ve, 1500); ve();
+})();
+</script>
+<script id="VA-NOINHANH-25-12">
+/* ==VA-NOINHANH-25-12== (BẢN THỬ, chờ thầy duyệt) đường ngắn tới «🎤 Bài nói về nhà». Không đụng cách chấm, điểm, đề, máy thu.
+   ① trang học ở nhà (?nha=1): nút «🎤 Bài nói» trên dải trên cùng, một chạm tới đúng slide; nộp rồi thì thành «✅ Đã nói»
+   ② bai-ve-nha.html (chỉ khi là bài nói): thanh đáy «🎙 Bấm để thu» luôn nhìn thấy (trang này mang mã của thanh mà thiếu CSS); mở trong Zalo thì lời nhắc micro nằm ngoài, không gập */
+(function () {
+  if (window.__noiNhanh) return; window.__noiNhanh = { ban: 'VA-NOINHANH-25-12' };
+  var W = window, D = document;
+  function css(id, t) { if (D.getElementById(id) || !D.head) return; var s = D.createElement('style'); s.id = id; s.textContent = t; D.head.appendChild(s); }
+  function slideNoi() { var ds = [].slice.call(D.querySelectorAll('#page section.slide')); for (var i = 0; i < ds.length; i++) if (/^🎤 Bài nói về nhà/.test(ds[i].getAttribute('data-label') || '')) return { so: i + 1, s: ds[i] }; return null; }
+  function trangHoc() {
+    var dai = D.getElementById('daiONha'), n = slideNoi(); if (!dai || !n) return;
+    css('nnCss', '#nnNoi{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;border:2px solid #ffd77a;background:#ffd77a;color:#132030;font:800 13px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;white-space:nowrap;cursor:pointer;flex:none}'
+      + '#nnNoi.xong{background:transparent;color:#8ff0bd;border-color:#2b5a3a}@media (max-width:480px){html.nnCo #daiONha #daiChu,html.nnCo #daiONha #daiHoi{display:none !important}}');
+    var b = D.getElementById('nnNoi');
+    if (!b) { b = D.createElement('button'); b.id = 'nnNoi'; b.type = 'button';
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); var x = slideNoi(); if (!x) return; if (W.location.hash === '#' + x.so) W.location.hash = ''; W.location.hash = String(x.so); });
+      dai.insertBefore(b, dai.querySelector('a[href^="tien-bo"]')); }
+    var dang = n.s.classList.contains('on'); D.documentElement.classList.toggle('nnCo', !dang);   /* đang ở chính slide bài nói thì nút ẩn: trả lại chữ «🏠 Ở nhà», không thì dải trên cùng xẹp còn 14px và cắt ngang chip tên (P8 25/12) */
+    var xong = !!n.s.querySelector('.bbTt.bbXong'), chu = xong ? '✅ Đã nói' : '🎤 Bài nói';
+    if (b.textContent !== chu) { b.textContent = chu; b.classList.toggle('xong', xong); b.setAttribute('aria-label', xong ? 'Bài nói về nhà, đã nộp' : 'Tới bài nói về nhà, một bản thu'); }
+    b.style.display = dang ? 'none' : '';
+  }
+  function trangNoi() {
+    if (!D.querySelector('#page section[data-btnoi] .thuNoi')) return;
+    css('nnBar', '#tnBar{position:fixed;left:8px;right:8px;bottom:8px;z-index:900;display:none;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:rgba(26,13,5,.96);border:2px solid rgba(255,138,92,.65);border-radius:14px;padding:10px 12px;box-shadow:0 -6px 20px rgba(0,0,0,.45)}'
+      + 'body.tnDang #tnBar{display:flex}body.tnDang section.slide.on .thuNoi .tnNut{visibility:hidden;height:0;min-height:0;margin:0 !important;overflow:hidden}body.tnDang{padding-bottom:96px}');
+    /* nút nằm ở thanh đáy nên lời báo LỖI (micro bị chặn, chưa nộp được) phải tự vào khung nhìn; lời báo thường thì không kéo, em đang nhìn bốn câu */
+    var e = D.querySelector('#page .thuNoi .tnLoi'), x = e && e.querySelector('span[style*="ffb4a2"]'), t = x ? x.textContent : '';
+    if (t && t !== W.__noiNhanh.loi) { try { e.scrollIntoView({ block: 'center' }); } catch (q) {} } W.__noiNhanh.loi = t;
+    var z = D.querySelector('#thuMic p.loi'); if (z) { var mic = D.getElementById('thuMic'); mic.parentNode.insertBefore(z, mic); }
+  }
+  setInterval(function () { try { if (/\/bai-ve-nha(\.html)?$/.test(W.location.pathname)) trangNoi(); else trangHoc(); } catch (e) {} }, 600);
 })();
 </script>
 </body></html>

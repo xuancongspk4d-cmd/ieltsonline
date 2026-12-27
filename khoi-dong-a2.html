@@ -167,7 +167,8 @@ h1{ font-size:1.3rem; margin:6px 0 2px; } .vi{ display:block; color:var(--mo); f
 .chon.sel{ border-color:var(--vang); background:rgba(255,212,94,.14); } .chon.ok{ border-color:var(--xanh); background:rgba(90,209,138,.18); } .chon.no{ border-color:var(--do); background:rgba(255,138,128,.14); }
 input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; border-radius:10px; border:1px solid var(--vien); background:#10291b; color:var(--chu); font:inherit; }
 .nghe{ margin-top:8px; padding:8px 14px; border-radius:999px; border:1px solid var(--xanh); background:rgba(90,209,138,.12); color:var(--chu); font:inherit; font-weight:700; cursor:pointer; }
-.doan{ margin-top:8px; padding:9px 11px; border-left:3px solid var(--vien); background:#10291b; border-radius:6px; font-size:.95em; }
+#veTB{ position:static !important; display:inline-block; margin:14px 14px 24px; }
+.doan{ white-space:pre-line; margin-top:8px; padding:9px 11px; border-left:3px solid var(--vien); background:#10291b; border-radius:6px; font-size:.95em; }
 .giai{ margin-top:8px; font-size:.92em; color:var(--mo); } .giai b.ok{ color:var(--xanh); } .giai b.no{ color:var(--do); }
 .nut{ display:inline-block; margin-top:10px; padding:12px 20px; border-radius:12px; border:0; background:var(--vang); color:#2a2000; font:inherit; font-weight:800; cursor:pointer; text-decoration:none; }
 .nut[disabled]{ opacity:.45; cursor:default; } .nho{ color:var(--mo); font-size:.88em; }
@@ -179,6 +180,7 @@ input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; borde
 <div id="app"><p class="nho">Loading… · Đang chuẩn bị câu hỏi…</p></div>
 <p class="dau">VA-KHOIDONG-04-11</p>
 </main>
+<script src="gan-nghia.js"></script>
 <script src="bang-chung-a2.js?v=9c560f63"></script>
 <script>
 (function(){
@@ -190,7 +192,7 @@ input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; borde
   var TEN = { nghe: ['Listening', 'Nghe'], doc: ['Reading', 'Đọc'], tv: ['Vocabulary', 'Từ vựng'], np: ['Grammar', 'Ngữ pháp'] };
   var COT = { nghe: 'nghe', doc: 'doc', tv: 'tv_nb', np: 'np_nb' };
   /* nhóm nghĩa gần — chép từ do-nhanh-a2.html (bộ đã duyệt soi lần 1–2): hai từ cùng nhóm không làm nhiễu của nhau */
-  var GAN = [['gain','receive','earn'],['benefit','advantage'],['join','integrate'],['retailer','seller','salesperson'],['kiosk','vending machine'],
+  var GAN = window.GAN_NGHIA || [['gain','receive','earn'],['benefit','advantage'],['join','integrate'],['retailer','seller','salesperson'],['kiosk','vending machine'],
              ['gather','collect'],['video','documentary'],['plagiarism','academic misconduct'],['amazing','breathtaking'],['base','foundation'],
              ['sustainable','environmentally friendly'],['renewable energy','solar energy'],['soil','ground'],['bug','insect'],['result','effect'],
              ['atm card','credit card'],['wrong','frighten'],['evaluate','criticize'],['architect','engineer'],['chemical','fertilizer']];
@@ -254,13 +256,14 @@ input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; borde
   function rut(ds, n, r){ var ra = [], dem = {}; tron(ds, r).forEach(function(c){ var g = c.nhom || c.id; if (ra.length < n && (dem[g] || 0) < TOI_DA_NHOM) { ra.push(c); dem[g] = (dem[g] || 0) + 1; } }); return ra; }
   /* ── THUẦN TUÝ (VA-KDSOI5): hai hàng đợi — «cần luyện» (≥ DU_DUNG câu, đúng lần đầu thấp nhất) · «cần xác minh» (ít số liệu nhất). 4 câu luyện + 1 câu xác minh ── */
   function chon(subs, dl, BC, now, r){
-    var h = daHoc(subs), k = kho(dl, h, r), npBai = {};
+    var cu = tuCu(subs, dl, r), SO = 5 - cu.length;   /* VA-TUSONG-25-12 */
+    var h = daHoc(subs), _cu = cu.forEach(function(c){ h.lam[c.id] = 1; }), k = kho(dl, h, r), npBai = {};
     Object.keys((dl.np && dl.np.chuong) || {}).forEach(function(n){ dl.np.chuong[n].forEach(function(c){ npBai[c.id] = c.bai; }); });
     var R = BC.tinh({ subs: subs, ky: dl.ky || {}, npBai: npBai, now: now || Date.now(), baiLop: Object.keys(h.bai) });
     var e = R.em && Object.keys(R.em).length ? R.em[Object.keys(R.em)[0]] : null, so = {}, muc = {};
     Object.keys(COT).forEach(function(x){ var c = e && e.cot[COT[x]]; so[x] = c ? c.docLap.so : 0; muc[x] = c && c.docLap.so ? c.docLap.dung / c.docLap.so : null; });
     var co = Object.keys(COT).filter(function(x){ return k[x].length; });
-    if (!co.length) return null;
+    if (!co.length) return cu.length ? { ky: 'tv', muc: null, so: 0, ds: cu } : null;
     var luyen = co.filter(function(x){ return so[x] >= DU_DUNG; }).sort(function(a, b){ return muc[a] - muc[b]; });
     var xm = co.filter(function(x){ return so[x] < DU_DUNG; }).sort(function(a, b){ return so[a] - so[b]; });
     var muc0 = luyen.length ? luyen[0] : xm[0], phu = xm.filter(function(x){ return x !== muc0; })[0] || null;
@@ -268,7 +271,47 @@ input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; borde
     if (phu) ds = ds.concat(rut(k[phu], 1, r).map(function(c){ return Object.assign({ vai: 'xacminh' }, c); }));
     var thu = co.filter(function(x){ return x !== muc0 && x !== phu; });
     for (var i = 0; ds.length < SO && i < thu.length; i++) ds = ds.concat(rut(k[thu[i]], SO - ds.length, r).map(function(c){ return Object.assign({ vai: 'them' }, c); }));
-    return { ky: muc0, muc: muc[muc0], so: so[muc0], ds: ds };
+    return { ky: muc0, muc: muc[muc0], so: so[muc0], ds: ds.concat(cu) };
+  }
+  /* ==VA-TUSONG-25-12== TỪ CŨ TRONG BÀI RIÊNG (gói N8). Đo 25/12: 195/526 từ trên thẻ A2 học xong không gặp lại ở bài nào.
+     Ở nhà, 5 câu = 3 câu kỹ năng như cũ + 2 câu từ cũ. Mỗi câu bốn từ, cả bốn đều là từ ít gặp lại; nộp xong hiện nghĩa cả bốn.
+     Chọn: từ đã học ≥ 3 bài trước và ≥ 3 bài chưa gặp · sai lần trước lên đầu · rồi từ gặp ít lần nhất · rồi từ lâu chưa gặp nhất.
+     dl.song = tu-song-a2.json: thứ tự bài + bài sau nào có từ ấy (dem_tu.py sinh). Thiếu file → bài riêng như cũ. */
+  var NHOM_GAN = [["expand","widen","rise","improve"],["receive","collect","gather","accept","borrow","take part","participate","join","take turns"],["reuse","recycle"],["improve","revise","influence","inspire","control","lead","run"],["remove","release"],["survive","last"],["create","produce","invent","discover","complete","record"],["employ","hire"],["provide","share","give away","donate","deliver","exchange","return","ship"],["purchase","spend","pay by phone","shop online","check out","scan a code","scan","owe","charge","save"],["destroy","break","break down","kill","wrong","attacked","criticize","frighten"],["post","report","announce","respond","promise","to sum up","act out","predict"],["carry cash","carry coins"],["track spending","keep track of your spending","pay attention to","record"],["appear","arrive"],["protect","allows","respect"],["smell","mind"],["get away","release","survive"],["fall → fell","fall","lose"],["match","compare","integrate","include"],["prefer","respect","look forward to","mind"],["educate","inspire","lead"],["at first","in the future"],["solve","discover","invent"],["install","run on","pump"],["payment","cash","bill","fee","cost","rent","shipping fee","spending","tip","change","budget","receipt","cash on delivery","refund","discount","account","credit card","transaction limit","treasure"],["account","app","password","one-time password (otp)","device","mobile device","wearable","social media"],["mall","shopping mall","supermarket","movie theater","factory","kiosk","vending machine","cafeteria","clinic","restaurant chain","stadium","greenhouse","castle"],["event","activity","festival","ceremony","wedding","competition","performance","concert","project","online game","online games","puzzle","presentation","custom","routine"],["success","achievement","medal","result","effect","talent","ability"],["routine","custom","policy","behavior","tradition"],["employees","salesperson","cashier","seller","street vendor","owner","customer","fisherman","librarian","farmer","labor","occupation"],["in-app purchase","impulse buy","item","payment"],["machines","vending machine","kiosk","device","mobile device","wearable","tractor","battery","flashlight"],["village","community","communities","organization","institution","government","committee","charity","member","citizens","the poor","peers","restaurant chain","herd","audience"],["narrative","myth","slideshow","performance","series","character","lesson","theme","text","encyclopedia"],["audience","spectator","fan","listener","guest speaker","visitor","traveler","customer","member"],["hero","character","puppet","performer","athlete","monster","genie","emperor","judge","owner","investor","expert"],["solution","suggestion","advice","recommendation","feedback","comments","opinion","explanation","complaint","belief","preference","permission","warranty","quote","issue"],["researchers","researcher","expert","engineer","architect","farmer","librarian"],["differences","variety"],["text","font","spelling","handwriting","quote","pronunciation","intonation","visual","filler","small talk"],["fashion","trends","custom"],["quote","plagiarism","academic misconduct","crime"],["mist","fog","pollution","airflow"],["view","skyline","observation deck"],["path","lane","sidewalk","approach road","tunnel","crossing","sky bridge","cable car","row","traffic jam"],["steel","concrete","material","bamboo","stick","bio-based materials","tile"],["typhoon","earthquake","climate","climate change","global warming","drought","temperature","heat","weather"],["open sea","bay","coast","harbor","english channel","pond","groundwater","water supply"],["valley","farmland","fields","soil","ground","dairy farm"],["designing","time management","method","industrial process","assignment","project"],["cargo","item","sample"],["foundation","base","pile","span","rail"],["twin towers","skyscrapers","castle","spire","landmark","statue","observation deck","crown","stadium","sky bridge"],["decade","century","semester","season","in season","due date","appointment"],["resort","stadium","pitch","landmark"],["chemicals","pesticides","pesticide","fertilizer","antibiotic","nutrient","carbon emissions"],["bugs","insects","predator","enemy","wolf","virus"],["wheat","grain","vegetable","lettuce","papaya","seed","weed","ingredients","snack","diet","in season"],["pollution","carbon emissions","global warming","climate change","soil erosion","drought","damage","risk"],["calorie","nutrient","nutrition","diet","fitness","ingredients"],["crop yield","percentage","weight","capacity","diameter","temperature","level"],["quality of life","condition","conditions","balance","fitness","care","security"],["farming","agriculture","permaculture","crop rotation","biotechnology"],["dependence","demand","efficiency","convenience","advantage","feature"],["security","policy","crime","government"],["knowledge","talent","ability","truth"],["shadow","shade","star","lamp","flashlight"],["illness","virus","antibiotic","clinic"],["renewable energy","solar energy","natural resources","the environment"],["survey","puzzle","feedback"],["net","curtain","ribbon"],["repair","care","support"],["jewelry","treasure"],["economy","telecom","efficiency"],["magic","talent","trick (play a trick on)"],["pleasant","attractive","breathtaking","interesting","special","favorite","funny","fresh","useful"],["quick","high-speed","efficient","fast-growing","smart"],["giant","enormous","enough","total","crowded","vertical"],["scary","deadly","harmful","upset"],["scared","nervous","upset","involved","allergic"],["expensive","valuable","wealthy","financial"],["common","typical","natural","traditional","cultural","religious","basic","favorite","monthly"],["artificial","man-made","industrial","wooden","separated"],["special","unusual","breathtaking"],["careful","strict","responsible","polite","trustworthy","moral","environmentally aware"],["trustworthy","reliable","safe","useful","convenient"],["sustainable","environmentally friendly","renewable","organic","solar","environmentally aware","fresh","safe"],["digital","electronic","cashless","operated","solar","unstaffed"],["tropical","humid"],["clear","interesting","basic","quick","useful","convenient"],["boring","difficult","upset","debatable"],["proud","involved"],["rude","strict","moral"],["insulated","retractable"],["diverse","enough","total"]];
+  function deTu(x){ return String(x.en || '').replace(/^\/[^\/]+\/\s*/, ''); }   /* 24 thẻ có phiên âm trong nghĩa Anh → lộ đáp án */
+  function cungNhom(a, b){ return a.w.toLowerCase() === b.w.toLowerCase() || goc(a.w) === goc(b.w) || ganNghia(a.w, b.w) || NHOM_GAN.some(function(g){ return g.indexOf(a.w.toLowerCase()) >= 0 && g.indexOf(b.w.toLowerCase()) >= 0; }); }
+  function gapTu(subs, dl, h){
+    var S = dl.song || {}, thu = S.thu || [], vi = {}, i0; thu.forEach(function(b, i){ vi[b] = i; }); i0 = vi[BAI_NHA];
+    if (i0 == null) return [];
+    var nha = {};
+    (subs || []).forEach(function(r){ var L = String(r.lesson || ''); if (!/^(BAIRIENG|KHOIDONG|DONHANH-TV)-/.test(L)) return;
+      var k = /^BAIRIENG-/.test(L) ? vi[L.slice(9)] : null;
+      (Array.isArray(r.items) ? r.items : []).forEach(function(x){ if (!x) return; var w = /^tv:/.test(x.q || '') ? String(x.q).slice(3) : x.w ? String(x.w).toLowerCase() : '';
+        if (w) { var o = nha[w] = nha[w] || { hoi: 0, kem: 0, cuoi: -1 }; o.hoi++; o.ok = x.ok; if (k != null && k > o.cuoi) o.cuoi = k; }
+        (Array.isArray(x.kem) ? x.kem : []).forEach(function(y){ var p = nha[y] = nha[y] || { hoi: 0, kem: 0, cuoi: -1 }; p.kem++; if (k != null && k > p.cuoi) p.cuoi = k; }); }); });
+    var ra = [], tu = (dl.tv && dl.tv.tu) || {}, co = {};
+    Object.keys(tu).forEach(function(b){ var t = vi[b]; if (!h.bai[b] || t == null || t > i0 - 3) return;
+      (tu[b] || []).forEach(function(x){ if (!x || !x.w || !x.en || !x.vi) return; var w = x.w.toLowerCase(); if (co[w]) return; co[w] = 1;
+        var lop = 0, cuoi = t, sap = 0; ((S.tu || {})[w] || []).forEach(function(k){ if (k <= i0) { if (h.bai[thu[k]] || /MID|FIN/.test(thu[k])) { lop++; if (k > cuoi) cuoi = k; } } else if (k <= i0 + 4) sap = 1; });
+        var o = nha[w] || { hoi: 0, kem: 0, cuoi: -1 }; if (o.cuoi > cuoi) cuoi = o.cuoi; if (i0 - cuoi < 3) return;
+        ra.push({ w: x.w, hien: x.hien || x.w, en: deTu(x), vi: x.vi, bai: b, loai: loaiTu(x), n: lop + o.hoi + o.kem, hoi: o.hoi, sai: o.hoi && o.ok === false ? 1 : 0, sap: sap, cuoi: cuoi }); }); });
+    return ra;
+  }
+  function tuCu(subs, dl, r){
+    if (!NHA || !BAI_NHA || !dl.song) return [];
+    var ds = tron(gapTu(subs, dl, daHoc(subs)), r), dung0 = {}, ra = [];
+    ds.sort(function(a, b){ return b.sai - a.sai || Math.min(a.n, 3) - Math.min(b.n, 3) || a.sap - b.sap || a.hoi - b.hoi || a.cuoi - b.cuoi; });
+    for (var i = 0; i < ds.length && ra.length < 2; i++) {
+      var x = ds[i]; if (dung0[x.w]) continue;
+      var lo = chuCai(x.en).some(function(c){ return chuCai(x.w).some(function(d){ return c.indexOf(d.slice(0, Math.max(4, d.length - 2))) === 0; }); }), k3 = [];   /* nghĩa Anh chứa chính từ ấy → hỏi bằng nghĩa Việt */
+      ds.forEach(function(y){ if (k3.length < 3 && y !== x && !dung0[y.w] && y.loai === x.loai && !chungChu(x.w, y.w) && !chungChu(x.en, y.w) && y.vi !== x.vi
+        && !cungNhom(x, y) && !k3.some(function(z){ return cungNhom(z, y) || z.vi === y.vi; })) k3.push(y); });
+      if (k3.length < 3) continue;
+      var bon = tron([x].concat(k3), r); bon.forEach(function(y){ dung0[y.w] = 1; });
+      ra.push({ id: 'tv:' + x.w.toLowerCase(), ky: 'tv', loai: 'mc', de: 'Which word means: “' + (lo ? x.vi : x.en) + '”?', chon: bon.map(function(y){ return y.hien; }), dung: bon.indexOf(x),
+        giai: bon.map(function(y){ return y.hien + ' = ' + y.vi; }).join(' · '), bai: x.bai, nhom: 'tucu:' + x.w, vai: 'tucu', kem: k3.map(function(y){ return y.w.toLowerCase(); }) });
+    }
+    return ra;
   }
   function dung(c, a){
     if (a == null || String(a).trim() === '') return false;   /* trống không bao giờ đúng (soi lần 5: +'' === 0) */
@@ -276,7 +319,7 @@ input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; borde
     if (c.loai === 'tfng') return a === c.dung;
     return +a === c.dung;
   }
-  W.__kd = { daHoc: daHoc, kho: kho, chon: chon, dung: dung, rut: rut, layTieng: function(af){ return layTieng(af); } };
+  W.__kd = { tuCu: tuCu, gapTu: gapTu, daHoc: daHoc, kho: kho, chon: chon, dung: dung, rut: rut, layTieng: function(af){ return layTieng(af); } };
 
   var BLOB = {};
   function layTieng(af){
@@ -308,15 +351,15 @@ input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; borde
       + '<span class="vi">Câu MỚI trên bài em đã học · em làm một mình · nộp một lần'
       + (B.muc != null && B.so >= DU_DUNG ? ' · ' + TEN[B.ky][1] + ': đúng ngay lần đầu của em đang là ' + Math.round(B.muc * 100) + '%' : '') + '.<br>Answer according to the text / recording.</span></div>';
     B.ds.forEach(function(c, i){
-      h += '<div class="the" data-i="' + i + '"><span class="so">' + (i + 1) + '</span><span class="nho">' + TEN[c.ky][0] + '</span><br>' + esc(c.de);
+      h += '<div class="the" data-i="' + i + '"><span class="so">' + (i + 1) + '</span><span class="nho">' + TEN[c.ky][0] + (c.vai === 'tucu' ? ' · from earlier lessons · từ đã học' : '') + '</span><br>' + esc(c.de);
       if (c.ky === 'nghe') h += '<br><button class="nghe" data-nghe="' + i + '">▶ Listen · Nghe đoạn</button>';
       if (c.ky === 'doc' && c.doan) h += '<div class="doan">' + esc(c.doan) + '</div>';
-      var opts = c.loai === 'tfng' ? ['TRUE', 'FALSE', 'NOT GIVEN'] : c.chon;
-      if (c.loai === 'go') h += '<input class="go" data-go="' + i + '" autocomplete="off" placeholder="a word or number from the recording"' + (B.nop ? ' disabled' : '') + ' value="' + esc(B.tl[i] || '') + '">';
+      var opts = c.loai === 'tfng' ? (/C[1-4]L\d$/.test(c.bai || '') && c.dung !== 'NOT GIVEN' ? ['TRUE', 'FALSE'] : ['TRUE', 'FALSE', 'NOT GIVEN']) : c.chon;   /* ==VA-KDNHE-25-12== */
+      if (c.loai === 'go') h += '<input class="go" data-go="' + i + '" autocomplete="off" placeholder="ONE word or a number from the ' + (c.ky === 'doc' ? 'text' : 'recording') + '"' + (B.nop ? ' disabled' : '') + ' value="' + esc(B.tl[i] || '') + '">';
       else opts.forEach(function(o, j){
         var v = c.loai === 'tfng' ? o : j, cls = 'chon' + (String(B.tl[i]) === String(v) ? ' sel' : '');
         if (B.nop) { if (String(v) === String(c.dung)) cls += ' ok'; else if (String(B.tl[i]) === String(v)) cls += ' no'; }
-        h += '<button class="' + cls + '" data-c="' + i + '" data-v="' + esc(v) + '"' + (B.nop ? ' disabled' : '') + '>' + 'ABC'[j] + '. ' + esc(o) + '</button>';
+        h += '<button class="' + cls + '" data-c="' + i + '" data-v="' + esc(v) + '"' + (B.nop ? ' disabled' : '') + '>' + 'ABCD'[j] + '. ' + esc(o) + '</button>';
       });
       if (B.nop) h += '<div class="giai">' + (B.ok[i] == null ? '<b class="no">⊘</b> Not counted (audio) · Không tính (không phát được tiếng)'
         : (B.ok[i] ? '<b class="ok">✓ Correct</b>' : '<b class="no">✗</b> Answer · Đáp án: ' + esc(c.loai === 'go' ? c.dap[0] : c.loai === 'tfng' ? c.dung : c.chon[c.dung]))) + ' — ' + esc(c.giai || '') + '</div>';
@@ -335,7 +378,7 @@ input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; borde
     var t = new Date().toISOString();
     return { student_id: B.em, class_id: B.lop, lesson: NHA ? 'BAIRIENG-' + BAI_NHA : 'KHOIDONG-A2-' + B.ky.toUpperCase(), right_cnt: B.ok.filter(function(x){ return x === true; }).length,
       total_cnt: B.ok.filter(function(x){ return x != null; }).length, blank_cnt: 0, source: 'api',
-      items: B.ds.length ? B.ds.map(function(c, i){ return { q: c.id, ky: c.ky, bai: c.bai, nhom: c.nhom, vai: c.vai, a: B.tl[i], ok: B.ok[i], luot: B.luot, dk: NHA ? 'chua_ro' : 'mot_minh', o: NHA ? 'nha' : 'lop', xong: t }; })
+      items: B.ds.length ? B.ds.map(function(c, i){ return { q: c.id, ky: c.ky, bai: c.bai, nhom: c.nhom, vai: c.vai, kem: c.kem, a: B.tl[i], ok: B.ok[i], luot: B.luot, dk: NHA ? 'chua_ro' : 'mot_minh', o: NHA ? 'nha' : 'lop', xong: t }; })
                          : [{ mien: 'kho', luot: B.luot, xong: t }] };
   }
   function guiCho(){
@@ -424,14 +467,14 @@ input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; borde
           { headers: Object.assign({ Range: (i * 1000) + '-' + (i * 1000 + 999) }, H()) }).then(function(r){ return r.json(); })
           .then(function(d){ subs = subs.concat(d || []); return d && d.length === 1000 && i < 5 ? trang(i + 1) : subs; }); }
       var j = function(u){ return fetch(u).then(function(r){ return r.ok ? r.json() : null; }); };
-      Promise.all([trang(0), j('khoi-dong-a2.json'), j('ngan-np-a2.json'), j('tu-vung-tq.json'), j('ky-cau-a2.json')]).then(function(k){
+      Promise.all([trang(0), j('khoi-dong-a2.json'), j('ngan-np-a2.json'), j('tu-vung-tq.json'), j('ky-cau-a2.json'), NHA ? j('tu-song-a2.json')['catch'](function(){ return null; }) : null]).then(function(k){
         var h = daHoc(k[0], ngay());
         /* đã làm? hỏi MÁY CHỦ (bài nộp của em), máy này chỉ là phụ */
         if ((NHA ? h.rieng[BAI_NHA] : h.kdHom) || lay(khoaXong(em))) {
           $app.innerHTML = '<div class="the">' + (NHA ? '✓ Done for this lesson.<span class="vi">Em đã làm bài riêng của bài này rồi.</span>' : '✓ You have done today’s warm-up.<span class="vi">Em đã làm khởi động hôm nay rồi.</span>') + '</div>' + nutXong(); return; }
         var nhap = layJ('kd:nhap:' + khoaXong(em), null);
         if (nhap && nhap.em === em && nhap.ds && nhap.ds.length) { BAI = nhap; BAI.loiTieng = BAI.loiTieng || {}; BAI.daNghe = BAI.daNghe || {}; ve(); return; }   /* làm tiếp bài dở */
-        var c = chon(k[0], { kd: k[1], np: k[2], tv: k[3], ky: (k[4] || {}).ky }, W.BangChung);
+        var c = chon(k[0], { kd: k[1], np: k[2], tv: k[3], ky: (k[4] || {}).ky, song: k[5] }, W.BangChung);
         var luot = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
         if (!c || !c.ds.length) {
           if (NHA) { BAI = { em: em, lop: lop, ky: 'nghe', ds: [], tl: {}, ok: [], nop: true, luot: luot, loiTieng: {}, daNghe: {} };

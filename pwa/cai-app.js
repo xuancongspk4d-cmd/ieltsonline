@@ -43,7 +43,9 @@
   var NGUON = null;
   try {
     var ng = new URLSearchParams(location.search).get('nguon');
-    if (ng && ng !== 'app' && /^[a-z0-9-]{1,20}$/.test(ng)) { NGUON = ng; try { sessionStorage.setItem('app.nguon', ng); } catch (e) {} }
+    /* ==VA-NGUONAPP-26-12== đã nhớ nguồn ngoài thì dấu trong nhà (trangchu, game…) không đè lên */
+    var cuNg = null; try { cuNg = sessionStorage.getItem('app.nguon'); } catch (e) {}
+    if (ng && ng !== 'app' && /^[a-z0-9-]{1,20}$/.test(ng) && (/^(yt|tt|fb|ig|gg|zalo|qr|smartlink|share)$/.test(ng) || !/^(yt|tt|fb|ig|gg|zalo|qr|smartlink|share)$/.test(cuNg || ''))) { NGUON = ng; try { sessionStorage.setItem('app.nguon', ng); } catch (e) {} }
     else { try { NGUON = sessionStorage.getItem('app.nguon'); } catch (e) {} }
   } catch (e) {}
 

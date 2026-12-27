@@ -136,6 +136,7 @@
   </div>
 </div>
 
+<script src="tach-cau-a2.js"></script>
 <script>
 /* ==VA-BCTHANG-21-09== */
 (function () {
@@ -188,7 +189,7 @@
 
   function soMau() {   /* ==VA-BCSOI3-21-11== mẫu khớp kiểu đang chọn (Đợt: có đợt + bài tập · Tháng: không bài tập — bản thật tháng không gọi bài tập) */
     var m = soMau0();
-    if (kieuDot()) Object.assign(m, { dot: 2, dot_du: true, dot_tong: 2, tu: '2026-10-24', den: '2026-11-17' }); else { delete m.bt; delete m.hb; delete m.nha2; delete m.cau_sai; }   /* VA-BCBUOC4-21-11 */
+    if (kieuDot()) Object.assign(m, { dot: 2, dot_du: true, dot_tong: 2, tu: '2026-10-24', den: '2026-11-17', tach: { nay: { c: { d: 41, s: 62 }, g: { d: 23, s: 58 } }, truoc: { c: { d: 45, s: 70 }, g: { d: 6, s: 11 } }, so: { truoc: 64, nay: 66, chu: 'giữ mức' } } }); else { delete m.bt; delete m.hb; delete m.nha2; delete m.cau_sai; }   /* VA-BCBUOC4-21-11 */
     return m;
   }
   function soMau0() {
@@ -246,6 +247,11 @@
       .then(function (j) { if (Array.isArray(j)) j = j[0]; if (j && j.dot_tong && E('ma').value.trim() === ma) lapDot(j.dot_tong, E('dot').value); })
       .catch(function () {});
   }
+  /* ==VA-BAOCAO12-26-12== để ô «Báo cáo mới nhất»: kỳ đang học dở thì lấy kỳ liền trước đã đủ 8 buổi */
+  var kyDo = '';
+  function chonKy(ma, dot) { kyDo = ''; if (dot) return Promise.resolve(dot);
+    return layDot(ma, '').then(function (d) { d = Array.isArray(d) ? d[0] : d; if (!d || d.loi || d.dot_du || !(d.dot > 1)) return '';
+      kyDo = 'Kỳ ' + d.dot + ' mới học ' + (d.buoi_lop || 0) + '/8 buổi nên trang lấy kỳ ' + (d.dot - 1) + '; muốn xem kỳ ' + d.dot + ' thì chọn ở ô «Báo cáo số». '; return String(d.dot - 1); })['catch'](function () { return ''; }); }
   function layDot(ma, dot) {
     if (!SB_KEY) return Promise.reject(new Error('Trang chưa gắn khoá Supabase — xem ghi chú cuối file.'));
     return W.fetch(SB_URL + '/rest/v1/rpc/bao_cao_dot', {
@@ -445,7 +451,7 @@
     /* ==VA-BCKYNANG-22-11== có đủ dữ liệu kỹ năng → mạnh/yếu theo kỹ năng (chênh ≥ 5 điểm %); không thì giữ theo nhóm bài */
     /* ==VA-BCBOTRONGNX-17-12== bỏ trống trong giờ ≥ 20 % câu phần chính → câu ĐẦU nhận xét nói thẳng (thanh kỹ năng đếm cả ở nhà nên trông như không sao) */
     var boTrong = (s.dot && typeof s.tra_loi === 'number' && s.cau) ? Math.max(0, s.cau - s.tra_loi) : 0, nhieuTrong = boTrong > 0 && boTrong / s.cau >= 0.2 && s.buoi !== 0;   /* VA-BCSOI1712-17-12 nghỉ cả kỳ thì không nói «bỏ trống» */
-    if (nhieuTrong) c.push('Trong giờ học, con còn bỏ trống ' + boTrong + '/' + s.cau + ' câu phần chính' + (s.tra_loi >= 10 && s.dung / s.tra_loi >= 0.8 ? '; những câu con làm thì đúng nhiều' : '') + '.');
+    if (nhieuTrong) c.push('Trong giờ học, con chưa kịp trả lời ' + boTrong + '/' + s.cau + ' câu phần chính' + (s.tra_loi >= 10 && s.dung / s.tra_loi >= 0.8 ? '; những câu đã làm thì con đúng nhiều' : '') + '.');
     var k4 = (s.kn4 || []).filter(function (k) { return k.du; }).map(function (k) { return { ten: k.ten, ti: k.dung / k.tong }; });
     k4.sort(function (a, b) { return b.ti - a.ti; });
     if (k4.length >= 2 && k4[0].ti - k4[k4.length - 1].ti >= 0.05) {
@@ -460,7 +466,7 @@
     /* ==VA-BCTHONGNHAT-17-12== thanh kỹ năng (lần ĐẦU, gộp) thấp hơn ô phần chính (lần CUỐI) ≥ 20 điểm → em sai lần đầu rồi mới sửa */
     var k4t = (s.kn4 || []).filter(function (k) { return k.du; }).reduce(function (a, k) { a[0] += k.dung; a[1] += k.tong; return a; }, [0, 0]);
     var sc = s.sua_cau;   /* VA-BCSOI1712-17-12 chỉ nói khi ĐẾM ĐƯỢC câu sai lần đầu → lần cuối đúng (Codex + agy: so ô với thanh là so hai tập câu khác nhau) */
-    if (sc && sc.sua >= 5 && sc.sua * 5 >= sc.tong) c.push('Ở ' + sc.sua + '/' + sc.tong + ' câu trên lớp, con nhầm ở lần làm đầu rồi mới sửa đúng; thầy mong con đọc/nghe kỹ hơn trước khi làm bài.');
+    if (sc && sc.sua >= 5 && sc.sua * 5 >= sc.tong) c.push('Con đã tự sửa đúng ' + sc.sua + ' câu nhầm ở lần đầu; lần tới con đọc hoặc nghe kỹ hơn một chút trước khi trả lời nhé.');   /* ==VA-BAOCAO12-26-12== «trên lớp» sai: số này đếm cả câu làm ở nhà */
     if (s.nha) c.push('Thầy ghi nhận ' + s.nha + ' lượt con luyện qua nút «Ôn lại bài».');
     /* ==VA-BCSOI5-22-11== xét ĐÚNG TỪNG BÀI đã đến hạn (bt.bai[].nhom === 'dh'), không ghép hai tập số khác nhau */
     var viec = [], baiDH = (bt && Array.isArray(bt.bai) ? bt.bai : []).filter(function (b) { return b.nhom === 'dh'; });
@@ -672,7 +678,7 @@
 
     /* bốn số lớn */
     var KYT = s.dot ? 'kỳ trước' : 'tháng trước';   /* VA-BCSOI4-22-11 */   /* VA-BCBUOC1-21-11 */
-    function soTiLe(s) { if (!s.cau || !s.truoc || s.truoc.ti_le == null) return '';
+    function soTiLe(s) { if (s.tach || !s.cau || !s.truoc || s.truoc.ti_le == null) return '';
       var a = Math.round(s.dung / s.cau * 100), b = Math.round(s.truoc.ti_le * 100), d = a - b;
       return d === 0 ? KYT + ' ' + b + '% · giữ nguyên' : KYT + ' ' + b + '% → ' + a + '%'; }   /* VA-BCNHO-22-11 ① */   /* VA-BCVUA-21-11 (thầy: «74% → 82%»; trước VA-BCBUOC1B «tăng 8%» dễ hiểu nhầm) */
     var o = [
@@ -684,7 +690,7 @@
       (function () {
         var co = s.dot && typeof s.tra_loi === 'number' && s.cau, bo = co ? Math.max(0, s.cau - s.tra_loi) : 0;
         var phu = !co || bo === 0 ? soTiLe(s)
-          : 'bỏ trống ' + bo + '/' + s.cau + ' câu (tính sai)' + (s.truoc && s.truoc.ti_le != null ? ' · ' + KYT + ' ' + Math.round(s.truoc.ti_le * 100) + '%' : '');
+          : 'chưa trả lời ' + bo + '/' + s.cau + ' câu (tính là sai)' + (!s.tach && s.truoc && s.truoc.ti_le != null ? ' · ' + KYT + ' ' + Math.round(s.truoc.ti_le * 100) + '%' : '');
         return [co ? 'Trong giờ · lần trả lời cuối' : 'Tỉ lệ đúng (lần làm gần nhất)',   /* VA-BCTHONGNHAT-17-12 */ s.cau ? Math.round(s.dung / s.cau * 100) + '%' : null, phu];
       })(),
       ['Ôn qua nút «Ôn lại bài»', s.nha == null ? null : s.nha + ' lượt']   /* VA-BCHAIANH-21-11 (thầy đổi nhãn 21/11) */
@@ -734,6 +740,7 @@
       x.beginPath(); x.roundRect(64, Y + 14, Math.max(12, 952 * ti), 18, 9); x.fill();
       Y += 26;
     });
+    /* ==VA-TACHCAU-26-12== */ (W.__tachCau ? W.__tachCau.dongBaoCao(s.tach) : []).forEach(function (t, i) { Y += i ? 36 : 46; x.fillStyle = '#b6c6dc'; x.font = '24px system-ui'; x.fillText(t, 64, Y); if (i) Y += 8; });
 
     /* ==VA-BCBTVN-21-11== BÀI TẬP VỀ NHÀ của đợt (SQL 370 bao_cao_dot_bt). Chỉ vẽ khi có ≥ 1 bài được giao — lớp không có hệ bài tập
        (Phát Âm) hoặc hàm chưa chạy thì BỎ hẳn mục, không ghi «0 bài» (đọc lên thành «con không làm bài nào»). */
@@ -943,8 +950,8 @@
     if (ma.length < 10) { bao('Dán mã xem của em vào đã.', 'xau'); return; }
     if (kieuDot()) {   /* ==VA-BCDOT-22-10== */
       bao('Đang lấy…');
-      var dotChon = E('dot').value;   /* ==VA-BCBTVN-21-11== số chính + bài tập về nhà gọi song song; bài tập lỗi không chặn số chính */
-      Promise.all([layDot(ma, dotChon), layBt(ma, dotChon), layHb(ma), layNha(ma, dotChon), layCau(ma, dotChon)]).then(function (kq) {   /* VA-BCBUOC5-21-11 */   /* VA-BCBUOC4-21-11 */
+      chonKy(ma, E('dot').value).then(function (dotChon) { if (toi !== luotLay) return;   /* ==VA-BAOCAO12-26-12== */   /* ==VA-BCBTVN-21-11== số chính + bài tập về nhà gọi song song; bài tập lỗi không chặn số chính */
+      Promise.all([layDot(ma, dotChon), layBt(ma, dotChon), layHb(ma), layNha(ma, dotChon), layCau(ma, dotChon)]).then(function (kq) { return toi === luotLay && W.__tachCau ? W.__tachCau.kyTruoc(kq, function (dot) { return layCau(ma, dot); }) : kq; }).then(function (kq) {   /* ==VA-TACHCAU-26-12== hỏi thêm kỳ trước để so câu chọn với câu chọn */   /* VA-BCBUOC5-21-11 */   /* VA-BCBUOC4-21-11 */
         if (toi !== luotLay) return;   /* VA-BCSOI1-21-11 phản hồi của lượt cũ */
         var d = kq[0];
         SO = Array.isArray(d) ? d[0] : d;
@@ -957,15 +964,17 @@
             : ('Hàm báo: ' + SO.loi), 'xau');
           SO = null; return;
         }
+        if (SO.buoi === 0) { bao('Em chưa học buổi nào trong kỳ này (mới vào lớp, hoặc nghỉ cả kỳ) nên chưa có báo cáo để gửi. Nếu em có đi học: Quản Lý Lớp → «✓ Tính buổi này» rồi lấy lại.', 'xau'); SO = null; return; }   /* ==VA-BAOCAO12-26-12== */
         SO.mau = false; SO.thang = null;
         ganBt(SO, kq[1]);   /* VA-BCBTVN-21-11 */
         ganHb(SO, kq[2]);   /* VA-BCBUOC4-21-11 */
-        ganNha(SO, kq[3]); ganCau(SO, kq[4]);   /* VA-BCBUOC5-21-11 */
+        ganNha(SO, kq[3]); ganCau(SO, kq[4]); SO.tach = kq[5] || null;   /* ==VA-TACHCAU-26-12== */   /* VA-BCBUOC5-21-11 */
         E('nx').value = soanNhanXet(SO);
         ve(SO);
         var ng = soiNghi(SO);
-        bao((ng || ('Xong · ' + nhanDot(SO) + (SO.dot_du ? '' : ' (đợt đang học dở)') + '. Đọc lại nhận xét rồi hãy tải ảnh.')) + ghiChuBt(SO), ng ? 'xau' : 'ok');   /* VA-BCBTVN-21-11 */
+        bao((ng || (kyDo + 'Xong · ' + nhanDot(SO) + (SO.dot_du ? '' : ' (đợt đang học dở)') + '. Đọc lại nhận xét rồi hãy tải ảnh.')) + ghiChuBt(SO), ng ? 'xau' : 'ok');   /* VA-BCBTVN-21-11 */
       }).catch(function (e) { if (toi !== luotLay) return; bao('Không lấy được: ' + e.message, 'xau'); });
+      });
       return;
     }
     if (!th) { bao('Chọn tháng đã.', 'xau'); return; }
@@ -984,6 +993,7 @@
           : ('Hàm báo: ' + SO.loi), 'xau');
         SO = null; return;   /* VA-BCSOI3-21-11 */
       }
+      if (/^A[12]-/.test(SO.lop || '')) { bao('Lớp A1, A2 dùng kiểu «Mỗi 8 buổi». Kiểu Tháng đếm từng lượt nộp slide thành một bài nên số bài và tỉ lệ đúng đều sai.', 'xau'); SO = null; return; }   /* ==VA-BAOCAO12-26-12== */
       SO.mau = false; SO.thang = th;
       E('nx').value = soanNhanXet(SO);
       ve(SO);
@@ -1360,7 +1370,7 @@
     var giua = D.createElement('div'); giua.className = 'caGiua';
     giua.innerHTML = '<b></b><div class="caPhu"></div><div class="caNut"></div>';
     giua.querySelector('b').textContent = (i + 1) + '. ' + (it.ten_em || 'Em ' + (i + 1));
-    giua.querySelector('.caPhu').textContent = it.loi ? ('⚠ ' + it.loi) : ((it.b ? '2 ảnh (1/2 · 2/2) · ' : '1 ảnh · ') + (it.sdt ? 'có số Zalo' : 'chưa có số Zalo') + (it.tran ? ' · ⚠ ảnh tràn — bấm ✏ Sửa để rút gọn' : ''));
+    giua.querySelector('.caPhu').textContent = it.loi ? ('⚠ ' + it.loi) : ((it.b ? '2 ảnh (1/2 · 2/2) · ' : '1 ảnh · ') + (it.sdt ? 'có số Zalo' : 'chưa có số Zalo') + (it.lech ? ' · ⚠ số liệu có chỗ lệch, bấm ✏ Sửa để đọc trước khi gửi' : '') + (it.tran ? ' · ⚠ ảnh tràn — bấm ✏ Sửa để rút gọn' : ''));
     var nut = giua.querySelector('.caNut');
     function them(chu, f, phu) { var b = D.createElement('button'); b.type = 'button'; b.textContent = chu; if (phu) b.className = 'phu'; b.onclick = f; nut.appendChild(b); return b; }
     if (!it.loi) {
@@ -1395,7 +1405,7 @@
           ve(SO);
           it.ten_em = SO.ten; it.tran = !!W.__bcTran; it.ten = tenAnh();
           it.a = saoChep(E('tranh'), 'caA' + i); it.b = (W.__bcTrang === 2 && E('tranh2')) ? saoChep(E('tranh2'), 'caB' + i) : null;
-          it.tin = soanTin(SO, E('nx').value);
+          it.tin = soanTin(SO, E('nx').value); if (/SỐ LIỆU CÓ CHỖ LỆCH/.test(E('bao').textContent)) it.lech = true;   /* ==VA-BAOCAO12-26-12== */
         } else it.loi = E('bao').textContent || 'không lấy được số liệu';
         CA.push(it); E('caDs').appendChild(hangCa(it, i));
         i++; setTimeout(tiep, 200);

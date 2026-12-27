@@ -7,6 +7,10 @@
    đầu vào. Máy đã nộp test (localStorage «PLC-danop-v1» của test-dau-vao) → gửi kèm {test:{da_nop,ngay}} (không gửi tên). */
 (function botPhChay() {
   if (window.__botPh) return;
+  /* ==VA-NGUONBOT-26-12== nhớ khách tới từ đâu, cùng ô app.nguon với cai-app.js. Nguồn NGOÀI (mạng xã hội) thắng; dấu trong nhà (trangchu, dethi…) không đè lên nguồn ngoài đã nhớ */
+  try { var _ng = new URLSearchParams(location.search).get('nguon');
+    if (_ng && _ng !== 'app' && /^[a-z0-9-]{1,20}$/.test(_ng) && (/^(yt|tt|fb|ig|gg|zalo|qr|smartlink|share)$/.test(_ng) || !sessionStorage.getItem('app.nguon'))) sessionStorage.setItem('app.nguon', _ng);
+  } catch (e) {}
   /* ==VA-BOTPHDECK-08-11== trang deck học sinh (hoc-<cặp âm>): bộ mở gói deck THAY CẢ <html> sau khi trang tải → nút bot gắn sớm bị
      xoá theo (đo trên Chrome thật 08/11: bot-ph.js bản mới đã chạy, __bphXetSlide có, nhưng #bphNut KHÔNG nằm trong trang).
      → chờ tới khi deck đã mở gói (có <deck-stage> chứa <section>) rồi mới dựng bot; tối đa 60 giây. */
@@ -396,7 +400,7 @@
       var nut = f.querySelector('.gui'); nut.disabled = true; bao.textContent = 'Đang gửi…';
       var truoc = ls.filter(function (m) { return !m.loi; }).slice(-8).map(function (m) { return { vai: m.vai, chu: m.chu }; });
       fetch(API_LH, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ loai: loai, khoa: v('khoa'), ten_con: v('ten_con'), lop: v('lop'), zalo: so, nhu_cau: v('nhu_cau'), dong_y: true, lich_su: truoc, trang: location.pathname }) })
+        body: JSON.stringify({ loai: loai, khoa: v('khoa'), ten_con: v('ten_con'), lop: v('lop'), zalo: so, nhu_cau: (function (x) { try { var n = (sessionStorage.getItem('app.nguon') || '-').replace(/[^a-z0-9-]/g, '').slice(0, 20), t = (location.pathname.replace(/^\/|\.html?$/g, '') || 'trang-chu').replace(/[^a-z0-9-]/gi, '').slice(0, 30); return x.length > 230 ? x : '[Nguồn: ' + n + ' · Từ: ' + t + '] ' + x; } catch (e) { return x; } })(v('nhu_cau')), dong_y: true, lich_su: truoc, trang: location.pathname }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (j) {
           if (j && j.ok) { f.remove(); var c = loai === 'cho' ? 'Đã ghi tên vào danh sách chờ ✅ Khi lớp mở, thầy Công sẽ liên hệ qua Zalo.' : 'Đã nhận thông tin liên hệ ✅ Thầy Công sẽ liên hệ qua Zalo.';

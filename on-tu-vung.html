@@ -193,6 +193,7 @@
 
 <div class="bao" id="bo"><p class="sub">Đang mở bài ôn hôm nay…</p></div>
 
+<script src="gan-nghia.js"></script>
 <script>
   var SB_URL = 'https://cshembjlifvknhsmucdz.supabase.co';
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzaGVtYmpsaWZ2a25oc211Y2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxODUyMDIsImV4cCI6MjEwMDc2MTIwMn0.T1O3dC3oDh5--l0mWOX5WTBHoN9SNskMXU2WmoDt4Vk';
@@ -365,6 +366,8 @@
      Ép cùng-loại-VÀ-cùng-bài thì 62% số câu không dựng nổi bốn lựa chọn. Nên
      CÙNG LOẠI là ràng buộc CỨNG, CÙNG BÀI chỉ là ưu tiên mềm — lấy dần ra xa
      cho tới khi đủ, và chỉ khi hết đường mới đành lấy khác loại. */
+  function ganNghia(a, b){ var g = function(w){ return String(w || '').toLowerCase().trim().replace(/s$/, ''); }, A = g(a), B = g(b);
+    return ((typeof window !== 'undefined' && window.GAN_NGHIA) || []).some(function(n){ var m = n.map(g); return m.indexOf(A) >= 0 && m.indexOf(B) >= 0; }); }
   function nhieu(dung, daHoc, KHO, n){
     var la = dung.loai || '';
     /* ══ VA-NHIEUKHAI-23-12 · NHIỄU ĐÃ ĐỌC TỪNG TỪ (thầy duyệt 23/12) ══════
@@ -383,6 +386,7 @@
         (KHO[b] || []).forEach(function(x){
           if (x.w === dung.w) return;
           if (khai && khai.indexOf(x.hien || x.w) < 0) return;
+          if (!khai && ganNghia(dung.w, x.w)) return;   /* ==VA-GANNGHIA-25-12== hai từ nghĩa gần thì câu có hai đáp án */
           if (cungLoai && (x.loai || '') !== la) return;
           p.push(x.hien || x.w);
         });
