@@ -470,12 +470,12 @@
     if (s.nha) c.push('Thầy ghi nhận ' + s.nha + ' lượt con luyện qua nút «Ôn lại bài».');
     /* ==VA-BCSOI5-22-11== xét ĐÚNG TỪNG BÀI đã đến hạn (bt.bai[].nhom === 'dh'), không ghép hai tập số khác nhau */
     var viec = [], baiDH = (bt && Array.isArray(bt.bai) ? bt.bai : []).filter(function (b) { return b.nhom === 'dh'; });
-    /* VA-BCNHO-22-11 ③ nêu tên bài (tối đa 2) để phụ huynh biết bài nào */
-    function tenBai(k) { var t = baiDH.filter(function (b) { return b[k] === true; }).map(function (b) {
-        return String(b.bai || '').replace(/^A[12](LS|RW)C(\d+)L(\d+).*$/, function (_, k, c, l) { return (k === 'LS' ? 'Nghe-Nói' : 'Đọc-Viết') + ' Ch' + c + ' Bài ' + l; }); }).filter(Boolean);   /* VA-BCHBTEN-18-12 thầy 18/12: «LS Ch2 L3» → «Nghe-Nói Ch2 Bài 3» */
-      return t.length ? ' (' + t.slice(0, 2).join(', ') + (t.length > 2 ? '…' : '') + ')' : ''; }
-    if (baiDH.some(function (b) { return b.thieu_viet === true; })) viec.push('hoàn thành bài viết đã đến hạn' + tenBai('thieu_viet'));
-    if (baiDH.some(function (b) { return b.thieu_noi === true; })) viec.push('hoàn thành bài nói đã đến hạn' + tenBai('thieu_noi'));
+    /* ==VA-BCMOTBAI-27-12== thầy 27/12: nhắc ngay trong báo cáo, mỗi kỳ MỘT bài, không bắt con làm bù nhiều bài một lúc. Bài nói trước, rồi bài viết; nhiều bài thiếu thì lấy bài mới nhất. */
+    function baiThieu(k) { var t = baiDH.filter(function (b) { return b[k] === true; }).map(function (b) { return /^[AB]\d(LS|RW)C(\d+)L(\d+)/.exec(String(b.bai || '')); }).filter(Boolean)
+        .sort(function (p, q) { return q[2] - p[2] || q[3] - p[3]; })[0];
+      return t ? ' (' + (t[1] === 'LS' ? 'Nghe-Nói' : 'Đọc-Viết') + ' Ch' + t[2] + ' Bài ' + t[3] + ')' : ''; }
+    if (baiDH.some(function (b) { return b.thieu_noi === true; })) viec.push('nộp một bài nói' + baiThieu('thieu_noi'));
+    else if (baiDH.some(function (b) { return b.thieu_viet === true; })) viec.push('nộp một bài viết' + baiThieu('thieu_viet'));
     if (thieuBt && !viec.length) viec.push('hoàn thành phần bài tập đã đến hạn còn thiếu');
     if (nhieuTrong) viec.unshift('làm hết bài ngay trong giờ học');   /* VA-BCBOTRONGNX-17-12 */
     if (s.cau_sai) viec.push(s.cau_sai.con_sai > 0 ? 'làm lại các câu ' + String(s.cau_sai.ten).toLowerCase() + ' còn sai'

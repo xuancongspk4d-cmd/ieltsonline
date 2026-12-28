@@ -1,5 +1,5 @@
 /* ==VA-KHOICHUNG-23-11== site/khoi-chung-tq.js — KHỐI DÙNG CHUNG cho trang bài A1 · A2 · B1 · GIA (nếp 23/11: khối mới cho nhiều trang → file chung).
-   Sinh bằng _Chung/ma nguon (deck Tong Quat)/va_tratu_that.py từ: khoi_tochu.js, khoi_hocnoi.js, khoi_tratu.js, khoi_buoctoi.js, khoi_navgon.js, khoi_visaoa1.js, khoi_chilink.js, khoi_tudinha.js, khoi_lbmach.js, khoi_nopmot.js, khoi_dangnop.js, khoi_mangem.js, khoi_giu402.js, khoi_ngheca2.js, khoi_onote.js, khoi_vietgio.js, khoi_vieto.js, khoi_dictation.js, khoi_nguonsai.js, khoi_goichu.js, khoi_giachoi.js, khoi_n4thu.js, khoi_t08.js, khoi_vongtoi.js, khoi_giokhoa.js, khoi_gapmo.js, khoi_imting.js, khoi_dtgon.js, khoi_dtkhuon.js, khoi_khoatscb.js, khoi_whcuon.js, khoi_ghinghe.js, khoi_theonutrong.js, khoi_dictghi.js, khoi_ttnav.js, khoi_giakhuon.js, khoi_spohien.js, khoi_nhamau.js, khoi_giuqn.js, khoi_dongphu.js, khoi_kiemcau.js, khoi_kiemngu.js, khoi_gialuoi.js, khoi_a2luoi.js, khoi_nghecau.js, khoi_nghedungcau.js, khoi_lamwh.js, khoi_dictnghia.js, khoi_tfgon.js, khoi_dtnoigon.js, khoi_dvdt.js, khoi_chipbar.js, khoi_gianha.js, khoi_kdchat.js, khoi_annoi.js, khoi_sayvang.js, khoi_vuangay.js, khoi_dictcuon.js, khoi_pollchu.js, khoi_bieudodu.js, khoi_phongto.js, khoi_nhanextra.js, khoi_extranha.js, khoi_laisai.js, khoi_extraso.js, khoi_nutnha.js, khoi_nhanghe.js, khoi_venha.js, khoi_nhacsotu.js, khoi_osoat.js, khoi_giaodienem.js, khoi_dapnha.js, khoi_soatbai.js, khoi_otich.js, khoi_manrong.js, khoi_docrong.js, khoi_luoirong.js, khoi_bialaptop.js, khoi_dienthoai.js, khoi_anhdoan.js, khoi_godungtu.js, khoi_onhaem.js, khoi_thanhbuocb1.js, khoi_phieuso.js, khoi_duetdt.js, khoi_goiycuon.js, khoi_mannho.js, khoi_duoitu.js, khoi_detu.js, khoi_nuaman.js, khoi_nhetai.js, khoi_gotiep.js, khoi_nhadung.js, khoi_kieuvo.js, khoi_bangluat.js, khoi_odien.js, khoi_lamhoc.js, khoi_chamhinh.js, khoi_toidoan.js — đừng sửa tay file trong site/. */
+   Sinh bằng _Chung/ma nguon (deck Tong Quat)/va_tratu_that.py từ: khoi_tochu.js, khoi_hocnoi.js, khoi_tratu.js, khoi_buoctoi.js, khoi_navgon.js, khoi_visaoa1.js, khoi_chilink.js, khoi_tudinha.js, khoi_lbmach.js, khoi_nopmot.js, khoi_dangnop.js, khoi_mangem.js, khoi_giu402.js, khoi_ngheca2.js, khoi_onote.js, khoi_vietgio.js, khoi_vieto.js, khoi_dictation.js, khoi_nguonsai.js, khoi_goichu.js, khoi_giachoi.js, khoi_n4thu.js, khoi_t08.js, khoi_vongtoi.js, khoi_giokhoa.js, khoi_gapmo.js, khoi_imting.js, khoi_dtgon.js, khoi_dtkhuon.js, khoi_khoatscb.js, khoi_whcuon.js, khoi_ghinghe.js, khoi_theonutrong.js, khoi_dictghi.js, khoi_ttnav.js, khoi_giakhuon.js, khoi_spohien.js, khoi_nhamau.js, khoi_giuqn.js, khoi_dongphu.js, khoi_kiemcau.js, khoi_kiemngu.js, khoi_gialuoi.js, khoi_a2luoi.js, khoi_nghecau.js, khoi_nghedungcau.js, khoi_lamwh.js, khoi_dictnghia.js, khoi_tfgon.js, khoi_dtnoigon.js, khoi_dvdt.js, khoi_chipbar.js, khoi_gianha.js, khoi_kdchat.js, khoi_annoi.js, khoi_sayvang.js, khoi_vuangay.js, khoi_dictcuon.js, khoi_pollchu.js, khoi_bieudodu.js, khoi_phongto.js, khoi_nhanextra.js, khoi_extranha.js, khoi_laisai.js, khoi_extraso.js, khoi_nutnha.js, khoi_nhanghe.js, khoi_venha.js, khoi_nhacsotu.js, khoi_osoat.js, khoi_giaodienem.js, khoi_dapnha.js, khoi_soatbai.js, khoi_otich.js, khoi_manrong.js, khoi_docrong.js, khoi_luoirong.js, khoi_bialaptop.js, khoi_dienthoai.js, khoi_anhdoan.js, khoi_godungtu.js, khoi_onhaem.js, khoi_thanhbuocb1.js, khoi_phieuso.js, khoi_duetdt.js, khoi_goiycuon.js, khoi_mannho.js, khoi_duoitu.js, khoi_detu.js, khoi_nuaman.js, khoi_nhetai.js, khoi_gotiep.js, khoi_nhadung.js, khoi_kieuvo.js, khoi_bangluat.js, khoi_odien.js, khoi_lamhoc.js, khoi_chamhinh.js, khoi_toidoan.js, khoi_khaythe.js, khoi_banggt.js — đừng sửa tay file trong site/. */
 /* ── khoi_tochu.js ── */
 /* ==VA-TOCHU-22-12== hai việc cho ba slide nói (A2 LS L2), thầy 22/12:
    ① «tô sáng từng chữ khi đọc»: khung [data-tc="<tên file mp3>"] có các chữ .tcW[data-w0][data-w1] (mốc căn âm thật) → chữ đang đọc sáng vàng, dù phát bằng nút nào.
@@ -2356,7 +2356,7 @@
     }, 250);
   }
   function nopTaiCho(){
-    if (!/^(A1|A2|B1)(LS|RW)C\d+L\d+$/.test(bai())) return;                       /* bài học A1, A2, B1; bài thi thì không */
+    if (!/^((A1|A2|B1)(LS|RW)C\d+L\d+|A2(LS|RW)(MID|FIN))$/.test(bai())) return;                       /* bài học A1, A2, B1; ==VA-NOPON-27-12== thêm bốn bài ôn A2 (mục 259) */
     [].forEach.call(D.querySelectorAll('#page section.slide:not([data-viet-luon])'), function(sc){ if (sc.querySelector('textarea.win')) nopCho(sc, 0); });
   }
   function danhDau(){
@@ -8037,3 +8037,39 @@
   function lam() { var s = D.querySelector('section.slide.on'); if (!s || s.__toiDoan) return; var p = s.querySelector('.rp[data-p]'); if (!p) { s.__toiDoan = 1; return; } var k = khung(p), n = doan(s); if (!n || n < 2) { s.__toiDoan = 1; return; } if (!k) return; s.__toiDoan = 1; if (k.scrollTop > 8) return;
     var q = s.querySelector('.rp[data-p="' + n + '"]'); if (!q) return; k.scrollTop = Math.max(0, q.getBoundingClientRect().top - k.getBoundingClientRect().top + k.scrollTop - 8); W.__toiDoan[s.getAttribute('data-label') || ''] = n; }
   setInterval(lam, 700); D.addEventListener('slidedoi', function () { setTimeout(lam, 60); }); lam(); } catch (e) {} })();
+
+/* ── khoi_khaythe.js ── */
+/* ==VA-KHAYTHE-27-12== mục 256, thầy duyệt 27/12 17:27 · khay thẻ theo em xuống chỗ trống (trang em, điện thoại)
+   Thấy lúc tập dượt LS Midterm slide 11: màn 390 em cuộn tới câu 28 tới 30 thì bảy thẻ đã trôi mất, chạm chỗ trống không có gì xảy ra; em phải cuộn lên chọn thẻ rồi cuộn xuống lại, mỗi câu hai lần cuộn.
+   Nay: chưa chọn thẻ mà chạm chỗ trống, và thẻ không còn trên màn, thì các thẻ còn lại hiện ngay trên thanh dưới; chạm thẻ là điền. Cách cũ (thẻ trước, chỗ trống sau) giữ nguyên. Chỉ bấm hộ em vào đúng thẻ, chỗ trống có sẵn; không đụng khoá, điểm. */
+(function () {
+  var W = window, D = document; if (W.__khayThe) return; W.__khayThe = 1; var o = null, bl = null;
+  function an() { if (o) { o.remove(); o = null; } if (bl) { bl.style.outline = ''; bl = null; } }
+  function thayDu(ds) { return ds.every(function (c) { var r = c.getBoundingClientRect(); return r.top > 50 && r.bottom < innerHeight - 60; }); }
+  D.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (o && o.contains(t)) { var n = t.closest('[data-kt]'), b = bl; if (n && b) { var g = o.__ds[+n.getAttribute('data-kt')]; an(); if (g) { g.click(); b.click(); } } e.stopPropagation(); return; }
+    var x = t.closest('.blank[data-w]'), s = x && x.closest('section.slide'); an();
+    if (!x || !s || x.classList.contains('filled') || !e.isTrusted) return;
+    if (s.querySelector('.chip.sel')) return;
+    var ds = [].filter.call(s.querySelectorAll('.chip[data-w]'), function (c) { return !c.classList.contains('used') && c.offsetWidth; });
+    if (!ds.length || thayDu(ds) || getComputedStyle(ds[0]).pointerEvents === 'none') return;
+    var nut = D.getElementById('cSend'), day = nut ? innerHeight - nut.getBoundingClientRect().top + 12 : 70;
+    o = D.createElement('div'); o.id = 'khayThe'; o.__ds = ds;
+    o.style.cssText = 'position:fixed;left:8px;right:8px;bottom:' + Math.round(day) + 'px;z-index:2147483000;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:14px;background:#13243d;border:1px solid rgba(255,255,255,.28);max-height:40vh;overflow:auto';
+    ds.forEach(function (c, i) { var b = D.createElement('button'); b.type = 'button'; b.textContent = c.textContent.trim(); b.setAttribute('data-kt', i); b.style.cssText = 'min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:600 17px system-ui,sans-serif;cursor:pointer'; o.appendChild(b); });
+    D.body.appendChild(o); bl = x; x.style.outline = '2px solid #f4c04f';
+    var r = x.getBoundingClientRect(), k = o.getBoundingClientRect(); if (r.bottom > k.top - 8) x.scrollIntoView({ block: 'center' });
+  }, true);
+  W.addEventListener('hashchange', an);
+})();
+
+/* ── khoi_banggt.js ── */
+/* ==VA-BANGGT-27-12== mục 255 (thầy duyệt 27/12 17:27) · bảng ngữ pháp .gt trên trang em: 16 trang A1, A2 thiếu hẳn luật .gt, nên các dòng dính sát nhau, trong khi deck chia ô rõ.
+   Chỉ thêm khoảng cách và khung; dùng :where() nên trang nào đã có luật riêng thì luật ấy thắng. Không đổi chữ. */
+(function () {
+  var D = document, W = window; if (W.__bangGt) return; W.__bangGt = 1;
+  var CSS = ':where(#page section.slide .gt){display:grid;gap:.5rem;margin-top:.75rem}:where(#page section.slide .gt .gh){font-weight:800;padding:.4rem .9rem;border-radius:.6rem;background:rgba(79,209,197,.16)}:where(#page section.slide .gt .gc){padding:.55rem .9rem;border-radius:.6rem;border:1px solid rgba(127,150,180,.38);background:rgba(127,150,180,.1);line-height:1.45}';
+  function dat() { if (!D.head || D.getElementById('gtCss') || !D.querySelector('#page .gt')) return; var s = D.createElement('style'); s.id = 'gtCss'; s.textContent = CSS; D.head.insertBefore(s, D.head.firstChild); }
+  var n = 0, h = setInterval(function () { dat(); if (++n > 20) clearInterval(h); }, 1000);
+})();
