@@ -33,7 +33,7 @@ h1 span{color:#f4c04f}
 .panel{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.13);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .panel h3{font-size:15px;color:#22c1b6}
 .frame{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
-.frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame iframe,.frame video{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0}
 .frame video{object-fit:cover}
 .ctr{display:flex;flex-wrap:wrap;gap:8px}
 .btn{padding:10px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.2);background:transparent;color:#d8c6e6;font-weight:700;font-size:14px;cursor:pointer}
@@ -102,7 +102,7 @@ Muốn giỏi nhanh: bật 🪞 gương, bấm <b style="color:#f7f2ea;">🎙️
     <div class="frame">
       <video id="cam" autoplay muted playsinline style="transform:scaleX(-1);display:none;"></video>
       <video id="playback" controls playsinline style="display:none;"></video>
-      <div id="camOff" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#b7a3cc;cursor:pointer;">
+      <div id="camOff" style="position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#b7a3cc;cursor:pointer;">
         <span style="font-size:44px;">🪞</span><span style="font-weight:700;color:#d8c6e6;">Bấm để bật gương</span>
       </div>
     </div>
@@ -461,7 +461,7 @@ function celebrate(L){
   const done = open.filter(pairDone).length;
   const bs = 'width:100%;padding:12px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;';
   const ov = document.createElement('div');
-  ov.style.cssText = 'position:fixed;inset:0;z-index:999;background:rgba(20,8,35,.78);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px';
+  ov.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:999;background:rgba(20,8,35,.78);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px';
   ov.innerHTML = '<div style="background:#2c1042;border:2px solid rgba(244,192,79,.5);border-radius:22px;padding:32px 36px;max-width:440px;width:100%;text-align:center;color:#f7f2ea;box-shadow:0 24px 70px rgba(0,0,0,.5)">'
     + '<div style="font-size:66px;line-height:1">🏅</div>'
     + '<h2 style="margin:12px 0 6px;font-size:26px">Tuyệt vời!</h2>'

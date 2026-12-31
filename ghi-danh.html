@@ -116,8 +116,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
   <!-- VA-GHIDANH-17-08 · em quét mã trên màn hình lớp thì trang này chưa dành cho em -->
   <div class="emcard">
     <div class="emtit">👋 Em là học sinh vừa quét mã trên lớp?</div>
-    <div class="emchu">Trang này dành cho bố mẹ điền giúp em. Em bấm nút dưới
-      để gửi link cho bố mẹ nhé — bố mẹ điền sau cũng được ạ.</div>
     <button type="button" class="btn teal emnut" id="guiBoMe">📤 Gửi link này cho bố mẹ</button>
     <div class="embao" id="emBao"></div>
   </div>
@@ -162,7 +160,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
          em quay lại vẫn giữ đúng mức cũ của mình. Gài 03/09 lúc lớp CHƯA MỞ,
          cố ý: thêm sau khi đã có học sinh thì trông như siết luật vì một nhà
          cụ thể nào đó. -->
-    <div class="giafoot">Suất tính theo <b>số bạn đang theo học</b> — có bạn nghỉ thì
+    <details class="giafoot"><summary style="cursor:pointer;font-weight:700">Luật giữ suất học phí ▾</summary>Suất tính theo <b>số bạn đang theo học</b> — có bạn nghỉ thì
       suất ấy mở lại cho bạn mới ạ.<br>
       <!-- ==VA-SUATCOC-11-09== · thầy chốt 11/09: "thứ tự của học sinh trong
            toàn khoá sẽ là thứ tự phụ huynh đóng học phí / đặt tiền cọc".
@@ -175,7 +173,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
       <b>không thấp hơn mức con đang đóng lúc nghỉ</b> ạ.<br>
       Con vào mức nào thì <b>giữ nguyên mức đó suốt thời gian con theo học</b>,
       kể cả khi học phí chung tăng ạ.<br>
-      Con được <b>kiểm tra trình độ miễn phí</b> và <b>học 2 buổi rồi gia đình mới đóng học phí</b>.</div>
+      Con được <b>kiểm tra trình độ miễn phí</b> và <b>học 2 buổi rồi gia đình mới đóng học phí</b>.</details>
   </div>
 
   <form id="f" novalidate>
@@ -401,12 +399,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
     <br><br>
     <!-- ==VA-TCKHOA3-23-10== thay lời cũ (khai giảng 24/9 — lỗi thời): khớp trạng thái lớp trên trang chủ + trang khoá -->
     Thầy xếp lớp theo <b>trình độ</b>, học <b>trực tuyến qua Zoom</b>: lớp <b>A2</b> đang học tối Thứ Ba &amp; Thứ Bảy
-    (20:00–21:00); lớp <b>A2 mới</b> đã khai giảng <b>Thứ Hai 30/11/2026</b>, tối Thứ Hai &amp; Thứ Tư (20:00–21:00); lớp <b>A1 mới</b> chưa có lịch khai giảng, đang nhận đăng ký quan tâm; đủ bạn thầy báo lịch cho từng gia đình.<!-- ==VA-GDMUCSONG-04-12== --> Muốn chắc chỗ thì <a href="/dat-coc">giữ chỗ bằng cọc 200.000đ</a> (trừ vào học phí kỳ 1). Thầy sẽ trao đổi với gia đình để chốt lớp và lịch phù hợp ạ.
+    (20:00–21:00); lớp <b>A2 mới</b> đã khai giảng <b>Thứ Hai 30/11/2026</b>, tối Thứ Hai &amp; Thứ Tư (20:00–21:00); lớp <b>A1 mới</b> chưa có lịch khai giảng, đang nhận đăng ký quan tâm; đủ bạn thầy báo lịch cho từng gia đình.<!-- ==VA-GDMUCSONG-04-12== --> Muốn chắc chỗ thì <a href="/dat-coc">giữ chỗ bằng cọc 200.000đ</a> (trừ vào học phí đợt đầu). Thầy sẽ trao đổi với gia đình để chốt lớp và lịch phù hợp ạ.
     <br><br>
-    <b>Việc tiếp theo:</b> thầy sẽ gửi qua số
-    <span class="sdtno" id="x_sdt"></span> link bài kiểm tra trình độ để con
-    làm online, <b>khi nào tiện cho bạn nhà mình</b> ạ. Con làm xong thầy xếp
-    lớp đúng bậc rồi báo lại gia đình.
+    <b>Việc tiếp theo:</b> con làm bài kiểm tra trình độ online (60 phút). Rảnh thì <b>làm luôn bằng nút bên dưới</b>;
+    để sau cũng được, thầy gửi link qua số <span class="sdtno" id="x_sdt"></span>, <b>khi nào tiện cho bạn nhà mình</b> ạ.
+    Con làm xong thầy xếp lớp đúng bậc rồi báo lại gia đình.
     <br><br>
     Nếu quá <b>24 giờ</b> chưa thấy thầy liên hệ, anh/chị nhắn giúp thầy qua
     Zalo <b>0982 830 711</b> nhé — có thể tin nhắn bị lạc ạ.</span>
@@ -416,13 +413,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#22c1b6;backgr
        quay lại form — phụ huynh muốn đăng ký bé thứ hai phải tự nghĩ ra
        chuyện tải lại trang. Mỗi cái khoá phải có lối ra nhìn thấy được. -->
   <div class="row">
-    <button type="button" class="btn teal" id="themBe">➕ Đăng ký thêm bé nữa</button>
     <!-- ==VA-LINKDON-18-09== · lối đi NGAY cho nhà muốn làm bài luôn.
          href đặt lại trong xong() kèm thông tin vừa điền; để sẵn link trần
          ở đây để nút vẫn dùng được nếu JS hỏng. -->
     <a class="btn teal" id="lamTest" href="test-dau-vao.html" target="_blank"
-       rel="noopener">✏️ Làm bài test đầu vào</a>
-    <a class="btn teal" href="https://zalo.me/0982830711" target="_blank" rel="noopener">💬 Nhắn Zalo thầy Công</a>
+       rel="noopener">✏️ Làm bài kiểm tra trình độ ngay</a>
+    <button type="button" class="btn" id="themBe">➕ Đăng ký thêm bé nữa</button>
+    <a class="btn" href="https://zalo.me/0982830711" target="_blank" rel="noopener">💬 Nhắn Zalo thầy Công</a>
     <a class="btn" href="khoa-a2.html">📘 Xem chương trình khóa A2</a>
     <a class="btn" href="./">Về trang chủ</a>
   </div>

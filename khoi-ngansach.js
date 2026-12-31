@@ -116,7 +116,7 @@
     W.fetch(SB + '/rest/v1/submissions?class_id=eq.' + encodeURIComponent(lop) + '&lesson=eq.' + encodeURIComponent('BOARD-' + bai() + '-VIETO') + (tu ? '&created_at=gte.' + encodeURIComponent(new Date(tu).toISOString()) : '')
       + '&select=' + (gv ? 'student_id,' : '') + 'items,created_at&order=created_at.desc&limit=300', { headers: { apikey: k, Authorization: 'Bearer ' + k } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) { if (my !== lanTai) return; loiLop = ''; dsLop = locMoi(d, !gv); veLop(); veNut(); })['catch'](function () { if (my !== lanTai) return; loiLop = '⚠ Mất mạng — đang thử lại…'; veLop(); });
+      .then(function (d) { if (my < tai.xong) return; tai.xong = my; loiLop = ''; dsLop = locMoi(d, !gv); veLop(); veNut(); })['catch'](function () { if (my < tai.xong) return; loiLop = '⚠ Mất mạng — đang thử lại…'; veLop(); });
   }
   function theLop() {
     var gv = GV(), toi = gv ? '' : nho().ma, tl = {}, ds = (dsLop || []).slice();

@@ -242,7 +242,7 @@ audio{width:100%;margin:6px 0 12px}
 .kq-cau .d{color:var(--xanh);font-weight:800}.kq-cau .s{color:var(--do);font-weight:800}
 .giai{font-size:15px;color:#2c3a55;background:#fffdf3;border-left:3px solid var(--vang);border-radius:6px;padding:8px 12px;margin-top:8px}
 .giai ul{margin:6px 0 0;padding-left:18px}
-.hop{position:fixed;inset:0;background:rgba(15,27,52,.5);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:30}
+.hop{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(15,27,52,.5);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:30}
 .hop .the{max-width:440px;width:100%;margin:0 0 env(safe-area-inset-bottom)}
 .hop{overflow-y:auto;align-items:flex-start}.hop .the{margin:auto 0 env(safe-area-inset-bottom)}   /* ==VA-GVHSHOP-10-12== thẻ ngữ pháp cao hơn màn → cuộn được, nút Đóng không bị khuất (Claude thử 10/12, màn cao 495px kẹt) */
 @media (min-width:600px){.hop .the{margin:auto 0}}.hop{overscroll-behavior:contain}   /* VA-GVHSLO #8: căn giữa bằng margin auto — tràn thì vẫn cuộn lên đầu được */
@@ -580,7 +580,7 @@ audio{width:100%;margin:6px 0 12px}
     var b = e.target.closest('button'); if (!b || b.dataset.thenp) return;   /* VA-GVPTTHENP-09-12: nút thẻ do bộ nghe riêng lo */
     var c = DS[I].c;
     if ((DANG_NOP || GUI) && !b.dataset.doc) { bao('baoChung', 'Bài đang chờ gửi lên máy chủ — bấm «Gửi lại» để nộp xong lượt này nhé.'); return; }
-    if (b.dataset.doc) { G.docTu(b.dataset.doc); return; }
+    if (b.dataset.doc) { G.docTu(b.dataset.doc, c && c.id); return; }
     if (b.dataset.lc) {   /* ==VA-GVHSAUDIO-10-12== (Gemini lần 10 #10): chọn đáp án chỉ đổi lớp nút — KHÔNG vẽ lại cả câu (trước: file nghe dừng về 0:00, đoạn đọc cuộn lên đầu) */
       TL[c.id] = b.dataset.lc;
       Array.prototype.forEach.call(b.parentNode.querySelectorAll('.lc'), function (o) { var on = o === b; o.classList.toggle('chon', on); o.setAttribute('aria-pressed', String(on)); });
@@ -1028,5 +1028,6 @@ audio{width:100%;margin:6px 0 12px}
   W.__traTu = { dangNhap: dangNhap, capNhat: capNhat, tim: tim, goc: goc, danhNghia: danhNghia, khoiChu: khoiChu, so: function(){ return TD ? Object.keys(TD).length : 0; }, hang: function(){ return HANG.slice(); }, gui: gui, nap: function(o, kg){ TD = o; KG = {}; (kg || []).forEach(function(x){ KG[x] = 1; }); ve(); } };   /* bài kiểm */
 })();
 </script>
+<script src="/doc-rieng.js" defer></script><!--VA-TUDOCSAI-24-12-->
 </body>
 </html>

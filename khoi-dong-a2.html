@@ -479,6 +479,7 @@ input.go{ width:100%; box-sizing:border-box; margin-top:8px; padding:10px; borde
         if (!c || !c.ds.length) {
           if (NHA) { BAI = { em: em, lop: lop, ky: 'nghe', ds: [], tl: {}, ok: [], nop: true, luot: luot, loiTieng: {}, daNghe: {} };
             var cho = layJ('kd:cho', []); cho.push(goiNop(BAI)); dat('kd:cho', JSON.stringify(cho)); guiCho(); }   /* hết câu → miễn do kho, không treo em ở «chưa xong» */
+          if (!NHA && !Object.keys(daHoc(k[0]).bai).length) { $app.innerHTML = '<div class="the"><b>This is your first lesson.</b> Your own questions start next time.<span class="vi">Hôm nay là buổi đầu của em. Câu khởi động lấy từ bài em đã học, nên buổi sau mới có. Em bấm «↩ Back to today’s lesson» để vào bài nhé.</span></div>'; return; }   /* ==VA-X2Q11-31-12== */
           $app.innerHTML = '<div class="the">No new questions for you yet · Chưa có câu mới cho em' + (NHA ? ' — bài riêng của bài này được miễn.' : ' — báo thầy nhé.') + '</div>' + nutXong(); return; }
         BAI = { em: em, lop: lop, ky: c.ky, muc: c.muc, so: c.so, ds: c.ds, tl: {}, nop: false, ok: [], luot: luot, loiTieng: {}, daNghe: {} }; luuNhap(); ve();
       })['catch'](function(e){ $app.innerHTML = '<div class="the">⚠ ' + esc(e.message || e) + '<span class="vi">Chưa tải được — tải lại trang.</span></div>'; });

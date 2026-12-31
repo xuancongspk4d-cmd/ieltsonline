@@ -49,7 +49,7 @@ a.back{display:inline-block;margin-top:20px;color:#22c1b6;font-weight:700;text-d
   <div id="lastBox" style="display:none;background:rgba(34,193,182,.1);border:1px solid rgba(34,193,182,.4);border-radius:12px;padding:10px 14px;font-size:14px;color:#d8f5f2;margin-bottom:4px;line-height:1.5"></div>
   <label>Tên của em</label><input id="nm" placeholder="Họ và tên">
   <label>Làm bài lúc nào?</label>
-  <select id="when"><option value="TRƯỚC bài học">TRƯỚC bài học</option><option value="SAU bài học">SAU bài học</option></select>
+  <select id="when"><option value="TRƯỚC khi luyện">TRƯỚC khi luyện</option><option value="SAU khi luyện">SAU khi luyện</option></select>
   <div class="row"><button class="btn teal" onclick="startTest()">▶ Bắt đầu</button></div>
   <div class="pill">Cần Chrome trên Android, hoặc Chrome / Edge trên máy tính, và cho phép micrô.</div>
 </div>
@@ -76,6 +76,7 @@ a.back{display:inline-block;margin-top:20px;color:#22c1b6;font-weight:700;text-d
   <div class="review" id="rReview"></div>
   <!-- VA-BONHOMNOP-24-12 --><div style="margin-top:16px;background:rgba(34,193,182,.1);border:2px solid rgba(34,193,182,.45);border-radius:18px;padding:16px;font-size:15px;color:#e2d3ef;line-height:1.55">📊 Điểm này đã lưu trên máy em. Luyện thêm rồi làm lại, trang so ngay với lần trước.</div>
   <div class="row"><button class="btn gold" onclick="location.reload()">🔄 Làm lại</button></div>
+  <div class="t9Moi" style="margin-top:18px;border:1px solid rgba(244,192,79,.45);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55;color:#e2d3ef"><!-- ==VA-X2T9-31-12== -->Muốn thầy nghe và sửa trực tiếp?<br><a href="/lich-lop-mien-phi" style="color:#f4c04f;font-weight:700">🎙️ Buổi Zoom miễn phí tối Chủ nhật ▸</a><br><a href="/test-dau-vao" style="color:#f4c04f;font-weight:700">🧪 Kiểm tra trình độ miễn phí để xếp lớp ▸</a></div>
 </div>
 
 <div class="warn" id="warn" style="display:none"></div>
@@ -101,8 +102,8 @@ function kqLoad(){try{return JSON.parse(localStorage.getItem(KQ_KEY)||'{}');}cat
 function kqSave(o){try{localStorage.setItem(KQ_KEY,JSON.stringify(o));}catch(e){}}
 function kqShowIntro(){
   var kq=kqLoad(), parts=[];
-  if(kq.TRUOC)parts.push('TRƯỚC bài học: <b style="color:#f4c04f">'+kq.TRUOC.s+'/20</b>');
-  if(kq.SAU)parts.push('SAU bài học: <b style="color:#22c1b6">'+kq.SAU.s+'/20</b>');
+  if(kq.TRUOC)parts.push('TRƯỚC khi luyện: <b style="color:#f4c04f">'+kq.TRUOC.s+'/20</b>');
+  if(kq.SAU)parts.push('SAU khi luyện: <b style="color:#22c1b6">'+kq.SAU.s+'/20</b>');
   if(parts.length){var b=document.getElementById('lastBox');b.style.display='block';
     b.innerHTML='📊 Lần gần nhất của em — '+parts.join(' · ');}
   try{var n=localStorage.getItem('hs-ten');if(n)document.getElementById('nm').value=n;}catch(e){}
@@ -177,7 +178,8 @@ function toggleRec(){if(!rec)return;if(recognizing){rec.stop();return;}netRetry=
 function stopUI(){recognizing=false;clearTimeout(listenTimer);document.getElementById('mic').classList.remove('rec');}
 function nrm(t){return t.toLowerCase().replace(/[^a-z']/g,'').replace(/(.)\1+/g,'$1');}
 function toks(alts){return alts.join(' ').toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);}
-function hasTok(T,w){var n=nrm(w);for(var i=0;i<T.length;i++){if(T[i]===w||nrm(T[i])===n)return true;}return false;}
+var DONGAM_T9={"buy":["by","bye"],"tie":["thai"]};   /* ==VA-X2T9-31-12== máy nhận giọng hay viết từ đồng âm */
+function hasTok(T,w){return [w].concat(DONGAM_T9[w]||[]).some(function(v){var n=nrm(v);for(var i=0;i<T.length;i++){if(T[i]===v||nrm(T[i])===n)return true;}return false;});}
 function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));return d[m][n];}
 function judge(T,w,sib){if(hasTok(T,w))return 'ok';if(sib&&hasTok(T,sib))return 'no';var nw=nrm(w),best=99;for(var i=0;i<T.length;i++){var d=lev(nrm(T[i]),nw);if(d<best)best=d;}return best<=(nw.length<=4?1:2)?'near':'miss';}
 function score(alts){var T=toks(alts),it=ITEMS[idx];
@@ -209,7 +211,7 @@ function showResult(){document.getElementById('test').style.display='none';
     if(prev){var d=got-prev.s;
       lines.push('Lần trước ('+when+'): <b>'+prev.s+'/20</b> → Hôm nay: <b>'+got+'/20</b> '+(d>0?'🎉 +'+d:(d===0?'⚖ bằng':'▼ '+d)));}
     if(key==='SAU'&&kq.TRUOC){var d2=got-kq.TRUOC.s;
-      lines.push('So với TRƯỚC bài học ('+kq.TRUOC.s+'/20): '+(d2>0?'<b style="color:#22c1b6">tiến bộ +'+d2+' điểm! 🎉</b>':(d2===0?'bằng điểm':'▼ '+d2+' — luyện thêm rồi làm lại nhé')));}
+      lines.push('So với TRƯỚC khi luyện ('+kq.TRUOC.s+'/20): '+(d2>0?'<b style="color:#22c1b6">tiến bộ +'+d2+' điểm! 🎉</b>':(d2===0?'bằng điểm':'▼ '+d2+' — luyện thêm rồi làm lại nhé')));}
     if(lines.length){var cb=document.getElementById('rCompare');cb.style.display='block';cb.innerHTML=lines.join('<br>');}
     kq[key]={s:got,d:new Date().toISOString().slice(0,10),n:name};kqSave(kq);
   })();

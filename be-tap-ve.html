@@ -78,7 +78,7 @@ button:focus-visible{outline:3px solid var(--guide);outline-offset:3px}
 #stepno{display:block;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--guide)}
 #stage{flex:1;min-height:0;display:grid;place-items:center}
 #paper{position:relative;background-color:var(--paper);background-image:radial-gradient(rgba(31,42,68,.11) 1.2px,transparent 1.3px);background-size:24px 24px;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);overflow:hidden;max-width:100%}
-#paper canvas,#paper svg{position:absolute;inset:0;width:100%;height:100%}
+#paper canvas,#paper svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 #ink{touch-action:none}
 #guide{pointer-events:none}
 #guide path{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -106,7 +106,7 @@ button:focus-visible{outline:3px solid var(--guide);outline-offset:3px}
 #next{background:var(--go);color:#fff;text-shadow:0 2px 0 var(--go-dark)}
 
 /* ---------- Khen ---------- */
-#party{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(31,42,68,.55);overflow:hidden}
+#party{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(31,42,68,.55);overflow:hidden}
 .pcard{position:relative;z-index:2;width:min(420px,100%);max-height:100%;overflow:auto;background:var(--paper);border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .pcard h2{margin:0;font-size:2.4rem;line-height:1;font-weight:800;color:#e8453c}
 .pcard p{margin:0;font-size:1.15rem;font-weight:600;color:var(--muted)}
@@ -137,7 +137,7 @@ button:focus-visible{outline:3px solid var(--guide);outline-offset:3px}
 .bm-luoi button.on{box-shadow:0 0 0 3px var(--ink);transform:scale(1.12)}
 .bm-bat-ky{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:800;font-size:1.05rem}
 .bm-bat-ky input{width:64px;height:44px;border:3px solid var(--ink);border-radius:12px;padding:0;background:none}
-.bm-luoi button.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.2rem;text-shadow:0 0 3px #000,0 0 2px #000}
+.bm-luoi button.on::after{content:'✓';position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.2rem;text-shadow:0 0 3px #000,0 0 2px #000}
 #gameBtn small{font-size:.95rem;font-weight:700;opacity:.95}
 #caiHD .nut{display:inline-block;margin:8px 8px 0 0;padding:8px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--sun);font-weight:800;color:var(--ink);text-decoration:none;font-size:1rem}
 #caiApp{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:4px 10px;margin:-6px 0 16px;border:3px solid var(--ink);border-radius:18px;background:var(--paper);font-weight:800;font-size:1.15rem;box-shadow:0 4px 0 var(--ink)}
@@ -153,7 +153,7 @@ body.chi-en #svi{display:none}
 .colors .swb{display:flex;flex-direction:column;align-items:center}
 .pcard h2 small{display:block;font-size:1.1rem;color:var(--muted);margin-top:4px}
 .pcard .pen{font-size:2rem;font-weight:800;color:var(--guide);margin:0}
-#tro{position:fixed;inset:0;z-index:12;background:var(--sky);overflow:auto;padding:14px 16px 28px}
+#tro{position:fixed;top:0;right:0;bottom:0;left:0;z-index:12;background:var(--sky);overflow:auto;padding:14px 16px 28px}
 #tro .in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 #tro .hoi{display:flex;align-items:center;gap:10px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:10px}
 #tro .hoi b{flex:1;font-size:1.6rem;line-height:1.1}
@@ -171,9 +171,9 @@ body.chi-en #svi{display:none}
 #troTien i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:var(--paper)}
 #troTien i.xong{background:var(--go)}
 .sw{width:44px;height:44px;position:relative}
-.sw.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.3rem;text-shadow:0 0 3px #000,0 0 2px #000}
+.sw.on::after{content:'✓';position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.3rem;text-shadow:0 0 3px #000,0 0 2px #000}
 #mauThem.on::after{content:''}
-#xoaHop{position:fixed;inset:0;z-index:13;display:grid;place-items:center;background:rgba(31,42,68,.55);padding:16px}
+#xoaHop{position:fixed;top:0;right:0;bottom:0;left:0;z-index:13;display:grid;place-items:center;background:rgba(31,42,68,.55);padding:16px}
 #xoaHop .xh{background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);padding:18px;text-align:center;width:min(360px,100%)}
 #xoaHop .xh-dau{font-size:1.5rem;font-weight:800;margin-bottom:14px}
 #xoaHop .xh-dau small{display:block;font-size:1rem;color:var(--muted)}
@@ -221,7 +221,7 @@ body.chi-en #svi{display:none}
 #caiDat{min-height:44px;padding:0 14px;border-radius:16px;border:3px solid var(--ink);background:var(--paper);font-weight:800;font-size:1rem;box-shadow:0 3px 0 var(--ink)}
 #gameBtn{min-height:52px!important;font-size:1.2rem!important;margin-bottom:14px!important}
 .chon-hinh{margin:2px 0 10px;font-size:1.2rem}
-#caiDatHop,#mauNho{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:rgba(31,42,68,.55);padding:14px}
+#caiDatHop,#mauNho{position:fixed;top:0;right:0;bottom:0;left:0;z-index:15;display:grid;place-items:center;background:rgba(31,42,68,.55);padding:14px}
 .cd-hop,.mn-hop{background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);padding:14px;width:min(520px,100%);max-height:90vh;overflow:auto}
 .cd-dau,.mn-dau{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 #caiDatDong,#mauDong{min-height:44px;padding:0 14px;border-radius:14px;border:3px solid var(--ink);background:var(--paper);font-weight:800;font-size:1rem}
@@ -265,7 +265,7 @@ body.dang-ve .chan-bq{display:none}
   .say .round:not(.nut-chu){width:44px!important;height:44px!important}   /* ==VA-XEMNET-12-10== không ép nút có chữ «↻ Xem nét» về 44 px (thầy bắt: chữ tràn) */
 }
 /* tờ giấy */
-#giayHop{position:fixed;inset:0;z-index:14;background:var(--sky);overflow-y:auto;overflow-x:hidden;padding:12px 14px 30px}
+#giayHop{position:fixed;top:0;right:0;bottom:0;left:0;z-index:14;background:var(--sky);overflow-y:auto;overflow-x:hidden;padding:12px 14px 30px}
 body.khoa-cuon{overflow:hidden}
 #giayHop .gh-dau{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;max-width:900px;margin:0 auto}
 #giayDong{flex-basis:100%;max-width:220px;min-height:44px;border-radius:14px;border:3px solid var(--ink);background:var(--paper);font-weight:800;font-size:1rem;text-align:left;padding:0 12px}

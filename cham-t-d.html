@@ -154,7 +154,8 @@ function toggleRec(){if(!rec)return;if(recognizing){rec.stop();return;}netRetry=
 function stopUI(){recognizing=false;clearTimeout(listenTimer);document.getElementById('mic').classList.remove('rec');}
 function nrm(t){return t.toLowerCase().replace(/[^a-z']/g,'').replace(/(.)\1+/g,'$1');}
 function toks(alts){return alts.join(' ').toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);}
-function hasTok(T,w){var n=nrm(w);for(var i=0;i<T.length;i++){if(T[i]===w||nrm(T[i])===n)return true;}return false;}
+var DONGAM_T9={"die":["dye"],"dough":["doe"],"tie":["thai"],"time":["thyme"],"toe":["tow"]};   /* ==VA-X2T9-31-12== máy nhận giọng hay viết từ đồng âm */
+function hasTok(T,w){return [w].concat(DONGAM_T9[w]||[]).some(function(v){var n=nrm(v);for(var i=0;i<T.length;i++){if(T[i]===v||nrm(T[i])===n)return true;}return false;});}
 function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));return d[m][n];}
 function judge(T,w,sib){if(hasTok(T,w))return 'ok';if(sib&&hasTok(T,sib))return 'no';var nw=nrm(w),best=99;for(var i=0;i<T.length;i++){var d=lev(nrm(T[i]),nw);if(d<best)best=d;}return best<=(nw.length<=4?1:2)?'near':'miss';}
 function grade(alts){

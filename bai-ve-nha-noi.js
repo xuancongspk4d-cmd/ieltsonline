@@ -1087,6 +1087,10 @@
     return ds.length;
   }
 
+  /* ==VA-X2V9-31-12== đổi slide thì bài em đang nghe lại phải dừng: thẻ nghe nằm ở slide cũ, em không còn nút để tắt mà thầy đã giảng tiếp */
+  try { D.addEventListener('slidedoi', function () { setTimeout(function () {
+    [].forEach.call(D.querySelectorAll('audio[data-tn]'), function (a) { var s = a.closest('section.slide'); if (s && !s.classList.contains('on') && !a.paused) a.pause(); });
+  }, 60); }); } catch (e) {}
   W.__thuNoi = { chay: chay, oNeo: oNeo, nutMau: nutMau, nutY: nutY,
                moTron: moTron, phatTieng: phatTieng, moc: 'VA-THUNOI2-15-09' };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', chay);

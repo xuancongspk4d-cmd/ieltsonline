@@ -405,6 +405,7 @@
       [[dung.bai], daHoc || [], moiBai].forEach(function(bs){
         if (ra.length < n) nhat(gom(bs, false));
       });
+      if (ra.length < n && dung.nhieuNgoai) nhat(khai.slice());   /* ==VA-DUYET268-28-12== */
       khai = null;
     }
     if (la) {
@@ -605,7 +606,7 @@
                chép `loai`, làm cả một luật không chạy suốt hai ngày. Trường
                nào cần dùng về sau thì chép NGAY tại chỗ gắn nó. */
           x.nghe = ds2[i2].nghe || '';
-          x.nhieu = ds2[i2].nhieu || null;   /* VA-NHIEUKHAI-23-12 · xem `nhieu()` */
+          x.nhieu = ds2[i2].nhieu || null; x.nhieuNgoai = !!ds2[i2].nhieu_ngoai;   /* VA-NHIEUKHAI-23-12 · xem `nhieu()` */
           break;
         }
       }

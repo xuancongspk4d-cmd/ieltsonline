@@ -92,6 +92,7 @@ a.back{display:inline-block;margin-top:22px;color:#22c1b6;font-weight:700;text-d
     <!-- VA-BUOC3-19-08 · tiêu đề hứa ba bước, trước đây màn hình chỉ có hai. -->
     <a class="btn gold" id="goTest" href="#">📝 Bước 3: Test ▸</a>
   </div>
+  <div class="t9Moi" style="margin-top:18px;border:1px solid rgba(244,192,79,.45);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55;color:#e2d3ef"><!-- ==VA-X2T9-31-12== -->Muốn thầy nghe và sửa trực tiếp?<br><a href="/lich-lop-mien-phi" style="color:#f4c04f;font-weight:700">🎙️ Buổi Zoom miễn phí tối Chủ nhật ▸</a><br><a href="/test-dau-vao" style="color:#f4c04f;font-weight:700">🧪 Kiểm tra trình độ miễn phí để xếp lớp ▸</a></div>
   <!-- VA-TAIKHONGNOP-19-08 · Ở ĐÂY TỪNG CÓ hộp mời em nộp điểm cho đội
        (tạo mã rồi dán vào nhóm Zalo cho thầy cộng tay). Đã gỡ:
        trang này không ghi vào `submissions`, nên đó là ĐƯỜNG ĐIỂM
@@ -102,7 +103,7 @@ a.back{display:inline-block;margin-top:22px;color:#22c1b6;font-weight:700;text-d
        không gửi đi đâu. -->
 </div>
 
-<div class="tip">💡 Mẹo: nghe cả 2 từ trong đầu trước khi chọn. Sai câu nào, bấm 🐢 nghe chậm lại — chú ý độ dài và độ căng của nguyên âm.</div>
+<div class="tip">💡 Mẹo: nghe cả 2 từ trong đầu trước khi chọn. Sai câu nào, bấm 🐢 nghe chậm lại <span id="t9Meo">— chú ý độ dài và độ căng của nguyên âm</span>.</div>
 <a class="back" href="phat-am-test">◂ Về trang chọn bài test &amp; luyện</a>
 </div>
 <script>
@@ -116,7 +117,7 @@ var PAIRS=[
  ["er-uh","ɜː","ʌ",1,[["bird","bud"],["girl","gull"],["shirt","shut"],["hurt","hut"],["burn","bun"],["turn","ton"],["sir","sun"],["search","such"],["burst","bust"],["third","thud"]],"kiem-tra-er-uh.html"],
  ["ei-e","eɪ","e",0,[["pain","pen"],["late","let"],["wait","wet"],["taste","test"],["gate","get"],["sale","sell"],["main","men"],["bait","bet"],["tale","tell"]],"kiem-tra-ei-e.html"],
  ["ai-oi","aɪ","ɔɪ",0,[["buy","boy"],["tie","toy"],["file","foil"],["nice","noise"],["smile","spoil"],["vice","voice"],["pint","point"],["sigh","soy"],["imply","employ"],["ally","alloy"]],"kiem-tra-ai-oi.html"],
- ["au-ou","aʊ","əʊ",0,[["now","no"],["town","tone"],["loud","load"],["house","hose"],["couch","coach"],["clown","clone"],["drown","drone"],["found","phoned"],["out","oat"],["known","noun"]],"kiem-tra-au-ou.html"],
+ ["au-ou","aʊ","əʊ",0,[["now","no"],["town","tone"],["loud","load"],["house","hose"],["couch","coach"],["clown","clone"],["drown","drone"],["found","phoned"],["out","oat"],["noun","known"]],"kiem-tra-au-ou.html"],
  ["ou-aw","əʊ","ɔː",0,[["bowl","ball"],["coal","call"],["low","law"],["bold","bald"],["boat","bought"],["so","saw"],["code","cord"],["coat","court"],["hole","hall"],["woke","walk"]],"kiem-tra-ou-aw.html"],
  ["ia-ea","ɪə","eə",0,[["here","hair"],["deer","dare"],["cheer","chair"],["mere","mare"],["fear","fair"],["ear","air"],["steer","stare"],["sheer","share"],["pier","pear"],["peer","pair"]],"kiem-tra-ia-ea.html"],
  ["s-sh","s","ʃ",2,[["sea","she"],["sip","ship"],["seat","sheet"],["same","shame"],["save","shave"],["sock","shock"],["self","shelf"],["sort","short"],["sign","shine"],["mess","mesh"]],"kiem-tra-s-sh.html"],
@@ -128,7 +129,7 @@ var PAIRS=[
  ["t-d","t","d",2,[["two","do"],["ten","den"],["time","dime"],["town","down"],["toe","dough"],["tie","die"],["train","drain"],["try","dry"],["bat","bad"],["hat","had"]],"kiem-tra-t-d.html"],
  ["z-zh","z·ʒ","lỗi s·ʃ",2,[["zip","sip"],["zoo","Sue"],["prize","price"],["eyes","ice"],["buzz","bus"],["rise","rice"],["peas","peace"],["plays","place"],["pleasure","pressure"],["vision","mission"]],"kiem-tra-z-zh.html"],
  ["ei-ai","eɪ","aɪ",0,[["day","die"],["lane","line"],["rate","right"],["fail","file"],["main","mine"],["late","light"],["say","sigh"],["pain","pine"],["wait","white"],["tame","time"]],"kiem-tra-ei-ai.html"],
- ["oi-au","ɔɪ","aʊ",0,[["foil","fowl"],["oil","owl"],["boy","bough"],["toil","towel"],["coy","cow"],["soy","sow"],["Roy","row"],["boil","bowel"]],"kiem-tra-oi-au.html"],
+ ["oi-au","ɔɪ","aʊ",0,[["foil","fowl"],["oil","owl"],["boy","bough"],["toil","towel"],["coy","cow"],["coil","cowl"],["oyster","ouster"],["boil","bowel"]],"kiem-tra-oi-au.html"],
  ["ou-ua","əʊ","ʊə",0,[["toe","tour"],["show","sure"],["low","lure"],["dough","dour"],["mow","moor"],["toad","toured"],["load","lured"]],"kiem-tra-ou-ua.html"],
 ];
 var N=10, curCode=null, curPair=null, qi=0, scoreOk=0, answered=false, quests=[], marks=[];
@@ -147,13 +148,14 @@ function pickVoice(){
 if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
 
 // ---------- phát từ: ưu tiên file mp3 (audio/<code>/w-<từ>.mp3), fallback TTS ----------
+var KHO_T9={'oi-au':{coil:'ai-oi',cowl:'ai-oi',oyster:'ai-oi',ouster:'ai-oi'},'aw-o':{court:'ou-aw'}};   /* ==VA-X2T9-31-12== từ có tiếng ở thư mục cặp khác */
 var wAudio=null;
 function playWord(rate){
   var w=quests[qi].answer;
   if(wAudio){wAudio.pause();wAudio=null;}
   if('speechSynthesis'in window)speechSynthesis.cancel();
   var safe=w.toLowerCase().replace(/[^a-z]/g,'');
-  var url='audio/'+curCode+'/w-'+safe+'.mp3';
+  var url='audio/'+((KHO_T9[curCode]||{})[safe]||curCode)+'/w-'+safe+'.mp3';
   wAudio=new Audio(url);
   wAudio.playbackRate=rate;
   wAudio.onerror=function(){speakWord(w,rate);};
@@ -185,13 +187,11 @@ function am(x){return x.slice(0,3)==='lỗi'?'đọc nhầm thành '+x.slice(4).
 function startQuiz(code){
   curCode=code; curPair=PAIRS.find(function(p){return p[0]===code;});
   try{history.replaceState(null,'','#'+code);}catch(_){location.hash=code;}
+  var pa=curPair[3]===2; $('t9Meo').textContent=pa?'— để ý chỗ phụ âm khác nhau: có rung họng không, hơi bật ra hay xì ra':'— chú ý độ dài và độ căng của nguyên âm';   /* ==VA-X2T9-31-12== */
   qi=0; scoreOk=0; quests=[]; marks=[];
   var words=curPair[4];
-  for(var i=0;i<N;i++){
-    var pr=words[Math.floor(Math.random()*words.length)];
-    var side=Math.random()<0.5?0:1;
-    quests.push({pair:pr, side:side, answer:pr[side]});
-  }
+  var tui=[]; words.forEach(function(pr){[0,1].forEach(function(s){tui.push({pair:pr, side:s, answer:pr[s]});});});   /* ==VA-X2T9-31-12== rút không trả lại: một vòng không lặp từ */
+  for(var i=0;i<N&&tui.length;i++) quests.push(tui.splice(Math.floor(Math.random()*tui.length),1)[0]);
   $('picker').style.display='none'; $('done').style.display='none'; $('quiz').style.display='block';
   showQ(); setTimeout(function(){playWord(1);},350);
 }
@@ -224,7 +224,7 @@ function finish(){
   $('dScore').textContent=scoreOk+'/10';
   var best=+(localStorage.getItem(bestKey(curCode))||0);
   if(scoreOk>best){localStorage.setItem(bestKey(curCode),scoreOk);}
-  $('dMsg').innerHTML=(scoreOk>=9?'🌟 Tai thính lắm! Qua bước 2 — luyện đọc câu nhé.':scoreOk>=7?'👍 Khá tốt — làm thêm 1 vòng cho chắc tai.':'💪 Chưa quen — bấm 🐢 nghe chậm và để ý độ dài nguyên âm, rồi thử lại.')+(scoreOk>best&&best>0?'<br>🏆 Kỷ lục mới! (cũ: '+best+'/10)':'');
+  $('dMsg').innerHTML=(scoreOk>=9?'🌟 Tai thính lắm! Qua bước 2 — luyện đọc câu nhé.':scoreOk>=7?'👍 Khá tốt — làm thêm 1 vòng cho chắc tai.':'💪 Chưa quen — bấm 🐢 nghe chậm và để ý '+(curPair[3]===2?'chỗ phụ âm khác nhau':'độ dài nguyên âm')+', rồi thử lại.')+(scoreOk>best&&best>0?'<br>🏆 Kỷ lục mới! (cũ: '+best+'/10)':'');
   $('goSpeak').href='cham-'+curCode+'.html';
   /* VA-BUOC3-19-08 · link test nằm sẵn ở PAIRS[i][5] cho cả 20 cặp nhưng trước
      nay không ai đọc. Đường lui dựng theo luật đặt tên — 20/20 cặp đang có đều

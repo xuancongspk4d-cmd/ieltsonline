@@ -234,8 +234,10 @@
   /* tiếng nằm ở R2 (audio.thaycong.com, giống _redirects /audio/*) — gọi thẳng để chạy cả trên nhánh thử (không có _redirects) */
   function tieng(f) { return 'https://audio.thaycong.com/' + String(f || '').replace(/^\/?(audio\/)?/, ''); }
   function slugTu(w) { return 'us_' + String(w || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') + '.mp3'; }
-  function docTu(w) {
-    var a = new Audio(tieng(slugTu(w))), roi = false;
+  /* ==VA-TUDOCSAI-24-12== ma: mã câu «G6U7|tv15» → chữ viết giống đọc khác theo Unit (doc-rieng.js) */
+  function docTu(w, ma) {
+    var r = ma && window.__docTep ? window.__docTep(String(ma).split('|')[0], w) : null;
+    var a = new Audio(tieng(r || slugTu(w))), roi = false;
     function hong() { if (roi) return; roi = true; try { var u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
     a.onerror = hong; a.play().catch(hong);
   }

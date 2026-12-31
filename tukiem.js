@@ -616,7 +616,7 @@
      từng ký tự với chữ ĐANG HIỆN trong ô không. */
   function pDapDang() {
     return anToan('Dạng đáp án', function () {
-      var ds = [].slice.call(D.querySelectorAll('[data-tu],[data-ans]'));
+      var ds = [].slice.call(D.querySelectorAll('[data-tu],[data-ans]')).filter(function (x) { return !(x.closest && x.closest('svg') && !x.closest('[data-qn]')); });   /* ==VA-TUKIEMGIA-29-12== hình bấm được, không chấm */
       if (!ds.length) return { ten: 'Dạng đáp án', tt: 'chua',
         vi: 'slide này không có ô đáp án khai sẵn' };
       var lech = [];
@@ -718,6 +718,7 @@
       var sl = D.querySelector('section.slide.on') || D.body;
       var ds = [].slice.call(sl.querySelectorAll('*')).filter(function (e) {
         if (!e.offsetParent && e !== D.body) return false;
+        if (e.closest && e.closest('details:not([open])') && !e.closest('summary')) return false;   /* ==VA-TUKIEMGIA2-31-12== khung đang đóng */
         if (e.children.length) return false;              /* chỉ ô chữ lá */
         return String(e.textContent || '').trim().length > 1;
       }).slice(0, 400);
@@ -788,6 +789,16 @@
   /* ⑦ NHÌN BẰNG MẮT, ba thứ rẻ đo cùng lúc: cỡ chữ ô chọn (VA-MENUCHU —
      lần thứ BA), tương phản (31/08 «tương phản vẫn lỗi»), trang kéo ngang
      (VA-KEONGANG 13/09). */
+  /* ==VA-TUKIEMGIA2-31-12== số câu đè lên ô chọn: 30/12 A2 LS Ch2 L2 slide 10, hiện «✅ x% · y/z» thì số câu trôi sang nút B. Đo ở slide đang mở */
+  function pSoDeNut() {
+    return anToan('Số câu không đè lên nút chọn', function () {
+      var s = D.querySelector('section.slide.on'), Q = s ? [].filter.call(s.querySelectorAll('.qno'), function (e) { return e.offsetParent; }) : [], N = s ? [].filter.call(s.querySelectorAll('.qopt,.tfbtn'), function (e) { return e.offsetParent; }) : [], xau = [];
+      if (!Q.length || !N.length) return { ten: 'Số câu không đè lên nút chọn', tt: 'chua', vi: 'slide này không có câu chọn đáp án' };
+      Q.forEach(function (q) { var a = q.getBoundingClientRect(); if (a.width < 4) return; if (N.some(function (n) { if (n.contains(q)) return false; var b = n.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 4 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4; })) xau.push(String(q.textContent).trim()); });
+      return { ten: 'Số câu không đè lên nút chọn', tt: xau.length ? 'xau' : 'ok', vi: xau.length ? 'số câu ' + xau.slice(0, 6).join(', ') + ' nằm đè lên ô chọn' : Q.length + ' số câu, không số nào đè lên ô chọn' };
+    });
+  }
+
   function pMatNhin() {
     return anToan('Nhìn bằng mắt', function () {
       var xau = [];
@@ -1117,7 +1128,7 @@
   var PHEP = [pLoi, pKhoa, pLop, pKhoiChay, pIdTrung, pCau, pLoiChu, pMoc,
               pAnh, pTieng, pMenu, pTran, pNut, pLoSom, pLoc, pGio, pDau,
               /* ==VA-TUKIEM7-20-09== đợt 3 */
-              pNeoHut, pQnLong, pDapDang, pDiemLech, pMocBuoi, pDeNhau,
+              pNeoHut, pQnLong, pDapDang, pDiemLech, pMocBuoi, pDeNhau, pSoDeNut,
               pMatNhin, pMayNgheo, pTiengChu, pNoiThat, pSlideNgoai,
               /* ==VA-DOSAU11-21-09== đợt 4 — hai phép đọc trạng thái thật */
               pSoMay, pDaiBang,
@@ -2657,6 +2668,7 @@
       var t = String(n.tagName || '').toLowerCase();
       if (t === 'script' || t === 'style' || t === 'template' || t === 'option' || t === 'textarea' || t === 'noscript') return;
       if (t === 'select' || t === 'input') { ra += '___'; return; }
+      if ((n.hasAttribute && n.hasAttribute('data-kh')) || /(^| )(spO|blank)( |$)/.test(n.className || '')) { ra += '___'; return; }   /* ==VA-SOIPHAYO-31-12== chỗ trống vẽ bằng <u data-kh> / <span class=spO> cũng là «___», không phải dấu cách */
       for (var c = n.firstChild; c; c = c.nextSibling) di(c);
     })(goc);
     return ra.replace(/\s+/g, ' ');
@@ -2678,7 +2690,7 @@
       var con = false, tran = false;
       for (var c = q.firstChild; c; c = c.nextSibling) {
         /* thẻ nghĩa Việt .vi («main opinion · ý chính») là mẩu riêng CÓ CHỦ Ý — không tính là thẻ con làm vỡ chữ */
-        if (c.nodeType === 1 && !(c.classList && c.classList.contains('vi'))) con = true;
+        if (c.nodeType === 1 && !(c.classList && (c.classList.contains('vi') || c.classList.contains('nDai')))) con = true;
         else if (c.nodeType === 3 && /\S/.test(c.nodeValue)) tran = true;
       }
       if (con && tran) ra.push(String(q.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40));
@@ -3321,7 +3333,7 @@
       var ds = [].slice.call(nay.querySelectorAll(
         'button,[role="button"],select,.g-chon,[data-act],.qopt,[data-tu],'
         + '.chip,.blank'))
-        .filter(daoDuoc).slice(0, 12);
+        .filter(daoDuoc).filter(function (x) { return !(x.closest && x.closest('[data-toi-nhan]')); }).slice(0, 12);   /* ==VA-TUKIEMGIA-29-12== nút chuyển slide: không bấm thử */
       for (var j = 0; j < ds.length; j++) {
         var r = bamThu(ds[j]);
         bam++;
@@ -3329,6 +3341,8 @@
                     .trim().slice(0, 12) || '(trong)';
         if (!r.con) mat.push(nhan(nay) + '·' + ten);
         else if (!r.phanUng) im++;
+        /* ==VA-TUKIEMGIA2-31-12== nút bấm vào là sang slide khác (thẻ bước ②③): quay về slide đang đo */
+        for (var qv = 0; qv < sl.length + 2; qv++) { var dg = D.querySelector('section.slide.on'); if (!dg || dg === nay) break; nhanPhim(sl.indexOf(dg) > sl.indexOf(nay) ? 'ArrowLeft' : 'ArrowRight'); if (D.querySelector('section.slide.on') === dg) break; }
       }
       /* ③ EM LÀM BÀI — TRẢ LỜI NGAY TRÊN SLIDE ĐANG MỞ, TRONG LƯỢT ĐI.
          ⚠ Đo ở cuối lượt thì chỉ còn slide cuối; 11:21 bản đếm cả deck
@@ -3346,6 +3360,7 @@
         else if (khong.length < 6) khong.push(nhan(nay) + ' câu ' + (qs2[m2].getAttribute('data-qn') || '?'));   /* VA-TUKIEMC3L3-11-12 nói câu NÀO */
       }
       nhanPhim('ArrowRight');
+      if (D.querySelector('section.slide.on') === nay) { nhanPhim('Escape'); nhanPhim('ArrowRight'); }   /* ==VA-TUKIEMGIA2-31-12B== màn phủ kín đang mở giữ phím mũi tên: Esc rồi đi tiếp */
     }
     /* ==VA-TUKIEM10-23-09== nói THẬT số slide đã đi — dòng cũ in
        «Đi hết 23 slide» trong khi lượt đi đứng yên ở slide đầu. */

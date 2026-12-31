@@ -71,7 +71,7 @@ a{color:var(--vang)}
     B.forEach(function(c){ c.dap = c.chon.indexOf(c.dich); }); }
   function phat(w, nut){ var cu = nut && nut.textContent;   /* ==VA-THUVAI-25-11== ⑤ báo đang phát / lỗi */
     function bao(t){ if (nut) nut.textContent = t; }
-    try { if (A) A.pause(); A = new Audio(AU + 'us_' + slug(w) + '.mp3');
+    try { if (A) A.pause(); A = new Audio(AU + (cap === 'aw-o' ? 'aw-o/w-' : 'us_') + slug(w) + '.mp3');   /* ==VA-TUDOCSAI-24-12== ɔː–ɒ: giọng Mỹ đọc caught = cot, nên bộ này phát giọng Anh */
       bao('🔊 Đang phát');   /* ==VA-THUVAI2-25-11== hiện ngay lúc bấm (tiếng cặp âm chỉ 0,6 s) */
       A.onplaying = function(){ bao('🔊 Đang phát'); }; A.onended = function(){ setTimeout(function(){ if (nut && nut.textContent === '🔊 Đang phát') bao(cu); }, 800); }; A.onerror = function(){ bao('Chưa phát được — bấm lại'); };
       A.play()['catch'](function(){ bao('Chưa phát được — bấm lại'); }); } catch (e) { bao('Chưa phát được — bấm lại'); } }

@@ -61,7 +61,7 @@
   function may(k, ruot, lop) { return '<div class="tlMay' + (lop || '') + '"><div>' + '<div class="tlTu"><i style="background:' + k.mau + '">' + k.hinh + '</i>' + esc(k.tu) + (lop == null ? '<small>now</small>' : '<b>' + k.so + '</b>') + '</div>' + ruot + '</div></div>'; }
   P.gan = function (goc, c) {
     css();
-    var gv = !!c.gv, v = { tin: '', thay: 0, lam: null }, b = 0, thu = {}, kq = '', tab = gv ? 'lop' : 'toi', xem = null, gui = '', bao = '', lo = false;
+    var gv = !!c.gv, v = { tin: '', thay: 0, lam: null }, b = 0, thu = {}, kq = '', nhipCv = 0, tab = gv ? 'lop' : 'toi', xem = null, gui = '', bao = '', lo = false;
     if (c.nho && P.TIN[c.nho.tin] && c.nho.thay && c.nho.lam != null && P.TIN[c.nho.tin].lam[c.nho.lam] && !P.TIN[c.nho.tin].lam[c.nho.lam][1]) { v = { tin: c.nho.tin, thay: 1, lam: c.nho.lam }; b = 3; if (c.daNop) { gui = dau(); kq = 'tiep'; } }
     function dau() { return JSON.stringify([v.tin, v.lam]); }
     function rong() { return !gv && goc.clientWidth >= 700 && goc.clientWidth > goc.clientHeight; }
@@ -77,8 +77,17 @@
     function la(x) {
       var k = P.TIN[x.v.tin], K = Object.keys(P.TIN);
       if (!gv) return '<div class="tlHai"><div>' + may(k, doan(k, 'xem')) + '</div><div>' + thuHtml(x.v) + '<div class="tlHang"><button type="button" class="tlNut" data-v="doc">🔊 Listen</button></div></div></div>';
-      return '<div class="tlLa">' + thuHtml(x.v) + '<div class="tlViec">👂 Which message is it? Type 1, 2 or 3.</div><div class="tlBaMay">' + K.map(function (i) { return may(P.TIN[i], doan(P.TIN[i], lo && i === x.v.tin ? 'xem' : 'tron'), lo ? (i === x.v.tin ? ' trung' : ' mo') : ''); }).join('') + '</div><div class="tlHang"><button type="button" class="tlNut" data-v="doc">🔊 Listen</button><button type="button" class="tlNut xanh" data-v="lo"' + (lo ? ' disabled' : '') + '>Show the message</button></div></div>';
+      return '<div class="tlLa">' + thuHtml(x.v) + '<div class="tlViec">👂 Which message is it? Tap 1, 2 or 3. <b class="tlDem"></b></div><div class="tlBaMay">' + K.map(function (i) { return may(P.TIN[i], doan(P.TIN[i], lo && i === x.v.tin ? 'xem' : 'tron'), lo ? (i === x.v.tin ? ' trung' : ' mo') : ''); }).join('') + '</div><div class="tlHang"><button type="button" class="tlNut" data-v="doc">🔊 Listen</button><button type="button" class="tlNut xanh" data-v="lo"' + (lo ? ' disabled' : '') + '>Show the message</button></div></div>';
     }
+    /* ==VA-X2N8-30-12== câu 👂 của slide nằm dưới bức tường nên thầy không bấm tới: mở một tấm khiên là hỏi lượt mới, «Show the message» là hiện số bạn, rời tường là đóng. Máy em đã gửi bài thì màn giúp Nam tự đóng để em thấy câu hỏi. */
+    function kh() { return D.querySelector('section.slide.on [data-tt-truoc] [data-chonvong]'); }
+    function bamKh(q) { var g = kh(), n = g && g.querySelector(q); if (n) n.click(); }
+    function dongKh() { var g = kh(); return !g || g.classList.contains('cvDong'); }
+    function hoiLop() { if (!gv || !kh()) return; bamKh('[data-cvvong]'); if (dongKh()) bamKh('[data-cvgap]'); }
+    function thoiHoi() { if (gv && !dongKh()) bamKh('[data-cvgap]'); }
+    function demKh() { var g = kh(), o = goc.querySelector('.tlDem'); if (!g || !o) return; var t = (g.querySelector('[data-cvdem]') || {}).textContent || ''; if (lo) t = [].map.call(g.querySelectorAll('.cvO'), function (x) { return x.getAttribute('data-v') + ' ' + (x.querySelector('.cvSo') || {}).textContent; }).join(' · '); if (o.textContent !== t) o.textContent = t; }
+    function doiEm() { var g = kh(); if (c.lop && gui && gui === dau() && g && g.style.display !== 'none') { W.__sangTao.dong(); setTimeout(function () { g.scrollIntoView({ block: 'center' }); }, 250); } }
+    nhipCv = setInterval(gv ? demKh : doiEm, 400);
     function hoi() { return '<div class="tlHoi">' + (b < 3 ? '<i style="background:' + (b === 1 ? '#c2372a' : '#0f8f7c') + '">' + b + '</i>' : '') + '<span>' + HOI[b] + '</span><button type="button" data-v="lui">‹ Back</button></div>'; }
     function namNoi(vui, t) { return '<div class="tlNam">' + P.nam(vui) + '<div>' + esc(t) + '</div></div>'; }
     function ve() {
@@ -103,15 +112,15 @@
     function chiaSe() { c.gui(JSON.parse(JSON.stringify(v)), function (loi) { if (loi) { gui = ''; bao = loi; } else { gui = dau(); bao = ''; } ve(); }); }
     goc.addEventListener('click', function (e) {
       var n = e.target.closest && e.target.closest('button'); if (!n || n.disabled || !goc.contains(n)) return; var k, i;
-      if (n.hasAttribute('data-xem')) { k = n.getAttribute('data-xem'); xem = c.ds().filter(function (x) { return x.id === k; })[0]; lo = false; ve(); cuon(); return; }
+      if (n.hasAttribute('data-xem')) { k = n.getAttribute('data-xem'); xem = c.ds().filter(function (x) { return x.id === k; })[0]; lo = false; ve(); cuon(); hoiLop(); return; }
       if (n.hasAttribute('data-t')) { v = { tin: n.getAttribute('data-t'), thay: 0, lam: null }; thu = {}; b = 1; kq = ''; bao = ''; ve(); cuon(); return; }
       if (n.hasAttribute('data-d')) { i = +n.getAttribute('data-d'); if (i === P.TIN[v.tin].nguy) { v.thay = 1; b = 2; } else thu[i] = 1; ve(); return; }
       if (n.hasAttribute('data-l')) { v.lam = +n.getAttribute('data-l'); if (P.TIN[v.tin].lam[v.lam][1]) kq = 'hong'; else b = 3; ve(); cuon(); return; }
       switch (n.getAttribute('data-v')) {
         case 'toi': case 'lop': xem = null; tab = n.getAttribute('data-v'); if (tab === 'toi' && kq === 'tiep') { b = 0; kq = ''; } break;
-        case 'tuong': xem = null; break;
-        case 'ke': var L = c.ds(), dang = xem.id; xem = L[(L.map(function (x) { return x.id; }).indexOf(dang) + 1) % L.length]; lo = false; break;
-        case 'lo': lo = true; break;
+        case 'tuong': xem = null; thoiHoi(); break;
+        case 'ke': var L = c.ds(), dang = xem.id; xem = L[(L.map(function (x) { return x.id; }).indexOf(dang) + 1) % L.length]; lo = false; hoiLop(); break;
+        case 'lo': lo = true; bamKh('[data-cvmo]'); break;
         case 'lui': b--; kq = ''; if (b < 2) { v.thay = 0; thu = {}; } v.lam = null; break;
         case 'thulai': v.lam = null; b = 2; kq = ''; break;
         case 'lai': b = 0; kq = ''; break;
@@ -124,7 +133,7 @@
     });
     var cu = rong(), doi = function () { if (rong() !== cu) { cu = rong(); ve(); } }; W.addEventListener('resize', doi);
     ve();
-    return { ve: ve, dong: function () { W.removeEventListener('resize', doi); }, moi: function () { if (!xem && tab === 'lop') ve(); }, mo: function (id, l) { xem = c.ds().filter(function (x) { return x.id === id; })[0]; lo = !!l; ve(); } };
+    return { ve: ve, dong: function () { clearInterval(nhipCv); thoiHoi(); W.removeEventListener('resize', doi); }, moi: function () { if (!xem && tab === 'lop') ve(); }, mo: function (id, l) { xem = c.ds().filter(function (x) { return x.id === id; })[0]; lo = !!l; ve(); } };
   };
   W.__sangTaoKho = W.__sangTaoKho || {};
   W.__sangTaoKho.tinlua = { gan: P.gan, hinh: function () { css(); return '<div class="tlHinh">' + Object.keys(P.TIN).map(function (i) { var k = P.TIN[i]; return may(k, '<div class="tlDoan">' + k.cau.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>', ''); }).join('') + '</div>'; }, em: '🛡️ Help Nam', gv: '👀 Our safety wall', thu: '🛡️ Try it', nen: '#f3f1ec', chu: function (v) { return P.phan(v).join(' '); }, ok: function (v) { var k = P.TIN[v.tin]; return !!(k && v.thay && v.lam != null && k.lam[v.lam] && !k.lam[v.lam][1]); } };
@@ -171,14 +180,14 @@
       + '&select=' + (gv ? 'student_id,' : '') + 'items,created_at&order=created_at.desc&limit=300', { headers: { apikey: k, Authorization: 'Bearer ' + k } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
-        if (my !== lanTai || !the || e !== the) return; loiLop = '';
+        if (my < tai.xong || !the || e !== the) return; tai.xong = my; loiLop = '';
         var toi = gv ? '' : nho(e).ma, moi = loc(d, e, !gv, toi), tl = {};
         if (gv) hs().forEach(function (s) { tl[s.id] = s; });
         moi.forEach(function (x) { var s = tl[x.id]; if (s) x.ten = ngan(s.name) || x.ten; });
         moi.sort(function (a, b) { return (b.id === toi) - (a.id === toi) || (Date.parse(a.t) - Date.parse(b.t)); });
         var dau = function (L) { return L.map(function (x) { return x.id + JSON.stringify(x.v); }).join('|'); }, khac = dau(moi) !== dau(ds); ds = moi;
         if (ctrl && khac) ctrl.moi(); bao(); demNut();
-      })['catch'](function () { if (my !== lanTai) return; loiLop = '⚠ Mất mạng — đang thử lại…'; bao(); });
+      })['catch'](function () { if (my < tai.xong) return; loiLop = '⚠ Mất mạng — đang thử lại…'; bao(); });
   }
   function bao() { var o = hop && hop.querySelector('#stBao'); if (o) { o.textContent = loiLop; o.style.display = loiLop ? '' : 'none'; } }
   function demNut() { var b = the && the.querySelector('.stDem'); if (b) b.textContent = ds.length ? ' · ' + ds.length : ''; }
@@ -225,7 +234,7 @@
     tai(); nhip = setInterval(function () { var s = the && the.closest('section'); if (!the || (s && !s.classList.contains('on') && W.getComputedStyle(s).display === 'none')) return dong(); tai(); }, 6000);
   }
   function dong(tuLui) {
-    clearInterval(nhip); lanTai++; if (!hop) return; if (ctrl && ctrl.dong) ctrl.dong(); hop.remove(); hop = null; ctrl = null; try { if (W.__azDung) W.__azDung(); } catch (e) {} veNut();
+    clearInterval(nhip); tai.xong = ++lanTai; if (!hop) return; if (ctrl && ctrl.dong) ctrl.dong(); hop.remove(); hop = null; ctrl = null; try { if (W.__azDung) W.__azDung(); } catch (e) {} veNut();
     try { if (tuLui !== true && W.history.state && W.history.state.stHop) W.history.back(); } catch (e) {}
   }
   function veNut() {

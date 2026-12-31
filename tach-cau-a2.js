@@ -18,7 +18,7 @@
     var B = {}; g.cau.forEach(function (r) { if (!/^A2(LS|RW)C\d+L\d$/.test(r[0])) return; var x = B[r[0]] = B[r[0]] || { t: r[3], cau: [] }; if (String(r[3]) < String(x.t)) x.t = r[3]; x.cau.push(CACH === 'cuoi' ? [r[0], r[1], r[4]] : r); });
     var k = Object.keys(B).sort(function (p, q) { return String(B[p].t) < String(B[q].t) ? -1 : 1; }), gom = function (l) { return dem([].concat.apply([], l.map(function (x) { return B[x].cau; })), dang); };
     var ds = [], n = gom(k.slice(-K)), s = k.length >= 2 * K ? so(gom(k.slice(-2 * K, -K)).c, n.c) : null;
-    if (s) ds.push('📈 Câu chọn đáp án, ' + LOI + ': ' + K + ' bài gần nhất <b>' + s.nay + '%</b> · ' + K + ' bài trước <b>' + s.truoc + '%</b> (' + s.chu + ')');
+    if (s) ds.push('📈 Câu chọn đáp án, ' + LOI + ': ' + K + ' bài gần nhất <b>' + s.nay + '%</b> · ' + K + ' bài trước <b>' + s.truoc + '%</b> (' + (/^chênh nhỏ/.test(s.chu) ? 'chưa đủ chênh để nói con tiến hay lùi' : s.chu) + ')');   /* ==VA-X2T8-31-12== ③ chỉ đổi chữ trang tiến bộ, báo cáo giữ nguyên */
     else if (k.length >= K && n.c.s >= IT) ds.push('📈 Câu chọn đáp án, ' + LOI + ': ' + K + ' bài gần nhất <b>' + pt(n.c) + '%</b>');
     if (k.length >= K && n.g.s >= IT) ds.push('✍️ Câu phải tự gõ từ: ' + (CACH === 'cuoi' ? 'đúng' : 'đúng ngay') + ' <b>' + n.g.d + '/' + n.g.s + '</b> câu <span class="tbNho">(khó hơn câu chọn)</span>');
     if (ds.length && CACH === 'dau' && new Date().toISOString() < HET) ds.push('<span class="tbNho">ℹ️ Từ cuối tháng 12/2026 trang chỉ tính lần trả lời đầu tiên. Trước đó tính cả lần sửa lại, nên số cũ thường cao hơn.</span>');

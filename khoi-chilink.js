@@ -431,6 +431,6 @@
   canh(); setInterval(canh, 700);
   /* ==VA-THUVAI-25-11== ③ trang dựng DOM xong là đổi ngay (trước: chờ nhịp 700 ms → form mã/PIN cũ còn nhận thao tác) — 10 giây đầu, gộp theo khung hình */
   try { var _hen = 0, _mo = new MutationObserver(function(){ if (_hen) return; _hen = requestAnimationFrame(function(){ _hen = 0; canh(); }); });
-    _mo.observe(D.documentElement, { childList: true, subtree: true }); setTimeout(function(){ _mo.disconnect(); }, 10000); } catch (e) {}
+    _mo.observe(D, { childList: true, subtree: true });   /* ==VA-RAOHTML5-19-12== */ setTimeout(function(){ _mo.disconnect(); }, 10000); } catch (e) {}
   W.__chiLinkCanh = canh;
 })();

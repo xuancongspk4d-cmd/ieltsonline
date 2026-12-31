@@ -7,7 +7,7 @@
   var BAI = {
     game: { ai: 'Huy', toc: '#2c3e63', ao: '#3f7fd0', post: 'Video games are a waste of time.', dong: ['homework is more important', 'we should play outside more'], khac: ['some games teach us new words', 'games help me relax after school'],
       hoi: [['What do you think about word games?', 'Word games? Good idea! I like them.'], ['What do you do after school?', 'After school? I play football with my brother.']] },
-    book: { ai: 'Mai', toc: '#5a2f1c', ao: '#d9608a', dai: 1, post: 'We don’t need paper books now.', dong: ['phones are easier to carry', 'we can find any story online'], khac: ['paper books are better for my eyes', 'it’s good to write notes in a paper book'],
+    book: { ai: 'Mai', toc: '#5a2f1c', ao: '#d9608a', dai: 1, post: 'We don’t need paper books anymore.', dong: ['phones are easier to carry', 'we can find any story online'], khac: ['paper books are better for my eyes', 'it’s good to write notes in a paper book'],
       hoi: [['What do you think about old storybooks?', 'Oh, I love old storybooks! Maybe I need some paper books.'], ['Where do you read stories?', 'On my phone, on the bus! It has all my stories.']] },
     early: { ai: 'Nam', toc: '#23211f', ao: '#e08a2c', post: 'Students should get up at 5 a.m. every day.', dong: ['the morning is a quiet time to study', 'we can do some exercise before school'], khac: ['we need eight hours of sleep', 'some students study late at night'],
       hoi: [['What do you think about 6 a.m.?', '6 a.m.? That’s a good idea too!'], ['What time do you go to bed?', 'At 9 p.m., so I’m never late for school.']] }
@@ -20,7 +20,10 @@
   function y(v) { return typeof v.y === 'string' ? v.y.trim().replace(/[.!?\s]+$/, '') : yDs(v)[v.y]; }
   function coY(v) { return typeof v.y === 'string' ? v.y.trim().length > 3 : v.y != null; }
   /* ba phần của câu trả lời */
-  function phan(v) { var m = MO[v.mo], t = coY(v) ? y(v) : ''; return [m[0], v.y === '🤫' ? '🤫 …' : t ? (m[2] || /[!.?]$/.test(m[0]) ? hoa(t) : t) + '.' : '', v.hoi === 0 || v.hoi === 1 ? BAI[v.bai].hoi[v.hoi][0] : '']; }
+  /* ==VA-MAYBAYHOI-29-12== em tự gõ câu hỏi */
+  function coH(v) { return v.hoi === 0 || v.hoi === 1 || (typeof v.hoi === 'string' && v.hoi.trim().length > 3); }
+  function dapH(v) { return typeof v.hoi === 'string' ? 'Good question! Let me think …' : BAI[v.bai].hoi[v.hoi][1]; }
+  function phan(v) { var m = MO[v.mo], t = coY(v) ? y(v) : ''; return [m[0], v.y === '🤫' ? '🤫 …' : t ? (m[2] || /[!.?]$/.test(m[0]) ? hoa(t) : t) + '.' : '', v.hoi === '🤫' ? '🤫 …?' : !coH(v) ? '' : typeof v.hoi === 'string' ? hoa(v.hoi.trim().replace(/[.!?\s]+$/, '')) + '?' : BAI[v.bai].hoi[v.hoi][0]]; }
 
   /* ───────────── HÌNH: kiểu giấy cắt ───────────── */
   function net(d, m, w) { return '<path d="' + d + '" fill="none" stroke="' + m + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
@@ -59,9 +62,9 @@
       + nha(92, 326, .86, '#f7c77e', '#d8653c', '<g><circle cy="6" r="21" fill="#ffd2a6"/><path d="M-24 40Q-22 26 0 26T24 40Z" fill="#7a5bd0"/><path d="M-22 4C-24-24 24-24 22 4C12-8-8-10-22 4Z" fill="#3a2418"/><circle cx="-7" cy="8" r="2.4" fill="#2a1a12"/><circle cx="7" cy="8" r="2.4" fill="#2a1a12"/>' + net('M-6 15Q0 20 6 15', '#8a3a22', 2.4) + '</g>')
       + nha(556, 322, .9, '#8cc3ea', '#3c68a8', mat(b, 0, 4, .86, kq === 'tiep' ? 1 : kq === 'roi' ? -1 : 0), kq === 'roi')
       + '<text x="92" y="348" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#17503a">You</text><text x="556" y="348" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="19" fill="#17503a">' + b.ai + '</text>'
-      + '<g class="mbBayGiay" transform="' + (kq === 'roi' ? 'translate(330 312)' : kq ? 'translate(498 232) rotate(14) scale(.58)' : n >= 3 ? 'translate(186 190) rotate(-24) scale(.92)' : 'translate(' + (n ? 300 : 300) + ' 196) scale(1.05)') + '"><g filter="url(#mbBong)">' + (kq === 'roi' ? vo(m) : '<g class="' + (n >= 3 ? 'mbLuot' : 'mbNhip') + '">' + giay(n, m, v.hoi === 0 || v.hoi === 1) + '</g>') + '</g></g></svg>';
+      + '<g class="mbBayGiay" transform="' + (kq === 'roi' ? 'translate(330 312)' : kq ? 'translate(498 232) rotate(14) scale(.58)' : n >= 3 ? 'translate(186 190) rotate(-24) scale(.92)' : 'translate(' + (n ? 300 : 300) + ' 196) scale(1.05)') + '"><g filter="url(#mbBong)">' + (kq === 'roi' ? vo(m) : '<g class="' + (n >= 3 ? 'mbLuot' : 'mbNhip') + '">' + giay(n, m, v.hoi != null) + '</g>') + '</g></g></svg>';
   }
-  W.__mayBay = { BAI: BAI, MO: MO, GIAY: GIAY, NEP: NEP, DEM: DEM, esc: esc, phan: phan, yDs: yDs, coY: coY, canh: canh, giay: giay, vo: vo, mat: mat, troi: troi, may: may };
+  W.__mayBay = { BAI: BAI, MO: MO, GIAY: GIAY, NEP: NEP, DEM: DEM, esc: esc, phan: phan, yDs: yDs, coY: coY, canh: canh, coH: coH, dapH: dapH, giay: giay, vo: vo, mat: mat, troi: troi, may: may };
 })(document, window);
 /* ==VA-MAYBAYKHUNG-24-12== khung bấm của máy bay giấy: trang em (chọn bài đăng → ba nếp gấp → gửi: năm lần chạm) và màn thầy (bầu trời của lớp → mở từng lá thư).
    P.gan(goc, { gv, ds: () => [{ id, ten, v }], gui: (v, xong), toi, doc: (chữ, nút, xong) }) */
@@ -104,7 +107,7 @@
     function thu(w) { return '<div class="mbThu">' + P.phan(w).map(function (t, i) { var xau = !i && P.MO[w.mo][2]; return t ? '<span style="background:' + (xau ? '#ffdcd3' : P.DEM[i]) + ';color:' + (xau ? '#a02a17' : ['#0a6153', '#8a5000', '#9a1f55'][i]) + '">' + esc(t) + '</span>' : ''; }).join(' ') + '</div>'; }
     function dauTrang() {
       var n = c.ds().length;
-      if (gv) return '<div class="mbDau"><h3>✈️ ' + (xem ? esc(xem.ten) + '’s reply' : 'Our class sky<small>' + n + (n === 1 ? ' plane' : ' planes') + '</small>') + '</h3>' + (xem ? '<button type="button" class="mbTab" data-v="troi">☁ All planes</button><button type="button" class="mbTab on" data-v="ke">Next plane ▸</button>' : '') + '</div>';
+      if (gv) return '<div class="mbDau"><h3>✈️ ' + (xem ? esc(xem.ten) + '’s reply' : 'Class replies<small>' + n + (n === 1 ? ' reply' : ' replies') + '</small>') + '</h3>' + (xem ? '<button type="button" class="mbTab" data-v="troi">☁ All replies</button><button type="button" class="mbTab on" data-v="ke">Next reply ▸</button>' : '') + '</div>';
       return '<div class="mbDau"><button type="button" class="mbTab' + (tab === 'toi' ? ' on' : '') + '" data-v="toi">✈️ My reply</button><button type="button" class="mbTab' + (tab === 'lop' ? ' on' : '') + '" data-v="lop"' + (gui ? '' : ' disabled') + '>👀 Class' + (gui && n ? ' (' + n + ')' : '') + '</button></div>';
     }
     function troi() {   /* rải máy bay theo hàng so le, không đè nhau */
@@ -116,7 +119,7 @@
         }).join('') + '</div>';
     }
     function la(x) {
-      var w = x.v, k = P.BAI[w.bai], h = '<div class="mbCanh">' + P.canh(w, 3, 'tiep') + (noi ? '<div class="mbNoi">' + esc(k.hoi[w.hoi][1]) + '</div>' : '') + '</div>';
+      var w = x.v, k = P.BAI[w.bai], h = '<div class="mbCanh">' + P.canh(w, 3, 'tiep') + (noi ? '<div class="mbNoi">' + esc(P.dapH(w)) + '</div>' : '') + '</div>';
       var p = post(w.bai) + thu(w), viec = '<div class="mbViec">💬 Answer ' + esc(x.ten) + '’s question in the chat.<small>' + esc(x.ten) + ' reads the reply aloud first. Everyone listens for the question.</small></div>';
       var nut = '<div class="mbHang"><button type="button" class="mbNut" data-v="doc">🔊 Listen</button><button type="button" class="mbNut xanh" data-v="noi"' + (noi ? ' disabled' : '') + '>What does ' + k.ai + ' say?</button></div>';
       return gv ? '<div class="mbLa"><div>' + h + nut + '</div><div>' + p + viec + '</div></div>' : rong() ? '<div class="mbHai"><div>' + h + '</div><div>' + p + nut + '</div></div>' : p + '<div style="height:10px"></div>' + h + nut + '<div class="mbBao"></div>';
@@ -127,17 +130,17 @@
     function chon() {
       if (b === 1) return '<div class="mbDs">' + Object.keys(P.MO).map(function (k) { return nutCau(P.MO[k][0] + (/[!.?]$/.test(P.MO[k][0]) ? '' : ' …'), 'mo', k, v.mo === k); }).join('') + '</div>';
       if (b === 2) return '<div class="mbDs">' + P.yDs(v).map(function (t, i) { return nutCau('… ' + t + '.', 'y', i, v.y === i); }).join('') + (go || typeof v.y === 'string' ? '<div class="mbViet"><input type="text" maxlength="70" placeholder="… my idea" value="' + (typeof v.y === 'string' ? esc(v.y) : '') + '"><button type="button" data-v="viet">OK</button></div>' : '<button type="button" class="mbCau mbTu" data-v="tu">✏️ My own idea</button>') + '</div>';
-      return '<div class="mbDs">' + P.BAI[v.bai].hoi.map(function (h, i) { return nutCau(h[0], 'hoi', i, v.hoi === i); }).join('') + '</div>';
+      return '<div class="mbDs">' + P.BAI[v.bai].hoi.map(function (h, i) { return nutCau(h[0], 'hoi', i, v.hoi === i); }).join('') + (go || typeof v.hoi === 'string' ? '<div class="mbViet"><input type="text" maxlength="70" placeholder="My question …?" value="' + (typeof v.hoi === 'string' ? esc(v.hoi) : '') + '"><button type="button" data-v="viet">OK</button></div>' : '<button type="button" class="mbCau mbTu" data-v="tu">✏️ My own question</button>') + '</div>';
     }
     function ve() {
       if (c.luu && !gv) c.luu(v);
       var h = dauTrang();
       if (xem) h += la(xem);
       else if (tab === 'lop') h += troi();
-      else if (b === 0) h += '<div class="mbHoi mbHoi1">Choose a post and answer it.</div><div class="mbDs mbBa">' + Object.keys(P.BAI).map(function (k) { return '<button type="button" class="mbCau" data-k="bai" data-g="' + k + '" style="display:flex;gap:12px;align-items:center"><span style="flex:none;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#cfe9f3;display:block">' + avatar(k) + '</span><span><small style="display:block;font-size:14px;color:#4b7280">' + P.BAI[k].ai + '</small>' + esc(P.BAI[k].post) + '</span></button>'; }).join('') + '</div>';
+      else if (b === 0) h += '<div class="mbHoi mbHoi1">Choose a post and answer it.</div><div class="mbDs mbBa">' + Object.keys(P.BAI).filter(function (k) { return k !== 'game'; }).map(function (k) { return '<button type="button" class="mbCau" data-k="bai" data-g="' + k + '" style="display:flex;gap:12px;align-items:center"><span style="flex:none;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#cfe9f3;display:block">' + avatar(k) + '</span><span><small style="display:block;font-size:14px;color:#4b7280">' + P.BAI[k].ai + '</small>' + esc(P.BAI[k].post) + '</span></button>'; }).join('') + '</div>';
       else {
         var n = b === 4 || kq === 'tiep' ? 3 : b - 1, ai = P.BAI[v.bai].ai;
-        h += '<div class="mbHai"><div>' + post(v.bai) + '<div class="mbCanh">' + P.canh(v, n, kq) + (kq ? '<div class="mbNoi' + (kq === 'roi' ? ' xau' : '') + '">' + (kq === 'roi' ? '🚪 ' + ai + ' left the chat.' : esc(P.BAI[v.bai].hoi[v.hoi][1])) + '</div>' : '') + '</div></div><div>' + (v.mo ? thu(v) : '');
+        h += '<div class="mbHai"><div>' + post(v.bai) + '<div class="mbCanh">' + P.canh(v, n, kq) + (kq ? '<div class="mbNoi' + (kq === 'roi' ? ' xau' : '') + '">' + (kq === 'roi' ? '🚪 ' + ai + ' left the chat.' : esc(P.dapH(v))) + '</div>' : '') + '</div></div><div>' + (v.mo ? thu(v) : '');
         if (kq === 'roi') h += '<div class="mbBao xau">Be kind when you disagree.</div><div class="mbHang"><button type="button" class="mbNut chinh" data-v="thulai">↺ Try again</button></div>';
         else if (kq === 'tiep') h += '<div class="mbBao">' + (bao || (c.thu ? ai + ' answers. The chat keeps going!' : gui === dau() ? (c.lop ? '✓ Sent. Now look at your teacher’s screen.' : '✓ Sent to your class.') : '⏳ …')) + '</div><div class="mbHang">' + (c.lop && gui === dau() ? '' : c.thu ? '<button type="button" class="mbNut" data-v="lai">↺ Try again</button>' : gui === dau() ? '<button type="button" class="mbNut" data-v="lop">👀 See the class</button>' : '<button type="button" class="mbNut chinh" data-v="gui">📤 Send again</button>') + '</div>';
         else if (b === 4) h += hoi() + '<div class="mbHang" style="margin-top:4px"><button type="button" class="mbNut" data-v="doc">🔊 Listen</button><button type="button" class="mbNut chinh" data-v="phong"' + (bay ? ' disabled' : '') + '>✈️ Send it!</button></div>';
@@ -149,7 +152,7 @@
       var i = goc.querySelector('.mbViet input'); if (i) i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); viet(); } });
     }
     function chiaSe() { c.gui(JSON.parse(JSON.stringify(v)), function (loi) { if (loi) { gui = ''; bao = loi; } else { gui = dau(); bao = ''; } ve(); }); }
-    function viet() { var i = goc.querySelector('.mbViet input'), t = i ? i.value.replace(/\s+/g, ' ').trim() : ''; if (t.length < 4) { if (i) i.focus(); return; } v.y = t; go = false; b = v.hoi != null ? 4 : 3; kq = ''; ve(); cuon(); }
+    function viet() { var i = goc.querySelector('.mbViet input'), t = i ? i.value.replace(/\s+/g, ' ').trim() : ''; if (t.length < 4) { if (i) i.focus(); return; } if (b === 3) v.hoi = t; else v.y = t; go = false; b = v.hoi != null ? 4 : 3; kq = ''; ve(); cuon(); }
     function cuon() { var h = goc.querySelector('.mbHop'); if (h) h.scrollTop = 0; }
     /* đường bay: từ cửa sổ của em sang cửa sổ của bạn */
     function phong() {
@@ -186,7 +189,7 @@
         else if (k === 'mo') {
           w = P.MO[v.mo] && P.MO[v.mo][1] === P.MO[g][1]; v.mo = g; if (P.MO[g][2]) { roi(); return; }
           if (typeof v.y !== 'string' && !w) v.y = null; b = !P.coY(v) ? 2 : v.hoi == null ? 3 : 4;
-        } else { v[k] = +g; b = k === 'y' && v.hoi == null ? 3 : 4; }
+        } else { v[k] = +g; go = false; b = k === 'y' && v.hoi == null ? 3 : 4; }
         kq = ''; bao = ''; ve(); cuon(); return;
       }
       switch (n.getAttribute('data-v')) {
@@ -210,7 +213,7 @@
     ve();
     return { ve: ve, dong: function () { W.removeEventListener('resize', doi); }, moi: function () { if (!xem && tab === 'lop') ve(); }, mo: function (id, l) { xem = c.ds().filter(function (x) { return x.id === id; })[0]; noi = !!l; ve(); } };
   };
-  W.__sangTaoKho.maybay = { gan: P.gan, hinh: function () { css(); return '<div class="mbCanh" style="margin:0">' + P.canh({ bai: 'game', mo: 'point', y: 0, hoi: 0, mau: 1 }, 3, '') + '</div>'; }, em: '✈️ Make my reply', gv: '👀 Our class sky', thu: '✈️ Try it', nen: '#eef7f6', che: function (v) { return { bai: v.bai, mo: v.mo, y: typeof v.y === 'string' ? '🤫' : v.y, hoi: v.hoi, mau: v.mau }; }, chu: function (v) { return P.phan(v).filter(Boolean).join(' '); }, ok: function (v) { return !!(P.BAI[v.bai] && P.MO[v.mo] && !P.MO[v.mo][2] && P.coY(v) && (v.hoi === 0 || v.hoi === 1) && (typeof v.y !== 'string' || v.y.length <= 70)); } };
+  W.__sangTaoKho.maybay = { gan: P.gan, hinh: function () { css(); return '<div class="mbCanh" style="margin:0">' + P.canh({ bai: 'game', mo: 'point', y: 0, hoi: 0, mau: 1 }, 3, '') + '</div>'; }, em: '✈️ Make my reply', gv: '👀 Class replies', thu: '✈️ Try it', nen: '#eef7f6', che: function (v) { return { bai: v.bai, mo: v.mo, y: typeof v.y === 'string' ? '🤫' : v.y, hoi: typeof v.hoi === 'string' ? '🤫' : v.hoi, mau: v.mau }; }, chu: function (v) { return P.phan(v).filter(Boolean).join(' '); }, ok: function (v) { return !!(P.BAI[v.bai] && P.MO[v.mo] && !P.MO[v.mo][2] && P.coY(v) && P.coH(v) && (typeof v.y !== 'string' || v.y.length <= 70) && (typeof v.hoi !== 'string' || v.hoi.length <= 70)); } };
 })(document, window);
 /* ==VA-SANGTAO-24-12== khung chung của các hoạt động sáng tạo (rạp bóng, máy bay giấy …): nút trên slide · mở kín màn · nhớ bài đang làm · chia sẻ · màn thầy thấy cả lớp.
    Slide có <div data-sangtao="rapbong" data-o="S17R"></div> thì khung tự gắn nút. Hoạt động tự khai vào W.__sangTaoKho[mã] = { gan, em, gv, thu, nen, chu(v), ok(v), che(v) }.
@@ -254,14 +257,14 @@
       + '&select=' + (gv ? 'student_id,' : '') + 'items,created_at&order=created_at.desc&limit=300', { headers: { apikey: k, Authorization: 'Bearer ' + k } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
-        if (my !== lanTai || !the || e !== the) return; loiLop = '';
+        if (my < tai.xong || !the || e !== the) return; tai.xong = my; loiLop = '';
         var toi = gv ? '' : nho(e).ma, moi = loc(d, e, !gv, toi), tl = {};
         if (gv) hs().forEach(function (s) { tl[s.id] = s; });
         moi.forEach(function (x) { var s = tl[x.id]; if (s) x.ten = ngan(s.name) || x.ten; });
         moi.sort(function (a, b) { return (b.id === toi) - (a.id === toi) || (Date.parse(a.t) - Date.parse(b.t)); });
         var dau = function (L) { return L.map(function (x) { return x.id + JSON.stringify(x.v); }).join('|'); }, khac = dau(moi) !== dau(ds); ds = moi;
         if (ctrl && khac) ctrl.moi(); bao(); demNut();
-      })['catch'](function () { if (my !== lanTai) return; loiLop = '⚠ Mất mạng — đang thử lại…'; bao(); });
+      })['catch'](function () { if (my < tai.xong) return; loiLop = '⚠ Mất mạng — đang thử lại…'; bao(); });
   }
   function bao() { var o = hop && hop.querySelector('#stBao'); if (o) { o.textContent = loiLop; o.style.display = loiLop ? '' : 'none'; } }
   function demNut() { var b = the && the.querySelector('.stDem'); if (b) b.textContent = ds.length ? ' · ' + ds.length : ''; }
@@ -308,7 +311,7 @@
     tai(); nhip = setInterval(function () { var s = the && the.closest('section'); if (!the || (s && !s.classList.contains('on') && W.getComputedStyle(s).display === 'none')) return dong(); tai(); }, 6000);
   }
   function dong(tuLui) {
-    clearInterval(nhip); lanTai++; if (!hop) return; if (ctrl && ctrl.dong) ctrl.dong(); hop.remove(); hop = null; ctrl = null; try { if (W.__azDung) W.__azDung(); } catch (e) {} veNut();
+    clearInterval(nhip); tai.xong = ++lanTai; if (!hop) return; if (ctrl && ctrl.dong) ctrl.dong(); hop.remove(); hop = null; ctrl = null; try { if (W.__azDung) W.__azDung(); } catch (e) {} veNut();
     try { if (tuLui !== true && W.history.state && W.history.state.stHop) W.history.back(); } catch (e) {}
   }
   function veNut() {

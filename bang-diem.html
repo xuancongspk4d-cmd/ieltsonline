@@ -15,7 +15,7 @@ html,body{height:100%}
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);
 background:radial-gradient(130% 100% at 85% 108%,#123f45 0%,#241041 55%,#1c0a30 100%);
 padding:14px 18px 10px;overflow:hidden;display:flex;flex-direction:column;height:100vh}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#fx{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:50}
 /* ---------- đầu trang ---------- */
 .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;flex:0 0 auto}
 .hd .t{font-size:clamp(17px,2.1vw,28px);font-weight:800;color:var(--gold)}
@@ -154,6 +154,7 @@ html.mau-tq{
   color:var(--mut); font-weight:600; font-size:.86em; }
 .bcbang th.n,.bcbang td.n{ text-align:right; font-variant-numeric:tabular-nums; }
 .bcbang tr+tr td{ border-top:1px solid rgba(255,255,255,.07); }
+.bcbang:has(tr:nth-child(12)) th,.bcbang:has(tr:nth-child(12)) td{ padding-top:1px; padding-bottom:1px; line-height:1.3; }   /* ==VA-X2T3-31-12== từ mười một em: đủ một màn */
 .bcbang tr.sang td{ background:rgba(248,201,92,.13); color:var(--gold);
   font-weight:700; }
 .bcbang td.L{ color:var(--gold); } .bcbang td.D{ color:var(--teal); }
@@ -234,7 +235,7 @@ var CUR=LESSON;                              /* bài đang xem — đổi đư�
 function ckey(){return 'bd-cfg-'+(CUR||'auto');}
 function loadCfg(){
   var o=null; try{o=JSON.parse(localStorage.getItem(ckey())||'null');}catch(e){}
-  if(!o||typeof o!=='object')o={mode:(MINS>0?String(MINS):MAC_DINH_CUA),mark:0,wc:70,lan:'dau'};
+  if(!o||typeof o!=='object')o={mode:(MINS>0?String(MINS):MAC_DINH_CUA),mark:0,wc:70,lan:laTongQuat(CUR)?'cuoi':'dau'};   /* ==VA-X2Q5-31-12== Tổng Quát: lần gần nhất, như deck (VA-PHANCUOI-20-09) */
   if(Q.get('w'))o.wc=+Q.get('w');            /* link từ công cụ của thầy áp tỉ lệ luôn */
   if(!o.wc)o.wc=70;
   if(o.mark&&Date.now()-o.mark>12*3600000){o.mark=0;if(o.mode==='mark')o.mode=(MINS>0?String(MINS):'0');}
@@ -315,7 +316,7 @@ function diemToiDa(){ var g=0; for(var i=1;i<=5;i++) g+=i; return 5+5+5+g+10; }
    ⚠ Phần chưa ai nộp thì KHÔNG vào mẫu số. Bảng chỉ biết những gì lớp đã làm. */
 /* ==VA-BANGB1XH-26-09== · B1 cũng là khoá Tổng Quát (cùng máy tính điểm __a2Tinh, cùng thang đo được).
    Trước 26/09 regex chỉ nhận A1/A2 → bài B1 bị tính theo thang Phát Âm. */
-function laTongQuat(l){ return /^(A[12]|B1)/.test(String(l||'').toUpperCase()); }
+function laTongQuat(l){ return /^(A[0-2]|B[12]|GIA)/.test(String(l||'').toUpperCase()); }   /* ==VA-X2T3-31-12== thêm A0, B2, lớp Chủ Nhật: em cũng nộp từng phần */
 function toiDaDoDuoc(per){
   var m = {};
   Object.keys(per||{}).forEach(function(k){
@@ -515,9 +516,11 @@ function supaRows(lesson){
   var goc=String(lesson).toUpperCase().replace(/-[A-D]$/,'');      /* PA-E-AE-A → PA-E-AE */
   var u=SB_URL+'/rest/v1/submissions?or=(lesson.like.'+encodeURIComponent(goc+'%')
        +',lesson.eq.'+encodeURIComponent('GAME-'+goc)+')'
-       +'&select=student_id,class_id,lesson,right_cnt,total_cnt,items,created_at&order=created_at&limit=900';
+       +'&select=student_id,class_id,lesson,right_cnt,total_cnt,items,created_at&order=created_at.desc&limit=900'   /* ==VA-X2T3-31-12== mới nhất trước; pull() tự xếp lại theo giờ */;
   return fetch(u,{headers:sbHead()}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
    .then(function(rows){
+     /* ==VA-X2Q5-31-12== link kèm ?lop= thì chỉ lấy bài của lớp ấy: hai lớp học cùng bài trong một ngày không lẫn tên nhau */
+     if(LOP_GHIM && LOP_SUPA) rows=rows.filter(function(x){ return !x.class_id || x.class_id===LOP_SUPA; });
      /* lớp nào có nhiều bài nộp nhất thì coi là lớp đang chiếu */
      var dem={}; rows.forEach(function(x){ if(x.class_id) dem[x.class_id]=(dem[x.class_id]||0)+1; });
      var top=Object.keys(dem).sort(function(a,b){ return dem[b]-dem[a]; })[0];
@@ -534,7 +537,7 @@ function supaRows(lesson){
      return fetch(SB_URL+'/rest/v1/students?id=in.('+ds.join(',')+')&select=id,name,team',{headers:sbHead()})
       .then(function(r){ return r.ok?r.json():[]; })
       .then(function(st){
-        var by={}; st.forEach(function(x){ by[x.id]=x; });
+        var by={}, trung={}; st.sort(function(a,b){ return String(a.id)<String(b.id)?-1:1; }).forEach(function(x){ var t=String(x.name||'').trim().toLowerCase(); trung[t]=(trung[t]||0)+1; if(trung[t]>1) x.name=String(x.name).trim()+' ('+trung[t]+')'; by[x.id]=x; });   /* ==VA-X2T3-31-12== trùng cả họ tên thì em thứ hai mang (2) */
         return rows.map(function(x){
           var s0=by[x.student_id]||{};
           var it=(x.items||[])[0];
@@ -543,6 +546,8 @@ function supaRows(lesson){
                    name: laGame ? (it.doi==='L'?'Lions':'Dolphins') : (s0.name||''),
                    team: laGame ? it.doi : (s0.team||''),
                    score: laGame ? ((+x.right_cnt||0)+'/0') : ((+x.right_cnt||0)+'/'+(+x.total_cnt||0)),
+                   /* ==VA-X2Q5-31-12== từng câu có chấm, để gộp nhiều lượt nộp từng phần của bài Tổng Quát */
+                   cau: laGame ? null : (Array.isArray(x.items)?x.items:[]).filter(function(y){ return y && (y.ok===true||y.ok===false) && y.q!=null && y.q!=='' && y.q!=='poll'; }).map(function(y){ return [String(y.q), y.ok]; }),
                    when: x.created_at };
         }).filter(function(r){ return r.name; });
       });
@@ -868,6 +873,18 @@ function pull(){
       var nm=String(r.name||'').trim(); if(!nm)return;
       var p=String(r.score||'').split('/'),rt=+p[0]||0,tt=+p[1]||0; if(!tt)return;
       var k=nm.toLowerCase()+'|'+L;
+      /* ==VA-X2Q5-31-12== Tổng Quát: em bấm 📤 sau MỖI phần nên một lượt chỉ có mấy câu. Gộp theo từng câu; ô «Khi nộp nhiều lần» chọn câu trả lời nào của câu ấy.
+         Lượt làm ở nhà không vào bảng thi đua trên lớp (luật VA-NHA-18-08). Dòng cũ không có danh sách câu thì đi đường cũ. */
+      if(laTongQuat(L)&&/-NHA$/.test(L))return;
+      if(laTongQuat(L)&&r.cau&&r.cau.length){
+        var L1=CFG.lan||'cuoi', c1=per[k], e1;
+        if(!c1){ c1=per[k]={name:nm,team:String(r.team||'').toUpperCase(),rt:0,tt:0,tries:0,when:tt0,dc:diemCau(L),cau:{}}; c1.ev={k:k,name:nm,rt:0,tt:0,when:0}; ev.push(c1.ev); }
+        if(!c1.cau)c1.cau={};
+        r.cau.forEach(function(y){ var cu=c1.cau[y[0]]; if(!cu||(L1==='cao'?(y[1]&&!cu.ok):L1==='dau'?tt0<cu.when:tt0>=cu.when)) c1.cau[y[0]]={ok:y[1],when:tt0}; });
+        c1.rt=0; c1.tt=0; Object.keys(c1.cau).forEach(function(q){ c1.tt++; if(c1.cau[q].ok)c1.rt++; });
+        c1.tries++; e1=c1.ev; if(e1){ e1.rt=c1.rt; e1.tt=c1.tt; e1.when=Math.max(e1.when,isFinite(tt0)?tt0:Date.now()); }
+        return;
+      }
       if(!per[k]){per[k]={name:nm,team:String(r.team||'').toUpperCase(),rt:rt,tt:tt,tries:0,when:tt0,
                           dc:diemCau(L)};   /* dc = điểm mỗi câu của NHÃN này */
         ev.push({k:k,name:nm,rt:rt,tt:tt,when:isFinite(tt0)?tt0:Date.now()});}
@@ -1010,6 +1027,7 @@ function pull(){
       var bd=document.getElementById('board'); if(!bd) return;
       var on=laTongQuat(lesson);
       bd.classList.toggle('bcot', on);
+      var nb=document.getElementById('dongBoBtn'); if(nb) nb.style.display=on?'none':'';   /* ==VA-X2T3-31-12== trang em Tổng Quát không đọc điểm đội từ đây: ẩn nút cho khỏi báo «học sinh đã thấy» */
       if(on) bd.insertAdjacentHTML('beforeend',
         bcBang(list, per, THANG_BAI, String(lesson||'').toUpperCase()));
     })();

@@ -39,7 +39,8 @@ code{background:#ecf1f9;padding:2px 6px;border-radius:6px;word-break:break-all}
   <h1>🔑 Góc giáo viên — trang thầy</h1>
   <div id="bao"></div>
   <section class="the" id="mVao" hidden>
-    <input type="email" id="email" placeholder="email của thầy" style="width:100%"><p><button class="chinh" id="gui">Gửi link đăng nhập</button></p>
+    <input type="email" id="email" placeholder="email của thầy" style="width:100%"><p><button class="chinh" id="gui">Gửi mã đăng nhập</button> <button type="button" id="daCoMa">Đã có mã? Nhập mã</button></p>
+    <div id="oMa" hidden><!-- ==VA-GVPTTHAYMA-29-12== --><p class="mo">Gõ 6 chữ số trong thư <b>mới nhất</b> (hết hạn sau 1 giờ, dùng một lần).</p><input id="maSo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 chữ số" style="width:100%"><p><button class="chinh" id="xnMa">Xác nhận và đăng nhập</button></p></div>
   </section>
   <section class="the" id="mToi" hidden></section>
   <section id="mThay" hidden>
@@ -72,7 +73,13 @@ code{background:#ecf1f9;padding:2px 6px;border-radius:6px;word-break:break-all}
     if (t.la_thay) { $('mThay').hidden = false; taiDs(); taiSoLieu(); taiBaoCau(); taiSoTuan(); kiemKhoa(); taiVi(); }
   }, function (e) { bao(e.message, true); });
   $('email').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('gui').click(); } });   /* ==VA-GVPTENTER-08-12== */
-  $('gui').onclick = function () { G.guiLink($('email').value.trim()).then(function () { bao('Đã gửi link — mở hộp thư.'); }, function (e) { bao(e.message, true); }); };
+  $('gui').onclick = function () { G.guiLink($('email').value.trim()).then(function () { bao('Đã gửi mã. Mở thư, gõ 6 chữ số vào ô bên dưới.'); moMa(); }, function (e) { bao(e.message, true); }); };
+  /* ==VA-GVPTTHAYMA-29-12== */
+  function moMa() { $('oMa').hidden = false; try { $('maSo').focus(); } catch (e) {} }
+  $('daCoMa').onclick = function () { if (!/^\S+@\S+\.\S+$/.test($('email').value.trim())) return bao('Gõ email đã nhận thư trước đã.', true); bao(''); moMa(); };
+  $('xnMa').onclick = function () { var n = this, ma = $('maSo').value.replace(/\D/g, ''); if (ma.length !== 6) return bao('Mã có đúng 6 chữ số.', true); n.disabled = true;
+    G.xacNhanMa($('email').value.trim(), ma).then(function () { location.reload(); }, function (e) { n.disabled = false; bao(e.message, true); }); };
+  $('maSo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('xnMa').click(); } });
 
   /* VA-GVPT10MUC-08-12 ⑨: số liệu chung + danh sách báo câu sai */
   function taiSoLieu() {
