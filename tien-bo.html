@@ -518,11 +518,12 @@ a.nutOn.nutEx .exDiem{color:#f4c04f;font-weight:700}
   }, false);
   function loi(t){
     noi('<div class="the loi"><h2>Không mở được trang</h2><p class="mo">'
-        + esc(t) + '</p><p class="mo">Phụ huynh vui lòng nhắn thầy để nhận lại link nhé.</p></div>');
+        + esc(t) + '</p><p class="mo">Anh/chị mở lại tin nhắn của thầy và bấm thẳng vào link. Nếu chép link, nhớ chép đủ tới chữ cuối.</p>'
+        + '<p class="mo">Vẫn không mở được: <a href="https://zalo.me/0982830711" target="_blank" rel="noopener" style="color:#f8c95c;font-weight:800">nhắn Zalo thầy 0982 830 711</a>.</p></div>');
   }
 
-  var ma = (new URLSearchParams(location.search)).get('ma') || '';
-  if (ma.length < 16) { loi('Link thiếu mã hoặc mã không đúng.'); return; }
+  var ma = ((new URLSearchParams(location.search)).get('ma') || '').replace(/^\s+/, '').replace(/[^A-Za-z0-9_-][\s\S]*$/, '');   /* ==VA-A0LINK-31-12== bỏ dấu chấm, dấu phẩy, chữ dính sau link */
+  if (ma.length < 16) { loi('Link bị thiếu chữ.'); return; }
 
   /* ── mã bài → tên cặp âm, để nói "bài /uː/ – /ʊ/" chứ không phải "PA-UU-U" ── */
   var TEN_CAP = {

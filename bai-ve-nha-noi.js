@@ -346,42 +346,7 @@
           var k2 = mr.mimeType || kieu;
           bCu = new Blob(cuc, { type: k2 });
           var _cuaAz = (W.__tnDang && W.__tnDang.cua) || []; W.__tnDang = null;   /* VA-NOIAZ-19-10 */
-          nut.textContent = '🎙 Thu lại';
-          if (nDung) { nDung.hidden = true; nDung.textContent = '⏸ Tạm dừng'; }
-          dungTu = 0;
-          oNghe.innerHTML = '';
-          var a = D.createElement('audio');
-          a.controls = true; a.style.width = '100%';
-          /* VA-NGHELIEN-15-09 · dấu để hai khối canh thanh nghe trong gói BỎ QUA
-             thẻ này. Không có dấu thì mỗi nhịp MutationObserver của trang lại
-             pause() nó một lần — em nghe được 1–2 giây rồi đứng (thầy 15/09). */
-          a.setAttribute('data-tn', '1');
-          /* VA-NGHELAIIOS-18-09 · Safari không đọc được độ dài của
-             blob ghi từ MediaRecorder (thanh nghe hiện 00:00 rồi
-             dừng sớm). napNgheLai lo việc ấy. */
-          napNgheLai(a, bCu);
-          oNghe.appendChild(a);
-          var gui = D.createElement('button');
-          gui.className = 'tnNop';
-          /* VA-TENNUT-22-09 · ChatGPT 22/09: có nút «Nộp bài nói» trong
-             câu 1 và nút «Nộp bài» ở thanh dưới, em không biết khác nhau
-             thế nào. Đặt tên theo PHẠM VI: nút của câu nào nói rõ câu ấy. */
-          gui.textContent = soCau ? ('📤 Nộp câu ' + soCau) : '📤 Nộp bài nói';
-          gui.style.cssText = 'font:inherit;font-size:1.35rem;padding:10px 18px;margin-top:.5rem;'
-            + 'border-radius:12px;border:2px solid #3ee8d3;background:#3ee8d3;color:#062b26;'
-            + 'font-weight:800;cursor:pointer;min-height:48px';
-          gui.addEventListener('click', function (e2) { e2.stopPropagation(); nop(gui); });
-          oNghe.appendChild(gui);
-          /* VA-TOINUTNOP-16-09 · thầy 16/09: «khi học sinh thu xong dừng
-             thì đưa về màn hình này để học sinh thấy nút nộp». Thu xong mà
-             nút nộp nằm ngoài khung nhìn là em tưởng chưa xong. */
-          try { gui.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-          catch (e3) { try { gui.scrollIntoView(); } catch (e4) {} }
-          /* ==VA-TENNUT2-25-09== · lời nhắc gọi ĐÚNG tên nút vừa dựng («Nộp câu N» từ VA-TENNUT-22-09) */
-          bao('Nghe lại đi. Ưng rồi thì bấm <b>' + (soCau ? 'Nộp câu ' + soCau : 'Nộp bài nói') + '</b>. '
-            + Math.round(bCu.size / 1024) + ' KB · ' + giayCuoi + ' giây.');
-          /* ==VA-NOIAZ-19-10== máy chấm Azure: điểm hiện ngay, giữ lượt cao nhất để nộp */
-          try { if (W.__noiAz) W.__noiAz.xong({ hop: hop, blob: bCu, giay: giayCuoi, cua: _cuaAz, oNghe: oNghe }); } catch (eAz) {}
+          bayNghe(_cuaAz); luuCho();   /* VA-X2W15-31-12 */
         };
         mr.start();
         batDau = Date.now(); veDem(0);
@@ -449,6 +414,65 @@
       });
     }
 
+    function bayNghe(_cuaAz, cu) {   /* VA-X2W15-31-12: dời nguyên khối từ onstop ra đây để dùng lại khi mở lại trang */
+          nut.textContent = '🎙 Thu lại';
+          if (nDung) { nDung.hidden = true; nDung.textContent = '⏸ Tạm dừng'; }
+          dungTu = 0;
+          oNghe.innerHTML = '';
+          var a = D.createElement('audio');
+          a.controls = true; a.style.width = '100%';
+          /* VA-NGHELIEN-15-09 · dấu để hai khối canh thanh nghe trong gói BỎ QUA
+             thẻ này. Không có dấu thì mỗi nhịp MutationObserver của trang lại
+             pause() nó một lần — em nghe được 1–2 giây rồi đứng (thầy 15/09). */
+          a.setAttribute('data-tn', '1');
+          /* VA-NGHELAIIOS-18-09 · Safari không đọc được độ dài của
+             blob ghi từ MediaRecorder (thanh nghe hiện 00:00 rồi
+             dừng sớm). napNgheLai lo việc ấy. */
+          napNgheLai(a, bCu);
+          oNghe.appendChild(a);
+          var gui = D.createElement('button');
+          gui.className = 'tnNop';
+          /* VA-TENNUT-22-09 · ChatGPT 22/09: có nút «Nộp bài nói» trong
+             câu 1 và nút «Nộp bài» ở thanh dưới, em không biết khác nhau
+             thế nào. Đặt tên theo PHẠM VI: nút của câu nào nói rõ câu ấy. */
+          gui.textContent = soCau ? ('📤 Nộp câu ' + soCau) : '📤 Nộp bài nói';
+          gui.style.cssText = 'font:inherit;font-size:1.35rem;padding:10px 18px;margin-top:.5rem;'
+            + 'border-radius:12px;border:2px solid #3ee8d3;background:#3ee8d3;color:#062b26;'
+            + 'font-weight:800;cursor:pointer;min-height:48px';
+          gui.addEventListener('click', function (e2) { e2.stopPropagation(); nop(gui); });
+          oNghe.appendChild(gui);
+          /* VA-TOINUTNOP-16-09 · thầy 16/09: «khi học sinh thu xong dừng
+             thì đưa về màn hình này để học sinh thấy nút nộp». Thu xong mà
+             nút nộp nằm ngoài khung nhìn là em tưởng chưa xong. */
+          if (!cu) try { gui.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+          catch (e3) { try { gui.scrollIntoView(); } catch (e4) {} }
+          /* ==VA-TENNUT2-25-09== · lời nhắc gọi ĐÚNG tên nút vừa dựng («Nộp câu N» từ VA-TENNUT-22-09) */
+          bao('Nghe lại đi. Ưng rồi thì bấm <b>' + (soCau ? 'Nộp câu ' + soCau : 'Nộp bài nói') + '</b>. '
+            + Math.round(bCu.size / 1024) + ' KB · ' + giayCuoi + ' giây.');
+          /* ==VA-NOIAZ-19-10== máy chấm Azure: điểm hiện ngay, giữ lượt cao nhất để nộp */
+          try { if (!cu && W.__noiAz) W.__noiAz.xong({ hop: hop, blob: bCu, giay: giayCuoi, cua: _cuaAz, oNghe: oNghe }); } catch (eAz) {}
+    }
+    /* ==VA-X2W15-31-12== bài thu xong chưa nộp nằm trong bộ nhớ của trang: điện thoại tắt trang (đang mở Zoom, hết bộ nhớ) là mất. Cất bản thu trên máy em theo mã em và mã ô,
+       mở lại trang thì hiện lại; nộp xong thì xoá, quá 3 giờ thì tự xoá. Máy đầy thì thôi, em vẫn nộp như thường. */
+    function khoaCho() { return 'noi:cho:' + (maO || bai()) + ':' + em(); }
+    function boCho() { try { W.localStorage.removeItem(khoaCho()); } catch (e) {} }
+    function luuCho() {
+      try { var r = new W.FileReader(), b = bCu, g = giayCuoi, k = khoaCho();
+        r.onload = function () { if (b !== bCu) return; try { W.localStorage.setItem(k, JSON.stringify({ g: g, l: Date.now(), d: r.result })); } catch (e) { boCho(); } };
+        r.readAsDataURL(b); } catch (e) {}
+    }
+    (function () {
+      try {
+        var i, k, x, L = W.localStorage;
+        for (i = L.length - 1; i >= 0; i--) { k = L.key(i) || ''; if (k.indexOf('noi:cho:') && k.indexOf('noi:o:')) continue; try { x = JSON.parse(L.getItem(k)); } catch (e) { x = null; } if (!x || Date.now() - x.l > 10800000) L.removeItem(k); }
+        x = JSON.parse(L.getItem(khoaCho()) || 'null'); if (!x || !x.d) return;
+        var m = /^data:(.*);base64,/.exec(x.d), s = W.atob(x.d.slice(m[0].length)), u = new Uint8Array(s.length);
+        for (i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+        bCu = new Blob([u], { type: m[1] }); giayCuoi = x.g; veDem(giayCuoi, 1); bayNghe([], 1);
+        var d = new Date(x.l); bao('Bài em thu lúc ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2) + ' <b>còn đây, chưa nộp</b>. Nghe lại rồi bấm <b>' + (soCau ? 'Nộp câu ' + soCau : 'Nộp bài nói') + '</b>.');
+      } catch (e) {}
+    })();
+
     function nop(gui) {
       if (!bCu) return;
       try { var _tAz = W.__noiAz && W.__noiAz.chon(hop); if (_tAz) { bCu = _tAz.blob; giayCuoi = _tAz.giay; } } catch (eAz) {}   /* VA-NOIAZ-19-10: nộp lượt cao nhất */
@@ -468,7 +492,7 @@
       }).then(function (k) {
         var j = null; try { j = JSON.parse(k.t); } catch (e) {}
         if (k.ma === 200 && j && j.ok) {
-          duong = j.duong;
+          duong = j.duong; boCho();   /* VA-X2W15-31-12 */
           try { localStorage.setItem('noi:bb:' + em() + ':' + (maO || bai()), String(Date.now())); khungBB(); } catch (eBB) {}   /* ==VA-NOIBATBUOC-22-12== */
           try { localStorage.setItem('noi:nopluc:' + (maO || bai()), String(Date.now())); } catch (eNL) {}   /* ==VA-CHAMLAI2-30-10== em đã nộp bản mới */
           /* ⚠ sổ trượt mà TIẾNG ĐÃ CẤT thì vẫn là nộp XONG. Báo hỏng ở đây

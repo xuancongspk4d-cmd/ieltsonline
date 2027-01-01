@@ -93,7 +93,7 @@
             function(){ return { mang: true }; });
   }
   var _maUrl = (/[?&]ma=([A-Za-z0-9_-]{16,40})(?:&|$)/.exec(location.search) || [])[1] || '';
-  var _tb = /^\/hoc-(a1|a2|b1)-/i.test(location.pathname)   /* chỉ trang bài A1/A2/B1 (đăng nhập bằng stu:id + ?ma=); GIA · lam có cửa vào riêng — chưa đo, không đụng */, _vl = /^\/vao-lop/.test(location.pathname);
+  var _tb = /^\/hoc-(a0|a1|a2|b1)-/i.test(location.pathname) /* ==VA-A0LINK-31-12== thêm a0: nhớ link, buổi sau tự vào */   /* chỉ trang bài A1/A2/B1 (đăng nhập bằng stu:id + ?ma=); GIA · lam có cửa vào riêng — chưa đo, không đụng */, _vl = /^\/vao-lop/.test(location.pathname);
   /* ==VA-LOPLINKTQ-29-11== LỚP TRÊN LINK THẮNG LINK / HỒ SƠ MÁY ĐÃ NHỚ (thầy 29/11, lớp A2-26111 khai giảng 30/11 · va_loplinktq.py).
      QR deck mang ?lop=<5 số> của lớp đang chiếu. Trang bài: khối đầu trang VA-LOPQUET đã bỏ hồ sơ lớp cũ, nhưng nhánh «tự mở lại bằng link
      đã nhớ» bên dưới lại đưa em CŨ (anh chị lớp khác · link lớp miễn phí) trở về → lớp trên link khác lớp của link đã nhớ thì KHÔNG tự vào,
@@ -103,7 +103,7 @@
     var q0 = location.search, duong = location.pathname, sau0 = '';
     if (_vl) { try { sau0 = new URLSearchParams(location.search).get('sau') || ''; } catch (e) { sau0 = ''; }
       duong = sau0.split('?')[0]; q0 = sau0.indexOf('?') >= 0 ? '?' + sau0.split('?').slice(1).join('?') : ''; }
-    var mk = /^\/(hoc|lam)-(a1|a2|b1)-/i.exec(duong); if (!mk) return;
+    var mk = /^\/(hoc|lam)-(a0|a1|a2|b1)-/i.exec(duong); if (!mk) return;   /* VA-A0LINK-31-12: + a0 */
     if (/[?&]ma=/.test(q0) || _maUrl) return;   /* link tiến bộ (?ma=): mã quyết */
     var so = (/[?&]lop=([^&#]*)/.exec(q0) || [])[1] || ''; try { so = decodeURIComponent(so); } catch (e) {}
     so = so.replace(/\D/g, ''); if (so.length < 5) return;
@@ -187,7 +187,7 @@
      PA-99999 (SQL 431) — cổng vé (_worker.js) đã chặn vì trang hoc|lam-a1|a2|b1 cần lớp A1-/A2-/B1-. Ở cửa vào bài khoá trả phí thì
      KHÔNG mời «Tạo link miễn phí» nữa; nói rõ link do thầy gửi. Trang miễn phí (GIA, mp-*, chia-nhanh, vao-hoc) giữ lời cũ. */
   var _sauTP = ''; try { _sauTP = new URLSearchParams(location.search).get('sau') || ''; } catch (e) {}
-  var TRAPHI = /^\/(hoc|lam)-(a1|a2|b1)-/i.test(location.pathname) || (/^\/vao-lop/.test(location.pathname) && /^\/(hoc|lam)-(a1|a2|b1)-/i.test(_sauTP));
+  var TRAPHI = /^\/(hoc|lam)-(a0|a1|a2|b1)-/i.test(location.pathname) || (/^\/vao-lop/.test(location.pathname) && /^\/(hoc|lam)-(a1|a2|b1)-/i.test(_sauTP));
   if (TRAPHI) CUOI = 'Bài này dành cho học sinh <b>lớp trả phí</b>: dùng link tiến bộ <b>thầy gửi</b> cho em (link tự tạo bằng email không vào được).'
     + '<br>Mất link: Zalo <a href="' + ZALO_URL + '" target="_blank" rel="noopener" style="color:#f8c95c;font-weight:800">' + ZALO + '</a>.';
    /* VA-CHILINKGEM: không vòng tròn · VA-CHILINKGPT: ngắn */
@@ -280,7 +280,22 @@
     datHtml(p, 'Dán <b>link tiến bộ</b> vào ô dưới để vào bài.<br><span style="opacity:.75">Dùng chung máy: mỗi bạn dán link của mình.</span>');   /* VA-CHILINKGEM3 (c) */
     var nut = box.querySelector('button[data-danmo="1"]');
     if (nut && nut.style.display !== 'none') nut.style.display = 'none';   /* VA-LINKTHUDAN-01-12: nút có display:block viết thẳng trong thẻ — CSS !important chưa chắc thắng ở mọi máy, ẩn thẳng */
-    oDan(box, nut || box.querySelector('h3'), function(ma){ moLaiVoiMa(ma); });
+    /* ==VA-A0LINK-31-12== trang A0 không qua cổng vé (_worker.js) như A1/A2/B1: link anh chị, link miễn phí từng vào thẳng, bài nộp sang tên khác mà không ai hay;
+       link thiếu chữ thì trang chỉ tải lại, không báo gì. Hỏi máy chủ mã ấy TRƯỚC khi vào. Chỉ chặn khi link mang ?lop= (QR trên lớp); ở nhà như cũ.
+       Khác lớp nhưng cùng A0 (học bù) vẫn vào. */
+    oDan(box, nut || box.querySelector('h3'), function(ma, tho, loi, song){
+      if (!/^\/hoc-a0-/i.test(location.pathname)) { moLaiVoiMa(ma); return; }
+      _xacThuc(ma).then(function(k){
+        if (song && !song()) return;
+        if (k.mang) { loi('Mạng đang chập, link của em không sai. Em bấm «Vào ▸» lại nhé.'); return; }
+        if (k.sai) { loi('Link bị thiếu chữ. Em mở lại tin nhắn có link, chép cả link rồi dán lại. Vẫn không được: Zalo thầy ' + ZALO + '.'); return; }
+        var lop = String(k.em.class_id || '');
+        if (/[?&]lop=/.test(location.search) && !/^A0-/i.test(lop) && !_laThu(k.em.name)) {
+          loi(/^PA-/i.test(lop) ? 'Đây là link tự tạo miễn phí, chưa vào được lớp này. Em dán link thầy gửi. Chưa có: Zalo thầy ' + ZALO + '.'
+                                : 'Đây là link của ' + (k.em.name || 'bạn khác') + ', lớp ' + lop + '. Em dán link của chính em nhé.'); return; }
+        moLaiVoiMa(ma);
+      });
+    });
     var msg = D.getElementById('stuLoginMsg');
     if (msg && /họ tên|mã lớp|PIN|Mã lớp/.test(msg.textContent || '')) msg.textContent = '';
     if (msg && /^Chưa thấy link tiến bộ\. Mở trang tiến bộ/.test(msg.textContent || '')) msg.textContent = SAI;   /* VA-CHILINKGEM (a6): lời vòng tròn của nút 📋 cũ */   /* lời của đường cũ (lớp mở · PIN) không còn hợp */
